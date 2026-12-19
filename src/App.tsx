@@ -1,0 +1,27 @@
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
+import { useTheme } from "./hooks/useTheme";
+import { HomePage } from "./pages/HomePage";
+import { PhasePage } from "./pages/PhasePage";
+import { RaidPage } from "./pages/RaidPage";
+
+export function App() {
+  const { theme, toggleTheme } = useTheme();
+  const location = useLocation();
+  const simMode = /\/sim\/?$/.test(location.pathname);
+
+  return (
+    <div className={`app-shell${simMode ? " sim-mode" : ""}`}>
+      <Header theme={theme} onToggleTheme={toggleTheme} />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/raid/:raidId" element={<RaidPage />} />
+        <Route path="/raid/:raidId/:phaseId" element={<PhasePage />} />
+        <Route path="/raid/:raidId/:phaseId/:view" element={<PhasePage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      {simMode ? null : <Footer />}
+    </div>
+  );
+}

@@ -1,1 +1,38 @@
-# ff14-raid-hub
+# 早八健康步道｜FF14 高難度副本攻略與模擬器整合站
+
+固定團「早八健康步道」的高難度副本入口。第一階段收錄絕亞歷山大（TEA）：
+
+- P1.5 骰子階段 1211式模擬器
+- P2 sep改圖文攻略 v2 與模擬器 v2
+- P4 完美亞歷山大圖文攻略與模擬器
+
+P1 活水、P3 時空潛行，以及 DSR / TOP / FRU 都已預留欄位。
+
+線上版：https://moosquitoOuO.github.io/ff14-raid-hub/
+
+## 本機開發
+
+```bash
+npm install
+npm run dev
+```
+
+正式建置：
+
+```bash
+npm run build
+npm run preview
+```
+
+推到 `main` 後，GitHub Actions 會建置並部署到 GitHub Pages。
+
+## 內容原則
+
+三份模擬器與兩份攻略都已通過測試。入口網站只負責整合與導覽，不改模擬器判定，也不改寫攻略原文。
+
+新增階段或副本請看 [ADDING_NEW_CONTENT.md](./ADDING_NEW_CONTENT.md)。
+
+## 製作團隊
+
+- 固定團：早八健康步道
+- 編輯：霜璃娜
