@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>絕亞歷山大 P2 sep改 互動式模擬器 v2</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23d97706%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%23111%22>P2</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">TEA P2 v2</span>
+      <h1>絕亞歷山大 P2 sep改 互動式模擬器</h1>
+      <span class="brand-sub">v2・依據 BV1Hd4y1S7yg</span>
+    </div>
+    <div class="controls-bar">
+      <label class="ctrl">
+        <span>模式</span>
+        <select id="modeSelect">
+          <option value="challenge">正式挑戰（全流程・無提示）</option>
+          <option value="practice">分階段練習</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span>職能</span>
+        <select id="roleSelect">
+          <option value="MT">MT（坦・正義號）</option>
+          <option value="ST">ST（坦・飛機）</option>
+          <option value="H1">H1（補）</option>
+          <option value="H2">H2（補）</option>
+          <option value="D1">D1（近戰）</option>
+          <option value="D2">D2（近戰）</option>
+          <option value="D3" selected>D3（遠敏）</option>
+          <option value="D4">D4（法系）</option>
+        </select>
+      </label>
+      <label class="ctrl">
+        <span>三傳打法</span>
+        <select id="pass3Select">
+          <option value="vaccine_to_poison">疫苗找毒（影片主推）</option>
+          <option value="dps_to_tn">D 找 TN</option>
+        </select>
+      </label>
+      <label class="ctrl" id="stageJumpWrap" style="display:none;">
+        <span>跳至階段</span>
+        <select id="stageJumpSelect"></select>
+      </label>
+      <label class="ctrl checkbox-ctrl" id="hintToggleWrap" style="display:none;">
+        <input type="checkbox" id="hintToggle" />
+        <span>練習提示</span>
+      </label>
+      <button id="startBtn" class="btn btn-primary">重新開始</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: Party List & Player Status -->
+    <aside class="panel left-panel">
+      <section class="card">
+        <div class="card-title">小隊列表（8人狀態）</div>
+        <div id="partyList" class="party-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">你的當前狀態</div>
+        <div id="selfStatus" class="self-status"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">操作說明</div>
+        <ul class="help-list">
+          <li><strong>點擊場地</strong>：移動角色至目標位置</li>
+          <li><strong>WASD / 方向鍵</strong>：微調角色位置</li>
+          <li><strong>空白鍵 / 確認站位</strong>：立即結算本階段</li>
+          <li><strong>特殊動作鍵</strong>：特定機制（如打破護盾、開減傷）時啟用</li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- Center: Cast Bar + SVG Arena + Action Bar -->
+    <section class="center-stage">
+      <div class="stage-header">
+        <div class="stage-meta">
+          <span id="stageBadge" class="stage-badge">階段 1 / 13</span>
+          <h2 id="stageTitle">開場八方站位</h2>
+        </div>
+        <div class="timer-box">
+          <span class="timer-label">剩餘時間</span>
+          <span id="timerValue" class="timer-value">15.0s</span>
+        </div>
+      </div>
+
+      <div class="cast-bars">
+        <div class="cast-row">
+          <span class="boss-tag bj">殘暴正義號</span>
+          <div class="cast-track"><div id="bjCastFill" class="cast-fill bj"></div></div>
+          <span id="bjCastText" class="cast-text">待機</span>
+        </div>
+        <div class="cast-row">
+          <span class="boss-tag cc">巡航驅逐者</span>
+          <div class="cast-track"><div id="ccCastFill" class="cast-fill cc"></div></div>
+          <span id="ccCastText" class="cast-text">待機</span>
+        </div>
+      </div>
+
+      <div id="stagePrompt" class="stage-prompt"></div>
+      <div id="practiceHintBox" class="practice-hint" style="display:none;"></div>
+
+      <div class="arena-wrap">
+        <svg id="arenaSvg" viewBox="-120 -120 240 240" class="arena-svg" role="img" aria-label="絕亞歷山大 P2 圓形競技場">
+          <defs>
+            <radialGradient id="arenaBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#3c3527" />
+              <stop offset="60%" stop-color="#2c261b" />
+              <stop offset="100%" stop-color="#1d1811" />
+            </radialGradient>
+            <radialGradient id="iceGrad" cx="40%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#e0f7ff" />
+              <stop offset="65%" stop-color="#7dd3fc" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </radialGradient>
+            <radialGradient id="tornadoGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.95" />
+              <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.75" />
+              <stop offset="100%" stop-color="#0369a1" stop-opacity="0.2" />
+            </radialGradient>
+          </defs>
+          <g id="layerFloor"></g>
+          <g id="layerMarkers"></g>
+          <g id="layerHazards"></g>
+          <g id="layerBosses"></g>
+          <g id="layerPlayers"></g>
+          <g id="layerOverlay"></g>
+        </svg>
+        <div id="coordReadout" class="coord-readout">座標: (0.00, 0.00) | 場中</div>
+      </div>
+
+      <div class="action-bar">
+        <button id="resolveBtn" class="btn btn-accent">確認站位 / 結算本階段 (Space)</button>
+        <button id="actionShieldBtn" class="btn btn-warn" style="display:none;">轉火打破等離子護盾</button>
+        <button id="actionMitBtn" class="btn btn-info" style="display:none;">開啟減傷與疾跑</button>
+        <button id="actionTankMitBtn" class="btn btn-info" style="display:none;">開啟減傷分攤死刑</button>
+        <button id="pauseBtn" class="btn btn-ghost" style="display:none;">暫停倒數</button>
+      </div>
+    </section>
+
+    <!-- Right: Event Log & Legend -->
+    <aside class="panel right-panel">
+      <section class="card">
+        <div class="card-title">圖例（Buff / Debuff）</div>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="pill p-alpha">α 藍毒</span> 最終判決α</div>
+          <div class="legend-item"><span class="pill p-beta">β 橙毒</span> 最終判決β</div>
+          <div class="legend-item"><span class="pill p-delta">δ 綠毒</span> 最終判決δ</div>
+          <div class="legend-item"><span class="pill p-gamma">γ 紫毒</span> 最終判決γ</div>
+          <div class="legend-item"><span class="pill p-vac">!!色</span> 終審疫苗</div>
+          <div class="legend-item"><span class="pill p-water">水</span> 壓縮水（3-4人）</div>
+          <div class="legend-item"><span class="pill p-light">雷</span> 壓縮雷（精準2人）</div>
+          <div class="legend-item"><span class="pill p-vuln">水弱/雷弱</span> 不可再吃同屬性</div>
+        </div>
+      </section>
+
+      <section class="card log-card">
+        <div class="card-title">戰鬥與判定日誌</div>
+        <div id="eventLog" class="event-log"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Result Modal -->
+  <div id="resultModal" class="modal" style="display:none;">
+    <div class="modal-card">
+      <h2 id="modalTitle">判定失敗</h2>
+      <p id="modalSummary" class="modal-summary"></p>
+      <ul id="modalReasons" class="modal-reasons"></ul>
+      <div class="modal-actions">
+        <button id="modalRetryStageBtn" class="btn btn-accent">重試本階段</button>
+        <button id="modalRestartBtn" class="btn btn-primary">從頭挑戰</button>
+        <button id="modalCloseBtn" class="btn btn-ghost">檢視場地</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
