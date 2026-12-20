@@ -108,6 +108,18 @@ try {
   if (themeBefore !== "dark" || themeAfter !== "light") {
     fail(`theme toggle failed: ${themeBefore} -> ${themeAfter}`);
   }
+
+  const leaked = await page.evaluate(() => {
+    const text = document.body.innerText;
+    return ["v6-polish", "版本：", "concise", "精簡查核", "[!TIP]", "[!WARNING]"].filter((item) => text.includes(item));
+  });
+  if (leaked.length) fail(`public guide leaked internal metadata: ${leaked.join(", ")}`);
+
+  await page.click('.toc a[href*="section=stage-1"], .toc a[href="#stage-1"]');
+  await page.waitForFunction(() => {
+    const top = document.getElementById("stage-1")?.getBoundingClientRect().top;
+    return typeof top === "number" && top > 40 && top < 220;
+  }, { timeout: 4000 });
   await page.click(".theme-toggle");
   const themeBack = await page.evaluate(() => document.documentElement.dataset.theme);
   if (themeBack !== "dark") fail(`theme did not return to dark: ${themeBack}`);

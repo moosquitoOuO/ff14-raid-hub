@@ -58,7 +58,7 @@ body,
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -114,7 +114,9 @@ select {
 
 .app-shell.sim-mode {
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .app-shell.sim-mode .site-header {
@@ -642,10 +644,11 @@ select {
 }
 
 .sim-frame {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
-  background: #0b0d12;
+  background: var(--bg);
 }
 
 .sim-focus-hint {
@@ -707,6 +710,21 @@ select {
     align-items: stretch;
   }
 
+  .app-shell.sim-mode .site-header {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 12px;
+  }
+
+  .sim-toolbar {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .sim-phase-title {
+    display: none;
+  }
+
   .guide-body h1,
   .guide-body h2,
   .guide-body h3 {
@@ -715,5 +733,9 @@ select {
 
   .brand-title {
     white-space: normal;
+  }
+
+  .app-shell.sim-mode .brand-title {
+    white-space: nowrap;
   }
 }

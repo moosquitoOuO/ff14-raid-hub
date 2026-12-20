@@ -24,6 +24,10 @@ export function PhasePage({ theme }: PhasePageProps) {
 
   const currentView = view === "sim" || (!phase.guide && phase.simulator) ? "sim" : "guide";
 
+  if (!phase.guide && phase.simulator && view !== "sim") {
+    return <Navigate to={`/raid/${raid.id}/${phase.id}/sim`} replace />;
+  }
+
   if (currentView === "sim") {
     return <SimulatorHost raid={raid} phase={phase} theme={theme} />;
   }

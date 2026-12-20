@@ -1,5 +1,6 @@
 import { Children, cloneElement, isValidElement, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
+import { useLocation, useNavigate } from "react-router-dom";
 import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkGfm from "remark-gfm";
 import {
@@ -32,6 +33,20 @@ const CALLOUT_RE = /^\s*\[!(TIP|NOTE|WARNING|IMPORTANT|CAUTION)\]\s*/i;
 function headingIdFactory() {
   const seen = new Map<string, number>();
   return (text: string) => uniqueHeadingId(headingAnchorBase(text), seen);
+}
+
+function readGuideSection(search: string, hash: string): string {
+  const fromSearch = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search).get("section");
+  if (fromSearch) return decodeURIComponent(fromSearch);
+  const nested = /#(?:\/[^#]*)?#([^?]+)$/.exec(hash);
+  if (nested?.[1] && !nested[1].startsWith("/")) return decodeURIComponent(nested[1]);
+  return "";
+}
+
+function guideSectionHref(pathname: string, search: string, id: string): string {
+  const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+  params.set("section", id);
+  return `#${pathname}?${params.toString()}`;
 }
 
 function stripHeadingVersionSuffixFromNode(node: ReactNode): ReactNode {
@@ -69,6 +84,8 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
   const [tocOpen, setTocOpen] = useState(false);
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
   const articleRef = useRef<HTMLElement>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const headings = articleRef.current?.querySelectorAll("h2[id], h3[id]");
@@ -96,11 +113,34 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
     return <Tag id={id}>{visibleChildren}</Tag>;
   };
 
-  const jumpTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const jumpTo = (id: string, updateUrl = true) => {
+    const target = document.getElementById(id);
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
     setActiveId(id);
     setTocOpen(false);
+    if (updateUrl && id) {
+      const params = new URLSearchParams(location.search);
+      params.set("section", id);
+      navigate({ pathname: location.pathname, search: `?${params.toString()}` }, { replace: true });
+    }
   };
+
+  useEffect(() => {
+    const section = readGuideSection(location.search, window.location.hash);
+    if (!section) return;
+    let tries = 0;
+    let frame = 0;
+    const tick = () => {
+      if (document.getElementById(section) || tries > 30) {
+        jumpTo(section, false);
+        return;
+      }
+      tries += 1;
+      frame = window.requestAnimationFrame(tick);
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname, location.search, visibleMarkdown]);
 
   return (
     <div className="guide-layout">
@@ -112,7 +152,7 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
         {toc.map((item) => (
           <a
             key={item.id}
-            href={`#${item.id}`}
+            href={guideSectionHref(location.pathname, location.search, item.id)}
             className={`level-${item.level}${activeId === item.id ? " active" : ""}`}
             onClick={(event) => {
               event.preventDefault();
@@ -140,7 +180,7 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
                 const id = decodeURIComponent(href.slice(1));
                 return (
                   <a
-                    href={href}
+                    href={guideSectionHref(location.pathname, location.search, id)}
                     onClick={(event) => {
                       event.preventDefault();
                       jumpTo(id);
