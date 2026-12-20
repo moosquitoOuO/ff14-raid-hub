@@ -2,7 +2,16 @@ import { Children, cloneElement, isValidElement, useEffect, useMemo, useRef, use
 import ReactMarkdown from "react-markdown";
 import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkGfm from "remark-gfm";
-import { extractToc, flattenText, playerFacingMarkdown, resolveAssetUrl, slugifyHeading } from "../lib/markdown";
+import {
+  extractToc,
+  flattenText,
+  headingAnchorBase,
+  playerFacingMarkdown,
+  resolveAssetUrl,
+  slugifyHeading,
+  stripHeadingVersionSuffix,
+  uniqueHeadingId,
+} from "../lib/markdown";
 import { Lightbox, type LightboxImage } from "./Lightbox";
 
 type GuideReaderProps = {
@@ -22,12 +31,17 @@ const CALLOUT_RE = /^\s*\[!(TIP|NOTE|WARNING|IMPORTANT|CAUTION)\]\s*/i;
 
 function headingIdFactory() {
   const seen = new Map<string, number>();
-  return (text: string) => {
-    const base = slugifyHeading(text) || "section";
-    const count = seen.get(base) ?? 0;
-    seen.set(base, count + 1);
-    return count === 0 ? base : `${base}-${count + 1}`;
-  };
+  return (text: string) => uniqueHeadingId(headingAnchorBase(text), seen);
+}
+
+function stripHeadingVersionSuffixFromNode(node: ReactNode): ReactNode {
+  if (typeof node === "string") return stripHeadingVersionSuffix(node);
+  if (Array.isArray(node)) {
+    if (node.length === 0) return node;
+    const last = node[node.length - 1];
+    return [...node.slice(0, -1), stripHeadingVersionSuffixFromNode(last)];
+  }
+  return node;
 }
 
 function stripCalloutMarker(node: ReactNode, state = { stripped: false }): ReactNode {
@@ -75,10 +89,11 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
   const nextHeadingId = headingIdFactory();
 
   const renderHeading = (level: 1 | 2 | 3, children: ReactNode) => {
-    const text = flattenText(children);
+    const visibleChildren = level === 1 ? stripHeadingVersionSuffixFromNode(children) : children;
+    const text = flattenText(visibleChildren);
     const id = level === 1 ? slugifyHeading(text) : nextHeadingId(text);
     const Tag = `h${level}` as const;
-    return <Tag id={id}>{children}</Tag>;
+    return <Tag id={id}>{visibleChildren}</Tag>;
   };
 
   const jumpTo = (id: string) => {
@@ -120,6 +135,23 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
                 <table>{children}</table>
               </div>
             ),
+            a: ({ href, children }) => {
+              if (href?.startsWith("#")) {
+                const id = decodeURIComponent(href.slice(1));
+                return (
+                  <a
+                    href={href}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      jumpTo(id);
+                    }}
+                  >
+                    {children}
+                  </a>
+                );
+              }
+              return <a href={href}>{children}</a>;
+            },
             img: ({ src, alt }) => {
               const resolved = resolveAssetUrl(typeof src === "string" ? src : "", imageBase);
               const caption = alt || "站位圖";
