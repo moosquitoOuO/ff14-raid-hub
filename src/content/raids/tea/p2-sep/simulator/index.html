@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>早八健康步道｜絕亞歷山大 P2 sep改 互動式模擬器 v4</title>
+  <title>早八健康步道｜絕亞歷山大 P2 sep改 互動式模擬器 v5</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23d4a853%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%231b1408%22>P2</text></svg>" />
   <script>
     /* 主題：?theme= → 整合站 ff14-raid-portal-theme → 自己的 tea-sim-theme → 預設 dark */
@@ -15,7 +15,7 @@
     })();
   </script>
   <style>
-/* 早八健康步道｜絕亞歷山大 P2 sep改 模擬器 v4-ux-fixed
+/* 早八健康步道｜絕亞歷山大 P2 sep改 模擬器 v5-polish
    Design Tokens 取自 UNIFIED_STYLE_TEMPLATE.md 第 2 節（整合站 global.css）。
    場地 SVG 內部繪圖色、職能色、Buff 色票屬機制辨識，維持原樣。 */
 /* ===== 深色（預設）：亞歷山大齒輪／黃銅金 × 深岩 ===== */
@@ -385,7 +385,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 <body>
   <header class="sim-topbar">
     <div class="bar-row">
-      <span class="sim-badge brand-badge">TEA P2 v4</span>
+      <span class="sim-badge brand-badge">TEA P2 v5</span>
       <h1 class="sim-title">絕亞歷山大 P2 sep改 互動式模擬器</h1>
       <span class="brand-sub">依據 BV1Hd4y1S7yg</span>
       <div class="bar-right">
@@ -601,6 +601,10 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     delta: { name: "綠毒", greek: "δ", color: "#22c55e", cls: "p-delta", vacCls: "p-vac-delta" },
     gamma: { name: "紫毒", greek: "γ", color: "#a855f7", cls: "p-gamma", vacCls: "p-vac-gamma" },
   };
+  // v5-polish: 毒倒數採「機制時鐘」——每個階段固定消耗下列「機制秒數」(提前結算會一次補足剩餘)，
+  // 讓 36 秒毒時間不受玩家操作快慢影響；新毒＝36s，傳出者保留當下真實剩餘秒數，到 0 一律歸零清除。
+  const POISON_STAGE_SECS = [4, 4, 5, 4, 5, 5, 4, 4, 5, 7, 12, 3, 3];
+  const POISON_BLOCK_LOG_COOLDOWN_MS = 1800;
   const ROLE_GROUP = {
     MT: "T", ST: "T", H1: "H", H2: "H",
     D1: "M", D2: "M", D3: "R", D4: "R",
@@ -1138,6 +1142,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     state.players = JSON.parse(JSON.stringify(snap.players));
 
     const def = STAGES[state.stageIdx];
+    state.poisonStageUsed = 0;
     state.timer = def.duration;
     state.stageElapsed = 0;
     state.passedThisStage = new Set();
@@ -1395,6 +1400,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       }
     }
     state.stageIdx = stageIdx;
+    state.poisonStageUsed = 0;
     const def = STAGES[stageIdx];
     state.timer = def.duration;
     state.stageElapsed = 0;
@@ -1574,7 +1580,43 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     updateStageUI();
   }
 
+  // ===== v5-polish: 毒倒數時鐘 =====
+  // 到期（<=0）：不論是 active 毒或傳出者保留的舊毒，一律歸零並清除（HUD／角色標籤／內部狀態）。
+  function expirePoisons(silent = false) {
+    for (const r of ROLES) {
+      const pl = state.players[r];
+      if (pl.poison && pl.poisonTimer <= 0) {
+        const pm = POISON_META[pl.poison];
+        const wasLingering = pl.poisonExpiring;
+        pl.poison = null;
+        pl.poisonTimer = 0;
+        pl.poisonExpiring = false;
+        if (!silent) {
+          addLog(wasLingering
+            ? "[舊毒消失] " + r + " 傳出後保留的 " + pm.name + "（" + pm.greek + "）舊毒已倒數歸零"
+            : "[毒到期] " + r + " 的 " + pm.name + "（" + pm.greek + "）已倒數歸零並消失", "warn");
+        }
+      }
+    }
+  }
+  function advancePoison(sec, silent = false) {
+    if (!(sec > 0)) return;
+    for (const r of ROLES) {
+      const pl = state.players[r];
+      if (pl.poison) pl.poisonTimer = Math.max(0, pl.poisonTimer - sec);
+    }
+    expirePoisons(silent);
+  }
+  // 階段結算：把本階段尚未走完的機制秒數一次補足（提早按結算也一致）
+  function flushPoisonClock(stageIdx, silent = false) {
+    const total = POISON_STAGE_SECS[stageIdx] || 0;
+    const rem = Math.max(0, total - (state.poisonStageUsed || 0));
+    state.poisonStageUsed = 0;
+    advancePoison(rem, silent);
+  }
+
   function performPoisonSwap(roleA, roleB, stageIdx) {
+    state._swapBlocked = false;
     if (!roleA || !roleB) return false;
     const key = [roleA, roleB].sort().join("-");
     if (state.swappedPairs.has(key)) return false;
@@ -1584,26 +1626,40 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     const aHasActive = Boolean(pa.poison && !pa.poisonExpiring);
     const bHasActive = Boolean(pb.poison && !pb.poisonExpiring);
     // Real FFXIV TEA mechanic: receiver gains a fresh 36s Nisi (displays 35s on tick);
-    // passer RETAINS their remaining Nisi timer until natural expiry.
+    // passer RETAINS their *actual* remaining Nisi timer until natural expiry (v5: no clamp).
     if (aHasActive && !pb.poison) {
       pb.poison = pa.poison;
       pb.poisonTimer = 36;
       pb.poisonExpiring = false;
       pa.poisonExpiring = true;
-      pa.poisonTimer = Math.max(4, Math.min(pa.poisonTimer || 8, 10));
       return true;
     } else if (bHasActive && !pa.poison) {
       pa.poison = pb.poison;
       pa.poisonTimer = 36;
       pa.poisonExpiring = false;
       pb.poisonExpiring = true;
-      pb.poisonTimer = Math.max(4, Math.min(pb.poisonTimer || 8, 10));
       return true;
+    }
+    // v5: 對象身上仍有殘留舊毒 → 本次不傳毒，明確提示原因；解除配對標記，待舊毒消失後可再接觸傳毒
+    const giverRole = aHasActive ? roleA : (bHasActive ? roleB : null);
+    const targetRole = giverRole === roleA ? roleB : roleA;
+    const target = giverRole ? state.players[targetRole] : null;
+    if (giverRole && target && target.poison && target.poisonExpiring) {
+      state.swappedPairs.delete(key);
+      state.passedThisStage.delete(giverRole);
+      state._swapBlocked = true;
+      const now = performance.now();
+      state.poisonBlockLog = state.poisonBlockLog || {};
+      if (!state.poisonBlockLog[key] || now - state.poisonBlockLog[key] >= POISON_BLOCK_LOG_COOLDOWN_MS) {
+        state.poisonBlockLog[key] = now;
+        addLog("[傳毒未觸發] " + targetRole + " 身上仍有殘留舊毒（剩 " + Math.max(1, Math.ceil(target.poisonTimer)) + "s），須待舊毒消失後才能接新毒", "warn");
+      }
     }
     return false;
   }
 
   function applyStageCompletion(stageIdx, silent = false) {
+    flushPoisonClock(stageIdx, silent);
     const waterH = getWaterHolder();
     const lightH = getLightningHolder();
     const waterV = getWaterVulnHolder();
@@ -2202,7 +2258,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       const pills = [];
       if (p.poison) {
         const pm = POISON_META[p.poison];
-        const sec = Math.max(1, Math.ceil(p.poisonTimer));
+        const sec = Math.ceil(p.poisonTimer);
         const expCls = p.poisonExpiring ? " is-expiring" : "";
         const label = p.poisonExpiring ? (pm.greek + " 餘" + sec + "s") : (pm.greek + " " + pm.name + " " + sec + "s");
         const tip = p.poisonExpiring ? "已傳出，保留剩餘時間至自然消失" : "最終判決毒";
@@ -2230,7 +2286,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     const me = state.players[state.playerRole];
     const items = [];
     items.push(`<div><strong>職能</strong>：${me.role}（${compassLabel(me.x, me.y)}）</div>`);
-    items.push(`<div><strong>毒狀態</strong>：${me.poison ? POISON_META[me.poison].name + "（" + POISON_META[me.poison].greek + "）" : "無毒"}</div>`);
+    items.push(`<div><strong>毒狀態</strong>：${me.poison ? POISON_META[me.poison].name + "（" + POISON_META[me.poison].greek + "）" + (me.poisonExpiring ? " 舊毒餘 " : " 剩 ") + Math.ceil(me.poisonTimer) + "s" : "無毒"}</div>`);
     items.push(`<div><strong>疫苗</strong>：${me.vaccine ? POISON_META[me.vaccine].name + "（!!" + POISON_META[me.vaccine].greek + "）" : "尚未賦予"}</div>`);
     const wl = [
       me.water ? "壓縮水" : null,
@@ -2572,15 +2628,12 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       }
 
       // Real-time poison timer countdown (natural expiry for old passed poison)
-      for (const r of ROLES) {
-        const pl = state.players[r];
-        if (pl.poison && !state.paused) {
-          pl.poisonTimer = Math.max(0, pl.poisonTimer - dt);
-          if (pl.poisonExpiring && pl.poisonTimer <= 0) {
-            pl.poison = null;
-            pl.poisonExpiring = false;
-          }
-        }
+      if (!state.paused) {
+        const secsTotal = POISON_STAGE_SECS[state.stageIdx] || 0;
+        const used = state.poisonStageUsed || 0;
+        const adv = Math.min(dt * (secsTotal / (STAGES[state.stageIdx].duration || 1)), Math.max(0, secsTotal - used));
+        state.poisonStageUsed = used + adv;
+        advancePoison(adv);
       }
 
       // Real-time passing detection in passing stages (2, 5, 8) with IMMEDIATE poison HUD update & Pass 3 color check
@@ -2596,7 +2649,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
               const receiver = giver === me ? op : me;
               state.passedThisStage.add(state.playerRole);
               performPoisonSwap(state.playerRole, touched, 8);
-              if (giver && receiver && receiver.vaccine && giver.poison !== receiver.vaccine) {
+              if (state._swapBlocked) {
+                renderPartyAndSelf();
+              } else if (giver && receiver && receiver.vaccine && giver.poison !== receiver.vaccine) {
                 state.pass3ColorMismatch = { other: touched, got: giver.poison, need: receiver.vaccine };
                 triggerFail([
                   "第三次傳毒毒色錯誤：誤將 " + POISON_META[giver.poison].name + "（" + POISON_META[giver.poison].greek + "）與需要 " + POISON_META[receiver.vaccine].name + "（" + POISON_META[receiver.vaccine].greek + "）疫苗的 " + touched + " 傳毒，終審閉庭必定團滅！"
@@ -2611,7 +2666,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           } else if (partner && dist(me, state.players[partner]) <= 0.13) {
             state.passedThisStage.add(state.playerRole);
             performPoisonSwap(state.playerRole, partner, 8);
-            addLog("已與 " + partner + " 完成同色傳毒，傳出者保留舊毒剩餘時間至自然消失！", "ok");
+            if (!state._swapBlocked) addLog("已與 " + partner + " 完成同色傳毒，傳出者保留舊毒剩餘時間至自然消失！", "ok");
             renderPartyAndSelf();
             renderArena();
           }
@@ -2630,7 +2685,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           if (partner && dist(me, state.players[partner]) <= 0.13) {
             state.passedThisStage.add(state.playerRole);
             performPoisonSwap(state.playerRole, partner, state.stageIdx);
-            addLog("已與 " + partner + " 完成接觸傳毒（傳出者保留舊毒剩餘時間至自然消失）！", "ok");
+            if (!state._swapBlocked) addLog("已與 " + partner + " 完成接觸傳毒（傳出者保留舊毒剩餘時間至自然消失）！", "ok");
             renderPartyAndSelf();
             renderArena();
           }
@@ -2862,6 +2917,23 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       players: state.players,
     }),
     startChallenge: () => beginChallenge(),
+    // v5-polish 邊界測試用鉤子（僅改狀態／推進毒時鐘，不揭露答案）
+    testHooks: {
+      setPoison: (role, color, timer, expiring = false) => {
+        const p = state.players[role];
+        p.poison = color || null;
+        p.poisonTimer = timer || 0;
+        p.poisonExpiring = Boolean(color && expiring);
+        renderAll();
+      },
+      setPos: (role, x, y) => {
+        const p = state.players[role];
+        p.x = p.tx = x; p.y = p.ty = y;
+      },
+      advancePoison: (sec) => { advancePoison(sec); renderAll(); },
+      resetSwapMarks: () => { state.swappedPairs = new Set(); state.passedThisStage = new Set(); },
+      getLogs: () => state.logs.map(l => ({ text: l.text, kind: l.kind })),
+    },
   };
 
   drawStaticFloor();

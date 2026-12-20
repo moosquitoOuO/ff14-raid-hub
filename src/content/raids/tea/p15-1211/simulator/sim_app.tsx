@@ -245,7 +245,7 @@ const CUES: Record<number, { at: number; text: string }[]> = {
   3: [...COMMON_START, { at: det(2), text: "跟著大家順時針追爆炸，數地板內側的線" }, { at: det(4), text: "3號：第4次爆炸後到「第3條線」的外側（前），面向外側" }, { at: hitT(3) - 1.6, text: "按 Q 防擊退" }, { at: hitT(3) + 0.1, text: "按 E 疾跑，從內周追上大家" }, { at: det(10), text: "第10次（中央）爆炸後到中央集合" }],
   4: [...COMMON_START, { at: det(2), text: "跟著大家順時針追爆炸，數地板內側的線" }, { at: det(4), text: "4號：第4次爆炸後在「第3條線」手前的內側（後），面向追擊者" }, { at: hitT(4) - 1.6, text: "按 Q 防擊退" }, { at: hitT(4) + 0.1, text: "按 E 疾跑，從內周追上大家" }, { at: det(10), text: "第10次（中央）爆炸後到中央集合" }],
   5: [...COMMON_START, { at: det(2), text: "跟著大家順時針追爆炸，數地板內側的線" }, WAIT3, { at: det(6), text: "5號：第6次爆炸後到「第4條線」的外側（前），面向外側" }, { at: hitT(5) - 1.6, text: "按 Q 防擊退" }, { at: hitT(5) + 0.1, text: "從內周追上大家" }, { at: det(10), text: "第10次（中央）爆炸後到中央集合" }],
-  6: [...COMMON_START, { at: det(2), text: "跟著大家順時針追爆炸，數地板內側的線" }, WAIT3, { at: det(6), text: "6號：在「第4條線」後方（內側）的手前停下" }, { at: hitT(5) + 0.3, text: "5號吃完扇形後，跨過第4條線躲第9次爆炸！" }, { at: det(9), text: "面向追擊者，按 Q 防擊退，等突進" }, { at: hitT(6) + 0.1, text: "按 E 疾跑，從內周追上大家" }, { at: det(10), text: "第10次（中央）爆炸後到中央集合" }],
+  6: [...COMMON_START, { at: det(2), text: "跟著大家順時針追爆炸，數地板內側的線" }, WAIT3, { at: det(6), text: "6號：停在「第4條線」手前（逆時針側）、內側後方；5號吃完扇形前不要過線" }, { at: hitT(5) + 0.3, text: "5號吃完扇形後，順時針跨過第4條線躲第9次爆炸！" }, { at: det(9), text: "面向追擊者，按 Q 防擊退，等突進" }, { at: hitT(6) + 0.1, text: "按 E 疾跑，從內周追上大家" }, { at: det(10), text: "第10次（中央）爆炸後到中央集合" }],
   7: [...COMMON_START, { at: det(2), text: "跟著大家順時針追爆炸，數地板內側的線" }, WAIT3, { at: det(7), text: "7號：第7次爆炸後到「第5條線」的外側（前），面向外側" }, { at: hitT(7) - 1.6, text: "按 Q 防擊退" }, { at: hitT(7) + 0.1, text: "先別動！確認追擊者突進8號之後才往中央" }, { at: hitT(8) + 0.2, text: "往中央集合" }],
   8: [...COMMON_START, { at: det(2), text: "跟著大家順時針追爆炸，數地板內側的線" }, WAIT3, { at: det(7), text: "8號：在「第5條線」手前的內側（後），面向追擊者" }, { at: hitT(8) - 1.6, text: "按 Q 防擊退" }, { at: hitT(8) + 0.1, text: "確認突進後往中央集合" }],
 };
@@ -254,6 +254,169 @@ function cueFor(n: number, t: number) {
   for (const k of CUES[n]) if (t >= k.at) c = k.text;
   return c;
 }
+
+// ===== 早八健康步道｜統一風格（只改外觀與版面，不改上方任何機制／判定／畫布繪圖）=====
+const THEME_KEYS = { portal: "ff14-raid-portal-theme", own: "tea-sim-theme" };
+// 讀取順序：網址參數 ?theme= → 整合站儲存值 → 自己的儲存值 → 預設 dark
+(function initTheme() {
+  let t: string | null = null;
+  try { t = new URLSearchParams(location.search).get("theme"); } catch (e) { /* ignore */ }
+  try { t = t || localStorage.getItem(THEME_KEYS.portal) || localStorage.getItem(THEME_KEYS.own); } catch (e) { /* ignore */ }
+  document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+  document.title = "早八健康步道｜絕亞歷山大 P1.5 骰子 1211式 模擬器";
+})();
+
+const STYLE_CSS = `
+:root, html[data-theme="dark"] {
+  --bg:#0f1218; --bg-elevated:#171c26; --bg-card:#1c2330; --bg-soft:#222a3a;
+  --line:rgba(212,168,83,.22); --line-strong:rgba(230,194,120,.45);
+  --text:#f3ead6; --text-muted:#b7ad97; --text-faint:#8d8473;
+  --brass:#d4a853; --brass-bright:#e6c278; --brass-deep:#9a7428;
+  --danger:#e07a6a; --ok:#7dcea0; --shadow:0 18px 50px rgba(0,0,0,.38);
+  --header-bg:rgba(15,18,24,.88); --code-bg:#121722;
+  --callout-tip:rgba(212,168,83,.12); --callout-note:rgba(125,176,206,.12); --callout-warning:rgba(224,122,106,.14);
+  --focus:#e6c278;
+  --surface:var(--bg-card); --surface-elevated:var(--bg-elevated); --border:var(--line); --border-strong:var(--line-strong);
+  --accent-gold:var(--brass); --accent-gold-hover:var(--brass-bright);
+  --warn:#e6c278; --on-accent:#1b1408; --arena-bg:#0b0d12; --sel-bg:rgba(212,168,83,.16);
+}
+html[data-theme="light"] {
+  --bg:#f6f0e4; --bg-elevated:#fffaf1; --bg-card:#fffdf8; --bg-soft:#efe4cf;
+  --line:rgba(122,90,28,.18); --line-strong:rgba(154,116,40,.4);
+  --text:#241c12; --text-muted:#5d5344; --text-faint:#7a6f5e;
+  --brass:#9a7428; --brass-bright:#b8892f; --brass-deep:#7a5a1c;
+  --danger:#b42318; --ok:#1f7a4d; --shadow:0 16px 40px rgba(70,50,16,.12);
+  --header-bg:rgba(246,240,228,.9); --code-bg:#f3ead8;
+  --callout-tip:rgba(184,137,47,.12); --callout-note:rgba(47,102,144,.1); --callout-warning:rgba(180,35,24,.1);
+  --focus:#9a7428; --warn:#8a5a00; --on-accent:#1b1408; --arena-bg:#0b0d12; --sel-bg:rgba(184,137,47,.18);
+}
+:root {
+  --font-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","WenQuanYi Micro Hei",sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:20px; --radius-pill:999px;
+}
+* { box-sizing:border-box; }
+html, body { height:100%; margin:0; background:var(--bg); }
+body { color:var(--text); font-family:var(--font-sans); line-height:1.5; font-size:15px; overflow:hidden; }
+.mono, .timer, kbd { font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
+kbd { font-size:.82em; padding:1px 6px; border-radius:6px; border:1px solid var(--line-strong); background:var(--code-bg); color:var(--text); margin:0 1px; }
+.sim-root { height:100vh; height:100dvh; display:flex; flex-direction:column; background:var(--bg); color:var(--text); }
+.sim-topbar { flex:0 0 auto; display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; padding:8px 14px; background:var(--header-bg); border-bottom:1px solid var(--line); }
+.sim-badge { border-radius:999px; padding:2px 10px; font-size:.75rem; font-weight:750; color:var(--brass-bright); background:rgba(212,168,83,.12); border:1px solid var(--line); white-space:nowrap; }
+.sim-title { font-weight:800; font-size:1rem; white-space:nowrap; }
+.sim-sub { font-size:.74rem; color:var(--text-faint); white-space:nowrap; }
+.sim-spacer { margin-left:auto; }
+@media (max-width:1520px) { .sim-sub { display:none; } }
+@media (max-width:1400px) {
+  .sim-topbar { gap:6px 10px; padding:8px 10px; }
+  .segmented button { padding:6px 10px; }
+  .btn { padding:6px 12px; }
+}
+.grp { display:inline-flex; align-items:center; gap:6px; }
+.grp-label { font-size:.78rem; color:var(--text-muted); white-space:nowrap; }
+.pills { display:inline-flex; gap:5px; flex-wrap:nowrap; }
+.pill { border-radius:999px; border:1px solid var(--line); background:var(--bg-elevated); color:var(--text); width:30px; height:30px; padding:0; font-weight:750; font-size:.86rem; cursor:pointer; font-family:var(--font-mono); }
+.pill:hover { border-color:var(--line-strong); color:var(--brass-bright); }
+.pill[aria-pressed="true"] { background:var(--sel-bg); border-color:var(--line-strong); color:var(--brass-bright); }
+.segmented { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--bg-elevated); }
+.segmented button { border:0; background:transparent; color:var(--text-muted); padding:6px 12px; cursor:pointer; font-weight:700; font-size:.84rem; font-family:inherit; white-space:nowrap; }
+.segmented button[aria-pressed="true"] { background:var(--sel-bg); color:var(--brass-bright); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:999px; border:1px solid var(--line); background:var(--bg-elevated); color:var(--text); padding:6px 14px; font-size:.86rem; font-weight:650; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.btn:focus-visible, .pill:focus-visible, .segmented button:focus-visible, select:focus-visible, summary:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+.btn-primary { background:linear-gradient(180deg,var(--brass-bright),var(--brass)); color:var(--on-accent); border-color:transparent; }
+.btn-primary:hover { filter:brightness(1.05); }
+.btn-secondary { background:var(--bg-soft); border-color:var(--line-strong); }
+.btn-secondary:hover, .btn-secondary[aria-pressed="true"] { color:var(--brass-bright); background:var(--sel-bg); }
+.btn-ghost { background:transparent; color:var(--text-muted); }
+.btn-ghost:hover, .btn-ghost[aria-pressed="true"] { border-color:var(--line-strong); color:var(--brass-bright); }
+.btn-ghost[aria-pressed="true"] { background:var(--sel-bg); }
+select.sel { border-radius:999px; border:1px solid var(--line-strong); background:var(--bg-soft); color:var(--text); padding:5px 10px; font-size:.82rem; font-family:inherit; cursor:pointer; max-width:270px; }
+.sim-main { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(300px,26vw,360px); gap:12px; padding:10px 12px 12px; }
+.arena-col { min-height:0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.arena-info { width:100%; display:flex; justify-content:space-between; gap:8px; font-size:.84rem; color:var(--text-muted); flex-wrap:wrap; }
+.arena-info .gold { color:var(--brass-bright); }
+.arena-stage { flex:1 1 auto; min-height:0; width:100%; container-type:size; display:flex; align-items:center; justify-content:center; }
+.arena-box { position:relative; width:min(100cqw,100cqh,720px); height:min(100cqw,100cqh,720px); }
+.arena-box canvas { width:100%; height:100%; display:block; border-radius:12px; background:var(--arena-bg); border:1px solid var(--line); touch-action:none; outline:none; }
+.ready-overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; padding:16px; border-radius:12px; background:rgba(9,8,14,.66); color:#f3ead6; }
+.ready-overlay .ttl { font-size:22px; font-weight:800; }
+.ready-overlay .keys { font-size:.82rem; line-height:2; color:#f3ead6; max-width:440px; }
+.ready-overlay kbd { background:rgba(255,255,255,.08); border-color:rgba(230,194,120,.45); color:#f3ead6; }
+.control-dock { flex:0 0 auto; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; }
+.keyhelp { font-size:.78rem; color:var(--text-muted); }
+.side-dock { min-height:0; display:flex; flex-direction:column; gap:8px; overflow:auto; padding-right:2px; }
+.card { background:linear-gradient(180deg,var(--bg-card),var(--bg-elevated)); border:1px solid var(--line); border-radius:16px; padding:10px 12px; flex:0 0 auto; }
+.card h3 { margin:0 0 6px; font-size:.8rem; color:var(--brass-bright); letter-spacing:.04em; }
+details.card > summary { cursor:pointer; font-size:.82rem; font-weight:700; color:var(--brass-bright); letter-spacing:.04em; list-style-position:inside; }
+details.card[open] > summary { margin-bottom:6px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { border-radius:999px; padding:2px 9px; font-size:.78rem; background:var(--bg-soft); border:1px solid var(--line); }
+.chip.ok { color:var(--ok); } .chip.warn { color:var(--warn); } .chip.danger { color:var(--danger); }
+.cue { font-size:1rem; line-height:1.5; }
+.cue.muted { color:var(--text-muted); font-size:.9rem; }
+.result { border-radius:16px; padding:12px 14px; border:1px solid var(--line); flex:0 0 auto; }
+.result.pass { background:rgba(125,206,160,.14); border-color:var(--ok); }
+.result.fail { background:var(--callout-warning); border-color:var(--danger); }
+.result .rt { font-size:1.15rem; font-weight:800; }
+.result.pass .rt { color:var(--ok); } .result.fail .rt { color:var(--danger); }
+.result .rt-sub { font-size:.84rem; font-weight:650; color:var(--text-muted); }
+.sum-meta { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:.78rem; color:var(--text-muted); margin-top:3px; }
+.chk { list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:3px; }
+.chk li { display:grid; grid-template-columns:16px auto 1fr; gap:6px; align-items:baseline; font-size:.8rem; padding:0; }
+.chk .ic { font-weight:800; text-align:center; }
+.chk .dt { text-align:right; color:var(--text-muted); font-size:.76rem; }
+.chk li.ok .ic { color:var(--ok); } .chk li.bad .ic, .chk li.bad .dt { color:var(--danger); } .chk li.na .ic { color:var(--text-faint); }
+.result .why { margin-top:8px; font-size:.82rem; }
+.result .why ul { margin:3px 0 0; }
+.result ul { margin:6px 0 0; padding-left:18px; font-size:.86rem; }
+.result .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.small { font-size:.82rem; line-height:1.6; }
+.small ul { margin:4px 0 0 16px; padding:0; }
+.logline { font-size:.8rem; }
+.logline.bad { color:var(--danger); }
+.logbox { max-height:180px; overflow:auto; }
+@media (max-width:980px) {
+  body { overflow:auto; }
+  .sim-root { height:auto; min-height:100dvh; }
+  .sim-main { grid-template-columns:1fr; }
+  .arena-stage { flex:0 0 auto; aspect-ratio:1/1; width:min(100%,720px); }
+}
+`;
+
+// ===== 結束總結（只讀取 G 的結果，不改任何判定）=====
+type Chk = { ok: boolean | null; label: string; detail: string };
+type Summary = { n: number; pattern: number; mode: string; t: number; passed: boolean; count: number; checks: Chk[]; reasons: string[] };
+function summarize(g: G, me: Actor, mode: string): Summary {
+  const n = me.n, odd = n % 2 === 1;
+  const failedStrict = g.result.startsWith("失敗");
+  const reasons = failedStrict ? [g.result.replace(/^失敗\s*—\s*/, "")] : me.mistakes.slice();
+  const mine = g.log.filter((l) => l.text.startsWith(n + "號"));
+  const lc = g.lcs[Math.ceil(n / 2) - 1];
+  const done = odd ? lc.doneC : lc.doneD;
+  const died = reasons.some((r) => r.includes("死亡"));
+  const kb = mine.filter((l) => l.text.includes("也沒開防擊退，被擊退")).length;
+  const auto = mode.startsWith("示範");
+  const arm = g.log.find((l) => l.text.startsWith("你開啟了防擊退"));
+  const spr = g.log.find((l) => l.text.startsWith("你開啟了疾跑"));
+  const hitIdx = reasons.map((r) => /被第(\d+)次爆炸擊中/.exec(r)).filter(Boolean).map((m) => Number((m as RegExpExecArray)[1]));
+  const kindOf = (center: boolean) => g.booms.filter((b) => (b.centers.length === 1) === center);
+  const boomChk = (center: boolean, label: string): Chk => {
+    const all = kindOf(center), fin = all.filter((b) => b.done).length;
+    const hit = all.filter((b) => hitIdx.includes(b.idx)).length;
+    return { ok: hit > 0 ? false : fin === all.length ? true : null, label, detail: (fin - hit) + " / " + all.length + (hit > 0 ? "（被擊中 " + hit + " 次）" : fin < all.length ? "（未跑完）" : "") };
+  };
+  const checks: Chk[] = [
+    { ok: died ? false : done ? true : null, label: "專屬判定：" + (odd ? "追擊者扇形斬" : "追擊者突進"), detail: died ? "帶傷再被擊中（死亡）" : done ? "已承受（" + (odd ? lc.cleave : lc.dash).toFixed(1) + " 秒）" : "尚未到達" },
+    { ok: auto ? null : arm ? true : odd ? false : null, label: "防擊退（Q）", detail: auto ? "示範模式自動處理" : arm ? "已開啟（" + arm.t.toFixed(1) + " 秒）" : odd ? "未開啟（奇數必開）" : "未開啟（偶數面向追擊者可不開）" },
+    { ok: kb > 0 ? false : done ? true : null, label: "被擊退", detail: kb > 0 ? kb + " 次" : done ? "沒有" : "—" },
+    { ok: auto ? null : spr ? true : n <= 6 ? false : null, label: "疾跑（E）", detail: auto ? "示範模式自動處理" : spr ? "已開啟（" + spr.t.toFixed(1) + " 秒）" : n <= 6 ? "未使用（需用來追上大家）" : "未使用（7・8號不需要）" },
+    boomChk(false, "外圈爆炸閃避（8 次）"),
+    boomChk(true, "中央爆炸閃避（2 次）"),
+  ];
+  return { n, pattern: g.pattern, mode, t: g.t, passed: g.result.startsWith("成功"), count: reasons.length, checks, reasons };
+}
+
+const PATTERN_NAMES = ["隨機", "模式1：西北＋東南（起點西北）", "模式2：北＋南（起點北）", "模式3：東北＋西南（起點東北）", "模式4：西＋東（起點東／右）"];
 
 // ===== 介面 =====
 export default function App() {
@@ -264,12 +427,13 @@ export default function App() {
   const [running, setRunning] = useState<boolean>(false);
   const [demo, setDemo] = useState<boolean>(false);
   const [guide, setGuide] = useState<boolean>(true);
-  const [lenient, setLenient] = useState<boolean>(false);
-  const [faceMouse, setFaceMouse] = useState<boolean>(false);
-  const [hud, setHud] = useState<{ t: number; result: string; cue: string; log: LogItem[]; vuln: boolean; arm: number; sprint: number; next: string; cc: string; mistakes: number }>({ t: 0, result: "", cue: CUES[1][0].text, log: [], vuln: false, arm: 0, sprint: 0, next: "", cc: "", mistakes: 0 });
+  const [lenient, setLenient] = useState<boolean>(true);
+  const [faceMouse, setFaceMouse] = useState<boolean>(true);
+  const [theme, setTheme] = useState<string>(() => document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  const [hud, setHud] = useState<{ t: number; result: string; cue: string; log: LogItem[]; vuln: boolean; arm: number; sprint: number; next: string; cc: string; mistakes: number; sum: Summary | null }>({ t: 0, result: "", cue: CUES[1][0].text, log: [], vuln: false, arm: 0, sprint: 0, next: "", cc: "", mistakes: 0, sum: null });
   const [, force] = useState(0);
 
-  const gRef = useRef<G>(makeGame(2, 1, false));
+  const gRef = useRef<G>(makeGame(2, 1, true));
   const shownRef = useRef<number>(2);
   const keys = useRef<Record<string, boolean>>({});
   const mouse = useRef<{ x: number; y: number; inside: boolean }>({ x: 0, y: 0, inside: false });
@@ -285,6 +449,23 @@ export default function App() {
   };
 
   useEffect(() => { reset(); }, []);
+
+  // 主題：整合站（同網域 iframe）切換時同步
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === THEME_KEYS.portal && e.newValue) {
+        const t = e.newValue === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = t; setTheme(t);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+  const toggleTheme = () => {
+    const n = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = n; setTheme(n);
+    try { localStorage.setItem(THEME_KEYS.own, n); } catch (e) { /* ignore */ }
+  };
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -346,7 +527,8 @@ export default function App() {
         let cc = "";
         if (nl) cc = !nl.doneC ? "下一擊：扇形斬 → " + nl.odd + "號（" + Math.max(0, nl.cleave - g.t).toFixed(1) + " 秒）" : "下一擊：突進 → " + nl.even + "號（" + Math.max(0, nl.dash - g.t).toFixed(1) + " 秒）";
         setHud({ t: g.t, result: g.result, cue: cueFor(meA.n, g.t), log: g.log.slice(0, 10), vuln: meA.vulnUntil > g.t, arm: Math.max(0, meA.armUntil - g.t), sprint: Math.max(0, meA.sprintUntil - g.t),
-          next: nb ? "下一次爆炸：第" + nb.idx + "次（" + Math.max(0, nb.det - g.t).toFixed(1) + " 秒）" : "爆炸已全部結束", cc, mistakes: meA.mistakes.length });
+          next: nb ? "下一次爆炸：第" + nb.idx + "次（" + Math.max(0, nb.det - g.t).toFixed(1) + " 秒）" : "爆炸已全部結束", cc, mistakes: meA.mistakes.length,
+          sum: g.over ? summarize(g, meA, c.demo ? "示範（自動走位）" : c.guide ? "練習（有提示）" : "正式挑戰（無提示）") : null });
       }
       raf = requestAnimationFrame(loop);
     };
@@ -354,7 +536,7 @@ export default function App() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const onMove = (e: PointerEvent<HTMLCanvasElement>) => {
+  const onMove = (e: PointerEvent<HTMLElement>) => {
     const cv = canvasRef.current; if (!cv) return;
     const r = cv.getBoundingClientRect();
     const px = ((e.clientX - r.left) / r.width) * cv.width;
@@ -363,86 +545,163 @@ export default function App() {
     mouse.current = { x: (px - cv.width / 2) / R, y: (cv.height / 2 - py) / R, inside: true };
   };
 
-  const btn: CSSProperties = { padding: "6px 12px", borderRadius: 8, border: "1px solid #8a7a5a", background: "#2b2620", color: "#f3ead6", cursor: "pointer", fontSize: 14 };
-  const sel: CSSProperties = { ...btn, padding: "5px 8px" };
-  const box: CSSProperties = { background: "#241f18", border: "1px solid #4a4030", borderRadius: 10, padding: 10 };
+  // ----- 只改呈現：把「練習模式（失誤不結束）」與「顯示建議站位與路線」合成一個分段切換 -----
+  const practice = guide;
+  const setMode = (p: boolean) => {
+    if (p === guide && p === lenient) return;
+    setGuide(p); setLenient(p); reset(undefined, undefined, p);
+  };
+  const toggleRun = () => { if (gRef.current.over) reset(); setRunning((r) => !r); };
+  const blurAfter = (fn: () => void) => (e: { currentTarget: HTMLElement }) => { fn(); e.currentTarget.blur(); };
+
+  const g0 = gRef.current;
+  const isReady = !running && g0.t === 0 && !g0.over;
+  const isPaused = !running && g0.t > 0 && !g0.over;
+  const showCue = practice || demo;
+  const sum = hud.sum;
 
   return (
-    <div style={{ minHeight: "100vh", background: "#17140f", color: "#f1e8d4", fontFamily: "system-ui, 'Noto Sans TC', sans-serif", padding: 16, boxSizing: "border-box" }}>
-      <h1 style={{ margin: "0 0 4px", fontSize: 24 }}>絕亞歷山大・骰子階段（限制解除）1211式 模擬器</h1>
-      <p style={{ margin: "0 0 12px", color: "#cdbf9f", fontSize: 14 }}>依影片〈サイコロフェーズ 1～8番視点 1211式〉的圖解與 1～8 號實戰視角製作。畫面上方＝頭的方向。地板內側的放射線依起點順時針標為第1～5條線。</p>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
-        <canvas ref={canvasRef} width={680} height={680} tabIndex={0} onPointerDown={() => { canvasRef.current?.focus(); }} onPointerMove={onMove} onPointerLeave={() => { mouse.current.inside = false; }}
-          style={{ width: "min(680px, 100%)", aspectRatio: "1 / 1", height: "auto", borderRadius: 12, outline: "none", touchAction: "none", background: "#1d1812" }} />
-        <div style={{ flex: "1 1 300px", minWidth: 280, display: "flex", flexDirection: "column", gap: 10 }}>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-            <label>我的號碼
-              <select style={sel} value={String(me)} onChange={(e: ChangeEvent<HTMLSelectElement>) => { const v = Number(e.target.value); setMe(v); reset(undefined, v); }}>
-                {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <option key={n} value={String(n)}>{n}號{n % 2 ? "（奇數・外側前）" : "（偶數・內側後）"}</option>)}
-              </select>
-            </label>
-            <label>爆炸模式
-              <select style={sel} value={String(pattern)} onChange={(e: ChangeEvent<HTMLSelectElement>) => { const v = Number(e.target.value); setPattern(v); reset(v === 0 ? undefined : v); }}>
-                <option value="0">隨機</option>
-                <option value="1">模式1：西北＋東南（起點西北）</option>
-                <option value="2">模式2：北＋南（起點北）</option>
-                <option value="3">模式3：東北＋西南（起點東北）</option>
-                <option value="4">模式4：西＋東（起點東／右）</option>
-              </select>
-            </label>
-            <label>速度
-              <select style={sel} value={String(speed)} onChange={(e: ChangeEvent<HTMLSelectElement>) => setSpeed(Number(e.target.value))}>
-                <option value="0.35">0.35×</option>
-                <option value="0.5">0.5×</option>
-                <option value="0.75">0.75×</option>
-                <option value="1">1×</option>
-              </select>
-            </label>
-          </div>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <button style={{ ...btn, background: "#6b4f1d" }} onClick={() => { if (gRef.current.over) reset(); setRunning((r) => !r); }}>{running ? "暫停（空白鍵）" : "開始／繼續（空白鍵）"}</button>
-            <button style={btn} onClick={() => reset()}>重置（R）</button>
-          </div>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", fontSize: 14 }}>
-            <label><input type="checkbox" checked={demo} onChange={(e: ChangeEvent<HTMLInputElement>) => setDemo(e.target.checked)} /> 示範模式（自動走位）</label>
-            <label><input type="checkbox" checked={guide} onChange={(e: ChangeEvent<HTMLInputElement>) => setGuide(e.target.checked)} /> 顯示建議站位與路線</label>
-            <label><input type="checkbox" checked={lenient} onChange={(e: ChangeEvent<HTMLInputElement>) => { setLenient(e.target.checked); reset(undefined, undefined, e.target.checked); }} /> 練習模式（失誤不結束）</label>
-            <label><input type="checkbox" checked={faceMouse} onChange={(e: ChangeEvent<HTMLInputElement>) => setFaceMouse(e.target.checked)} /> 面向滑鼠游標</label>
-          </div>
-          <div style={box}>
-            <div style={{ fontSize: 13, color: "#bbaa86" }}>時間 {hud.t.toFixed(1)} 秒　本次模式：{shownRef.current}</div>
-            <div style={{ fontSize: 13, color: "#e3c27a", marginTop: 2 }}>{hud.next}{hud.cc ? "　｜　" + hud.cc : ""}</div>
-            <div style={{ fontSize: 17, marginTop: 6 }}>提示：{hud.cue}</div>
-            <div style={{ fontSize: 14, marginTop: 4 }}>
-              {hud.vuln ? <span style={{ color: "#ff9a6b" }}>魔法受傷中　</span> : null}
-              {hud.arm > 0 ? <span style={{ color: "#8fd3ff" }}>防擊退 {hud.arm.toFixed(1)}s　</span> : null}
-              {hud.sprint > 0 ? <span style={{ color: "#a6f0a0" }}>疾跑 {hud.sprint.toFixed(1)}s　</span> : null}
-              {lenient ? <span>失誤 {hud.mistakes} 次</span> : null}
-            </div>
-            {hud.result ? <div style={{ fontSize: 20, marginTop: 6, color: hud.result.startsWith("成功") ? "#9be38a" : "#ff8f70" }}>{hud.result}</div> : null}
-          </div>
-          <div style={{ ...box, fontSize: 13 }}>
-            <div style={{ color: "#bbaa86", marginBottom: 4 }}>操作</div>
-            <div>WASD／方向鍵：移動（角色會面向移動方向）　J／L：原地轉身　Q：防擊退（6秒）　E：疾跑（10秒）　空白鍵：暫停　R：重置</div>
-            <div style={{ marginTop: 6, color: "#bbaa86" }}>1211式重點（影片）</div>
-            <ul style={{ margin: "4px 0 0 18px", padding: 0, lineHeight: 1.6 }}>
-              <li>爆炸成對出現，每次順時針轉45°，第5、10次在中央。全隊在中央集合，看第1次爆炸，朝北側（正左右時取右邊／東）那一發的位置出發。</li>
-              <li>每次爆炸結束後就跑進剛爆炸的位置（追著爆炸順時針走），數地板內側的線決定站位。</li>
-              <li>奇數站線上外側（前）、面向外側；巡航追擊者出現在背後，扇形斬向外，所以一定要開防擊退。偶數站同一條線手前的內側（後）、面向追擊者，突進會穿過場地中央。</li>
-              <li>1・2號：第1條線。3・4號：第3條線。5・6號：第4條線。7・8號：第5條線。</li>
-              <li>5～8號先在第3條線手前停下，等第6次爆炸後才過線。6號在5號吃完扇形後要跨過第4條線躲第9次爆炸。</li>
-              <li>處理完從內周追上大家；第10次（中央）爆炸後、確認追擊者突進8號後全員到中央。</li>
-            </ul>
-          </div>
-          <div style={{ ...box, fontSize: 13, maxHeight: 200, overflow: "auto" }}>
-            <div style={{ color: "#bbaa86", marginBottom: 4 }}>紀錄</div>
-            {hud.log.length === 0 ? <div>按「開始」後顯示</div> : hud.log.map((l, i) => <div key={i} style={{ color: l.bad ? "#ff9a7a" : "#e8dcc0" }}>{l.t.toFixed(1)}s　{l.text}</div>)}
+    <div className="sim-root">
+      <style>{STYLE_CSS}</style>
+      <header className="sim-topbar">
+        <span className="sim-badge">TEA P1.5</span>
+        <span className="sim-title" title="依影片〈サイコロフェーズ 1～8番視点 1211式〉的圖解與 1～8 號實戰視角製作。畫面上方＝頭的方向。地板內側的放射線依起點順時針標為第1～5條線。">絕亞歷山大・骰子階段 1211式 模擬器</span>
+        <span className="sim-sub">限制解除 ・ 上方＝頭的方向</span>
+        <div className="grp sim-spacer" role="group" aria-label="我的號碼">
+          <span className="grp-label">我的號碼</span>
+          <div className="pills">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+              <button key={n} className="pill" aria-pressed={me === n} title={n + "號" + (n % 2 ? "（奇數・外側前）" : "（偶數・內側後）")}
+                onClick={blurAfter(() => { if (n === me) return; setMe(n); reset(undefined, n); })}>{n}</button>
+            ))}
           </div>
         </div>
-      </div>
+        <div className="segmented" role="group" aria-label="模式">
+          <button aria-pressed={practice} title="顯示建議站位與路線；失誤不結束（會累計失誤次數）" onClick={blurAfter(() => setMode(true))}>練習（有提示）</button>
+          <button aria-pressed={!practice} title="隱藏提示與建議路線；任何失誤立即失敗" onClick={blurAfter(() => setMode(false))}>正式挑戰（無提示）</button>
+        </div>
+        <button className="btn btn-secondary" aria-pressed={demo} title="示範模式（自動走位）" onClick={blurAfter(() => setDemo(!demo))}>▶ 示範</button>
+        <button className="btn btn-ghost" aria-label="切換深淺色" title={"目前：" + (theme === "light" ? "淺色" : "深色")} onClick={blurAfter(toggleTheme)}>◐ 主題</button>
+        <button className="btn btn-secondary" onClick={blurAfter(() => reset())}>重新開始 (R)</button>
+      </header>
+
+      <main className="sim-main">
+        <section className="arena-col">
+          <div className="arena-info">
+            <span className="mono">時間 {hud.t.toFixed(1)} 秒　<span className="gold">本次模式：{shownRef.current}</span></span>
+            <span className="mono">{hud.next}{hud.cc ? "　｜　" + hud.cc : ""}</span>
+          </div>
+          <div className="arena-stage">
+            <div className="arena-box" onPointerMove={onMove} onPointerLeave={() => { mouse.current.inside = false; }}>
+              <canvas ref={canvasRef} width={680} height={680} tabIndex={0} onPointerDown={() => { canvasRef.current?.focus(); }} />
+              {isReady ? (
+                <div className="ready-overlay">
+                  <div className="ttl">準備就緒</div>
+                  <div>你是 <b>{me} 號</b> ・ {practice ? "練習（有提示）" : "正式挑戰（無提示）"}{demo ? " ・ 示範中" : ""}</div>
+                  <div className="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／方向鍵 移動 ・ <b>滑鼠＝轉向</b>（可關）／<kbd>J</kbd><kbd>L</kbd> 轉身 ・ <kbd>Q</kbd> 防擊退 ・ <kbd>E</kbd> 疾跑 ・ <kbd>Space</kbd> 暫停 ・ <kbd>R</kbd> 重新開始</div>
+                  <button className="btn btn-primary" onClick={blurAfter(toggleRun)}>▶ 開始</button>
+                </div>
+              ) : null}
+              {isPaused ? (
+                <div className="ready-overlay" style={{ background: "rgba(9,8,14,.5)" }}>
+                  <div className="ttl">已暫停</div>
+                  <button className="btn btn-primary" onClick={blurAfter(toggleRun)}>▶ 繼續（Space）</button>
+                </div>
+              ) : null}
+            </div>
+          </div>
+          <div className="control-dock">
+            <button className="btn btn-primary" onClick={blurAfter(toggleRun)}>{running ? "⏸ 暫停（空白鍵）" : "▶ 開始／繼續（空白鍵）"}</button>
+            <select className="sel" aria-label="爆炸模式" value={String(pattern)} onChange={(e: ChangeEvent<HTMLSelectElement>) => { const v = Number(e.target.value); setPattern(v); reset(v === 0 ? undefined : v); e.currentTarget.blur(); }}>
+              {PATTERN_NAMES.map((nm, i) => <option key={i} value={String(i)}>{i === 0 ? "爆炸模式：隨機" : nm}</option>)}
+            </select>
+            <select className="sel" aria-label="速度" value={String(speed)} onChange={(e: ChangeEvent<HTMLSelectElement>) => { setSpeed(Number(e.target.value)); e.currentTarget.blur(); }}>
+              <option value="0.35">速度 0.35×</option>
+              <option value="0.5">速度 0.5×</option>
+              <option value="0.75">速度 0.75×</option>
+              <option value="1">速度 1.0×</option>
+            </select>
+            <button className="btn btn-ghost" aria-pressed={faceMouse} title="開：角色一直面向滑鼠游標（移動中也會轉向）；關：只用 J／L 轉身" onClick={blurAfter(() => setFaceMouse(!faceMouse))}>🖱 滑鼠轉向：{faceMouse ? "開" : "關"}</button>
+          </div>
+          <div className="keyhelp"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動 ・ 滑鼠轉向／<kbd>J</kbd><kbd>L</kbd> 轉身 ・ <kbd>Q</kbd> 防擊退 ・ <kbd>E</kbd> 疾跑 ・ <kbd>Space</kbd> 暫停 ・ <kbd>R</kbd> 重新開始</div>
+        </section>
+
+        <aside className="side-dock">
+          <div className="card">
+            <h3>你的狀態</h3>
+            <div className="chips">
+              <span className="chip">{me} 號</span>
+              <span className="chip">{me % 2 ? "奇數・外側前" : "偶數・內側後"}</span>
+              <span className="chip">{practice ? "練習（有提示）" : "正式挑戰"}</span>
+              {demo ? <span className="chip warn">示範中</span> : null}
+              {hud.vuln ? <span className="chip warn">魔法受傷中</span> : null}
+              {hud.arm > 0 ? <span className="chip ok">防擊退 {hud.arm.toFixed(1)}s</span> : null}
+              {hud.sprint > 0 ? <span className="chip ok">疾跑 {hud.sprint.toFixed(1)}s</span> : null}
+              {lenient ? <span className={"chip" + (hud.mistakes ? " danger" : "")}>失誤 {hud.mistakes} 次</span> : null}
+            </div>
+          </div>
+          {sum ? null : <div className="card">
+            <h3>{showCue ? "即時提示" : "即時提示（正式挑戰已隱藏）"}</h3>
+            {showCue ? <div className="cue">{hud.cue}</div> : <div className="cue muted">無提示模式：請憑記憶與判斷走位。需要提示時切換到「練習（有提示）」。</div>}
+          </div>}
+          {sum ? (
+            <div className={"result " + (sum.passed ? "pass" : "fail")} role="status">
+              <div className="rt">{sum.passed ? "✓ 通過" : "✗ 失敗"}<span className="rt-sub">　{sum.n} 號 ・ {sum.mode}</span></div>
+              <div className="sum-meta mono">
+                <span>爆炸模式 {sum.pattern}</span><span>用時 {sum.t.toFixed(1)} 秒</span><span>失誤 {sum.count} 次</span>
+              </div>
+              <ul className="chk">
+                {sum.checks.map((c, i) => (
+                  <li key={i} className={c.ok === true ? "ok" : c.ok === false ? "bad" : "na"}>
+                    <span className="ic">{c.ok === true ? "✓" : c.ok === false ? "✗" : "–"}</span>
+                    <span className="lb">{c.label}</span><span className="dt mono">{c.detail}</span>
+                  </li>
+                ))}
+              </ul>
+              {sum.reasons.length > 0 ? <div className="why"><b>失誤原因</b><ul>{sum.reasons.map((w, i) => <li key={i}>{w}</li>)}</ul></div> : null}
+              <div className="actions">
+                <button className="btn btn-primary" onClick={blurAfter(() => reset())}>再練一次 (R)</button>
+              </div>
+            </div>
+          ) : null}
+          <details className="card">
+            <summary>判定紀錄</summary>
+            <div className="logbox">
+              {hud.log.length === 0 ? <div className="logline">按「開始」後顯示</div> : hud.log.map((l, i) => <div key={i} className={"logline mono" + (l.bad ? " bad" : "")}>{l.t.toFixed(1)}s　{l.text}</div>)}
+            </div>
+          </details>
+          <details className="card">
+            <summary>操作說明</summary>
+            <div className="small">
+              <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／方向鍵：移動（角色會面向移動方向）</div>
+              <div><b>滑鼠轉向</b>（預設開）：角色面向滑鼠游標，移動中也會轉向；按畫面下方「滑鼠轉向」可關閉</div>
+              <div><kbd>J</kbd>／<kbd>L</kbd>：原地轉身（開啟滑鼠轉向時以滑鼠優先，游標在畫布內會覆蓋 <kbd>J</kbd>／<kbd>L</kbd>；移出畫布或關閉滑鼠轉向即可用鍵盤轉身）</div>
+              <div><kbd>Q</kbd>：防擊退（6秒） ・ <kbd>E</kbd>：疾跑（10秒）</div>
+              <div><kbd>Space</kbd>：暫停 ・ <kbd>R</kbd>：重新開始 ・ 示範模式中滑鼠轉向不生效</div>
+            </div>
+          </details>
+          {showCue ? (
+            <details className="card">
+              <summary>1211式重點（影片）</summary>
+              <div className="small">
+                <ul>
+                  <li>爆炸成對出現，每次順時針轉45°，第5、10次在中央。全隊在中央集合，看第1次爆炸，朝北側（正左右時取右邊／東）那一發的位置出發。</li>
+                  <li><b>爆炸共 10 次，不是 8 次：</b>外圈「4 組對角（每組 2 顆）順時針轉 45°」×2 輪＝8 次外圈爆炸（剛好對應外周 8 個方位，每輪走完一整圈），再加上第 5、10 次的中央爆炸。</li>
+                  <li>每次爆炸結束後就跑進剛爆炸的位置（追著爆炸順時針走），數地板內側的線決定站位。</li>
+                  <li>奇數站線上外側（前）、面向外側；巡航追擊者出現在背後，扇形斬向外，所以一定要開防擊退。偶數站同一條線手前的內側（後）、面向追擊者，突進會穿過場地中央。</li>
+                  <li>1・2號：第1條線。3・4號：第3條線。5・6號：第4條線。7・8號：第5條線。</li>
+                  <li>5～8號先在第3條線手前停下，等第6次爆炸後才過線。6號停在第4條線手前（內側後方、逆時針側），等5號吃完扇形後再順時針跨過第4條線，躲第9次爆炸。</li>
+                  <li>處理完從內周追上大家；第10次（中央）爆炸後、確認追擊者突進8號後全員到中央。</li>
+                </ul>
+              </div>
+            </details>
+          ) : null}
+        </aside>
+      </main>
     </div>
   );
 }
+
 
 const SCALE = 0.41;
 
@@ -455,6 +714,8 @@ function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number) {
   const Y = (y: number) => cy - y * R;
   const circ = (r: number) => { ctx.beginPath(); ctx.arc(cx, cy, r * R, 0, Math.PI * 2); };
   const ang = (deg: number) => (deg - 90) * D; // 0°=北，順時針
+  // 文字描邊（只用於提升可讀性，不影響任何幾何／判定）
+  const halo = (txt: string, x: number, y: number, w: number) => { ctx.save(); ctx.lineJoin = "round"; ctx.lineWidth = w; ctx.strokeStyle = "rgba(10,6,2,0.9)"; ctx.strokeText(txt, x, y); ctx.restore(); };
   ctx.fillStyle = "#1d1812"; ctx.fillRect(0, 0, W, H);
 
   // --- 地板（依絕亞歷山大實際場地結構）---
@@ -494,9 +755,9 @@ function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number) {
     ctx.strokeStyle = k >= 1 && k <= 5 ? "rgba(255,248,225,0.95)" : "rgba(255,248,225,0.55)"; ctx.lineWidth = k >= 1 && k <= 5 ? 2.5 : 1.5;
     ctx.beginPath(); ctx.moveTo(X(p0.x), Y(p0.y)); ctx.lineTo(X(p1.x), Y(p1.y)); ctx.stroke();
     const lp = P(a + 7, 0.37);
-    ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "bold 18px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     const label = k === 0 ? "起點" : k <= 5 ? "第" + k + "條" : "";
-    if (label) { ctx.lineWidth = 3; ctx.strokeStyle = "rgba(0,0,0,0.75)"; ctx.strokeText(label, X(lp.x), Y(lp.y)); ctx.fillStyle = k === 0 ? "#ffe08a" : "#fff6dc"; ctx.fillText(label, X(lp.x), Y(lp.y)); }
+    if (label) { halo(label, X(lp.x), Y(lp.y), 5); ctx.fillStyle = k === 0 ? "#ffe08a" : "#fff6dc"; ctx.fillText(label, X(lp.x), Y(lp.y)); }
   }
   circ(0.11); ctx.fillStyle = "#5b4a33"; ctx.fill(); ctx.strokeStyle = "rgba(20,12,6,0.85)"; ctx.lineWidth = 3; ctx.stroke();
   circ(0.065); ctx.strokeStyle = "rgba(185,155,105,0.6)"; ctx.lineWidth = 1.5; ctx.stroke();
@@ -532,8 +793,8 @@ function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number) {
     }
     if (t >= b.det + FLASH) {
       const c = b.centers[0];
-      ctx.font = "bold 13px sans-serif"; ctx.fillStyle = "rgba(255,240,200,0.95)";
-      ctx.fillText("已爆炸・可進入", X(c.x), Y(c.y) + 24);
+      ctx.font = "bold 17px sans-serif"; ctx.fillStyle = "rgba(255,240,200,0.95)";
+      halo("已爆炸・可進入", X(c.x), Y(c.y) + 26, 4.5); ctx.fillText("已爆炸・可進入", X(c.x), Y(c.y) + 26);
     }
   }
 
@@ -561,7 +822,7 @@ function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number) {
       ccp = { x: l.dashFrom.x + l.dashDir.x * 2.2 * u, y: l.dashFrom.y + l.dashDir.y * 2.2 * u };
     }
     ctx.beginPath(); ctx.arc(X(ccp.x), Y(ccp.y), 0.05 * R, 0, Math.PI * 2); ctx.fillStyle = "#d9d2ff"; ctx.fill(); ctx.strokeStyle = "#4b3fa8"; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = "#231c52"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("追擊", X(ccp.x), Y(ccp.y));
+    ctx.fillStyle = "#231c52"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("追擊", X(ccp.x), Y(ccp.y));
   }
   ctx.restore();
 
@@ -577,7 +838,7 @@ function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number) {
     if (nx && nx.pts.length) {
       const q = nx.pts[nx.pts.length - 1];
       ctx.beginPath(); ctx.arc(X(q.x), Y(q.y), 0.04 * R, 0, Math.PI * 2); ctx.strokeStyle = "rgba(110,225,255,0.45)"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = "rgba(110,225,255,0.8)"; ctx.font = "11px sans-serif"; ctx.textAlign = "center"; ctx.fillText("下一個點", X(q.x), Y(q.y) - 16);
+      ctx.fillStyle = "rgba(140,235,255,0.95)"; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center"; halo("下一個點", X(q.x), Y(q.y) - 18, 4); ctx.fillText("下一個點", X(q.x), Y(q.y) - 18);
     }
     ctx.beginPath(); ctx.arc(X(gh.x), Y(gh.y), 0.05 * R, 0, Math.PI * 2);
     ctx.strokeStyle = "#6fe0ff"; ctx.lineWidth = 3; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
@@ -600,10 +861,10 @@ function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number) {
   if (meA && meA.armUntil > g.t && !meA.dead) { ctx.beginPath(); ctx.arc(X(meA.x), Y(meA.y), 0.055 * R, 0, Math.PI * 2); ctx.strokeStyle = "rgba(143,211,255,0.8)"; ctx.lineWidth = 2; ctx.stroke(); }
 
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  if (g.t < D1 - TELE) { ctx.fillStyle = "#fff"; ctx.font = "bold 20px sans-serif"; ctx.fillText("骰子號碼分配完畢，全員中央集合", cx, 22); }
-  else if (g.t < D1) { ctx.fillStyle = "#ffe08a"; ctx.font = "bold 20px sans-serif"; ctx.fillText("看第1次爆炸：北側（正左右取右邊）＝起點", cx, 22); }
+  if (g.t < D1 - TELE) { ctx.fillStyle = "#fff"; ctx.font = "bold 22px sans-serif"; halo("骰子號碼分配完畢，全員中央集合", cx, 24, 5); ctx.fillText("骰子號碼分配完畢，全員中央集合", cx, 24); }
+  else if (g.t < D1) { ctx.fillStyle = "#ffe08a"; ctx.font = "bold 22px sans-serif"; halo("看第1次爆炸：北側（正左右取右邊）＝起點", cx, 24, 5); ctx.fillText("看第1次爆炸：北側（正左右取右邊）＝起點", cx, 24); }
   if (g.over) {
     ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0, H - 56, W, 56);
-    ctx.fillStyle = g.result.startsWith("成功") ? "#9be38a" : "#ff9a7a"; ctx.font = "bold 22px sans-serif"; ctx.fillText(g.result, cx, H - 28);
+    ctx.fillStyle = g.result.startsWith("成功") ? "#9be38a" : "#ff9a7a"; ctx.font = "bold 24px sans-serif"; halo(g.result, cx, H - 28, 5); ctx.fillText(g.result, cx, H - 28);
   }
 }
