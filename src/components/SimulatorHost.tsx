@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import type { PhaseDefinition, RaidDefinition } from "../data/raids";
+import { livePhases, type PhaseDefinition, type RaidDefinition } from "../data/raids";
 import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 
 type SimulatorHostProps = {
@@ -14,7 +14,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   const shellRef = useRef<HTMLDivElement>(null);
   const [focused, setFocused] = useState(false);
   const navigate = useNavigate();
-  const liveSimPhases = raid.phases.filter((item) => item.simulator);
+  const liveSimPhases = livePhases(raid).filter((item) => item.simulator);
   const simulatorSrc = phase.simulator?.src ?? "";
   const themeForSrcRef = useRef(theme);
   themeForSrcRef.current = theme;
@@ -63,8 +63,11 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
           <Link className="ghost-btn" to={`/raid/${raid.id}`}>
             返回階段總覽
           </Link>
+          <strong className="sim-phase-title">
+            {phase.code} {phase.name}
+          </strong>
           <label>
-            階段切換{" "}
+            階段{" "}
             <select
               value={phase.id}
               onChange={(event) => {
@@ -81,10 +84,16 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
         </div>
         <div className="sim-toolbar-group">
           {phase.guide ? (
-            <Link className="solid-btn" to={`/raid/${raid.id}/${phase.id}/guide`}>
-              切換回圖文攻略
-            </Link>
+            <div className="tab-row">
+              <Link to={`/raid/${raid.id}/${phase.id}/guide`}>攻略</Link>
+              <Link className="active" to={`/raid/${raid.id}/${phase.id}/sim`}>
+                模擬器
+              </Link>
+            </div>
           ) : null}
+          <a className="ghost-btn" href={iframeSrc} target="_blank" rel="noreferrer">
+            新分頁開啟
+          </a>
           <button type="button" className="ghost-btn" onClick={toggleFullscreen}>
             全螢幕
           </button>

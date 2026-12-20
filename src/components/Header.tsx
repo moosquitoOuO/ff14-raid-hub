@@ -14,8 +14,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       <Link className="brand-lockup" to="/" aria-label={siteFullTitle}>
         <img className="brand-mark" src={assetUrl("favicon.svg")} alt="" />
         <span className="brand-copy">
-          <span className="brand-group">{siteConfig.raidGroupName}</span>
-          <span className="brand-title">{siteConfig.siteTitle}</span>
+          <span className="brand-title">{siteConfig.raidGroupName}</span>
         </span>
       </Link>
       <div className="header-actions">
