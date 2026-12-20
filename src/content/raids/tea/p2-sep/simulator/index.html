@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>早八健康步道｜絕亞歷山大 P2 sep改 互動式模擬器 v6</title>
+  <title>早八健康步道｜絕亞歷山大 P2 sep改 互動式模擬器 v7</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23d4a853%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%231b1408%22>P2</text></svg>" />
   <script>
     /* 主題：?theme= → 整合站 ff14-raid-portal-theme → 自己的 tea-sim-theme → 預設 dark */
@@ -404,7 +404,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 <body>
   <header class="sim-topbar">
     <div class="bar-row">
-      <span class="sim-badge brand-badge">TEA P2 v6</span>
+      <span class="sim-badge brand-badge">TEA P2 v7</span>
       <h1 class="sim-title">絕亞歷山大 P2 sep改 互動式模擬器</h1>
       <span class="brand-sub">依據 BV1Hd4y1S7yg</span>
       <div class="bar-right">
@@ -2641,25 +2641,30 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     const stagePartner = ([2, 5, 8, 10].includes(s) && !state.passedThisStage.has(state.playerRole))
       ? getCurrentStagePartner(state.playerRole, s)
       : (s === 10 ? getCurrentStagePartner(state.playerRole, 10) : null);
+    let targetTagRole = null;
     const drawOrder = ROLES.filter(x => x !== state.playerRole).concat([state.playerRole]);
     for (const r of drawOrder) {
       const p = state.players[r];
       const isMe = r === state.playerRole;
       const g = svgEl("g", { transform: `translate(${p.x * 100}, ${p.y * 100})`, "data-role": r });
 
-      // v6-gameplay: soft proximity / target-partner highlight ring
+      // v7-final: 目標搭檔高亮（高對比亮金＋青白雙層脈動外圈＋外發光＋「目標」微標；深／淺主題場地皆為深底，對比一致）
       if (r === stagePartner) {
         const dToPartner = dist(meForHl, p);
-        const showPartnerHl = (state.mode === "practice" && state.showHints) || dToPartner <= 0.26;
+        const showPartnerHl = (state.mode === "practice" && state.showHints) || dToPartner <= 0.26 || s === 10;
         if (showPartnerHl) {
-          g.appendChild(svgEl("circle", {
-            r: dToPartner <= PASS_TOUCH_RADIUS ? 15.2 : 14.0,
-            fill: "rgba(212,168,83,0.14)",
-            stroke: dToPartner <= PASS_TOUCH_RADIUS ? "#4ade80" : "#f0cb7a",
-            "stroke-width": dToPartner <= PASS_TOUCH_RADIUS ? 2.2 : 1.6,
-            "stroke-dasharray": dToPartner <= PASS_TOUCH_RADIUS ? "none" : "3 2",
-            opacity: 0.92,
-          }));
+          const near = dToPartner <= PASS_TOUCH_RADIUS;
+          const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 210);
+          const hl = svgEl("g", { "class": "target-hl", "data-target-hl": r, "pointer-events": "none" });
+          // 外發光（半透明厚環，不遮擋角色文字）
+          hl.appendChild(svgEl("circle", { r: 15.5, fill: "rgba(250,204,21,0.22)", stroke: "rgba(250,204,21,0.42)", "stroke-width": 5 + pulse * 3 }));
+          // 外層：青白脈動環
+          hl.appendChild(svgEl("circle", { r: 15.2 + pulse * 2.2, fill: "none", stroke: "#e6fbff", "stroke-width": 1.5, opacity: 0.55 + pulse * 0.45 }));
+          // 內層：高飽和亮金實線環（靠近可接觸時轉為亮綠）
+          hl.appendChild(svgEl("circle", { r: 12.8, fill: "none", stroke: "#0b0d12", "stroke-width": 5.4, opacity: 0.85 }));
+          hl.appendChild(svgEl("circle", { r: 12.8, fill: "none", stroke: near ? "#4ade80" : "#ffd23f", "stroke-width": 3.2 }));
+          g.appendChild(hl);
+          targetTagRole = r;
         }
       }
 
@@ -2718,6 +2723,26 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       el.layerPlayers.appendChild(g);
     }
 
+    // v7-final: 「目標」微標畫在所有角色之上（外環旁，不與角色名／毒色徽章重疊）
+    if (targetTagRole) {
+      const tp = state.players[targetTagRole];
+      const tg = svgEl("g", { transform: `translate(${tp.x * 100}, ${tp.y * 100})`, "pointer-events": "none", "data-target-tag": targetTagRole });
+      // 階段 11：標籤放在毒色徽章外側（左欄毒者在左、右欄疫苗者在右）；超出場地可視範圍時退回環上緣
+      let tx = 0, ty = -21;
+      if (s === 10) {
+        const nTags = (tp.poison ? 1 : 0) + (tp.vaccine ? 1 : 0) + (tp.water ? 1 : 0) + (tp.lightning ? 1 : 0);
+        const ext = 16 + Math.max(0, nTags - 1) * 5 + 4.5 + 1.5 + 8.5;
+        tx = tp.poison ? -ext : ext;
+        ty = 0;
+        if (Math.abs(tp.x * 100 + tx) + 8.5 > 118) { tx = 0; ty = -21; }
+      }
+      tg.appendChild(svgEl("rect", { x: tx - 8.5, y: ty - 4.2, width: 17, height: 8, rx: 2.4, fill: "#ffd23f", stroke: "#0b0d12", "stroke-width": 0.9 }));
+      const tt = svgEl("text", { x: tx, y: ty + 1.9, "text-anchor": "middle", fill: "#0b0d12", "font-size": 5.6, "font-weight": "900" });
+      tt.textContent = "目標";
+      tg.appendChild(tt);
+      el.layerPlayers.appendChild(tg);
+    }
+
     // 4. Player target crosshair
     const me = state.players[state.playerRole];
     if (dist(me, { x: me.tx, y: me.ty }) > 0.02) {
@@ -2745,6 +2770,59 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
   // Real-time simulation tick
   let lastTs = performance.now();
+  // v7-final: 示範跑位安全繞行。
+  // 以「禁入圓」(非目標隊友的接觸半徑 + 安全邊際) 建立可視圖，Dijkstra 求最短安全路徑，回傳下一個路點。
+  // 禁入半徑 0.22 > 接觸半徑 0.16 + 1.5x 倍速單幀最大步長 (~0.051)，不會在單幀內穿進異色隊友的接觸範圍。
+  const DEMO_AVOID_R = 0.22;
+  function segPointDist(ax, ay, bx, by, px, py) {
+    const dx = bx - ax, dy = by - ay;
+    const l2 = dx * dx + dy * dy;
+    let t = l2 > 0 ? ((px - ax) * dx + (py - ay) * dy) / l2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(ax + t * dx - px, ay + t * dy - py);
+  }
+  function demoSafeWaypoint(from, goal, discs, R) {
+    const blocked = (a, b, skipInsideStart) => {
+      for (const d of discs) {
+        if (skipInsideStart && Math.hypot(a.x - d.x, a.y - d.y) < R) continue; // 起點已在圈內：允許直接走出
+        if (segPointDist(a.x, a.y, b.x, b.y, d.x, d.y) < R - 1e-4) return true;
+      }
+      return false;
+    };
+    if (!blocked(from, goal, true)) return goal;
+    const nodes = [from, goal];
+    for (const d of discs) {
+      for (let k = 0; k < 20; k++) {
+        const ang = (k / 20) * Math.PI * 2;
+        const pt = { x: d.x + Math.cos(ang) * R * 1.07, y: d.y + Math.sin(ang) * R * 1.07 };
+        if (Math.hypot(pt.x, pt.y) > 0.97) continue;
+        if (discs.some(o => Math.hypot(pt.x - o.x, pt.y - o.y) < R)) continue;
+        nodes.push(pt);
+      }
+    }
+    const n = nodes.length;
+    const distTo = new Array(n).fill(Infinity), prev = new Array(n).fill(-1), done = new Array(n).fill(false);
+    distTo[0] = 0;
+    for (let it = 0; it < n; it++) {
+      let u = -1;
+      for (let i = 0; i < n; i++) if (!done[i] && (u < 0 || distTo[i] < distTo[u])) u = i;
+      if (u < 0 || distTo[u] === Infinity) break;
+      done[u] = true;
+      if (u === 1) break;
+      for (let v = 0; v < n; v++) {
+        if (done[v]) continue;
+        const w = Math.hypot(nodes[u].x - nodes[v].x, nodes[u].y - nodes[v].y);
+        if (distTo[u] + w >= distTo[v]) continue;
+        if (blocked(nodes[u], nodes[v], u === 0)) continue;
+        distTo[v] = distTo[u] + w; prev[v] = u;
+      }
+    }
+    if (prev[1] < 0) return goal;
+    let cur = 1;
+    while (prev[cur] > 0) cur = prev[cur];
+    return nodes[cur];
+  }
+
   function driveDemoPlayer(dt) {
     const s = state.stageIdx;
     const r = state.playerRole;
@@ -2781,8 +2859,15 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       updateStageUI();
     }
 
-    me.tx = goal.x;
-    me.ty = goal.y;
+    // v7-final: 階段 9 帶毒前往搭檔時，繞開所有非目標的被找方（任何接觸都會被判定毒色錯誤／誤傳）
+    let steer = goal;
+    if (s === 8 && !state.pass3Stationary.includes(r) && !state.passedThisStage.has(r)) {
+      const partner9 = state.pass3Partners[r];
+      const discs = state.pass3Stationary.filter(o => o !== r && o !== partner9).map(o => ({ x: state.players[o].x, y: state.players[o].y }));
+      steer = demoSafeWaypoint(me, goal, discs, DEMO_AVOID_R);
+    }
+    me.tx = steer.x;
+    me.ty = steer.y;
 
     // Check if player reached goal & completed stage requirements -> auto-advance after brief view pause
     const atGoal = dist(me, goal) <= 0.04;
@@ -2799,14 +2884,23 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     }
   }
 
+  // v7-final: 動畫迴圈永遠先排下一幀，再執行本幀邏輯；任何 return／例外都不會讓迴圈中斷
+  //（v6 的階段 9 毒色錯誤 triggerFail 後直接 return，沒排下一幀 → 重試後倒數永遠卡死）。
+  let lastTickErr = "";
   function tick(now) {
+    requestAnimationFrame(tick);
+    try { tickBody(now); } catch (err) {
+      const m = String(err && err.stack || err);
+      if (m !== lastTickErr) { lastTickErr = m; console.error("[tick]", m); }
+    }
+  }
+  function tickBody(now) {
     const rawDt = Math.min(0.05, (now - lastTs) / 1000);
     lastTs = now;
 
     if (state.running && !state.ended && !state.waitingStart) {
       if (state.paused) {
         renderAll();
-        requestAnimationFrame(tick);
         return;
       }
 
@@ -2972,8 +3066,6 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
       renderAll();
     }
-
-    requestAnimationFrame(tick);
   }
 
   // Event listeners: Click AND Drag (mouse/touch) movement on arena
@@ -3246,6 +3338,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       advancePoison: (sec) => { advancePoison(sec); renderAll(); },
       resetSwapMarks: () => { state.swappedPairs = new Set(); state.passedThisStage = new Set(); },
       getLogs: () => state.logs.map(l => ({ text: l.text, kind: l.kind })),
+      // v7-final：任何模式直接跳到指定階段（僅供自動測試；走與正式流程相同的 setupStage／快照路徑）
+      jumpToStage: (i) => { hideModal(); buildStateForStage(i); state.waitingStart = false; syncStartOverlay(); renderAll(); },
     },
   };
 
