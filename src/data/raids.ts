@@ -50,8 +50,7 @@ export const raids: RaidDefinition[] = [
     englishName: "The Epic of Alexander",
     category: "ultimate",
     status: "live",
-    summary:
-      "從 P1.5 骰子、P2 sep改到 P4 完美亞歷山大，先把已完成的攻略與模擬器收進同一座鐘樓。",
+    summary: "P1.5 骰子、P2 sep改與 P4 完美亞歷山大的攻略與模擬器。",
     phases: [
       {
         id: "p1",
@@ -59,7 +58,7 @@ export const raids: RaidDefinition[] = [
         code: "P1",
         name: "活水",
         subtitle: "Living Liquid",
-        summary: "開場活水分裂與洗手流程。攻略與模擬器欄位已預留，內容籌備中。",
+        summary: "開場活水分裂與洗手流程。",
         status: "coming-soon",
         guideSlotReady: true,
         simulatorSlotReady: true,
@@ -70,12 +69,11 @@ export const raids: RaidDefinition[] = [
         code: "P1.5",
         name: "骰子階段（1211式）",
         subtitle: "限制解除 / Limit Cut",
-        summary:
-          "限制解除 1～8 號 1211 式互動模擬器（統一風格）已上線。圖文攻略欄位已就緒，之後可直接補上。",
+        summary: "限制解除 1～8 號的 1211 式站位練習。",
         status: "live",
         guideSlotReady: true,
         simulator: {
-          title: "P1.5 骰子階段 1211式模擬器（統一風格）",
+          title: "P1.5 骰子階段 1211式模擬器",
           src: assetUrl("sims/tea/p15-1211/tea-1211-simulator.html"),
           kind: "iframe-html",
         },
@@ -86,16 +84,16 @@ export const raids: RaidDefinition[] = [
         code: "P2",
         name: "雙體（sep改）",
         subtitle: "殘暴正義號＋巡航驅逐者",
-        summary: "完整 13 階段圖文攻略 v3-styled，加上 sep改互動模擬器 v3，可在攻略與練習之間切換。",
+        summary: "13 階段圖文攻略與 sep改互動模擬器。",
         status: "live",
         guide: {
-          title: "P2 sep改完整圖文攻略 v3-styled",
+          title: "P2 sep改完整圖文攻略",
           markdown: p2GuideMarkdown,
           imageBase: assetUrl("guides/tea/p2-sep"),
           diagramCount: 10,
         },
         simulator: {
-          title: "P2 sep改互動式模擬器 v3",
+          title: "P2 sep改互動式模擬器",
           src: assetUrl("sims/tea/p2-sep/index.html"),
           kind: "iframe-html",
         },
@@ -106,7 +104,7 @@ export const raids: RaidDefinition[] = [
         code: "P3",
         name: "時空潛行",
         subtitle: "Prime / Inception / Wormhole",
-        summary: "本體、未來與蟲洞三線並行。攻略與模擬器欄位已預留，內容籌備中。",
+        summary: "本體、未來與蟲洞三線並行。",
         status: "coming-soon",
         guideSlotReady: true,
         simulatorSlotReady: true,
@@ -117,16 +115,16 @@ export const raids: RaidDefinition[] = [
         code: "P4",
         name: "完美亞歷山大",
         subtitle: "Perfect Alexander",
-        summary: "統一風格的完整機制圖文攻略與互動模擬器，涵蓋終審判決、未來觀測、地火與時間牢獄。",
+        summary: "機制圖文攻略與互動模擬器，涵蓋終審判決、未來觀測、地火與時間牢獄。",
         status: "live",
         guide: {
-          title: "P4 完美亞歷山大機制圖文教學攻略（統一風格）",
+          title: "P4 完美亞歷山大機制圖文教學攻略",
           markdown: p4GuideMarkdown,
           imageBase: assetUrl("guides/tea/p4-perfect"),
           diagramCount: 37,
         },
         simulator: {
-          title: "P4 完美亞歷山大互動模擬器（統一風格）",
+          title: "P4 完美亞歷山大互動模擬器",
           src: assetUrl("sims/tea/p4-perfect/ff14-tea-p4-simulator.html"),
           kind: "iframe-html",
         },
@@ -140,7 +138,7 @@ export const raids: RaidDefinition[] = [
     englishName: "Dragonsong's Reprise",
     category: "ultimate",
     status: "coming-soon",
-    summary: "欄位已預留。之後補上各階段攻略與模擬器即可開放。",
+    summary: "絕龍詩戰爭。",
     phases: [],
   },
   {
@@ -150,7 +148,7 @@ export const raids: RaidDefinition[] = [
     englishName: "The Omega Protocol",
     category: "ultimate",
     status: "coming-soon",
-    summary: "欄位已預留。之後補上各階段攻略與模擬器即可開放。",
+    summary: "絕歐米茄驗證戰。",
     phases: [],
   },
   {
@@ -160,19 +158,24 @@ export const raids: RaidDefinition[] = [
     englishName: "Futures Rewritten",
     category: "ultimate",
     status: "coming-soon",
-    summary: "欄位已預留。之後補上各階段攻略與模擬器即可開放。",
+    summary: "絕伊甸希望樂園。",
     phases: [],
   },
 ];
 
+export function liveRaids(): RaidDefinition[] {
+  return raids.filter((raid) => raid.status === "live");
+}
+
+export function livePhases(raid: RaidDefinition): PhaseDefinition[] {
+  return raid.phases.filter((phase) => phase.status === "live");
+}
+
 export function getRaid(raidId: string): RaidDefinition | undefined {
-  return raids.find((raid) => raid.id === raidId);
+  return liveRaids().find((raid) => raid.id === raidId);
 }
 
 export function getPhase(raidId: string, phaseId: string): PhaseDefinition | undefined {
-  return getRaid(raidId)?.phases.find((phase) => phase.id === phaseId);
-}
-
-export function liveRaids(): RaidDefinition[] {
-  return raids.filter((raid) => raid.status === "live");
+  const raid = getRaid(raidId);
+  return raid ? livePhases(raid).find((phase) => phase.id === phaseId) : undefined;
 }

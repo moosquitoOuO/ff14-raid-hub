@@ -2,7 +2,7 @@ import { Children, cloneElement, isValidElement, useEffect, useMemo, useRef, use
 import ReactMarkdown from "react-markdown";
 import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkGfm from "remark-gfm";
-import { extractToc, flattenText, resolveAssetUrl, slugifyHeading } from "../lib/markdown";
+import { extractToc, flattenText, playerFacingMarkdown, resolveAssetUrl, slugifyHeading } from "../lib/markdown";
 import { Lightbox, type LightboxImage } from "./Lightbox";
 
 type GuideReaderProps = {
@@ -49,7 +49,8 @@ function stripCalloutMarker(node: ReactNode, state = { stripped: false }): React
 }
 
 export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
-  const toc = useMemo(() => extractToc(markdown), [markdown]);
+  const visibleMarkdown = useMemo(() => playerFacingMarkdown(markdown), [markdown]);
+  const toc = useMemo(() => extractToc(visibleMarkdown), [visibleMarkdown]);
   const [activeId, setActiveId] = useState(toc[0]?.id ?? "");
   const [tocOpen, setTocOpen] = useState(false);
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
@@ -69,7 +70,7 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
     );
     headings.forEach((heading) => observer.observe(heading));
     return () => observer.disconnect();
-  }, [markdown]);
+  }, [visibleMarkdown]);
 
   const nextHeadingId = headingIdFactory();
 
@@ -148,7 +149,7 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
             },
           }}
         >
-          {markdown}
+          {visibleMarkdown}
         </ReactMarkdown>
       </article>
       <Lightbox image={lightbox} onClose={() => setLightbox(null)} />

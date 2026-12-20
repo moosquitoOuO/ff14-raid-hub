@@ -41,6 +41,21 @@ export function resolveAssetUrl(src: string | undefined, imageBase: string): str
   return `${imageBase.replace(/\/$/, "")}/${cleaned}`;
 }
 
+const INTERNAL_VERSION_LINE = /^>\s*\*\*版本\*\*/;
+
+export function playerFacingMarkdown(markdown: string): string {
+  return markdown
+    .split(/\r?\n/)
+    .filter((line) => !INTERNAL_VERSION_LINE.test(line))
+    .map((line) =>
+      line
+        .replace(/（v\d+(?:-[A-Za-z]+)?）/g, "")
+        .replace(/\bv\d+-styled\b/gi, "")
+        .replace(/統一風格版?/g, ""),
+    )
+    .join("\n");
+}
+
 export function flattenText(node: unknown): string {
   if (node == null || typeof node === "boolean") return "";
   if (typeof node === "string" || typeof node === "number") return String(node);

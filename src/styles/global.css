@@ -154,14 +154,6 @@ select {
   min-width: 0;
 }
 
-.brand-group {
-  display: block;
-  color: var(--brass-bright);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
 .brand-title {
   display: block;
   font-size: 0.98rem;
@@ -224,8 +216,6 @@ select {
 
 .hero-panel,
 .card,
-.credits-panel,
-.coming-soon,
 .phase-card,
 .raid-card {
   background: linear-gradient(180deg, var(--bg-card), var(--bg-elevated));
@@ -259,8 +249,7 @@ select {
 }
 
 .eyebrow,
-.badge,
-.status-pill {
+.badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -269,30 +258,22 @@ select {
   font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.04em;
-}
-
-.eyebrow,
-.badge {
   color: var(--brass-bright);
   background: rgba(212, 168, 83, 0.12);
   border: 1px solid var(--line);
 }
 
-.status-live {
-  color: #12351f;
-  background: #8fd4a8;
-}
-
-html[data-theme="dark"] .status-live {
-  color: #d9ffe6;
-  background: rgba(125, 206, 160, 0.18);
-  border: 1px solid rgba(125, 206, 160, 0.35);
-}
-
-.status-soon {
+.back-link {
+  display: inline-flex;
+  margin-bottom: 10px;
   color: var(--text-muted);
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.back-link:hover {
+  color: var(--brass-bright);
 }
 
 .hero-panel h1,
@@ -338,9 +319,7 @@ html[data-theme="dark"] .status-live {
 }
 
 .raid-card,
-.phase-card,
-.coming-soon,
-.credits-panel {
+.phase-card {
   padding: 20px;
 }
 
@@ -355,8 +334,7 @@ html[data-theme="dark"] .status-live {
 }
 
 .raid-card h3,
-.phase-card h3,
-.credits-panel h2 {
+.phase-card h3 {
   margin: 0;
 }
 
@@ -652,6 +630,10 @@ html[data-theme="dark"] .status-live {
   flex-wrap: wrap;
 }
 
+.sim-phase-title {
+  font-size: 0.92rem;
+}
+
 .sim-frame-wrap {
   position: relative;
   flex: 1;
@@ -693,32 +675,6 @@ html[data-theme="dark"] .status-live {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-}
-
-.credits-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0;
-  margin: 10px 0 0;
-  list-style: none;
-}
-
-.credits-list li {
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg-soft);
-}
-
-.coming-soon {
-  text-align: left;
-}
-
-.slot-note {
-  margin-top: 8px;
-  color: var(--text-muted);
-  font-size: 0.9rem;
 }
 
 @media (max-width: 900px) {
