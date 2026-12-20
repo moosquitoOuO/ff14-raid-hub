@@ -16,7 +16,7 @@ public/sims/...                 建置時由 scripts/sync-content.mjs 同步出�
 public/guides/...               建置時同步出去的攻略圖
 ```
 
-`npm run sync-content` 會在 `dev` / `build` 前自動執行。
+`npm run sync-content` 會在 `dev` / `build` 前自動執行。同步新的攻略或模擬器後，請跑 `npm run check`，確認圖片、內部連結、公開頁過濾與正式建置都通過。
 
 ## 新增一個 TEA 階段（例如 P1 活水）
 

@@ -24,7 +24,15 @@ npm run build
 npm run preview
 ```
 
-推到 `main` 後，GitHub Actions 會建置並部署到 GitHub Pages。
+同步攻略或模擬器之後、部署之前，跑一次入口網站檢查：
+
+```bash
+npm run check
+```
+
+`npm run check` 會做四件事：用內建樣本確認偵測器能抓到破圖、壞連結與內部版本字樣；檢查入口網站實際使用的攻略 Markdown 圖片與內部連結（含 `/ff14-raid-hub/` 與相對路徑、標題錨點）；用 `src/lib/markdown.ts` 的公開過濾結果確認沒有洩漏 `> **版本**：...`、標題版本後綴或作者內部備註；最後跑 `npm run build`（含 TypeScript）。任一項失敗會以非零結束碼離開。這支指令只檢查入口網站與建置結果，作者原稿維持原樣。
+
+推到 `main` 後，GitHub Actions 會先跑 `npm run check`，通過後再部署到 GitHub Pages。
 
 ## 內容原則
 
