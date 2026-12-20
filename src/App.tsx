@@ -17,8 +17,8 @@ export function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/raid/:raidId" element={<RaidPage />} />
-        <Route path="/raid/:raidId/:phaseId" element={<PhasePage />} />
-        <Route path="/raid/:raidId/:phaseId/:view" element={<PhasePage />} />
+        <Route path="/raid/:raidId/:phaseId" element={<PhasePage theme={theme} />} />
+        <Route path="/raid/:raidId/:phaseId/:view" element={<PhasePage theme={theme} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       {simMode ? null : <Footer />}

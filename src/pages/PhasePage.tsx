@@ -2,8 +2,13 @@ import { Link, useParams } from "react-router-dom";
 import { GuideReader } from "../components/GuideReader";
 import { SimulatorHost } from "../components/SimulatorHost";
 import { getPhase, getRaid } from "../data/raids";
+import type { ThemeKind } from "../hooks/useTheme";
 
-export function PhasePage() {
+type PhasePageProps = {
+  theme: ThemeKind;
+};
+
+export function PhasePage({ theme }: PhasePageProps) {
   const { raidId = "", phaseId = "", view } = useParams();
   const raid = getRaid(raidId);
   const phase = raid ? getPhase(raidId, phaseId) : undefined;
@@ -39,7 +44,7 @@ export function PhasePage() {
   const currentView = view === "sim" || (!phase.guide && phase.simulator) ? "sim" : "guide";
 
   if (currentView === "sim") {
-    return <SimulatorHost raid={raid} phase={phase} />;
+    return <SimulatorHost raid={raid} phase={phase} theme={theme} />;
   }
 
   if (!phase.guide) {
