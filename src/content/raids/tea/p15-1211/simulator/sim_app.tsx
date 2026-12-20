@@ -550,7 +550,7 @@ export default function App() {
         if (nl) cc = !nl.doneC ? "下一擊：扇形斬 → " + nl.odd + "號（" + Math.max(0, nl.cleave - g.t).toFixed(1) + " 秒）" : "下一擊：突進 → " + nl.even + "號（" + Math.max(0, nl.dash - g.t).toFixed(1) + " 秒）";
         const pre = g.over ? null : preHitCue(meA.n, g.t, meA.armUntil > g.t);
         setHud({ t: g.t, result: g.result, cue: pre ?? cueFor(meA.n, g.t), cueWarn: pre !== null, log: g.log.slice(0, 10), vuln: meA.vulnUntil > g.t, arm: Math.max(0, meA.armUntil - g.t), sprint: Math.max(0, meA.sprintUntil - g.t),
-          next: nb ? (g.t < nb.det - TELE ? "下一次爆炸：第" + nb.idx + "次 ・ 預警前（—）" : "第" + nb.idx + "次爆炸 ・ 引爆倒數 " + Math.max(0, nb.det - g.t).toFixed(1) + " 秒") : "爆炸已全部結束", cc, mistakes: meA.mistakes.length,
+          next: nb ? (g.t < nb.det - TELE ? "下一次爆炸 ・ 預警前（—）" : "爆炸引爆倒數 " + Math.max(0, nb.det - g.t).toFixed(1) + " 秒") : "爆炸已全部結束", cc, mistakes: meA.mistakes.length,
           sum: g.over ? summarize(g, meA, c.demo ? "示範（自動走位）" : c.guide ? "練習（有提示）" : "正式挑戰（無提示）") : null });
       }
       raf = requestAnimationFrame(loop);
@@ -803,9 +803,7 @@ function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number, d
         ctx.fillStyle = "rgba(235,110,25," + (0.6 * (1 - u)).toFixed(3) + ")"; ctx.fill();
         ctx.strokeStyle = "rgba(255,212,71," + (1 - u).toFixed(3) + ")"; ctx.lineWidth = 4; ctx.stroke();
       }
-      ctx.font = "bold 28px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillStyle = t < b.det ? "rgba(255,240,200,0.9)" : "rgba(80,30,0,0.8)";
-      ctx.fillText(String(b.idx), X(c.x), Y(c.y));
+
     }
     if (t >= b.det + FLASH) {
       const c = b.centers[0];
