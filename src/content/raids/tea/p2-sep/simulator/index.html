@@ -404,7 +404,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 <body>
   <header class="sim-topbar">
     <div class="bar-row">
-      <span class="sim-badge brand-badge">TEA P2 v7</span>
+      <span class="sim-badge brand-badge">TEA P2 v8</span>
       <h1 class="sim-title">絕亞歷山大 P2 sep改 互動式模擬器</h1>
       <span class="brand-sub">依據 BV1Hd4y1S7yg</span>
       <div class="bar-right">
@@ -3248,6 +3248,19 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     updateStageUI();
   });
 
+  // v8-release：手動重來（從頭挑戰／重新開始／重試）時，退出「示範跑位」並交還玩家手動控制
+  function exitDemoForManual(resetSpeed, verb) {
+    const wasDemo = state.demoMode;
+    state.demoMode = false;
+    state.demoReadyAt = 0;
+    const speedChanged = resetSpeed && state.speed !== 1;
+    if (resetSpeed) state.speed = 1;
+    state.keys = {};
+    if (wasDemo || speedChanged) {
+      addLog(verb + "：已" + (wasDemo ? "停止「示範跑位」並" : "") + "交還手動操作" + (speedChanged ? "（倍速恢復 1x）" : ""), "info");
+    }
+  }
+
   function startFresh(seedOverride, autoStartOverride = false) {
     hideModal();
     initScenario(seedOverride);
@@ -3257,9 +3270,15 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     renderAll();
   }
 
-  el.startBtn.addEventListener("click", () => startFresh());
-  el.modalRestartBtn.addEventListener("click", () => startFresh());
+  function restartFromBeginning(verb) {
+    exitDemoForManual(true, verb);
+    startFresh();
+  }
+
+  el.startBtn.addEventListener("click", () => restartFromBeginning("重新開始"));
+  el.modalRestartBtn.addEventListener("click", () => restartFromBeginning("從頭挑戰"));
   el.modalRetryStageBtn.addEventListener("click", () => {
+    exitDemoForManual(false, "重試本階段");
     hideModal();
     state.waitingStart = false;
     syncStartOverlay();
