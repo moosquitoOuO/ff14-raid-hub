@@ -12,6 +12,27 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var theme = null;
+          var searchTheme = new URLSearchParams(location.search).get("theme");
+          if (searchTheme === "light" || searchTheme === "dark") theme = searchTheme;
+          if (!theme) {
+            var hash = location.hash || "";
+            var queryIndex = hash.indexOf("?");
+            if (queryIndex >= 0) {
+              var hashTheme = new URLSearchParams(hash.slice(queryIndex + 1)).get("theme");
+              if (hashTheme === "light" || hashTheme === "dark") theme = hashTheme;
+            }
+          }
+          if (!theme) theme = localStorage.getItem("ff14-raid-portal-theme");
+          if (theme !== "light" && theme !== "dark") theme = "dark";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

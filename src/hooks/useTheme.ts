@@ -19,6 +19,22 @@ export function readStoredTheme(): ThemeKind {
   return siteConfig.defaultTheme;
 }
 
+export function readThemeQuery(search = "", hash = ""): ThemeKind | null {
+  const fromSearch = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search).get("theme");
+  if (isThemeKind(fromSearch)) return fromSearch;
+  const queryIndex = hash.indexOf("?");
+  if (queryIndex >= 0) {
+    const fromHash = new URLSearchParams(hash.slice(queryIndex + 1)).get("theme");
+    if (isThemeKind(fromHash)) return fromHash;
+  }
+  return null;
+}
+
+export function readPreferredTheme(): ThemeKind {
+  if (typeof window === "undefined") return siteConfig.defaultTheme;
+  return readThemeQuery(window.location.search, window.location.hash) ?? readStoredTheme();
+}
+
 export function persistTheme(theme: ThemeKind) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
@@ -42,7 +58,7 @@ export function withThemeQuery(src: string, theme: ThemeKind): string {
 
 export function useTheme() {
   const [theme, setTheme] = useState<ThemeKind>(() =>
-    typeof window === "undefined" ? siteConfig.defaultTheme : readStoredTheme(),
+    typeof window === "undefined" ? siteConfig.defaultTheme : readPreferredTheme(),
   );
 
   useLayoutEffect(() => {
@@ -50,13 +66,23 @@ export function useTheme() {
   }, [theme]);
 
   useEffect(() => {
+    const syncFromUrl = () => {
+      const queryTheme = readThemeQuery(window.location.search, window.location.hash);
+      if (queryTheme) setTheme(queryTheme);
+    };
     const onStorage = (event: StorageEvent) => {
       if (event.key === THEME_STORAGE_KEY && isThemeKind(event.newValue)) {
         setTheme(event.newValue);
       }
     };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    window.addEventListener("hashchange", syncFromUrl);
+    window.addEventListener("popstate", syncFromUrl);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("hashchange", syncFromUrl);
+      window.removeEventListener("popstate", syncFromUrl);
+    };
   }, []);
 
   const toggleTheme = () => {

@@ -9,6 +9,50 @@ type SimulatorHostProps = {
   theme: ThemeKind;
 };
 
+const GAME_KEYS = new Set([
+  "w",
+  "a",
+  "s",
+  "d",
+  "e",
+  "j",
+  "l",
+  "W",
+  "A",
+  "S",
+  "D",
+  "E",
+  "J",
+  "L",
+  " ",
+  "Spacebar",
+  "Escape",
+  "Esc",
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "KeyW",
+  "KeyA",
+  "KeyS",
+  "KeyD",
+  "KeyE",
+  "KeyJ",
+  "KeyL",
+  "Space",
+]);
+
+function isTypingTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+}
+
+function isChromeControl(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return Boolean(target.closest("button, a, select, input, textarea, label"));
+}
+
 export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
@@ -26,6 +70,11 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
     [simulatorSrc],
   );
 
+  const syncFocusedState = () => {
+    const frame = iframeRef.current;
+    setFocused(Boolean(frame && document.activeElement === frame));
+  };
+
   const focusSimulator = () => {
     const frame = iframeRef.current;
     if (!frame) return;
@@ -41,6 +90,63 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   useEffect(() => {
     setFocused(false);
     focusSimulator();
+  }, [phase.id]);
+
+  useEffect(() => {
+    const frame = iframeRef.current;
+    if (!frame) return;
+
+    const onFrameFocus = () => setFocused(true);
+    const onFrameBlur = () => {
+      window.requestAnimationFrame(syncFocusedState);
+    };
+    const onWindowFocus = () => {
+      window.requestAnimationFrame(syncFocusedState);
+    };
+
+    frame.addEventListener("focus", onFrameFocus);
+    frame.addEventListener("blur", onFrameBlur);
+    window.addEventListener("focus", onWindowFocus);
+    return () => {
+      frame.removeEventListener("focus", onFrameFocus);
+      frame.removeEventListener("blur", onFrameBlur);
+      window.removeEventListener("focus", onWindowFocus);
+    };
+  }, [iframeSrc]);
+
+  useEffect(() => {
+    const onPointerUp = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      if (target.closest(".sim-frame, .sim-frame-wrap")) {
+        focusSimulator();
+        return;
+      }
+      // One-shot chrome actions should return keyboard control to the simulator.
+      if (target.closest(".theme-toggle, .sim-toolbar .ghost-btn, .sim-toolbar .tab-row a")) {
+        window.requestAnimationFrame(() => focusSimulator());
+      }
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!GAME_KEYS.has(event.key) && !GAME_KEYS.has(event.code)) return;
+      if (isTypingTarget(event.target)) return;
+      const frame = iframeRef.current;
+      if (frame && document.activeElement === frame) return;
+      // Keep Space/Enter activation for focused chrome buttons and links.
+      if (isChromeControl(event.target) && (event.key === " " || event.key === "Enter" || event.code === "Space")) {
+        return;
+      }
+      event.preventDefault();
+      focusSimulator();
+    };
+
+    window.addEventListener("pointerup", onPointerUp, true);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      window.removeEventListener("pointerup", onPointerUp, true);
+      window.removeEventListener("keydown", onKeyDown, true);
+    };
   }, [phase.id]);
 
   const toggleFullscreen = async () => {
@@ -105,6 +211,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
           className="sim-frame"
           title={phase.simulator.title}
           src={iframeSrc}
+          tabIndex={0}
           onLoad={focusSimulator}
         />
         {!focused ? <div className="sim-focus-hint">點一下模擬器畫面，即可使用 WASD 與快捷鍵</div> : null}

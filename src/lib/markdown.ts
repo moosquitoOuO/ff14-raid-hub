@@ -52,7 +52,7 @@ export function resolveAssetUrl(src: string | undefined, imageBase: string): str
 }
 
 const INTERNAL_VERSION_LINE = /^>\s*\*\*版本\*\*/;
-const H1_VERSION_SUFFIX = /\s*[（(]v\d+(?:-[A-Za-z0-9]+)?[）)]\s*$/u;
+const H1_VERSION_SUFFIX = /\s*[（(](?:v\d+(?:-[A-Za-z0-9]+)?|concise)[）)]\s*$/iu;
 
 function htmlishToMarkdown(fragment: string): string {
   return fragment
@@ -83,8 +83,9 @@ export function playerFacingMarkdown(markdown: string): string {
     .map((line) => {
       if (/^#\s+/.test(line)) return stripHeadingVersionSuffix(line);
       return line
-        .replace(/（v\d+(?:-[A-Za-z]+)?）/g, "")
-        .replace(/\bv\d+-styled\b/gi, "")
+        .replace(/（v\d+(?:-[A-Za-z0-9]+)?）/g, "")
+        .replace(/\(v\d+(?:-[A-Za-z0-9]+)?\)/g, "")
+        .replace(/\bv\d+-(?:styled|polish|audited|concise)\b/gi, "")
         .replace(/統一風格版?/g, "");
     })
     .join("\n");
