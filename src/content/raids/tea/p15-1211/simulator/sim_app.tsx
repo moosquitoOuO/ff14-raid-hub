@@ -75,7 +75,7 @@ function plan(n: number): Cmd[] {
 function makeActor(n: number, base: number, human: boolean, ghost: boolean): Actor {
   const off = rotV(P(n * 45 + 20, 0.03), base);
   const cmds = plan(n).map((c) => ({ ...c, pts: c.pts.map((q) => rotV(q, base)) }));
-  return { n, x: off.x, y: off.y, face: base * D, human, ghost, cmds, ci: 0, pj: 0, off, moving: false,
+  return { n, x: off.x, y: off.y, face: 0, human, ghost, cmds, ci: 0, pj: 0, off, moving: false,
     vulnUntil: -1, kb: null, armUntil: -1, armCd: 0, sprintUntil: -1, sprintCd: 0, mistakes: [], dead: false };
 }
 
@@ -612,7 +612,7 @@ export default function App() {
       <main className="sim-main">
         <section className="arena-col">
           <div className="arena-info">
-            <span className="mono">時間 {hud.t.toFixed(1)} 秒　<span className="gold">本次模式：{shownRef.current}</span></span>
+            <span className="mono">時間 {hud.t.toFixed(1)} 秒　<span className="gold">{pattern === 0 && !g0.over ? "爆炸模式：隨機" : "本次模式：" + shownRef.current}</span></span>
             <span className="mono">{hud.next}{hud.cc ? "　｜　" + hud.cc : ""}</span>
           </div>
           <div className="arena-stage">
@@ -771,27 +771,17 @@ function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number, d
   ctx.strokeStyle = "#f3eee2"; ctx.lineWidth = 3.2; circ(1.0); ctx.stroke();
   ctx.strokeStyle = "rgba(22,13,6,0.75)"; ctx.lineWidth = 2;
   circ(0.87); ctx.stroke(); circ(0.81); ctx.stroke(); circ(0.74); ctx.stroke(); circ(0.56); ctx.stroke();
-  // 放射線（內盤 8 條線）
+  // 放射線（內盤 8 條線，均勻繪製、不標示起點或第1～5條，讓玩家自行觀察第1次爆炸判讀）
   for (let i = 0; i < 8; i++) {
     const a = i * 45;
-    const k = (((a - g.base) % 360) + 360) % 360 / 45;
     const p0 = P(a, 0.11), p1 = P(a, 0.56), p2 = P(a, 1.0);
     ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(X(p1.x), Y(p1.y)); ctx.lineTo(X(p2.x), Y(p2.y)); ctx.stroke();
-    ctx.strokeStyle = k >= 1 && k <= 5 ? "rgba(255,248,225,0.95)" : "rgba(255,248,225,0.55)"; ctx.lineWidth = k >= 1 && k <= 5 ? 2.5 : 1.5;
+    ctx.strokeStyle = "rgba(255,248,225,0.75)"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(X(p0.x), Y(p0.y)); ctx.lineTo(X(p1.x), Y(p1.y)); ctx.stroke();
-    const lp = P(a + 7, 0.37);
-    ctx.font = "bold 18px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    const label = k === 0 ? "起點" : k <= 5 ? "第" + k + "條" : "";
-    if (label) { halo(label, X(lp.x), Y(lp.y), 5); ctx.fillStyle = k === 0 ? "#ffe08a" : "#fff6dc"; ctx.fillText(label, X(lp.x), Y(lp.y)); }
   }
   circ(0.11); ctx.fillStyle = "#5b4a33"; ctx.fill(); ctx.strokeStyle = "rgba(20,12,6,0.85)"; ctx.lineWidth = 3; ctx.stroke();
   circ(0.065); ctx.strokeStyle = "rgba(185,155,105,0.6)"; ctx.lineWidth = 1.5; ctx.stroke();
-  // 順時針箭頭
-  ctx.strokeStyle = "rgba(255,224,138,0.55)"; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.arc(cx, cy, 1.05 * R, ang(g.base + 8), ang(g.base + 40)); ctx.stroke();
-  const ah = P(g.base + 42, 1.05), ab1 = P(g.base + 36, 1.09), ab2 = P(g.base + 36, 1.01);
-  ctx.beginPath(); ctx.moveTo(X(ah.x), Y(ah.y)); ctx.lineTo(X(ab1.x), Y(ab1.y)); ctx.lineTo(X(ab2.x), Y(ab2.y)); ctx.closePath(); ctx.fillStyle = "rgba(255,224,138,0.8)"; ctx.fill();
 
   ctx.save(); circ(1.1); ctx.clip();
   // --- 爆炸 ---
@@ -861,7 +851,7 @@ function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number, d
     const nx = gh.cmds[gh.ci + 1];
     ctx.strokeStyle = "rgba(110,225,255,0.8)"; ctx.lineWidth = 2.5; ctx.setLineDash([6, 5]);
     ctx.beginPath(); pts.forEach((p, i) => { if (i === 0) ctx.moveTo(X(p.x), Y(p.y)); else ctx.lineTo(X(p.x), Y(p.y)); }); ctx.stroke(); ctx.setLineDash([]);
-    if (nx && nx.pts.length) {
+    if (nx && nx.pts.length && g.t >= D1) {
       const q = nx.pts[nx.pts.length - 1];
       ctx.beginPath(); ctx.arc(X(q.x), Y(q.y), 0.04 * R, 0, Math.PI * 2); ctx.strokeStyle = "rgba(110,225,255,0.45)"; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = "rgba(140,235,255,0.95)"; ctx.font = "bold 15px sans-serif"; ctx.textAlign = "center"; halo("下一個點", X(q.x), Y(q.y) - 18, 4); ctx.fillText("下一個點", X(q.x), Y(q.y) - 18);
