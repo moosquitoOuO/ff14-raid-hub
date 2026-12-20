@@ -4,10 +4,11 @@ import {
   useRef,
   useCallback,
   useGrokTheme,
+  useThemeToggle,
   type ChangeEvent,
   type PointerEvent,
   type CSSProperties,
-} from "./grok-canvas";
+} from "./grok-canvas-styled";
 
 type ModuleId = "finalWord" | "alpha" | "beta" | "exatrines" | "prison";
 type SlotId = "MT" | "ST" | "H1" | "H2" | "D1" | "D2" | "D3" | "D4";
@@ -15,7 +16,7 @@ type SwordKind = "motion" | "stillness";
 type FinalWordRole = "bigLight" | "smallLight" | "bigDark" | "smallDark";
 type AlphaRole = "bigCircle" | "lightning" | "share" | "none";
 type BetaRole = "bigLight" | "bigDark" | "smallLight" | "smallDarkNear" | "smallDarkFar" | "smallDarkNone";
-type ExaPattern = "A" | "B";
+type ExaPattern = "A" | "A_mirror" | "B" | "B_mirror";
 
 interface Vec2 {
   x: number;
@@ -173,19 +174,48 @@ const EXA_TILES: Record<string, { id: string; x: number; y: number; r: number }>
 };
 
 const EXA_WAVES: Record<ExaPattern, [string[], string[], string[]]> = {
-  // Pattern A (中間穿左邊): 3 AoEs/wave, strict non-diagonal West dodge (c -> w)
+  // Pattern A (左→右→中：中間穿左邊): 3 AoEs/wave, strict non-diagonal West dodge (c -> w)
   A: [
     ["nw", "w", "sw"],
     ["ne", "e", "se"],
     ["n", "c", "s"],
   ],
-  // Pattern B (右穿右上): 3 AoEs/wave, strict non-diagonal North dodge (e -> ne)
+  // Pattern A_mirror (右→左→中：中間穿右邊): 3 AoEs/wave, strict non-diagonal East dodge (c -> e)
+  A_mirror: [
+    ["ne", "e", "se"],
+    ["nw", "w", "sw"],
+    ["n", "c", "s"],
+  ],
+  // Pattern B (123 左→中→右：右穿右上): 3 AoEs/wave, strict non-diagonal North dodge (e -> ne)
   B: [
     ["nw", "w", "ne"],
     ["n", "c", "s"],
     ["sw", "e", "se"],
   ],
+  // Pattern B_mirror (321 右→中→左：右上穿右): 3 AoEs/wave, strict non-diagonal South dodge (ne -> e)
+  B_mirror: [
+    ["sw", "e", "se"],
+    ["n", "c", "s"],
+    ["nw", "w", "ne"],
+  ],
 };
+
+function getExaPatternLabel(pat: ExaPattern, withHints: boolean): string {
+  if (!withHints) {
+    switch (pat) {
+      case "A": return "圖案 A";
+      case "A_mirror": return "圖案 A（鏡像）";
+      case "B": return "圖案 B";
+      case "B_mirror": return "圖案 B（鏡像）";
+    }
+  }
+  switch (pat) {
+    case "A": return "圖案 A（左→右→中：中間穿左邊）";
+    case "A_mirror": return "圖案 A 鏡像（右→左→中：中間穿右邊）";
+    case "B": return "圖案 B（123：右穿右上）";
+    case "B_mirror": return "圖案 B 鏡像（321：右上穿右）";
+  }
+}
 
 // clip5_prison.mp4 (48-68s diagram) verified: ALL 7 cages on the OUTER ring, evenly spaced every 45 degrees,
 // starting NE between A & B (45 deg) and going clockwise: 45 -> 90(B) -> 135 -> 180(C) -> 225 -> 270(D) -> 315.
@@ -470,8 +500,11 @@ function createInitialSim(
   const alphaSword1: SwordKind = Math.random() < 0.5 ? "motion" : "stillness";
   const alphaSword2: SwordKind = Math.random() < 0.5 ? "motion" : "stillness";
   const betaDonutClones: ("B" | "C" | "D")[] = ["B", "C", "D"];
+  const allExaPatterns: ExaPattern[] = ["A", "A_mirror", "B", "B_mirror"];
   const exaPattern: ExaPattern =
-    roleChoice === "A" ? "A" : roleChoice === "B" ? "B" : Math.random() < 0.5 ? "A" : "B";
+    roleChoice === "A" || roleChoice === "A_mirror" || roleChoice === "B" || roleChoice === "B_mirror"
+      ? roleChoice
+      : allExaPatterns[Math.floor(Math.random() * allExaPatterns.length)];
 
   const cages: CageState[] = PRISON_CAGE_POS.map((p, idx) => ({
     index: idx + 1,
@@ -567,13 +600,34 @@ function getBetaRoleLabel(r?: BetaRole): string {
   }
 }
 
+// Styled build: layout-only CSS. Sizes the square arena to fit one 1280x800 viewport.
+const STYLED_CSS = `
+.p4-root button:focus-visible, .p4-root select:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (min-width: 981px) {
+  .p4-canvas-wrap { max-width: min(680px, calc(100vh - 262px)) !important; }
+}
+@media (max-width: 980px) {
+  .p4-main { grid-template-columns: 1fr !important; }
+}
+`;
+
+// Styled build: display-only formatting of the existing result detail into bullet lines.
+function splitReasons(detail: string): string[] {
+  const parts = detail
+    .split(/(?<=[！。；;])\s*/)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0);
+  return parts.length > 0 ? parts : [detail];
+}
+
 export default function TeaP4Simulator() {
   const theme = useGrokTheme();
+  const themeCtl = useThemeToggle();
   const [moduleId, setModuleId] = useState<ModuleId>("finalWord");
   const [playerSlot, setPlayerSlot] = useState<SlotId>("D4");
   const [roleChoice, setRoleChoice] = useState<string>("random");
   const [prisonChoice, setPrisonChoice] = useState<string>("rolePriority");
-  const [speedMult, setSpeedMult] = useState<number>(1.0);
+  const [speedMult, setSpeedMult] = useState<number>(0.7);
   const [showHints, setShowHints] = useState<boolean>(true);
   const [showGuide, setShowGuide] = useState<boolean>(false);
   const [autoAttack, setAutoAttack] = useState<boolean>(true);
@@ -597,6 +651,8 @@ export default function TeaP4Simulator() {
     playerX: number;
     playerY: number;
     fwTimerLeft: number | null;
+    stillnessWarn: boolean;
+    stillnessLeadSec: number;
   }>({
     simTime: 0,
     phase: "準備開始",
@@ -615,6 +671,8 @@ export default function TeaP4Simulator() {
     playerX: 0,
     playerY: 0,
     fwTimerLeft: null,
+    stillnessWarn: false,
+    stillnessLeadSec: 0,
   });
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -623,7 +681,7 @@ export default function TeaP4Simulator() {
   const pointerTargetRef = useRef<Vec2 | null>(null);
   const pointerDownRef = useRef<boolean>(false);
   const autoAttackRef = useRef<boolean>(true);
-  const speedRef = useRef<number>(1.0);
+  const speedRef = useRef<number>(0.7);
   const showHintsRef = useRef<boolean>(true);
   const jumpTimerRef = useRef<number>(0);
   const sprintTimerRef = useRef<number>(0);
@@ -737,9 +795,18 @@ export default function TeaP4Simulator() {
       } else if (e.code === "ShiftLeft" || e.code === "ShiftRight") {
         e.preventDefault();
         triggerSprint();
-      } else if (e.code === "Escape" || e.key === "Escape" || e.key === "Esc" || e.code === "KeyE") {
+      } else if (
+        e.code === "Escape" ||
+        e.key === "Escape" ||
+        e.key === "Esc" ||
+        e.keyCode === 27 ||
+        e.code === "KeyE" ||
+        e.key === "e" ||
+        e.key === "E"
+      ) {
         e.preventDefault();
         e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
         // Ignore OS key-repeat so holding Esc/E doesn't flip auto-attack back on
         if (!e.repeat) toggleAutoAttack();
       } else if (e.code === "KeyR" || e.key === "r" || e.key === "R") {
@@ -787,6 +854,7 @@ export default function TeaP4Simulator() {
     // Never let a previously focused button keep keyboard focus (Space would re-click it)
     const ae = document.activeElement as HTMLElement | null;
     if (ae && ae !== document.body && typeof ae.blur === "function") ae.blur();
+    window.focus();
     e.currentTarget.setPointerCapture(e.pointerId);
     pointerDownRef.current = true;
     pointerTargetRef.current = pointerToArena(e);
@@ -892,7 +960,7 @@ export default function TeaP4Simulator() {
           return true;
         } else {
           const reason = autoAttackRef.current
-            ? "自動攻擊（平A）未關閉！請按 Esc / E 或點擊「停手收刀」"
+            ? "自動攻擊（平A）未關閉！請優先按 E（亦可按 Esc 或點擊「停手收刀」）"
             : "讀條結束瞬間仍在移動或跳躍！";
           failSim(sim, "靜止命令 失敗", reason);
           return false;
@@ -1677,13 +1745,21 @@ export default function TeaP4Simulator() {
             const oy = (Math.floor(a.id / 3) - 1) * 12;
             if (t >= EXA_W3 + 0.1) return { x: ox, y: oy }; // 株連 stack at center
             if (sim.exaPattern === "A") {
-              // Pattern A (中間穿左邊): start Center (0,0) -> after W1 (5.5s) dodge strictly West to (-132, 0)
+              // Pattern A (中間穿左邊): start Center (0,0) -> after W1 dodge strictly West to (-132, 0)
               if (t < EXA_W1 + 0.1) return { x: ox * 0.6, y: oy * 0.6 };
               return { x: -132 + ox * 0.7, y: oy * 0.7 };
-            } else {
-              // Pattern B (右穿右上): start East (132,0) -> after W1 (5.5s) dodge strictly North to (132, -132)
+            } else if (sim.exaPattern === "A_mirror") {
+              // Pattern A_mirror (中間穿右邊): start Center (0,0) -> after W1 dodge strictly East to (132, 0)
+              if (t < EXA_W1 + 0.1) return { x: ox * 0.6, y: oy * 0.6 };
+              return { x: 132 + ox * 0.7, y: oy * 0.7 };
+            } else if (sim.exaPattern === "B") {
+              // Pattern B (右穿右上): start East (132,0) -> after W1 dodge strictly North to (132, -132)
               if (t < EXA_W1 + 0.1) return { x: 132 + ox * 0.6, y: oy * 0.6 };
               return { x: 132 + ox * 0.6, y: -132 + oy * 0.6 };
+            } else {
+              // Pattern B_mirror (右上穿右): start NE (132,-132) -> after W1 dodge strictly South to (132, 0)
+              if (t < EXA_W1 + 0.1) return { x: 132 + ox * 0.6, y: -132 + oy * 0.6 };
+              return { x: 132 + ox * 0.6, y: oy * 0.6 };
             }
           };
 
@@ -1696,10 +1772,7 @@ export default function TeaP4Simulator() {
           });
 
           if (t < 3.0) {
-            sim.phase =
-              sim.exaPattern === "A"
-                ? "藍光預覽（圖案 A：中間穿左邊）"
-                : "藍光預覽（圖案 B：右穿右上）";
+            sim.phase = "藍光預覽（" + getExaPatternLabel(sim.exaPattern, true) + "）";
             sim.castName = "神聖大審判（藍光預覽）";
             sim.castProgress = t / 3.0;
             sim.castRemaining = 3.0 - t;
@@ -2658,11 +2731,11 @@ export default function TeaP4Simulator() {
             ctx.beginPath();
             ctx.moveTo(sx, sy);
             ctx.lineTo(sx + (player.betaRole === "smallDarkNear" ? 45 : 130), sy - 20);
-            ctx.strokeStyle = player.betaRole === "smallDarkNear" ? "#22d3ee" : "#e879f9";
-            ctx.lineWidth = 3;
+            ctx.strokeStyle = player.betaRole === "smallDarkNear" ? "#22c55e" : "#93c5fd";
+            ctx.lineWidth = 3.2;
             ctx.stroke();
-            ctx.fillStyle = player.betaRole === "smallDarkNear" ? "#67e8f9" : "#f0abfc";
-            if (showHintsRef.current) ctx.fillText(player.betaRole === "smallDarkNear" ? "短線(近)" : "長線(遠)", sx + 38, sy - 26);
+            ctx.fillStyle = player.betaRole === "smallDarkNear" ? "#86efac" : "#dbeafe";
+            if (showHintsRef.current) ctx.fillText(player.betaRole === "smallDarkNear" ? "綠線(近)" : "藍白線(遠)", sx + 38, sy - 26);
           }
           ctx.restore();
         }
@@ -2958,9 +3031,15 @@ export default function TeaP4Simulator() {
           if (sim.exaPattern === "A") {
             ctx.moveTo(0, 0);
             ctx.lineTo(-132, 0);
-          } else {
+          } else if (sim.exaPattern === "A_mirror") {
+            ctx.moveTo(0, 0);
+            ctx.lineTo(132, 0);
+          } else if (sim.exaPattern === "B") {
             ctx.moveTo(132, 0);
             ctx.lineTo(132, -132);
+          } else {
+            ctx.moveTo(132, -132);
+            ctx.lineTo(132, 0);
           }
           ctx.stroke();
           ctx.restore();
@@ -3381,9 +3460,7 @@ export default function TeaP4Simulator() {
                   (sim.simTime >= 12.5 ? "｜月環：" + sim.betaDonutClone + " 點" : "")
                 : "";
           } else if (sim.moduleId === "exatrines") {
-            playerRoleText = showHintsRef.current
-              ? (sim.exaPattern === "A" ? "圖案 A（中間穿左邊）" : "圖案 B（右穿右上）")
-              : (sim.exaPattern === "A" ? "圖案 A" : "圖案 B");
+            playerRoleText = getExaPatternLabel(sim.exaPattern, showHintsRef.current);
           } else if (sim.moduleId === "prison") {
             playerRoleText =
               player.prisonOrder === 8
@@ -3393,6 +3470,26 @@ export default function TeaP4Simulator() {
         }
 
         setSprintLeft(Number(sprintTimerRef.current.toFixed(1)));
+        let stillnessWarn = sim.castKind === "stillness";
+        let stillnessLeadSec = sim.castKind === "stillness" ? Math.max(0, sim.castRemaining) : 0;
+        if (sim.moduleId === "finalWord") {
+          if (sim.fwSword1 === "stillness" && sim.simTime >= 4.5 && sim.simTime < 10.0 && !sim.fwSword1Done) {
+            stillnessWarn = true;
+            stillnessLeadSec = Math.max(0, 10.0 - sim.simTime);
+          } else if (sim.fwSword2 === "stillness" && sim.simTime >= 15.2 && sim.simTime < 20.0 && !sim.fwSword2Done) {
+            stillnessWarn = true;
+            stillnessLeadSec = Math.max(0, 20.0 - sim.simTime);
+          }
+        } else if (sim.moduleId === "alpha") {
+          if (sim.alphaSword1 === "stillness" && sim.simTime >= 17.0 && sim.simTime < 23.5 && !sim.alphaSword1Done) {
+            stillnessWarn = true;
+            stillnessLeadSec = Math.max(0, 23.5 - sim.simTime);
+          } else if (sim.alphaSword2 === "stillness" && sim.simTime >= 24.0 && sim.simTime < 29.0 && !sim.alphaSword2Done) {
+            stillnessWarn = true;
+            stillnessLeadSec = Math.max(0, 29.0 - sim.simTime);
+          }
+        }
+
         setHud({
           simTime: Number(sim.simTime.toFixed(1)),
           phase: showHintsRef.current ? sim.phase : neutralHudText(sim, "phase"),
@@ -3412,6 +3509,8 @@ export default function TeaP4Simulator() {
           playerX: player ? Math.round(player.x) : 0,
           playerY: player ? Math.round(player.y) : 0,
           fwTimerLeft: fwTimerLeft !== null ? Number(fwTimerLeft.toFixed(1)) : null,
+          stillnessWarn,
+          stillnessLeadSec: Number(stillnessLeadSec.toFixed(1)),
         });
       }
 
@@ -3423,18 +3522,47 @@ export default function TeaP4Simulator() {
   }, []);
 
   const currentMeta = MODULE_META.find((m) => m.id === moduleId) || MODULE_META[0];
+  const nextModule = ((): { id: ModuleId; short: string } | null => {
+    const idx = MODULE_META.findIndex((m) => m.id === moduleId);
+    const n = idx >= 0 ? MODULE_META[idx + 1] : undefined;
+    return n ? { id: n.id, short: n.short } : null;
+  })();
+
+
+  const primaryStyle: CSSProperties = {
+    padding: "6px 14px",
+    borderRadius: 999,
+    border: "1px solid transparent",
+    background: theme.fill.primary,
+    color: theme.text.onPrimary,
+    fontSize: 13,
+    fontWeight: 700,
+    cursor: "pointer",
+    whiteSpace: "nowrap",
+  };
+
+  const segStyle = (active: boolean): CSSProperties => ({
+    border: 0,
+    background: active ? "rgba(212, 168, 83, 0.18)" : "transparent",
+    color: active ? theme.text.accent : theme.text.secondary,
+    padding: "4px 10px",
+    cursor: "pointer",
+    fontWeight: 700,
+    fontSize: 12,
+    whiteSpace: "nowrap",
+  });
 
   const cardStyle: CSSProperties = {
     background: theme.bg.elevated,
     border: "1px solid " + theme.border.default,
     borderRadius: theme.radius.lg,
-    padding: 14,
+    padding: "10px 12px",
   };
 
   const btnStyle = (active: boolean): CSSProperties => ({
     padding: "6px 11px",
-    borderRadius: theme.radius.md,
-    border: "1px solid " + (active ? theme.fill.accent : theme.border.default),
+    borderRadius: 999,
+    border: "1px solid " + (active ? theme.border.strong : theme.border.default),
     background: active ? theme.fill.accentSubtle : theme.fill.secondary,
     color: active ? theme.text.accent : theme.text.primary,
     fontSize: 13,
@@ -3445,74 +3573,118 @@ export default function TeaP4Simulator() {
 
   return (
     <div
+      className="p4-root"
       style={{
         minHeight: "100vh",
         background: theme.bg.base,
         color: theme.text.primary,
         fontFamily: theme.font.family,
-        padding: "16px 18px 28px",
+        padding: "8px 14px 10px",
         boxSizing: "border-box",
       }}
     >
-      <div style={{ maxWidth: 1180, margin: "0 auto", display: "flex", flexDirection: "column", gap: 14 }}>
-        {/* Header */}
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-          <div>
-            <h1 style={{ margin: 0, fontSize: 21, fontWeight: 700, color: theme.text.primary }}>
-              FF14 絕亞歷山大 P4（完美亞歷山大）互動模擬器
+      <style>{STYLED_CSS}</style>
+      <div className="p4-shell" style={{ maxWidth: 1400, margin: "0 auto", display: "flex", flexDirection: "column", gap: 8 }}>
+        {/* Styled top bar — row 1: title + module pills + hint mode + stats + theme */}
+        <div
+          className="p4-topbar"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: 8,
+            padding: "6px 10px",
+            borderRadius: theme.radius.lg,
+            background: theme.bg.elevated,
+            border: "1px solid " + theme.border.default,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginRight: "auto", minWidth: 0 }}>
+            <span
+              style={{
+                borderRadius: 999,
+                padding: "2px 9px",
+                fontSize: 11,
+                fontWeight: 750,
+                color: theme.text.accent,
+                background: "rgba(212, 168, 83, 0.12)",
+                border: "1px solid " + theme.border.default,
+                whiteSpace: "nowrap",
+              }}
+            >
+              TEA P4
+            </span>
+            <h1
+              title="對照 Bilibili BV1DD4y1t7LZ（子言 / 魚子醬攻略）全五階段精準實作"
+              style={{ margin: 0, fontSize: 16, fontWeight: 800, color: theme.text.primary, whiteSpace: "nowrap" }}
+            >
+              絕亞歷山大 P4（完美亞歷山大）模擬器
             </h1>
-            <div style={{ fontSize: 13, color: theme.text.secondary, marginTop: 2 }}>
-              對照 Bilibili BV1DD4y1t7LZ（子言 / 魚子醬攻略）全五階段精準實作
-            </div>
+          </div>
+          <div className="p4-pills" role="group" aria-label="階段" style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+            {MODULE_META.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                data-testid={"tab-" + m.id}
+                aria-pressed={moduleId === m.id}
+                onClick={() => handleModuleChange(m.id)}
+                style={{ ...btnStyle(moduleId === m.id), padding: "4px 10px", fontSize: 12 }}
+              >
+                {m.label}
+              </button>
+            ))}
           </div>
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 10,
-              padding: "6px 12px",
-              borderRadius: theme.radius.full,
+              gap: 8,
+              padding: "4px 10px",
+              borderRadius: 999,
               background: theme.fill.secondary,
               border: "1px solid " + theme.border.default,
-              fontSize: 13,
+              fontSize: 12,
               fontWeight: 600,
+              whiteSpace: "nowrap",
             }}
           >
             <span style={{ color: theme.text.success }}>通關 {stats.clears}</span>
             <span style={{ color: theme.text.tertiary }}>|</span>
             <span style={{ color: theme.text.danger }}>團滅 {stats.fails}</span>
           </div>
+          <button
+            type="button"
+            data-testid="btn-theme"
+            onClick={(e) => {
+              themeCtl.toggle();
+              e.currentTarget.blur();
+            }}
+            aria-label="切換深色 / 淺色主題"
+            title="切換深色 / 淺色主題"
+            style={{ ...btnStyle(false), background: "transparent", color: theme.text.secondary, padding: "4px 10px", fontSize: 12 }}
+          >
+            ◐ 主題
+          </button>
         </div>
 
-        {/* Module tabs */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {MODULE_META.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              data-testid={"tab-" + m.id}
-              onClick={() => handleModuleChange(m.id)}
-              style={btnStyle(moduleId === m.id)}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Position & Role Config Bar */}
+        {/* Styled top bar — row 2: slot pills + role/pattern select + speed + restart */}
         <div
+          className="p4-configbar"
           style={{
-            ...cardStyle,
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: 10,
-            padding: "10px 14px",
+            gap: 8,
+            padding: "5px 10px",
+            borderRadius: theme.radius.lg,
+            background: theme.bg.elevated,
+            border: "1px solid " + theme.border.default,
           }}
         >
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
-            <span style={{ fontSize: 13, fontWeight: 600, color: theme.text.secondary, marginRight: 4 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: theme.text.secondary, marginRight: 4 }}>
               選擇位置：
             </span>
             {SLOTS.map((slot) => (
@@ -3520,10 +3692,11 @@ export default function TeaP4Simulator() {
                 key={slot}
                 type="button"
                 data-testid={"slot-" + slot}
+                aria-pressed={playerSlot === slot}
                 onClick={() => handleSlotChange(slot)}
                 style={{
                   ...btnStyle(playerSlot === slot),
-                  padding: "4px 9px",
+                  padding: "3px 10px",
                   fontSize: 12,
                 }}
               >
@@ -3532,9 +3705,9 @@ export default function TeaP4Simulator() {
             ))}
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
             {moduleId !== "prison" ? (
-              <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: theme.text.secondary }}>
+              <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: theme.text.secondary }}>
                 <span>{moduleId === "exatrines" ? "地火圖案：" : "點名分配："}</span>
                 <select
                   data-testid="role-select"
@@ -3544,9 +3717,9 @@ export default function TeaP4Simulator() {
                     background: theme.bg.subtle,
                     color: theme.text.primary,
                     border: "1px solid " + theme.border.default,
-                    borderRadius: theme.radius.md,
-                    padding: "4px 8px",
-                    fontSize: 13,
+                    borderRadius: 999,
+                    padding: "3px 10px",
+                    fontSize: 12,
                   }}
                 >
                   {moduleId === "finalWord" && (
@@ -3580,15 +3753,17 @@ export default function TeaP4Simulator() {
                   )}
                   {moduleId === "exatrines" && (
                     <>
-                      <option value="random">隨機圖案（A / B）</option>
-                      <option value="A">{showHints ? "圖案 A（中間穿左邊）" : "圖案 A"}</option>
-                      <option value="B">{showHints ? "圖案 B（右穿右上）" : "圖案 B"}</option>
+                      <option value="random">隨機圖案（全 4 種含鏡像）</option>
+                      <option value="A">{getExaPatternLabel("A", showHints)}</option>
+                      <option value="A_mirror">{getExaPatternLabel("A_mirror", showHints)}</option>
+                      <option value="B">{getExaPatternLabel("B", showHints)}</option>
+                      <option value="B_mirror">{getExaPatternLabel("B_mirror", showHints)}</option>
                     </>
                   )}
                 </select>
               </label>
             ) : (
-              <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: theme.text.secondary }}>
+              <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: theme.text.secondary }}>
                 <span>牢獄順位：</span>
                 <select
                   data-testid="prison-select"
@@ -3598,9 +3773,9 @@ export default function TeaP4Simulator() {
                     background: theme.bg.subtle,
                     color: theme.text.primary,
                     border: "1px solid " + theme.border.default,
-                    borderRadius: theme.radius.md,
-                    padding: "4px 8px",
-                    fontSize: 13,
+                    borderRadius: 999,
+                    padding: "3px 10px",
+                    fontSize: 12,
                   }}
                 >
                   <option value="rolePriority">依職能順位（H1→H2→ST→MT→D3→D4→D1→D2）</option>
@@ -3621,6 +3796,7 @@ export default function TeaP4Simulator() {
               type="button"
               data-testid="btn-speed"
               data-speed={speedMult < 1 ? "0.7" : "1.0"}
+              aria-pressed={speedMult < 1}
               onMouseDown={(e) => e.preventDefault()}
               onClick={(e) => {
                 // V4: toggle via ref so the simulation dt multiplier updates immediately,
@@ -3630,28 +3806,48 @@ export default function TeaP4Simulator() {
                 setSpeedMult(next);
                 e.currentTarget.blur();
               }}
-              style={btnStyle(speedMult < 1)}
+              style={{ ...btnStyle(speedMult < 1), padding: "4px 10px", fontSize: 12 }}
             >
               速度：{speedMult < 1 ? "0.7" : "1.0"}x（點擊切換 {speedMult < 1 ? "1.0" : "0.7"}x）
             </button>
+          <div
+            className="p4-segmented"
+            role="group"
+            aria-label="模式"
+            data-testid="mode-toggle"
+            data-hints={showHints ? "on" : "off"}
+            style={{
+              display: "inline-flex",
+              border: "1px solid " + theme.border.default,
+              borderRadius: 999,
+              overflow: "hidden",
+              background: theme.bg.subtle,
+            }}
+          >
             <button
               type="button"
               data-testid="btn-hints"
-              onClick={() => setShowHints((h) => !h)}
-              style={btnStyle(showHints)}
+              aria-pressed={showHints}
+              onClick={() => setShowHints(true)}
+              style={segStyle(showHints)}
             >
-              攻略提示：{showHints ? "開" : "關"}
+              練習（有提示）
             </button>
+            <button
+              type="button"
+              data-testid="btn-hints-off"
+              aria-pressed={!showHints}
+              onClick={() => setShowHints(false)}
+              style={segStyle(!showHints)}
+            >
+              正式挑戰（無提示）
+            </button>
+          </div>
             <button
               type="button"
               data-testid="btn-restart"
               onClick={() => restartSim(moduleId, playerSlot, roleChoice, prisonChoice, true)}
-              style={{
-                ...btnStyle(true),
-                background: theme.fill.primary,
-                color: theme.text.onPrimary,
-                borderColor: theme.fill.primary,
-              }}
+              style={{ ...primaryStyle, padding: "4px 12px", fontSize: 12 }}
             >
               重新開始 (R)
             </button>
@@ -3659,10 +3855,10 @@ export default function TeaP4Simulator() {
         </div>
 
         {/* Main Workspace: Arena + HUD Panel */}
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(320px, 640px) minmax(280px, 1fr)", gap: 16, alignItems: "start" }}>
+        <div className="p4-main" style={{ display: "grid", gridTemplateColumns: "minmax(320px, 1fr) clamp(300px, 28vw, 380px)", gap: 12, alignItems: "start" }}>
           {/* Arena Canvas */}
-          <div style={{ ...cardStyle, padding: 10, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-            <div style={{ position: "relative", width: "100%", maxWidth: 620 }}>
+          <div className="p4-arena-card" style={{ ...cardStyle, padding: 8, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+            <div className="p4-canvas-wrap" style={{ position: "relative", width: "100%", maxWidth: 620 }}>
             <canvas
               ref={canvasRef}
               width={CANVAS_SIZE}
@@ -3687,6 +3883,35 @@ export default function TeaP4Simulator() {
                 display: "block",
               }}
             />
+            {started && showHints && autoAttack && hud.outcome === "playing" && hud.stillnessWarn && (
+              <div
+                data-testid="stillness-aa-banner"
+                data-lead-sec={hud.stillnessLeadSec}
+                role="alert"
+                style={{
+                  position: "absolute",
+                  top: 10,
+                  left: 12,
+                  right: 12,
+                  zIndex: 20,
+                  pointerEvents: "none",
+                  padding: "12px 18px",
+                  borderRadius: 12,
+                  background: "rgba(220, 38, 38, 0.96)",
+                  border: "2.5px solid #fde047",
+                  boxShadow: "0 8px 28px rgba(220, 38, 38, 0.72)",
+                  textAlign: "center",
+                  color: "#ffffff",
+                }}
+              >
+                <div style={{ fontSize: 18, fontWeight: 900, letterSpacing: "0.02em", lineHeight: 1.25 }}>
+                  ⚠ 靜止命令！先按 E 停手收刀！（約 {hud.stillnessLeadSec.toFixed(1)}s 後判定）
+                </div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#fef08a", marginTop: 3 }}>
+                  目前平A預設開啟中，不收刀會直接判團滅（優先按 E，亦可按 Esc 或點擊下方收刀按鈕）
+                </div>
+              </div>
+            )}
             {!started && (
               <div
                 data-testid="ready-overlay"
@@ -3711,7 +3936,9 @@ export default function TeaP4Simulator() {
                 <button
                   type="button"
                   data-testid="btn-start"
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.currentTarget.blur();
+                    window.focus();
                     startedRef.current = true;
                     setStarted(true);
                   }}
@@ -3757,7 +3984,7 @@ export default function TeaP4Simulator() {
                     color: autoAttack ? theme.text.warning : theme.text.success,
                   }}
                 >
-                  {autoAttack ? "⚔ 平A：開啟（Esc / E 停手）" : "✋ 已停手收刀（安全）"}
+                  {autoAttack ? "⚔ 平A：開啟（按 E / Esc 停手）" : "✋ 已停手收刀（安全）"}
                 </button>
                 <button type="button" data-testid="btn-jump" onClick={triggerJump} style={btnStyle(false)}>
                   跳躍 (Space)
@@ -3784,7 +4011,7 @@ export default function TeaP4Simulator() {
           </div>
 
           {/* Right HUD Panel */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <div className="p4-side" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {/* Cast Bar & Current Phase */}
             <div style={cardStyle}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, color: theme.text.secondary }}>
@@ -3796,7 +4023,7 @@ export default function TeaP4Simulator() {
               </div>
 
               {/* Cast bar */}
-              <div data-testid="cast-bar" style={{ marginTop: 10 }}>
+              <div data-testid="cast-bar" style={{ marginTop: 8 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 600, marginBottom: 4 }}>
                   <span
                     style={{
@@ -3869,6 +4096,7 @@ export default function TeaP4Simulator() {
             {hud.outcome !== "playing" && (
               <div
                 data-testid="result-banner"
+                className={"p4-result " + (hud.outcome === "clear" ? "pass" : "fail")}
                 style={{
                   ...cardStyle,
                   background: hud.outcome === "clear" ? theme.fill.successSubtle : theme.fill.dangerSubtle,
@@ -3877,30 +4105,48 @@ export default function TeaP4Simulator() {
               >
                 <div
                   style={{
-                    fontSize: 16,
-                    fontWeight: 700,
+                    fontSize: 17,
+                    fontWeight: 800,
                     color: hud.outcome === "clear" ? theme.text.success : theme.text.danger,
                   }}
                 >
                   {hud.outcome === "clear" ? "✓ " : "✗ "}
                   {hud.outcomeTitle}
                 </div>
-                <div style={{ fontSize: 13, marginTop: 4, color: theme.text.primary }}>
-                  {hud.outcomeDetail}
+                {hud.outcome === "fail" ? (
+                  <ul
+                    data-testid="result-reasons"
+                    style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 13, lineHeight: 1.55, color: theme.text.primary }}
+                  >
+                    {splitReasons(hud.outcomeDetail).map((r, i) => (
+                      <li key={i}>{r}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div style={{ fontSize: 13, marginTop: 4, color: theme.text.primary }}>
+                    {hud.outcomeDetail}
+                  </div>
+                )}
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+                  <button
+                    type="button"
+                    data-testid="btn-retry"
+                    onClick={() => restartSim(moduleId, playerSlot, roleChoice, prisonChoice, true)}
+                    style={primaryStyle}
+                  >
+                    再練一次 (R)
+                  </button>
+                  {nextModule && (
+                    <button
+                      type="button"
+                      data-testid="btn-next-module"
+                      onClick={() => handleModuleChange(nextModule.id)}
+                      style={{ ...btnStyle(false), borderColor: theme.border.strong }}
+                    >
+                      下一階段：{nextModule.short} →
+                    </button>
+                  )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => restartSim(moduleId, playerSlot, roleChoice, prisonChoice, true)}
-                  style={{
-                    ...btnStyle(true),
-                    marginTop: 10,
-                    background: theme.fill.primary,
-                    color: theme.text.onPrimary,
-                    borderColor: theme.fill.primary,
-                  }}
-                >
-                  再練一次 (R)
-                </button>
               </div>
             )}
 
