@@ -70,7 +70,11 @@ export function PhasePage({ theme }: PhasePageProps) {
           </div>
         </div>
       </section>
-      <GuideReader markdown={phase.guide.markdown} imageBase={phase.guide.imageBase} />
+      <GuideReader
+        key={`${raid.id}/${phase.id}`}
+        markdown={phase.guide.markdown}
+        imageBase={phase.guide.imageBase}
+      />
     </main>
   );
 }

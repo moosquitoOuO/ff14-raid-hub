@@ -105,6 +105,7 @@ export function flattenText(node: unknown): string {
 
 type MdNode = {
   type: string;
+  depth?: number;
   value?: string;
   children?: MdNode[];
   data?: Record<string, unknown>;
@@ -162,5 +163,29 @@ function rewriteHtmlIdAnchors(node: MdNode): void {
 export function remarkHtmlIdAnchors() {
   return (tree: MdNode) => {
     rewriteHtmlIdAnchors(tree);
+  };
+}
+
+function stampGuideHeadingIds(node: MdNode, ids: string[], cursor: { index: number }): void {
+  if (node.type === "heading" && (node.depth === 2 || node.depth === 3)) {
+    const id = ids[cursor.index];
+    cursor.index += 1;
+    if (id) {
+      node.data = {
+        ...(node.data ?? {}),
+        hProperties: {
+          ...((node.data?.hProperties as Record<string, unknown> | undefined) ?? {}),
+          id,
+        },
+      };
+    }
+  }
+  for (const child of node.children ?? []) stampGuideHeadingIds(child, ids, cursor);
+}
+
+/** Stamp TOC heading ids onto h2/h3 so React re-renders cannot drop or renumber them. */
+export function remarkGuideHeadingIds(ids: string[]) {
+  return () => (tree: MdNode) => {
+    stampGuideHeadingIds(tree, ids, { index: 0 });
   };
 }
