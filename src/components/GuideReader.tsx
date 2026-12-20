@@ -18,7 +18,7 @@ const CALLOUT_LABELS: Record<string, string> = {
   CAUTION: "小心",
 };
 
-const CALLOUT_RE = /^\[!(TIP|NOTE|WARNING|IMPORTANT|CAUTION)\]\s*/i;
+const CALLOUT_RE = /^\s*\[!(TIP|NOTE|WARNING|IMPORTANT|CAUTION)\]\s*/i;
 
 function headingIdFactory() {
   const seen = new Map<string, number>();
@@ -30,11 +30,20 @@ function headingIdFactory() {
   };
 }
 
-function stripCalloutMarker(node: ReactNode): ReactNode {
-  if (typeof node === "string") return node.replace(CALLOUT_RE, "");
-  if (Array.isArray(node)) return node.map((child, index) => <span key={index}>{stripCalloutMarker(child)}</span>);
+function stripCalloutMarker(node: ReactNode, state = { stripped: false }): ReactNode {
+  if (state.stripped) return node;
+  if (typeof node === "string") {
+    if (!CALLOUT_RE.test(node) && !/\[!(TIP|NOTE|WARNING|IMPORTANT|CAUTION)\]/i.test(node)) {
+      return node;
+    }
+    state.stripped = true;
+    return node.replace(CALLOUT_RE, "").replace(/\[!(TIP|NOTE|WARNING|IMPORTANT|CAUTION)\]\s*/i, "");
+  }
+  if (Array.isArray(node)) {
+    return node.map((child, index) => <span key={index}>{stripCalloutMarker(child, state)}</span>);
+  }
   if (isValidElement<{ children?: ReactNode }>(node) && node.props.children != null) {
-    return cloneElement(node, undefined, stripCalloutMarker(node.props.children));
+    return cloneElement(node, undefined, stripCalloutMarker(node.props.children, state));
   }
   return node;
 }

@@ -1,18 +1,30 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import type { PhaseDefinition, RaidDefinition } from "../data/raids";
+import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 
 type SimulatorHostProps = {
   raid: RaidDefinition;
   phase: PhaseDefinition;
+  theme: ThemeKind;
 };
 
-export function SimulatorHost({ raid, phase }: SimulatorHostProps) {
+export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const [focused, setFocused] = useState(false);
   const navigate = useNavigate();
   const liveSimPhases = raid.phases.filter((item) => item.simulator);
+  const simulatorSrc = phase.simulator?.src ?? "";
+  const themeForSrcRef = useRef(theme);
+  themeForSrcRef.current = theme;
+
+  // Keep the iframe URL stable after first paint so a portal theme toggle
+  // can sync through localStorage/storage events without resetting the sim.
+  const iframeSrc = useMemo(
+    () => withThemeQuery(simulatorSrc, themeForSrcRef.current),
+    [simulatorSrc],
+  );
 
   const focusSimulator = () => {
     const frame = iframeRef.current;
@@ -27,6 +39,7 @@ export function SimulatorHost({ raid, phase }: SimulatorHostProps) {
   };
 
   useEffect(() => {
+    setFocused(false);
     focusSimulator();
   }, [phase.id]);
 
@@ -82,7 +95,7 @@ export function SimulatorHost({ raid, phase }: SimulatorHostProps) {
           ref={iframeRef}
           className="sim-frame"
           title={phase.simulator.title}
-          src={phase.simulator.src}
+          src={iframeSrc}
           onLoad={focusSimulator}
         />
         {!focused ? <div className="sim-focus-hint">點一下模擬器畫面，即可使用 WASD 與快捷鍵</div> : null}

@@ -2,6 +2,8 @@
 
 這個網站用資料驅動。畫面會讀 `src/data/raids.ts`，內容檔放在 `src/content/raids/<raid-id>/<phase-id>/`。模擬器本體請保持原樣接入，不要改判定、座標或操作邏輯。
 
+新增或改版攻略／模擬器時，請先遵循 [UNIFIED_STYLE_TEMPLATE.md](./UNIFIED_STYLE_TEMPLATE.md)，讓版面、提示框、深淺色與操作慣例和現有 TEA 內容一致。整合站只負責外層導覽與主題同步，不改寫已驗證的攻略原文或模擬器判定。
+
 ## 目錄約定
 
 ```
