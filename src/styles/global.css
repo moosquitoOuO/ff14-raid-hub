@@ -460,9 +460,21 @@ select {
 
 .guide-body h1,
 .guide-body h2,
-.guide-body h3 {
+.guide-body h3,
+.guide-anchor {
   scroll-margin-top: 108px;
+}
+
+.guide-body h1,
+.guide-body h2,
+.guide-body h3 {
   line-height: 1.35;
+}
+
+.guide-anchor {
+  display: block;
+  height: 0;
+  overflow: hidden;
 }
 
 .guide-body h1 {
@@ -727,7 +739,8 @@ select {
 
   .guide-body h1,
   .guide-body h2,
-  .guide-body h3 {
+  .guide-body h3,
+  .guide-anchor {
     scroll-margin-top: 168px;
   }
 
