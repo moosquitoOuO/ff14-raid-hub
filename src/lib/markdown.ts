@@ -12,6 +12,19 @@ export function slugifyHeading(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+export function headingAnchorBase(text: string): string {
+  const cleaned = text.replace(/[*_`]/g, "").trim();
+  const stage = /^階段\s*(\d+)/.exec(cleaned);
+  if (stage) return `stage-${stage[1]}`;
+  return slugifyHeading(cleaned) || "section";
+}
+
+export function uniqueHeadingId(base: string, seen: Map<string, number>): string {
+  const count = seen.get(base) ?? 0;
+  seen.set(base, count + 1);
+  return count === 0 ? base : `${base}-${count + 1}`;
+}
+
 export function extractToc(markdown: string): TocItem[] {
   const items: TocItem[] = [];
   const seen = new Map<string, number>();
@@ -20,11 +33,8 @@ export function extractToc(markdown: string): TocItem[] {
     if (!match) continue;
     const level = match[1].length as 2 | 3;
     const text = match[2].replace(/[*_`]/g, "").trim();
-    const base = slugifyHeading(text) || "section";
-    const count = seen.get(base) ?? 0;
-    seen.set(base, count + 1);
     items.push({
-      id: count === 0 ? base : `${base}-${count + 1}`,
+      id: uniqueHeadingId(headingAnchorBase(text), seen),
       text,
       level,
     });
@@ -42,18 +52,43 @@ export function resolveAssetUrl(src: string | undefined, imageBase: string): str
 }
 
 const INTERNAL_VERSION_LINE = /^>\s*\*\*版本\*\*/;
+const H1_VERSION_SUFFIX = /\s*[（(]v\d+(?:-[A-Za-z0-9]+)?[）)]\s*$/u;
+
+function htmlishToMarkdown(fragment: string): string {
+  return fragment
+    .replace(/<strong>([\s\S]*?)<\/strong>/gi, "**$1**")
+    .replace(/<p>([\s\S]*?)<\/p>/gi, "$1\n\n")
+    .replace(/<\/?ul>/gi, "\n")
+    .replace(/<li>([\s\S]*?)<\/li>/gi, "- $1\n")
+    .replace(/<\/?div[^>]*>/gi, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function unwrapGuideHtmlBlocks(markdown: string): string {
+  return markdown.replace(
+    /<div\s+class="(?:phase|figgrid)"(?:\s+markdown="1")?\s*>\s*([\s\S]*?)\s*<\/div>/gi,
+    (_, inner: string) => `\n\n${htmlishToMarkdown(inner)}\n\n`,
+  );
+}
+
+export function stripHeadingVersionSuffix(text: string): string {
+  return text.replace(H1_VERSION_SUFFIX, "").trim();
+}
 
 export function playerFacingMarkdown(markdown: string): string {
-  return markdown
+  const visible = markdown
     .split(/\r?\n/)
     .filter((line) => !INTERNAL_VERSION_LINE.test(line))
-    .map((line) =>
-      line
+    .map((line) => {
+      if (/^#\s+/.test(line)) return stripHeadingVersionSuffix(line);
+      return line
         .replace(/（v\d+(?:-[A-Za-z]+)?）/g, "")
         .replace(/\bv\d+-styled\b/gi, "")
-        .replace(/統一風格版?/g, ""),
-    )
+        .replace(/統一風格版?/g, "");
+    })
     .join("\n");
+  return unwrapGuideHtmlBlocks(visible);
 }
 
 export function flattenText(node: unknown): string {
