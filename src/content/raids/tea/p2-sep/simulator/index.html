@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>早八健康步道｜絕亞歷山大 P2 sep改 互動式模擬器 v3</title>
+  <title>早八健康步道｜絕亞歷山大 P2 sep改 互動式模擬器 v4</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23d4a853%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%231b1408%22>P2</text></svg>" />
   <script>
     /* 主題：?theme= → 整合站 ff14-raid-portal-theme → 自己的 tea-sim-theme → 預設 dark */
@@ -15,7 +15,7 @@
     })();
   </script>
   <style>
-/* 早八健康步道｜絕亞歷山大 P2 sep改 模擬器 v3-styled
+/* 早八健康步道｜絕亞歷山大 P2 sep改 模擬器 v4-ux-fixed
    Design Tokens 取自 UNIFIED_STYLE_TEMPLATE.md 第 2 節（整合站 global.css）。
    場地 SVG 內部繪圖色、職能色、Buff 色票屬機制辨識，維持原樣。 */
 /* ===== 深色（預設）：亞歷山大齒輪／黃銅金 × 深岩 ===== */
@@ -329,12 +329,63 @@ html[data-theme="light"] .btn-ghost:hover,
 html[data-theme="light"] .segmented button:hover { color: var(--brass-deep); }
 html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
+
+/* ===== v4-ux-fixed: 場地旁操作提示、拖曳互動、正式挑戰準備覆蓋層、舊毒保留樣式 ===== */
+.arena-box { position: relative; }
+.arena-svg { touch-action: none; user-select: none; cursor: crosshair; }
+.arena-footer-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; width: 100%; max-width: 560px; flex-wrap: wrap;
+}
+.arena-hint-pill {
+  font-size: 0.74rem; font-weight: 600; color: var(--text-muted);
+  background: var(--bg-soft); border: 1px solid var(--line);
+  border-radius: var(--radius-pill); padding: 2px 10px;
+  line-height: 1.4;
+}
+.challenge-overlay {
+  position: absolute; inset: 0; z-index: 12;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(11, 13, 18, 0.68);
+  backdrop-filter: blur(3px);
+  border-radius: inherit;
+  padding: 16px;
+}
+.challenge-overlay-card {
+  max-width: 310px; width: 100%; text-align: center;
+  background: var(--bg-card); color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 18px 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.challenge-overlay-badge {
+  font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em;
+  color: var(--brass-bright); background: var(--callout-tip);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
+  padding: 2px 10px;
+}
+.challenge-overlay-title {
+  margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--text);
+}
+.challenge-overlay-desc {
+  margin: 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.45;
+}
+.challenge-start-btn {
+  margin-top: 4px; width: 100%; justify-content: center; font-weight: 800;
+}
+.pill.is-expiring {
+  opacity: 0.72;
+  border: 1px dashed rgba(255, 255, 255, 0.75);
+}
+
 </style>
 </head>
 <body>
   <header class="sim-topbar">
     <div class="bar-row">
-      <span class="sim-badge brand-badge">TEA P2 v3</span>
+      <span class="sim-badge brand-badge">TEA P2 v4</span>
       <h1 class="sim-title">絕亞歷山大 P2 sep改 互動式模擬器</h1>
       <span class="brand-sub">依據 BV1Hd4y1S7yg</span>
       <div class="bar-right">
@@ -350,8 +401,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       <div class="ctl">
         <span class="ctl-label">模式</span>
         <div class="segmented" id="modeSeg" role="group" aria-label="模式">
-          <button type="button" data-mode="practice" aria-pressed="false">練習（有提示）</button>
-          <button type="button" data-mode="challenge" aria-pressed="true">正式挑戰（無提示）</button>
+          <button type="button" data-mode="practice" aria-pressed="true">練習（有提示）</button>
+          <button type="button" data-mode="challenge" aria-pressed="false">正式挑戰（無提示）</button>
         </div>
       </div>
       <div class="ctl">
@@ -372,8 +423,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       <!-- 原 v2 下拉選單保留為隱藏的狀態來源（app.js 判定邏輯完全不動），由上方藥丸／分段按鈕驅動 -->
       <div class="state-source" hidden>
         <select id="modeSelect">
+          <option value="practice" selected>分階段練習</option>
           <option value="challenge">正式挑戰（全流程・無提示）</option>
-          <option value="practice">分階段練習</option>
         </select>
         <select id="roleSelect">
           <option value="MT">MT（坦・正義號）</option>
@@ -409,7 +460,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       <details class="card help-card" id="helpDetails">
         <summary class="card-title">操作說明（點開）</summary>
         <ul class="help-list">
-          <li><strong>點擊場地</strong>：移動角色至目標位置</li>
+          <li><strong>點擊／拖曳場地</strong>：點擊或按住拖曳移動角色</li>
           <li><strong>WASD / 方向鍵</strong>：微調角色位置</li>
           <li><kbd>Space</kbd> <strong>/ 確認站位</strong>：立即結算本階段</li>
           <li><kbd>R</kbd>：重試本階段（結果視窗為通關時＝從頭挑戰）</li>
@@ -474,8 +525,19 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
             <g id="layerPlayers"></g>
             <g id="layerOverlay"></g>
           </svg>
+          <div id="challengeStartOverlay" class="challenge-overlay" style="display:none;" role="dialog" aria-label="開始正式挑戰">
+            <div class="challenge-overlay-card">
+              <div class="challenge-overlay-badge">正式挑戰・無提示</div>
+              <h3 class="challenge-overlay-title">準備就緒，手動開始計時</h3>
+              <p class="challenge-overlay-desc">先確認職能與三傳打法，按下開始才啟動倒數計時。</p>
+              <button id="startChallengeBtn" class="btn btn-primary challenge-start-btn" type="button">開始挑戰 (Enter / Space)</button>
+            </div>
+          </div>
         </div>
-        <div id="coordReadout" class="coord-readout mono">座標: (0.00, 0.00) | 場中</div>
+        <div class="arena-footer-bar">
+          <div id="arenaControlHint" class="arena-hint-pill">操作：點擊／拖曳場地移動・WASD／方向鍵微調・Space 結算・R 重試</div>
+          <div id="coordReadout" class="coord-readout mono">座標: (0.00, 0.00) | 場中</div>
+        </div>
       </div>
 
       <div class="action-bar control-dock">
@@ -773,10 +835,12 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
   // Global App State
   const state = {
-    mode: "challenge", // "challenge" | "practice"
+    mode: "practice", // "practice" (default) | "challenge"
     playerRole: "D3",
     pass3Mode: "vaccine_to_poison", // "vaccine_to_poison" | "dps_to_tn"
-    showHints: false,
+    showHints: true,
+    waitingStart: false,
+    pass3ColorMismatch: null,
     seed: Date.now() & 0xfffffff,
     rng: Math.random,
     stageIdx: 0,
@@ -826,6 +890,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
   // DOM refs
   const el = {
+    challengeStartOverlay: document.getElementById("challengeStartOverlay"),
+    startChallengeBtn: document.getElementById("startChallengeBtn"),
     modeSelect: document.getElementById("modeSelect"),
     roleSelect: document.getElementById("roleSelect"),
     pass3Select: document.getElementById("pass3Select"),
@@ -979,6 +1045,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         alive: true,
         poison: null,      // "alpha" | "beta" | "delta" | "gamma" | null
         poisonTimer: 0,
+        poisonExpiring: false,
         vaccine: null,     // set at Stage 7 end
         water: false,
         lightning: false,
@@ -1011,15 +1078,17 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     state.tankMitigated = false;
     state.passedThisStage = new Set();
     state.swappedPairs = new Set();
+    state.pass3ColorMismatch = null;
     state.pass3Stationary = [];
     state.pass3Partners = {};
+    state.pass3ColorMismatch = null;
     state.stPassD2Done = false;
     state.resolveLockUntil = 0;
     state.stageSnapshot = null;
     state.logs = [];
     state.ended = false;
     state.running = true;
-    state.paused = false;
+    state.paused = (state.mode === "practice");
 
     addLog(`新對局開始（職能：${state.playerRole}，初始毒：${state.initialPoisonGroup === "DPS" ? "4DPS" : "4TN"}，水：${waterHealer}，雷：${lightningDps}，Seed：${state.seed}）`, "info");
   }
@@ -1040,6 +1109,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       stageStartPos: { ...state.stageStartPos },
       pass3Stationary: [...state.pass3Stationary],
       pass3Partners: { ...state.pass3Partners },
+      pass3ColorMismatch: state.pass3ColorMismatch ? { ...state.pass3ColorMismatch } : null,
       players: JSON.parse(JSON.stringify(state.players)),
     };
   }
@@ -1064,6 +1134,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     state.stageStartPos = { ...snap.stageStartPos };
     state.pass3Stationary = [...snap.pass3Stationary];
     state.pass3Partners = { ...snap.pass3Partners };
+    state.pass3ColorMismatch = snap.pass3ColorMismatch ? { ...snap.pass3ColorMismatch } : null;
     state.players = JSON.parse(JSON.stringify(snap.players));
 
     const def = STAGES[state.stageIdx];
@@ -1074,7 +1145,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     state.stPassD2Done = false;
     state.running = true;
     state.ended = false;
-    state.paused = false;
+    state.paused = (state.mode === "practice");
     state.resolveLockUntil = performance.now() + 350;
 
     updateStageUI();
@@ -1103,8 +1174,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   function getWaterVulnHolder() { return ROLES.find(r => state.players[r].waterVuln); }
   function getLightVulnHolder() { return ROLES.find(r => state.players[r].lightVuln); }
 
-  function getPoisonedRoles() { return ROLES.filter(r => state.players[r].poison); }
-  function getUnpoisonedRoles() { return ROLES.filter(r => !state.players[r].poison); }
+  function getPoisonedRoles() { return ROLES.filter(r => state.players[r].poison && !state.players[r].poisonExpiring); }
+  function getUnpoisonedRoles() { return ROLES.filter(r => !state.players[r].poison || state.players[r].poisonExpiring); }
 
   // Safe non-overlapping angles (in deg) for all 8 roles in Stage 2 (Chakrams)
   function getChakramSafeAngleRad(role) {
@@ -1313,6 +1384,16 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   }
 
   function setupStage(stageIdx) {
+    state.pass3ColorMismatch = null;
+    if ([3, 6, 9, 10].includes(stageIdx)) {
+      for (const r of ROLES) {
+        if (state.players[r].poisonExpiring) {
+          state.players[r].poison = null;
+          state.players[r].poisonTimer = 0;
+          state.players[r].poisonExpiring = false;
+        }
+      }
+    }
     state.stageIdx = stageIdx;
     const def = STAGES[stageIdx];
     state.timer = def.duration;
@@ -1500,24 +1581,23 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     state.swappedPairs.add(key);
 
     const pa = state.players[roleA], pb = state.players[roleB];
-    if (stageIdx === 8) {
-      // Pass 3: unpoisoned member acquires poison matching their vaccine; poisoned member's old poison expires
-      if (pa.poison && !pb.poison) {
-        pb.poison = pb.vaccine || pa.poison; pb.poisonTimer = 36;
-        pa.poison = null; pa.poisonTimer = 0;
-      } else if (pb.poison && !pa.poison) {
-        pa.poison = pa.vaccine || pb.poison; pa.poisonTimer = 36;
-        pb.poison = null; pb.poisonTimer = 0;
-      }
+    const aHasActive = Boolean(pa.poison && !pa.poisonExpiring);
+    const bHasActive = Boolean(pb.poison && !pb.poisonExpiring);
+    // Real FFXIV TEA mechanic: receiver gains a fresh 36s Nisi (displays 35s on tick);
+    // passer RETAINS their remaining Nisi timer until natural expiry.
+    if (aHasActive && !pb.poison) {
+      pb.poison = pa.poison;
+      pb.poisonTimer = 36;
+      pb.poisonExpiring = false;
+      pa.poisonExpiring = true;
+      pa.poisonTimer = Math.max(4, Math.min(pa.poisonTimer || 8, 10));
       return true;
-    }
-    if (pa.poison && !pb.poison) {
-      pb.poison = pa.poison; pb.poisonTimer = 36;
-      pa.poison = null; pa.poisonTimer = 0;
-      return true;
-    } else if (pb.poison && !pa.poison) {
-      pa.poison = pb.poison; pa.poisonTimer = 36;
-      pb.poison = null; pb.poisonTimer = 0;
+    } else if (bHasActive && !pa.poison) {
+      pa.poison = pb.poison;
+      pa.poisonTimer = 36;
+      pa.poisonExpiring = false;
+      pb.poisonExpiring = true;
+      pb.poisonTimer = Math.max(4, Math.min(pb.poisonTimer || 8, 10));
       return true;
     }
     return false;
@@ -1615,6 +1695,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       for (const r of ROLES) {
         state.players[r].poison = null;
         state.players[r].poisonTimer = 0;
+        state.players[r].poisonExpiring = false;
         state.players[r].vaccine = null;
       }
     }
@@ -1836,19 +1917,29 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         errors.push("未於 3 GCD 內轉火打破巡航驅逐者的「等離子護盾」，飛機狂暴團滅！");
       }
     } else if (s === 8) {
-      // Pass 3 (use frozen stationary & partner mapping so immediate poison swap never breaks validation)
+      // Pass 3: validate BOTH correct target AND exact poison color === receiver vaccine
       const stationary = state.pass3Stationary;
       const isStationary = stationary.includes(r);
-
-      if (isStationary) {
+      if (state.pass3ColorMismatch) {
+        const mm = state.pass3ColorMismatch;
+        errors.push("第三次傳毒毒色錯誤：誤將 " + POISON_META[mm.got].name + "（" + POISON_META[mm.got].greek + "）與需要 " + POISON_META[mm.need].name + "（" + POISON_META[mm.need].greek + "）疫苗的 " + mm.other + " 傳毒，終審閉庭必定團滅！");
+      } else if (isStationary) {
         if (dist(p, state.stageStartPos) > 0.16) {
-          errors.push(`目前為「${state.pass3Mode === "vaccine_to_poison" ? "疫苗找毒" : "D 找 TN"}」打法，你屬於被找方，應該原地不動等待隊友來接毒，不可亂動！`);
+          errors.push("目前為「" + (state.pass3Mode === "vaccine_to_poison" ? "疫苗找毒" : "D 找 TN") + "」打法，你屬於被找方，應該原地不動等待隊友來接毒，不可亂動！");
+        } else if (p.poison && !p.poisonExpiring && p.vaccine && p.poison !== p.vaccine) {
+          errors.push("第三次傳毒毒色錯誤：收到 " + POISON_META[p.poison].name + "（" + POISON_META[p.poison].greek + "），與自身疫苗 " + POISON_META[p.vaccine].name + "（" + POISON_META[p.vaccine].greek + "）不符！");
         }
       } else {
         const partner = state.pass3Partners[r];
         if (!state.passedThisStage.has(r) && (!partner || dist(p, state.players[partner]) > 0.16)) {
-          const col = p.poison || p.vaccine;
-          errors.push(`第三次傳毒失敗：未與對應顏色的 ${partner}（${col ? POISON_META[col].name : ""}）完成接觸傳毒！`);
+          const col = (p.poison && !p.poisonExpiring) ? p.poison : p.vaccine;
+          errors.push("第三次傳毒失敗：未與對應顏色的 " + partner + "（" + (col ? POISON_META[col].name : "") + "）完成接觸傳毒！");
+        } else if (partner) {
+          const pp = state.players[partner];
+          const receiver = (p.poison && !p.poisonExpiring) ? p : ((pp.poison && !pp.poisonExpiring) ? pp : null);
+          if (receiver && receiver.vaccine && receiver.poison !== receiver.vaccine) {
+            errors.push("第三次傳毒毒色錯誤：接毒者獲得 " + POISON_META[receiver.poison].name + "（" + POISON_META[receiver.poison].greek + "），與其疫苗 " + POISON_META[receiver.vaccine].name + "（" + POISON_META[receiver.vaccine].greek + "）不符！");
+          }
         }
       }
     } else if (s === 9) {
@@ -2001,15 +2092,27 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           state.passedThisStage.add(r);
           performPoisonSwap(r, partner, 8);
         }
-      } else if (!state.passedThisStage.has(r) && partner && dist(me, state.players[partner]) <= 0.16) {
-        state.passedThisStage.add(r);
-        performPoisonSwap(r, partner, 8);
+      } else if (!state.passedThisStage.has(r)) {
+        const touchedWrong = state.pass3Stationary.find(other => other !== partner && dist(me, state.players[other]) <= 0.16);
+        if (touchedWrong) {
+          const op = state.players[touchedWrong];
+          const giver = (me.poison && !me.poisonExpiring) ? me : ((op.poison && !op.poisonExpiring) ? op : null);
+          const receiver = giver === me ? op : me;
+          if (giver && receiver && receiver.vaccine && giver.poison !== receiver.vaccine) {
+            state.pass3ColorMismatch = { other: touchedWrong, got: giver.poison, need: receiver.vaccine };
+          }
+          state.passedThisStage.add(r);
+          performPoisonSwap(r, touchedWrong, 8);
+        } else if (partner && dist(me, state.players[partner]) <= 0.16) {
+          state.passedThisStage.add(r);
+          performPoisonSwap(r, partner, 8);
+        }
       }
     }
   }
 
   function resolveStageNow(force = false) {
-    if (!state.running || state.ended) return;
+    if (!state.running || state.ended || state.waitingStart) return;
     if (!force && performance.now() < state.resolveLockUntil) return;
 
     snapAiAndCompleteAutoPasses();
@@ -2090,7 +2193,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       state.stageIdx === 11 && (r === "MT" || r === "ST") && !state.tankMitigated
         ? "inline-block" : "none";
     el.pauseBtn.style.display = state.mode === "practice" ? "inline-block" : "none";
-    el.pauseBtn.textContent = state.paused ? "繼續倒數" : "暫停倒數";
+    el.pauseBtn.textContent = state.paused ? "開始倒數" : "暫停倒數";
   }
 
   function renderPartyAndSelf() {
@@ -2099,7 +2202,11 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       const pills = [];
       if (p.poison) {
         const pm = POISON_META[p.poison];
-        pills.push(`<span class="pill ${pm.cls}">${pm.greek} ${pm.name}</span>`);
+        const sec = Math.max(1, Math.ceil(p.poisonTimer));
+        const expCls = p.poisonExpiring ? " is-expiring" : "";
+        const label = p.poisonExpiring ? (pm.greek + " 餘" + sec + "s") : (pm.greek + " " + pm.name + " " + sec + "s");
+        const tip = p.poisonExpiring ? "已傳出，保留剩餘時間至自然消失" : "最終判決毒";
+        pills.push('<span class="pill ' + pm.cls + expCls + '" title="' + tip + '">' + label + '</span>');
       }
       if (p.vaccine) {
         const vm = POISON_META[p.vaccine];
@@ -2403,7 +2510,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     const dt = Math.min(0.05, (now - lastTs) / 1000);
     lastTs = now;
 
-    if (state.running && !state.ended) {
+    if (state.running && !state.ended && !state.waitingStart) {
       // Keyboard movement for player
       const me = state.players[state.playerRole];
       let kx = 0, ky = 0;
@@ -2464,30 +2571,71 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         }
       }
 
-      // Real-time passing detection in passing stages (2, 5, 8) with IMMEDIATE poison HUD update
-      if ([2, 5, 8].includes(state.stageIdx) && !state.passedThisStage.has(state.playerRole)) {
-        let partner = null;
-        if (state.stageIdx === 2) {
-          const m = { D1: "MT", MT: "D1", D3: "H1", H1: "D3", D4: "H2", H2: "D4", D2: "ST", ST: "D2" };
-          partner = m[state.playerRole];
-        } else if (state.stageIdx === 5) {
-          const m = {
-            MT: "D1", D1: "MT", H1: state.enumUpperDps, [state.enumUpperDps]: "H1",
-            H2: state.enumLowerDps, [state.enumLowerDps]: "H2", ST: "D2", D2: "ST",
-          };
-          partner = m[state.playerRole];
-        } else if (state.stageIdx === 8) {
-          partner = state.pass3Partners[state.playerRole] || null;
-        }
-        if (partner && dist(me, state.players[partner]) <= 0.13) {
-          state.passedThisStage.add(state.playerRole);
-          performPoisonSwap(state.playerRole, partner, state.stageIdx);
-          addLog(`已與 ${partner} 完成接觸傳毒（毒狀態已即時更新）！`, "ok");
-          renderPartyAndSelf();
-          renderArena();
+      // Real-time poison timer countdown (natural expiry for old passed poison)
+      for (const r of ROLES) {
+        const pl = state.players[r];
+        if (pl.poison && !state.paused) {
+          pl.poisonTimer = Math.max(0, pl.poisonTimer - dt);
+          if (pl.poisonExpiring && pl.poisonTimer <= 0) {
+            pl.poison = null;
+            pl.poisonExpiring = false;
+          }
         }
       }
 
+      // Real-time passing detection in passing stages (2, 5, 8) with IMMEDIATE poison HUD update & Pass 3 color check
+      if ([2, 5, 8].includes(state.stageIdx) && !state.passedThisStage.has(state.playerRole)) {
+        if (state.stageIdx === 8) {
+          const isStat = state.pass3Stationary.includes(state.playerRole);
+          const partner = state.pass3Partners[state.playerRole] || null;
+          if (!isStat) {
+            const touched = state.pass3Stationary.find(other => dist(me, state.players[other]) <= 0.13);
+            if (touched) {
+              const op = state.players[touched];
+              const giver = (me.poison && !me.poisonExpiring) ? me : ((op.poison && !op.poisonExpiring) ? op : null);
+              const receiver = giver === me ? op : me;
+              state.passedThisStage.add(state.playerRole);
+              performPoisonSwap(state.playerRole, touched, 8);
+              if (giver && receiver && receiver.vaccine && giver.poison !== receiver.vaccine) {
+                state.pass3ColorMismatch = { other: touched, got: giver.poison, need: receiver.vaccine };
+                triggerFail([
+                  "第三次傳毒毒色錯誤：誤將 " + POISON_META[giver.poison].name + "（" + POISON_META[giver.poison].greek + "）與需要 " + POISON_META[receiver.vaccine].name + "（" + POISON_META[receiver.vaccine].greek + "）疫苗的 " + touched + " 傳毒，終審閉庭必定團滅！"
+                ]);
+                return;
+              } else {
+                addLog("已與 " + touched + " 完成同色傳毒（" + (giver ? POISON_META[giver.poison].name : "") + "），傳出者保留舊毒剩餘時間至自然消失！", "ok");
+                renderPartyAndSelf();
+                renderArena();
+              }
+            }
+          } else if (partner && dist(me, state.players[partner]) <= 0.13) {
+            state.passedThisStage.add(state.playerRole);
+            performPoisonSwap(state.playerRole, partner, 8);
+            addLog("已與 " + partner + " 完成同色傳毒，傳出者保留舊毒剩餘時間至自然消失！", "ok");
+            renderPartyAndSelf();
+            renderArena();
+          }
+        } else {
+          let partner = null;
+          if (state.stageIdx === 2) {
+            const m = { D1: "MT", MT: "D1", D3: "H1", H1: "D3", D4: "H2", H2: "D4", D2: "ST", ST: "D2" };
+            partner = m[state.playerRole];
+          } else if (state.stageIdx === 5) {
+            const m = {
+              MT: "D1", D1: "MT", H1: state.enumUpperDps, [state.enumUpperDps]: "H1",
+              H2: state.enumLowerDps, [state.enumLowerDps]: "H2", ST: "D2", D2: "ST",
+            };
+            partner = m[state.playerRole];
+          }
+          if (partner && dist(me, state.players[partner]) <= 0.13) {
+            state.passedThisStage.add(state.playerRole);
+            performPoisonSwap(state.playerRole, partner, state.stageIdx);
+            addLog("已與 " + partner + " 完成接觸傳毒（傳出者保留舊毒剩餘時間至自然消失）！", "ok");
+            renderPartyAndSelf();
+            renderArena();
+          }
+        }
+      }
       // Timer countdown
       if (!state.paused) {
         state.stageElapsed += dt;
@@ -2504,26 +2652,74 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     requestAnimationFrame(tick);
   }
 
-  // Event listeners
-  el.arenaSvg.addEventListener("click", (e) => {
-    if (!state.running || state.ended) return;
+  // Event listeners: Click AND Drag (mouse/touch) movement on arena
+  let isPointerDragging = false;
+  function movePlayerToClientPoint(clientX, clientY) {
+    if (!state.running || state.ended || state.waitingStart) return;
     const rect = el.arenaSvg.getBoundingClientRect();
-    const sx = ((e.clientX - rect.left) / rect.width) * 240 - 120;
-    const sy = ((e.clientY - rect.top) / rect.height) * 240 - 120;
+    const sx = ((clientX - rect.left) / rect.width) * 240 - 120;
+    const sy = ((clientY - rect.top) / rect.height) * 240 - 120;
     const clamped = clampToArena(sx / 100, sy / 100);
     const me = state.players[state.playerRole];
     me.tx = clamped.x;
     me.ty = clamped.y;
     renderArena();
+  }
+  el.arenaSvg.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    if (!state.running || state.ended || state.waitingStart) return;
+    isPointerDragging = true;
+    try { el.arenaSvg.setPointerCapture(e.pointerId); } catch (_) {}
+    movePlayerToClientPoint(e.clientX, e.clientY);
   });
+  el.arenaSvg.addEventListener("pointermove", (e) => {
+    if (!isPointerDragging) return;
+    movePlayerToClientPoint(e.clientX, e.clientY);
+  });
+  function endPointerDrag(e) {
+    if (!isPointerDragging) return;
+    isPointerDragging = false;
+    try { el.arenaSvg.releasePointerCapture(e.pointerId); } catch (_) {}
+  }
+  el.arenaSvg.addEventListener("pointerup", endPointerDrag);
+  el.arenaSvg.addEventListener("pointercancel", endPointerDrag);
+
+  function syncStartOverlay() {
+    if (el.challengeStartOverlay) {
+      el.challengeStartOverlay.style.display =
+        (state.mode === "challenge" && state.waitingStart && !state.ended) ? "flex" : "none";
+    }
+    if (el.resolveBtn) {
+      el.resolveBtn.disabled = Boolean(state.waitingStart);
+    }
+  }
+
+  function beginChallenge() {
+    if (!state.waitingStart || state.ended) return;
+    state.waitingStart = false;
+    state.resolveLockUntil = performance.now() + 260;
+    addLog("正式挑戰開始！倒數計時啟動，請完成開局八方站位。", "ok");
+    syncStartOverlay();
+    renderAll();
+  }
+
+  if (el.startChallengeBtn) {
+    el.startChallengeBtn.addEventListener("click", beginChallenge);
+  }
 
   window.addEventListener("keydown", (e) => {
+    if (state.waitingStart && !state.ended && (e.code === "Enter" || e.code === "Space")) {
+      if (document.activeElement && document.activeElement.tagName === "SELECT") return;
+      e.preventDefault();
+      beginChallenge();
+      return;
+    }
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
       if (document.activeElement && document.activeElement.tagName === "SELECT") return;
       e.preventDefault();
     }
     state.keys[e.code] = true;
-    if (e.code === "Space" && state.running && !state.ended) {
+    if (e.code === "Space" && state.running && !state.ended && !state.waitingStart) {
       resolveStageNow();
     }
   });
@@ -2597,10 +2793,12 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     updateStageUI();
   });
 
-  function startFresh(seedOverride) {
+  function startFresh(seedOverride, autoStartOverride = false) {
     hideModal();
     initScenario(seedOverride);
+    state.waitingStart = (state.mode === "challenge" && !autoStartOverride);
     setupStage(0);
+    syncStartOverlay();
     renderAll();
   }
 
@@ -2608,18 +2806,27 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   el.modalRestartBtn.addEventListener("click", () => startFresh());
   el.modalRetryStageBtn.addEventListener("click", () => {
     hideModal();
+    state.waitingStart = false;
+    syncStartOverlay();
     restoreStageSnapshot();
   });
   el.modalCloseBtn.addEventListener("click", hideModal);
 
   // Populate stage jump dropdown
-  el.stageJumpSelect.innerHTML = STAGES.map((s, i) => `<option value="${i}">${i + 1}. ${s.title}</option>`).join("");
+  el.stageJumpSelect.innerHTML = STAGES.map((s, i) => '<option value="' + i + '">' + (i + 1) + '. ' + s.title + '</option>').join("");
 
-  // Optional URL query params (?seed=123&role=D3&mode=challenge&pass3=vaccine_to_poison)
+  // Optional URL query params (?seed=123&role=D3&mode=challenge&autostart=1&pass3=vaccine_to_poison)
   const params = new URLSearchParams(window.location.search);
-  if (params.get("mode") === "practice") {
+  const modeParam = params.get("mode");
+  if (modeParam === "challenge") {
+    state.mode = "challenge";
+    state.showHints = false;
+    el.modeSelect.value = "challenge";
+  } else {
     state.mode = "practice";
+    state.showHints = true;
     el.modeSelect.value = "practice";
+    el.hintToggle.checked = true;
   }
   if (ROLES.includes(params.get("role"))) {
     state.playerRole = params.get("role");
@@ -2630,6 +2837,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     el.pass3Select.value = state.pass3Mode;
   }
   const seedParam = params.get("seed") ? Number(params.get("seed")) : undefined;
+  const autoStartParam = params.get("autostart") === "1";
 
   // Expose read-only test hook for smoke tests (does not reveal answers in UI)
   window.__TEA_SIM__ = {
@@ -2639,8 +2847,10 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       playerRole: state.playerRole,
       running: state.running,
       ended: state.ended,
+      waitingStart: state.waitingStart,
       mode: state.mode,
       seed: state.seed,
+      timer: state.timer,
       chakramAngleDeg: state.chakramAngleDeg,
       mines: state.mines,
       orangeZones: state.orangeZones,
@@ -2648,13 +2858,15 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       tankMitigated: state.tankMitigated,
       pass3Stationary: state.pass3Stationary,
       pass3Partners: state.pass3Partners,
+      pass3ColorMismatch: state.pass3ColorMismatch,
       players: state.players,
     }),
+    startChallenge: () => beginChallenge(),
   };
 
   drawStaticFloor();
   syncModeControls();
-  startFresh(seedParam);
+  startFresh(seedParam, autoStartParam);
   requestAnimationFrame(tick);
 })();
 
