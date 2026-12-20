@@ -483,6 +483,9 @@ function checkPublicLeaks(guides, helpers) {
   if (!read("src/components/GuideReader.tsx").includes("playerFacingMarkdown")) {
     details.push("GuideReader.tsx no longer uses playerFacingMarkdown()");
   }
+  if (!read("src/components/GuideReader.tsx").includes("remarkHtmlIdAnchors")) {
+    details.push("GuideReader.tsx no longer uses remarkHtmlIdAnchors()");
+  }
 
   for (const guide of guides) {
     const rendered = helpers.playerFacingMarkdown(guide.markdown);
@@ -519,6 +522,7 @@ function runSelfTest(helpers) {
   const p2Markdown = read("src/content/raids/tea/p2-sep/guide/tea-p2-sep-guide.md");
   const anchors = collectGuideAnchors(p2Markdown, helpers);
   if (!anchors.has("stage-1")) details.push("self-test: expected stage-1 heading anchor");
+  if (!anchors.has("fig-10")) details.push("self-test: expected fig-10 html anchor");
   if (anchors.has("stage-99")) details.push("self-test: missing heading was treated as present");
 
   const rawLeak = [
@@ -542,6 +546,13 @@ function runSelfTest(helpers) {
   const filteredLeaks = findPublicLeaks(filtered);
   if (filteredLeaks.length) {
     details.push(`self-test: filtered markdown still leaked (${filteredLeaks.join(", ")})`);
+  }
+  const v7Filtered = helpers.playerFacingMarkdown("# 絕亞歷山大（TEA）P2「sep改」圖文攻略（v7-final）\n");
+  if (v7Filtered.includes("v7-final") || findPublicLeaks(v7Filtered).length) {
+    details.push("self-test: v7-final heading suffix was not filtered");
+  }
+  if (helpers.stripHeadingVersionSuffix("絕亞歷山大（TEA）P2「sep改」圖文攻略（v7-final）").includes("v7-final")) {
+    details.push("self-test: stripHeadingVersionSuffix left v7-final on the P2 title");
   }
   if (!filtered.includes("當前版本滿血")) {
     details.push("self-test: legitimate 「當前版本」 text was treated as a leak");

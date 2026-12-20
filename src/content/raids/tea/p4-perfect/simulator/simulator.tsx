@@ -305,20 +305,20 @@ const MODULE_META: { id: ModuleId; label: string; short: string; tip: string }[]
   {
     id: "alpha",
     label: "2. 未來觀測 α（一測）",
-    short: "一測 α",
+    short: "未來觀測 α",
     tip: "看分身雙向箭頭辨識光環（無 Buff 欄圖示）：紫球=大圈、黃漏斗=電、藍白齒輪=集團罪、無特效=無點名；記兩次動靜劍與 A 側內圈安全分身。除大圈站安全分身前外，其餘 7 人全進安全分身對面的單一五邊形安全區（11點安全→右下SE；1點安全→左下SW），面對場中「左 3 電微散、右集團罪+3無點名集合」。結算順序：第 1 劍 → 十字聖禮+點名 → 第 2 劍。靜止命令記得按 E / Esc 停手收刀！",
   },
   {
     id: "beta",
     label: "3. 未來觀測 β（二測）",
-    short: "二測 β",
+    short: "未來觀測 β",
     tip: "依序觀測：① 大光大暗固定場邊（A/B）不動、小光暗移動並出現長/短/無線 → ② 觀測結束 A 點分身出綠球（2大球=4/4光上暗下、多小球=8人分散固定H1場中） → ③ B/C/D 分身出鋼鐵＋月環預告 → ④ 強制移動（大暗固定B、暗長去C、無線暗去D、其餘5人去A分攤） → ⑤ 4/4分攤或8人分散 → ⑥ 衝進月環安全區。",
   },
   {
     id: "exatrines",
-    label: "4. 神聖大審判（地火 3穿1）",
-    short: "大審判地火",
-    tip: "場地為 3×3 九宮格（中央 + 外圈 8 格），每波同時炸 3 格且 3 穿 1 不走斜角。圖案 A（中間穿左邊）：先站正中央，等左側第 1 波炸完正西穿進左格；圖案 B（右穿右上）：先站正右格，等第 1 波炸完正北穿進右上格。三波結束後立刻回中央集合吃株連。",
+    label: "4. 神聖大審判（地火 3 穿 1）",
+    short: "神聖大審判",
+    tip: "場地為 3×3 九宮格（中央 + 外圈 8 格），全員從中央安全起手，3 穿 1 直線穿不走斜角。圖案 A（左→右→中）：中→左；A 鏡像（右→左→中）：中→右；圖案 B（123）：右→右上；B 鏡像（321）：右上→右。三波結束後立刻回中央集合吃株連。",
   },
   {
     id: "prison",
@@ -401,11 +401,18 @@ function createInitialSim(
   prisonChoice: string
 ): SimState {
   const actors: Actor[] = SLOTS.map((slot, idx) => {
-    const pos = getSlotStartPos(slot);
+    const isPlayer = slot === playerSlot;
+    // P0 fix: In Exatrines, ALWAYS spawn player at exact safe center (0,0) — outside Wave 1 AoE for all 4 patterns & all 8 slots
+    const pos =
+      moduleId === "exatrines"
+        ? isPlayer
+          ? { x: 0, y: 0 }
+          : { x: ((idx % 3) - 1) * 16, y: (Math.floor(idx / 3) - 1) * 16 }
+        : getSlotStartPos(slot);
     return {
       id: idx,
       slot,
-      isPlayer: slot === playerSlot,
+      isPlayer,
       x: pos.x,
       y: pos.y,
       startX: pos.x,
@@ -653,6 +660,7 @@ export default function TeaP4Simulator() {
     fwTimerLeft: number | null;
     stillnessWarn: boolean;
     stillnessLeadSec: number;
+    canPrisonJump: boolean;
   }>({
     simTime: 0,
     phase: "準備開始",
@@ -673,6 +681,7 @@ export default function TeaP4Simulator() {
     fwTimerLeft: null,
     stillnessWarn: false,
     stillnessLeadSec: 0,
+    canPrisonJump: false,
   });
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -710,7 +719,9 @@ export default function TeaP4Simulator() {
 
   const restartSim = useCallback(
     (mod: ModuleId, slot: SlotId, role: string, pChoice: string, startNow: boolean = false) => {
-      simRef.current = createInitialSim(mod, slot, role, pChoice);
+      const nextSim = createInitialSim(mod, slot, role, pChoice);
+      simRef.current = nextSim;
+      keysRef.current.clear();
       pointerTargetRef.current = null;
       pointerDownRef.current = false;
       jumpTimerRef.current = 0;
@@ -723,6 +734,29 @@ export default function TeaP4Simulator() {
       autoAttackRef.current = true;
       startedRef.current = startNow;
       setStarted(startNow);
+      const p = nextSim.actors.find((a) => a.isPlayer);
+      setHud((prev) => ({
+        ...prev,
+        simTime: 0,
+        phase: "準備開始",
+        castName: "",
+        castProgress: 0,
+        castRemaining: 0,
+        castKind: "normal",
+        motionLabel: "靜止中",
+        motionMoving: false,
+        extraCueText: "",
+        outcome: "playing",
+        outcomeTitle: "",
+        outcomeDetail: "",
+        logs: [],
+        playerX: p ? Math.round(p.x) : 0,
+        playerY: p ? Math.round(p.y) : 0,
+        fwTimerLeft: null,
+        stillnessWarn: false,
+        stillnessLeadSec: 0,
+        canPrisonJump: false,
+      }));
     },
     []
   );
@@ -730,8 +764,60 @@ export default function TeaP4Simulator() {
   const handleModuleChange = (nextMod: ModuleId) => {
     setModuleId(nextMod);
     setRoleChoice("random");
+    if (nextMod === "prison") {
+      setSpeedMult(1.0);
+      speedRef.current = 1.0;
+    } else if (nextMod === "exatrines") {
+      setSpeedMult(0.7);
+      speedRef.current = 0.7;
+    }
     restartSim(nextMod, playerSlot, "random", prisonChoice, false);
   };
+
+  const startSimNow = useCallback(() => {
+    simRef.current.running = true;
+    pointerTargetRef.current = null;
+    startedRef.current = true;
+    setStarted(true);
+    window.focus();
+  }, []);
+
+  const jumpToMyPrisonCage = useCallback(() => {
+    const sim = simRef.current;
+    if (sim.moduleId !== "prison" || sim.outcome !== "playing") return;
+    const player = sim.actors.find((a) => a.isPlayer);
+    if (!player) return;
+    const ord = player.prisonOrder || 8;
+    const targetCageIdx = Math.min(7, ord) - 1;
+    const targetCage = sim.cages[targetCageIdx];
+    if (!targetCage) return;
+    const jumpT = Math.max(0, targetCage.spawnTime - 2.0);
+    if (sim.simTime >= jumpT - 0.3) return;
+
+    sim.simTime = jumpT;
+    for (const cage of sim.cages) {
+      const owner = sim.actors.find((a) => !a.isPlayer && a.prisonOrder === cage.index);
+      if (cage.lockTime <= jumpT) {
+        cage.locked = true;
+        if (owner) {
+          owner.x = cage.x;
+          owner.y = cage.y;
+          owner.jailed = true;
+        }
+      } else if (cage.spawnTime <= jumpT && owner) {
+        owner.x = cage.x;
+        owner.y = cage.y;
+      }
+    }
+    sim.logs = [
+      {
+        t: Number(jumpT.toFixed(1)),
+        text: ord <= 7 ? "已跳轉至第 " + ord + " 牢籠出現前 2 秒，準備進籠！" : "已跳轉至最後牢籠階段，保持在場外輸出！",
+        tone: "info",
+      },
+      ...sim.logs,
+    ].slice(0, 14);
+  }, []);
 
   const handleSlotChange = (nextSlot: SlotId) => {
     setPlayerSlot(nextSlot);
@@ -3511,6 +3597,11 @@ export default function TeaP4Simulator() {
           fwTimerLeft: fwTimerLeft !== null ? Number(fwTimerLeft.toFixed(1)) : null,
           stillnessWarn,
           stillnessLeadSec: Number(stillnessLeadSec.toFixed(1)),
+          canPrisonJump:
+            sim.moduleId === "prison" &&
+            sim.outcome === "playing" &&
+            !!player &&
+            sim.simTime < Math.max(0, (sim.cages[Math.min(7, player.prisonOrder || 8) - 1]?.spawnTime ?? 0) - 2.5),
         });
       }
 
@@ -3915,6 +4006,7 @@ export default function TeaP4Simulator() {
             {!started && (
               <div
                 data-testid="ready-overlay"
+                onClick={startSimNow}
                 style={{
                   position: "absolute",
                   inset: 0,
@@ -3927,20 +4019,20 @@ export default function TeaP4Simulator() {
                   background: "rgba(9, 8, 14, 0.62)",
                   textAlign: "center",
                   padding: 16,
+                  cursor: "pointer",
                 }}
               >
                 <div style={{ color: "#f8fafc", fontSize: 20, fontWeight: 700 }}>準備就緒</div>
                 <div style={{ color: "#e2e8f0", fontSize: 13, maxWidth: 440, lineHeight: 1.6 }}>
-                  {currentMeta.label}｜先確認位置與點名設定，準備好再開始。
+                  {currentMeta.label}｜點擊場地或按「▶ 開始練習」立即開跑。
                 </div>
                 <button
                   type="button"
                   data-testid="btn-start"
                   onClick={(e) => {
+                    e.stopPropagation();
                     e.currentTarget.blur();
-                    window.focus();
-                    startedRef.current = true;
-                    setStarted(true);
+                    startSimNow();
                   }}
                   style={{
                     padding: "12px 34px",
@@ -3992,6 +4084,19 @@ export default function TeaP4Simulator() {
                 <button type="button" data-testid="btn-sprint" onClick={triggerSprint} style={btnStyle(sprintLeft > 0)}>
                   {sprintLeft > 0 ? "疾跑中 (" + sprintLeft + "s)" : "疾跑 (Shift)"}
                 </button>
+                {moduleId === "prison" && started && hud.canPrisonJump && (
+                  <button
+                    type="button"
+                    data-testid="btn-prison-jump"
+                    onClick={(e) => {
+                      e.currentTarget.blur();
+                      jumpToMyPrisonCage();
+                    }}
+                    style={{ ...primaryStyle, padding: "4px 12px", fontSize: 12 }}
+                  >
+                    ⏩ 跳到自己進籠前
+                  </button>
+                )}
               </div>
               <span
                 data-testid="motion-badge"

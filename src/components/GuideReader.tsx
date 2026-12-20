@@ -8,6 +8,7 @@ import {
   flattenText,
   headingAnchorBase,
   playerFacingMarkdown,
+  remarkHtmlIdAnchors,
   resolveAssetUrl,
   slugifyHeading,
   stripHeadingVersionSuffix,
@@ -165,7 +166,7 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
       </nav>
       <article className="guide-body" ref={articleRef}>
         <ReactMarkdown
-          remarkPlugins={[remarkGfm, remarkCjkFriendly]}
+          remarkPlugins={[remarkGfm, remarkCjkFriendly, remarkHtmlIdAnchors]}
           components={{
             h1: ({ children }) => renderHeading(1, children),
             h2: ({ children }) => renderHeading(2, children),

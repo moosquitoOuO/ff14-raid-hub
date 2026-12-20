@@ -102,3 +102,65 @@ export function flattenText(node: unknown): string {
   }
   return "";
 }
+
+type MdNode = {
+  type: string;
+  value?: string;
+  children?: MdNode[];
+  data?: Record<string, unknown>;
+};
+
+const HTML_ID_FULL_RE = /^<a\s+id\s*=\s*(?:"([^"]+)"|'([^']+)')\s*(?:\/>|>\s*<\/a>)\s*$/i;
+const HTML_ID_OPEN_RE = /^<a\s+id\s*=\s*(?:"([^"]+)"|'([^']+)')\s*>$/i;
+const HTML_CLOSE_A_RE = /^<\/a\s*>$/i;
+
+function htmlAnchorId(value: string): string {
+  const trimmed = value.trim();
+  const match = HTML_ID_FULL_RE.exec(trimmed) || HTML_ID_OPEN_RE.exec(trimmed);
+  return match?.[1] || match?.[2] || "";
+}
+
+function makeGuideAnchor(id: string): MdNode {
+  return {
+    type: "emphasis",
+    children: [],
+    data: {
+      hName: "span",
+      hProperties: { id, className: ["guide-anchor"] },
+    },
+  };
+}
+
+function rewriteHtmlIdAnchors(node: MdNode): void {
+  if (!node.children) return;
+  const next: MdNode[] = [];
+  for (let index = 0; index < node.children.length; index += 1) {
+    const child = node.children[index];
+    if (child.type === "html" && typeof child.value === "string") {
+      const id = htmlAnchorId(child.value);
+      if (id) {
+        next.push(makeGuideAnchor(id));
+        const following = node.children[index + 1];
+        if (
+          HTML_ID_OPEN_RE.test(child.value.trim()) &&
+          following?.type === "html" &&
+          typeof following.value === "string" &&
+          HTML_CLOSE_A_RE.test(following.value.trim())
+        ) {
+          index += 1;
+        }
+        continue;
+      }
+    }
+    rewriteHtmlIdAnchors(child);
+    next.push(child);
+  }
+  node.children = next;
+}
+
+/** Turn trusted author `<a id="fig-*"></a>` markers into real in-page jump targets. */
+export function remarkHtmlIdAnchors() {
+  return (tree: MdNode) => {
+    rewriteHtmlIdAnchors(tree);
+  };
+}
