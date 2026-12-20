@@ -152,9 +152,10 @@ function applyHit(g: G, a: Actor, src: V, intended: boolean, kind: string) {
     const away = norm({ x: a.x - src.x, y: a.y - src.y });
     a.kb = { dx: away.x, dy: away.y, left: KB_DIST };
     const end = { x: a.x + away.x * KB_DIST, y: a.y + away.y * KB_DIST };
-    note(g, a.n + "號沒有面向追擊者也沒開防擊退，被擊退", true);
+    const kbWhy = a.n % 2 === 1 ? "未開防擊退 (Q)，被" + kind + "擊退（奇數號面向場外，必須開防擊退）" : "沒有面向追擊者、也未開防擊退 (Q)，被" + kind + "擊退（偶數號要面向追擊者）";
+    note(g, a.n + "號" + kbWhy, true);
     if (Math.hypot(end.x, end.y) > 1.0) fail(g, a, "被擊退出白線外（場外）");
-    else if (a.human) a.mistakes.push("被擊退");
+    else if (a.human) a.mistakes.push(kbWhy);
   } else {
     note(g, a.n + "號承受" + kind + (facing ? "（面向追擊者，不會被擊退）" : "（防擊退生效）"), false);
   }
@@ -333,7 +334,7 @@ kbd { font-size:.82em; padding:1px 6px; border-radius:6px; border:1px solid var(
 select.sel { border-radius:999px; border:1px solid var(--line-strong); background:var(--bg-soft); color:var(--text); padding:5px 10px; font-size:.82rem; font-family:inherit; cursor:pointer; max-width:270px; }
 .sim-main { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(300px,26vw,360px); gap:12px; padding:10px 12px 12px; }
 .arena-col { min-height:0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:8px; }
-.arena-info { width:100%; display:flex; justify-content:space-between; gap:8px; font-size:.84rem; color:var(--text-muted); flex-wrap:wrap; }
+.arena-info { width:100%; display:flex; justify-content:space-between; gap:4px 8px; font-size:.94rem; line-height:1.35; color:var(--text-muted); flex-wrap:wrap; }
 .arena-info .gold { color:var(--brass-bright); }
 .arena-stage { flex:1 1 auto; min-height:0; width:100%; container-type:size; display:flex; align-items:center; justify-content:center; }
 .arena-box { position:relative; width:min(100cqw,100cqh,720px); height:min(100cqw,100cqh,720px); }
@@ -353,10 +354,15 @@ details.card[open] > summary { margin-bottom:6px; }
 .chip { border-radius:999px; padding:2px 9px; font-size:.78rem; background:var(--bg-soft); border:1px solid var(--line); }
 .chip.ok { color:var(--ok); } .chip.warn { color:var(--warn); } .chip.danger { color:var(--danger); }
 .cue { font-size:1rem; line-height:1.5; }
+.cue.warn { color:var(--warn); font-weight:750; }
 .cue.muted { color:var(--text-muted); font-size:.9rem; }
 .result { border-radius:16px; padding:12px 14px; border:1px solid var(--line); flex:0 0 auto; }
 .result.pass { background:rgba(125,206,160,.14); border-color:var(--ok); }
 .result.fail { background:var(--callout-warning); border-color:var(--danger); }
+.result.demo { background:var(--callout-tip); border-color:var(--line-strong); }
+.result.demo .rt { color:var(--brass-bright); }
+.result .tip { margin-top:8px; padding:6px 8px; border-radius:10px; background:var(--bg-soft); border:1px solid var(--line); font-size:.8rem; line-height:1.5; }
+.result .tip b { color:var(--brass-bright); }
 .result .rt { font-size:1.15rem; font-weight:800; }
 .result.pass .rt { color:var(--ok); } .result.fail .rt { color:var(--danger); }
 .result .rt-sub { font-size:.84rem; font-weight:650; color:var(--text-muted); }
@@ -385,7 +391,20 @@ details.card[open] > summary { margin-bottom:6px; }
 
 // ===== 結束總結（只讀取 G 的結果，不改任何判定）=====
 type Chk = { ok: boolean | null; label: string; detail: string };
-type Summary = { n: number; pattern: number; mode: string; t: number; passed: boolean; count: number; checks: Chk[]; reasons: string[] };
+type Summary = { n: number; pattern: number; mode: string; t: number; passed: boolean; demo: boolean; count: number; checks: Chk[]; reasons: string[]; tip: string };
+const LINE_OF: Record<number, number> = { 1: 1, 2: 1, 3: 3, 4: 3, 5: 4, 6: 4, 7: 5, 8: 5 };
+function tipFor(n: number): string {
+  if (n === 6) return "先停第4條線手前（逆時針側）內側後排；5號吃完扇形後順時針跨過第4條線躲第9爆，面向追擊者接突進。";
+  if (n % 2 === 1) return "站第" + LINE_OF[n] + "條線外側（前排），面向場外引導扇形斬，並開防擊退 (Q)。";
+  return "站第" + LINE_OF[n] + "條線手前的內側（後排），面向追擊者接突進。";
+}
+// 即將被打的提醒（只影響提示文字）：命中前約 1.5 秒內提醒面向與防擊退
+function preHitCue(n: number, t: number, armed: boolean): string | null {
+  if (t < hitT(n) - 1.5 || t > hitT(n) + 0.05) return null;
+  const s = Math.max(0, hitT(n) - t).toFixed(1);
+  if (n % 2 === 1) return "⚠ 扇形斬 " + s + " 秒後命中你：面向場外（J／L 或滑鼠）" + (armed ? "，防擊退已開 ✓" : "，並立刻按 Q 防擊退！");
+  return "⚠ 突進 " + s + " 秒後穿過你：面向追擊者（J／L 或滑鼠）" + (armed ? "，防擊退已開 ✓" : "；保險可按 Q 防擊退");
+}
 function summarize(g: G, me: Actor, mode: string): Summary {
   const n = me.n, odd = n % 2 === 1;
   const failedStrict = g.result.startsWith("失敗");
@@ -394,7 +413,7 @@ function summarize(g: G, me: Actor, mode: string): Summary {
   const lc = g.lcs[Math.ceil(n / 2) - 1];
   const done = odd ? lc.doneC : lc.doneD;
   const died = reasons.some((r) => r.includes("死亡"));
-  const kb = mine.filter((l) => l.text.includes("也沒開防擊退，被擊退")).length;
+  const kb = mine.filter((l) => /^\d號(未開防擊退|沒有面向追擊者、)/.test(l.text)).length;
   const auto = mode.startsWith("示範");
   const arm = g.log.find((l) => l.text.startsWith("你開啟了防擊退"));
   const spr = g.log.find((l) => l.text.startsWith("你開啟了疾跑"));
@@ -413,7 +432,7 @@ function summarize(g: G, me: Actor, mode: string): Summary {
     boomChk(false, "外圈爆炸閃避（8 次）"),
     boomChk(true, "中央爆炸閃避（2 次）"),
   ];
-  return { n, pattern: g.pattern, mode, t: g.t, passed: g.result.startsWith("成功"), count: reasons.length, checks, reasons };
+  return { n, pattern: g.pattern, mode, t: g.t, passed: g.result.startsWith("成功"), demo: auto, count: reasons.length, checks, reasons, tip: tipFor(n) };
 }
 
 const PATTERN_NAMES = ["隨機", "模式1：西北＋東南（起點西北）", "模式2：北＋南（起點北）", "模式3：東北＋西南（起點東北）", "模式4：西＋東（起點東／右）"];
@@ -428,9 +447,9 @@ export default function App() {
   const [demo, setDemo] = useState<boolean>(false);
   const [guide, setGuide] = useState<boolean>(true);
   const [lenient, setLenient] = useState<boolean>(true);
-  const [faceMouse, setFaceMouse] = useState<boolean>(true);
+  const [faceMouse, setFaceMouse] = useState<boolean>(false);
   const [theme, setTheme] = useState<string>(() => document.documentElement.dataset.theme === "light" ? "light" : "dark");
-  const [hud, setHud] = useState<{ t: number; result: string; cue: string; log: LogItem[]; vuln: boolean; arm: number; sprint: number; next: string; cc: string; mistakes: number; sum: Summary | null }>({ t: 0, result: "", cue: CUES[1][0].text, log: [], vuln: false, arm: 0, sprint: 0, next: "", cc: "", mistakes: 0, sum: null });
+  const [hud, setHud] = useState<{ t: number; result: string; cue: string; log: LogItem[]; vuln: boolean; arm: number; sprint: number; next: string; cc: string; mistakes: number; cueWarn: boolean; sum: Summary | null }>({ t: 0, result: "", cue: CUES[1][0].text, log: [], vuln: false, arm: 0, sprint: 0, next: "", cc: "", mistakes: 0, cueWarn: false, sum: null });
   const [, force] = useState(0);
 
   const gRef = useRef<G>(makeGame(2, 1, true));
@@ -518,7 +537,7 @@ export default function App() {
         for (let i = 0; i < steps; i++) step(g, (dtReal * c.speed) / steps, { mx, my, face, turn, demo: c.demo });
         if (g.over) setRunning(false);
       }
-      draw(canvasRef.current, g, c.guide && !c.demo, now / 1000);
+      draw(canvasRef.current, g, c.guide && !c.demo, now / 1000, c.demo);
       hudTick += dtReal;
       if (hudTick > 0.1) {
         hudTick = 0;
@@ -526,8 +545,9 @@ export default function App() {
         const nl = g.lcs.find((l) => !l.doneD);
         let cc = "";
         if (nl) cc = !nl.doneC ? "下一擊：扇形斬 → " + nl.odd + "號（" + Math.max(0, nl.cleave - g.t).toFixed(1) + " 秒）" : "下一擊：突進 → " + nl.even + "號（" + Math.max(0, nl.dash - g.t).toFixed(1) + " 秒）";
-        setHud({ t: g.t, result: g.result, cue: cueFor(meA.n, g.t), log: g.log.slice(0, 10), vuln: meA.vulnUntil > g.t, arm: Math.max(0, meA.armUntil - g.t), sprint: Math.max(0, meA.sprintUntil - g.t),
-          next: nb ? "下一次爆炸：第" + nb.idx + "次（" + Math.max(0, nb.det - g.t).toFixed(1) + " 秒）" : "爆炸已全部結束", cc, mistakes: meA.mistakes.length,
+        const pre = g.over ? null : preHitCue(meA.n, g.t, meA.armUntil > g.t);
+        setHud({ t: g.t, result: g.result, cue: pre ?? cueFor(meA.n, g.t), cueWarn: pre !== null, log: g.log.slice(0, 10), vuln: meA.vulnUntil > g.t, arm: Math.max(0, meA.armUntil - g.t), sprint: Math.max(0, meA.sprintUntil - g.t),
+          next: nb ? (g.t < nb.det - TELE ? "下一次爆炸：第" + nb.idx + "次 ・ 預警前（—）" : "第" + nb.idx + "次爆炸 ・ 引爆倒數 " + Math.max(0, nb.det - g.t).toFixed(1) + " 秒") : "爆炸已全部結束", cc, mistakes: meA.mistakes.length,
           sum: g.over ? summarize(g, meA, c.demo ? "示範（自動走位）" : c.guide ? "練習（有提示）" : "正式挑戰（無提示）") : null });
       }
       raf = requestAnimationFrame(loop);
@@ -598,7 +618,7 @@ export default function App() {
                 <div className="ready-overlay">
                   <div className="ttl">準備就緒</div>
                   <div>你是 <b>{me} 號</b> ・ {practice ? "練習（有提示）" : "正式挑戰（無提示）"}{demo ? " ・ 示範中" : ""}</div>
-                  <div className="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／方向鍵 移動 ・ <b>滑鼠＝轉向</b>（可關）／<kbd>J</kbd><kbd>L</kbd> 轉身 ・ <kbd>Q</kbd> 防擊退 ・ <kbd>E</kbd> 疾跑 ・ <kbd>Space</kbd> 暫停 ・ <kbd>R</kbd> 重新開始</div>
+                  <div className="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／方向鍵 移動 ・ <kbd>J</kbd><kbd>L</kbd> 轉身（可在下方開「滑鼠轉向」） ・ <kbd>Q</kbd> 防擊退 ・ <kbd>E</kbd> 疾跑 ・ <kbd>Space</kbd> 暫停 ・ <kbd>R</kbd> 重新開始</div>
                   <button className="btn btn-primary" onClick={blurAfter(toggleRun)}>▶ 開始</button>
                 </div>
               ) : null}
@@ -621,13 +641,13 @@ export default function App() {
               <option value="0.75">速度 0.75×</option>
               <option value="1">速度 1.0×</option>
             </select>
-            <button className="btn btn-ghost" aria-pressed={faceMouse} title="開：角色一直面向滑鼠游標（移動中也會轉向）；關：只用 J／L 轉身" onClick={blurAfter(() => setFaceMouse(!faceMouse))}>🖱 滑鼠轉向：{faceMouse ? "開" : "關"}</button>
+            <button className="btn btn-ghost" aria-pressed={faceMouse} title="預設關：用 J／L 轉身。開啟後以滑鼠優先（游標在場地上時角色一直面向游標，會蓋掉 J／L）" onClick={blurAfter(() => setFaceMouse(!faceMouse))}>🖱 滑鼠轉向：{faceMouse ? "開" : "關"}</button>
           </div>
-          <div className="keyhelp"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動 ・ 滑鼠轉向／<kbd>J</kbd><kbd>L</kbd> 轉身 ・ <kbd>Q</kbd> 防擊退 ・ <kbd>E</kbd> 疾跑 ・ <kbd>Space</kbd> 暫停 ・ <kbd>R</kbd> 重新開始</div>
+          <div className="keyhelp"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動 ・ <kbd>J</kbd><kbd>L</kbd> 轉身（可開滑鼠轉向） ・ <kbd>Q</kbd> 防擊退 ・ <kbd>E</kbd> 疾跑 ・ <kbd>Space</kbd> 暫停 ・ <kbd>R</kbd> 重新開始</div>
         </section>
 
         <aside className="side-dock">
-          <div className="card">
+          {sum ? null : <div className="card">
             <h3>你的狀態</h3>
             <div className="chips">
               <span className="chip">{me} 號</span>
@@ -639,14 +659,14 @@ export default function App() {
               {hud.sprint > 0 ? <span className="chip ok">疾跑 {hud.sprint.toFixed(1)}s</span> : null}
               {lenient ? <span className={"chip" + (hud.mistakes ? " danger" : "")}>失誤 {hud.mistakes} 次</span> : null}
             </div>
-          </div>
+          </div>}
           {sum ? null : <div className="card">
             <h3>{showCue ? "即時提示" : "即時提示（正式挑戰已隱藏）"}</h3>
-            {showCue ? <div className="cue">{hud.cue}</div> : <div className="cue muted">無提示模式：請憑記憶與判斷走位。需要提示時切換到「練習（有提示）」。</div>}
+            {showCue ? <div className={"cue" + (hud.cueWarn ? " warn" : "")}>{hud.cue}</div> : <div className="cue muted">無提示模式：請憑記憶與判斷走位。需要提示時切換到「練習（有提示）」。</div>}
           </div>}
           {sum ? (
-            <div className={"result " + (sum.passed ? "pass" : "fail")} role="status">
-              <div className="rt">{sum.passed ? "✓ 通過" : "✗ 失敗"}<span className="rt-sub">　{sum.n} 號 ・ {sum.mode}</span></div>
+            <div className={"result " + (sum.demo ? "demo" : sum.passed ? "pass" : "fail")} role="status">
+              <div className="rt">{sum.demo ? "▶ 示範完成" : sum.passed ? "✓ 通過" : "✗ 失敗"}<span className="rt-sub">　{sum.n} 號 ・ {sum.mode}</span></div>
               <div className="sum-meta mono">
                 <span>爆炸模式 {sum.pattern}</span><span>用時 {sum.t.toFixed(1)} 秒</span><span>失誤 {sum.count} 次</span>
               </div>
@@ -658,9 +678,10 @@ export default function App() {
                   </li>
                 ))}
               </ul>
-              {sum.reasons.length > 0 ? <div className="why"><b>失誤原因</b><ul>{sum.reasons.map((w, i) => <li key={i}>{w}</li>)}</ul></div> : null}
+              {sum.reasons.length > 0 ? <div className="why"><b>失誤原因</b><ul>{sum.reasons.slice(0, 4).map((w, i) => <li key={i}>{w}</li>)}{sum.reasons.length > 4 ? <li>…另 {sum.reasons.length - 4} 項（見「判定紀錄」）</li> : null}</ul></div> : null}
+              <div className="tip"><b>正確站位／面向</b>　{sum.tip}</div>
               <div className="actions">
-                <button className="btn btn-primary" onClick={blurAfter(() => reset())}>再練一次 (R)</button>
+                <button className="btn btn-primary" onClick={blurAfter(() => reset())}>{sum.demo ? "換自己練習 (R)" : "再練一次 (R)"}</button>
               </div>
             </div>
           ) : null}
@@ -674,8 +695,8 @@ export default function App() {
             <summary>操作說明</summary>
             <div className="small">
               <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／方向鍵：移動（角色會面向移動方向）</div>
-              <div><b>滑鼠轉向</b>（預設開）：角色面向滑鼠游標，移動中也會轉向；按畫面下方「滑鼠轉向」可關閉</div>
-              <div><kbd>J</kbd>／<kbd>L</kbd>：原地轉身（開啟滑鼠轉向時以滑鼠優先，游標在畫布內會覆蓋 <kbd>J</kbd>／<kbd>L</kbd>；移出畫布或關閉滑鼠轉向即可用鍵盤轉身）</div>
+              <div><b>滑鼠轉向</b>（預設關）：開啟後以滑鼠優先，角色一直面向游標（移動中也會轉向）；按畫面下方「滑鼠轉向」開關</div>
+              <div><kbd>J</kbd>／<kbd>L</kbd>：原地轉身（預設可直接用；若開啟滑鼠轉向，游標在畫布內時以滑鼠優先，會覆蓋 <kbd>J</kbd>／<kbd>L</kbd>）</div>
               <div><kbd>Q</kbd>：防擊退（6秒） ・ <kbd>E</kbd>：疾跑（10秒）</div>
               <div><kbd>Space</kbd>：暫停 ・ <kbd>R</kbd>：重新開始 ・ 示範模式中滑鼠轉向不生效</div>
             </div>
@@ -689,6 +710,7 @@ export default function App() {
                   <li><b>爆炸共 10 次，不是 8 次：</b>外圈「4 組對角（每組 2 顆）順時針轉 45°」×2 輪＝8 次外圈爆炸（剛好對應外周 8 個方位，每輪走完一整圈），再加上第 5、10 次的中央爆炸。</li>
                   <li>每次爆炸結束後就跑進剛爆炸的位置（追著爆炸順時針走），數地板內側的線決定站位。</li>
                   <li>奇數站線上外側（前）、面向外側；巡航追擊者出現在背後，扇形斬向外，所以一定要開防擊退。偶數站同一條線手前的內側（後）、面向追擊者，突進會穿過場地中央。</li>
+                  <li>場標：A＝北、B＝東、C＝南、D＝西（畫在外圈白線外側）。正左右（模式4）時起點取右邊＝B（東）。</li>
                   <li>1・2號：第1條線。3・4號：第3條線。5・6號：第4條線。7・8號：第5條線。</li>
                   <li>5～8號先在第3條線手前停下，等第6次爆炸後才過線。6號停在第4條線手前（內側後方、逆時針側），等5號吃完扇形後再順時針跨過第4條線，躲第9次爆炸。</li>
                   <li>處理完從內周追上大家；第10次（中央）爆炸後、確認追擊者突進8號後全員到中央。</li>
@@ -705,7 +727,7 @@ export default function App() {
 
 const SCALE = 0.41;
 
-function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number) {
+function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number, demo = false) {
   if (!cv) return;
   const ctx = cv.getContext("2d");
   if (!ctx) return;
@@ -850,6 +872,16 @@ function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number) {
     const rr = 0.036 * R;
     ctx.beginPath(); ctx.moveTo(X(a.x), Y(a.y)); ctx.lineTo(X(a.x + Math.sin(a.face) * 0.085), Y(a.y + Math.cos(a.face) * 0.085));
     ctx.strokeStyle = a.human ? "#ffffff" : "rgba(255,255,255,0.7)"; ctx.lineWidth = a.human ? 3 : 2; ctx.stroke();
+    if (a.human && !a.dead) {
+      // 面向箭頭（只畫在玩家自己身上：明亮箭頭，一眼看出面向）
+      const fx = Math.sin(a.face), fy = Math.cos(a.face);
+      const tip = { x: a.x + fx * 0.165, y: a.y + fy * 0.165 }, b0 = 0.092, hw = 0.034;
+      const bl = { x: a.x + fx * b0 - fy * hw, y: a.y + fy * b0 + fx * hw }, br = { x: a.x + fx * b0 + fy * hw, y: a.y + fy * b0 - fx * hw };
+      ctx.beginPath(); ctx.moveTo(X(a.x + fx * 0.04), Y(a.y + fy * 0.04)); ctx.lineTo(X(a.x + fx * 0.1), Y(a.y + fy * 0.1));
+      ctx.strokeStyle = "#101010"; ctx.lineWidth = 7; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X(tip.x), Y(tip.y)); ctx.lineTo(X(bl.x), Y(bl.y)); ctx.lineTo(X(br.x), Y(br.y)); ctx.closePath();
+      ctx.fillStyle = "#ffe14a"; ctx.fill(); ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.strokeStyle = "#101010"; ctx.stroke(); ctx.lineJoin = "miter";
+    }
     ctx.beginPath(); ctx.arc(X(a.x), Y(a.y), rr, 0, Math.PI * 2);
     const odd = a.n % 2 === 1;
     ctx.fillStyle = a.dead ? "#555" : odd ? "#f6f3ea" : "#d8453a"; ctx.fill();
@@ -860,11 +892,22 @@ function draw(cv: HTMLCanvasElement | null, g: G, guide: boolean, now: number) {
   }
   if (meA && meA.armUntil > g.t && !meA.dead) { ctx.beginPath(); ctx.arc(X(meA.x), Y(meA.y), 0.055 * R, 0, Math.PI * 2); ctx.strokeStyle = "rgba(143,211,255,0.8)"; ctx.lineWidth = 2; ctx.stroke(); }
 
+  // --- 場標 A(北)/B(東)/C(南)/D(西)：白線外側的細環上，不壓到燈與放射線標籤 ---
+  const marks: [string, number, string, string][] = [["A", 0, "#e0483c", "#fff"], ["B", 90, "#f0c53a", "#1b1408"], ["C", 180, "#3aa0e8", "#fff"], ["D", 270, "#a65be0", "#fff"]];
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  if (g.t < D1 - TELE) { ctx.fillStyle = "#fff"; ctx.font = "bold 22px sans-serif"; halo("骰子號碼分配完畢，全員中央集合", cx, 24, 5); ctx.fillText("骰子號碼分配完畢，全員中央集合", cx, 24); }
-  else if (g.t < D1) { ctx.fillStyle = "#ffe08a"; ctx.font = "bold 22px sans-serif"; halo("看第1次爆炸：北側（正左右取右邊）＝起點", cx, 24, 5); ctx.fillText("看第1次爆炸：北側（正左右取右邊）＝起點", cx, 24); }
+  for (const [lb, deg, col, tc] of marks) {
+    const p = P(deg, 1.062);
+    ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 10, 0, Math.PI * 2); ctx.fillStyle = col; ctx.globalAlpha = 0.92; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(10,6,2,0.85)"; ctx.stroke();
+    ctx.font = "bold 14px sans-serif"; ctx.fillStyle = tc; ctx.fillText(lb, X(p.x), Y(p.y) + 1);
+  }
+  if (g.t < D1 - TELE) { ctx.font = "bold 15px sans-serif"; ctx.fillStyle = "#fff6dc"; halo("全員集合", cx, cy + 0.2 * R, 4); ctx.fillText("全員集合", cx, cy + 0.2 * R); }
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  if (g.t < D1 - TELE) { ctx.fillStyle = "#fff"; ctx.font = "bold 22px sans-serif"; halo("骰子號碼分配完畢，全員中央集合", cx, 19, 5); ctx.fillText("骰子號碼分配完畢，全員中央集合", cx, 19); }
+  else if (g.t < D1) { ctx.fillStyle = "#ffe08a"; ctx.font = "bold 22px sans-serif"; halo("看第1次爆炸：北側（正左右取右邊）＝起點", cx, 19, 5); ctx.fillText("看第1次爆炸：北側（正左右取右邊）＝起點", cx, 19); }
   if (g.over) {
     ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(0, H - 56, W, 56);
-    ctx.fillStyle = g.result.startsWith("成功") ? "#9be38a" : "#ff9a7a"; ctx.font = "bold 24px sans-serif"; halo(g.result, cx, H - 28, 5); ctx.fillText(g.result, cx, H - 28);
+    const msg = demo ? "示範完成（自動走位）" : g.result;
+    ctx.fillStyle = demo ? "#ffe08a" : g.result.startsWith("成功") ? "#9be38a" : "#ff9a7a"; ctx.font = "bold 24px sans-serif"; halo(msg, cx, H - 28, 5); ctx.fillText(msg, cx, H - 28);
   }
 }
