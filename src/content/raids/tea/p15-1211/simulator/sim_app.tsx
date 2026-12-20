@@ -459,13 +459,16 @@ export default function App() {
   const cfg = useRef({ speed, running, demo, guide, faceMouse });
   cfg.current = { speed, running, demo, guide, faceMouse };
 
-  const reset = (p?: number, m?: number, len?: boolean) => {
+  const reset = (p?: number, m?: number, len?: boolean, keepDemo = false) => {
     const pat = p ?? (pattern === 0 ? 1 + Math.floor(Math.random() * 4) : pattern);
     gRef.current = makeGame(pat, m ?? me, len ?? lenient);
     shownRef.current = pat;
+    if (!keepDemo) { setDemo(false); cfg.current.demo = false; }
     setRunning(false);
     force((x) => x + 1);
   };
+  const resetRef = useRef(reset);
+  resetRef.current = reset;
 
   useEffect(() => { reset(); }, []);
 
@@ -499,7 +502,7 @@ export default function App() {
       if (!a) return;
       if ((k === "q" || c === "KeyQ") && a.armCd <= g.t) { a.armUntil = g.t + 6; a.armCd = g.t + 60; note(g, "你開啟了防擊退（6秒）", false); }
       if ((k === "e" || c === "KeyE") && a.sprintCd <= g.t) { a.sprintUntil = g.t + 10; a.sprintCd = g.t + 30; note(g, "你開啟了疾跑（10秒）", false); }
-      if (k === "r" || c === "KeyR") reset();
+      if (k === "r" || c === "KeyR") resetRef.current();
       if (k === " " || c === "Space") setRunning((r) => !r);
     };
     const up = (e: KeyboardEvent) => {
@@ -568,8 +571,9 @@ export default function App() {
   // ----- 只改呈現：把「練習模式（失誤不結束）」與「顯示建議站位與路線」合成一個分段切換 -----
   const practice = guide;
   const setMode = (p: boolean) => {
-    if (p === guide && p === lenient) return;
-    setGuide(p); setLenient(p); reset(undefined, undefined, p);
+    if (p === guide && p === lenient && !demo) return;
+    setDemo(false); cfg.current.demo = false;
+    setGuide(p); setLenient(p); reset(undefined, undefined, p, false);
   };
   const toggleRun = () => { if (gRef.current.over) reset(); setRunning((r) => !r); };
   const blurAfter = (fn: () => void) => (e: { currentTarget: HTMLElement }) => { fn(); e.currentTarget.blur(); };
@@ -600,7 +604,7 @@ export default function App() {
           <button aria-pressed={practice} title="顯示建議站位與路線；失誤不結束（會累計失誤次數）" onClick={blurAfter(() => setMode(true))}>練習（有提示）</button>
           <button aria-pressed={!practice} title="隱藏提示與建議路線；任何失誤立即失敗" onClick={blurAfter(() => setMode(false))}>正式挑戰（無提示）</button>
         </div>
-        <button className="btn btn-secondary" aria-pressed={demo} title="示範模式（自動走位）" onClick={blurAfter(() => setDemo(!demo))}>▶ 示範</button>
+        <button className="btn btn-secondary" aria-pressed={demo} title="示範模式（自動走位）" onClick={blurAfter(() => { const next = !demo; setDemo(next); cfg.current.demo = next; if (next && gRef.current.over) reset(undefined, undefined, undefined, true); })}>▶ 示範</button>
         <button className="btn btn-ghost" aria-label="切換深淺色" title={"目前：" + (theme === "light" ? "淺色" : "深色")} onClick={blurAfter(toggleTheme)}>◐ 主題</button>
         <button className="btn btn-secondary" onClick={blurAfter(() => reset())}>重新開始 (R)</button>
       </header>
