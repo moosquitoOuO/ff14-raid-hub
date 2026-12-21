@@ -44,16 +44,24 @@ try {
  assert.equal((await get()).units.filter(u=>u.id.match(/^gaolMark/)).length,3);
  await at(6.26);
  assert.equal((await get()).status,"running");
- await go(sign*41,26);
+ assert.ok(actor(await get(),"gaolAim2"),"H2's real placement is visible right after knockback");
+ await go(sign*48,22);
  await at(8.1);
  const drop=(await get()).activeDangers.find(d=>d.label==="缺口後補落石");
  const [x,y]=xy(sign*19,55);
  assert.ok(drop&&Math.hypot(drop.shape.x-x,drop.shape.y-y)<.01&&drop.shape.r===28);
+ await at(8.34);
+ const lock=await get();
+ assert.equal(lock.activeDangers.filter(d=>d.label==="封桶前・第一波衝拳").length,5);
+ assert.match(lock.cue,/衝拳已鎖.*朝/);
  await at(9.82);
  const after=await get();
  assert.equal(after.status,"running");
  assert.equal(after.units.filter(u=>u.id.match(/^rock[0-9]+$/)).length,0);
  assert.ok(Math.hypot(actor(after,"lastRock").x-x,actor(after,"lastRock").y-y)<.01);
+ const [bx,by]=xy(0,-38), d4Before=actor(lock,"D4"), d4After=actor(after,"D4");
+ assert.ok(Math.hypot(d4After.x-bx,d4After.y-by)+12<Math.hypot(d4Before.x-bx,d4Before.y-by),
+  "D4 moves toward its assignment while the first Landslide is still casting");
  await at(10.12);
  assert.equal((await get()).activeDangers.filter(d=>d.label==="封桶前・第一波衝拳").length,5);
  assert.deepEqual(errors,[]);

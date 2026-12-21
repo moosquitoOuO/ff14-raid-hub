@@ -45,13 +45,25 @@ function gaol(r,seed,provided,far="nominal"){
   go(t,when(31.7),p(m*3.9,-38));current(t);
   till(t,when(32.24)); current(t);
   assert.ok(Math.hypot(t.snapshot().player.x-rock[0],t.snapshot().player.y-rock[1])<8);
-  go(t,when(35.92),p(m*41,26));current(t);
-  till(t,when(36.06));t.action("utility");
-  const q=best(t,p(m*49,1),2.97);
-  go(t,when(39.12),q);current(t);
+  go(t,when(34.21),p(m*48,22));current(t);
+  const startD4=t.snapshot().units.find(u=>u.id==="D4");
+  till(t,when(34.28));t.action("utility");
   const i=["D4","H1","H2"].indexOf(r);
   const placement=far==="centered"?p(0,31):far==="offCenter"?p(m*23,28):i>=0?barrels[i]:p(m*62,4);
-  go(t,when(42.61),placement);current(t);
+  // Head toward the placement during the tell, using the nearest safe side
+  // of any red lane, rather than waiting at the bait until impact.
+  const launch=t.snapshot().player;
+  const q=best(t,placement,2.99,([x,y])=>!contains({
+   kind:"line",x1:launch.x,y1:launch.y,x2:x,y2:y,width:58
+  },point(rock)));
+  go(t,when(37.37),q);current(t);
+  if(startD4){
+   const observed=t.snapshot().units.find(u=>u.id==="D4");
+   const d4Y=p(0,-38);
+   assert.ok(Math.hypot(observed.x-d4Y[0],observed.y-d4Y[1])+12<
+    Math.hypot(startD4.x-d4Y[0],startD4.y-d4Y[1]),"D4 runs in during the first cast rather than waiting for impact");
+  }
+  go(t,when(40.27),placement);current(t);
   if(far==="centered"){
    till(t,when(47.2));current(t,"failed");assert.match(t.snapshot().resolution,/沒有炸到 H2/);return;
   }
@@ -226,18 +238,19 @@ for(const seed of [0,1,8,9,16,17,24,25]){
  assert.equal(t.snapshot().units.filter(u=>/^gaolMark/.test(u.id)).length,3,"actual Rock Throw targets marked before first cast/Burst");
  assert.equal(t.snapshot().units.filter(u=>/^rock[0-9]/.test(u.id)).length,5);
  till(t,6.26);
- go(t,9.9,p(m*41,26));till(t,10.05);
- const sixth=bot(t,"lastRock");
- assert.ok(between(sixth,point(p(m*19,55)))<.01,"sixth lands exactly in the fixed gap");
- assert.equal(t.snapshot().units.filter(u=>/^rock[0-9]/.test(u.id)).length,0);
+ go(t,8.21,p(m*48,22));till(t,8.28);
+ assert.ok(t.snapshot().units.find(u=>u.id==="gaolAim2"),"H2 can read the placement as soon as the party is free to move");
  const fans=t.snapshot().activeDangers.filter(d=>d.label==="封桶前・第一波衝拳");
  assert.equal(fans.length,5);
  assert.ok(fans.every(d=>d.shape.width===27));
  const safe=best(t,p(m*49,1),3);
- go(t,13.12,safe);current(t);
+ go(t,11.37,safe);current(t);
+ const sixth=bot(t,"lastRock");
+ assert.ok(between(sixth,point(p(m*19,55)))<.01,"sixth lands exactly in the fixed gap");
+ assert.equal(t.snapshot().units.filter(u=>/^rock[0-9]/.test(u.id)).length,0);
  const after=bot(t,"D4");
  assert.ok(!fans.some(d=>contains(d.shape,after)),"AI did not dodge the same visible lines");
- go(t,16.61,p(m*62,4));current(t);
+ go(t,14.27,p(m*62,4));current(t);
  const jailed=bot(t,"D4");
  assert.equal(t.snapshot().units.some(u=>/^gaolMark/.test(u.id)),false);
  till(t,17.13);
@@ -255,14 +268,14 @@ console.log("Five overlapping rock bursts + mirrored physical gap; NPCs animate,
  function firstFanFor(mtSpot,seed=0){
   const t=T("MT","gaol",seed);
   go(t,5.72,[3.9,-38]);till(t,6.26);
-  go(t,9.93,mtSpot);till(t,10.04);current(t);
+  go(t,8.23,mtSpot);till(t,8.29);current(t);
   const center=t.snapshot().activeDangers.filter(d=>d.label==="封桶前・第一波衝拳")[2].shape;
   const actor=seed===0?t.snapshot().player:bot(t,"D4");
   assert.ok(contains(center,actor),"one actual role anchors the center line");
   return center;
  }
- const withGroup=firstFanFor([41,26]), sittingFurtherForward=firstFanFor([56,16]);
- assert.ok(Math.hypot(withGroup.x2-sittingFurtherForward.x2,withGroup.y2-sittingFurtherForward.y2)>10,"MT's exact snapshot anchors the fan when targeted");
- const a=firstFanFor([41,26],2),b=firstFanFor([56,16],2);
+ const withGroup=firstFanFor([41,26]), sittingFurtherForward=firstFanFor([54,20]);
+ assert.ok(Math.hypot(withGroup.x2-sittingFurtherForward.x2,withGroup.y2-sittingFurtherForward.y2)>8,"MT's exact snapshot anchors the fan when targeted");
+ const a=firstFanFor([41,26],2),b=firstFanFor([54,20],2);
  assert.ok(Math.hypot(a.x2-b.x2,a.y2-b.y2)<.2,"when D4 is targeted MT must not drag the fan");
 }

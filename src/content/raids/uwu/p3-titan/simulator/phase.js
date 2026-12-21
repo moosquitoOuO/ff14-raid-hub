@@ -29,7 +29,8 @@ export default {
   const teamLeft=rot([-53,29]);
   const near=rot([mirror*3.9,-38]);
   const leaveGap=rot([mirror*30,39]);
-  const bait=rot([mirror*48,21]);
+  const bait=rot([mirror*54,18]);
+  const firstAim=34.25, firstHit=37.35, gaolLock=40.25;
   const stageRear=rot([0,49]);
   const group=teamLeft;
   const rock=gap;
@@ -94,7 +95,7 @@ export default {
    const k=cap(((p[0]-shape.x1)*dx+(p[1]-shape.y1)*dy)/(dx*dx+dy*dy||1),0,1);
    return Math.hypot(p[0]-shape.x1-k*dx,p[1]-shape.y1-k*dy)<=shape.width/2+pad;
   };
-  function evade(w,lines,want,{spots=[],required=[],seconds=2.7,inBounds=()=>true}={}){
+  function evade(w,lines,want,{spots=[],required=[],seconds=2.7,inBounds=()=>true,avoidPath=[]}={}){
    w.state.follow=false;
    for(const [i,r] of roles.entries()){
     const bot=w.units.get(r);
@@ -104,6 +105,7 @@ export default {
      const p=[x,y];
      if(!inBounds(p)||Math.hypot(x,y)>w.radius-4||len(here,p)>34*seconds||
         lines.some(l=>onLane(l,p,2))||spots.some(([a,n])=>len(a,p)<n+2)||
+        avoidPath.some(([a,n])=>onLane(lane(here,p,2*n),a,1))||
         (required.length&&!required.some(l=>onLane(l,p,-1))))continue;
      const target=[desired[0]+(i%3-1)*3,desired[1]+(Math.floor(i/3)-1)*3];
      const cost=len(p,target)+.28*len(p,here);
@@ -269,28 +271,31 @@ export default {
    }));
    for(const p of rockGrid)hit(28.30,32.24,circle(p,rockRadius),"擊退落進落石",{active:living});
    endCheck(32.24,"擊退沒有落到石間空隙。從王的身位圈箭頭稍偏缺口側。",w=>!living(w)||w.distance(...gap)<=16);
-   say(32.25,"落進缺口後沿這側離開。原缺口會再落一顆。帶著石牢點名，一起往同側斜前方跑，不切中。");
-   begin(32.25,w=>{rockGrid.forEach((_,i)=>w.remove("rock"+i));targets(w,leaveGap,{tight:true});});
+   say(32.25,"落地立刻同側斜前跑，別切中！D4、H1、H2 一邊斜引，一邊認自己的石牢落點。");
+   begin(32.25,w=>{
+    rockGrid.forEach((_,i)=>w.remove("rock"+i));
+    targets(w,leaveGap,{tight:true});
+    const p=barrels[2];
+    w.unit("gaolAim2",{x:p[0],y:p[1],label:"H2・遠標靠缺口側",radius:2.5,color:"#92c0d5"});
+   });
    begin(33.02,w=>targets(w,bait,{tight:true}));
    hit(33.25,35.7,circle(rock,rockRadius),"缺口後補落石",{active:living});
    begin(35.7,w=>spawnRock(w,"lastRock",rock,"末顆落石"));
    let firstLines=pulledFan(bait,27);
-   begin(36,w=>{
-    // One survivor baits the whole fan. Averaging all four hid failed baits.
+   const placement=r=>barrels[gaolRoles.indexOf(r)]??side;
+   begin(firstAim,w=>{
+    // One survivor baits the whole fan. Once it locks, the three
+    // targets move toward their own spot, bypassing any live lane.
     const chosen=["MT",...gaolRoles][(seed>>>1)&3];
     const actor=chosen===role?w.player:w.units.get(chosen);
     firstLines=pulledFan(actor?loc(actor):bait,27);
-    evade(w,firstLines,rot([mirror*56,9]),{seconds:2.95,spots:[[rock,rockRadius]]});
+    evade(w,firstLines,placement,{seconds:firstHit-firstAim-.08,avoidPath:[[rock,rockRadius]]});
    });
-   say(35.7,"四人先在同一側斜引。衝拳朝隊伍鎖定後再閃，不要提早散去排牢。復活者可按 3 給復活。");
-   for(let i=0;i<5;i++)hit(36,39.1,()=>firstLines[i],"封桶前・第一波衝拳",{active:living});
-   begin(39.12,w=>{
-    targets(w,r=>r==="MT"?side:barrels[gaolRoles.indexOf(r)]??side,{tight:true});
-    const p=barrels[2];
-    w.unit("gaolAim2",{x:p[0],y:p[1],label:"H2・遠標靠缺口側",radius:2.5,color:"#92c0d5"});
-   });
-   say(39.15,"第一波已過：D4 近側字母標、H1 中央 1 標、H2 遠字母標靠缺口那側；MT 往外側讓出桶線。");
-   begin(42.6,w=>{
+   say(firstAim,"衝拳已鎖，別等打完才跑！D4 朝近標、H1 朝中央 1、H2 朝遠標缺口側；先繞開紅線。");
+   for(let i=0;i<5;i++)hit(firstAim,firstHit,()=>firstLines[i],"封桶前・第一波衝拳",{active:living});
+   begin(firstHit+.02,w=>targets(w,placement,{tight:true}));
+   say(firstHit+.02,"第一波已判定。沿原路到桶位，立刻放好；MT 讓出桶線。");
+   begin(gaolLock,w=>{
     w.state.encasedBy={};
     for(const [i,r] of gaolRoles.entries()){
      const p=r===role?loc(w.player):loc(w.units.get(r));
