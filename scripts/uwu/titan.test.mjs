@@ -37,7 +37,7 @@ const rot=(p,seed)=>{
  const n=((seed>>>3)&3)*Math.PI/2,c=Math.round(Math.cos(n)),s=Math.round(Math.sin(n));
  return [p[0]*c-p[1]*s,p[0]*s+p[1]*c];
 };
-function gaol(r,seed,provided){
+function gaol(r,seed,provided,far="nominal"){
  const offset=provided?0:26, t=provided??T(r,"gaol",seed), m=seed&1?-1:1, p=(x,y)=>rot([x,y],seed), when=v=>v-offset;
  const dead=["ST","D1","D2","D3"].includes(r);
  const rock=p(m*19,55), barrels=[p(0,-38),p(0,-2),p(m*17,31)];
@@ -50,13 +50,38 @@ function gaol(r,seed,provided){
   const q=best(t,p(m*49,1),2.97);
   go(t,when(39.12),q);current(t);
   const i=["D4","H1","H2"].indexOf(r);
-  go(t,when(42.61),i>=0?barrels[i]:p(m*62,4));current(t);
+  const placement=far==="centered"?p(0,31):far==="offCenter"?p(m*23,28):i>=0?barrels[i]:p(m*62,4);
+  go(t,when(42.61),placement);current(t);
+  if(far==="centered"){
+   till(t,when(47.2));current(t,"failed");assert.match(t.snapshot().resolution,/沒有炸到 H2/);return;
+  }
   if(r==="MT"){
    till(t,when(43.12));
    const b=best(t,p(m*58,33),2.87,q=>[...barrels,rock].every((c,i)=>Math.hypot(q[0]-c[0],q[1]-c[1])>(i===3?28:38)+1));
    go(t,when(46.12),b);current(t);
   }else{
    assert.equal(t.snapshot().player.locked,true);
+   const npc=()=>t.snapshot().units.find(u=>u.id==="MT");
+   till(t,when(43.1));const cast=npc();
+   for(let f=43.18;f<47.54;f+=.18){
+    till(t,when(f));current(t);
+    const {x,y}=t.snapshot().units.find(u=>u.id==="MT");
+    const [fx,fy]=p(m,0);
+    const flank=x*fx+y*fy;
+    assert.ok(flank>=43-.01,"NPC MT must not cross the middle before the chain explodes");
+   }
+   till(t,when(47.52));current(t);
+   const mt=npc(), [bx,by]=p(0,-62);
+   const heading=Math.atan2(cast.y-by,cast.x-bx);
+   assert.ok(Math.hypot(mt.x-cast.x,mt.y-cast.y)>12,"NPC MT must actually move off its bait");
+   for(let j=0;j<barrels.length;j++){
+    const actual=j===i?placement:barrels[j];
+    assert.ok(Math.hypot(mt.x-actual[0],mt.y-actual[1])>38,
+     "NPC MT must avoid the actual gaol placement, not just its ideal marker");
+   }
+   assert.ok([-1.48,-.74,0,.74,1.48].every(d=>!contains({
+    kind:"line",x1:bx,y1:by,x2:bx+145*Math.cos(heading+d),y2:by+145*Math.sin(heading+d),width:27
+   },mt)),"NPC MT endpoint remains clear of all five locked rays");
    till(t,when(48.85));current(t);
   }
  }else{
@@ -65,11 +90,19 @@ function gaol(r,seed,provided){
  till(t,when(49.11));current(t);
  if(dead)t.action("interact");
  assert.equal(t.snapshot().player.locked,false);
- go(t,when(54.99),p(m*53,29));current(t);
+ go(t,when(54.99),p(-53,29));current(t);
  if(!provided){till(t,35.01);current(t,"cleared");}
 }
 for(const role of all)for(const seed of [0,1,8,9,16,17,24,25])gaol(role,seed);
+for(const seed of [0,1,8,9,16,17,24,25]){
+ gaol("H2",seed,undefined,"centered");
+ gaol("H2",seed,undefined,"offCenter");
+}
 const lost=T("MT");go(lost,5.78,[-3.9,-38]);till(lost,6.31);current(lost,"failed");assert.match(lost.snapshot().resolution,/落石|空隙/);
+const standInGap=T("MT");
+go(standInGap,5.72,[3.9,-38]);till(standInGap,6.26);current(standInGap);
+till(standInGap,9.73);current(standInGap,"failed");
+assert.match(standInGap.snapshot().resolution,/缺口後補落石/);
 const wait=T("ST");till(wait,29.01);current(wait,"failed");assert.match(wait.snapshot().resolution,/起身/);
 const awaken=T("H1","woken");till(awaken,3.41);current(awaken,"failed");assert.match(awaken.snapshot().resolution,/大地之重/);
 console.log("PASS opening two-row rocks and gaol chain in 64 role × rotated/mirrored paths, plus wrong gap and early movement negatives");
@@ -170,7 +203,10 @@ const bot=(trial,r)=>trial.snapshot().units.find(u=>u.id===r);
 const between=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 for(const seed of [0,1,8,9,16,17,24,25]){
  const t=T("MT","gaol",seed),m=seed&1?-1:1,p=(x,y)=>rot([x,y],seed);
- till(t,.3);
+ till(t,0);
+ assert.equal(t.snapshot().units.filter(u=>/^waymark/.test(u.id)).length,3);
+ assert.equal(t.snapshot().units.filter(u=>/^rock[0-9]/.test(u.id)).length,0);
+ go(t,2.37,p(m*3,-18));
  const field=t.snapshot().activeDangers.filter(d=>d.label==="擊退落進落石");
  assert.equal(field.length,5);
  assert.equal(field.filter(d=>Math.hypot(d.shape.x-p(19,24)[0],d.shape.y-p(19,24)[1])<.01||Math.hypot(d.shape.x-p(-19,24)[0],d.shape.y-p(-19,24)[1])<.01).length,2);
@@ -179,14 +215,23 @@ for(const seed of [0,1,8,9,16,17,24,25]){
  // Outer explosions overlap adjacent inner ones, but the interior of the missing slot is clear.
  assert.ok(field.some(d=>contains(d.shape,point(p(-m*19,39)))));
  go(t,5.72,p(m*3.9,-38));
- const before=bot(t,"D4");till(t,5.94);
+ const before=bot(t,"D4");
+ assert.ok(t.snapshot().player.locked,"Upheaval stuns before knockback");
+ till(t,5.94);
  const mid=bot(t,"D4");till(t,6.20);
  const landed=bot(t,"D4");
  assert.ok(between(before,mid)>20&&between(mid,landed)>20,"animated knockback");
  assert.ok(Math.hypot(landed.x-p(m*19,55)[0],landed.y-p(m*19,55)[1])<8);
- till(t,6.26);go(t,9.9,p(m*41,26));till(t,10.05);
+ till(t,6.22);
+ assert.equal(t.snapshot().units.filter(u=>/^gaolMark/.test(u.id)).length,3,"actual Rock Throw targets marked before first cast/Burst");
+ assert.equal(t.snapshot().units.filter(u=>/^rock[0-9]/.test(u.id)).length,5);
+ till(t,6.26);
+ go(t,9.9,p(m*41,26));till(t,10.05);
+ const sixth=bot(t,"lastRock");
+ assert.ok(between(sixth,point(p(m*19,55)))<.01,"sixth lands exactly in the fixed gap");
+ assert.equal(t.snapshot().units.filter(u=>/^rock[0-9]/.test(u.id)).length,0);
  const fans=t.snapshot().activeDangers.filter(d=>d.label==="封桶前・第一波衝拳");
- assert.equal(fans.length,3);
+ assert.equal(fans.length,5);
  assert.ok(fans.every(d=>d.shape.width===27));
  const safe=best(t,p(m*49,1),3);
  go(t,13.12,safe);current(t);
@@ -194,19 +239,30 @@ for(const seed of [0,1,8,9,16,17,24,25]){
  assert.ok(!fans.some(d=>contains(d.shape,after)),"AI did not dodge the same visible lines");
  go(t,16.61,p(m*62,4));current(t);
  const jailed=bot(t,"D4");
+ assert.equal(t.snapshot().units.some(u=>/^gaolMark/.test(u.id)),false);
  till(t,17.13);
- assert.equal(t.snapshot().activeDangers.filter(d=>d.label==="封桶後・第二次可見衝拳").length,3);
- go(t,20.12,best(t,p(m*58,33),2.86));current(t);
+ assert.equal(t.snapshot().activeDangers.filter(d=>d.label==="封桶後・第二次可見衝拳").length,5);
+ const next=best(t,p(m*58,33),2.86,q=>[p(0,-38),p(0,-2),p(m*17,31),p(m*19,55)].every((c,i)=>Math.hypot(q[0]-c[0],q[1]-c[1])>(i===3?28:38)+1));
+ go(t,20.12,next);current(t);
+ till(t,20.6);
+ const overlap=t.snapshot().activeDangers;
+ assert.ok(overlap.some(d=>d.label==="封桶後・第二次可見衝拳")&&overlap.some(d=>d.label==="三連石牢・連爆"));
+ till(t,21.58);current(t);
  assert.equal(between(jailed,bot(t,"D4")),0,"does not move while encased");
 }
 console.log("Five overlapping rock bursts + mirrored physical gap; NPCs animate, dodge and remain locked in gaol.");
 {
- function firstFanFor(mtSpot){
-  const t=T("MT");
+ function firstFanFor(mtSpot,seed=0){
+  const t=T("MT","gaol",seed);
   go(t,5.72,[3.9,-38]);till(t,6.26);
   go(t,9.93,mtSpot);till(t,10.04);current(t);
-  return t.snapshot().activeDangers.filter(d=>d.label==="封桶前・第一波衝拳")[1].shape;
+  const center=t.snapshot().activeDangers.filter(d=>d.label==="封桶前・第一波衝拳")[2].shape;
+  const actor=seed===0?t.snapshot().player:bot(t,"D4");
+  assert.ok(contains(center,actor),"one actual role anchors the center line");
+  return center;
  }
  const withGroup=firstFanFor([41,26]), sittingFurtherForward=firstFanFor([56,16]);
- assert.ok(Math.hypot(withGroup.x2-sittingFurtherForward.x2,withGroup.y2-sittingFurtherForward.y2)>3,"MT's position contributes to the four-player bait");
+ assert.ok(Math.hypot(withGroup.x2-sittingFurtherForward.x2,withGroup.y2-sittingFurtherForward.y2)>10,"MT's exact snapshot anchors the fan when targeted");
+ const a=firstFanFor([41,26],2),b=firstFanFor([56,16],2);
+ assert.ok(Math.hypot(a.x2-b.x2,a.y2-b.y2)<.2,"when D4 is targeted MT must not drag the fan");
 }

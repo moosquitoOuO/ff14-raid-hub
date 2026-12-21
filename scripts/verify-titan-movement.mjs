@@ -28,15 +28,20 @@ try {
   const box=await (await frame.$("#arena")).boundingBox(), scale=Math.min(box.width,box.height)/224;
   await page.mouse.click(box.x+box.width/2+x1*scale,box.y+box.height/2+y1*scale);
  }
- assert.equal(first.units.filter(u=>u.id.match(/^rock[0-9]+$/)).length,5);
- assert.equal(first.activeDangers.filter(d=>d.label==="擊退落進落石"&&d.shape.r===28).length,5);
+ assert.equal(first.units.filter(u=>u.id.match(/^waymark/)).length,3);
  await go(sign*3.9,-38);
+ await at(2.36);
+ const rocks=await get();
+ assert.equal(rocks.units.filter(u=>u.id.match(/^rock[0-9]+$/)).length,5);
+ assert.equal(rocks.activeDangers.filter(d=>d.label==="擊退落進落石"&&d.shape.r===28).length,5);
  await at(3.7);
  assert.ok(elapsed(actor(first,"D4"),actor(await get(),"D4"))>30,"D4 never ran to the launch point");
  await at(5.72);const ready=actor(await get(),"D4");
  await at(5.95);const travel=actor(await get(),"D4");
  await at(6.21);const landing=actor(await get(),"D4");
  assert.ok(elapsed(ready,travel)>12&&elapsed(travel,landing)>12,"knockback had no visible motion");
+ await at(6.22);
+ assert.equal((await get()).units.filter(u=>u.id.match(/^gaolMark/)).length,3);
  await at(6.26);
  assert.equal((await get()).status,"running");
  await go(sign*41,26);
@@ -49,6 +54,8 @@ try {
  assert.equal(after.status,"running");
  assert.equal(after.units.filter(u=>u.id.match(/^rock[0-9]+$/)).length,0);
  assert.ok(Math.hypot(actor(after,"lastRock").x-x,actor(after,"lastRock").y-y)<.01);
+ await at(10.12);
+ assert.equal((await get()).activeDangers.filter(d=>d.label==="封桶前・第一波衝拳").length,5);
  assert.deepEqual(errors,[]);
  console.log("Visible five-boulder formation, animated raid knockback, and delayed sixth boulder at the exact missing slot passed in Chromium.");
 }finally{await b.close();}
