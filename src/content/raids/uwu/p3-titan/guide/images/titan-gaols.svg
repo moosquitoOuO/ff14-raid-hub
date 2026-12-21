@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-labelledby="title desc">
+<title id="title">三連桶：站位由王往外，爆炸由外往王</title><desc id="desc">D4 近王、H1 中、H2 近落石，H2 先被末顆岩石炸開。</desc>
+<rect width="800" height="340" rx="20" fill="#171c26"/><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#e6c278"/></marker></defs>
+<style>text{font:16px sans-serif;fill:#f3ead6;text-anchor:middle}.heading{font-weight:bold;font-size:25px}.pane{fill:#222a3a;stroke:#665a45}.arena{fill:#1c2330;stroke:#9a7428;stroke-width:2}.line{stroke:#e6c278;stroke-width:3;fill:none;marker-end:url(#arrow)}.boss{fill:#684a34;stroke:#e6c278;stroke-width:2}.rock{fill:#7e6557;stroke:#ffad90;stroke-width:2}.node{fill:#304d43;stroke:#7dcea0;stroke-width:2}.danger{fill:#8c423a;stroke:#e07a6a;stroke-width:2}.muted{fill:#c5bbab}</style>
+<text class="heading" x="400" y="40">三連桶：站位由王往外，爆炸由外往王</text><rect class="pane" x="42" y="77" width="716" height="193" rx="18"/>
+<circle cx="167" cy="177" r="67" fill="#466453" opacity=".7"/><circle class="boss" cx="116" cy="177" r="35"/><text x="116" y="183">泰坦</text>
+<path class="line" d="M650 121H555M503 121H407M357 121H259M214 121H161"/>
+<circle class="node" cx="231" cy="177" r="30"/><text x="231" y="183">D4</text><text x="231" y="233">1 · 最近</text>
+<circle class="node" cx="378" cy="177" r="30"/><text x="378" y="183">H1</text><text x="378" y="233">2 · 中間</text>
+<circle class="node" cx="525" cy="177" r="30"/><text x="525" y="183">H2</text><text x="525" y="233">3 · 最遠</text>
+<circle class="rock" cx="668" cy="177" r="25"/><text x="668" y="233">末顆落石</text><text x="400" y="318" class="muted">教學示意，不是遊戲座標、判定大小或場標。</text>
+</svg>

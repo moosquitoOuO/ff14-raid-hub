@@ -67,4 +67,29 @@ for (const name of readdirSync(join(root, "src/content/raids/tea/p4-perfect/guid
   }
 }
 
+// UWU Garuda is deliberately guide-only.
+for (const [phase, hasSimulator] of [
+  ["p1-garuda", false],
+  ["p2-ifrit", true],
+  ["p3-titan", true],
+  ["p4-ultima-early", true],
+  ["p5-ultima-late", true],
+]) {
+  const guide = join(root, "src/content/raids/uwu", phase, "guide");
+  const destination = join(root, "public/guides/uwu", phase);
+  if (existsSync(join(guide, "images"))) copyDir(join(guide, "images"), join(destination, "images"));
+  for (const name of readdirSync(guide)) {
+    const from = join(guide, name);
+    if (statSync(from).isFile() && /\.(png|svg|webp)$/i.test(name)) {
+      copyFile(from, join(destination, name));
+    }
+  }
+  if (hasSimulator) {
+    copyDir(
+      join(root, "src/content/raids/uwu", phase, "simulator"),
+      join(root, "public/sims/uwu", phase),
+    );
+  }
+}
+
 console.log("Synced simulator hosts and guide diagrams into public/.");

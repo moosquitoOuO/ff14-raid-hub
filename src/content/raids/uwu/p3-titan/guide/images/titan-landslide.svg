@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-labelledby="title desc">
+<title id="title">覺醒衝拳：躲第一波，再踩回去</title><desc id="desc">第一波未判定不要進。第二波會掃到第一波之間的空間；進入第一波打過的線。</desc>
+<rect width="800" height="340" rx="20" fill="#171c26"/><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#e6c278"/></marker></defs>
+<style>text{font:16px sans-serif;fill:#f3ead6;text-anchor:middle}.heading{font-weight:bold;font-size:25px}.pane{fill:#222a3a;stroke:#665a45}.arena{fill:#1c2330;stroke:#9a7428;stroke-width:2}.line{stroke:#e6c278;stroke-width:3;fill:none;marker-end:url(#arrow)}.boss{fill:#684a34;stroke:#e6c278;stroke-width:2}.rock{fill:#7e6557;stroke:#ffad90;stroke-width:2}.node{fill:#304d43;stroke:#7dcea0;stroke-width:2}.danger{fill:#8c423a;stroke:#e07a6a;stroke-width:2}.muted{fill:#c5bbab}</style>
+<text class="heading" x="400" y="40">覺醒衝拳：躲第一波，再踩回去</text><g transform="translate(220 0)"><rect class="pane" x="-156" y="75" width="312" height="210" rx="18"/>
+    <path d="M0 101L0 254" stroke="#e07a6a" stroke-width="32"/>
+    <path d="M0 101L99 236" stroke="#577d69" stroke-width="32"/>
+    <circle class="boss" cy="102" r="19"/><circle class="node" cx="73" cy="206" r="10"/>
+
+    <text y="273">先躲開第一波</text></g><g transform="translate(580 0)"><rect class="pane" x="-156" y="75" width="312" height="210" rx="18"/>
+    <path d="M0 101L0 254" stroke="#577d69" stroke-width="32"/>
+    <path d="M0 101L99 236" stroke="#e07a6a" stroke-width="32"/>
+    <circle class="boss" cy="102" r="19"/><circle class="node" cx="0" cy="214" r="10"/>
+    <path class="line" d="M72 214H17"/>
+    <text y="273">第一波判定後，走進已打過的線</text></g><text x="400" y="318" class="muted">教學示意，不是遊戲座標、判定大小或場標。</text>
+</svg>

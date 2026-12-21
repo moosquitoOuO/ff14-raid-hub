@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P2 火神｜新 Minto・逆 Z 練習</title>
+<script>
+try {
+ const key='ff14-raid-portal-theme';
+ const fromUrl=new URLSearchParams(location.search).get('theme');
+ const theme=['dark','light'].includes(fromUrl)?fromUrl:localStorage.getItem(key);
+ document.documentElement.dataset.theme=theme==='light'?'light':'dark';
+} catch { document.documentElement.dataset.theme='dark'; }
+</script>
+<style>
+:root{color-scheme:dark;--bg:#0f1218;--bg-elevated:#171c26;--bg-card:#1c2330;--bg-soft:#222a3a;--line:#6a5540;--text:#f3ead6;--text-muted:#b7ad97;--brass:#d4a853;--focus:#e6c278;--danger:#e07a6a;--ok:#7dcea0;--arena:#111a2a}
+[data-theme=light]{color-scheme:light;--bg:#f6f0e4;--bg-elevated:#fffaf1;--bg-card:#fffdf8;--bg-soft:#efe4cf;--line:#a38b67;--text:#241c12;--text-muted:#5d5344;--brass:#9a7428;--focus:#7a5a1c;--danger:#b42318;--ok:#1f7a4d}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:16px/1.55 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;margin:0}
+main{max-width:1040px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+h1,h2,p{margin:0 0 .7em}h1{font-size:clamp(24px,4vw,34px);margin-bottom:2px}h2{font-size:20px}
+.muted,small{color:var(--text-muted)}.tag{color:var(--brass);font-weight:700;font-size:.9rem;letter-spacing:.08em;margin:0}
+.controls,.card{border:1px solid var(--line);border-radius:14px;background:var(--bg-card);padding:12px}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-bottom:12px}
+label{display:grid;gap:3px;font-size:.9rem}
+button,select{background:var(--bg-soft);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 12px;font:inherit;min-height:40px;cursor:pointer}
+button:hover:not([disabled]),select:hover{border-color:var(--focus)}
+button:focus-visible,select:focus-visible,svg:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button[disabled]{cursor:default;opacity:.52}
+.primary{background:#d4a853;color:#1b1408;font-weight:750}
+.grid{display:grid;grid-template-columns:minmax(245px,1.4fr) minmax(210px,1fr);gap:12px;align-items:start}
+[data-smoke-arena]{width:min(100%,560px);display:block;margin:auto;border-radius:10px;background:var(--arena);touch-action:manipulation}
+#choices{display:grid;gap:7px;margin:10px 0}
+#hint{border-left:3px solid var(--brass);padding-left:8px}
+#status[data-kind=ok]{color:var(--ok)}#status[data-kind=bad]{color:var(--danger)}
+[hidden]{display:none!important}
+svg text{font:bold 14px system-ui,sans-serif;pointer-events:none;fill:#f3ead6}
+svg [data-spot]{cursor:pointer}
+@media(max-width:630px){main{padding:10px}.grid{grid-template-columns:1fr}.controls label{flex:1 1 42%}.controls button{flex:1 0 auto}.arena-card{padding:6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="tag">絕神兵 UWU · P2</p><h1>火神｜新 Minto・逆 Z</h1><p class="muted">單人練習：隊員自動就位，你負責自己的判斷。</p></div>
+<button id="theme" type="button">淺色</button>
+</header>
+<div class="controls">
+<label>職能<select id="role">
+<option>MT</option><option>ST</option><option>H1</option><option>H2</option><option>D1</option><option>D2</option><option>D3</option><option>D4</option>
+</select></label>
+<label>練習區段<select id="practice">
+<option value="full">完整流程</option><option value="intro">入場與死刑</option><option value="nails">地火與逆 Z 拆柱</option><option value="heat">斜角與雙熱風</option><option value="dash">覺醒四連衝</option><option value="wrap">尾段與轉場</option>
+</select></label>
+<label>提示模式<select id="mode"><option value="learn">分階段練習（有提示）</option><option value="test">正式自測（無提示）</option></select></label>
+<button id="start" class="primary" type="button">開始練習</button>
+</div>
+<div class="grid">
+<div class="card arena-card">
+<svg viewBox="0 0 360 360" role="application" aria-label="火神練習場地，方向鍵選場上點，Enter 確認；可點選火柱" tabindex="0" data-smoke-arena></svg>
+</div>
+<section class="card" aria-labelledby="stage">
+<h2 id="stage">準備就緒</h2>
+<p id="progress" class="muted">先選職能與段落，再開始。</p>
+<p id="prompt">依場上線索操作你的角色。</p>
+<p id="hint" hidden></p>
+<div id="choices"></div>
+<p id="status" role="status" aria-live="polite"></p>
+<button id="next" class="primary" type="button" hidden>下一步</button>
+<button id="retry" type="button" hidden>再練一次 (R)</button>
+<p class="muted"><small>點場上的圓點，或用方向鍵選點後按 Enter。文字選項可用 1–4。R 用相同配置重試。開始練習會重新抽配置。</small></p>
+<p class="muted"><small>訓練的是走位、分工與出招順序，不模擬真實 hitbox、精確秒數、傷害或技能循環。</small></p>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const arena=$('[data-smoke-arena]');
+const role=$('#role'), practice=$('#practice'), mode=$('#mode');
+const choices=$('#choices'), next=$('#next'), retry=$('#retry'), status=$('#status');
+const labels=['北','東北','東','東南','南','西南','西','西北'];
+const stages={intro:'入場與死刑',nails:'地火與逆 Z 拆柱',heat:'斜角與雙熱風',dash:'覺醒四連衝',wrap:'尾段與轉場'};
+const md=n=>(n+8)%8, pick=n=>Math.floor(Math.random()*n);
+let config,steps=[],idx=0, mistakes=0,cursor=0, state='ready', hits=[0,0,0,0], destroyed=0;
+function statusText(s,kind=''){status.textContent=s;status.dataset.kind=kind}
+function point(i,r=133){const a=i*Math.PI/4;return [180+Math.sin(a)*r,180-Math.cos(a)*r]}
+function htmlText(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function circle(x,y,r,fill,stroke='#ba9250',w=2){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`}
+function text(x,y,s,attrs=''){return `<text x="${x}" y="${y}" dominant-baseline="middle" text-anchor="middle" ${attrs}>${htmlText(s)}</text>`}
+function spot(i,o={}){
+ const [x,y]=point(i), fill=o.recommended?'#174938':o.active?'#314677':'#222a3a';
+ return `<g data-spot="${i}" aria-label="${labels[i]}">${circle(x,y,17,fill,o.cursor?'#fff2a5':o.recommended?'#88e0ba':'#ae915a',o.cursor?4:2)}${text(x,y,labels[i])}</g>`;
+}
+function line(i,color,width=17){
+ const [x,y]=point(i,145),[X,Y]=point(md(i+4),145);
+ return `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+}
+function braid(i,color,width=17){return line(md(i+1),color,width)+line(md(i-1),color,width)}
+function nailPt(i){return point(config.lanes[i],i<2?110:88)}
+function marker(i,str,color,r=95){const [x,y]=point(i,r);return circle(x,y,15,'#17263a',color,3)+text(x,y,str)}
+function renderBoard(){
+ const t=steps[idx],hints=mode.value==='learn'&&state==='play';
+ let svg=circle(180,180,156,'#182334','#a28355',2)+circle(180,180,112,'none','#5f574c',1);
+ if(config&&t?.viz==='entry'){
+  svg+=line(config.entry,'#643b42')+marker(config.entry,'王','#ffc4a8',105);
+  for (let j=0;j<8;j+=2) if(j!==config.entry&&j!==config.safe) svg+=marker(j,'炎','#f58f78',107);
+ } else if(config&&t?.viz==='nails'){
+  for (let j=0;j<4;j++){
+   const [x,y]=nailPt(j), down=j<destroyed;
+   svg+=circle(x,y,down?12:19+hits[j]*3,down?'#303642':'#593831',down?'#6c7380':'#f1ad75');
+   if(t.kind==='nail') svg+=`<circle cx="${x}" cy="${y}" r="30" fill="transparent" data-nail="${j}" aria-label="第 ${j+1} 柱" style="cursor:pointer"/>`;
+   svg+=text(x,y,down?'✓':String(j+1))+text(x,y+34,hits[j]+'/2','style="font-size:11px"');
+  }
+ } else if(config&&t?.viz==='heat'){
+  svg+=line(0,'#70424a',14)+line(2,'#70424a',14);
+  if(t.nail) svg+=marker(config.start,'④','#ffc185',108);
+  if(t.focus===true) svg+=marker(config.bossDiag,'王','#ffc185',108);
+ } else if(config&&t?.viz==='dash'){
+  if(t.dashAxis!=null) svg+=line(config.lanes[t.dashAxis],t.settled?'#37564e':'#814954',13);
+  if(t.afterburn) svg+=braid(config.blue,'#703d50',15);
+  config.lanes.forEach((lane,i)=>{
+   svg+=marker(lane,lane===config.blue?'藍'+(i+1):String(i+1),lane===config.blue?'#90d9ff':'#dfa562',101);
+  });
+  if(t.where!=null) svg+=marker(state==='passed'&&t.kind==='pos'?t.answer:t.where,'你','#7dcea0',65);
+ }
+ for(let i=0;i<8;i++) svg+=spot(i,{recommended:hints&&t?.kind==='pos'&&t.answer===i,cursor:t?.kind==='pos'&&i===cursor});
+ if(!t||state==='done') svg+=text(180,180,state==='done'?'本次結束':'架勢準備', 'style="font-size:18px"');
+ arena.innerHTML=svg;
+}
+function makeConfig(){
+ const rot=pick(4), entry=2*pick(4), firstHot=pick(2), start=2*rot+pick(2);
+ // Reverse-Z schematic normalized at nail ④ north: SW, E, NW, N.
+ // Both drawings use the same bearings. Each dash spans both ends of its axis.
+ // Clockwise from north, NE is the opposite end of the first dash; E is the second.
+ const lanes=[5,2,7,0].map(offset=>md(start+offset));
+ const blue=lanes[pick(lanes.length)];
+ return {rot,entry,safe:md(entry+(pick(2)?2:6)),firstHot,start,blue,lanes,bossDiag:start%2?start:md(start+7)};
+}
+const opt=(title,options,answer,hint,viz,extra={})=>({title,options,answer,hint,viz,kind:'opt',...extra});
+const pos=(title,answer,hint,viz,extra={})=>({title,answer,hint,viz,kind:'pos',...extra});
+const nail=(title,answer,hint,extra={})=>({title,answer,hint,viz:'nails',kind:'nail',...extra});
+function makeSteps(active){
+ const r=role.value, c=config;
+ const all=[], add=(stage,...list)=>{for(const q of list) all.push({...q,stage})};
+ add('intro',
+  pos('火神出現在正點、炎柱亮了。往哪裡跑？',c.safe,'中間不是安全點：找與王的衝鋒方向垂直，又沒有炎柱的那一側。','entry'),
+  opt('第一次三連烈焰焚燒。你怎麼做？',
+   ['先接仇、把王面朝外，準備三連死刑','在第三下後挑釁接回，由自己主坦','站王後方，避開正面烈焰'],
+   r==='ST'?0:r==='MT'?1:2,'第一輪由 ST 吃；MT 第三下後接回，其餘人在王後方。'));
+ const k=r==='D3'?0:1;
+ if(r==='D3'||r==='D4'){
+  add('nails',...[k,k,k+2,k+2].map((n,i)=>nail(`地火第 ${i+1} 發。這發要燒哪一柱？`,n,`前兩發近柱，後兩發遠柱。你走 ${k+1} → ${k+3}。`,{hit:true,autoOnHit:i})));
+ } else {
+  add('nails',opt('D3／D4 在外面引地火。你的工作？',
+   ['保持二仇，靠近被炎獄之鎖連上的 DPS','和另一位補師分頭：熱風去外側，沒風照顧團血','待在團隊區，不搶最遠者與地火'],
+   r==='ST'?0:r.startsWith('H')?1:2,'遠端留給 D3／D4；二仇接鎖，熱風補師遠離團。','nails',{fillNails:true}));
+ }
+ add('nails',...[0,1,2,3].map(n=>nail(`四柱已養成。選擇第 ${n+1} 根要拆的柱。`,n,'照逆 Z：① → ② → ③ → ④，逐根等爆炸和補血。',{destroy:true})));
+ const front = c.bossDiag, heatSpot=md(front+4);
+ const healer=r==='H1'||r==='H2', firstHot=(r==='H1'?0:1)===c.firstHot&&healer, hot=healer&&!firstHot;
+ add('heat',
+  ...(r==='MT'?[pos('四柱已拆。MT 在正點十字衝前要把王帶到哪？',front,'④ 是斜點就帶到④，④在正點則先到旁邊斜點③。','heat',{nail:true})]:[]),
+  ...(r==='D3'||r==='D4'?[opt('覺醒後，下一輪地火怎麼引？',
+   ['跟頭割人群靠一起放地火','待在外側引四發，再回隊伍所在斜角','地火第一發結束便回中'],
+   1,'當最遠者，在外側引四發，再回斜角。','heat',{focus:true})]:[
+   pos(firstHot?'你是第一位熱風。這輪去哪？':'第一輪熱風出現。這輪站哪？',firstHot?heatSpot:front,
+    '隊伍跟王站斜角；被點的補師在對向，避開正點十字以及隊友。','heat',{focus:true})]),
+  opt('六人火分攤快到了。此刻你要？',
+   ['進六人分攤','留在外面，不把熱風帶進隊伍','進正點中央的十字線'],
+   healer?1:0,'這次雙補留外；雙坦和四 DPS 進分攤。','heat',{focus:true}));
+ const from=md(c.start+(hot?4:0)), distance=md(c.blue-c.start)%2===0?2:1;
+ const firstSafe=md(from+1), target=md(from+distance);
+ add('dash',
+  pos(hot?'你是第二位熱風補師。四連衝起跑點在哪？':'藍火露面。四連衝起跑點在哪？',from,
+   hot?'有熱風，站第四柱的正對面。':'人群從第四柱的方向起跑。','dash',{idx:0,hot}),
+  opt('第一衝尚未結束。什麼時候走？',['現在搶跑','第一衝過去再走'],1,'別提前進還沒判定完的軸。','dash',{hot,where:from,dashAxis:0}),
+  pos('第一衝已過、第二衝未過。先踩哪條已解掉的線？',firstSafe,
+   '先順時針轉 45°，踩進已解的第一衝軸。第二衝軸仍不能踩。','dash',{hot,where:from,dashAxis:0,settled:true}),
+  opt('第二衝尚未判定，下一個動作是？',['先踩進尚未判定的第二衝','先等第二衝通過'],1,
+   '不要提早踩第二衝。第一衝的位置現在安全。','dash',{hot,where:firstSafe,dashAxis:1}),
+  pos('第二衝已過。現在選你要等完其餘衝鋒的落點。',target,
+   '藍火與起點同為正點或同為斜點：再轉 45°（共 90°）。一正一斜：留在這裡（共 45°）。','dash',{hot,where:firstSafe,dashAxis:1,settled:true}),
+  opt('第四衝結束，藍火的延遲十字還沒過，怎麼處理？',['留在安全位，不提前回中','馬上返回場中','退回原本的起跑點'],
+   0,'十字轉了 45°；十字與熱風結束才重新集合。','dash',{hot,where:target,afterburn:true}));
+ add('wrap',
+  opt('第二次三連烈焰焚燒。你要做什麼？',['接下三連，王面朝外','先把仇恨搶走','避開正面，完成自己原本分工'],r==='MT'?0:2,'第二輪由 MT 吃。D3／D4 之後引最後一輪地火。'),
+  opt('火神倒了，土神準備落地。你怎麼處理？',
+   ['立刻去王死的位置撿光','全員先貼外圈；落地判定後，我才回去撿光','先貼外圈避落地，把光留給 D4'],
+   r==='D4'?1:2,'落地是距離衰減。D4 等判定後才回去撿，其他人不要踩。'));
+ return all.filter(t=>active==='full'||t.stage===active);
+}
+function update(){
+ renderBoard();
+ choices.replaceChildren();
+ next.hidden=state!=='passed';
+ retry.hidden=state==='ready'||state==='play'||state==='passed';
+ if(state==='ready')return;
+ if(state==='done'){
+  $('#stage').textContent='練習完成';$('#progress').textContent=role.value;
+  $('#prompt').textContent=`已完成 ${idx} 個判斷，共 ${mistakes} 次失誤。`;
+  $('#hint').hidden=true;return;
+ }
+ const t=steps[idx];
+ $('#stage').textContent=stages[t.stage]; $('#progress').textContent=`${role.value} · ${idx+1} / ${steps.length}`;
+ $('#prompt').textContent=t.title;
+ $('#hint').hidden=mode.value!=='learn'||state!=='play';
+ $('#hint').textContent=t.hint;
+ if(state!=='play')return;
+ const opts=t.kind==='nail'?[1,2,3,4].map(n=>`柱 ${n}`):t.options;
+ if(opts) opts.forEach((label,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=`${i+1} · ${label}`;b.dataset.answer=i;b.addEventListener('click',()=>answer(i));choices.append(b);
+ });
+}
+function start(randomize=true){
+ if(randomize||!config)config=makeConfig();
+ idx=0;mistakes=0;hits=[0,0,0,0];destroyed=0;
+ steps=makeSteps(practice.value);
+ cursor=0;state='play'; statusText(''); update();
+ if(steps[0]?.kind==='pos') arena.focus({preventScroll:true});
+ else choices.querySelector('button')?.focus({preventScroll:true});
+}
+function answer(n){
+ if(state!=='play')return;
+ const t=steps[idx];
+ const ok=n===t.answer;
+ if(!ok){
+  mistakes++;
+  if(mode.value==='test'){state='failed';statusText('挑戰未通過。'+t.hint,'bad');update();retry.focus({preventScroll:true});return;}
+  statusText('位置或順序不對，可以再試。','bad');return;
+ }
+ if(t.hit){hits[n]++;const other=t.autoOnHit<2?(n===0?1:0):(n===2?3:2);hits[other]++;}
+ if(t.fillNails)hits=[2,2,2,2];
+ if(t.destroy)destroyed++;
+ state='passed';statusText(mode.value==='learn'?'正確。'+t.hint:'正確。','ok');update();next.focus({preventScroll:true});
+}
+function advance(){
+ if(state!=='passed')return;
+ idx++;cursor=0;statusText('');
+ state=idx===steps.length?'done':'play';
+ if(state==='done') statusText('流程完成。','ok');
+ update();
+ if(state==='done')retry.focus({preventScroll:true});
+ else if(steps[idx]?.kind==='pos')arena.focus({preventScroll:true});
+ else choices.querySelector('button')?.focus({preventScroll:true});
+}
+$('#start').addEventListener('click',()=>start());
+next.addEventListener('click',advance);
+retry.addEventListener('click',()=>start(false));
+for(const el of [role,practice,mode]) el.addEventListener('change',()=>{
+ steps=[];idx=0;state='ready';statusText('');$('#stage').textContent='準備就緒';
+ $('#progress').textContent='按開始套用新的設定。';$('#prompt').textContent='依場上線索操作你的角色。';$('#hint').hidden=true;update();
+});
+arena.addEventListener('click',e=>{
+ const t=steps[idx], p=e.target.closest('[data-spot]'), n=e.target.closest('[data-nail]');
+ if(t?.kind==='pos'&&p)answer(Number(p.dataset.spot));
+ if(t?.kind==='nail'&&n)answer(Number(n.dataset.nail));
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('select,input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key.toLowerCase()==='r'){e.preventDefault();start(false);return;}
+ const t=steps[idx];
+ if(state!=='play'||!t)return;
+ if(t.kind==='pos'&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(e.key)&&e.target===arena){
+  e.preventDefault();
+  if(e.key==='Enter'||e.key===' ')answer(cursor);
+  else {cursor=md(cursor+(['ArrowRight','ArrowDown'].includes(e.key)?1:7));renderBoard();}
+ }
+ if(t.kind!=='pos'&&/^[1-4]$/.test(e.key)){
+  const n=Number(e.key)-1;
+  if(t.kind==='nail'||n<t.options.length)answer(n);
+ }
+});
+const theme=$('#theme');
+function themeLabel(){theme.textContent=document.documentElement.dataset.theme==='dark'?'切換淺色':'切換深色'}
+theme.addEventListener('click',()=>{
+ const target=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=target;
+ try{localStorage.setItem('ff14-raid-portal-theme',target)}catch{}
+ themeLabel();
+});
+themeLabel();update();
+</script>
+</body>
+</html>

@@ -32,6 +32,9 @@ for (const raid of raids.filter((r) => r.status === "live")) {
     }
   }
 }
+if (pages.some((spec) => spec.name === "uwu/p1/sim")) {
+  throw new Error("Garuda is guide-only.");
+}
 if (!pages.some((spec) => spec.images !== undefined || spec.iframe)) throw new Error("No live content in raid registry.");
 
 function fail(message) {
@@ -59,6 +62,20 @@ async function smokeSimulator(spec, frame) {
       return state?.playerRole === "H1" && state.mode === "challenge" && !state.waitingStart && state.running;
     }, stateOpts);
     return "role-and-challenge-start";
+  }
+  if (spec.name.startsWith("uwu/")) {
+    const start = await frame.waitForSelector("#start", opts);
+    const before = await start.evaluate((el) => el.textContent.trim());
+    await start.click();
+    if (spec.name === "uwu/p2/sim") {
+      await frame.waitForFunction(() => /1 \/ [1-9]/.test(document.querySelector("#progress")?.textContent), stateOpts);
+      return "practice-start";
+    }
+    await frame.waitForFunction((label) => {
+      const start = document.querySelector("#start");
+      return !start || !start.getClientRects().length || start.textContent.trim() !== label;
+    }, stateOpts, before);
+    return "practice-start";
   }
   const label = { "tea/p1/sim": "開始練習", "tea/p15/sim": "▶ 開始", "tea/p3/sim": "▶ 開始", "tea/p4/sim": "▶ 開始練習" }[spec.name];
   if (label) {

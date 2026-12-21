@@ -1,3 +1,8 @@
+import uwuGuide1 from "../content/raids/uwu/p1-garuda/guide/uwu-p1-garuda-guide.md?raw";
+import uwuGuide2 from "../content/raids/uwu/p2-ifrit/guide/uwu-p2-ifrit-guide.md?raw";
+import uwuGuide3 from "../content/raids/uwu/p3-titan/guide/uwu-p3-guide.md?raw";
+import uwuGuide4 from "../content/raids/uwu/p4-ultima-early/guide/uwu-p4-ultima-early-guide.md?raw";
+import uwuGuide5 from "../content/raids/uwu/p5-ultima-late/guide/ultima-late.md?raw";
 import p3GuideMarkdown from "../content/raids/tea/p3-inception/guide/tea-p3-guide.md?raw";
 import p1GuideMarkdown from "../content/raids/tea/p1-living-liquid/guide/p1-guide.md?raw";
 import p15GuideMarkdown from "../content/raids/tea/p15-1211/guide/tea-p15-1211-guide.md?raw";
@@ -152,6 +157,112 @@ export const raids: RaidDefinition[] = [
         simulator: {
           title: "P4 完美亞歷山大互動模擬器",
           src: assetUrl("sims/tea/p4-perfect/ff14-tea-p4-simulator.html"),
+          kind: "iframe-html",
+        },
+      },
+    ],
+  },
+  {
+    id: "uwu",
+    shortName: "UWU",
+    name: "絕究極神兵",
+    englishName: "The Weapon’s Refrain (Ultimate)",
+    category: "ultimate",
+    status: "live",
+    summary: "全程新 Minto：火神逆 Z、泰坦三連石牢自殺、爆擊 3111、亂擊坦 LB。風神只有攻略，其餘另有單人練習。",
+    phases: [
+      {
+        id: "p1",
+        order: 1,
+        code: "P1",
+        name: "風神・迦樓羅",
+        subtitle: "Garuda",
+        summary: "低氣壓、分身線與覺醒。此階段只提供圖文攻略。",
+        status: "live",
+        guide: {
+          title: "風神・迦樓羅圖文攻略",
+          markdown: uwuGuide1,
+          imageBase: assetUrl("guides/uwu/p1-garuda"),
+          diagramCount: 3,
+        },
+      },
+      {
+        id: "p2",
+        order: 2,
+        code: "P2",
+        name: "火神・伊弗利特（逆 Z）",
+        subtitle: "Ifrit",
+        summary: "讀火圈、逆 Z 四楔、灼熱分工與四連突進。",
+        status: "live",
+        guide: {
+          title: "火神・伊弗利特（逆 Z）圖文攻略",
+          markdown: uwuGuide2,
+          imageBase: assetUrl("guides/uwu/p2-ifrit"),
+          diagramCount: 3,
+        },
+        simulator: {
+          title: "火神・伊弗利特（逆 Z）｜單人練習",
+          src: assetUrl("sims/uwu/p2-ifrit/index.html"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p3",
+        order: 3,
+        code: "P3",
+        name: "泰坦（三連石牢自殺式）",
+        subtitle: "Titan",
+        summary: "第二輪重量、復活分工、石牢固定順位與轉場。",
+        status: "live",
+        guide: {
+          title: "泰坦（三連石牢自殺式）圖文攻略",
+          markdown: uwuGuide3,
+          imageBase: assetUrl("guides/uwu/p3-titan"),
+          diagramCount: 3,
+        },
+        simulator: {
+          title: "泰坦（三連石牢自殺式）｜單人練習",
+          src: assetUrl("sims/uwu/p3-titan/index.html"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p4a",
+        order: 4,
+        code: "P4A",
+        name: "究極神兵・開場與追擊",
+        subtitle: "Ultima Weapon / Predation",
+        summary: "轉場後的爆雷、追擊與爆擊前跑位。",
+        status: "live",
+        guide: {
+          title: "究極神兵・開場與追擊圖文攻略",
+          markdown: uwuGuide4,
+          imageBase: assetUrl("guides/uwu/p4-ultima-early"),
+          diagramCount: 3,
+        },
+        simulator: {
+          title: "究極神兵・開場與追擊｜單人練習",
+          src: assetUrl("sims/uwu/p4-ultima-early/index.html"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p4b",
+        order: 5,
+        code: "P4B",
+        name: "究極神兵・爆擊至收尾",
+        subtitle: "Annihilation / Suppression",
+        summary: "綠球 3111、亂擊坦 LB、紫球與三蠻神收尾。",
+        status: "live",
+        guide: {
+          title: "究極神兵・爆擊至收尾圖文攻略",
+          markdown: uwuGuide5,
+          imageBase: assetUrl("guides/uwu/p5-ultima-late"),
+          diagramCount: 3,
+        },
+        simulator: {
+          title: "究極神兵・爆擊至收尾｜單人練習",
+          src: assetUrl("sims/uwu/p5-ultima-late/index.html"),
           kind: "iframe-html",
         },
       },
