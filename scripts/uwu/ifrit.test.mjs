@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import phase from '../../src/content/raids/uwu/p2-ifrit/simulator/phase.js';
-import {createTrial} from '../../src/content/raids/uwu/realtime/engine.js';
+import {contains,createTrial} from '../../src/content/raids/uwu/realtime/engine.js';
 const mod=n=>(n%8+8)%8;
 const heading=(i,r)=>[Math.sin(i*Math.PI/4)*r,-Math.cos(i*Math.PI/4)*r];
 const length=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -36,18 +36,53 @@ for(let i=0;i<8;i++){
 for(let entry=0;entry<4;entry++) for(const flip of [0,2]){
  const seed=(entry<<2)|flip, side=mod(entry*2+(flip?2:6)), at=heading(side,72),
   party=heading(entry*2+4,17),tank=heading(entry*2,29);
- assert.deepEqual(make('entry','D1',seed).simulate([[0,at],[4.4,party]],[[7,'guard']]),[]);
- assert.deepEqual(make('entry','MT',seed).simulate([[0,at],[4.4,party]],[[7,'guard'],[15.3,'utility']]),[]);
- assert.deepEqual(make('entry','ST',seed).simulate([[0,at],[4.4,party],[8.2,tank]],[[10.8,'utility'],[12.8,'guard']]),[]);
+ assert.deepEqual(make('entry','D1',seed).simulate([[0,at],[5.35,party]],[[7,'guard']]),[]);
+ assert.deepEqual(make('entry','MT',seed).simulate([[0,at],[5.35,party]],[[7,'guard'],[15.3,'utility']]),[]);
+ assert.deepEqual(make('entry','ST',seed).simulate([[0,at],[5.35,party],[8.2,tank]],[[10.8,'utility'],[12.8,'guard']]),[]);
+ // The two holes are both clear of Radiant Plume. Only the lateral hole is clear of the charge.
+ const {trial}=make('entry','D1',seed);
+ trial.start(); trial.advance(2,{x:0,y:0});
+ const hazards=trial.snapshot().activeDangers;
+ const flames=hazards.find(d=>d.label==='入場炎柱');
+ const charge=hazards.find(d=>d.label==='入場火神直衝');
+ assert.equal(flames.shape.holes.length,2);
+ assert.ok(flames.start<charge.end&&charge.end<flames.end);
+ for(let step=0;step<8;step++){
+  const [x,y]=heading(step,80);
+  assert.equal(contains(flames.shape,{x,y}),step!==side&&step!==mod(entry*2+4));
+ }
+ const [x,y]=heading(side,80);
+ assert.equal(contains(charge.shape,{x,y}),false);
+ const fake=heading(entry*2+4,80), wrong=heading(side+4,80);
+ assert.equal(contains(charge.shape,{x:fake[0],y:fake[1]}),true);
+ for(const flank of [-24,24]){
+  const [dx,dy]=heading(entry*2+2,flank);
+  const shoulder={x:fake[0]+dx,y:fake[1]+dy};
+  assert.equal(contains(flames.shape,shoulder),false);
+  assert.equal(contains(charge.shape,shoulder),true);
+  assert.deepEqual(make('entry','D1',seed).simulate([[0,[shoulder.x,shoulder.y]]]),[[4.3,'入場火神直衝']]);
+ }
+ assert.deepEqual(make('entry','D1',seed).simulate([[0,fake]]),[[4.3,'入場火神直衝']]);
+ assert.deepEqual(make('entry','D1',seed).simulate([[0,wrong]]),[[5.3,'入場炎柱']]);
+ assert.deepEqual(make('entry','D1',seed).simulate([[0,at],[4.4,party]],[[7,'guard']]),[[5.3,'入場炎柱']]);
  assert.match(make('entry','D1',seed).simulate([])[0]?.[1]??'',/入場/);
 }
-console.log('PASS 64 role-pattern dash routes; 16 unsafe dash routes; 24 entry routes and 8 unsafe entries');
+console.log('PASS 64 role-pattern dash routes; 16 unsafe dash routes; 24 entry clears, 48 unsafe entries, and both drawn gaps in all 8 variants');
 for(let st=0;st<8;st++){
  const seed=st<<5, lanes=[5,2,7,0].map(k=>mod(k+st)), points=lanes.map((l,k)=>heading(l,k<2?68:57));
  for(const [role,k] of [['D3',0],['D4',1]]){
-  const near=heading(lanes[k],73), far=heading(lanes[k+2],63);
-  function dodge(i){const [x,y]=points[i], [a,b]=heading(lanes[i]+(k===0?2:-2),25);return [x+a,y+b]}
-  const route=[[0,near],[4.86,dodge(k)],[6.13,near],[7.66,dodge(k)],[8.92,far],[12.16,dodge(k+2)],[13.43,far],[15.06,dodge(k+2)],[16.33,points[k+2]],[20+(k+2)*4.2+.7,[0,0]]];
+  const sign=k===0?1:-1, n=lanes[k], f=n+2*sign;
+  const way=[
+   [4.8,n-sign*.38,72],[7.6,n+sign*.35,72],[12.1,f-sign*.40,66],
+   [15,f+sign*.18,66],[17.2,f+sign*.24,28],
+  ];
+  const route=[[0,heading(way[0][1],way[0][2])]];
+  for(let i=0;i<way.length-1;i++){
+   const [a,ad,ar]=way[i], [b,bd,br]=way[i+1];
+   assert.ok(sign*(bd-ad)>0,"must move forward along the side");
+   for(let t=a;t<b;t+=.02){const part=Math.min(1,(t-a+.02)/(b-a));const f=i===2?(part<.67?part*1.31:.8777+(part-.67)*(.1223/.33)):part;route.push([t,heading(ad+(bd-ad)*f,ar+(br-ar)*f)]);}
+  }
+  route.push([17.24,points[k+2]],[20+(k+2)*4.2+.7,[0,0]]);
   const atk=20+(k+2)*4.2+.45;
   assert.deepEqual(make('nails',role,seed).simulate(route,[[atk,'hit']]),[],`Nails ${st} ${role}`);
  }
@@ -58,6 +93,21 @@ for(let st=0;st<8;st++){
  assert.deepEqual(make('awake','D2',seed).simulate([[0,group],[16.1,stack],[20.25,heading(st,73)]]),[],`Awake D2 ${st}`);
  assert.deepEqual(make('awake','H1',seed).simulate([[0,heading(diag+4,84)],[15.37,heading(diag+6,81)],[20.25,heading(st,73)]],[[2,'utility']]),[],`Awake H1 ${st}`);
  assert.deepEqual(make('awake','H2',seed).simulate([[0,group],[15.37,heading(diag+2,82)],[20.25,heading(st+4,73)]],[[2,'utility']]),[],`Awake H2 ${st}`);
+}
+// Read the active telegraph from the actual simulation. It stays around until
+// the whole dodge window has elapsed, and the grown nail changes on impact only.
+{
+ const {trial}=make('nails','D2',0);
+ trial.start();trial.advance(4.82,{x:0,y:0});
+ const p=trial.snapshot();
+ const circle=p.activeDangers.find(d=>d.label==='地火');
+ assert.equal(circle.shape.r,23);
+ assert.ok(Math.abs(circle.end-circle.start-1.95)<1e-8);
+ assert.match(p.units.find(u=>u.id==='nail0').label,/0\/2/);
+ trial.advance(1.83,{x:0,y:0});
+ assert.match(trial.snapshot().units.find(u=>u.id==='nail0').label,/0\/2/);
+ trial.advance(.2,{x:0,y:0});
+ assert.match(trial.snapshot().units.find(u=>u.id==='nail0').label,/1\/2/);
 }
 console.log('PASS nail baits/attack, missed growth and awake roles across all rotations');
 for(let st=0;st<8;st++){
@@ -76,7 +126,7 @@ for(const seed of [0,32,64,96,128,160,192,224]){
  const st=(seed>>>5)%8, diag=st%2?st:mod(st-1), tank=mod(diag+4), party=heading(4,17);
  const nail2=heading(st+2,68), team=heading(tank+4,24), retreat=heading(tank+2,88);
  const route=[
-  [0,heading(6,72)],[4.4,party],[20.1,[0,0]],[37,nail2],[45,[0,0]],
+  [0,heading(6,72)],[5.35,party],[20.1,[0,0]],[37,nail2],[45,[0,0]],
   [59,heading(diag,42)],[75.1,heading(diag,38)],[79.3,heading(st,73)],
   [90.5,heading(st+1,73)],[102.5,[0,0]],
   [106.5,team],[127.65,retreat]

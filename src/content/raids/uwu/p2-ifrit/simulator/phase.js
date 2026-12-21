@@ -21,6 +21,8 @@ const line=(a,b,width)=>({kind:"line",x1:a[0],y1:a[1],x2:b[0],y2:b[1],width});
 const axis=(i,width)=>line(heading(i,103),heading(i+4,103),width);
 const IDOL="#f19c71", FIRE="#ff9064", BLUE="#7ad9ff", BOT="#d6be92";
 const AWAKE_COLOR="#84b5ff";
+// Solo training scale for the two ranged players baiting the four nails.
+const NAIL_ERUPTION={radius:23,preview:1.95};
 
 export default {
  title:"火神・伊弗利特｜新 Minto 逆 Z",
@@ -38,7 +40,7 @@ export default {
   const nails=lanes.map((i,k)=>heading(i,k<2?68:57));
   const nailsNames=["①","②","③","④"];
   const selected=(chapter&&chapter!=="all")?chapter:null;
-  const botTargets=new Map();
+  const botTargets=new Map(), nailTracks=new Map();
   let boss=[0,0], windowName="", spikes=[0,0,0,0], dead=0, lastKilled=-100, nextCondition="";let picked=false;
   let actualAggro="ST", wakeTarget=[0,0]; let eruptionIndex=0; const activeHeat=new Set();
   let lastBaitWarning=-100; let runEnd=0,t=0;
@@ -62,6 +64,17 @@ export default {
   api.onTick((w,dt)=>{
    for(const [r,target] of botTargets){
     const u=w.units.get(r); if(!u)continue;
+    const track=nailTracks.get(r);
+    if(track && w.t>=track[0].t){
+     const i=track.findIndex(p=>p.t>=w.t);
+     const next=i>=0?track[i]:track.at(-1), prev=i>0?track[i-1]:next;
+     const part=next.t===prev.t?1:(w.t-prev.t)/(next.t-prev.t);
+     // Clear the third circle promptly, then take shorter strides toward the fourth drop.
+     const f=i===3?(part<.67?part*1.31:.8777+(part-.67)*(.1223/.33)):part;
+     const [x,y]=heading(prev.angle+(next.angle-prev.angle)*f,prev.radius+(next.radius-prev.radius)*f);
+     w.unit(r,{x,y,color:BOT});
+     continue;
+    }
     const from=xy(u),delta=[target[0]-from[0],target[1]-from[1]],l=Math.hypot(...delta);
     if(l>.15){const d=Math.min(1,dt*33/l);w.unit(r,{x:from[0]+d*delta[0],y:from[1]+d*delta[1],color:activeHeat.has(r)?FIRE:BOT});}
    }
@@ -82,7 +95,7 @@ export default {
   const closeTo=(p,r,w)=>w.distance(...p)<=r;
   const hitGuard=(w)=>w.has("guard");
   const healBot=w=>{if(!HEALERS.includes(role))w.heal(55);};
-  const snapshotErupt=(s,{round,targets,spots,nailRound=false,radius=16})=>{
+  const snapshotErupt=(s,{round,targets,spots,nailRound=false,radius=16,preview=1.27})=>{
    let centers=[];
    api.at(s,w=>{
     eruptionIndex=round+1;
@@ -93,11 +106,11 @@ export default {
     if(sorted.slice(0,2).some((r)=>!targets.includes(r))&&w.t-lastBaitWarning>2.3){
      lastBaitWarning=w.t;w.note("地火點了非預期的遠距玩家；注意誰離王最遠。");
     }
-    if(nailRound) w.cue("地火 "+(round+1)+"／4：圈已鎖定，離開自己的落點。");
+    if(nailRound) w.cue("地火 "+(round+1)+"／4：圈已鎖定，沿原方向往前，不回頭。"+(round===3?" 最後一圈在身後，從自己這側往內撤。":""));
    });
-   api.danger({start:s,end:s+1.27,shape:()=>circ(centers[0]||spots[0],radius),label:"地火"});
-   api.danger({start:s,end:s+1.27,shape:()=>circ(centers[1]||spots[1],radius),label:"地火"});
-   if(nailRound)api.at(s+1.28,w=>{
+   api.danger({start:s,end:s+preview,shape:()=>circ(centers[0]||spots[0],radius),label:"地火"});
+   api.danger({start:s,end:s+preview,shape:()=>circ(centers[1]||spots[1],radius),label:"地火"});
+   if(nailRound)api.at(s+preview+.01,w=>{
     nails.forEach((p,i)=>{
      const k=centers.filter(c=>dist(c,p)<=radius).length;
      if(k){spikes[i]+=k;place(w,"nail"+i,p,nailsNames[i]+" "+spikes[i]+"/2",spikes[i]>2?FIRE:IDOL,6+Math.min(spikes[i],3)*1.25);}
@@ -175,35 +188,59 @@ export default {
   });
   const sections={
   entry:(o)=>{
-   api.at(o,w=>{place(w,"entry",heading(entry,93),"火神",IDOL,8);spread(w,heading(entrySafe,70));w.cue("入場衝鋒：避開火神直衝，找沒有炎柱的一側缺口。");});
-   api.danger({start:o+1.1,end:o+4.3,shape:axis(entry,37),label:"入場火神直衝"});
-   const wrongSide=heading(entrySafe+4,47);
-   api.danger({start:o+.9,end:o+4.3,shape:{kind:"rect",x:wrongSide[0],y:wrongSide[1],w:112,h:202,angle:(entrySafe*Math.PI/4)-Math.PI/2},label:"入場炎柱"});
-   api.danger({start:o+.9,end:o+4.3,shape:circ([0,0],26),label:"入場地面炎柱"});
-   api.at(o+4.6,w=>{w.remove("entry");setBoss(w,[0,0]);spread(w,heading(entry+4,12));w.cue("團傷後接擊退，回王附近；可用防護模擬防擊退。");});
+   const origin=heading(entry,93), arrival=heading(entry+4,93);
+   const fireField={
+    kind:"diskCutouts",x:0,y:0,r:106,
+    holes:[heading(entry+4,80),heading(entrySafe,80)].map(([x,y])=>({x,y,r:25})),
+   };
+   api.at(o,w=>{
+    place(w,"entry",origin,"火神",IDOL,8);
+    spread(w,heading(entrySafe,76));
+    w.cue("火神從正點出現。看地面：兩個缺口之中，衝線終點是假安地；另一個才安全。");
+   });
+   api.danger({start:o+.8,end:o+5.3,shape:fireField,label:"入場炎柱"});
+   api.danger({start:o+1.1,end:o+4.3,shape:axis(entry,52),label:"入場火神直衝",tone:"charge"});
+   api.at(o+4.31,w=>{
+    place(w,"entry",arrival,"火神",IDOL,8);
+    w.cue("衝鋒已過，但炎柱還沒炸。留在側邊缺口，別急著回中。");
+   });
+   api.at(o+5.65,w=>{
+    w.remove("entry");setBoss(w,[0,0]);spread(w,heading(entry+4,12));
+    w.cue("炎柱已炸，回王附近。團傷後接擊退，可用防護模擬防擊退。");
+   });
    api.at(o+8.1,w=>{w.hurt(w.has("shield")?8:22,"火神團傷"); if(!hitGuard(w))w.knockback(0,0,23);healBot(w);});
    tankRound(o+9, "ST",entry);
    return 20;
   },
   nails:(o)=>{
-   const bail=heading(start+4,86), tetherBoss=[0,0], prep=nails.map((p,i)=>heading(lanes[i],i<2?73:63));
+   const bail=heading(start+4,86), tetherBoss=[0,0];
+   const nailCasts=[4.8,7.6,12.1,15];
+   // Advance along each outer side. Drop the first two circles before/after
+   // passing the near nail, then the same for the far nail. Never turn back.
+   const tracks=BAIT.map((r,k)=>{
+    const direction=k===0?1:-1, near=lanes[k], far=near+2*direction;
+    const plan=[
+     [near-direction*.38,72],
+     [near+direction*.35,72],
+     [far-direction*.40,66],
+     [far+direction*.18,66],
+     [far+direction*.24,28], // after the last snapshot, peel inward on your side
+    ];
+    return plan.map(([angle,radius],i)=>({angle,radius,t:o+(nailCasts[i]??17.2)}));
+   });
    api.at(o,w=>{
     setBoss(w,tetherBoss);spread(w,boss,BAIT.concat(nailHot));aim(nailHot,bail);heat(w,nailHot,true);
     nails.forEach((p,i)=>place(w,"nail"+i,p,nailsNames[i]+" 0/2",IDOL,7));windowName="growNails";
-    w.cue("逆 Z 四柱。D3：①→③；D4：②→④。各柱要吃兩次地火；其他人靠王，不搶最遠。");
-    aim("D3",prep[0]);aim("D4",prep[1]);
+    w.cue("D3／D4 沿自己的外側一路往前跑：前兩圈覆蓋近柱，後兩圈覆蓋遠柱。不折返；圈鎖定就繼續跑。");
+    tracks.forEach((track,k)=>{
+     const first=track[0];
+     aim(BAIT[k],heading(first.angle,first.radius));
+     if(role!==BAIT[k])nailTracks.set(BAIT[k],track);
+    });
    });
    for(let i=0;i<4;i++){
-    const s=o+[4.8,7.6,12.1,15][i], k=i<2?0:2;
-    if(i===1||i===3){
-     api.at(s-1.28,()=>{aim("D3",heading(lanes[k],k?64:75));aim("D4",heading(lanes[k+1],k?64:75));});
-    }
-    if(i===2)api.at(s-3.1,()=>{aim("D3",prep[2]);aim("D4",prep[3]);});
-    snapshotErupt(s,{round:i,targets:BAIT,spots:prep.slice(k,k+2),nailRound:true,radius:18});
-    api.at(s+.08,()=>{
-     aim("D3",add(nails[k],heading(lanes[k]+2,25)));
-     aim("D4",add(nails[k+1],heading(lanes[k+1]-2,25)));
-    });
+    const fallback=tracks.map(track=>heading(track[i].angle,track[i].radius));
+    snapshotErupt(o+nailCasts[i],{round:i,targets:BAIT,spots:fallback,nailRound:true,...NAIL_ERUPTION});
    }
    api.at(o+6.4,w=>w.note("炎獄之鎖：ST 連 "+chained+"。近距離較安全，不要因此搶到遠程地火。"));
    for(const s of [8.9,13.5]) api.at(o+s,w=>{
@@ -213,9 +250,9 @@ export default {
     }
    });
    heatPulses(o+3,7,2.1);
-   api.check(o+16.4,"火柱未全部養成",()=>spikes.every(n=>n===2)||"四柱必須各吃兩次地火，才會全部覺醒。");
-   api.at(o+16.5,w=>{
-    windowName="killNails";heat(w,nailHot,false);
+   api.check(o+17.1,"火柱未全部養成",()=>spikes.every(n=>n===2)||"四柱必須各吃兩次地火，才會全部覺醒。");
+   api.at(o+17.2,w=>{
+    windowName="killNails";nailTracks.clear();heat(w,nailHot,false);
     DPS.forEach((r,i)=>aim(r,nails[i]));spread(w,boss,DPS);
     w.cue("拆柱：柱已養成，等前一支爆完並回好血，再依 D1 → D2 → D3 → D4 攻擊。");
     if(DPS.includes(role))w.note("你負責 "+nailsNames[DPS.indexOf(role)]+" 柱，靠近它按 1。");

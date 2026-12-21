@@ -198,7 +198,7 @@ export const raids: RaidDefinition[] = [
           title: "火神・伊弗利特（逆 Z）圖文攻略",
           markdown: uwuGuide2,
           imageBase: assetUrl("guides/uwu/p2-ifrit"),
-          diagramCount: 3,
+          diagramCount: 4,
         },
         simulator: {
           title: "火神・伊弗利特（逆 Z）｜即時走位模擬器",

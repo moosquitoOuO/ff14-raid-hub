@@ -7,7 +7,7 @@
 | 頁面 | 對照來源 | 容易混淆的地方 |
 | --- | --- | --- |
 | 風神（只有攻略） | [新 Minto 風神原影片](https://www.youtube.com/watch?v=Sb6NfNCUWtM)／[MT 第一視角筆記](https://pakiraff14.mara-atelier.com/ultima-garuda/) | 消低氣壓的輪次、隊伍分工和留給神兵階段的層數要一起看。 |
-| 火神 | [新 Minto 火神原影片](https://www.youtube.com/watch?v=qoI6B2QZxb8)／[逐段站位對照](https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719) | 逆 Z 的四楔編號、各自吃兩次火圈、分開擊破，是三件事；四連突進要看外圈分身，別把楔子圖當成衝鋒路線。 |
+| 火神 | [新 Minto 火神原影片](https://www.youtube.com/watch?v=qoI6B2QZxb8)／[逐段站位對照](https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719) | 入場真／假缺口與先衝後炸要分開。逆 Z 的四楔編號、各自吃兩次火圈、分開擊破，是三件事；四連突進要看外圈分身，別把楔子圖當成衝鋒路線。 |
 | 泰坦 | [繁中 H2 實戰](https://www.youtube.com/watch?v=tcX4OcNr4Lw)／[新 Minto 自殺法逐段記錄](https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121) | 指定四人只在第二輪重量倒地；三位石牢由近到遠另有固定順位。 |
 | 神兵開場與追擊 | [新 Minto 神兵前半原影片](https://www.youtube.com/watch?v=iSZOcsMIKhQ)／[逐段站位對照](https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104) | 追擊先認風神與神兵；十字打法不是忽略衝鋒、地火或羽雨。 |
 | 爆擊、亂擊與收尾 | [新 Minto 神兵收尾原影片](https://www.youtube.com/watch?v=gQK6JOK7nZw)／[Lily Doll 的新 Minto 巨集](https://na.finalfantasyxiv.com/lodestone/character/34120564/blog/5248065) | 3111 指的是綠球分擔；後面的紫球是另一套對色與地標分工。坦 LB 的輪次也不能換成跑圈法的記法。 |

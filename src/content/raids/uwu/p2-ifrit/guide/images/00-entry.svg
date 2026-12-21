@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 448" role="img" aria-labelledby="title description">
+ <title id="title">火神入場：先衝鋒，再炸炎柱</title>
+ <desc id="description">本次例子火神由北直衝南方。炎柱覆蓋除了西側真缺口及南側假缺口以外的區域。南方沒有炎柱卻在先判定的衝鋒直線上；東方仍然有炎柱。下一次東西可能互換。</desc>
+ <defs>
+  <clipPath id="rim"><circle cx="221" cy="236" r="141"/></clipPath>
+  <mask id="fire"><rect width="700" height="448" fill="#fff"/><circle cx="111" cy="236" r="31" fill="#000"/><circle cx="221" cy="346" r="29" fill="#000"/></mask>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v7" stroke="#ff8e9d" stroke-width="2" opacity=".5"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#fff5f5"/></marker>
+ </defs>
+ <rect x="2" y="2" width="696" height="444" rx="22" fill="#152231" stroke="#506275" stroke-width="2"/>
+ <g font-family="system-ui,sans-serif" fill="#f4f7fa">
+  <text x="29" y="49" font-size="27" font-weight="750">火神入場：缺口不等於安全</text>
+  <text x="30" y="75" font-size="15" fill="#c7d7e8">北往南範例｜本輪真的缺口在西，下一輪可能在東</text>
+  <circle cx="221" cy="236" r="141" fill="#223c50"/>
+  <g clip-path="url(#rim)">
+   <circle cx="221" cy="236" r="141" fill="#d77b45" mask="url(#fire)"/>
+   <circle cx="111" cy="236" r="30" fill="none" stroke="#92f1bb" stroke-width="3"/>
+   <circle cx="221" cy="346" r="28" fill="none" stroke="#ffc4ca" stroke-width="2" stroke-dasharray="4 3"/>
+   <rect x="195" y="95" width="52" height="282" fill="#8e3a54" opacity=".65"/>
+   <rect x="195" y="95" width="52" height="282" fill="url(#hatch)"/>
+   <path d="M221 130v182" stroke="#fff5f5" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  </g>
+  <circle cx="221" cy="236" r="141" fill="none" stroke="#d6deea" stroke-width="2"/>
+  <circle cx="221" cy="114" r="17" fill="#533043" stroke="#fff3f5" stroke-width="2"/>
+  <text x="221" y="120" fill="#fff" text-anchor="middle" font-weight="750" font-size="16">火</text>
+  <g text-anchor="middle" font-size="15" font-weight="750"><text x="66" y="241">西</text><text x="378" y="241">東</text><text x="221" y="400">南</text></g>
+  <text x="111" y="243" text-anchor="middle" font-size="16" font-weight="750" fill="#b5ffd1">真</text>
+  <text x="221" y="351" text-anchor="middle" font-size="16" font-weight="750" fill="#fff">假</text>
+  <g transform="translate(408 132)">
+   <text y="0" font-size="22" font-weight="750">① 先衝鋒</text>
+   <text y="27" font-size="16" fill="#ffd4de">直線會掃到南側假缺口。</text>
+   <text y="81" font-size="22" font-weight="750">② 約一秒後炸炎柱</text>
+   <text y="108" font-size="16" fill="#ffe0b8">橙色區域全炸。</text>
+   <text y="158" font-size="22" font-weight="750">只選沒橙圈的側邊</text>
+   <text y="185" font-size="16" fill="#b5ffd1">西缺口安全；東側本輪不安全。</text>
+   <text y="214" font-size="16" fill="#c7d7e8">看橙圈，不背東西。</text>
+  </g>
+  <text x="29" y="426" font-size="13" fill="#a9bfd0">形狀為走位示意，非原作判定尺寸。</text>
+ </g>
+</svg>

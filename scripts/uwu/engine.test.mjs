@@ -12,6 +12,13 @@ assert.equal(contains({kind:"cone",x:0,y:0,angle:0,spread:Math.PI/2,r:10},{x:2,y
 assert.equal(contains({kind:"cone",x:0,y:0,angle:0,spread:Math.PI/2,r:10},{x:2,y:2.02}),false);
 assert.equal(contains({kind:"rect",x:0,y:0,w:1,h:8,angle:Math.PI/2},{x:-3,y:.495}),true);
 assert.equal(contains({kind:"rect",x:0,y:0,w:1,h:8,angle:Math.PI/2},{x:-3,y:.502}),false);
+const cutouts={kind:"diskCutouts",x:0,y:0,r:106,holes:[{x:-80,y:0,r:25},{x:0,y:80,r:25}]};
+assert.equal(contains(cutouts,{x:0,y:0}),true);
+assert.equal(contains(cutouts,{x:80,y:0}),true);
+assert.equal(contains(cutouts,{x:-80,y:0}),false);
+assert.equal(contains(cutouts,{x:0,y:80}),false);
+assert.equal(contains(cutouts,{x:-55,y:0}),true);
+assert.equal(contains(cutouts,{x:107,y:0}),false);
 const reset=(p=phase,chapter="all")=>{const q=createTrial(p,{role:"MT",chapter,seed:9});q.start();return q;};
 const noMove=reset();noMove.advance(3,{x:0,y:0});
 assert.equal(noMove.snapshot().time,1.65);assert.equal(noMove.snapshot().status,"failed");

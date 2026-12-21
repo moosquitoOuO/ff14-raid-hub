@@ -14,6 +14,9 @@ export function contains(s, p) {
   }
   const dx = p.x - s.x, dy = p.y - s.y, d = Math.hypot(dx, dy);
   if (s.kind === "circle") return d <= s.r + EPS;
+  if (s.kind === "diskCutouts") {
+    return d <= s.r + EPS && !s.holes.some((h) => Math.hypot(p.x - h.x, p.y - h.y) < h.r - EPS);
+  }
   if (s.kind === "ring") return d >= s.inner - EPS && d <= s.r + EPS;
   if (s.kind === "cone") return d <= s.r + EPS && (d <= EPS || Math.abs(angleDiff(Math.atan2(dy, dx), s.angle)) <= s.spread / 2 + EPS);
   if (s.kind === "rect") {
@@ -23,6 +26,7 @@ export function contains(s, p) {
   return false;
 }
 const shapeAt = (s, w) => typeof s === "function" ? s(w) : s;
+const copyShape = (shape) => shape.kind === "diskCutouts" ? {...shape,holes:shape.holes.map(h=>({...h}))} : {...shape};
 const validTime = (t) => Number.isFinite(t) && t >= 0;
 const direction = (d) => {
   const x = Number(d?.x) || 0, y = Number(d?.y) || 0, len = Math.hypot(x, y);
@@ -152,14 +156,14 @@ export function createTrial(phase, {role,chapter,seed,audio=()=>{}}) {
     if(player.locked && name!=="interact")return;
     for(const f of actions){if(!running)break;f(world,name);}
   };
-  const activeDangers=()=>dangers.filter(d=>!d.hidden && d.start<=time+EPS && d.end>time+EPS && (!d.active||d.active(world))).map(d=>({shape:shapeAt(d.shape,world),label:d.label,start:d.start,end:d.end})).filter(d=>d.shape);
+  const activeDangers=()=>dangers.filter(d=>!d.hidden && d.start<=time+EPS && d.end>time+EPS && (!d.active||d.active(world))).map(d=>({shape:shapeAt(d.shape,world),label:d.label,start:d.start,end:d.end,tone:d.tone})).filter(d=>d.shape);
   const activeZones=()=>zones.filter(z=>(z.start??0)<=time+EPS&&(z.end??Infinity)>time+EPS&&(!z.active||z.active(world))).map(z=>({...z,shape:shapeAt(z.shape,world)})).filter(z=>z.shape);
   const data=()=>({time,duration,status:phaseStatus,seed,role,chapter,player,radius,cue:currentCue,resolution,lastThreat,units,logs,flashes,cooldowns,buffs,actions:config.actions,activeDangers:activeDangers(),activeZones:activeZones()});
   const snapshot=()=>{
     const d=data();
     return {time:round(time),duration,status:phaseStatus,seed,role,chapter,radius,cue:currentCue,resolution,lastThreat,
       player:{...player},units:[...units].map(([id,u])=>({id,...u})),logs:logs.map(x=>({...x})),
-      activeDangers:d.activeDangers.map(x=>({...x,shape:{...x.shape}})),activeZones:d.activeZones.map(x=>({...x,shape:{...x.shape}}))};
+      activeDangers:d.activeDangers.map(x=>({...x,shape:copyShape(x.shape)})),activeZones:d.activeZones.map(x=>({...x,shape:copyShape(x.shape)}))};
   };
   return {start,advance,action,data,snapshot};
 }
@@ -178,6 +182,10 @@ function palette() {
 function path(ctx,s){
  ctx.beginPath();
  if(s.kind==="circle") ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ else if(s.kind==="diskCutouts"){
+   ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+   for(const h of s.holes){ctx.moveTo(h.x+h.r,h.y);ctx.arc(h.x,h.y,h.r,0,Math.PI*2,true);}
+ }
  else if(s.kind==="ring"){ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.moveTo(s.x+s.inner,s.y);ctx.arc(s.x,s.y,s.inner,0,Math.PI*2,true);}
  else if(s.kind==="line"){ctx.moveTo(s.x1,s.y1);ctx.lineTo(s.x2,s.y2);}
  else if(s.kind==="cone"){ctx.moveTo(s.x,s.y);ctx.arc(s.x,s.y,s.r,s.angle-s.spread/2,s.angle+s.spread/2);ctx.closePath();}
@@ -212,7 +220,7 @@ function render(ctx,g,d,p,touch,target) {
  }
  for(const danger of d.activeDangers){
    const f=clamp((d.time-danger.start)/Math.max(.1,danger.end-danger.start),0,1);
-   paintShape(ctx,danger.shape,p.tell,.23+f*.37);
+   paintShape(ctx,danger.shape,danger.tone==="charge" ? p.danger : p.tell,.23+f*.37);
  }
  for(const f of d.flashes)paintShape(ctx,f.shape,f.hit?p.hit:p.danger,Math.max(0, .48-(d.time-f.time)));
  for(const [id,u] of d.units){
