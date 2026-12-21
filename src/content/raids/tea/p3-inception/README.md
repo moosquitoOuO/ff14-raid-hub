@@ -1,3 +1,4 @@
-# P3 時空潛行（Prime / Inception / Wormhole）
+# P3 時間停止・時空潛行・次元斷絕
 
-籌備中欄位。之後把圖文攻略與模擬器放進這個資料夾，並在 `src/data/raids.ts` 把 `status` 改成 `live`。
+- [圖文攻略](guide/tea-p3-guide.md)：ぬけまる／ハムカツ改基準，另列繁中團的已知差異。
+- [單人站位練習](simulator/index.html)：直接以瀏覽器開啟，無網路或套件依賴。使用虛擬隊友及手動結算，並非遊戲伺服器的碰撞、讀條與補量重現。

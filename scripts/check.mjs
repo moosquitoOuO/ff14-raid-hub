@@ -371,13 +371,13 @@ const LEAK_RULES = [
     message: "internal version metadata line",
   },
   {
-    test: (text) => /^#{1,6}\s+.*[（(](?:v\d+(?:-[A-Za-z0-9]+)?|concise)[）)]\s*$/imu.test(text),
+    test: (text) => /^#{1,6}\s+.*[（(](?:v\d+(?:-[A-Za-z0-9]+)*|concise)[）)]\s*$/imu.test(text),
     message: "internal version suffix in a heading",
   },
   {
     test: (text) =>
       /\bv\d+-(?:styled|polish|audited|concise)\b/i.test(text) ||
-      /[（(]v\d+(?:-[A-Za-z0-9]+)?[）)]/.test(text),
+      /[（(]v\d+(?:-[A-Za-z0-9]+)*[）)]/.test(text),
     message: "internal version token",
   },
   {
@@ -546,6 +546,10 @@ function runSelfTest(helpers) {
   const filteredLeaks = findPublicLeaks(filtered);
   if (filteredLeaks.length) {
     details.push(`self-test: filtered markdown still leaked (${filteredLeaks.join(", ")})`);
+  }
+  const chained = "# 絕亞歷山大 P2 圖文攻略（v8-chakram-fix）";
+  if (!findPublicLeaks(chained).length || helpers.playerFacingMarkdown(chained).includes("v8-chakram-fix")) {
+    details.push("self-test: chained P2 build label was not detected and filtered");
   }
   const v7Filtered = helpers.playerFacingMarkdown("# 絕亞歷山大（TEA）P2「sep改」圖文攻略（v7-final）\n");
   if (v7Filtered.includes("v7-final") || findPublicLeaks(v7Filtered).length) {

@@ -1,37 +1,106 @@
+import { existsSync } from "node:fs";
 import puppeteer from "puppeteer-core";
+import { createServer } from "vite";
 
-const BASE = process.env.PREVIEW_URL || "http://127.0.0.1:4173";
-const CHROME = process.env.CHROME_PATH || "/usr/bin/google-chrome";
+const BASE = (process.env.PREVIEW_URL || "http://127.0.0.1:4173").replace(/\/+$/, "");
+const CHROME = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
+if (!CHROME) throw new Error("No Chrome/Chromium executable; set CHROME_PATH.");
 
-const pages = [
-  { name: "home", path: "/#/" },
-  { name: "tea-hub", path: "/#/raid/tea" },
-  { name: "p15-sim", path: "/#/raid/tea/p15/sim", iframe: true },
-  { name: "p2-guide", path: "/#/raid/tea/p2/guide", images: 10 },
-  { name: "p2-sim", path: "/#/raid/tea/p2/sim", iframe: true },
-  { name: "p4-guide", path: "/#/raid/tea/p4/guide", images: 37 },
-  { name: "p4-sim", path: "/#/raid/tea/p4/sim", iframe: true },
-];
+// Read the same typed registry that the app uses, including Vite Markdown imports.
+const registry = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: "custom" });
+let raids;
+try {
+  ({ raids } = await registry.ssrLoadModule("/src/data/raids.ts"));
+} finally {
+  await registry.close();
+}
+const pages = [{ name: "home", path: "/#/" }];
+for (const raid of raids.filter((r) => r.status === "live")) {
+  const raidPath = "/#/raid/" + raid.id;
+  pages.push({ name: raid.id, path: raidPath, raid: true });
+  for (const phase of raid.phases.filter((p) => p.status === "live")) {
+    const path = raidPath + "/" + phase.id;
+    const name = raid.id + "/" + phase.id;
+    if (!phase.guide && !phase.simulator) throw new Error(name + " is live without content");
+    if (phase.guide) {
+      pages.push({ name: name + "/guide", path: path + "/guide", images: phase.guide.diagramCount, linkFrom: raidPath });
+    }
+    if (phase.simulator) {
+      const asset = new URL(phase.simulator.src, BASE + "/").pathname.match(/(?:^|\/)(sims\/.+)$/)?.[1];
+      if (!asset) throw new Error(name + ": invalid simulator asset " + phase.simulator.src);
+      pages.push({ name: name + "/sim", path: path + "/sim", iframe: asset, linkFrom: raidPath });
+    }
+  }
+}
+if (!pages.some((spec) => spec.images !== undefined || spec.iframe)) throw new Error("No live content in raid registry.");
 
 function fail(message) {
   throw new Error(message);
 }
 
+async function smokeSimulator(spec, frame) {
+  const opts = { timeout: 8000, visible: true };
+  const stateOpts = { timeout: 8000 };
+  await frame.waitForSelector(spec.name === "tea/p2/sim" ? "#arenaSvg" : "canvas, [data-smoke-arena], svg[role=img], svg[role=application]", opts);
+  if (spec.name === "tea/p2/sim") {
+    const role = '#rolePills [data-role="H1"]';
+    const mode = '#modeSeg [data-mode="challenge"]';
+    await frame.waitForSelector(role, opts);
+    await frame.click(role);
+    await frame.waitForSelector(role + '[aria-pressed="true"]', opts);
+    await frame.click(mode);
+    await frame.waitForSelector(mode + '[aria-pressed="true"]', opts);
+    await frame.waitForSelector("#startChallengeBtn", opts);
+    await frame.click("#startChallengeBtn");
+    await frame.waitForSelector("#startChallengeBtn", { timeout: 8000, hidden: true });
+    await frame.waitForSelector("#hintToggleWrap", { timeout: 8000, hidden: true });
+    await frame.waitForFunction(() => {
+      const state = window.__TEA_SIM__?.getState();
+      return state?.playerRole === "H1" && state.mode === "challenge" && !state.waitingStart && state.running;
+    }, stateOpts);
+    return "role-and-challenge-start";
+  }
+  const label = { "tea/p1/sim": "開始練習", "tea/p15/sim": "▶ 開始", "tea/p3/sim": "▶ 開始", "tea/p4/sim": "▶ 開始練習" }[spec.name];
+  if (label) {
+    const control = await frame.waitForFunction((value) => Array.from(document.querySelectorAll("button")).find((b) => b.innerText.trim() === value && b.getClientRects().length > 0), stateOpts, label);
+    const button = control.asElement();
+    if (!button) fail(spec.name + ": cannot activate " + label);
+    await button.click();
+    await frame.waitForFunction((value) => !Array.from(document.querySelectorAll("button")).some((b) => b.innerText.trim() === value && b.getClientRects().length > 0), stateOpts, label);
+    return "practice-start";
+  }
+  return "arena-only (no interaction adapter)";
+}
+
 const browser = await puppeteer.launch({
   executablePath: CHROME,
-  headless: "new",
+  headless: true,
   args: ["--no-sandbox", "--disable-gpu", "--window-size=1440,1100"],
 });
+
+async function newSmokePage() {
+  const page = await browser.newPage();
+  // The portal can fall back to local fonts; isolate that optional CDN from route QA.
+  await page.setRequestInterception(true);
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.hostname === "fonts.googleapis.com" && request.resourceType() === "stylesheet") {
+      return request.respond({ status: 200, contentType: "text/css", body: "" });
+    }
+    return request.continue();
+  });
+  return page;
+}
 
 const report = [];
 
 try {
   for (const spec of pages) {
-    const page = await browser.newPage();
+    const page = await newSmokePage();
     const consoleErrors = [];
     const failed = [];
     page.on("console", (msg) => {
-      if (msg.type() === "error") consoleErrors.push(msg.text());
+      if (msg.type() === "error") consoleErrors.push(msg.text() + " " + (msg.location().url || ""));
     });
     page.on("pageerror", (err) => consoleErrors.push(String(err)));
     page.on("requestfailed", (req) => {
@@ -49,7 +118,8 @@ try {
     const bodyText = await page.evaluate(() => document.body.innerText);
     if (!bodyText.includes("早八健康步道")) fail(`${spec.name}: missing raid group name`);
 
-    if (spec.images) {
+    if (spec.images !== undefined) {
+      await page.waitForSelector(".guide-body", { timeout: 15000 });
       await page.waitForFunction(
         (count) => document.querySelectorAll(".diagram-figure img").length === count,
         { timeout: 20000 },
@@ -67,13 +137,23 @@ try {
       if (broken.length) fail(`${spec.name}: broken images ${JSON.stringify(broken)}`);
     }
 
+    if (spec.raid) {
+      const hrefs = await page.$$eval(".roadmap a", (links) => links.map((a) => new URL(a.href).hash));
+      for (const child of pages.filter((item) => item.linkFrom === spec.path)) {
+        if (!hrefs.includes(child.path.slice(1))) fail(spec.name + ": missing navigation to " + child.path);
+      }
+    }
+
+    let interaction;
     if (spec.iframe) {
       const frameHandle = await page.waitForSelector("iframe.sim-frame", { timeout: 15000 });
       const frame = await frameHandle.contentFrame();
       if (!frame) fail(`${spec.name}: iframe has no content frame`);
       await frame.waitForSelector("body", { timeout: 15000 });
+      if (!new URL(frame.url()).pathname.endsWith("/" + spec.iframe)) fail(spec.name + ": wrong iframe asset " + frame.url());
       const frameText = await frame.evaluate(() => document.body.innerText.slice(0, 400));
       if (!frameText.trim()) fail(`${spec.name}: simulator iframe rendered empty`);
+      interaction = await smokeSimulator(spec, frame);
     }
 
     if (consoleErrors.length) fail(`${spec.name}: console errors ${consoleErrors.join(" | ")}`);
@@ -84,15 +164,16 @@ try {
       title,
       images: spec.images ?? 0,
       iframe: Boolean(spec.iframe),
+      interaction,
     });
     await page.close();
   }
 
-  const page = await browser.newPage();
+  const page = await newSmokePage();
   const consoleErrors = [];
   const failed = [];
   page.on("console", (msg) => {
-    if (msg.type() === "error") consoleErrors.push(msg.text());
+    if (msg.type() === "error") consoleErrors.push(msg.text() + " " + (msg.location().url || ""));
   });
   page.on("pageerror", (err) => consoleErrors.push(String(err)));
   page.on("requestfailed", (req) => failed.push(req.url()));
@@ -111,7 +192,7 @@ try {
 
   const leaked = await page.evaluate(() => {
     const text = document.body.innerText;
-    return ["v6-polish", "版本：", "concise", "精簡查核", "[!TIP]", "[!WARNING]"].filter((item) => text.includes(item));
+    return ["v6-polish", "v8-chakram-fix", "版本：", "concise", "精簡查核", "[!TIP]", "[!WARNING]"].filter((item) => text.includes(item));
   });
   if (leaked.length) fail(`public guide leaked internal metadata: ${leaked.join(", ")}`);
 

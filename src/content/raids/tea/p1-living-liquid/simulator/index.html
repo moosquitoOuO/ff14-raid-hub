@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>早八健康步道｜絕亞 P1 小怪無視模擬器</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1218;--bg-elevated:#171c26;--bg-card:#1c2330;--bg-soft:#222a3a;--line:rgba(212,168,83,.22);--line-strong:rgba(230,194,120,.45);--text:#f3ead6;--text-muted:#b7ad97;--brass:#d4a853;--brass-bright:#e6c278;--danger:#e07a6a;--ok:#7dcea0;--focus:#e6c278;--arena-bg:#0b0d12;--on-accent:#1b1408}
+html[data-theme=light]{color-scheme:light;--bg:#f6f0e4;--bg-elevated:#fffaf1;--bg-card:#fffdf8;--bg-soft:#efe4cf;--line:rgba(122,90,28,.18);--line-strong:rgba(154,116,40,.4);--text:#241c12;--text-muted:#5d5344;--brass:#9a7428;--brass-bright:#b8892f;--danger:#b42318;--ok:#1f7a4d;--focus:#9a7428}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}button,select{font:inherit;color:inherit;background:var(--bg-elevated);border:1px solid var(--line-strong);border-radius:999px;min-height:40px;padding:5px 13px;cursor:pointer}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--focus);outline-offset:2px}button[aria-pressed=true]{color:var(--brass-bright);background:var(--bg-soft)}button.primary{background:var(--brass);color:var(--on-accent);font-weight:700}button:disabled{opacity:.55;cursor:default}.bar,.controls,.moves,.roles{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar{padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg-elevated)}h1{font-size:1.15rem;margin:0;margin-right:auto}h2{font-size:1rem;margin:0 0 4px}.tag{color:var(--brass-bright);font-weight:700}.layout{display:grid;grid-template-columns:minmax(0,650px) minmax(245px,1fr);gap:16px;max-width:1080px;margin:auto;padding:16px}.panel{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}.muted,small{color:var(--text-muted)}p{margin:4px 0 10px}.board{position:relative;background:var(--arena-bg);border:1px solid var(--line);margin:10px 0;border-radius:16px;overflow:hidden}canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}#overlay{position:absolute;inset:0;background:rgba(11,13,18,.87);color:#f3ead6;display:grid;place-content:center;text-align:center;padding:18px}#overlay[hidden]{display:none}.tools{margin-top:8px}.status{padding:8px 0;color:var(--brass-bright);font-weight:700}.fail{color:var(--danger)}.pass{color:var(--ok)}#attempts{padding-left:20px;margin:6px 0;max-height:185px;overflow:auto}kbd{font:inherit;padding:0 4px;border:1px solid var(--line);border-radius:4px}.moves button{min-width:44px}.side p:last-child{margin-bottom:0}@media(max-width:750px){.layout{grid-template-columns:1fr;gap:4px;padding:10px}.bar{padding:8px 10px}.roles{gap:5px}.roles button{padding:4px 9px}.side{display:grid;grid-template-columns:1fr;gap:3px}.panel{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<header class="bar"><span class="tag">TEA P1</span><h1>活水・小怪無視</h1><button type="button" id="theme">◐ 主題</button><button type="button" id="reset">重新開始 (R)</button></header>
+<main class="layout">
+<section aria-label="練習場">
+<div class="roles" id="roles" role="group" aria-label="選擇職能"></div>
+<div class="status" id="status" role="status">準備就緒</div>
+<div class="board">
+<canvas id="arena" width="640" height="640" tabindex="0" aria-label="活水站位練習場：可以點按、觸控或用方向鍵移動角色"></canvas>
+<div id="overlay"><div><h2>準備就緒</h2><p>讀水柱、走站位、按工作、結算。</p><button type="button" id="start" class="primary">開始練習</button></div></div>
+</div>
+<div class="moves" aria-label="觸控方向"><button type="button" data-move="0,-1" aria-label="向上移動">↑</button><button type="button" data-move="-1,0" aria-label="向左移動">←</button><button type="button" data-move="0,1" aria-label="向下移動">↓</button><button type="button" data-move="1,0" aria-label="向右移動">→</button></div>
+<div class="controls tools" id="actions" aria-label="機制工作"></div>
+<p class="muted"><kbd>WASD</kbd>／方向鍵、點住場地拖曳或方向按鈕移動；<kbd>1</kbd>～<kbd>6</kbd> 做工作；<kbd>Space</kbd>／<kbd>Enter</kbd> 結算。</p>
+</section>
+<aside class="side">
+<div class="panel"><h2>練習設定</h2>
+<div class="controls"><button type="button" id="hint" aria-pressed="true">分階段練習（有提示）</button><select id="pattern" aria-label="相對北水柱方位"><option value="random">水柱方向：隨機</option><option value="0">尖端朝北（練習）</option><option value="90">尖端朝東（練習）</option><option value="180">尖端朝南（練習）</option><option value="270">尖端朝西（練習）</option></select></div>
+<p class="muted">本工具為可旋轉的分鏡站位練習。方位、職能分工和先後順序可練。黃圈是示意站位，不是實際判定邊界；跳到下一格代表事件已結算。本工具不重現即時走速、技能冷卻、精確碰撞、傷害或所有出生位置。</p></div>
+<div class="panel"><h2>目前分鏡</h2><p id="cue"></p><p class="muted" id="pick" aria-live="polite"></p><button id="confirm" class="primary" type="button">結算站位與工作</button></div>
+<div class="panel"><h2>判定紀錄</h2><ol id="attempts"></ol><div id="result" role="status"></div></div>
+<div class="panel muted"><h2>場地圖例</h2><p>藍環＝水柱；金色＝你的角色／練習提示；紅點＝王的參考位置或小怪。橘虛線＝已鎖定的第一輪扇形方向。水球圖只示意可能的路徑。</p><p>採 らげクワ版本：D3／D4／H2 引水扇，H1 拉一隻西南小怪。</p></div>
+</aside>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const roleNames=["MT","ST","H1","H2","D1","D2","D3","D4"];
+const jobs=["無額外工作","坦克換仇恨／防禦","引水扇","支援／團減","拉西南小怪","原地等約一個 GCD"];
+const points={north:[0,-.72],sw:[-.78,0],se:[.78,0],nv:[-.48,-.66],wv:[-.86,.40],ev:[.86,.40],ni:[.04,.25],wi:[-.70,.62],ei:[.72,.62],center:[0,0],south:[0,.58],outer:[0,.83],west:[-.56,.64],h1:[-.55,.11]};
+const columns=["north","sw","se"], visible=["nv","wv","ev"];
+const bait={D3:["nv","ni"],D4:["wv","wi"],H2:["ev","ei"]};
+const label={nv:"北柱相對西側",wv:"西側水柱的外側",ev:"東側水柱的外側",ni:"本體組前緣／偏中路",wi:"西側水柱的南外緣",ei:"東側水柱的南外緣",center:"場中",south:"南側本體組",outer:"原站位：南側外圈",west:"西南外圈",h1:"西南小怪外側（與大隊分開）"};
+const stages={VISIBLE:1,INVISIBLE:2,PAIN:3,WAIT:4,ORB:5};
+const steps=[
+ {name:"三柱出現・手分裂",task:r=>r==="MT"?["south",1,"把本體拉相對南。"]:r==="ST"?["center",1,"拉住手，暫留場中。"]:bait[r]?[bait[r][0],0,"先到自己的水柱誘導位待命。"]:["south",0,"跟本體組準備分裂後爆發。"]},
+ {name:"手張掌・可見水扇鎖定",task:r=>r==="MT"?["outer",1,"手亮張掌才挑釁，帶手靠近本體，向外吃雙死刑。"]:r==="ST"?["south",0,"確認 MT 接手後，回南側本體組。"]:bait[r]?[bait[r][0],2,"留在誘導位到第一輪預兆出現。結算後，下一格才移動。"]:["south",0,"留在本體背側，別跟坦站正面。"]},
+ {name:"可見扇已亮・躲第一輪、引第二輪",task:r=>bait[r]?[bait[r][1],2,r==="D3"?"扇形已鎖向西。避開那道扇，沿中路朝南，把第二輪引向本體組前緣。":"扇形已亮。走出扇面，留在原水柱的南外緣引第二輪，別先回人群。"]:r==="MT"?["outer",0,"守住原王位，不跟引扇組移動。"]:["south",0,"留南側，避免站到不同水柱的扇面重疊處。"]},
+ {name:"水球出現・第一次痛苦之手結算",task:r=>[r==="MT"?"outer":"south",3,"不可見扇已結算。合流上盾／團減；水球亮起時，先在原位吃第一次痛苦之手。"]},
+ {name:"痛苦之手已結算・不急著拉王",task:r=>r==="MT"?["outer",5,"留原位再打約一個 GCD；選擇並結算這個動作後才拉王。"]:r==="H1"?["h1",4,"球線出現後，單點西南小怪，別帶到大隊。"]:["south",0,"等坦開始拉王再一起走外圈。"]},
+ {name:"沿外側避水球・後續死刑",task:r=>r==="H1"?["h1",0,"已拉走小怪，留在大隊外側並避開水球。"]:["west",r==="MT"?1:0,r==="MT"?"等待已結束，沿南側外圈拉王往西南，開減傷吃後續死刑。":"沿南側外圈往西南，不要從球線中間抄近路。"]}
+];
+const cv=el("arena"), ctx=cv.getContext("2d"), scale=256, c=320;
+let role="MT", started=false, finished=false, angle=0, i=0, hint=true, chosen=null, attempts=0, position=[0,0], last=[0,0], gate=false, cutCenter=false;
+function rotate(v,a=angle){return [v[0]*Math.cos(a)-v[1]*Math.sin(a),v[0]*Math.sin(a)+v[1]*Math.cos(a)]}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const point=id=>rotate(points[id]);
+function move(x,y){
+ if(!started||finished)return;
+ const n=Math.hypot(x,y), cl=Math.max(1,n/.98), next=[x/cl,y/cl];
+ if(i===stages.ORB&&role!=="H1"){
+   for(let k=0;k<=10;k++){const p=[last[0]+(next[0]-last[0])*k/10,last[1]+(next[1]-last[1])*k/10];
+     const local=rotate(p,-angle); if(local[0]<-.15&&local[0]>-.49&&local[1]>.65)gate=true;
+     if(Math.hypot(...local)<.48)cutCenter=true;
+   }
+ }
+ position=next;last=next;draw();
+}
+function circle(v,size,fill,stroke){ctx.beginPath();ctx.arc(c+v[0]*scale,c+v[1]*scale,size*scale,0,2*Math.PI);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+function line(a,b,color,dashed=false){ctx.beginPath();ctx.moveTo(c+a[0]*scale,c+a[1]*scale);ctx.lineTo(c+b[0]*scale,c+b[1]*scale);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.setLineDash(dashed?[6,8]:[]);ctx.stroke();ctx.setLineDash([])}
+function txt(v,t,color="#f3ead6"){ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font='bold 16px sans-serif';ctx.fillText(t,c+v[0]*scale,c+v[1]*scale)}
+function draw(){
+ ctx.clearRect(0,0,640,640);circle([0,0],1,"#252c36","#a48858");
+ for(let j=0;j<8;j++){const a=j*Math.PI/4;line([0,0],[Math.sin(a),Math.cos(a)],"#494534")}
+ circle([0,0],.78,null,"#645c4d");circle([0,0],.48,null,"#645c4d");
+ [[0,-1.08,"A","#f08672"],[1.08,0,"B","#edd172"],[0,1.08,"C","#83bff4"],[-1.08,0,"D","#bd91e1"]].forEach(([x,y,t,col])=>txt([x,y],t,col));
+ for(const n of columns)circle(point(n),.104,"#284b66","#98d8f8");
+ if(i<stages.ORB){circle(point("south"),.080,"#663b3c","#f4a89a");txt(point("south"),"本");circle(i===0?point("center"):rotate([.17,.48]),.066,"#663b3c","#f4a89a");txt(i===0?point("center"):rotate([.17,.48]),"手");}
+ if(i===stages.INVISIBLE){
+   for(let k=0;k<columns.length;k++)line(point(columns[k]),point(visible[k]),"#fac092",true);
+ }
+ if(i>=stages.PAIN){
+   const old=rotate([.17,.51]);if(i===stages.ORB){circle(old,.067,"#663b3c","#f4a89a");txt(old,"舊");}
+   for(const n of ["north","se"]){line(point(n),old,"#8adfff",true);circle(point(n),.040,"#8adfff");}
+   circle(rotate([-.34,.29]),.055,"#674448","#f4a89a");txt(rotate([-.34,.29]),"怪");
+ }
+ if(started&&hint&&!finished){
+   const [id]=steps[i].task(role);
+   circle(point(id),.125,"rgba(232,197,116,.17)","#ffe096");
+   if(i===stages.ORB&&role!=="H1"){const turn=rotate([-.30,.76]);line(point("outer"),turn,"#e6c278",true);line(turn,point("west"),"#e6c278",true)}
+ }
+ circle(position,.046,"#f2cd79","#ffedbb");txt(position,role,"#201708");
+}
+function refresh(){
+ const step=steps[i], task=step.task(role);
+ el("status").textContent=finished?"本輪已結束":started?`${i+1}／${steps.length}　${step.name}`:"準備就緒";
+ el("cue").textContent=finished?"按「重新開始」重練，或換職能練另一個分工。":!started?"選好職能與水柱方向，開始後讀場地。":hint?`${task[2]} 建議站位：${label[task[0]]}。`:"根據場地與階段名稱判斷站位、選工作，再結算。";
+ el("pick").textContent=chosen===null?"尚未選工作":`已選：${jobs[chosen]}`;
+ el("confirm").disabled=!started||finished;
+ document.querySelectorAll("#actions button").forEach((btn,n)=>{btn.disabled=!started||finished;btn.setAttribute("aria-pressed",String(chosen===n))});
+ document.querySelectorAll("#roles button").forEach((btn,n)=>btn.setAttribute("aria-pressed",String(roleNames[n]===role)));
+ draw();
+}
+function setState(active){
+ started=active;finished=false; i=0; chosen=null;attempts=0;gate=false;cutCenter=false;position=[0,0];last=position;
+ const mode=el("pattern").value;angle=(mode==="random"?[0,90,180,270][Math.floor(Math.random()*4)]:Number(mode))*Math.PI/180;
+ el("overlay").hidden=active;el("attempts").replaceChildren();el("result").textContent="";el("result").className="";refresh();
+ if(active)cv.focus();
+}
+function choose(n){if(!started||finished)return;chosen=n;refresh();}
+function check(){
+ if(!started||finished)return;
+ if(chosen===null){el("pick").textContent="請先選工作；不需要額外動作也有選項。";return}
+ const [target, job]=steps[i].task(role), issues=[];
+ if(dist(position,point(target))>.145)issues.push("站位不符："+label[target]);
+ if(chosen!==job)issues.push("本段應選："+jobs[job]);
+ if(i===stages.ORB&&role!=="H1"&&(!gate||cutCenter))issues.push("沒有沿南側外圈進西南，別直線穿過場內。");
+ const item=document.createElement("li");
+ item.textContent=`${steps[i].name}：${issues.length?issues.join("；"):"通過"}`;
+ el("attempts").append(item);
+ if(issues.length){
+   item.className="fail";attempts++;
+   if(hint&&i===stages.ORB&&role!=="H1"){position=point("outer");last=position;gate=false;cutCenter=false;}
+   if(!hint){finished=true;el("result").className="fail";el("result").textContent="挑戰未通過。重新開始再試。";}
+ }else if(i===steps.length-1){
+   finished=true;el("result").className="pass";el("result").textContent=`六段通過（重試 ${attempts} 次）。接 P1.5：麻將 1211。`;
+ }else{
+   i++;chosen=null;
+   if(i===stages.ORB&&role!=="H1"){position=point("outer");last=position;gate=false;cutCenter=false;}
+ }
+ refresh();
+}
+function addButton(parent,label,fn){const btn=document.createElement("button");btn.type="button";btn.textContent=label;btn.onclick=fn;parent.append(btn)}
+roleNames.forEach(r=>addButton(el("roles"),r,()=>{role=r;setState(started)}));
+jobs.forEach((j,n)=>addButton(el("actions"),`${n+1} ${j}`,()=>choose(n)));
+el("start").onclick=()=>setState(true);el("reset").onclick=()=>setState(true);el("confirm").onclick=check;
+el("pattern").onchange=()=>setState(started);
+el("hint").onclick=()=>{hint=!hint;el("hint").textContent=hint?"分階段練習（有提示）":"正式挑戰（無提示）";el("hint").setAttribute("aria-pressed",String(hint));setState(started)};
+const portalThemeKey="ff14-raid-portal-theme";
+const localThemeKey="p1-tea-theme";
+const validTheme=t=>t==="dark"||t==="light";
+function applyTheme(t){if(validTheme(t))document.documentElement.dataset.theme=t;}
+const queryTheme=new URLSearchParams(location.search).get("theme");
+try{applyTheme(localStorage.getItem(parent===window?localThemeKey:portalThemeKey));}catch{}
+applyTheme(queryTheme);
+el("theme").onclick=()=>{const t=document.documentElement.dataset.theme==="light"?"dark":"light";applyTheme(t);try{localStorage.setItem(localThemeKey,t)}catch{}};
+window.addEventListener("storage",e=>{if(e.key===portalThemeKey)applyTheme(e.newValue);});
+function nudge(x,y){move(position[0]+x*.1,position[1]+y*.1)}
+document.querySelectorAll("[data-move]").forEach(btn=>btn.onclick=()=>nudge(...btn.dataset.move.split(",").map(Number)));
+function ptr(e){const r=cv.getBoundingClientRect();move(((e.clientX-r.left)/r.width*640-c)/scale,((e.clientY-r.top)/r.height*640-c)/scale)}
+cv.addEventListener("pointerdown",e=>{if(!started||finished||!e.isPrimary)return;cv.setPointerCapture(e.pointerId);cv.focus();ptr(e)});
+cv.addEventListener("pointermove",e=>{if(cv.hasPointerCapture(e.pointerId))ptr(e)});
+window.addEventListener("keydown",e=>{
+ const k=e.key.toLowerCase();
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target instanceof HTMLSelectElement)return;
+ if(k==="r"){e.preventDefault();setState(true);return}
+ if(!started||finished)return;
+ const direction={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[k];
+ if(direction){e.preventDefault();nudge(...direction)}
+ else if(/^[1-6]$/.test(k)){e.preventDefault();choose(Number(k)-1)}
+ else if((k===" "||k==="enter")&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();check();}
+});
+setState(false);
+</script>
+</body>
+</html>

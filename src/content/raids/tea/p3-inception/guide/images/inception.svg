@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 535" role="img" aria-labelledby="title desc">
+<title id="title">時空潛行四晶與綠球示意</title><desc id="desc">以本體相對北為上。四晶放在對側，以兩排兩列留中縫。金心沿中線碰四晶。綠球接線跨到對岸，並對調高低。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 1l7 3-7 3z" fill="#82cf9e"/></marker><marker id="gold" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 1l7 3-7 3z" fill="#d4a853"/></marker></defs>
+<style>.label{font:700 15px sans-serif;fill:#f3ead6}.muted{font:14px sans-serif;fill:#b7ad97}.crystal{fill:#a58ac8;fill-opacity:.68;stroke:#cdb7ed;stroke-width:1.3}.motion{fill:none;stroke:#82cf9e;stroke-width:2;stroke-dasharray:4 3;marker-end:url(#arrow)}.green{fill:#82cf9e;stroke:#f3ead6;stroke-width:1}.gold{font:700 16px sans-serif;fill:#e6c278}</style>
+<rect width="760" height="535" rx="16" fill="#0f1218"/><text x="44" y="51" style="fill:#e6c278;font:700 24px sans-serif">時空潛行 · 四球與四晶</text><text x="44" y="77" class="muted">初始本體為相對北；不論場上是 A 北或 C 南，都按相對方向解。</text>
+<circle cx="251" cy="300" r="182" fill="#171c26" stroke="#d4a853" stroke-width="2"/>
+<text x="251" y="150" class="label" text-anchor="middle">本體（相對北）</text>
+<circle cx="99" cy="214" r="9" class="green"/><circle cx="83" cy="263" r="9" class="green"/><circle cx="403" cy="214" r="9" class="green"/><circle cx="419" cy="263" r="9" class="green"/>
+<path class="motion" d="M111 218L345 265"/><path class="motion" d="M95 261L328 198"/><path class="motion" d="M391 218L157 265"/><path class="motion" d="M407 261L174 198"/>
+<circle cx="219" cy="336" r="31" class="crystal"/><circle cx="283" cy="336" r="31" class="crystal"/><circle cx="219" cy="401" r="31" class="crystal"/><circle cx="283" cy="401" r="31" class="crystal"/>
+<path d="M251 450V296" stroke="#d4a853" stroke-width="3" fill="none" marker-end="url(#gold)"/><text class="gold" x="251" y="469" text-anchor="middle">真心</text>
+<rect x="482" y="135" width="239" height="303" rx="12" fill="#1c2330" stroke="#d4a853" stroke-opacity=".4"/>
+<text x="504" y="168" class="label">綠球組（4 人）</text><text x="504" y="194" class="muted">左右對岸，對岸高低再對調。</text><text x="504" y="218" class="muted">走到點等球，四個落點不重疊。</text>
+<text x="504" y="267" class="label">結晶組（4 人）</text><text x="504" y="293" class="muted">兩排兩列，窄縫、不可相疊。</text><text x="504" y="317" class="muted">放好就往本體側躲距離傷害。</text>
+<text x="504" y="365" class="label">看真心變金</text><text x="504" y="391" class="muted">真心要碰四晶，才會指下一點</text><text x="504" y="415" class="muted">並解鎖 P4 的預告效果。</text>
+</svg>

@@ -427,8 +427,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       <div class="ctl">
         <span class="ctl-label">三傳</span>
         <div class="segmented" id="pass3Seg" role="group" aria-label="三傳打法">
-          <button type="button" data-pass3="vaccine_to_poison" aria-pressed="true" title="影片主推：帶毒者不動，持疫苗者找同色毒">疫苗找毒</button>
-          <button type="button" data-pass3="dps_to_tn" aria-pressed="false" title="4TN 不動，4DPS 找對應色 TN">D 找 TN</button>
+          <button type="button" data-pass3="dps_to_tn" aria-pressed="true" title="坦補原地等，DPS 主動找同色配對">D找TH</button>
+          <button type="button" data-pass3="vaccine_to_poison" aria-pressed="false" title="帶毒者原地等，無毒者找同色毒">疫苗找毒</button>
         </div>
       </div>
       <label class="ctl" id="stageJumpWrap" style="display:none;">
@@ -456,8 +456,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           <option value="D4">D4（法系）</option>
         </select>
         <select id="pass3Select">
-          <option value="vaccine_to_poison">疫苗找毒（影片主推）</option>
-          <option value="dps_to_tn">D 找 TN</option>
+          <option value="dps_to_tn">D找TH（預設）</option>
+          <option value="vaccine_to_poison">疫苗找毒</option>
         </select>
       </div>
     </div>
@@ -659,6 +659,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     gamma: { y: -0.76, leftX: -0.50, rightX: -0.28 },
   };
   const PASS_TOUCH_RADIUS = 0.16;
+  // Schematic only: the rows use 0.22 units of visible separation between pairs.
+  const FINAL_QUEUE_CONTACT_RADIUS = 0.25;
+  const FINAL_QUEUE_ROW_TOLERANCE = 0.08;
   const AI_PASS_DELAY = 0.42;
 
   // Opening 8-way positions on inner ring (verified f_0078.jpg)
@@ -753,7 +756,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       bjCast: "待機",
       ccCast: "龍捲風（準備）",
       prompt: "等離子護盾已破除，準備進行第三次傳毒，讓不帶毒的 4 人取得與自己疫苗同色的毒。請依目前選擇的三傳打法移動或原地等待！",
-      hint: "「疫苗找毒」：帶毒 4 人原地不動，無毒 4 人找與自己疫苗同色的毒。「D 找 TN」：4TN 原地不動，4DPS 找對應顏色的 TN。",
+      hint: "「D找TH」：坦補原地等。DPS 無毒看自己的疫苗找同色毒；DPS 帶毒看自己的毒找同色疫苗。「疫苗找毒」：帶毒者原地等，無毒者找同色毒。",
     },
     {
       id: 9,
@@ -771,7 +774,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       bjCast: "終審閉庭",
       ccCast: "螺旋槳強風",
       prompt: "巡航驅逐者在 D 點冰塊正下方讀條「螺旋槳強風」（須躲冰塊後遮擋視線），同時正義號讀條「終審閉庭」（全員須持有疫苗＋同色毒）！",
-      hint: "帶毒 4 人在 D 點冰塊正上方由下而上按「藍(α)→橙(β)→綠(δ)→紫(γ)」排成一列，無毒 4 人找對應顏色貼緊接毒；全員皆須被冰塊擋住來自飛機的視線！",
+      hint: "帶毒 4 人在 D 點冰塊正上方由下而上按「藍(α)→橙(β)→綠(δ)→紫(γ)」排成一列，無毒 4 人等帶毒者站好才上前，同色兩人貼緊等閉庭；全員都要躲冰塊背面。格位、貼緊距離及判定時間是練習用示意，不是遊戲原尺。",
     },
     {
       id: 11,
@@ -878,7 +881,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   const state = {
     mode: "practice", // "practice" (default) | "challenge"
     playerRole: "D3",
-    pass3Mode: "vaccine_to_poison", // "vaccine_to_poison" | "dps_to_tn"
+    pass3Mode: "dps_to_tn", // "dps_to_tn" | "vaccine_to_poison"
     showHints: true,
     waitingStart: false,
     pass3ColorMismatch: null,
@@ -1125,6 +1128,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     state.passedThisStage = new Set();
     state.swappedPairs = new Set();
     state.pass3ColorMismatch = null;
+    state.finalQueue = [];
     state.pass3Stationary = [];
     state.pass3Partners = {};
     state.pass3ColorMismatch = null;
@@ -1154,6 +1158,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       stMitigated: state.stMitigated,
       tankMitigated: state.tankMitigated,
       stageStartPos: { ...state.stageStartPos },
+      finalQueue: state.finalQueue.map(pair => ({ ...pair })),
       pass3Stationary: [...state.pass3Stationary],
       pass3Partners: { ...state.pass3Partners },
       pass3ColorMismatch: state.pass3ColorMismatch ? { ...state.pass3ColorMismatch } : null,
@@ -1179,6 +1184,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     state.stMitigated = snap.stMitigated;
     state.tankMitigated = snap.tankMitigated;
     state.stageStartPos = { ...snap.stageStartPos };
+    state.finalQueue = snap.finalQueue.map(pair => ({ ...pair }));
     state.pass3Stationary = [...snap.pass3Stationary];
     state.pass3Partners = { ...snap.pass3Partners };
     state.pass3ColorMismatch = snap.pass3ColorMismatch ? { ...snap.pass3ColorMismatch } : null;
@@ -1221,6 +1227,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   function getWaterHolder() { return ROLES.find(r => state.players[r].water); }
   function getLightningHolder() { return ROLES.find(r => state.players[r].lightning); }
   function getWaterVulnHolder() { return ROLES.find(r => state.players[r].waterVuln); }
+  function hasSepThirdLightningPartner(roles) {
+    return roles.includes(getWaterVulnHolder());
+  }
   function getLightVulnHolder() { return ROLES.find(r => state.players[r].lightVuln); }
 
   function getPoisonedRoles() { return ROLES.filter(r => state.players[r].poison && !state.players[r].poisonExpiring); }
@@ -1415,16 +1424,12 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         break;
       }
 
-      case 10: { // Final Verdict Queue + Propeller Wind + Final Judgment Close (v6 well-spaced)
-        for (const r of ROLES) {
-          const p = state.players[r];
-          const color = p.poison || p.vaccine;
-          const isPoisoned = Boolean(p.poison);
-          const slot = STAGE11_SLOTS[color] || STAGE11_SLOTS.alpha;
-          t[r] = {
-            x: isPoisoned ? slot.leftX : slot.rightX,
-            y: slot.y,
-          };
+      case 10: { // Final Verdict: frozen donor and receiver slots
+        for (const r of ROLES) t[r] = { x: state.players[r].x, y: state.players[r].y };
+        for (const { color, donor, receiver } of state.finalQueue) {
+          const slot = STAGE11_SLOTS[color];
+          if (donor) t[donor] = { x: slot.leftX, y: slot.y };
+          if (receiver) t[receiver] = { x: slot.rightX, y: slot.y };
         }
         break;
       }
@@ -1471,10 +1476,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       return state.pass3Partners[role] || null;
     }
     if (stageIdx === 10) {
-      const p = state.players[role];
-      const myColor = p && (p.poison || p.vaccine);
-      if (!myColor) return null;
-      return ROLES.find(x => x !== role && (state.players[x].poison === myColor || state.players[x].vaccine === myColor) && Boolean(state.players[x].poison) !== Boolean(p.poison)) || null;
+      const pair = state.finalQueue.find(({ donor, receiver }) => donor === role || receiver === role);
+      return (pair?.donor === role ? pair.receiver : pair?.donor) || null;
     }
     return null;
   }
@@ -1663,6 +1666,11 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     } else if (stageIdx === 10) {
       state.bosses.bj = { x: -0.18, y: -0.46, facing: -Math.PI / 2, name: "殘暴正義號", radius: 0.16 };
       state.bosses.cc = { x: -0.72, y: 0.24,  facing: -Math.PI / 2, name: "巡航驅逐者", radius: 0.14 }; // below Ice Block
+      state.finalQueue = Object.keys(STAGE11_SLOTS).map(color => {
+        const donors = ROLES.filter(r => state.players[r].poison === color);
+        const receivers = ROLES.filter(r => !state.players[r].poison && state.players[r].vaccine === color);
+        return { color, donor: donors.length === 1 ? donors[0] : null, receiver: receivers.length === 1 ? receivers[0] : null };
+      });
     } else if (stageIdx === 11) {
       state.waterTornadoes = [];
       state.iceBlock = null;
@@ -1894,7 +1902,13 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       }
       state.waterTornadoes.push({ id: "wt3", x: 0.66, y: 0.14 });
     } else if (stageIdx === 10) {
-      // Final Judgment Close -> all poisons & vaccines cleared!
+      // The preceding close check proved all eight actually hold the required status.
+      // Practice jumps use the same matching logic with all roles on canonical slots.
+      const errors = closeFinalVerdict();
+      if (errors.length) {
+        if (!silent) triggerFail(errors);
+        return false;
+      }
       for (const r of ROLES) {
         state.players[r].poison = null;
         state.players[r].poisonTimer = 0;
@@ -1906,6 +1920,38 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     if (!silent) {
       addLog(`階段 ${stageIdx + 1}「${STAGES[stageIdx].title}」判定通過！`, "ok");
     }
+    return true;
+  }
+
+  function closeFinalVerdict() {
+    // Called at the close snapshot, after advancing the real model timers to that boundary.
+    // No renewal before close or automatic same-role fallback; possession is checked at close.
+    const errors = [];
+    const covered = new Set();
+    for (const { color, donor, receiver } of state.finalQueue) {
+      const name = POISON_META[color].name;
+      const giver = state.players[donor], target = state.players[receiver];
+      if (!giver || !target || covered.has(donor) || covered.has(receiver)) {
+        errors.push(`終審閉庭失敗：${name}組缺少唯一的帶毒者或同色疫苗搭檔。`);
+        continue;
+      }
+      covered.add(donor); covered.add(receiver);
+      if (!giver.alive || !target.alive || giver.poison !== color || giver.poisonTimer <= 0 ||
+          giver.vaccine !== color || target.vaccine !== color || target.poison ||
+          dist(giver, target) > FINAL_QUEUE_CONTACT_RADIUS) {
+        errors.push(`終審閉庭失敗：${name}組 ${donor}、${receiver} 未保有同色疫苗與毒，或沒有保持貼緊。`);
+      }
+    }
+    if (covered.size !== ROLES.length) errors.push("終審閉庭需要全員配對，未湊齊四組。");
+    if (errors.length) return errors;
+    for (const { donor, receiver } of state.finalQueue) performPoisonSwap(donor, receiver, 10);
+    for (const role of ROLES) {
+      const p = state.players[role];
+      if (!p.alive || !p.vaccine || p.poison !== p.vaccine || p.poisonTimer <= 0) {
+        errors.push(`終審閉庭失敗：${role} 並未同時帶有同色毒與疫苗。`);
+      }
+    }
+    return errors;
   }
 
   // Strict validation of current stage for player (and whole raid state)
@@ -2127,7 +2173,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         errors.push("第三次傳毒毒色錯誤：誤將 " + POISON_META[mm.got].name + "（" + POISON_META[mm.got].greek + "）與需要 " + POISON_META[mm.need].name + "（" + POISON_META[mm.need].greek + "）疫苗的 " + mm.other + " 傳毒，終審閉庭必定團滅！");
       } else if (isStationary) {
         if (dist(p, state.stageStartPos) > 0.16) {
-          errors.push("目前為「" + (state.pass3Mode === "vaccine_to_poison" ? "疫苗找毒" : "D 找 TN") + "」打法，你屬於被找方，應該原地不動等待隊友來接毒，不可亂動！");
+          errors.push("目前為「" + (state.pass3Mode === "vaccine_to_poison" ? "疫苗找毒" : "D找TH") + "」打法，你屬於被找方，應該原地不動等隊友過來完成傳毒，不可亂動！");
         } else if (p.poison && !p.poisonExpiring && p.vaccine && p.poison !== p.vaccine) {
           errors.push("第三次傳毒毒色錯誤：收到 " + POISON_META[p.poison].name + "（" + POISON_META[p.poison].greek + "），與自身疫苗 " + POISON_META[p.vaccine].name + "（" + POISON_META[p.vaccine].greek + "）不符！");
         }
@@ -2160,6 +2206,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
       if (inLight.length !== 2) {
         errors.push(`第三次雷分攤人數錯誤：範圍內共 ${inLight.length} 人（應由雷奶＋水弱 DPS 共 2 人於冰塊靠右分攤）。`);
+      } else if (!hasSepThirdLightningPartner(inLight)) {
+        errors.push("本模擬器的三雷配對是雷奶＋水弱 DPS；ST 分雷是另約的變體。");
       }
       if (inWater.length < 3 || inWater.length > 4) {
         errors.push(`第三次水分攤人數錯誤：範圍內共 ${inWater.length} 人（應由雷弱奶＋另外兩名 D1/D3/D4 共 3 人於場地右邊分攤）。`);
@@ -2174,23 +2222,27 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         errors.push("第三次水分攤應放置於場地右邊（B 點附近）遠離人群！");
       }
     } else if (s === 10) {
-      // Verdict Queue + Propeller Wind LOS + Final Judgment Close
+      // Solo queue model: all eight must be in the correct rows, in contact by close,
+      // and behind the ice. Exact live-game hitboxes and server ticks are not modeled.
+      const ice = state.iceBlock;
       const cc = state.bosses.cc;
-      const ice = state.iceBlock || { x: -0.74, y: 0, r: 0.14 };
-      // 1. LOS check: segment from CC to player must pass through Ice Block (and player must be North of Ice Block)
-      const blocked = p.y < ice.y - 0.08 && segmentIntersectsCircle(cc, p, ice, ice.r + 0.05);
-      if (!blocked) {
-        errors.push("未被 D 點冰塊遮擋來自巡航驅逐者的視線，遭「螺旋槳強風」命中陷入混亂秒殺隊友！");
-      }
-      // 2. Color slot & pairing check (v6 well-spaced lanes + friendly pairing radius)
-      const myColor = p.poison || p.vaccine;
-      const slot = STAGE11_SLOTS[myColor] || STAGE11_SLOTS.alpha;
-      if (Math.abs(p.y - slot.y) > 0.11) {
-        errors.push(`終審排隊順序錯誤：你持有 ${POISON_META[myColor].name}（${POISON_META[myColor].greek}），應依「由下而上 藍α→橙β→綠δ→紫γ」站在正確格位！`);
-      }
-      const partner = ROLES.find(x => x !== r && (state.players[x].poison === myColor || state.players[x].vaccine === myColor) && Boolean(state.players[x].poison) !== Boolean(p.poison));
-      if (partner && dist(p, state.players[partner]) > 0.28) {
-        errors.push(`終審閉庭失敗：未靠近同色搭檔 ${partner} 完成同排配對，導致掉毒／未同時滿足疫苗＋同色毒，全隊團滅！`);
+      if (!ice) errors.push("沒有冰塊可以遮擋螺旋槳強風！");
+      for (const { color, donor, receiver } of state.finalQueue) {
+        const name = POISON_META[color].name;
+        if (!donor || !receiver) continue; // Missing pairs have their own verdict diagnostic.
+        const slot = STAGE11_SLOTS[color];
+        for (const role of [donor, receiver]) {
+          const player = state.players[role];
+          if (Math.abs(player.y - slot.y) > FINAL_QUEUE_ROW_TOLERANCE) {
+            errors.push(`終審排隊順序錯誤：${role} 沒有站在${name}格（由下而上藍、橙、綠、紫）。`);
+          }
+          if (ice && !(player.y < ice.y - 0.08 && segmentIntersectsCircle(cc, player, ice, ice.r + 0.05))) {
+            errors.push(`${role} 未被 D 點冰塊遮擋來自巡航驅逐者的視線，遭螺旋槳強風命中！`);
+          }
+        }
+        if (dist(state.players[donor], state.players[receiver]) > FINAL_QUEUE_CONTACT_RADIUS) {
+          errors.push(`終審閉庭失敗：${name}組 ${donor}、${receiver} 沒有貼緊。`);
+        }
       }
     } else if (s === 11) {
       // Double Rocket Punch + Super Jump Bait
@@ -2242,6 +2294,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     const s = state.stageIdx;
     const r = state.playerRole;
     const me = state.players[r];
+    if (s === 10) return; // Final Queue never teleports NPCs into contact at validation.
     const targets = getCanonicalTargets(s);
 
     const activePartner = isPlayerActivePasser(r, s) ? getCurrentStagePartner(r, s) : null;
@@ -2329,7 +2382,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       return;
     }
 
-    applyStageCompletion(state.stageIdx, false);
+    if (!applyStageCompletion(state.stageIdx, false)) return;
     if (state.stageIdx + 1 >= STAGES.length) {
       triggerWin();
     } else {
@@ -2353,7 +2406,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     showModal(true, `恭喜通關絕亞歷山大 P2（sep改）！`, [
       `遊玩職能：${state.playerRole}`,
       `模式：${state.mode === "challenge" ? "正式挑戰（無提示）" : "分階段練習"}`,
-      `三傳打法：${state.pass3Mode === "vaccine_to_poison" ? "疫苗找毒" : "D 找 TN"}`,
+      `三傳打法：${state.pass3Mode === "vaccine_to_poison" ? "疫苗找毒" : "D找TH"}`,
       "全程零失誤完成三次傳毒、三次水雷分攤、導彈齊發、冰圈凍水龍卷、噴火破盾、終審排隊與收尾！",
     ]);
     renderAll();
@@ -2687,9 +2740,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       // v7-final: 目標搭檔高亮（高對比亮金＋青白雙層脈動外圈＋外發光＋「目標」微標；深／淺主題場地皆為深底，對比一致）
       if (r === stagePartner) {
         const dToPartner = dist(meForHl, p);
-        const showPartnerHl = (state.mode === "practice" && state.showHints) || dToPartner <= 0.26 || s === 10;
+        const showPartnerHl = (state.mode === "practice" && state.showHints) || (s !== 10 && dToPartner <= 0.26);
         if (showPartnerHl) {
-          const near = dToPartner <= PASS_TOUCH_RADIUS;
+          const near = dToPartner <= (s === 10 ? FINAL_QUEUE_CONTACT_RADIUS : PASS_TOUCH_RADIUS);
           const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 210);
           const hl = svgEl("g", { "class": "target-hl", "data-target-hl": r, "pointer-events": "none" });
           // 外發光（半透明厚環，不遮擋角色文字）
@@ -2910,8 +2963,14 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     const passOk = ![2, 5, 8].includes(s) || state.passedThisStage.has(r);
     const mineOk = !(s === 5 && r === "ST") || (state.stMitigated && state.mines.every(m => m.cleared));
     const shieldOk = !(s === 7 && ["D2", "D4", "D3", "ST"].includes(r)) || state.shieldBroken;
+    const queueReady = s !== 10 || state.finalQueue.every(({ donor, receiver, color }) => {
+      const slot = STAGE11_SLOTS[color];
+      return donor && receiver
+        && dist(state.players[donor], { x: slot.leftX, y: slot.y }) <= 0.04
+        && dist(state.players[receiver], { x: slot.rightX, y: slot.y }) <= 0.04;
+    });
     const tankOk = !(s === 11 && (r === "MT" || r === "ST")) || state.tankMitigated;
-    if (atGoal && passOk && mineOk && shieldOk && tankOk && state.stageElapsed >= 1.4) {
+    if (atGoal && passOk && mineOk && shieldOk && queueReady && tankOk && state.stageElapsed >= 1.4) {
       if (!state.demoReadyAt) state.demoReadyAt = state.stageElapsed + 0.7;
       if (state.stageElapsed >= state.demoReadyAt) {
         state.demoReadyAt = 0;
@@ -2968,6 +3027,14 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         const p = state.players[r];
         const isMe = r === state.playerRole;
         if (!isMe && isPassStage && state.stageElapsed < AI_PASS_DELAY) continue;
+      if (!isMe && state.stageIdx === 10) {
+        const pair = state.finalQueue.find(({ receiver }) => receiver === r);
+        if (pair && r !== "ST" && pair.donor !== "ST") {
+          const slot = STAGE11_SLOTS[pair.color];
+          const donor = state.players[pair.donor];
+          if (!donor || dist(donor, { x: slot.leftX, y: slot.y }) > FINAL_QUEUE_ROW_TOLERANCE) continue;
+        }
+      }
 
         // Advance waypoints if present
         if (!isMe && p.waypoints && p.waypoints.length > 0) {
@@ -3375,12 +3442,14 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       tankMitigated: state.tankMitigated,
       pass3Stationary: state.pass3Stationary,
       pass3Partners: state.pass3Partners,
+      finalQueue: state.finalQueue.map(pair => ({ ...pair })),
       pass3ColorMismatch: state.pass3ColorMismatch,
       players: state.players,
     }),
     startChallenge: () => beginChallenge(),
     // v5-polish 邊界測試用鉤子（僅改狀態／推進毒時鐘，不揭露答案）
     testHooks: {
+      hasSepThirdLightningPartner,
       setPoison: (role, color, timer, expiring = false) => {
         const p = state.players[role];
         p.poison = color || null;

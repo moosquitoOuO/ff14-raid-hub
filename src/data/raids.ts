@@ -1,3 +1,6 @@
+import p3GuideMarkdown from "../content/raids/tea/p3-inception/guide/tea-p3-guide.md?raw";
+import p1GuideMarkdown from "../content/raids/tea/p1-living-liquid/guide/p1-guide.md?raw";
+import p15GuideMarkdown from "../content/raids/tea/p15-1211/guide/tea-p15-1211-guide.md?raw";
 import p2GuideMarkdown from "../content/raids/tea/p2-sep/guide/tea-p2-sep-guide.md?raw";
 import p4GuideMarkdown from "../content/raids/tea/p4-perfect/guide/notes.md?raw";
 import { assetUrl } from "../lib/assetUrl";
@@ -50,18 +53,27 @@ export const raids: RaidDefinition[] = [
     englishName: "The Epic of Alexander",
     category: "ultimate",
     status: "live",
-    summary: "P1.5 骰子、P2 sep改與 P4 完美亞歷山大的攻略與模擬器。",
+    summary: "P1 活水、P1.5 骰子、P2 sep改、P3 斷絕與 P4 完美亞歷山大的圖文攻略和跑位練習。",
     phases: [
       {
         id: "p1",
         order: 1,
         code: "P1",
-        name: "活水",
+        name: "活水（小怪無視）",
         subtitle: "Living Liquid",
-        summary: "開場活水分裂與洗手流程。",
-        status: "coming-soon",
-        guideSlotReady: true,
-        simulatorSlotReady: true,
+        summary: "看風圈定南北，分工誘導與處理雙拍。含相對方位跑位練習。",
+        status: "live",
+        guide: {
+          title: "P1 活水・小怪無視",
+          markdown: p1GuideMarkdown,
+          imageBase: assetUrl("guides/tea/p1-living-liquid"),
+          diagramCount: 2,
+        },
+        simulator: {
+          title: "P1 活水・小怪無視跑位練習",
+          src: assetUrl("sims/tea/p1-living-liquid/index.html"),
+          kind: "iframe-html",
+        },
       },
       {
         id: "p15",
@@ -69,9 +81,14 @@ export const raids: RaidDefinition[] = [
         code: "P1.5",
         name: "骰子階段（1211式）",
         subtitle: "限制解除 / Limit Cut",
-        summary: "限制解除 1～8 號的 1211 式站位練習。",
+        summary: "四種起點、1～8 號站位的 1211 式圖文攻略與練習。",
         status: "live",
-        guideSlotReady: true,
+        guide: {
+          title: "P1.5 骰子階段 1211式圖文攻略",
+          markdown: p15GuideMarkdown,
+          imageBase: assetUrl("guides/tea/p15-1211"),
+          diagramCount: 4,
+        },
         simulator: {
           title: "P1.5 骰子階段 1211式模擬器",
           src: assetUrl("sims/tea/p15-1211/tea-1211-simulator.html"),
@@ -82,18 +99,18 @@ export const raids: RaidDefinition[] = [
         id: "p2",
         order: 3,
         code: "P2",
-        name: "雙體（sep改）",
+        name: "雙體（sep改・D找TH）",
         subtitle: "殘暴正義號＋巡航驅逐者",
-        summary: "13 階段圖文攻略與 sep改互動模擬器。",
+        summary: "13 階段圖文攻略與模擬器，預設台服野團常見的 D找TH。",
         status: "live",
         guide: {
-          title: "P2 sep改完整圖文攻略",
+          title: "P2 sep改・D找TH 圖文攻略",
           markdown: p2GuideMarkdown,
           imageBase: assetUrl("guides/tea/p2-sep"),
-          diagramCount: 10,
+          diagramCount: 9,
         },
         simulator: {
-          title: "P2 sep改互動式模擬器",
+          title: "P2 sep改・D找TH 互動式模擬器",
           src: assetUrl("sims/tea/p2-sep/index.html"),
           kind: "iframe-html",
         },
@@ -102,12 +119,21 @@ export const raids: RaidDefinition[] = [
         id: "p3",
         order: 4,
         code: "P3",
-        name: "時空潛行",
+        name: "本體（斷絕 3、4 固定）",
         subtitle: "Prime / Inception / Wormhole",
-        summary: "本體、未來與蟲洞三線並行。",
-        status: "coming-soon",
-        guideSlotReady: true,
-        simulatorSlotReady: true,
+        summary: "ぬけまる式時停、時空潛行與斷絕 3、4 固定的圖解和跑位練習。",
+        status: "live",
+        guide: {
+          title: "P3 時空潛行・斷絕 3、4 固定",
+          markdown: p3GuideMarkdown,
+          imageBase: assetUrl("guides/tea/p3-inception"),
+          diagramCount: 2,
+        },
+        simulator: {
+          title: "P3 ぬけまる式・斷絕 3、4 固定跑位練習",
+          src: assetUrl("sims/tea/p3-inception/index.html"),
+          kind: "iframe-html",
+        },
       },
       {
         id: "p4",
@@ -121,7 +147,7 @@ export const raids: RaidDefinition[] = [
           title: "P4 完美亞歷山大機制圖文教學攻略",
           markdown: p4GuideMarkdown,
           imageBase: assetUrl("guides/tea/p4-perfect"),
-          diagramCount: 37,
+          diagramCount: 31,
         },
         simulator: {
           title: "P4 完美亞歷山大互動模擬器",

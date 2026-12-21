@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 420" role="img" aria-labelledby="title desc">
+<title id="title">水球瞄準與避球概念</title><desc id="desc">兩水球瞄準先前的王位置直線前進。團隊沿南邊外圈往西南移動；H1 拉離該側小怪。</desc>
+<rect width="740" height="420" rx="16" fill="#171c26"/><circle cx="231" cy="204" r="163" fill="#222a3a" stroke="#b79960" stroke-width="2"/>
+<g fill="none" stroke="#776953" stroke-dasharray="4 7"><path d="M231 41v326M68 204h326"/></g>
+<circle cx="269" cy="301" r="12" fill="#e07a6a"/><text x="285" y="312" font-size="14" fill="#f3ead6" font-family="sans-serif">舊王位</text>
+<g fill="#8adfff" stroke="#8adfff" stroke-width="3"><circle cx="231" cy="80" r="9"/><circle cx="333" cy="245" r="9"/><path d="M231 94l34 185m67-19-44 29" fill="none" stroke-dasharray="6 7"/></g>
+<path d="M261 319q-63 46-123-10m4 13-6-15 16 2" fill="none" stroke="#e6c278" stroke-width="4" stroke-linecap="round"/><circle cx="154" cy="246" r="10" fill="#7dcea0"/>
+<path d="M151 260l-28 20m2-11-4 13 13-2" fill="none" stroke="#7dcea0" stroke-width="3" stroke-linecap="round"/>
+<g font-family="sans-serif" fill="#f3ead6"><text x="427" y="75" font-size="23" font-weight="bold">球出來，別抄捷徑</text><text x="427" y="118" font-size="16">藍色虛線：球朝先前的王位前進。</text><text x="427" y="158" font-size="16">金色箭頭：七人沿外側往西南。</text><text x="427" y="198" font-size="16">綠色：H1 拉離西南小怪。</text><text x="427" y="249" font-size="16">人、王、小怪都不能碰球。</text><text x="427" y="293" font-size="15" fill="#b7ad97">僅示意一種球線，不是固定落點。</text></g>
+</svg>

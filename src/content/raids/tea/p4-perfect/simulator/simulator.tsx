@@ -8,7 +8,7 @@ import {
   type ChangeEvent,
   type PointerEvent,
   type CSSProperties,
-} from "./grok-canvas-styled";
+} from "./grok-canvas";
 
 type ModuleId = "finalWord" | "alpha" | "beta" | "exatrines" | "prison";
 type SlotId = "MT" | "ST" | "H1" | "H2" | "D1" | "D2" | "D3" | "D4";
@@ -86,7 +86,7 @@ interface SimState {
   alphaSword2: SwordKind;
   alphaSafeInner: 0 | 1; // 0 = Inner-Left, 1 = Inner-Right
   alphaSword1Done: boolean;
-  alphaLasersDone: boolean;
+  alphaDebuffsDone: boolean;
   alphaSword2Done: boolean;
   alphaResolved: boolean;
   // Module 3 (Beta)
@@ -174,30 +174,38 @@ const EXA_TILES: Record<string, { id: string; x: number; y: number; r: number }>
 };
 
 const EXA_WAVES: Record<ExaPattern, [string[], string[], string[]]> = {
-  // Pattern A (左→右→中：中間穿左邊): 3 AoEs/wave, strict non-diagonal West dodge (c -> w)
+  // Pattern A (左→右→中：中間穿左邊): 3 AoEs/wave, C-side watched lane to southwest (s -> sw)
   A: [
     ["nw", "w", "sw"],
     ["ne", "e", "se"],
     ["n", "c", "s"],
   ],
-  // Pattern A_mirror (右→左→中：中間穿右邊): 3 AoEs/wave, strict non-diagonal East dodge (c -> e)
+  // Pattern A_mirror (右→左→中：中間穿右邊): 3 AoEs/wave, C-side watched lane to southeast (s -> se)
   A_mirror: [
     ["ne", "e", "se"],
     ["nw", "w", "sw"],
     ["n", "c", "s"],
   ],
-  // Pattern B (123 左→中→右：右穿右上): 3 AoEs/wave, strict non-diagonal North dodge (e -> ne)
+  // Pattern B (123 左→中→右：右穿右上): 3 AoEs/wave, southeast toward the B-side tile (se -> e)
   B: [
-    ["nw", "w", "ne"],
+    ["nw", "sw", "e"],
     ["n", "c", "s"],
-    ["sw", "e", "se"],
+    ["w", "ne", "se"],
   ],
-  // Pattern B_mirror (321 右→中→左：右上穿右): 3 AoEs/wave, strict non-diagonal South dodge (ne -> e)
+  // Pattern B_mirror (321 右→中→左：右上穿右): 3 AoEs/wave, B-side tile to southeast (e -> se)
   B_mirror: [
-    ["sw", "e", "se"],
+    ["w", "ne", "se"],
     ["n", "c", "s"],
-    ["nw", "w", "ne"],
+    ["nw", "sw", "e"],
   ],
+};
+
+// Named 3穿1 drills: start in the watched third-wave spot and cross to the watched first-wave spot.
+const EXA_ROUTE: Record<ExaPattern, readonly [start: string, finish: string]> = {
+  A: ["s", "sw"],
+  A_mirror: ["s", "se"],
+  B: ["se", "e"],
+  B_mirror: ["e", "se"],
 };
 
 function getExaPatternLabel(pat: ExaPattern, withHints: boolean): string {
@@ -300,13 +308,13 @@ const MODULE_META: { id: ModuleId; label: string; short: string; tip: string }[]
     id: "finalWord",
     label: "1. 終審判決 + 動靜劍",
     short: "終審判決",
-    tip: "開場 4 秒預讀條無 Buff；點名後 9 秒倒數（剩 3 秒判第一次動靜劍）。大光站 A 貼邊、大暗站 C 正中、小暗與小光集合於 C 點北側；倒數結束強制移動 2.2 秒後判第二次動靜劍與制導：8 人分散固定 H1 站場中 (0,0)、TN 北 / DPS 南；44 分攤固定 A 點（北）TH、C 點（南）DD。野隊/子言常規：分散 H1 固定場中；44 分攤 A=TH、C=DD。",
+    tip: "開場 4 秒預讀條無 Buff；點名後 9 秒倒數（剩 3 秒判第一次動靜劍）。大光站 A 貼邊、大暗站 C 正中、小暗與小光集合於 C 點北側；倒數結束後先強制移動並準備第二劍；第二劍判定完，才依序處理兩次制導：8 人分散固定 H1 站場中 (0,0)、TN 北 / DPS 南；44 分攤固定 A 點（北）TH、C 點（南）DD。本站練習編組：分散 H1 在場中；4/4 分攤 A=TH、C=DD。",
   },
   {
     id: "alpha",
     label: "2. 未來觀測 α（一測）",
     short: "未來觀測 α",
-    tip: "看分身雙向箭頭辨識光環（無 Buff 欄圖示）：紫球=大圈、黃漏斗=電、藍白齒輪=集團罪、無特效=無點名；記兩次動靜劍與 A 側內圈安全分身。除大圈站安全分身前外，其餘 7 人全進安全分身對面的單一五邊形安全區（11點安全→右下SE；1點安全→左下SW），面對場中「左 3 電微散、右集團罪+3無點名集合」。結算順序：第 1 劍 → 十字聖禮+點名 → 第 2 劍。靜止命令記得按 E / Esc 停手收刀！",
+    tip: "看分身雙向箭頭辨識光環（無 Buff 欄圖示）：紫球=大圈、黃漏斗=電、藍白齒輪=集團罪、無特效=無點名；記兩次動靜劍與 A 側內圈安全分身。除大圈站安全分身前外，其餘 7 人全進安全分身對面的單一五邊形安全區（11點安全→右下SE；1點安全→左下SW），面對場中「左 3 電微散、右集團罪+3無點名集合」。結算順序：第 1 劍 → 罪罰 → 第 2 劍與十字聖禮同時結算。第 2 劍仍須留在雷射安全區。靜止命令記得按 E / Esc 停手收刀！",
   },
   {
     id: "beta",
@@ -318,7 +326,7 @@ const MODULE_META: { id: ModuleId; label: string; short: string; tip: string }[]
     id: "exatrines",
     label: "4. 神聖大審判（地火 3 穿 1）",
     short: "神聖大審判",
-    tip: "場地為 3×3 九宮格（中央 + 外圈 8 格），全員從中央安全起手，3 穿 1 直線穿不走斜角。圖案 A（左→右→中）：中→左；A 鏡像（右→左→中）：中→右；圖案 B（123）：右→右上；B 鏡像（321）：右上→右。三波結束後立刻回中央集合吃株連。",
+    tip: "練習以九格畫法示意。看 C 側「左／中／右」三處和 B 點旁的「右上」，這裡的「中」不是整個場地中央。先看三波預告，依圖案站到第三波的格子起手；3 穿 1 直線穿不走斜角。圖案 A（左→右→中）：中→左；A 鏡像（右→左→中）：中→右；圖案 B（123）：右→右上；B 鏡像（321）：右上→右。三波結束後立刻回中央集合吃株連。",
   },
   {
     id: "prison",
@@ -548,7 +556,7 @@ function createInitialSim(
     alphaSword2,
     alphaSafeInner: Math.random() < 0.5 ? 0 : 1,
     alphaSword1Done: false,
-    alphaLasersDone: false,
+    alphaDebuffsDone: false,
     alphaSword2Done: false,
     alphaResolved: false,
     betaIsShare: Math.random() < 0.5,
@@ -1374,6 +1382,15 @@ export default function TeaP4Simulator() {
                 const g2 = sim.fwGuidanceOrder[1];
                 const validateGuidance = (kind: "spread" | "stack"): boolean => {
                   if (kind === "spread") {
+                    const assigned = getGuidanceSpreadTarget(player.slot);
+                    if (Math.hypot(player.x - assigned.x, player.y - assigned.y) > (player.slot === "H1" ? 28 : 42)) {
+                      failSim(
+                        sim,
+                        player.slot === "H1" ? "制導分散：H1 未回到中央！" : "未到本站打法的職能分散位！",
+                        "本站練習指定 H1 場中、各職能分開；實戰以隊伍安排為準。"
+                      );
+                      return false;
+                    }
                     const tooClose = sim.actors.some(
                       (a) => !a.isPlayer && Math.hypot(a.x - player.x, a.y - player.y) < 48
                     );
@@ -1460,11 +1477,11 @@ export default function TeaP4Simulator() {
         }
 
         // === MODULE 2: FATE CALIBRATION ALPHA ===
-        // Real POV pacing:
+        // Practice pacing (not encounter seconds):
         // 0-2.5s Cast -> 2.5-15.5s Observation (1st sword 3.5-6.5, debuff aura 6.5-10.5, 2nd sword 10.5-13.5, north clones 11.5+)
         // 15.5-23.5s Walk/Positioning (8.0s total; 1st Sword cast bar 19.5-23.5s) -> 23.5s 1st Sword resolves
-        // 23.5-26.0s Cross Lasers + Debuffs resolve at 26.0s (BETWEEN 1st and 2nd Sword!)
-        // 26.0-29.0s 2nd Sword cast bar -> 29.0s 2nd Sword resolves & Clear!
+        // 23.5–26.0s: assigned debuff placement resolves before the second sword.
+        // 26.0–29.0s: second sword telegraph; sword and Sacrament resolve together.
         if (sim.moduleId === "alpha") {
           if (t < 2.5) {
             sim.phase = "讀條：未來觀測 α";
@@ -1499,13 +1516,13 @@ export default function TeaP4Simulator() {
               sim.castRemaining = 23.5 - t;
               sim.castKind = sim.alphaSword1;
             } else if (t < 26.0) {
-              sim.phase = "十字聖禮雷射 + 罪罰同時結算！（第 1 劍後、第 2 劍前）";
-              sim.castName = "十字聖禮 + 罪罰結算";
+              sim.phase = "罪罰即將結算（第 1 劍後、第 2 劍前）";
+              sim.castName = "罪罰結算";
               sim.castProgress = (t - 23.5) / 2.5;
               sim.castRemaining = 26.0 - t;
               sim.castKind = "danger";
             } else {
-              sim.phase = "執行階段：處理第 2 次動靜劍";
+              sim.phase = "執行階段：第 2 次動靜劍與十字聖禮";
               sim.castName = sim.alphaSword2 === "motion" ? "一測 第 2 劍：行動命令" : "一測 第 2 劍：靜止命令";
               sim.castProgress = Math.min(1, (t - 26.0) / 3.0);
               sim.castRemaining = Math.max(0, 29.0 - t);
@@ -1530,25 +1547,14 @@ export default function TeaP4Simulator() {
               if (!evaluateSword(sim, sim.alphaSword1, "一測第 1 劍")) return;
             }
 
-            // 2. Resolve Cross Lasers + Debuffs at 26.0s (BETWEEN 1st and 2nd Sword!)
-            if (t >= 26.0 && !sim.alphaLasersDone) {
-              sim.alphaLasersDone = true;
-              const hitLaser = ALPHA_CLONES.some((c) => {
-                if (c.innerIndex === sim.alphaSafeInner) return false;
-                return hitByCrossLaser(player.x, player.y, c.x, c.y, c.angle);
-              });
-              if (hitLaser) {
-                failSim(
-                  sim,
-                  "命中十字聖禮雷射！",
-                  "請站進安全區：大圈站安全分身前，其餘 7 人全進安全分身對面的 " + pentLabel + "！"
-                );
-                return;
-              }
+            // 2. Resolve the assigned debuff positions before the second sword.
+            if (t >= 26.0 && !sim.alphaDebuffsDone) {
+              sim.alphaDebuffsDone = true;
               const bigTarget = is11hSafe ? { x: -68, y: -212 } : { x: 68, y: -212 };
               if (player.alphaRole === "bigCircle") {
-                if (Math.hypot(player.x - bigTarget.x, player.y - bigTarget.y) > 85) {
-                  failSim(sim, "大圈站位錯誤！", "大圈必須站在 A 側發光安全分身前的貼邊安全區。");
+                if (Math.hypot(player.x - bigTarget.x, player.y - bigTarget.y) > 55 ||
+                    Math.hypot(player.x, player.y) > ARENA_R - 20) {
+                  failSim(sim, "大圈站位錯誤！", "大圈去 A 側安全分身前的小安全區中央，不要貼場邊。");
                   return;
                 }
               } else if (player.alphaRole === "lightning") {
@@ -1573,7 +1579,11 @@ export default function TeaP4Simulator() {
               } else {
                 // share or none -> RIGHT side of single safe pentagon
                 const grpCenter = is11hSafe ? { x: 120, y: 185 } : { x: -40, y: 205 };
-                if (Math.hypot(player.x - grpCenter.x, player.y - grpCenter.y) > 72) {
+                // A wide group radius overlaps the separately designated lightning side.
+                const onStackSide = is11hSafe ? player.x >= 98 : player.x >= -72 && player.x < 0;
+                const partners = sim.actors.filter(a => !a.isPlayer && (a.alphaRole === "share" || a.alphaRole === "none"));
+                const together = partners.length === 3 && partners.every(a => Math.hypot(a.x - player.x, a.y - player.y) <= 48);
+                if (!onStackSide || !together || Math.hypot(player.x - grpCenter.x, player.y - grpCenter.y) > 52) {
                   failSim(
                     sim,
                     "未進安全區右側分攤！",
@@ -1582,16 +1592,28 @@ export default function TeaP4Simulator() {
                   return;
                 }
               }
-              addLog(sim, "十字聖禮雷射 + 罪罰安全通過 ✓ 準備第 2 劍！", "ok");
-              setFlash(sim, "十字聖禮 + 罪罰通過 ✓ 準備第 2 劍", "ok", 1.8);
+              addLog(sim, "罪罰通過 ✓ 留在雷射安全區，準備第 2 劍！", "ok");
+              setFlash(sim, "罪罰通過 ✓ 準備第 2 劍與十字聖禮", "ok", 1.8);
             }
 
-            // 3. Resolve 2nd Sword at 29.0s -> Clear!
+            // 3. Sword and Sacrament resolve together. Both checks must pass.
             if (t >= 29.0 && !sim.alphaSword2Done) {
               sim.alphaSword2Done = true;
               if (!evaluateSword(sim, sim.alphaSword2, "一測第 2 劍")) return;
+              const hitLaser = ALPHA_CLONES.some((c) => {
+                if (c.innerIndex === sim.alphaSafeInner) return false;
+                return hitByCrossLaser(player.x, player.y, c.x, c.y, c.angle);
+              });
+              if (hitLaser) {
+                failSim(
+                  sim,
+                  "命中十字聖禮雷射！",
+                  "請站進安全區：大圈站安全分身前，其餘 7 人全進安全分身對面的 " + pentLabel + "！"
+                );
+                return;
+              }
               sim.alphaResolved = true;
-              clearSim(sim, "未來觀測 α（一測）通關！", "第 1 劍、十字聖禮＋罪罰、第 2 劍全部處理正確！");
+              clearSim(sim, "未來觀測 α（一測）通關！", "第 1 劍、罪罰、第 2 劍與十字聖禮全部處理正確！");
             }
           }
         }
@@ -1721,7 +1743,7 @@ export default function TeaP4Simulator() {
             });
           } else if (t < 22.8) {
             sim.betaMarchActive = false;
-            sim.phase = "⑤ A 側 5 人分攤 + B/C/D 超級跳誘餌結算";
+            sim.phase = "⑤ 練習落點：A 側 5 人分攤，接著 B/C/D 誘導超級跳";
             sim.castName = "A 點 5 人分攤 + 三跳";
             sim.castProgress = (t - 21.2) / 1.6;
             sim.castRemaining = 22.8 - t;
@@ -1747,7 +1769,7 @@ export default function TeaP4Simulator() {
                 failSim(sim, "小暗無線未到 D 點！", "小暗無線從大暗左側被推離後應抵達 D 點貼邊。");
                 return;
               }
-              addLog(sim, "A 側 5 人分攤與 B/C/D 三跳安全通過 ✓", "ok");
+              addLog(sim, "A 側分攤／B、C、D 誘跳落點符合練習條件 ✓", "ok");
             }
           } else if (t < 26.8) {
             sim.phase = sim.betaIsShare
@@ -1781,6 +1803,16 @@ export default function TeaP4Simulator() {
                   return;
                 }
               } else {
+                // This drill uses the stated Fish/Taiwan spread assignment, not arbitrary empty space.
+                const assigned = getGuidanceSpreadTarget(player.slot);
+                if (Math.hypot(player.x - assigned.x, player.y - assigned.y) > (player.slot === "H1" ? 28 : 42)) {
+                  failSim(
+                    sim,
+                    player.slot === "H1" ? "H1 未回到分散中央！" : "未到本站打法的職能分散位！",
+                    "多人分散不能重疊；本練習也會檢查 H1 場中及各職能約定位置。"
+                  );
+                  return;
+                }
                 const overlap = sim.actors.some(
                   (a) => !a.isPlayer && Math.hypot(a.x - player.x, a.y - player.y) < 46
                 );
@@ -1811,7 +1843,7 @@ export default function TeaP4Simulator() {
                 failSim(sim, "命中鋼鐵/月環 AoE！", "請在結算前衝進 " + sim.betaDonutClone + " 點月環分身腳下安全圓內！");
                 return;
               }
-              clearSim(sim, "未來觀測 β（二測）通關！", "強制移動、5人分攤/三跳、分攤/分散與月環全部處理成功！");
+              clearSim(sim, "未來觀測 β（二測）通關！", "已完成強制位移落點、分攤／分散與月環的單人站位練習。");
             }
           }
         }
@@ -1825,29 +1857,23 @@ export default function TeaP4Simulator() {
               return Math.hypot(player.x - tile.x, player.y - tile.y) < tile.r + 4;
             });
 
-          // AI follows exact 9-tile 3x3 strict non-diagonal 3穿1 path
+          const [fromId, toId] = EXA_ROUTE[sim.exaPattern];
+          const from = EXA_TILES[fromId];
+          const to = EXA_TILES[toId];
+          const placedAt = (point: Vec2) => Math.hypot(player.x - point.x, player.y - point.y) <= 58;
           const getAiExaTarget = (a: Actor): Vec2 => {
             const ox = ((a.id % 3) - 1) * 12;
             const oy = (Math.floor(a.id / 3) - 1) * 12;
-            if (t >= EXA_W3 + 0.1) return { x: ox, y: oy }; // 株連 stack at center
-            if (sim.exaPattern === "A") {
-              // Pattern A (中間穿左邊): start Center (0,0) -> after W1 dodge strictly West to (-132, 0)
-              if (t < EXA_W1 + 0.1) return { x: ox * 0.6, y: oy * 0.6 };
-              return { x: -132 + ox * 0.7, y: oy * 0.7 };
-            } else if (sim.exaPattern === "A_mirror") {
-              // Pattern A_mirror (中間穿右邊): start Center (0,0) -> after W1 dodge strictly East to (132, 0)
-              if (t < EXA_W1 + 0.1) return { x: ox * 0.6, y: oy * 0.6 };
-              return { x: 132 + ox * 0.7, y: oy * 0.7 };
-            } else if (sim.exaPattern === "B") {
-              // Pattern B (右穿右上): start East (132,0) -> after W1 dodge strictly North to (132, -132)
-              if (t < EXA_W1 + 0.1) return { x: 132 + ox * 0.6, y: oy * 0.6 };
-              return { x: 132 + ox * 0.6, y: -132 + oy * 0.6 };
-            } else {
-              // Pattern B_mirror (右上穿右): start NE (132,-132) -> after W1 dodge strictly South to (132, 0)
-              if (t < EXA_W1 + 0.1) return { x: 132 + ox * 0.6, y: -132 + oy * 0.6 };
-              return { x: 132 + ox * 0.6, y: oy * 0.6 };
-            }
+            if (t >= EXA_W3 + 0.1) return { x: ox, y: oy };
+            const spot = t < EXA_W1 + 0.1 ? from : to;
+            return { x: spot.x + ox * 0.6, y: spot.y + oy * 0.6 };
           };
+
+          if (sim.exaWave1Done && !sim.exaWave3Done &&
+              distToSegment(player.x, player.y, from.x, from.y, to.x, to.y) > 58) {
+            failSim(sim, "離開 3 穿 1 練習路線！", "留在原位到第一波炸完，再直線穿進炸過的指定位置；不要繞到場邊。");
+            return;
+          }
 
           sim.actors.forEach((a) => {
             if (a.isPlayer) return;
@@ -1878,6 +1904,10 @@ export default function TeaP4Simulator() {
                 failSim(sim, "命中第 1 波地火！", "請先站進第 3 波區域，等第 1 波光柱炸完再穿進去！");
                 return;
               }
+              if (!placedAt(from)) {
+                failSim(sim, "未站到第三波練習起點！", "這是 3 穿 1 練習：第一波結算時應在預告的第三波指定位置，而非場邊空隙。");
+                return;
+              }
               addLog(sim, showHintsRef.current ? "第 1 波地火安全！立刻穿進第 1 波位置！" : "第 1 波地火安全！", "ok");
               setFlash(sim, showHintsRef.current ? "第 1 波炸完！立刻穿進去！" : "第 1 波地火炸裂", "ok", 1.5);
             }
@@ -1887,12 +1917,20 @@ export default function TeaP4Simulator() {
                 failSim(sim, "命中第 2 波地火！", "第 1 波炸完後需即時穿進安全區，避免留在第 2 波範圍！");
                 return;
               }
+              if (!placedAt(to)) {
+                failSim(sim, "未穿進已炸過的第一波位置！", "第一波炸完後要直線穿進指定安全點；沒移動不算練完 3 穿 1。");
+                return;
+              }
               addLog(sim, "第 2 波地火安全！", "ok");
             }
             if (t >= EXA_W3 && !sim.exaWave3Done) {
               sim.exaWave3Done = true;
               if (checkWaveHit(waves[2])) {
                 failSim(sim, "命中第 3 波地火！", "請確認已在第 1 波炸完後穿進第 1 波安全區！");
+                return;
+              }
+              if (!placedAt(to)) {
+                failSim(sim, "太早離開第一波安全點！", "等第三波炸完才離開第一波落點，回中央集合。");
                 return;
               }
               addLog(sim, "第 3 波地火安全！立刻回中央集合吃株連！", "ok");
@@ -2004,7 +2042,7 @@ export default function TeaP4Simulator() {
           }
 
           if (t >= 23.6) {
-            clearSim(sim, "時間牢獄 通關！", "7 個金色牢籠全部單人精準鎖定，順利擊敗完美亞歷山大！");
+            clearSim(sim, "時間牢獄 通關！", "7 個金色牢籠都由一人進入；這裡只驗收站位，不驗證團隊能否在狂暴前擊殺。");
           }
         }
       }
@@ -2440,15 +2478,15 @@ export default function TeaP4Simulator() {
               }
             }
 
-            // Cross lasers telegraph at 24.4 - 26.6s (BETWEEN 1st and 2nd Sword!)
-            if (!isSafe && t >= 24.4 && t <= 26.6) {
+            // Cross lasers resolve with the second sword at 29.0s.
+            if (!isSafe && t >= 27.4 && t <= 29.6) {
               const len = 560;
               [c.angle, c.angle + Math.PI / 2].forEach((ang) => {
                 ctx.beginPath();
                 ctx.moveTo(c.x - Math.cos(ang) * len, c.y - Math.sin(ang) * len);
                 ctx.lineTo(c.x + Math.cos(ang) * len, c.y + Math.sin(ang) * len);
                 ctx.lineWidth = 64;
-                ctx.strokeStyle = t >= 25.85 ? "rgba(248, 113, 113, 0.62)" : "rgba(248, 113, 113, 0.32)";
+                ctx.strokeStyle = t >= 28.85 ? "rgba(248, 113, 113, 0.62)" : "rgba(248, 113, 113, 0.32)";
                 ctx.stroke();
               });
             }
@@ -2489,13 +2527,13 @@ export default function TeaP4Simulator() {
           const activeSword: SwordKind | null =
             t >= 3.5 && t < 6.5 ? sim.alphaSword1 : t >= 10.5 && t < 13.5 ? sim.alphaSword2 : null;
           if (activeSword) {
-            // V6: Motion = fiery red/orange sword + outward motion arcs; Stillness = icy blue sword + frost stop ring
+            // Match the observed white motion / dark-purple stillness blade cues; keep distinct silhouettes.
             const ix = sx;
             const iy = sy - 66;
             const isMotion = activeSword === "motion";
             ctx.save();
             const glow = ctx.createRadialGradient(ix, iy, 4, ix, iy, 46);
-            glow.addColorStop(0, isMotion ? "rgba(251, 146, 60, 0.85)" : "rgba(125, 211, 252, 0.85)");
+            glow.addColorStop(0, isMotion ? "rgba(255, 249, 219, 0.88)" : "rgba(157, 92, 211, 0.82)");
             glow.addColorStop(1, "rgba(0, 0, 0, 0)");
             ctx.beginPath();
             ctx.arc(ix, iy, 46, 0, Math.PI * 2);
@@ -2503,11 +2541,11 @@ export default function TeaP4Simulator() {
             ctx.fill();
             ctx.beginPath();
             ctx.arc(ix, iy, 32, 0, Math.PI * 2);
-            ctx.fillStyle = isMotion ? "rgba(69, 10, 10, 0.92)" : "rgba(8, 47, 73, 0.94)";
+            ctx.fillStyle = isMotion ? "rgba(88, 78, 51, 0.94)" : "rgba(33, 16, 54, 0.95)";
             ctx.fill();
             ctx.lineWidth = 3.5;
-            ctx.strokeStyle = isMotion ? "#fb923c" : "#7dd3fc";
-            ctx.shadowColor = isMotion ? "#f97316" : "#38bdf8";
+            ctx.strokeStyle = isMotion ? "#fff5d0" : "#a879d9";
+            ctx.shadowColor = isMotion ? "#f8e7b0" : "#7e42b5";
             ctx.shadowBlur = 16;
             ctx.stroke();
             ctx.shadowBlur = 0;
@@ -2517,7 +2555,7 @@ export default function TeaP4Simulator() {
               for (let k = 0; k < 3; k++) {
                 const rr = 36 + k * 8 + (Math.sin(t * 8) + 1) * 2;
                 ctx.lineWidth = 3 - k * 0.6;
-                ctx.strokeStyle = "rgba(253, 186, 116, " + (0.95 - k * 0.25).toFixed(2) + ")";
+                ctx.strokeStyle = "rgba(255, 249, 225, " + (0.95 - k * 0.25).toFixed(2) + ")";
                 ctx.beginPath();
                 ctx.arc(ix, iy, rr, -0.55, 0.55);
                 ctx.stroke();
@@ -2525,11 +2563,11 @@ export default function TeaP4Simulator() {
                 ctx.arc(ix, iy, rr, Math.PI - 0.55, Math.PI + 0.55);
                 ctx.stroke();
               }
-              // fiery sword (point up)
+              // White-gold motion blade (point up)
               const sg = ctx.createLinearGradient(ix, iy - 24, ix, iy + 10);
-              sg.addColorStop(0, "#fff7ed");
-              sg.addColorStop(0.35, "#fdba74");
-              sg.addColorStop(1, "#ef4444");
+              sg.addColorStop(0, "#ffffff");
+              sg.addColorStop(0.35, "#fffceb");
+              sg.addColorStop(1, "#f4e4b2");
               ctx.fillStyle = sg;
               ctx.beginPath();
               ctx.moveTo(ix, iy - 25);
@@ -2544,15 +2582,15 @@ export default function TeaP4Simulator() {
               ctx.fillStyle = "#fed7aa";
               ctx.fillRect(ix - 2.5, iy + 11.5, 5, 10);
             } else {
-              // frost / stop ring with ice crystals
+              // Dark-violet stillness blade with a contrasting stop ring
               ctx.lineWidth = 3;
-              ctx.strokeStyle = "#e0f2fe";
+              ctx.strokeStyle = "#c9a6ec";
               ctx.setLineDash([4, 3]);
               ctx.beginPath();
               ctx.arc(ix, iy, 26, 0, Math.PI * 2);
               ctx.stroke();
               ctx.setLineDash([]);
-              ctx.strokeStyle = "rgba(186, 230, 253, 0.95)";
+              ctx.strokeStyle = "rgba(195, 157, 235, 0.95)";
               ctx.lineWidth = 2;
               for (let k = 0; k < 6; k++) {
                 const ang = (k / 6) * Math.PI * 2 + Math.PI / 6;
@@ -2566,9 +2604,9 @@ export default function TeaP4Simulator() {
                 ctx.stroke();
               }
               const ig = ctx.createLinearGradient(ix, iy - 24, ix, iy + 10);
-              ig.addColorStop(0, "#ffffff");
-              ig.addColorStop(0.4, "#bae6fd");
-              ig.addColorStop(1, "#0284c7");
+              ig.addColorStop(0, "#52346d");
+              ig.addColorStop(0.4, "#41255b");
+              ig.addColorStop(1, "#2a163d");
               ctx.fillStyle = ig;
               ctx.beginPath();
               ctx.moveTo(ix, iy - 25);
@@ -2581,9 +2619,9 @@ export default function TeaP4Simulator() {
               ctx.lineWidth = 1.5;
               ctx.strokeStyle = "#f0f9ff";
               ctx.stroke();
-              ctx.fillStyle = "#38bdf8";
+              ctx.fillStyle = "#7e42b5";
               ctx.fillRect(ix - 14, iy + 7, 28, 4.5);
-              ctx.fillStyle = "#e0f2fe";
+              ctx.fillStyle = "#c9a6ec";
               ctx.fillRect(ix - 2.5, iy + 11.5, 5, 10);
             }
             ctx.restore();
@@ -2591,7 +2629,7 @@ export default function TeaP4Simulator() {
               ctx.fillStyle = isMotion ? "#fdba74" : "#bae6fd";
               ctx.font = "bold 12px sans-serif";
               ctx.textAlign = "center";
-              ctx.fillText(isMotion ? "紅劍・動" : "藍劍・靜", sx + 58, iy);
+              ctx.fillText(isMotion ? "白劍・動" : "紫黑劍・靜", sx + 58, iy);
             }
           }
 
@@ -3114,19 +3152,10 @@ export default function TeaP4Simulator() {
           ctx.lineWidth = 2.6;
           ctx.setLineDash([6, 4]);
           ctx.beginPath();
-          if (sim.exaPattern === "A") {
-            ctx.moveTo(0, 0);
-            ctx.lineTo(-132, 0);
-          } else if (sim.exaPattern === "A_mirror") {
-            ctx.moveTo(0, 0);
-            ctx.lineTo(132, 0);
-          } else if (sim.exaPattern === "B") {
-            ctx.moveTo(132, 0);
-            ctx.lineTo(132, -132);
-          } else {
-            ctx.moveTo(132, -132);
-            ctx.lineTo(132, 0);
-          }
+          const [fromId, toId] = EXA_ROUTE[sim.exaPattern];
+          const from = EXA_TILES[fromId], to = EXA_TILES[toId];
+          ctx.moveTo(from.x, from.y);
+          ctx.lineTo(to.x, to.y);
           ctx.stroke();
           ctx.restore();
         }
@@ -3844,7 +3873,7 @@ export default function TeaP4Simulator() {
                   )}
                   {moduleId === "exatrines" && (
                     <>
-                      <option value="random">隨機圖案（全 4 種含鏡像）</option>
+                      <option value="random">隨機圖案（本站收錄 4 種）</option>
                       <option value="A">{getExaPatternLabel("A", showHints)}</option>
                       <option value="A_mirror">{getExaPatternLabel("A_mirror", showHints)}</option>
                       <option value="B">{getExaPatternLabel("B", showHints)}</option>
