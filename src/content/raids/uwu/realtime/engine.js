@@ -225,7 +225,16 @@ function render(ctx,g,d,p,touch,target) {
  for(const f of d.flashes)paintShape(ctx,f.shape,f.hit?p.hit:p.danger,Math.max(0, .48-(d.time-f.time)));
  for(const [id,u] of d.units){
    if(u.visible===false||!Number.isFinite(u.x)||!Number.isFinite(u.y))continue;
-   dot(ctx,u.x,u.y,u.radius||4,u.color||p.faint,p.wall);
+   if(u.sprite==="boulder"){
+     const r=u.radius||6;
+     ctx.beginPath();
+     [[-.9,.5],[-1,-.05],[-.51,-.68],[.13,-1],[.65,-.6],[.98,.1],[.62,.84],[-.19,.96]]
+        .forEach(([x,y],i)=>i?ctx.lineTo(u.x+x*r,u.y+y*r):ctx.moveTo(u.x+x*r,u.y+y*r));
+     ctx.closePath();ctx.fillStyle=u.color||"#aa7e59";ctx.fill();
+     ctx.strokeStyle=p.wall;ctx.lineWidth=.9;ctx.stroke();
+     ctx.beginPath();ctx.moveTo(u.x-.4*r,u.y-.46*r);ctx.lineTo(u.x+.2*r,u.y-.62*r);ctx.lineTo(u.x+.62*r,u.y-.18*r);
+     ctx.strokeStyle="#efcfaa";ctx.lineWidth=.45;ctx.stroke();
+   }else dot(ctx,u.x,u.y,u.radius||4,u.color||p.faint,p.wall);
    if(u.label)text(ctx,u.label,u.x,u.y-(u.radius||4)-3,p.ink,4.5);
  }
  if(target){

@@ -24,15 +24,22 @@ export default {
   const C=Math.round(Math.cos(yaw)),S=Math.round(Math.sin(yaw));
   const rot=(p)=>[C*p[0]-S*p[1],S*p[0]+C*p[1]];
   const startBoss=rot([0,-5]), B=rot([0,-62]);
-  const gap=rot([mirror*26,55]);
-  const side=rot([-mirror*42,-3]);
-  const bunker=rot([-mirror*43,38]);
-  const near=rot([mirror*5,-37]);
-  const bait=rot([-mirror*22,-15]);
+  const gap=rot([mirror*19,55]);
+  const side=rot([mirror*62,4]);
+  const bunker=rot([mirror*53,29]);
+  const near=rot([mirror*3.9,-38]);
+  const bait=rot([mirror*41,26]);
   const stageRear=rot([0,49]);
   const group=bunker;
-  const rock=rot([mirror*27,57]);
-  const barrels=[.13,.40,.68].map(f=>mix(B,rock,f));
+  const rock=gap;
+  const barrels=[[0,-38],[0,-2],[mirror*17,31]].map(rot);
+  const rockRadius=28, gaolRadius=38, mudRadius=26;
+  const knockDistance=94;
+  const pulledFan=(p,width)=>{
+   const heading=Math.atan2(p[1]-B[1],p[0]-B[0]);
+   return [-.74,0,.74].map(spread=>lane(B,[B[0]+145*Math.cos(heading+spread),B[1]+145*Math.sin(heading+spread)],width));
+  };
+  const spawnRock=(w,id,p,label="落石")=>w.unit(id,{x:p[0],y:p[1],label,color:"#b58a60",radius:6,sprite:"boulder"});
   const corpses=Object.fromEntries(deadRoles.map((r,i)=>[r,rot([-24+i*5,31])]));
   const tint=r=>r.startsWith("H")?"#82e9aa":r.endsWith("T")?"#9ec2ff":"#ecc2cb";
   const jobs={all:0,gaol:26,woken:61};
@@ -51,7 +58,7 @@ export default {
   for(const [i,r] of roles.entries()) if(r!==role){
     const q=rot([-13+i*3,19+(i%2)*5]); unit(r,{x:q[0],y:q[1],label:r,color:tint(r),radius:3});
   }
-  const state=w=>Object.assign(w.state,{fallen:{},reversible:{},encased:false,downed:false,positions:{},botTargets:{},lastGuard:0});
+  const state=w=>Object.assign(w.state,{fallen:{},reversible:{},encased:false,downed:false,positions:{},botTargets:{},lastGuard:0,follow:false,flights:{},weightOrigins:[]});
   at(0,w=>{
    state(w);
    if(offset>=24){
@@ -73,10 +80,34 @@ export default {
    }
   });
   function targets(w,p,opts={}){
+   w.state.follow=!!opts.follow;
    for(const [i,r] of roles.entries()){
     if(r===role||w.state.fallen[r]||(w.state.encasedBy?.[r]&&!opts.encased))continue;
     const base=typeof p==="function"?p(r):p;
     w.state.botTargets[r]=opts.tight?base:[base[0]+(i%3-1)*2.5,base[1]+(Math.floor(i/3)-1)*2.5];
+   }
+  }
+  const onLane=(shape,p,pad=0)=>{
+   const dx=shape.x2-shape.x1,dy=shape.y2-shape.y1;
+   const k=cap(((p[0]-shape.x1)*dx+(p[1]-shape.y1)*dy)/(dx*dx+dy*dy||1),0,1);
+   return Math.hypot(p[0]-shape.x1-k*dx,p[1]-shape.y1-k*dy)<=shape.width/2+pad;
+  };
+  function evade(w,lines,want,{spots=[],required=[],seconds=2.7}={}){
+   w.state.follow=false;
+   for(const [i,r] of roles.entries()){
+    const bot=w.units.get(r);
+    if(!bot||w.state.fallen[r]||w.state.encasedBy?.[r])continue;
+    const here=loc(bot),desired=typeof want==="function"?want(r):want;let best=null,value=Infinity;
+    for(let x=-82;x<=82;x+=3)for(let y=-82;y<=82;y+=3){
+     const p=[x,y];
+     if(Math.hypot(x,y)>w.radius-4||len(here,p)>34*seconds||
+        lines.some(l=>onLane(l,p,2))||spots.some(([a,n])=>len(a,p)<n+2)||
+        (required.length&&!required.some(l=>onLane(l,p,-1))))continue;
+     const target=[desired[0]+(i%3-1)*3,desired[1]+(Math.floor(i/3)-1)*3];
+     const cost=len(p,target)+.28*len(p,here);
+     if(cost<value){value=cost;best=p;}
+    }
+    if(best)w.state.botTargets[r]=best;
    }
   }
   onTick((w,dt)=>{
@@ -85,7 +116,21 @@ export default {
    for(const [r,p] of Object.entries(u)){
     if(r===role||w.state.fallen[r]||w.state.encasedBy?.[r])continue;
     const bot=w.units.get(r);if(!bot)continue;
-    const here=loc(bot), d=len(here,p); if(d>.2)setBot(w,r,mix(here,p,Math.min(1,32*dt/d)));
+    const flight=w.state.flights[r];
+    if(flight){
+     const f=cap((w.t-flight.start)/.32,0,1);
+     setBot(w,r,mix(flight.from,flight.to,f));
+     if(f>=1)delete w.state.flights[r];
+     continue;
+    }
+    const leader=w.state.follow&&living(w)&&!w.player.locked;
+    const i=roles.indexOf(r), target=leader?[w.player.x+(i%3-1)*4,w.player.y+(Math.floor(i/3)-1)*4]:p;
+    const here=loc(bot),d=len(here,target);
+    if(d>.2){
+     const v=mix(here,target,Math.min(1,(w.state.follow?31:35)*dt/d));
+     const n=Math.hypot(...v);
+     setBot(w,r,n>w.radius-2?mix([0,0],v,(w.radius-2)/n):v);
+    }
    }
    const t=w.t+offset;
    if(role==="D4"&&offset===0&&!w.state.ifritLight&&t>5.2&&t<13&&w.distance(...rot([1,17]))<10){
@@ -122,6 +167,7 @@ export default {
    }
   });
   if(offset===0){
+   begin(0,w=>targets(w,rot([0,78]),{follow:true}));
    unit("ifritLight",{x:rot([1,17])[0],y:rot([1,17])[1],label:"火神碎片",color:"#ffe786",radius:3});
    say(0,"泰坦即將落在中央。去外圈；D4 等落地再回撿光。");
    hit(1,5.2,circle([0,0],69),"土神落地・距離衰減");
@@ -134,66 +180,89 @@ export default {
    hit(11.5,13.6,front,"山崩",{damage:0,onHit:w=>guardDamage(w,72,"山崩")});
    endCheck(11.5,"MT 沒有在正面承受左勾拳。",w=>role!=="MT"||w.distance(...rot([0,-21]))<20);
    endCheck(13.6,"MT 沒有在正面承受山崩。",w=>role!=="MT"||w.distance(...rot([0,-21]))<20);
-   begin(13.8,w=>{targets(w,rot([0,23]));if(w.player.hp>0)w.heal(44);});
+   begin(13.8,w=>{targets(w,rot([0,23]),{follow:true});if(w.player.hp>0)w.heal(44);});
    say(14.5,"第一輪重量：橙圈落哪就躲哪；這一輪所有人都活。");
    weight(15.6,17.6,rot([0,23]),false);
-   begin(15.8,w=>targets(w,rot([-18,32])));
+
    say(18,"第二輪重量：ST／D1／D2／D3 留在橙圈；MT／H1／H2／D4 離開。");
    weight(19.5,22,rot([-18,32]),true);
    begin(22,w=>{
-    for(const r of deadRoles)w.state.fallen[r]=true;
+    for(const r of deadRoles){const u=w.units.get(r);if(u)corpses[r]=loc(u);w.state.fallen[r]=true;}
     assignments(w);targets(w,stageRear);
    });
   }
-  // Each circle is anchored to positions when cast snapshot lands, not a clickable spot.
+  // Four players' positions are snapshotted, not a single field that follows
+  // the local avatar. Stacking compresses the four circles into one dodgable patch.
+  const playerOrBot=(w,r)=>r===role?w.player:w.units.get(r);
+  const weightTargets=(pool,t,n)=>{
+   const start=((seed>>>5)+(Math.floor(t*10)))%pool.length;
+   return Array.from({length:n},(_,i)=>pool[(start+i)%pool.length]);
+  };
   function weight(t,end,p,second){
-   let origin=p; const cover=17;
-   begin(t,w=>{ if(living(w))origin=loc(w.player); });
-   const shape=()=>circle(origin,cover);
-   hit(t,end,shape,second?"第二輪大地之重":"大地之重",{
-    damage:0,active:living,
-    onHit:w=>{
-     if(second&&sacrifice){
-      w.state.downed=true;w.state.fallen[role]=true;w.player.locked=true;w.player.hp=1;
-      corpses[role]=loc(w.player);w.note("已依分工倒地，等待桶爆後起身。");
-     }else w.fail(second?"你是存活組，不能倒在第二輪重量。":"踩進大地之重。");
-    },onMiss:w=>{if(second&&sacrifice)w.fail("犧牲組要在第二輪重量倒地，不能閃開。");}
+   let origins=[];const cover=22;
+   begin(t,w=>{
+    const pool=roles.filter(r=>!w.state.fallen[r]);
+    origins=weightTargets(pool,t,Math.min(4,pool.length)).map(r=>loc(playerOrBot(w,r)));
+    const spots=origins.map(origin=>[origin,cover]);
+    const bossBack=t>=61?rot([mirror*35,12]):rot([-22,44]);
+    evade(w,[],bossBack,{spots,seconds:end-t-.05});
+    if(second)for(const r of deadRoles){const u=w.units.get(r);if(u)w.state.botTargets[r]=loc(u);}
    });
+   if(t===15.6)begin(end+.02,w=>targets(w,rot([-18,32]),{follow:true}));
+   function touched(w){
+    if(second&&sacrifice){
+     w.state.downed=true;w.state.fallen[role]=true;w.player.locked=true;w.player.hp=1;
+     corpses[role]=loc(w.player);w.note("已依分工倒地，等待桶爆後起身。");
+    }else w.fail(second?"你是存活組，不能倒在第二輪重量。":"踩進大地之重。");
+   }
+   for(let i=0;i<4;i++)hit(t,end,()=>origins[i]?circle(origins[i],cover):null,second?"第二輪大地之重":"大地之重",{
+    damage:0,active:living,onHit:touched
+   });
+   if(second&&sacrifice)endCheck(end,"犧牲組要在第二輪重量倒地，不能閃開。",w=>!living(w));
   }
   if(offset<61){
    say(22,"泰坦朝一側跳起，跑往相反方向。");
    bossAt(22,B);
    hit(22,26,circle(B,99),"第一次跳躍・離跳點太近",{active:living});
-   begin(26,w=>{w.setArenaRadius(86);targets(w,near);});
-   const rockGrid=[[-65,37],[-49,55],[-28,56],[0,67],[28,56],[49,55],[65,37]].filter(p=>Math.sign(p[0])!==mirror||Math.abs(p[0])!==28).map(rot);
-   begin(26.1,w=>{rockGrid.forEach((p,i)=>w.unit("rock"+i,{x:p[0],y:p[1],label:"落石",color:"#ccb094",radius:8}));});
-   say(26.1,"看對岸落石缺口。在王前稍偏同側，讓擊退把你送進空隙。");
+   begin(26,w=>{w.setArenaRadius(86);targets(w,near,{tight:true});});
+   // Two inner rocks and a four-slot outer row. The slot directly behind
+   // one inner rock is the only one missing; that exact slot is filled next.
+   const rockGrid=[[-19,24],[19,24],[-55,55],[-19,55],[19,55],[55,55]]
+    .filter(([x,y])=>x!==mirror*19||y!==55).map(rot);
+   begin(26.1,w=>rockGrid.forEach((p,i)=>spawnRock(w,"rock"+i,p)));
+   say(26.1,"對面兩排落石，外排左右內側會缺一格。站進王身位圈箭頭的缺口那側，等擊退。");
+   z(26.1,31.82,{kind:"ring",x:B[0],y:B[1],inner:23.2,r:25.6},"#c7e8f8");
+   const arrowLeft=rot([-4,-39]), arrowTip=rot([0,-34]), arrowRight=rot([4,-39]);
+   z(26.1,31.82,lane(arrowLeft,arrowTip,2.5),"#f4fcff");
+   z(26.1,31.82,lane(arrowRight,arrowTip,2.5),"#f4fcff");
    begin(31.8,w=>{
+    for(const r of roles){
+     const u=w.units.get(r);
+     if(!u||w.state.fallen[r])continue;
+     const q=loc(u),dist=len(B,q);
+     w.state.flights[r]={from:q,to:along(B,q,dist+knockDistance),start:w.t};
+    }
     if(!living(w))return;
     if(w.distance(...B)<10){w.fail("不要站在泰坦身上接擊退");return}
-    w.knockback(...B,94);
+    w.knockback(...B,knockDistance);
    });
-   for(const p of rockGrid)hit(26.1,32.2,circle(p,12),"擊退落進落石",{active:living});
-   endCheck(32.2,"擊退沒有落到石間空隙。從王前稍偏缺口側。",w=>!living(w)||w.distance(...gap)<=16);
-   say(32.25,"擊退到缺口後立刻回斜側；補落石要下來了。");
-   begin(32.25,w=>targets(w,bait));
-   hit(33.3,35.7,circle(rock,15),"缺口後補落石",{active:living});
-   begin(35.7,w=>w.unit("lastRock",{x:rock[0],y:rock[1],label:"末顆落石",color:"#e6bc85",radius:9}));
-   const firstEnd=rot([-mirror*84,47]);
-   const firstFans=[[-mirror*86,4],[-mirror*79,38],[-mirror*52,74],[-mirror*14,84],[mirror*32,72]].map(rot);
-   let aim=firstEnd;
+   for(const p of rockGrid)hit(26.1,32.2,circle(p,rockRadius),"擊退落進落石",{active:living});
+   endCheck(32.2,"擊退沒有落到石間空隙。從王的身位圈箭頭稍偏缺口側。",w=>!living(w)||w.distance(...gap)<=16);
+   say(32.25,"落進缺口後沿這側離開。原缺口還會補一顆，隊伍先到斜側引衝拳。");
+   begin(32.25,w=>{rockGrid.forEach((_,i)=>w.remove("rock"+i));targets(w,bait);});
+   hit(33.25,35.7,circle(rock,rockRadius),"缺口後補落石",{active:living});
+   begin(35.7,w=>spawnRock(w,"lastRock",rock,"末顆落石"));
+   let firstLines=pulledFan(bait,27);
    begin(36,w=>{
-    const finite=w.distance(...bait)<34;
-    if(!finite&&living(w))w.note("斜引時靠近隊伍，別先排石牢。");
-    const b=w.units.get("H1");aim=b&&len(B,loc(b))>22?along(B,loc(b),119):firstEnd;
+    const pts=["MT",...gaolRoles].map(r=>r===role&&living(w)?loc(w.player):w.units.has(r)?loc(w.units.get(r)):bait);
+    const center=[pts.reduce((sum,p)=>sum+p[0],0)/pts.length,pts.reduce((sum,p)=>sum+p[1],0)/pts.length];
+    firstLines=pulledFan(center,27);
+    evade(w,firstLines,rot([mirror*56,9]),{seconds:2.95,spots:[[rock,rockRadius]]});
    });
-   say(35.7,"第一波衝拳已出：先躲線，判定後才排桶。復活者可在 3 送出復活邀請。");
-   for(const p of firstFans)hit(36,39.1,lane(B,p,10),"封桶前・第一波衝拳",{active:living});
-   hit(36,39.1,()=>lane(B,aim,11),"封桶前・斜向衝拳",{active:living});
+   say(35.7,"四人先在同一側斜引。衝拳朝隊伍鎖定後再閃，不要提早散去排牢。復活者可按 3 給復活。");
+   for(let i=0;i<3;i++)hit(36,39.1,()=>firstLines[i],"封桶前・第一波衝拳",{active:living});
    begin(39.12,w=>{
-    rockGrid.forEach((_,i)=>w.remove("rock"+i));
     targets(w,r=>r==="MT"?side:barrels[gaolRoles.indexOf(r)]??side,{tight:true});
-    // Range/adjacency feedback maps world geometry without requiring a point-and-click.
     for(const [i,p] of barrels.entries())w.unit("gaolAim"+i,{x:p[0],y:p[1],label:["近","中","遠"][i],radius:2.5,color:"#92c0d5"});
    });
    say(39.15,"第一波已過。D4 近、H1 中、H2 遠；排成王到末顆落石的連線。MT 讓出桶線。");
@@ -208,19 +277,23 @@ export default {
     if(gaolIndex>=0){w.state.encased=true;w.player.locked=true;}
     for(const r of deadRoles)if(!rezAssignments[role]?.includes(r))w.state.reversible[r]=true;
    });
-   const preEnds=[[-mirror*83,-14],[-mirror*81,30],[-mirror*53,68],[0,87],[mirror*56,65]].map(rot);
-   say(43,"石牢封閉。泰坦還沒覺醒，另有一次看得見的衝拳；MT 躲紅線，牢內免疫。");
-   for(const p of preEnds)hit(43.1,46.1,lane(B,p,12),"封桶後・第二次可見衝拳",{active:free});
+   let secondLines=pulledFan(side,27);
+   say(43,"封牢後還有一次看得到的衝拳。MT 離開紅線及中間連爆區；牢內的人不用動。");
+   begin(43.1,w=>{
+    const mt=role==="MT"?loc(w.player):w.units.has("MT")?loc(w.units.get("MT")):side;
+    secondLines=pulledFan(mt,27);
+    evade(w,secondLines,group,{spots:[[rock,rockRadius],...barrels.map(p=>[p,gaolRadius])],seconds:2.85});
+   });
+   for(let i=0;i<3;i++)hit(43.1,46.1,()=>secondLines[i],"封桶後・第二次可見衝拳",{active:free});
    begin(46.25,w=>{
     const list=gaolRoles.map(r=>w.state.positions[r]);
     const u=along(B,rock,1), dot=p=>(p[0]-B[0])*(u[0]-B[0])+(p[1]-B[1])*(u[1]-B[1]);
     const d=list.map(dot);
-    const onAxis=p=>Math.abs((p[0]-B[0])*(u[1]-B[1])-(p[1]-B[1])*(u[0]-B[0]))<=12;
-    const chain=list.every(onAxis)&&len(B,list[0])<=24&&d[0]<d[1]-15&&d[1]<d[2]-15&&len(list[0],list[1])<=39&&len(list[1],list[2])<=39&&len(list[2],rock)<=43;
+    const chain=len(B,list[0])<=mudRadius&&d[0]<d[1]-12&&d[1]<d[2]-12&&len(list[0],list[1])<=gaolRadius&&len(list[1],list[2])<=gaolRadius&&len(list[2],rock)<=rockRadius;
     if(!chain)w.fail("石牢連爆沒接上。D4／H1／H2 由王往末顆石排，別隔太遠。");
    });
    [rock,barrels[2],barrels[1],barrels[0]].forEach((base,i)=>{
-    hit(46.35+i*.58,47.15+i*.58,w=>circle(i===0?rock:w.state.positions[gaolRoles[3-i]]??base,14),"三連石牢・連爆",{active:free});
+    hit(46.35+i*.58,47.15+i*.58,w=>circle(i===0?rock:w.state.positions[gaolRoles[3-i]]??base,i===0?rockRadius:gaolRadius),"三連石牢・連爆",{active:free});
     const blastAt=47.16+i*.58;
     begin(blastAt,w=>{if(i===0)w.remove("lastRock");else w.remove("gaol"+(3-i));});
    });
@@ -235,8 +308,8 @@ export default {
    say(49.1,"三桶爆完，離開泥地。犧牲組現在按 E 起身；泰坦留泥裡疊四層。");
    [50.4,51.5,52.6,53.7].forEach((t,i)=>begin(t,w=>w.note("泰坦沾泥 "+(i+1)+"/4")));
    for(const [i,p] of barrels.entries()){
-    z(49.05,60, w=>circle(w.state.positions[gaolRoles[i]]??p,16),"rgba(140,102,205,.35)","泥");
-    for(let t=52;t<59;t++)hit(t-.05,t,w=>circle(w.state.positions[gaolRoles[i]]??p,15),"泥地持續傷害",{hidden:true,damage:25,active:w=>living(w)&&!w.has("rezProtect")});
+    z(49.05,60, w=>circle(w.state.positions[gaolRoles[i]]??p,mudRadius),"rgba(140,102,205,.35)","泥");
+    for(let t=52;t<59;t++)hit(t-.05,t,w=>circle(w.state.positions[gaolRoles[i]]??p,mudRadius),"泥地持續傷害",{hidden:true,damage:25,active:w=>living(w)&&!w.has("rezProtect")});
    }
    endCheck(55,"有人沒收到復活，或犧牲組還沒按 E 起身。未輪到你時別搶復。",w=>!w.state.downed&&!deadRoles.some(r=>w.state.fallen[r]));
    say(55.1,"隊伍集合，接八連踩並保持泰坦在泥中。");
@@ -248,27 +321,39 @@ export default {
   }
 
   if(chapter!=="gaol"){
-   const dir=(ang)=>rot([Math.sin(ang),Math.cos(ang)]);
-   function double(start,B0,toggle=0){
-    const make=(angle)=>{
-     const d=dir(angle+toggle);
-     return [B0[0]+d[0]*151,B0[1]+d[1]*151];
+   function double(start,B0,after=()=>group){
+    const heading=Math.atan2(-B0[1],-B0[0]);
+    const make=(a)=>(w)=>{
+     const basis=w.state["wake"+start]??heading;
+     return lane(B0,[B0[0]+151*Math.cos(basis+a),B0[1]+151*Math.sin(basis+a)],21);
     };
-    const first=[-1.02,-.51,0,.51,1.02];
-    const second=[-1.275,-.765,-.255,.255,.765,1.275];
+    const first=[-.98,-.49,0,.49,.98].map(make);
+    // Five offset rays. The wider flank round the furthest ray is part of the pattern.
+    const second=[-1.225,-.735,-.245,.245,.735].map(make);
+    begin(start,w=>{
+     // The five visible rays follow a raid-side target at the cast snapshot.
+     const targetRole=["H1","D1","D4"][(seed>>>7)%3];
+     const target=role===targetRole?w.player:w.units.get(targetRole);
+     const v=target?[target.x-B0[0],target.y-B0[1]]:[-B0[0],-B0[1]];
+     w.state["wake"+start]=Math.hypot(...v)>8?Math.atan2(v[1],v[0]):heading;
+     evade(w,first.map(f=>f(w)),after(w),{seconds:2.8,spots:start>100?(w.state.splitSpots??[]):[]});
+    });
     say(start,"覺醒第一波：躲開有預兆的紅線。");
-    first.forEach(a=>hit(start,start+3,lane(B0,make(a),11),"覺醒衝拳・第一波"));
+    first.forEach(shape=>hit(start,start+3,shape,"覺醒衝拳・第一波"));
+    begin(start+3.005,w=>evade(w,second.map(f=>f(w)),after(w),{required:first.map(f=>f(w)),seconds:1.8}));
     say(start+3.005,"第一波已打過。現在踩回它打過的線，第二波沒有預兆。");
-    first.forEach(a=>z(start+3,start+5,lane(B0,make(a),4),"rgba(117,183,218,.32)","剛結算"));
-    second.forEach(a=>hit(start+3,start+5,lane(B0,make(a),14),"覺醒衝拳・無預兆第二波",{hidden:true}));
+    first.forEach(shape=>z(start+3,start+5,shape,"rgba(117,183,218,.27)","剛結算"));
+    second.forEach(shape=>hit(start+3,start+5,shape,"覺醒衝拳・無預兆第二波",{hidden:true}));
    }
    say(61,"覺醒後重量：仍然會照腳下落點。");
-   weight(62,64.4,group,false);
-   begin(62.2,w=>targets(w,rot([-mirror*37,17])));
+   weight(62,63.55,group,false);
+   weight(64.15,65.65,group,false);
+   begin(61,w=>targets(w,group,{follow:true}));
    double(66,B);
    const B2=rot([64,0]);
    say(73,"泰坦再轉身起跳、跳往側邊。跑到相反方向，別追王。");
    bossAt(73,B2);
+   begin(73,w=>targets(w,rot([-56,16])));
    hit(73,77,circle(B2,94),"第二次跳躍・離跳點太近");
    begin(77,w=>{w.setArenaRadius(81);targets(w,rot([-43,16]));});
    const healer=(seed>>>5)&1?"H2":"H1";
@@ -287,26 +372,51 @@ export default {
     }
    });
    endCheck(87,"單補牢沒打破。DPS 靠近石牢按 1 集火。",w=>!w.state.singleGaol);
-   say(87.1,"山崩輪替：MT → ST → MT。正面除了持仇坦別站。");
-   bossAt(87.15,B);
+   double(84.5,B2,()=>rot([-43,16]));
+   for(let j=0;j<6;j++)begin(89.6+j*.42,w=>{w.hurt(6,"六連踩");if(w.distance(...rot([-43,16]))<58)w.heal(7);});
+   say(89.7,"山崩輪替：MT → ST → MT。正面除了持仇坦別站。");
+   bossAt(89.75,B);
    const cleave={kind:"cone",x:B[0],y:B[1],angle:yaw-Math.PI/2,spread:1.5,r:32};
    for(const [j,r] of ["MT","ST","MT"].entries()){
-    const t=88.5+j*2.2;
+    const t=89.9+j*1.7;
     hit(t,t+1.6,cleave,"山崩順劈",{damage:0,onHit:w=>guardDamage(w,68,"山崩順劈")});
     begin(t+1.6,w=>{
      if(r===role){guardDamage(w,49,"你的山崩");if(w.player.hp>0)w.heal(42);}
      else if(w.player.hp>0)w.heal(12);
     });
    }
-   say(95,"四顆落石封中央。三輪重量不要抄中場，沿外圍跑。");
-   for(const p of [[-16,-16],[16,-16],[-16,16],[16,16]].map(rot)){
-    z(95,102.6,circle(p,13),"rgba(194,125,86,.52)","落石");
-    for(let t=96;t<103;t+=.7)hit(t-.1,t,circle(p,13),"中央落石",{hidden:true,damage:100});
+   const rockPattern=[[-22,-22],[22,-22],[22,22],[-22,22]].map(rot);
+   const perimeter=(r,i)=>{
+    const k=r==="MT"?-1:1;
+    const a=-.86+k*i*.66;
+    return rot([75*Math.sin(a),-75*Math.cos(a)]);
+   };
+   begin(92.65,w=>targets(w,r=>perimeter(r,0)));
+   say(94.7,"中央落四顆石頭。全隊先在外圈疊第一輪重量，鎖定後 MT 逆時針、大隊順時針。");
+   rockPattern.forEach((p,i)=>{
+    const appear=95.05+i*1.15, blast=98.65+i*.8;
+    begin(appear,w=>spawnRock(w,"lateRock"+i,p));
+    hit(appear,blast,circle(p,40),"中央落石爆炸");
+    begin(blast+.01,w=>w.remove("lateRock"+i));
+   });
+   function splitWeight(start,end,i){
+    let mt,raid=[];
+    begin(start,w=>{
+     const tank=playerOrBot(w,"MT");
+     const group=weightTargets(roles.filter(r=>r!=="MT"),start,3);
+     mt=tank?loc(tank):perimeter("MT",i);
+     raid=group.map(r=>{const target=playerOrBot(w,r);return target?loc(target):perimeter("H1",i);});
+     w.state.splitSpots=[mt,...raid].map(origin=>[origin,23]);
+     targets(w,r=>perimeter(r,i+1));
+     if(i===0)w.cue("第一輪重量已鎖：現在分開。MT 逆時針，大隊順時針，不從中間抄近路。");
+    });
+    hit(start,end,()=>circle(mt??perimeter("MT",i),23),"大地之重・主坦誘導");
+    for(let j=0;j<3;j++)hit(start,end,()=>raid[j]?circle(raid[j],23):null,"大地之重・大隊誘導");
    }
-   weight(96,98,rot([-55,13]),false);
-   weight(98,100,rot([-47,43]),false);
-   weight(100,102,rot([-23,58]),false);
-   double(102.5,B);
+   splitWeight(96,98,0);
+   splitWeight(98.1,100.1,1);
+   splitWeight(100.2,103.5,2);
+   double(101.1,B,()=>r=>perimeter(r,3));
    begin(108,w=>{
     w.remove("titan");
     if(role==="D1")w.unit("titanLight",{x:B[0],y:B[1],label:"泰坦碎片",color:"#ffe786",radius:6});

@@ -38,48 +38,41 @@ const rot=(p,seed)=>{
  return [p[0]*c-p[1]*s,p[0]*s+p[1]*c];
 };
 function gaol(r,seed,provided){
- const shift=(v)=>v+(provided?24:-2);
- const t=provided??T(r,"gaol",seed),m=seed&1?-1:1, p=(x,y)=>rot([x,y],seed);
+ const offset=provided?0:26, t=provided??T(r,"gaol",seed), m=seed&1?-1:1, p=(x,y)=>rot([x,y],seed), when=v=>v-offset;
  const dead=["ST","D1","D2","D3"].includes(r);
+ const rock=p(m*19,55), barrels=[p(0,-38),p(0,-2),p(m*17,31)];
  if(!dead){
-  go(t,shift(7.9),p(m*5,-37));current(t);
-  till(t,shift(8.3));current(t);
-  assert.ok(Math.hypot(t.snapshot().player.x-p(m*26,55)[0],t.snapshot().player.y-p(m*26,55)[1])<5);
-  go(t,shift(11.8),p(-m*22,-15));current(t);
-  till(t,shift(12.1));
-  t.action("utility");
-  // Land on another valid open region, then place the patient's actual prison.
-  const q=best(t,p(-m*7,-25),3,p=>Math.hypot(p[0]-rot([0,-62],seed)[0],p[1]-rot([0,-62],seed)[1])>16);
-  go(t,shift(15.12),q);current(t);
-  const frac={D4:.13,H1:.40,H2:.68}[r];
-  const a=frac?p(m*27*frac,-62+119*frac):p(-m*42,-3);
-  go(t,shift(18.61),a);current(t);
+  go(t,when(31.7),p(m*3.9,-38));current(t);
+  till(t,when(32.24)); current(t);
+  assert.ok(Math.hypot(t.snapshot().player.x-rock[0],t.snapshot().player.y-rock[1])<8);
+  go(t,when(35.92),p(m*41,26));current(t);
+  till(t,when(36.06));t.action("utility");
+  const q=best(t,p(m*49,1),2.97);
+  go(t,when(39.12),q);current(t);
+  const i=["D4","H1","H2"].indexOf(r);
+  go(t,when(42.61),i>=0?barrels[i]:p(m*62,4));current(t);
   if(r==="MT"){
-   till(t,shift(19.12));
-   const blast=p(-m*40,50);
-   const b=best(t,blast,2.95,q=>[.13,.40,.68,1].every(f=>{const c=p(m*27*f,-62+119*f);return Math.hypot(q[0]-c[0],q[1]-c[1])>15}));
-   go(t,shift(22.12),b);
-   current(t);
-  } else{
+   till(t,when(43.12));
+   const b=best(t,p(m*58,33),2.87,q=>[...barrels,rock].every((c,i)=>Math.hypot(q[0]-c[0],q[1]-c[1])>(i===3?28:38)+1));
+   go(t,when(46.12),b);current(t);
+  }else{
    assert.equal(t.snapshot().player.locked,true);
-   till(t,shift(24.85));
-   current(t);
+   till(t,when(48.85));current(t);
   }
  }else{
-  t.action("interact");
-  assert.ok(t.snapshot().player.locked);
+  t.action("interact");assert.ok(t.snapshot().player.locked);
  }
- till(t,shift(25.11));current(t);
+ till(t,when(49.11));current(t);
  if(dead)t.action("interact");
  assert.equal(t.snapshot().player.locked,false);
- go(t,shift(30.99),p(-m*43,38));current(t);
+ go(t,when(54.99),p(m*53,29));current(t);
  if(!provided){till(t,35.01);current(t,"cleared");}
 }
 for(const role of all)for(const seed of [0,1,8,9,16,17,24,25])gaol(role,seed);
-const lost=T("MT");go(lost,5.8,[-6,-37]);till(lost,6.3);current(lost,"failed");assert.match(lost.snapshot().resolution,/落石|空隙/);
+const lost=T("MT");go(lost,5.78,[-3.9,-38]);till(lost,6.31);current(lost,"failed");assert.match(lost.snapshot().resolution,/落石|空隙/);
 const wait=T("ST");till(wait,29.01);current(wait,"failed");assert.match(wait.snapshot().resolution,/起身/);
 const awaken=T("H1","woken");till(awaken,3.41);current(awaken,"failed");assert.match(awaken.snapshot().resolution,/大地之重/);
-console.log("Titan real fixed-step engine: 64 gaol clear runs (8 roles × four orientations × 2 gaps); wrong gap, no rez and stationary Weight failed.");
+console.log("PASS opening two-row rocks and gaol chain in 64 role × rotated/mirrored paths, plus wrong gap and early movement negatives");
 function aimsDouble(t,start,p){
  till(t,start+.02);
  const s=current(t), drawn=s.activeDangers.filter(d=>d.label==="覺醒衝拳・第一波");
@@ -100,30 +93,57 @@ function aimsDouble(t,start,p){
  assert.ok(dest&&distance<48);
  go(t,start+5.05,dest);current(t);
 }
-function awakeTest(r,seed,provided){
+function late(r,seed,provided){
  const t=provided??T(r,"woken",seed),m=seed&1?-1:1,p=(x,y)=>rot([x*m,y],seed);
- const base=provided?61:0;
- const at=(x)=>base+x;
- till(t,at(1.04));go(t,at(3.5),p(-44,15));current(t);
- aimsDouble(t,at(5),p(-28,39));
- till(t,at(12.05));go(t,at(16.05),rot([-43,16],seed));current(t);
+ const at=x=>x+(provided?61:0);
+ till(t,at(1.04));go(t,at(2.57),best(t,p(44,8),1.47));current(t);
+ till(t,at(3.18));go(t,at(4.67),best(t,p(33,25),1.43));current(t);
+ aimsDouble(t,at(5),p(41,16));
+ till(t,at(12.04));go(t,at(16.06),rot([-43,16],seed));current(t);
  till(t,at(21.05));current(t);
- if(r.startsWith("D")){
-  t.action("hit");till(t,at(21.76));t.action("hit");
+ if(r.startsWith("D")){t.action("hit");till(t,at(21.76));t.action("hit");}
+ else till(t,at(24.55));
+ till(t,at(24.56));
+ const a=t.snapshot().activeDangers;
+ assert.equal(a.length,5);
+ const aim=best(t,rot([-43,16],seed),1.9);
+ go(t,at(26.54),aim);current(t);
+ const s=t.snapshot(),here=[s.player.x,s.player.y];
+ let dest,cost=1e6;
+ for(const {shape:h} of a)for(let i=30;i<120;i++){
+  const q=mix2([h.x1,h.y1],[h.x2,h.y2],i/151), d=Math.hypot(q[0]-here[0],q[1]-here[1]);
+  if(d<cost&&Math.hypot(...q)<70){dest=q;cost=d}
  }
- till(t,at(26.1));current(t);
- go(t,at(33.92),rot([-60,5],seed));
- for(const [n,coord] of [[35.1,[-62,25]],[37.1,[-44,47]],[39.1,[-19,62]]]){
-  till(t,at(n));go(t,at(n+1.94),rot(coord,seed));current(t);
+ go(t,at(28.53),dest);current(t);
+ const per=i=>{
+  const k=r==="MT"?-1:1, a=-.86+k*i*.66;
+  return rot([75*Math.sin(a),-75*Math.cos(a)],seed);
+ };
+ go(t,at(34.95),per(0));till(t,at(35.02));
+ const firstSplit=t.snapshot().activeDangers.filter(x=>x.label.includes("誘導"));
+ assert.equal(firstSplit.length,4);
+ assert.ok(firstSplit.every(d=>Math.hypot(d.shape.x-per(0)[0],d.shape.y-per(0)[1])<18),"first Weight stacks before peel");
+ go(t,at(37.02),per(1));current(t);
+ till(t,at(37.12));go(t,at(39.13),per(2));current(t);
+ go(t,at(40.93),per(3));current(t);
+ const live=t.snapshot().activeDangers;
+ assert.equal(live.filter(x=>x.label.includes("主坦誘導")).length,1);
+ assert.equal(live.filter(x=>x.label.includes("大隊誘導")).length,3);
+ assert.ok(live.some(x=>x.label==="覺醒衝拳・第一波"));
+ const tak=best(t,per(3),2.8);go(t,at(43.13),tak);current(t);
+ const sa=t.snapshot(), pos=[sa.player.x,sa.player.y];
+ let target,dst=Infinity;
+ for(const {shape:h} of live.filter(x=>x.label.includes("第一波")))for(let i=36;i<130;i++){
+  const q=mix2([h.x1,h.y1],[h.x2,h.y2],i/151),d=Math.hypot(q[0]-pos[0],q[1]-pos[1]);
+  if(d<dst&&Math.hypot(...q)<77){target=q;dst=d}
  }
- aimsDouble(t,at(41.5),p(-29,39));
- if(r==="D1"){
-  till(t,at(47.02));go(t,at(51.2),rot([0,-62],seed));t.action("interact");
- }
+ if(dst<55)go(t,at(45.14),target);else till(t,at(45.14));current(t);
+ if(r==="D1"){till(t,at(47.05));go(t,at(51.7),rot([0,-62],seed));}
  till(t,at(52.02));current(t,"cleared");
 }
-for(const r of all)for(const seed of [0,1,8,9,32,40])awakeTest(r,seed);
-console.log("Titan actual engine: 48 complete awakened runs including mirrored second invisible Landslide and D1 pickup.");
+const mix2=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+for(const r of ["MT","H1","D1","D3"])for(const seed of [0,1,8,9,32,40])late(r,seed);
+console.log("24 late role and orientation scenarios passed using actual movement.");
 
 function full(r,seed){
  const t=T(r,"all",seed),p=(x,y)=>rot([x,y],seed), m=seed&1?-1:1;
@@ -133,12 +153,60 @@ function full(r,seed){
  else go(t,8,p(0,21));
  if(r==="MT"){till(t,10.65);t.action("guard");}
  till(t,13.7);current(t);
- go(t,15.66,p(0,23));go(t,17.65,p(-22,28));current(t);
+ go(t,15.66,p(0,23));go(t,17.65,best(t,p(-29,47),1.88));current(t);
  till(t,19.55);
- if(!["ST","D1","D2","D3"].includes(r))go(t,22.04,p(-21,50));else till(t,22.04);
+ if(!["ST","D1","D2","D3"].includes(r))go(t,22.04,best(t,p(-24,52),2.37));
+ else {
+  const w=t.snapshot(), spots=w.activeDangers.filter(d=>d.label==="第二輪大地之重").map(d=>d.shape).sort((a,b)=>Math.hypot(a.x-w.player.x,a.y-w.player.y)-Math.hypot(b.x-w.player.x,b.y-w.player.y));
+  assert.equal(spots.length,4);go(t,22.04,[spots[0].x,spots[0].y]);
+ }
  current(t);
  if(!["ST","D1","D2","D3"].includes(r))go(t,26.01,p(0,49));else till(t,26.01);
- current(t);gaol(r,seed,t);awakeTest(r,seed,t);
+ current(t);gaol(r,seed,t);late(r,seed,t);
 }
 for(const r of all)for(const seed of [0,1,8,9])full(r,seed);
 console.log("Titan actual engine: 32 full sequences, no pauses or menu decisions.");
+const bot=(trial,r)=>trial.snapshot().units.find(u=>u.id===r);
+const between=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+for(const seed of [0,1,8,9,16,17,24,25]){
+ const t=T("MT","gaol",seed),m=seed&1?-1:1,p=(x,y)=>rot([x,y],seed);
+ till(t,.3);
+ const field=t.snapshot().activeDangers.filter(d=>d.label==="擊退落進落石");
+ assert.equal(field.length,5);
+ assert.equal(field.filter(d=>Math.hypot(d.shape.x-p(19,24)[0],d.shape.y-p(19,24)[1])<.01||Math.hypot(d.shape.x-p(-19,24)[0],d.shape.y-p(-19,24)[1])<.01).length,2);
+ assert.ok(field.every(d=>d.shape.r===28));
+ assert.ok(field.every(d=>!contains(d.shape,point(p(m*19,55)))));
+ // Outer explosions overlap adjacent inner ones, but the interior of the missing slot is clear.
+ assert.ok(field.some(d=>contains(d.shape,point(p(-m*19,39)))));
+ go(t,5.72,p(m*3.9,-38));
+ const before=bot(t,"D4");till(t,5.94);
+ const mid=bot(t,"D4");till(t,6.20);
+ const landed=bot(t,"D4");
+ assert.ok(between(before,mid)>20&&between(mid,landed)>20,"animated knockback");
+ assert.ok(Math.hypot(landed.x-p(m*19,55)[0],landed.y-p(m*19,55)[1])<8);
+ till(t,6.26);go(t,9.9,p(m*41,26));till(t,10.05);
+ const fans=t.snapshot().activeDangers.filter(d=>d.label==="封桶前・第一波衝拳");
+ assert.equal(fans.length,3);
+ assert.ok(fans.every(d=>d.shape.width===27));
+ const safe=best(t,p(m*49,1),3);
+ go(t,13.12,safe);current(t);
+ const after=bot(t,"D4");
+ assert.ok(!fans.some(d=>contains(d.shape,after)),"AI did not dodge the same visible lines");
+ go(t,16.61,p(m*62,4));current(t);
+ const jailed=bot(t,"D4");
+ till(t,17.13);
+ assert.equal(t.snapshot().activeDangers.filter(d=>d.label==="封桶後・第二次可見衝拳").length,3);
+ go(t,20.12,best(t,p(m*58,33),2.86));current(t);
+ assert.equal(between(jailed,bot(t,"D4")),0,"does not move while encased");
+}
+console.log("Five overlapping rock bursts + mirrored physical gap; NPCs animate, dodge and remain locked in gaol.");
+{
+ function firstFanFor(mtSpot){
+  const t=T("MT");
+  go(t,5.72,[3.9,-38]);till(t,6.26);
+  go(t,9.93,mtSpot);till(t,10.04);current(t);
+  return t.snapshot().activeDangers.filter(d=>d.label==="封桶前・第一波衝拳")[1].shape;
+ }
+ const withGroup=firstFanFor([41,26]), sittingFurtherForward=firstFanFor([56,16]);
+ assert.ok(Math.hypot(withGroup.x2-sittingFurtherForward.x2,withGroup.y2-sittingFurtherForward.y2)>3,"MT's position contributes to the four-player bait");
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 438" role="img" aria-labelledby="title info">
+ <title id="title">泰坦後段四落石：大隊走順時針，主坦逆時針</title>
+ <desc id="info">四顆落石在中央排成近方形，爆炸範圍重疊。全隊起初在外緣同放腳底地板；圖例從南側開始，大隊順時針繞向西，主坦逆時針往東，讓後面的衝拳離開大隊路線。</desc>
+ <defs>
+  <marker id="gHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#a3ffd2"/></marker>
+  <marker id="bHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5Z" fill="#a9c7ff"/></marker>
+  <g id="stone"><circle r="48" fill="#ee9059" fill-opacity=".32" stroke="#ffb879" stroke-width="1.2"/><path d="M-11 1l5-11 11-3 9 12-2 10-17 4-7-6Z" fill="#6b392e" stroke="#ffc493" stroke-width="1.4"/></g>
+ </defs>
+ <rect x="2" y="2" width="696" height="434" rx="22" fill="#152231" stroke="#506275" stroke-width="2"/>
+ <g font-family="system-ui,sans-serif" fill="#f4f7fa">
+  <text x="28" y="48" font-weight="750" font-size="26">後段四落石｜大隊與主坦分向繞行</text>
+  <text x="29" y="74" font-size="15" fill="#b9cede">南側起跑示意，實戰看泰坦與隊伍所在的位置，不是固定南標。</text>
+  <circle cx="222" cy="246" r="137" fill="#21364b" stroke="#bccad7" stroke-width="2"/>
+  <circle cx="222" cy="246" r="110" fill="none" stroke="#687e91" stroke-width="1" stroke-dasharray="3 4"/>
+  <use href="#stone" x="196" y="219"/><use href="#stone" x="248" y="219"/>
+  <use href="#stone" x="196" y="272"/><use href="#stone" x="248" y="272"/>
+  <path d="M214 361C154 360 108 323 105 247" fill="none" stroke="#102a32" stroke-width="8"/>
+  <path d="M214 361C154 360 108 323 105 247" fill="none" stroke="#a3ffd2" stroke-width="4" marker-end="url(#gHead)"/>
+  <path d="M231 361C293 359 335 319 340 253" fill="none" stroke="#102a32" stroke-width="8"/>
+  <path d="M231 361C293 359 335 319 340 253" fill="none" stroke="#a9c7ff" stroke-width="4" marker-end="url(#bHead)"/>
+  <circle cx="222" cy="361" r="9" fill="#e5bd79" stroke="#fff3cd" stroke-width="1.5"/>
+  <text x="222" y="402" font-size="14" text-anchor="middle" fill="#e5cd9e">外緣一起起跑</text>
+  <g transform="translate(402 127)">
+   <text y="0" font-size="21" font-weight="750">看到中央四顆落石</text>
+   <text y="28" font-size="15" fill="#ffe0bd">爆炸圈重疊，不能穿過中央。</text>
+   <text y="80" font-size="20" font-weight="750" fill="#a3ffd2">大隊：順時針</text>
+   <text y="109" font-size="15" fill="#d1ffdf">沿外緣一起帶三輪腳底地板。</text>
+   <text y="160" font-size="20" font-weight="750" fill="#a9c7ff">主坦：逆時針</text>
+   <text y="189" font-size="15" fill="#c6d9ff">MT 與大隊分開，引走衝拳。</text>
+   <text y="234" font-size="15" fill="#c4d9e9">見到衝拳預兆再依兩拍規則處理。</text>
+  </g>
+  <text x="28" y="420" font-size="12" fill="#aac2d5">相對走位與範圍示意，非遊戲判定尺寸。</text>
+ </g>
+</svg>

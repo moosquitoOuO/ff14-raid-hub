@@ -218,7 +218,7 @@ export const raids: RaidDefinition[] = [
           title: "泰坦（三連石牢自殺式）圖文攻略",
           markdown: uwuGuide3,
           imageBase: assetUrl("guides/uwu/p3-titan"),
-          diagramCount: 3,
+          diagramCount: 4,
         },
         simulator: {
           title: "泰坦（三連石牢自殺式）｜即時走位模擬器",
