@@ -236,6 +236,74 @@ try {
   );
   if (!credits.includes("霜璃娜")) fail("home is missing editor 霜璃娜");
 
+  // Exercise actual phase links in both raids, both modes and narrow viewports.
+  const navigationPage = await newSmokePage();
+  const navTo = async (route) => {
+    await navigationPage.goto(`${BASE}/#${route}`, { waitUntil: "domcontentloaded" });
+    await navigationPage.waitForSelector(".site-header");
+  };
+  const assertHeader = async (expectedRaid) => {
+    const links = await navigationPage.$$eval(".header-nav a", (anchors) =>
+      anchors.map((anchor) => anchor.getAttribute("href")));
+    const expected = expectedRaid ? ["#/", `#/raid/${expectedRaid}`] : ["#/"];
+    if (links.join("|") !== expected.join("|")) fail("wrong header raid links: " + links.join(", "));
+  };
+  const anchorTarget = (selector) => navigationPage.$eval(selector, (anchor) => anchor.getAttribute("href"));
+  const assertLink = async (selector, expected) => {
+    await navigationPage.waitForSelector(selector);
+    if (await anchorTarget(selector) !== expected) fail("wrong adjacent phase: " + selector);
+  };
+  const waitForRoute = (route) => navigationPage.waitForFunction(
+    (value) => location.hash === "#" + value, { timeout: 9000 }, route);
+  await navigationPage.setViewport({ width: 1440, height: 960 });
+  await navTo("/");
+  await assertHeader(null);
+  await navTo("/raid/uwu/p2/guide");
+  await assertHeader("uwu");
+  await assertLink('.phase-navigation--top a[rel="prev"]', "#/raid/uwu/p1/guide");
+  await assertLink('.phase-navigation--bottom a[rel="next"]', "#/raid/uwu/p3/guide");
+  await navigationPage.focus('.phase-navigation--bottom a[rel="next"]');
+  await navigationPage.keyboard.press("Enter");
+  await waitForRoute("/raid/uwu/p3/guide");
+  await navigationPage.waitForFunction(() =>
+    window.scrollY < 5 && document.activeElement === document.querySelector(".phase-hero h1"));
+  await navigationPage.keyboard.press("Tab");
+  if (await navigationPage.evaluate(() => window.scrollY > window.innerHeight)) {
+    fail("keyboard focus jumped to the next guide's footer");
+  }
+  await navTo("/raid/tea/p15/guide");
+  await assertHeader("tea");
+  await assertLink('.phase-navigation--top a[rel="prev"]', "#/raid/tea/p1/guide");
+  await assertLink('.phase-navigation--top a[rel="next"]', "#/raid/tea/p2/guide");
+  await navTo("/raid/tea/p4/guide");
+  await navigationPage.waitForSelector(".phase-navigation--top");
+  if (await navigationPage.$('.phase-navigation--top a[rel="next"]')) fail("last phase must not leave its raid");
+  await navTo("/raid/uwu/p1/sim");
+  await waitForRoute("/raid/uwu/p1/guide");
+  await navigationPage.waitForSelector(".guide-body");
+  if (await navigationPage.$('.phase-navigation--top a[rel="prev"]')) fail("first phase must not wrap");
+  for (const width of [320, 390]) {
+    await navigationPage.setViewport({ width, height: 720, isMobile: true, hasTouch: true });
+    await navTo("/raid/uwu/p2/sim");
+    await assertHeader("uwu");
+    await assertLink('.phase-navigation--simulator a[rel="prev"]', "#/raid/uwu/p1/guide");
+    await assertLink('.phase-navigation--simulator a[rel="next"]', "#/raid/uwu/p3/sim");
+    const fallback = await navigationPage.$eval('.phase-navigation--simulator a[rel="prev"]',
+      (anchor) => anchor.innerText.includes("僅有攻略"));
+    if (!fallback) fail("simulator to guide fallback is not labelled");
+    const metrics = await navigationPage.$eval(".sim-frame", (frame) => ({
+      pageFits: document.documentElement.scrollWidth <= window.innerWidth + 1,
+      arena: frame.getBoundingClientRect().height,
+    }));
+    if (!metrics.pageFits || metrics.arena < 420) fail("mobile navigation crowds or overflows simulator: " + JSON.stringify({ width, ...metrics }));
+    await navigationPage.click('.phase-navigation--simulator a[rel="next"]');
+    await waitForRoute("/raid/uwu/p3/sim");
+    await navigationPage.select(".sim-toolbar select", "p1");
+    await waitForRoute("/raid/uwu/p1/guide");
+    await navigationPage.waitForSelector(".guide-body");
+  }
+  await navigationPage.close();
+
   const assertFeedback = async (targetPage, phaseLabel, initialKind) => {
     await targetPage.waitForSelector(".feedback-form");
     const notice = await targetPage.$eval(".feedback-notice", (el) => el.textContent || "");

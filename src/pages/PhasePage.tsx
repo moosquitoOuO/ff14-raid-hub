@@ -1,6 +1,8 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { useLayoutEffect, useRef } from "react";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { phaseFeedbackPath } from "./FeedbackPage";
 import { GuideReader } from "../components/GuideReader";
+import { PhaseNavigation } from "../components/PhaseNavigation";
 import { SimulatorHost } from "../components/SimulatorHost";
 import { getPhase, getRaid } from "../data/raids";
 import type { ThemeKind } from "../hooks/useTheme";
@@ -11,6 +13,14 @@ type PhasePageProps = {
 
 export function PhasePage({ theme }: PhasePageProps) {
   const { raidId = "", phaseId = "", view } = useParams();
+  const location = useLocation();
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const focusPhaseHeading = location.state?.focusPhaseHeading === true;
+
+  useLayoutEffect(() => {
+    if (focusPhaseHeading) titleRef.current?.focus({ preventScroll: true });
+  }, [location.key, focusPhaseHeading]);
+
   const raid = getRaid(raidId);
   const phase = raid ? getPhase(raidId, phaseId) : undefined;
 
@@ -29,7 +39,11 @@ export function PhasePage({ theme }: PhasePageProps) {
     return <Navigate to={`/raid/${raid.id}/${phase.id}/sim`} replace />;
   }
 
-  if (currentView === "sim") {
+  if (view === "sim" && !phase.simulator && phase.guide) {
+    return <Navigate to={`/raid/${raid.id}/${phase.id}/guide`} replace />;
+  }
+
+  if (currentView === "sim" && phase.simulator) {
     return <SimulatorHost raid={raid} phase={phase} theme={theme} />;
   }
 
@@ -58,12 +72,12 @@ export function PhasePage({ theme }: PhasePageProps) {
           <span className="eyebrow">
             {raid.shortName} · {phase.code}
           </span>
-          <h1>{phase.name}</h1>
+          <h1 ref={titleRef} tabIndex={-1}>{phase.name}</h1>
         </div>
         <div className="card-actions">
           <Link className="ghost-btn" to={phaseFeedbackPath(raid.id, phase.id, "guide")}>回報問題</Link>
           <div className="tab-row">
-            <Link className="active" to={`/raid/${raid.id}/${phase.id}/guide`}>
+            <Link className="active" aria-current="page" to={`/raid/${raid.id}/${phase.id}/guide`}>
               攻略
             </Link>
             {phase.simulator ? (
@@ -72,11 +86,13 @@ export function PhasePage({ theme }: PhasePageProps) {
           </div>
         </div>
       </section>
+      <PhaseNavigation raid={raid} phase={phase} view="guide" position="top" />
       <GuideReader
         key={`${raid.id}/${phase.id}`}
         markdown={phase.guide.markdown}
         imageBase={phase.guide.imageBase}
       />
+      <PhaseNavigation raid={raid} phase={phase} view="guide" position="bottom" />
     </main>
   );
 }

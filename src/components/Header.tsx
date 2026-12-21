@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink, useMatch } from "react-router-dom";
+import { getRaid } from "../data/raids";
 import { siteConfig, siteFullTitle } from "../data/siteConfig";
 import type { ThemeKind } from "../hooks/useTheme";
 import { assetUrl } from "../lib/assetUrl";
@@ -9,6 +10,9 @@ type HeaderProps = {
 };
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
+  const match = useMatch("/raid/:raidId/*");
+  const currentRaid = match?.params.raidId ? getRaid(match.params.raidId) : undefined;
+
   return (
     <header className="site-header">
       <Link className="brand-lockup" to="/" aria-label={siteFullTitle}>
@@ -18,12 +22,15 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
         </span>
       </Link>
       <div className="header-actions">
-        <Link className="nav-link" to="/">
-          副本總覽
-        </Link>
-        <Link className="nav-link" to="/raid/tea">
-          絕亞歷山大
-        </Link>
+        <nav className="header-nav" aria-label="副本導覽">
+          <NavLink className="nav-link" to="/" end>副本總覽</NavLink>
+          {currentRaid && (
+            <NavLink className="nav-link raid-nav-current" to={`/raid/${currentRaid.id}`} end aria-label={currentRaid.name}>
+              <span className="raid-nav-full">{currentRaid.name}</span>
+              <span className="raid-nav-short" aria-hidden="true">{currentRaid.shortName}</span>
+            </NavLink>
+          )}
+        </nav>
         <button type="button" className="theme-toggle" onClick={onToggleTheme}>
           {theme === "dark" ? "淺色主題" : "深色主題"}
         </button>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { phaseFeedbackPath } from "../pages/FeedbackPage";
 import { livePhases, type PhaseDefinition, type RaidDefinition } from "../data/raids";
+import { PhaseNavigation, phaseDestination } from "./PhaseNavigation";
 import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 
 type SimulatorHostProps = {
@@ -59,7 +60,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   const shellRef = useRef<HTMLDivElement>(null);
   const [focused, setFocused] = useState(false);
   const navigate = useNavigate();
-  const liveSimPhases = livePhases(raid).filter((item) => item.simulator);
+  const phases = livePhases(raid).filter((item) => item.simulator || item.guide);
   const simulatorSrc = phase.simulator?.src ?? "";
   const themeForSrcRef = useRef(theme);
   themeForSrcRef.current = theme;
@@ -167,7 +168,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
     <div className="sim-shell" ref={shellRef}>
       <div className="sim-toolbar">
         <div className="sim-toolbar-group">
-          <Link className="ghost-btn" to={`/raid/${raid.id}`}>
+          <Link className="ghost-btn sim-desktop-back" to={`/raid/${raid.id}`}>
             返回階段總覽
           </Link>
           <strong className="sim-phase-title">
@@ -178,12 +179,13 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
             <select
               value={phase.id}
               onChange={(event) => {
-                navigate(`/raid/${raid.id}/${event.target.value}/sim`);
+                const selected = phases.find((item) => item.id === event.target.value);
+                if (selected) navigate(phaseDestination(raid, selected, "sim").path);
               }}
             >
-              {liveSimPhases.map((item) => (
+              {phases.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.code} {item.name}
+                  {item.code} {item.name}{item.simulator ? "" : "（僅攻略）"}
                 </option>
               ))}
             </select>
@@ -193,22 +195,24 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
           {phase.guide ? (
             <div className="tab-row">
               <Link to={`/raid/${raid.id}/${phase.id}/guide`}>攻略</Link>
-              <Link className="active" to={`/raid/${raid.id}/${phase.id}/sim`}>
+              <Link className="active" aria-current="page" to={`/raid/${raid.id}/${phase.id}/sim`}>
                 模擬器
               </Link>
             </div>
           ) : null}
-          <a className="ghost-btn" href={iframeSrc} target="_blank" rel="noreferrer">
-            新分頁開啟
+          <a className="ghost-btn" href={iframeSrc} target="_blank" rel="noreferrer" aria-label="在新分頁開啟模擬器">
+            新分頁
           </a>
-          <Link className="ghost-btn" to={phaseFeedbackPath(raid.id, phase.id, "sim")} target="_blank" rel="noopener noreferrer">
-            回報問題（新分頁）
+          <Link className="ghost-btn" to={phaseFeedbackPath(raid.id, phase.id, "sim")} target="_blank"
+            rel="noopener noreferrer" aria-label="回報問題（新分頁）">
+            回報問題
           </Link>
           <button type="button" className="ghost-btn" onClick={toggleFullscreen}>
             全螢幕
           </button>
         </div>
       </div>
+      <PhaseNavigation raid={raid} phase={phase} view="sim" position="simulator" />
       <div className="sim-frame-wrap" onMouseDown={focusSimulator}>
         <iframe
           ref={iframeRef}
