@@ -83,4 +83,4 @@
 - [二運實測與示意](https://asellog.com/uwu-annihilation/)（[事件時間軸](https://github.com/OverlayPlugin/cactbot/blob/main/ui/raidboss/data/04-sb/ultimate/ultima_weapon_ultimate.txt)）（[MT 第三球移動案例](https://2aka-ff14.hatenablog.com/entry/2024/05/11/224521)）／[三運和終盤實測](https://asellog.com/uwu-suppression/)：後者的兩位坦克 LB 分工與本頁相反，不照搬。[繁中玩家實戰心得（綠／紫球）](https://forum.gamer.com.tw/G2.php?bsn=17608&gothis=74613&page=1&snA=20444)。
 - [Clees 首通隊機制說明](https://clees.me/guides/uwu/)：用來交叉核對機制，不採其綠球 3311。
 
-圖與單人練習只示意相對方位、點名、任務和先後，不是實戰碰撞、座標、時點或減傷模擬。遇到不同場標或分工，先對巨集再進場。
+單人模擬器會依時間、位置和技能狀態演算，練習相對方位、點名、任務和先後。碰撞、座標、時點及減傷使用練習尺度，不是伺服器的精確數值。遇到不同場標或分工，先對巨集再進場。

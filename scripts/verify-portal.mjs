@@ -64,18 +64,13 @@ async function smokeSimulator(spec, frame) {
     return "role-and-challenge-start";
   }
   if (spec.name.startsWith("uwu/")) {
-    const start = await frame.waitForSelector("#start", opts);
-    const before = await start.evaluate((el) => el.textContent.trim());
-    await start.click();
-    if (spec.name === "uwu/p2/sim") {
-      await frame.waitForFunction(() => /1 \/ [1-9]/.test(document.querySelector("#progress")?.textContent), stateOpts);
-      return "practice-start";
-    }
-    await frame.waitForFunction((label) => {
-      const start = document.querySelector("#start");
-      return !start || !start.getClientRects().length || start.textContent.trim() !== label;
-    }, stateOpts, before);
-    return "practice-start";
+    await frame.waitForSelector("#start", opts);
+    await frame.click("#start");
+    await frame.waitForFunction(() => {
+      const run = window.__UWU_RT__?.snapshot();
+      return run?.status === "running" && run.time > 0.1;
+    }, stateOpts);
+    return "real-time-clock-start";
   }
   const label = { "tea/p1/sim": "開始練習", "tea/p15/sim": "▶ 開始", "tea/p3/sim": "▶ 開始", "tea/p4/sim": "▶ 開始練習" }[spec.name];
   if (label) {

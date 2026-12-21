@@ -25,13 +25,10 @@
 - 對照符號、鏡像和角色分工，從桌面以及一種手機尺寸確認操作與圖。練習頁只判定畫面展示的任務，沒有實機判定、整場輸出或完整八人互動時要寫明。
 - 分支上的確切版本由至少兩位沒有看過撰寫過程的審查者各自複核。若發現會教錯或錯誤通過，先修正、跑正反例，再重新複核；不要只看建置綠燈就發布。
 
-## 重跑瀏覽器測試
+## 即時模擬器的驗收方式
 
-先執行 `GITHUB_ACTIONS=true npm run check`，再開 `GITHUB_ACTIONS=true npm run preview`，設定 `PREVIEW_URL` 指向預覽站的完整基底（含 `/ff14-raid-hub`）、`CHROME_PATH` 指向 Chromium。用 `npm run check:browser` 驗收入口，用下列指令重跑角色流程與錯誤案例。
-
-```sh
-node scripts/verify-uwu-ifrit.mjs
-node scripts/verify-uwu-titan.mjs
-node scripts/verify-uwu-predation.mjs
-node scripts/verify-uwu-ultima-late.mjs
-```
+- 開始後不用按「下一步」或回答選項。時間軸會自行經過讀條、預兆和結算。按住 WASD／方向鍵或用觸控移動；角色任務有需要時才使用場上技能鍵。
+- 不能用「不同按鍵代表答案」代替走位。必須以連續座標和當下有效的範圍判定，驗證站在預兆內會中、踩到歷史預兆不一定會中。重練能用同一個隨機種子重新走；切換章節或角色在開場前進行。
+- 機制順序、相對站位和角色分工對照前述實戰來源。單人模擬使用練習尺度和隊友代理，並非每個職業的完整技能、八人連線、逐影格實機 hitbox。
+- 本機先執行 `GITHUB_ACTIONS=true npm run check`，再開 `GITHUB_ACTIONS=true npm run preview`。以 `PREVIEW_URL` 指向完整預覽站基底（含 `/ff14-raid-hub`），以 `CHROME_PATH` 指向 Chromium。
+- 用 `npm run check:uwu` 驗收範圍邊界、隱形攻擊、時序及擊退；再用 `npm run check:browser` 驗證入口與實際 iframe；`node scripts/verify-uwu-realtime.mjs` 驗證時鐘、長按移動、鍵盤放開、同配置重試和手機觸控。

@@ -169,7 +169,7 @@ export const raids: RaidDefinition[] = [
     englishName: "The Weapon’s Refrain (Ultimate)",
     category: "ultimate",
     status: "live",
-    summary: "全程新 Minto：火神逆 Z、泰坦三連石牢自殺、爆擊 3111、亂擊坦 LB。風神只有攻略，其餘另有單人練習。",
+    summary: "全程新 Minto：火神逆 Z、泰坦三連石牢自殺、爆擊 3111、亂擊坦 LB。風神只有攻略，其餘可單人即時走位，機制自動結算。",
     phases: [
       {
         id: "p1",
@@ -201,7 +201,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: 3,
         },
         simulator: {
-          title: "火神・伊弗利特（逆 Z）｜單人練習",
+          title: "火神・伊弗利特（逆 Z）｜即時走位模擬器",
           src: assetUrl("sims/uwu/p2-ifrit/index.html"),
           kind: "iframe-html",
         },
@@ -221,7 +221,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: 3,
         },
         simulator: {
-          title: "泰坦（三連石牢自殺式）｜單人練習",
+          title: "泰坦（三連石牢自殺式）｜即時走位模擬器",
           src: assetUrl("sims/uwu/p3-titan/index.html"),
           kind: "iframe-html",
         },
@@ -241,7 +241,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: 3,
         },
         simulator: {
-          title: "究極神兵・開場與追擊｜單人練習",
+          title: "究極神兵・開場與追擊｜即時走位模擬器",
           src: assetUrl("sims/uwu/p4-ultima-early/index.html"),
           kind: "iframe-html",
         },
@@ -261,7 +261,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: 3,
         },
         simulator: {
-          title: "究極神兵・爆擊至收尾｜單人練習",
+          title: "究極神兵・爆擊至收尾｜即時走位模擬器",
           src: assetUrl("sims/uwu/p5-ultima-late/index.html"),
           kind: "iframe-html",
         },

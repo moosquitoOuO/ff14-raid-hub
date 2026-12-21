@@ -10,7 +10,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check.mjs",
-    "check:browser": "node scripts/verify-portal.mjs"
+    "check:browser": "node scripts/verify-portal.mjs",
+    "check:uwu": "node --test scripts/uwu/*.test.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

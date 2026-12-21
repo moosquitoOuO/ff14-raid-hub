@@ -85,10 +85,9 @@ for (const [phase, hasSimulator] of [
     }
   }
   if (hasSimulator) {
-    copyDir(
-      join(root, "src/content/raids/uwu", phase, "simulator"),
-      join(root, "public/sims/uwu", phase),
-    );
+    const host = join(root, "public/sims/uwu", phase);
+    copyDir(join(root, "src/content/raids/uwu/realtime"), host);
+    copyDir(join(root, "src/content/raids/uwu", phase, "simulator"), host);
   }
 }
 

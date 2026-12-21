@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>絕究極神兵｜即時單人模擬</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+ <header>
+   <div>
+     <div class="eyebrow">UWU ／ 新 Minto</div>
+     <h1 id="title">即時單人模擬</h1>
+     <p id="intro"></p>
+   </div>
+   <button id="theme" type="button" aria-label="切換深色或淺色主題">淺色</button>
+ </header>
+ <div class="setup surface">
+   <label for="chapter">段落 <select id="chapter"></select></label>
+   <label for="role">職能 <select id="role"></select></label>
+   <button type="button" id="start" class="primary">開始</button>
+   <button type="button" id="retry" title="保留同一配置重練">同配置重練（R）</button>
+   <label class="sound"><input id="sound" type="checkbox" checked> 機制音效</label>
+   <div id="stageIntro" class="stageIntro"></div>
+ </div>
+ <div class="screen">
+  <section class="field surface" aria-label="模擬場地">
+   <div class="cast" aria-label="演練時間"><span id="progress"></span></div>
+   <div class="indicators"><span id="status">準備</span><span id="elapsed"></span><span>生命 <b id="hp">100%</b></span></div>
+   <canvas id="arena" tabindex="0" aria-label="戰鬥場地。按住 WASD 或方向鍵移動，手機拖曳，按 1、2、3、E 使用技能。"></canvas>
+   <p id="buff" class="buff" aria-label="增益狀態"></p>
+  </section>
+  <aside class="surface info" aria-label="控制與戰鬥訊息">
+   <p class="eyebrow">場上提示</p>
+   <p id="cue" class="cue"></p>
+   <p id="bird" hidden role="status">♪ 羽雨叫聲</p>
+   <p id="result" hidden role="status"></p>
+   <p id="event" class="event"></p>
+   <p class="help"><kbd>WASD</kbd>／<kbd>方向鍵</kbd> 連續移動。滑鼠點擊目的地或按住拖曳；觸控在場內按住拖曳。留意預兆和時間，攻擊自動結算。</p>
+   <div id="actions" class="actions" aria-label="角色操作"></div>
+   <p class="endnote">單人演算；隊友由系統代跑。時間及判定範圍為訓練用示意，不是遊戲伺服器數值。<span id="pattern"></span></p>
+  </aside>
+ </div>
+</main>
+<script type="module">
+import phase from "./phase.js";
+import { mount } from "./engine.js";
+mount(phase);
+</script>
+</body>
+</html>
