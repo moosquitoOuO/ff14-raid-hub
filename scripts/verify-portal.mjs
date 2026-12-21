@@ -236,10 +236,66 @@ try {
   );
   if (!credits.includes("霜璃娜")) fail("home is missing editor 霜璃娜");
 
+  const feedbackFormLinks = async (targetPage) =>
+    targetPage.$$eval(".feedback-options li a", (links) => links.map((link) => {
+      const url = new URL(link.href);
+      return { endpoint: url.origin + url.pathname, params: Object.fromEntries(url.searchParams) };
+    }));
+  const feedbackEndpoint = "https://github.com/moosquitoOuO/ff14-raid-hub/issues/new";
+  const templates = ["01-guide.yml", "02-simulator.yml", "03-website.yml"];
+  const assertFeedback = async (targetPage, expectedPages, phaseLabel) => {
+    await targetPage.waitForSelector(".feedback-notice");
+    const notice = await targetPage.$eval(".feedback-notice", (el) => el.textContent || "");
+    if (!notice.includes("公開") || !notice.includes("登入 GitHub")) fail("feedback privacy notice missing");
+    const urls = await feedbackFormLinks(targetPage);
+    if (urls.length !== 3) fail("expected exactly three public feedback categories");
+    for (const [i, { endpoint, params }] of urls.entries()) {
+      if (endpoint !== feedbackEndpoint || params.template !== templates[i] ||
+          params.page !== expectedPages[i] ||
+          params.phase !== (i !== 2 && expectedPages[i] ? phaseLabel : undefined)) {
+        fail("wrong feedback form target: " + JSON.stringify({ endpoint, params }));
+      }
+    }
+    const chooser = await targetPage.$eval('.feedback-page a[href$="/issues/new/choose"]', (el) => el.href);
+    if (chooser !== feedbackEndpoint + "/choose") fail("missing uncategorized feedback fallback");
+  };
+
+  await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await page.click('.site-footer a[href="#/feedback"]');
+  await assertFeedback(page, [], undefined);
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) {
+    fail("feedback route overflows a mobile viewport");
+  }
+
+  await page.goto(`${BASE}/#/raid/uwu/p2/guide`);
+  await page.click('.phase-hero a[href*="/feedback?"]');
+  const productionRoot = "https://moosquitoOuO.github.io/ff14-raid-hub/#";
+  const guideUrl = productionRoot + "/raid/uwu/p2/guide";
+  const simUrl = productionRoot + "/raid/uwu/p2/sim";
+  const uwuPhase = raids.find((raid) => raid.id === "uwu").phases.find((phase) => phase.id === "p2");
+  const phaseLabel = raids.find((raid) => raid.id === "uwu").name + " · " + uwuPhase.code + " " + uwuPhase.name;
+  await assertFeedback(page, [guideUrl, undefined, guideUrl], phaseLabel);
+  await page.click('.feedback-page .back-link');
+  await page.waitForSelector(".phase-hero");
+
+  await page.goto(`${BASE}/#/raid/uwu/p2/sim`, { waitUntil: "networkidle0" });
+  const simPageUrl = page.url();
+  const simFrame = await page.$eval("iframe.sim-frame", (frame) => frame.src);
+  const feedbackTab = browser.waitForTarget((target) => target.opener() === page.target() ||
+    target.url().startsWith(`${BASE}/#/feedback?raid=uwu&phase=p2&view=sim`), { timeout: 6000 });
+  await page.click('.sim-toolbar a[href*="/feedback?"][target="_blank"]');
+  const tab = await (await feedbackTab).page();
+  if (!tab) fail("simulator feedback failed to open in a new tab");
+  await assertFeedback(tab, [undefined, simUrl, simUrl], phaseLabel);
+  if (page.url() !== simPageUrl || await page.$eval("iframe.sim-frame", (frame) => frame.src) !== simFrame) {
+    fail("opening feedback navigated away from the active simulator");
+  }
+  await tab.close();
+
   if (consoleErrors.length) fail(`interaction console errors ${consoleErrors.join(" | ")}`);
   if (failed.length) fail(`interaction failed requests ${failed.join(" | ")}`);
 
-  console.log(JSON.stringify({ ok: true, report, theme: "dark/light/dark", lightbox: true }, null, 2));
+  console.log(JSON.stringify({ ok: true, report, theme: "dark/light/dark", lightbox: true, feedback: true }, null, 2));
 } finally {
   await browser.close();
 }

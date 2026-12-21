@@ -1,0 +1,35 @@
+name: "模擬器判定回報"
+description: "回報範圍、出招時序、安全點、隊友跑位或結果判定與實戰不符。"
+title: "[模擬器] "
+body:
+  - type: markdown
+    attributes:
+      value: "回報會公開顯示。請保留標題前綴，並勿貼上電郵、帳號資料或未遮蓋個資的截圖。若是卡頓、網頁載入或按鈕失效，請用網站問題表單。"
+  - type: input
+    id: phase
+    attributes:
+      label: "副本與階段"
+      placeholder: "例：絕究極神兵 P3 泰坦"
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: "模擬器頁面網址"
+  - type: input
+    id: pattern
+    attributes:
+      label: "機制、角色、模式與隨機組合"
+      description: "例：D3、練習模式、火神往北衝刺。若看得到種子或時間點，也請附上。"
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "重現步驟、實際結果與預期判定"
+      description: "請寫出按下開始後走了哪條路、做了甚麼、約在第幾個招式出錯；實戰或指定打法應如何判定？"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "參考資料與時間點"
+      description: "可附公開實戰影片或攻略連結及時間點；有模擬器對照錄影更好。"

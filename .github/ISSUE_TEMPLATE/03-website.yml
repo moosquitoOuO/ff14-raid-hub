@@ -1,0 +1,23 @@
+name: "網站或操作問題"
+description: "回報載入、連結、按鈕、卡頓、排版或裝置操作問題。"
+title: "[網站] "
+body:
+  - type: markdown
+    attributes:
+      value: "回報會公開顯示。請保留標題前綴，並勿貼上電郵、帳號資料或未遮蓋個資的截圖。"
+  - type: input
+    id: page
+    attributes:
+      label: "問題頁面網址"
+  - type: input
+    id: device
+    attributes:
+      label: "裝置、作業系統與瀏覽器"
+      placeholder: "例：Windows 11 + Chrome、iPhone + Safari"
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "重現步驟、實際結果與預期行為"
+      description: "請寫下在哪一頁、按了哪個鍵或按鈕、畫面發生了甚麼；如有截圖，請先遮掉個資。"
+    validations:
+      required: true

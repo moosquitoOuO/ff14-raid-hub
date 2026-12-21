@@ -1,0 +1,35 @@
+name: "攻略內容回報"
+description: "回報機制、站位、分工、圖示或打法說明有誤。"
+title: "[攻略] "
+body:
+  - type: markdown
+    attributes:
+      value: "回報會公開顯示。請保留標題前綴，並勿貼上電郵、帳號資料或未遮蓋個資的截圖。"
+  - type: input
+    id: phase
+    attributes:
+      label: "副本與階段"
+      placeholder: "例：絕究極神兵 P2 火神"
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: "攻略頁面網址"
+  - type: input
+    id: pattern
+    attributes:
+      label: "機制、角色與情境"
+      description: "請填相關職責（如 D3、H2）、機制組合或出現方向；不適用可略過。"
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: "目前寫法與應有處理"
+      description: "請指出段落或圖示。實戰中如何判定？為甚麼建議改成另一種處理？若只是不同打法，請註明出處。"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "參考資料與時間點"
+      description: "可附公開攻略或影片連結及時間點，或說明實戰中觀察到的線索。"

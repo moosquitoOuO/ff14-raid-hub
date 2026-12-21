@@ -2,6 +2,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { useTheme } from "./hooks/useTheme";
+import { FeedbackPage } from "./pages/FeedbackPage";
 import { HomePage } from "./pages/HomePage";
 import { PhasePage } from "./pages/PhasePage";
 import { RaidPage } from "./pages/RaidPage";
@@ -16,6 +17,7 @@ export function App() {
       <Header theme={theme} onToggleTheme={toggleTheme} />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/feedback" element={<FeedbackPage />} />
         <Route path="/raid/:raidId" element={<RaidPage />} />
         <Route path="/raid/:raidId/:phaseId" element={<PhasePage theme={theme} />} />
         <Route path="/raid/:raidId/:phaseId/:view" element={<PhasePage theme={theme} />} />

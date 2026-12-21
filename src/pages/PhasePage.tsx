@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from "react-router-dom";
+import { phaseFeedbackPath } from "./FeedbackPage";
 import { GuideReader } from "../components/GuideReader";
 import { SimulatorHost } from "../components/SimulatorHost";
 import { getPhase, getRaid } from "../data/raids";
@@ -60,6 +61,7 @@ export function PhasePage({ theme }: PhasePageProps) {
           <h1>{phase.name}</h1>
         </div>
         <div className="card-actions">
+          <Link className="ghost-btn" to={phaseFeedbackPath(raid.id, phase.id, "guide")}>回報問題</Link>
           <div className="tab-row">
             <Link className="active" to={`/raid/${raid.id}/${phase.id}/guide`}>
               攻略

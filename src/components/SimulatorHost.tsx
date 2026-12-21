@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { phaseFeedbackPath } from "../pages/FeedbackPage";
 import { livePhases, type PhaseDefinition, type RaidDefinition } from "../data/raids";
 import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 
@@ -200,6 +201,9 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
           <a className="ghost-btn" href={iframeSrc} target="_blank" rel="noreferrer">
             新分頁開啟
           </a>
+          <Link className="ghost-btn" to={phaseFeedbackPath(raid.id, phase.id, "sim")} target="_blank" rel="noopener noreferrer">
+            回報問題（新分頁）
+          </Link>
           <button type="button" className="ghost-btn" onClick={toggleFullscreen}>
             全螢幕
           </button>
