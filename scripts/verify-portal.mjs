@@ -236,45 +236,31 @@ try {
   );
   if (!credits.includes("霜璃娜")) fail("home is missing editor 霜璃娜");
 
-  const feedbackFormLinks = async (targetPage) =>
-    targetPage.$$eval(".feedback-options li a", (links) => links.map((link) => {
-      const url = new URL(link.href);
-      return { endpoint: url.origin + url.pathname, params: Object.fromEntries(url.searchParams) };
-    }));
-  const feedbackEndpoint = "https://github.com/moosquitoOuO/ff14-raid-hub/issues/new";
-  const templates = ["01-guide.yml", "02-simulator.yml", "03-website.yml"];
-  const assertFeedback = async (targetPage, expectedPages, phaseLabel) => {
-    await targetPage.waitForSelector(".feedback-notice");
+  const assertFeedback = async (targetPage, phaseLabel, initialKind) => {
+    await targetPage.waitForSelector(".feedback-form");
     const notice = await targetPage.$eval(".feedback-notice", (el) => el.textContent || "");
-    if (!notice.includes("公開") || !notice.includes("登入 GitHub")) fail("feedback privacy notice missing");
-    const urls = await feedbackFormLinks(targetPage);
-    if (urls.length !== 3) fail("expected exactly three public feedback categories");
-    for (const [i, { endpoint, params }] of urls.entries()) {
-      if (endpoint !== feedbackEndpoint || params.template !== templates[i] ||
-          params.page !== expectedPages[i] ||
-          params.phase !== (i !== 2 && expectedPages[i] ? phaseLabel : undefined)) {
-        fail("wrong feedback form target: " + JSON.stringify({ endpoint, params }));
-      }
-    }
-    const chooser = await targetPage.$eval('.feedback-page a[href$="/issues/new/choose"]', (el) => el.href);
-    if (chooser !== feedbackEndpoint + "/choose") fail("missing uncategorized feedback fallback");
+    if (!notice.includes("不會公開") || !notice.includes("無需登入")) fail("feedback privacy notice missing");
+    if (await targetPage.$('.feedback-page a[href*="github.com"]')) fail("feedback links to GitHub");
+    const form = await targetPage.$eval("#feedback-kind", (el) => ({
+      options: [...el.options].slice(1).map((option) => option.value), value: el.value,
+    }));
+    if (form.options.join() !== "guide,sim,website" || form.value !== initialKind) fail("wrong feedback categories");
+    const label = await targetPage.evaluate(() => document.querySelector(".feedback-context")?.textContent ?? "");
+    if (phaseLabel ? !label.includes(phaseLabel) : label !== "") fail("wrong feedback context");
   };
 
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
   await page.click('.site-footer a[href="#/feedback"]');
-  await assertFeedback(page, [], undefined);
+  await assertFeedback(page, null, "");
   if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) {
     fail("feedback route overflows a mobile viewport");
   }
 
   await page.goto(`${BASE}/#/raid/uwu/p2/guide`);
   await page.click('.phase-hero a[href*="/feedback?"]');
-  const productionRoot = "https://moosquitoOuO.github.io/ff14-raid-hub/#";
-  const guideUrl = productionRoot + "/raid/uwu/p2/guide";
-  const simUrl = productionRoot + "/raid/uwu/p2/sim";
   const uwuPhase = raids.find((raid) => raid.id === "uwu").phases.find((phase) => phase.id === "p2");
   const phaseLabel = raids.find((raid) => raid.id === "uwu").name + " · " + uwuPhase.code + " " + uwuPhase.name;
-  await assertFeedback(page, [guideUrl, undefined, guideUrl], phaseLabel);
+  await assertFeedback(page, phaseLabel, "guide");
   await page.click('.feedback-page .back-link');
   await page.waitForSelector(".phase-hero");
 
@@ -286,7 +272,37 @@ try {
   await page.click('.sim-toolbar a[href*="/feedback?"][target="_blank"]');
   const tab = await (await feedbackTab).page();
   if (!tab) fail("simulator feedback failed to open in a new tab");
-  await assertFeedback(tab, [undefined, simUrl, simUrl], phaseLabel);
+  await assertFeedback(tab, phaseLabel, "sim");
+  // Stub transport only, leaving the actual form and submission state transitions intact.
+  await tab.evaluate(() => {
+    window.feedbackRequests = [];
+    window.fetch = async (url, options) => {
+      const body = JSON.parse(options.body);
+      window.feedbackRequests.push({ url, body, credentials: options.credentials, method: options.method });
+      if (window.feedbackRequests.length === 1) throw new TypeError("offline");
+      return Response.json({ ok: true, id: body.id }, { status: 201 });
+    };
+  });
+  await tab.type("#feedback-title", "火神範圍檢查測試");
+  await tab.type("#feedback-body", "自動測試文字，用來確認表單會保留先前輸入的內容和種子碼。");
+  await tab.type("#feedback-seed", "ifrit-seed-42");
+  const formUrl = tab.url();
+  await tab.click('.feedback-form button[type="submit"]');
+  await tab.waitForSelector(".feedback-error");
+  const preserved = await tab.$eval("#feedback-seed", (input) => input.value);
+  if (preserved !== "ifrit-seed-42") fail("feedback lost inputs after a failed submission");
+  await tab.click('.feedback-form button[type="submit"]');
+  await tab.waitForSelector(".feedback-success code");
+  const receipt = await tab.$eval(".feedback-success code", (el) => el.textContent);
+  const requests = await tab.evaluate(() => window.feedbackRequests);
+  if (formUrl !== tab.url() || requests.length !== 2 ||
+      requests.some(({ url, body, credentials, method }) =>
+        new URL(url).hostname !== "ff14-raid-hub-feedback-cyrus.tenaciousode8.chatgpt.site" ||
+        new URL(url).pathname !== "/api/feedback" || method !== "POST" || credentials !== "omit" ||
+        body.id !== receipt || body.kind !== "sim" || body.raid !== "uwu" ||
+        body.phase !== "p2" || body.view !== "sim" || body.seed !== "ifrit-seed-42" || body.website !== "")) {
+    fail("incorrect feedback POST or changed receipt during retry");
+  }
   if (page.url() !== simPageUrl || await page.$eval("iframe.sim-frame", (frame) => frame.src) !== simFrame) {
     fail("opening feedback navigated away from the active simulator");
   }

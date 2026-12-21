@@ -1,0 +1,71 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { test } from "node:test";
+import worker from "./worker.mjs";
+
+const origin = "https://moosquitoouo.github.io";
+const valid = () => ({
+  id: crypto.randomUUID(), kind: "sim", raid: "uwu", phase: "p3", view: "sim", seed: "titan-left",
+  title: "土神落石範圍實測", body: "這是測試用回報，不代表遊戲中的實際問題。請勿當成玩家回報。",
+});
+const setup = () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(readFileSync(new URL("./drizzle/0000_feedback.sql", import.meta.url), "utf8"));
+  const env = { DB: { withSession: () => ({
+    prepare: (sql) => ({ bind: (...args) => ({
+      run: () => ({ success: true, meta: db.prepare(sql).run(...args) }),
+      first: () => db.prepare(sql).get(...args),
+    }) }),
+  }) } };
+  const send = (data, options = {}) => worker.fetch(new Request(
+    "https://feedback.invalid" + (options.path ?? "/api/feedback"), {
+      method: options.method ?? "POST",
+      headers: { Origin: options.origin ?? origin, "Content-Type": "application/json", ...options.headers },
+      body: data === undefined ? undefined : JSON.stringify(data),
+    }), env);
+  return { db, send };
+};
+
+test("write once, return stable receipt and preserve canonical context", async () => {
+  const { db, send } = setup();
+  const payload = valid();
+  for (const expected of [201, 200]) {
+    const res = await send(payload);
+    assert.equal(res.status, expected);
+    assert.deepEqual(await res.json(), { ok: true, id: payload.id });
+    assert.equal(res.headers.get("Access-Control-Allow-Origin"), origin);
+  }
+  assert.equal((await send({ ...payload, title: payload.title + "更正" })).status, 409);
+  const rows = db.prepare("SELECT * FROM feedback").all();
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].page, origin + "/ff14-raid-hub/#/raid/uwu/p3/sim");
+  assert.deepEqual(Object.keys(rows[0]), ["id","created_at","kind","raid","phase","view","page","title","body","seed"]);
+});
+
+test("rejects reads, other browser origins, injected context and large or invalid input", async () => {
+  const { db, send } = setup();
+  assert.equal((await send(undefined, { method: "GET" })).status, 405);
+  const cross = await send(valid(), { origin: "https://other.invalid" });
+  assert.equal(cross.status, 403);
+  assert.equal(cross.headers.get("Access-Control-Allow-Origin"), null);
+  assert.equal((await send(undefined, { method: "OPTIONS", headers: {
+    "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type",
+  } })).status, 204);
+  for (const invalid of [
+    { phase: "p1" }, { website: "bot" }, { phase: "" }, { title: "短標題" },
+    { kind: "guide" }, { page: "https://other.invalid" }, { id: "invalid" }, { raid: "__proto__" },
+  ]) assert.equal((await send({ ...valid(), ...invalid })).status, 400, JSON.stringify(invalid));
+  assert.equal((await send({ ...valid(), body: "甲".repeat(9000) })).status, 413);
+  assert.equal(db.prepare("SELECT count(*) AS n FROM feedback").get().n, 0);
+  assert.equal((await send({ ...valid(), kind: "website", raid: "", phase: "", view: "", seed: "" })).status, 201);
+});
+
+test("the atomic cap still allows receipt replays", async () => {
+  const { send } = setup();
+  const payload = valid();
+  assert.equal((await send(payload)).status, 201);
+  for (let i = 0; i < 23; i++) assert.equal((await send(valid())).status, 201);
+  assert.equal((await send(valid())).status, 429);
+  assert.equal((await send(payload)).status, 200);
+});
