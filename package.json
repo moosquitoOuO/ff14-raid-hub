@@ -13,7 +13,8 @@
     "check:browser": "node scripts/verify-portal.mjs",
     "check:uwu": "node --test scripts/uwu/*.test.mjs",
     "check:m5s": "node --test scripts/m5s/*.test.mjs",
-    "check:m678s": "node --test scripts/m6s/*.test.mjs scripts/m7s/*.test.mjs scripts/m8s/*.test.mjs"
+    "check:m678s": "node --test scripts/m6s/*.test.mjs scripts/m7s/*.test.mjs scripts/m8s/*.test.mjs",
+    "check:gallery": "node scripts/verify-gallery.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

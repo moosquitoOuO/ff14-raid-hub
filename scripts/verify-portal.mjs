@@ -604,6 +604,20 @@ try {
       const fits = await navigationPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
       if (!fits) fail(raid + " simulator shell overflows at " + width);
     }
+    // Every live simulator (including long selected/adjacent phase labels)
+    // must leave sufficient vertical play space on narrow 720px-tall phones.
+    for (const raid of raids.filter(r => r.status === "live")) {
+      for (const phase of raid.phases.filter(p => p.status === "live" && p.simulator)) {
+        await navTo("/raid/" + raid.id + "/" + phase.id + "/sim");
+        await navigationPage.waitForSelector(".sim-frame");
+        const bounds = await navigationPage.$eval(".sim-frame", frame => ({
+          fits: document.documentElement.scrollWidth <= window.innerWidth + 1,
+          arena: frame.getBoundingClientRect().height,
+        }));
+        if (!bounds.fits || bounds.arena < 420)
+          fail("narrow arena regression: " + JSON.stringify({width, raid:raid.id, phase:phase.id, ...bounds}));
+      }
+    }
     await navTo("/raid/uwu/p2/sim");
     await assertHeader("uwu");
     await assertLink('.phase-navigation--simulator a[rel="prev"]', "#/raid/uwu/p1/guide");

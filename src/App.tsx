@@ -3,6 +3,7 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { useTheme } from "./hooks/useTheme";
 import { FeedbackPage } from "./pages/FeedbackPage";
+import { GalleryPage } from "./pages/GalleryPage";
 import { HomePage } from "./pages/HomePage";
 import { PhasePage } from "./pages/PhasePage";
 import { SavageSeriesPage } from "./pages/SavageSeriesPage";
@@ -18,6 +19,7 @@ export function App() {
       <Header theme={theme} onToggleTheme={toggleTheme} />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/category/:categoryId" element={<HomePage />} />
         <Route path="/category/savage/:seriesId" element={<SavageSeriesPage />} />
         <Route path="/feedback" element={<FeedbackPage />} />
