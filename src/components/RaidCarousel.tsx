@@ -1,29 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { savageSeries, type RaidCategory } from "../data/raidCategories";
-import { livePhases, type RaidDefinition } from "../data/raids";
-import { RaidCrest } from "./RaidCrest";
+import { categoryCardEntries, RaidCard, type RaidCardProps } from "./RaidCards";
 
-type Props = { category: RaidCategory; raids: RaidDefinition[] };
-type Slide = { id: string; code: string; name: string; englishName: string; summary: string; crest: string; to: string; details: string; cta: string };
-
-export function RaidCarousel({ category, raids }: Props) {
-  const slides: Slide[] = category === "ultimate" ? raids.map(raid => ({
-    id: raid.id, code: raid.shortName, name: raid.name, englishName: raid.englishName, summary: raid.summary,
-    crest: raid.id, to: `/raid/${raid.id}`, details: `${livePhases(raid).length} 個階段 · ${livePhases(raid).filter(phase => phase.simulator).length} 段可練`, cta: "進入副本",
-  })) : savageSeries.flatMap(series => {
-    const floors = raids.filter(raid => raid.savageSeries === series.id);
-    const phases = floors.flatMap(livePhases);
-    return floors.length ? [{
-      id: series.id, code: series.code, name: series.name, englishName: series.englishName, summary: series.summary,
-      crest: series.crest, to: `/category/savage/${series.id}`, details: `${floors.length} 層副本 · ${phases.length} 個階段`, cta: "查看系列",
-    }] : [];
-  });
-  // Keep unclassified future content accessible rather than silently dropping it.
-  if (category === "savage") {
-    const unmatched = raids.filter(raid => !savageSeries.some(series => series.id === raid.savageSeries));
-    if (unmatched.length) slides.push({id:"other",code:"SAVAGE",name:"其他零式",englishName:"Other Savage encounters",summary:"已收錄的其他零式副本。",crest:"arcadion",to:"/category/savage/other",details:`${unmatched.length} 層副本`,cta:"查看系列"});
-  }
+export function RaidCarousel({ category, raids }: RaidCardProps) {
+  const slides = categoryCardEntries({ category, raids });
   const [index, setIndex] = useState(0);
   const selected = slides.length ? Math.min(index, slides.length - 1) : 0;
   const slide = slides[selected];
@@ -42,21 +21,7 @@ export function RaidCarousel({ category, raids }: Props) {
       {slide ? (
         <>
           <div className="carousel-slide" role="group" aria-roledescription="投影片" aria-label={`${selected + 1} / ${slides.length}`}>
-            <Link className="raid-card" data-raid={slide.crest} to={slide.to}>
-              <div className="raid-card-art">
-                <span className="raid-short-code">{slide.code}</span>
-                <RaidCrest raidId={slide.crest} />
-              </div>
-              <div className="raid-card-copy">
-                <h3>{slide.name}</h3>
-                <p className="raid-english muted">{slide.englishName}</p>
-                <p className="raid-summary">{slide.summary}</p>
-                <div className="raid-card-bottom">
-                  <span className="phase-count">{slide.details}</span>
-                  <span className="raid-card-cta">{slide.cta}</span>
-                </div>
-              </div>
-            </Link>
+            <RaidCard slide={slide} showDetails={false} summary={category === "ultimate" ? "圖文攻略與即時走位練習。" : "依重量級整理的零式攻略與走位練習。"} />
             {slides.length > 1 && (
               <>
                 <button className="carousel-edge carousel-edge--prev" type="button" onClick={() => move(-1)} aria-label="上一個項目">

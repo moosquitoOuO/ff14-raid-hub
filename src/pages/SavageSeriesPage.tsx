@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useLayoutEffect } from "react";
 import { RaidCrest } from "../components/RaidCrest";
+import { RaidCardList, raidCardEntry } from "../components/RaidCards";
 import { savageSeries, savageTiers } from "../data/raidCategories";
 import { liveRaids, livePhases } from "../data/raids";
 
@@ -33,12 +34,7 @@ export function SavageSeriesPage() {
         {[...groups, {id:"other",name:"其他",floors:otherFloors}].filter(group=>group.floors.length).map(group=>(
         <section className="series-tier-group" key={group.id} aria-labelledby={`tier-${group.id}`}>
           <h3 id={`tier-${group.id}`}>{group.name}</h3>
-          <div className="series-floors">
-          {group.floors.map(raid => <Link key={raid.id} className="raid-card series-floor" data-raid={raid.id} to={`/raid/${raid.id}`}>
-            <div className="raid-card-art"><span className="raid-short-code">{raid.shortName}</span><RaidCrest raidId={raid.id}/></div>
-            <div className="raid-card-copy"><h3>{raid.name}</h3><p className="raid-english muted">{raid.englishName}</p><p className="raid-summary">{raid.summary}</p><div className="raid-card-bottom"><span className="phase-count">{livePhases(raid).length} 個階段 · {livePhases(raid).filter(phase=>phase.simulator).length} 段可練</span><span className="raid-card-cta">進入副本</span></div></div>
-          </Link>)}
-          </div>
+          <RaidCardList entries={group.floors.map(raidCardEntry)} className="series-floors" cardClassName="series-floor" />
         </section>
         ))}
       </section>

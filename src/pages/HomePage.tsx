@@ -4,6 +4,7 @@ import { raidCategories } from "../data/raidCategories";
 import { PartyHero } from "../components/PartyHero";
 import { RaidCrest } from "../components/RaidCrest";
 import { RaidCarousel } from "../components/RaidCarousel";
+import { categoryCardEntries, RaidCardList } from "../components/RaidCards";
 import { liveRaids, livePhases } from "../data/raids";
 import { siteConfig } from "../data/siteConfig";
 
@@ -24,11 +25,11 @@ export function HomePage() {
         <span className="eyebrow">{siteConfig.raidGroupName}</span>
         <h1>{category ? `${category.name}攻略與模擬器` : <>FF14 高難度副本<br className="party-title-break" />攻略與模擬器</>}</h1>
         <p className="lede">{category ? category.id === "ultimate" ? "絕本的分階段圖文攻略與走位模擬。" : "依重量級整理零式各層圖文攻略與走位模擬。" : siteConfig.tagline}</p>
-        <div className="hero-facts">
+        {category && <div className="hero-facts">
           <span><strong>{raids.filter(raid => !category || raid.category === category.id).length}</strong> 個副本</span>
           <span><strong>{raids.filter(raid => !category || raid.category === category.id).reduce((total, raid) => total + livePhases(raid).length, 0)}</strong> 個階段</span>
           <span>繁中圖解 · 實戰走位</span>
-        </div>
+        </div>}
         <p className="hero-disclaimer">{siteConfig.disclaimerShort}</p>
       </>;
 
@@ -43,11 +44,11 @@ export function HomePage() {
             <div><p className="section-kicker">{id === "ultimate" ? "ULTIMATE" : "SAVAGE"}</p><h2 id={`category-${id}`} className="section-title">{name}攻略</h2></div>
             {!category && <Link className="ghost-btn" to={`/category/${id}`}>查看{name}</Link>}
           </div>
-          <RaidCarousel
-            key={`${categoryId ?? "home"}-${id}`}
-            category={id}
-            raids={raids.filter(raid => raid.category === id)}
-          />
+          {category ? (
+            <RaidCardList entries={categoryCardEntries({ category: id, raids: raids.filter(raid => raid.category === id) })} />
+          ) : (
+            <RaidCarousel key={id} category={id} raids={raids.filter(raid => raid.category === id)} />
+          )}
         </section>
       ))}
     </main>

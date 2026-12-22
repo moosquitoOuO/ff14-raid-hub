@@ -441,7 +441,6 @@ try {
   await navigationPage.setViewport({ width: 1440, height: 960 });
   await navTo("/");
   await assertHeader(null);
-  const readCards = () => navigationPage.$$eval(".raid-card", (cards) => cards.map((el) => el.getAttribute("href")));
   const ultimate = '[data-category="ultimate"]';
   const savage = '[data-category="savage"]';
   const seriesRoute = "#/category/savage/arcadion";
@@ -466,9 +465,16 @@ try {
   await navigationPage.click(ultimate + " .carousel-edge--prev");
   await waitForCard(ultimate, "#/raid/tea");
   if (!navigationPage.url().endsWith("#/")) fail("edge click navigates away from carousel");
-  await navigationPage.click('.header-nav a[href="#/category/ultimate"]');
-  await waitForRoute("/category/ultimate");
-  await waitForCard(ultimate, "#/raid/tea");
+  // Home retains keyboard/click carousel controls, but decorative banners
+  // omit encounter/phase statistics.
+  const assertHomeBanner = async () => {
+    const result = await navigationPage.evaluate(() => ({
+      counts: !!document.querySelector(".home-page .hero-facts, .home-page .phase-count"),
+      phaseText: [...document.querySelectorAll(".home-page .raid-card-copy, .home-page .party-copy")].some(el => /\bP[1-9](?:\.\d+)?\b|階段|段可練/.test(el.textContent)),
+    }));
+    if (result.counts || result.phaseText) fail("homepage banners still show raid/phase details: " + JSON.stringify(result));
+  };
+  await assertHomeBanner();
   await navigationPage.focus(ultimate + " .carousel-edge--prev");
   await navigationPage.keyboard.press("ArrowLeft");
   await waitForCard(ultimate, "#/raid/uwu");
@@ -477,32 +483,79 @@ try {
   for (const [i, id] of ["tea","uwu"].entries()) {
     await navigationPage.click(ultimate + ` .carousel-dots button:nth-child(${i+1})`);
     await waitForCard(ultimate, "#/raid/" + id);
-    await navigationPage.click(ultimate + " .raid-card");
-    await waitForRoute("/raid/" + id);
-    await navigationPage.waitForSelector(".roadmap-item");
-    await navigationPage.click(".back-link");
-    await waitForRoute("/category/ultimate");
-    await waitForCard(ultimate, "#/raid/tea");
+    await assertHomeBanner();
   }
-  await navigationPage.click('.header-nav a[href="#/category/savage"]');
-  await waitForRoute("/category/savage");
-  await waitForCard(savage, seriesRoute);
-  if ((await readCards()).join() !== seriesRoute) fail("Savage category contains individual floor instead of series");
-  await navigationPage.click(savage + " .raid-card");
-  await waitForRoute(seriesRoute.slice(1));
-  await navigationPage.waitForSelector(".series-floors");
+
+  const expectedUltimate = raids.filter(raid => raid.status === "live" && raid.category === "ultimate").map(raid => "#/raid/" + raid.id);
   const expectedFloors = ["m5s","m6s","m7s","m8s"].map(id => "#/raid/" + id);
-  if ((await readCards()).join() !== expectedFloors.join()) fail("series omits/mixes live floors");
-  const tiers = await navigationPage.$$eval(".series-tier-status > span", items => items.map(el => ({text:el.textContent, live:el.classList.contains("series-tier-live")})));
-  if (tiers.length !== 3 || tiers[0].live || !tiers[1].live || tiers[2].live || !tiers[1].text.includes("次重量級") || !tiers[0].text.includes("未收錄")) fail("wrong live tier classification");
-  for (const href of expectedFloors) {
-    await navigationPage.click(`.series-floor[href="${href}"]`);
-    await waitForRoute(href.slice(1));
-    await navigationPage.waitForSelector(".roadmap-item");
-    await navigationPage.click(".back-link");
-    await waitForRoute(seriesRoute.slice(1));
-    await navigationPage.waitForSelector(".series-floors");
+  const assertList = async (expected, selector) => {
+    await navigationPage.waitForSelector(selector + " .raid-list .raid-card, " + selector + ".raid-list .raid-card");
+    const result = await navigationPage.evaluate((selector) => {
+      const cards = [...document.querySelectorAll(selector + " .raid-card")];
+      const rects = cards.map(card => card.getBoundingClientRect());
+      return {
+        hrefs: cards.map(card => card.getAttribute("href")),
+        stacked: rects.every((rect, i) => !i || rect.top >= rects[i-1].bottom - 1),
+        rowArt: cards.every(card => {
+          const art = card.querySelector(".raid-card-art").getBoundingClientRect();
+          const copy = card.querySelector(".raid-card-copy").getBoundingClientRect();
+          return innerWidth > 600 ? art.right <= copy.left + 1 : art.bottom <= copy.top + 1;
+        }),
+        stats: cards.every(card => !!card.querySelector(".phase-count")),
+        controls: !!document.querySelector(".raid-carousel, .carousel-edge, .carousel-dots, .carousel-controls, .party-carousel"),
+        fits: document.documentElement.scrollWidth <= innerWidth + 1 && rects.every(rect => rect.left >= 0 && rect.right <= innerWidth + 1)
+      };
+    }, selector);
+    if (result.hrefs.join() !== expected.join() || !result.stacked || !result.rowArt || !result.stats || result.controls || !result.fits)
+      fail("invalid category/floor list: " + JSON.stringify(result));
+  };
+  for (const width of [1440, 390, 320]) {
+    await navigationPage.setViewport({ width, height: 960, isMobile: width < 600, hasTouch: width < 600 });
+    for (const theme of ["dark", "light"]) {
+      await navTo("/");
+      await navigationPage.waitForSelector(".party-carousel");
+      if (await navigationPage.evaluate(() => document.documentElement.dataset.theme) !== theme) {
+        await navigationPage.click(".theme-toggle");
+        await navigationPage.waitForFunction(theme => document.documentElement.dataset.theme === theme, {}, theme);
+      }
+      await assertHomeBanner();
+      await navigationPage.click('.header-nav a[href="#/category/ultimate"]');
+      await waitForRoute("/category/ultimate");
+      await assertList(expectedUltimate, ultimate);
+      // Direct URL reload must render the same list as the top navigation.
+      await navigationPage.reload({ waitUntil:"domcontentloaded" });
+      await assertList(expectedUltimate, ultimate);
+      for (const href of expectedUltimate) {
+        await navigationPage.click(`.raid-card[href="${href}"]`);
+        await waitForRoute(href.slice(1));
+        await navigationPage.waitForSelector(".roadmap-item");
+        await navigationPage.click(".back-link");
+        await waitForRoute("/category/ultimate");
+        await assertList(expectedUltimate, ultimate);
+      }
+      await navigationPage.click('.header-nav a[href="#/category/savage"]');
+      await waitForRoute("/category/savage");
+      await assertList([seriesRoute], savage);
+      await navigationPage.reload({ waitUntil:"domcontentloaded" });
+      await assertList([seriesRoute], savage);
+      await navigationPage.click(savage + " .raid-card");
+      await waitForRoute(seriesRoute.slice(1));
+      await assertList(expectedFloors, ".series-floors");
+      await navigationPage.reload({ waitUntil:"domcontentloaded" });
+      await assertList(expectedFloors, ".series-floors");
+      const tiers = await navigationPage.$$eval(".series-tier-status > span", items => items.map(el => ({text:el.textContent, live:el.classList.contains("series-tier-live")})));
+      if (tiers.length !== 3 || tiers[0].live || !tiers[1].live || tiers[2].live || !tiers[1].text.includes("次重量級") || !tiers[0].text.includes("未收錄")) fail("wrong live tier classification");
+      for (const href of expectedFloors) {
+        await navigationPage.click(`.series-floor[href="${href}"]`);
+        await waitForRoute(href.slice(1));
+        await navigationPage.waitForSelector(".roadmap-item");
+        await navigationPage.click(".back-link");
+        await waitForRoute(seriesRoute.slice(1));
+        await assertList(expectedFloors, ".series-floors");
+      }
+    }
   }
+  await navigationPage.setViewport({ width: 1440, height: 960 });
   await navigationPage.click('.raid-card[href="#/raid/m5s"]');
   await waitForRoute("/raid/m5s");
   await assertHeader("m5s");
