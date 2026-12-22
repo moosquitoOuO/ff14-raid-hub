@@ -1,3 +1,18 @@
+import m6sGuide1 from "../content/raids/m6s/guide/p1.md?raw";
+import m6sGuide2 from "../content/raids/m6s/guide/p2.md?raw";
+import m6sGuide3 from "../content/raids/m6s/guide/p3.md?raw";
+import m6sGuide4 from "../content/raids/m6s/guide/p4.md?raw";
+import m6sGuide5 from "../content/raids/m6s/guide/p5.md?raw";
+import m7sGuide1 from "../content/raids/m7s/guide/p1.md?raw";
+import m7sGuide2 from "../content/raids/m7s/guide/p2.md?raw";
+import m7sGuide3 from "../content/raids/m7s/guide/p3.md?raw";
+import m8sGuide1 from "../content/raids/m8s/guide/p1.md?raw";
+import m8sGuide2 from "../content/raids/m8s/guide/p2.md?raw";
+import m8sGuide3 from "../content/raids/m8s/guide/p3.md?raw";
+import m8sGuide4 from "../content/raids/m8s/guide/p4.md?raw";
+import m8sGuide5 from "../content/raids/m8s/guide/p5.md?raw";
+import m8sGuide6 from "../content/raids/m8s/guide/p6.md?raw";
+import m8sGuide7 from "../content/raids/m8s/guide/p7.md?raw";
 import m5sGuide1 from "../content/raids/m5s/guide/p1.md?raw";
 import m5sGuide2 from "../content/raids/m5s/guide/p2.md?raw";
 import m5sGuide3 from "../content/raids/m5s/guide/p3.md?raw";
@@ -54,8 +69,8 @@ export type RaidDefinition = {
   phases: PhaseDefinition[];
 };
 
-// M5S keeps its standalone illustrated figures in the phase Markdown.
-const m5sDiagramCount = (markdown: string) =>
+// Savage guides keep standalone illustrated figures in each phase Markdown.
+const illustratedDiagramCount = (markdown: string) =>
   (markdown.match(/^\s{0,3}!\[/gm) ?? []).length;
 
 export const raids: RaidDefinition[] = [
@@ -297,7 +312,7 @@ export const raids: RaidDefinition[] = [
           title: "M5S P1・MMW 攻略",
           markdown: m5sGuide1,
           imageBase: assetUrl("guides/m5s"),
-          diagramCount: m5sDiagramCount(m5sGuide1),
+          diagramCount: illustratedDiagramCount(m5sGuide1),
         },
         simulator: {
           title: "M5S P1・MMW 即時跑位模擬器",
@@ -317,7 +332,7 @@ export const raids: RaidDefinition[] = [
           title: "M5S P2・MMW 攻略",
           markdown: m5sGuide2,
           imageBase: assetUrl("guides/m5s"),
-          diagramCount: m5sDiagramCount(m5sGuide2),
+          diagramCount: illustratedDiagramCount(m5sGuide2),
         },
         simulator: {
           title: "M5S P2・MMW 即時跑位模擬器",
@@ -337,11 +352,344 @@ export const raids: RaidDefinition[] = [
           title: "M5S P3・MMW 攻略",
           markdown: m5sGuide3,
           imageBase: assetUrl("guides/m5s"),
-          diagramCount: m5sDiagramCount(m5sGuide3),
+          diagramCount: illustratedDiagramCount(m5sGuide3),
         },
         simulator: {
           title: "M5S P3・MMW 即時跑位模擬器",
           src: assetUrl("sims/m5s/index.html?phase=p3"),
+          kind: "iframe-html",
+        },
+      },
+    ],
+  },
+  {
+    id: "m6s",
+    shortName: "M6S",
+    name: "阿卡狄亞零式登天鬥技場 次重量級2",
+    englishName: "AAC Cruiserweight M2 (Savage)",
+    category: "savage",
+    status: "live",
+    summary: "MMW 打法的圖文攻略與即時跑位模擬器。",
+    phases: [
+      {
+        id: "p1",
+        order: 1,
+        code: "P1",
+        name: "起稿",
+        subtitle: "Opening",
+        summary: "遠近雙坦死刑、雙手塗鴉與強制飛行。",
+        status: "live",
+        guide: {
+          title: "M6S P1・MMW 攻略",
+          markdown: m6sGuide1,
+          imageBase: assetUrl("guides/m6s"),
+          diagramCount: illustratedDiagramCount(m6sGuide1),
+        },
+        simulator: {
+          title: "M6S P1・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m6s/index.html?phase=p1"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p2",
+        order: 2,
+        code: "P2",
+        name: "赤陽灼沙",
+        subtitle: "Desert",
+        summary: "仙人掌、流沙與炸彈。",
+        status: "live",
+        guide: {
+          title: "M6S P2・MMW 攻略",
+          markdown: m6sGuide2,
+          imageBase: assetUrl("guides/m6s"),
+          diagramCount: illustratedDiagramCount(m6sGuide2),
+        },
+        simulator: {
+          title: "M6S P2・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m6s/index.html?phase=p2"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p3",
+        order: 3,
+        code: "P3",
+        name: "墨湧萬靈",
+        subtitle: "Adds",
+        summary: "四波動物園與隊伍分工。",
+        status: "live",
+        guide: {
+          title: "M6S P3・MMW 攻略",
+          markdown: m6sGuide3,
+          imageBase: assetUrl("guides/m6s"),
+          diagramCount: illustratedDiagramCount(m6sGuide3),
+        },
+        simulator: {
+          title: "M6S P3・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m6s/index.html?phase=p3"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p4",
+        order: 4,
+        code: "P4",
+        name: "溪橋燼雨",
+        subtitle: "River",
+        summary: "山川、雷雲與雙輪踩塔。",
+        status: "live",
+        guide: {
+          title: "M6S P4・MMW 攻略",
+          markdown: m6sGuide4,
+          imageBase: assetUrl("guides/m6s"),
+          diagramCount: illustratedDiagramCount(m6sGuide4),
+        },
+        simulator: {
+          title: "M6S P4・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m6s/index.html?phase=p4"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p5",
+        order: 5,
+        code: "P5",
+        name: "完稿",
+        subtitle: "Finale",
+        summary: "動彈不得分攤、雙手塗鴉飛行與終盤。",
+        status: "live",
+        guide: {
+          title: "M6S P5・MMW 攻略",
+          markdown: m6sGuide5,
+          imageBase: assetUrl("guides/m6s"),
+          diagramCount: illustratedDiagramCount(m6sGuide5),
+        },
+        simulator: {
+          title: "M6S P5・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m6s/index.html?phase=p5"),
+          kind: "iframe-html",
+        },
+      },
+    ],
+  },
+  {
+    id: "m7s",
+    shortName: "M7S",
+    name: "阿卡狄亞零式登天鬥技場 次重量級3",
+    englishName: "AAC Cruiserweight M3 (Savage)",
+    category: "savage",
+    status: "live",
+    summary: "MMW 打法的圖文攻略與即時跑位模擬器。",
+    phases: [
+      {
+        id: "p1",
+        order: 1,
+        code: "P1",
+        name: "爆裂開場",
+        subtitle: "Opening",
+        summary: "種彈、荊棘與石製武器。",
+        status: "live",
+        guide: {
+          title: "M7S P1・MMW 攻略",
+          markdown: m7sGuide1,
+          imageBase: assetUrl("guides/m7s"),
+          diagramCount: illustratedDiagramCount(m7sGuide1),
+        },
+        simulator: {
+          title: "M7S P1・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m7s/index.html?phase=p1"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p2",
+        order: 2,
+        code: "P2",
+        name: "野蠻交鋒",
+        subtitle: "Platforms",
+        summary: "樓體、牆面與花芽石化。",
+        status: "live",
+        guide: {
+          title: "M7S P2・MMW 攻略",
+          markdown: m7sGuide2,
+          imageBase: assetUrl("guides/m7s"),
+          diagramCount: illustratedDiagramCount(m7sGuide2),
+        },
+        simulator: {
+          title: "M7S P2・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m7s/index.html?phase=p2"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p3",
+        order: 3,
+        code: "P3",
+        name: "終極狂潮",
+        subtitle: "Finale",
+        summary: "種彈、塔與荊棘。",
+        status: "live",
+        guide: {
+          title: "M7S P3・MMW 攻略",
+          markdown: m7sGuide3,
+          imageBase: assetUrl("guides/m7s"),
+          diagramCount: illustratedDiagramCount(m7sGuide3),
+        },
+        simulator: {
+          title: "M7S P3・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m7s/index.html?phase=p3"),
+          kind: "iframe-html",
+        },
+      },
+    ],
+  },
+  {
+    id: "m8s",
+    shortName: "M8S",
+    name: "阿卡狄亞零式登天鬥技場 次重量級4",
+    englishName: "AAC Cruiserweight M4 (Savage)",
+    category: "savage",
+    status: "live",
+    summary: "MMW 打法的圖文攻略與即時跑位模擬器。",
+    phases: [
+      {
+        id: "p1",
+        order: 1,
+        code: "P1",
+        name: "風嘯劍嚎",
+        subtitle: "前半 / Opening",
+        summary: "前半開場與魔技判讀。",
+        status: "live",
+        guide: {
+          title: "M8S P1・MMW 攻略",
+          markdown: m8sGuide1,
+          imageBase: assetUrl("guides/m8s"),
+          diagramCount: illustratedDiagramCount(m8sGuide1),
+        },
+        simulator: {
+          title: "M8S P1・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m8s/index.html?phase=p1"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p2",
+        order: 2,
+        code: "P2",
+        name: "光狼召喚",
+        subtitle: "前半 / Wolf summons",
+        summary: "前半光狼與連續走位。",
+        status: "live",
+        guide: {
+          title: "M8S P2・MMW 攻略",
+          markdown: m8sGuide2,
+          imageBase: assetUrl("guides/m8s"),
+          diagramCount: illustratedDiagramCount(m8sGuide2),
+        },
+        simulator: {
+          title: "M8S P2・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m8s/index.html?phase=p2"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p3",
+        order: 3,
+        code: "P3",
+        name: "殘影幻狼",
+        subtitle: "前半 / Finale",
+        summary: "前半分身判讀與收尾。",
+        status: "live",
+        guide: {
+          title: "M8S P3・MMW 攻略",
+          markdown: m8sGuide3,
+          imageBase: assetUrl("guides/m8s"),
+          diagramCount: illustratedDiagramCount(m8sGuide3),
+        },
+        simulator: {
+          title: "M8S P3・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m8s/index.html?phase=p3"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p4",
+        order: 4,
+        code: "P4",
+        name: "風震魔印",
+        subtitle: "後半 / Wind seals",
+        summary: "後半開場與島嶼站位。",
+        status: "live",
+        guide: {
+          title: "M8S P4・MMW 攻略",
+          markdown: m8sGuide4,
+          imageBase: assetUrl("guides/m8s"),
+          diagramCount: illustratedDiagramCount(m8sGuide4),
+        },
+        simulator: {
+          title: "M8S P4・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m8s/index.html?phase=p4"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p5",
+        order: 5,
+        code: "P5",
+        name: "颶風之相",
+        subtitle: "後半 / Wind phase",
+        summary: "後半風系機制與隊伍分工。",
+        status: "live",
+        guide: {
+          title: "M8S P5・MMW 攻略",
+          markdown: m8sGuide5,
+          imageBase: assetUrl("guides/m8s"),
+          diagramCount: illustratedDiagramCount(m8sGuide5),
+        },
+        simulator: {
+          title: "M8S P5・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m8s/index.html?phase=p5"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p6",
+        order: 6,
+        code: "P6",
+        name: "咒刃之相",
+        subtitle: "後半 / Curse phase",
+        summary: "後半詛咒與連線走位。",
+        status: "live",
+        guide: {
+          title: "M8S P6・MMW 攻略",
+          markdown: m8sGuide6,
+          imageBase: assetUrl("guides/m8s"),
+          diagramCount: illustratedDiagramCount(m8sGuide6),
+        },
+        simulator: {
+          title: "M8S P6・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m8s/index.html?phase=p6"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p7",
+        order: 7,
+        code: "P7",
+        name: "八連光彈",
+        subtitle: "後半 / Finale",
+        summary: "後半光彈與收尾。",
+        status: "live",
+        guide: {
+          title: "M8S P7・MMW 攻略",
+          markdown: m8sGuide7,
+          imageBase: assetUrl("guides/m8s"),
+          diagramCount: illustratedDiagramCount(m8sGuide7),
+        },
+        simulator: {
+          title: "M8S P7・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m8s/index.html?phase=p7"),
           kind: "iframe-html",
         },
       },

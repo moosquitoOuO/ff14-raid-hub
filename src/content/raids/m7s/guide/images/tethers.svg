@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="王牆 MT、短邊 D3、長邊 D4">
+<rect width="560" height="300" rx="14" fill="#152139"/>
+<rect x="97" y="65" width="360" height="188" fill="#30446a" stroke="#a6bfd8" stroke-width="3"/>
+<path stroke="#f6d581" stroke-width="7" d="M97 65V253"/><path stroke="#98d9ff" stroke-width="7" d="M457 65V253"/><path stroke="#f7a5cf" stroke-width="7" d="M97 253H457"/>
+<g font-family="sans-serif" font-size="19" fill="#f5f7ff" text-anchor="middle"><text x="280" y="36">以當前王牆辨認，不是固定東西</text><text x="160" y="156">王／MT</text><text x="401" y="156">D3 短邊</text><text x="280" y="230">D4 長邊</text></g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="480" viewBox="0 0 660 480" role="img" aria-labelledby="h d">
+<title id="h">千年風化 IQ6000 改：正點塔</title><desc id="d">圓形場地中央為擊退來源。坦補站正點塔，四個 DPS 各走到其連線狼首對側。</desc>
+<rect width="660" height="480" rx="20" fill="#111a29"/>
+<g font-family="system-ui,sans-serif" fill="#ebf5ff">
+<text id="heading" x="26" y="44" font-size="26" font-weight="bold">千年風化 · 第二次暴風後</text>
+<circle cx="220" cy="265" r="172" fill="#1a293c" stroke="#7691ae" stroke-width="2"/>
+<path d="M220 105V425M60 265H380" stroke="#475f7b" stroke-dasharray="5 7"/>
+<g stroke="#b6a4ff" stroke-width="2" stroke-dasharray="7 6" opacity=".75">
+<path d="m131 176 204 204m-26-204L105 380m26-26 204-204M309 354 105 150"/>
+</g>
+<g fill="#144345" stroke="#9eead6" stroke-width="2"><circle cx="220" cy="125" r="24"/><circle cx="360" cy="265" r="24"/><circle cx="220" cy="405" r="24"/><circle cx="80" cy="265" r="24"/></g>
+<g font-size="16" text-anchor="middle" font-weight="700"><text x="220" y="131">A·MT</text><text x="360" y="271">B·ST</text><text x="220" y="411">C·H2</text><text x="80" y="271">D·H1</text></g>
+<g fill="#bee5ec" stroke="#45628c" stroke-width="1.5"><path d="M124 166h14l-7 18zm178 0h14l-7 18zm-178 188h14l-7-18zm178 0h14l-7-18z"/></g>
+<g fill="#2a234a" stroke="#b6a4ff" stroke-width="2"><circle cx="105" cy="150" r="16"/><circle cx="335" cy="150" r="16"/><circle cx="105" cy="380" r="16"/><circle cx="335" cy="380" r="16"/></g>
+<g font-size="13" text-anchor="middle"><text x="105" y="155">D3</text><text x="335" y="155">D4</text><text x="105" y="385">D1</text><text x="335" y="385">D2</text></g>
+<g x="430" font-size="17"><text x="425" y="145">正點塔 · 坦補踩塔例</text><text x="425" y="188" fill="#9eead6">綠圈：每座僅一人</text><text x="425" y="227" fill="#cec3ff">紫線：拉到狼首對側</text><text x="425" y="270">DPS 編號僅為示例；</text><text x="425" y="300">依自己的線找彼端。</text><text x="425" y="354">斜點塔：站位整體轉</text><text x="425" y="384">45°，A/B/C/D→1/2/3/4。</text></g>
+</g></svg>

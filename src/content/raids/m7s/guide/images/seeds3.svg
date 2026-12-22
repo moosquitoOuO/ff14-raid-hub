@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 688 350" role="img" aria-label="近戰冰花：遠程各沿四面牆跑；遠程冰花：近戰整組逆時針留圈">
+<defs><marker id="a" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#fbd582"/></marker></defs>
+<rect width="688" height="350" rx="16" fill="#152139"/>
+<g fill="#f5f7ff" font-family="sans-serif" font-size="21" text-anchor="middle"><text x="172" y="33">近戰冰花：遠程各走自己的牆</text><text x="516" y="33">遠程冰花：近戰整組逆時針</text></g>
+<g fill="#30446a" stroke="#a6bfd8" stroke-width="2"><rect x="35" y="64" width="274" height="258" rx="4"/><rect x="379" y="64" width="274" height="258" rx="4"/></g>
+<g stroke="#fbd582" stroke-width="4" marker-end="url(#a)" fill="none"><path d="M105 77h128"/><path d="M49 142v123"/><path d="M244 309H107"/><path d="M295 248V132"/><path d="M607 133q-33-43-88-22T525 159"/></g>
+<g font-family="sans-serif" font-size="16" fill="#eff4ff" text-anchor="middle"><text x="119" y="102">D3</text><text x="71" y="152">H1</text><text x="231" y="294">D4</text><text x="272" y="246">H2</text><text x="172" y="199">中央正點躲避</text><text x="453" y="257">西南安全</text></g>
+<g fill="#bcadff" stroke="#e1d4ff"><circle cx="105" cy="138" r="9"/><circle cx="243" cy="138" r="9"/><circle cx="105" cy="248" r="9"/><circle cx="243" cy="248" r="9"/><circle cx="516" cy="78" r="9"/><circle cx="393" cy="193" r="9"/><circle cx="516" cy="308" r="9"/><circle cx="639" cy="193" r="9"/></g>
+</svg>

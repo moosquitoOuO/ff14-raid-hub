@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 340" role="img" aria-label="四條六米地烈波及四個正點安全區">
+<defs><clipPath id="arena"><circle cx="190" cy="178" r="126"/></clipPath></defs>
+<rect width="380" height="340" rx="18" fill="#152841"/>
+<text x="190" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#dfedff">地烈波 · 四個正點外緣</text>
+<circle cx="190" cy="178" r="126" fill="#30486a" stroke="#8dcfff" stroke-width="2"/>
+<g clip-path="url(#arena)" fill="#b65b47">
+ <rect x="20" y="115" width="340" height="63" transform="rotate(45 190 178)"/>
+ <rect x="20" y="178" width="340" height="63" transform="rotate(45 190 178)"/>
+ <rect x="20" y="115" width="340" height="63" transform="rotate(135 190 178)"/>
+ <rect x="20" y="178" width="340" height="63" transform="rotate(135 190 178)"/>
+</g>
+<g fill="#8ce4bb"><circle cx="190" cy="64" r="8"/><circle cx="304" cy="178" r="8"/><circle cx="190" cy="292" r="8"/><circle cx="76" cy="178" r="8"/></g>
+<g fill="#f9d195"><circle cx="126" cy="71" r="7"/><circle cx="83" cy="114" r="7"/><circle cx="254" cy="71" r="7"/><circle cx="297" cy="114" r="7"/></g>
+<g fill="#ecf5ff" font-family="sans-serif" font-size="13" text-anchor="middle"><text x="190" y="49">A 北</text><text x="329" y="182">B 東</text><text x="190" y="319">C 南</text><text x="51" y="182">D 西</text></g>
+</svg>

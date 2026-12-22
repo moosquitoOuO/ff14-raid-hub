@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" role="img" aria-label="棍棒要離開王；長刀要進王內圈">
+<rect width="600" height="240" rx="14" fill="#152139"/>
+<g fill="#f5f7ff" font-family="sans-serif" font-size="21" text-anchor="middle"><text x="150" y="37">棍棒：退到外圈</text><text x="450" y="37">長刀：進王身邊</text></g>
+<circle cx="150" cy="135" r="56" fill="#ed786c"/><path fill="#ed786c" fill-rule="evenodd" d="M357 59H543V211H357ZM498 135A48 48 0 1 1 402 135A48 48 0 1 1 498 135Z"/><g fill="#dff4a5"><circle cx="222" cy="135" r="8"/><circle cx="475" cy="135" r="8"/></g><g fill="#242033" font-size="19" font-family="sans-serif" text-anchor="middle"><text x="150" y="142">王</text><text x="450" y="142" fill="#f5f7ff">王</text></g></svg>

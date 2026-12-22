@@ -91,8 +91,10 @@ for (const [phase, hasSimulator] of [
   }
 }
 
-// M5S shares one simulator host; its phase query selects the starting section.
-copyDir(join(root, "src/content/raids/m5s/realtime"), join(root, "public/sims/m5s"));
-copyDir(join(root, "src/content/raids/m5s/guide/images"), join(root, "public/guides/m5s/images"));
+// Each Savage raid shares a simulator host; its phase query selects the starting section.
+for (const raid of ["m5s", "m6s", "m7s", "m8s"]) {
+  copyDir(join(root, "src/content/raids", raid, "realtime"), join(root, "public/sims", raid));
+  copyDir(join(root, "src/content/raids", raid, "guide/images"), join(root, "public/guides", raid, "images"));
+}
 
 console.log("Synced simulator hosts and guide diagrams into public/.");

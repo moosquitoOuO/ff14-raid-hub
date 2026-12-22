@@ -82,6 +82,30 @@ test("M5S accepts only released phase routes, for both guides and simulations", 
   assert.equal(db.prepare("SELECT count(*) AS n FROM feedback").get().n, 6);
 });
 
+for (const [raid, count] of [["m6s",5], ["m7s",3], ["m8s",7]]) {
+  test(raid + " accepts only released guide and sim phase paths", async () => {
+    const { db, send } = setup();
+    for (let i = 1; i <= count; i++) {
+      const phase = "p" + i;
+      for (const view of ["guide", "sim"]) {
+        const payload = { ...valid(), raid, phase, view, kind: view, seed: view === "sim" ? raid + "-seed" : "" };
+        for (const expected of [201,200]) {
+          const response = await send(payload);
+          assert.equal(response.status, expected);
+          assert.deepEqual(await response.json(), { ok: true, id: payload.id });
+        }
+        const row = db.prepare("SELECT page,seed FROM feedback WHERE id=?").get(payload.id);
+        assert.equal(row.page, origin + "/ff14-raid-hub/#/raid/" + raid + "/" + phase + "/" + view);
+        assert.equal(row.seed, payload.seed);
+      }
+    }
+    for (const phase of ["p0", "p" + (count+1), "P1", "../p1"]) {
+      assert.equal((await send({ ...valid(), raid, phase })).status, 400);
+    }
+    assert.equal(db.prepare("SELECT count(*) AS n FROM feedback").get().n, count * 2);
+  });
+}
+
 test("the atomic cap still allows receipt replays", async () => {
   const { send } = setup();
   const payload = valid();

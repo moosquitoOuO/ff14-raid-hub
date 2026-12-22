@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 278" role="img" aria-labelledby="title desc">
+ <title id="title">M6S MMW 四槍：落地二二分攤</title>
+ <desc id="desc">飛到安全角以後，面朝場地中心。H1 和 D3 靠內，H2 和 D4 靠外，MT 和 D1 在左，ST 和 D2 在右。</desc>
+ <rect width="320" height="278" rx="12" fill="#132039"/>
+ <path d="M20 61H300L160 252Z" fill="#263c58" stroke="#7395b4" stroke-width="2"/>
+ <path d="M160 66V247" stroke="#66839b" stroke-dasharray="5 5"/>
+ <path d="M160 53V28m-7 8 7-8 7 8" stroke="#f2d488" fill="none" stroke-width="2"/>
+ <g font-family="system-ui,sans-serif" text-anchor="middle" font-weight="700">
+  <text x="160" y="19" fill="#eaf6ff" font-size="14">場地中心方向</text>
+  <g fill="#9adcc4" stroke="#18293e" stroke-width="1">
+   <rect x="117" y="77" width="86" height="29" rx="10"/>
+   <rect x="117" y="172" width="86" height="29" rx="10" fill="#e2bb82"/>
+   <rect x="65" y="119" width="81" height="29" rx="10" fill="#8fc2f0"/>
+   <rect x="174" y="119" width="81" height="29" rx="10" fill="#8fc2f0"/>
+  </g>
+  <g fill="#172c3d" font-size="13">
+   <text x="160" y="96">H1／D3 內</text>
+   <text x="105" y="138">MT／D1 左</text>
+   <text x="215" y="138">ST／D2 右</text>
+   <text x="160" y="191">H2／D4 外</text>
+  </g>
+  <text x="160" y="265" fill="#b9d3ec" font-size="12">相對位置示意；落地先分開，再結算 6m 分攤</text>
+ </g>
+</svg>

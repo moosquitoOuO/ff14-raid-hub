@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" role="img" aria-label="四面牆的雙人分攤">
+<rect width="500" height="300" rx="14" fill="#152139"/>
+<rect x="123" y="26" width="254" height="248" fill="#30446a" stroke="#a6bfd8" stroke-width="3"/>
+<g font-family="sans-serif" font-size="20" fill="#f5f7ff" text-anchor="middle"><text x="250" y="58">北／MT・D3</text><text x="250" y="253">南／ST・D4</text><text x="171" y="145">西</text><text x="175" y="170">H1・D1</text><text x="326" y="145">東</text><text x="326" y="170">H2・D2</text></g><circle cx="250" cy="153" r="13" fill="#c9abff"/>
+</svg>

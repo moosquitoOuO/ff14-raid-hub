@@ -28,7 +28,7 @@ jobs:
           cache: npm
 
       - name: Install and check
-        run: npm ci && npm run check && npm run check:uwu && npm run check:m5s
+        run: npm ci && npm run check && npm run check:uwu && npm run check:m5s && npm run check:m678s
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

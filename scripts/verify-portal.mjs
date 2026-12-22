@@ -72,7 +72,7 @@ async function smokeSimulator(spec, frame) {
     }, stateOpts);
     return "real-time-clock-start";
   }
-  if (spec.name.startsWith("m5s/")) {
+  if (/^m[5-8]s\//.test(spec.name)) {
     const phase = spec.name.split("/")[1];
     if (new URL(frame.url()).searchParams.get("phase") !== phase) fail(spec.name + ": wrong iframe phase");
     await frame.waitForFunction((id) => document.querySelector("#phase")?.value === id, stateOpts, phase);
@@ -102,7 +102,7 @@ async function smokeSimulator(spec, frame) {
       document.documentElement.dataset.running === "true" &&
       Math.abs(Number(document.documentElement.dataset.x) - x) < 0.01 &&
       Number(document.documentElement.dataset.elapsed) < 1, stateOpts, initialX);
-    if (phase === "p2") {
+    if (spec.name === "m5s/p2/sim") {
       await frame.waitForFunction(() => {
         const readout = document.querySelector("#status")?.textContent ?? "";
         const mechanic = document.querySelector("#mechanic")?.textContent ?? "";
@@ -178,7 +178,7 @@ try {
         { timeout: 20000 },
         spec.images,
       );
-      if (spec.name.startsWith("m5s/") && spec.images < 1) fail(spec.name + ": expected illustrated mechanism");
+      if (/^m[5-8]s\//.test(spec.name) && spec.images < 1) fail(spec.name + ": expected illustrated mechanism");
       const imageState = await page.evaluate(() =>
         [...document.querySelectorAll(".diagram-figure img")].map((img) => ({
           src: img.getAttribute("src"),
@@ -440,7 +440,7 @@ try {
   await navTo("/");
   await assertHeader(null);
   const readCards = () => navigationPage.$$eval(".raid-card", (cards) => cards.map((el) => el.getAttribute("href")));
-  for (const [category, expected] of [["ultimate", ["#/raid/tea", "#/raid/uwu"]], ["savage", ["#/raid/m5s"]]]) {
+  for (const [category, expected] of [["ultimate", ["#/raid/tea", "#/raid/uwu"]], ["savage", ["#/raid/m5s", "#/raid/m6s", "#/raid/m7s", "#/raid/m8s"]]]) {
     await navigationPage.click(`.header-nav a[href="#/category/${category}"]`);
     await waitForRoute(`/category/${category}`);
     await navigationPage.waitForSelector(`.header-nav a[href="#/category/${category}"][aria-current="page"]`);
@@ -462,6 +462,24 @@ try {
   if (returnHref !== "#" + guideReturn) fail("M5S feedback lost its guide context");
   await navigationPage.click(".feedback-page .back-link");
   await waitForRoute(guideReturn);
+  for (const [raid, final] of [["m6s",5], ["m7s",3], ["m8s",7]]) {
+    await navTo("/raid/" + raid + "/p1/guide");
+    await assertHeader(raid);
+    await assertLink('.phase-navigation--top a[rel="next"]', "#/raid/" + raid + "/p2/guide");
+    if (await navigationPage.$('.phase-navigation--top a[rel="prev"]')) fail(raid + " first guide wraps");
+    await navigationPage.click('.phase-hero a[href*="/feedback?"]');
+    await navigationPage.waitForSelector(".feedback-context");
+    const url = new URLSearchParams(new URL(navigationPage.url()).hash.split("?")[1]);
+    if (url.get("raid") !== raid || url.get("phase") !== "p1" || url.get("view") !== "guide") {
+      fail(raid + " feedback context missing");
+    }
+    await navigationPage.click(".feedback-page .back-link");
+    await navigationPage.waitForSelector(".guide-body");
+    await navTo("/raid/" + raid + "/p" + final + "/sim");
+    await assertHeader(raid);
+    await assertLink('.phase-navigation--simulator a[rel="prev"]', "#/raid/" + raid + "/p" + (final - 1) + "/sim");
+    if (await navigationPage.$('.phase-navigation--simulator a[rel="next"]')) fail(raid + " last simulator wraps");
+  }
   await navTo("/raid/uwu/p2/guide");
   await assertHeader("uwu");
   await assertLink('.phase-navigation--top a[rel="prev"]', "#/raid/uwu/p1/guide");
@@ -493,6 +511,13 @@ try {
     await assertLink('.phase-navigation--simulator a[rel="next"]', "#/raid/m5s/p3/sim");
     const m5Fits = await navigationPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     if (!m5Fits) fail("M5S simulator shell overflows at " + width);
+    for (const raid of ["m6s", "m7s", "m8s"]) {
+      await navTo("/raid/" + raid + "/p2/sim");
+      await assertHeader(raid);
+      await assertLink('.phase-navigation--simulator a[rel="next"]', "#/raid/" + raid + "/p3/sim");
+      const fits = await navigationPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+      if (!fits) fail(raid + " simulator shell overflows at " + width);
+    }
     await navTo("/raid/uwu/p2/sim");
     await assertHeader("uwu");
     await assertLink('.phase-navigation--simulator a[rel="prev"]', "#/raid/uwu/p1/guide");
