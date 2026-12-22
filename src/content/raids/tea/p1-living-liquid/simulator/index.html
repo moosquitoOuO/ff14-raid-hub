@@ -1,166 +1,319 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="dark">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>早八健康步道｜絕亞 P1 小怪無視模擬器</title>
-<style>
-:root{color-scheme:dark;--bg:#0f1218;--bg-elevated:#171c26;--bg-card:#1c2330;--bg-soft:#222a3a;--line:rgba(212,168,83,.22);--line-strong:rgba(230,194,120,.45);--text:#f3ead6;--text-muted:#b7ad97;--brass:#d4a853;--brass-bright:#e6c278;--danger:#e07a6a;--ok:#7dcea0;--focus:#e6c278;--arena-bg:#0b0d12;--on-accent:#1b1408}
-html[data-theme=light]{color-scheme:light;--bg:#f4eddf;--bg-elevated:#f9f0df;--bg-card:#fbf5e9;--bg-soft:#efe4cf;--line:rgba(122,90,28,.18);--line-strong:rgba(154,116,40,.4);--text:#241c12;--text-muted:#5d5344;--brass:#9a7428;--brass-bright:#b8892f;--danger:#b42318;--ok:#1f7a4d;--focus:#9a7428}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}button,select{font:inherit;color:inherit;background:var(--bg-elevated);border:1px solid var(--line-strong);border-radius:999px;min-height:40px;padding:5px 13px;cursor:pointer}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--focus);outline-offset:2px}button[aria-pressed=true]{color:var(--brass-bright);background:var(--bg-soft)}button.primary{background:var(--brass);color:var(--on-accent);font-weight:700}button:disabled{opacity:.55;cursor:default}.bar,.controls,.moves,.roles{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar{padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg-elevated)}h1{font-size:1.15rem;margin:0;margin-right:auto}h2{font-size:1rem;margin:0 0 4px}.tag{color:var(--brass-bright);font-weight:700}.layout{display:grid;grid-template-columns:minmax(0,650px) minmax(245px,1fr);gap:16px;max-width:1080px;margin:auto;padding:16px}.panel{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}.muted,small{color:var(--text-muted)}p{margin:4px 0 10px}.board{position:relative;background:var(--arena-bg);border:1px solid var(--line);margin:10px 0;border-radius:16px;overflow:hidden}canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}#overlay{position:absolute;inset:0;background:rgba(11,13,18,.87);color:#f3ead6;display:grid;place-content:center;text-align:center;padding:18px}#overlay[hidden]{display:none}.tools{margin-top:8px}.status{padding:8px 0;color:var(--brass-bright);font-weight:700}.fail{color:var(--danger)}.pass{color:var(--ok)}#attempts{padding-left:20px;margin:6px 0;max-height:185px;overflow:auto}kbd{font:inherit;padding:0 4px;border:1px solid var(--line);border-radius:4px}.moves button{min-width:44px}.side p:last-child{margin-bottom:0}@media(max-width:750px){.layout{grid-template-columns:1fr;gap:4px;padding:10px}.bar{padding:8px 10px}.roles{gap:5px}.roles button{padding:4px 9px}.side{display:grid;grid-template-columns:1fr;gap:3px}.panel{margin-bottom:6px}}
-</style>
-</head>
-<body>
-<header class="bar"><span class="tag">TEA P1</span><h1>活水・小怪無視</h1><button type="button" id="theme">◐ 主題</button><button type="button" id="reset">重新開始 (R)</button></header>
-<main class="layout">
-<section aria-label="練習場">
-<div class="roles" id="roles" role="group" aria-label="選擇職能"></div>
-<div class="status" id="status" role="status">準備就緒</div>
-<div class="board">
-<canvas id="arena" width="640" height="640" tabindex="0" aria-label="活水站位練習場：可以點按、觸控或用方向鍵移動角色"></canvas>
-<div id="overlay"><div><h2>準備就緒</h2><p>讀水柱、走站位、按工作、結算。</p><button type="button" id="start" class="primary">開始練習</button></div></div>
-</div>
-<div class="moves" aria-label="觸控方向"><button type="button" data-move="0,-1" aria-label="向上移動">↑</button><button type="button" data-move="-1,0" aria-label="向左移動">←</button><button type="button" data-move="0,1" aria-label="向下移動">↓</button><button type="button" data-move="1,0" aria-label="向右移動">→</button></div>
-<div class="controls tools" id="actions" aria-label="機制工作"></div>
-<p class="muted"><kbd>WASD</kbd>／方向鍵、點住場地拖曳或方向按鈕移動；<kbd>1</kbd>～<kbd>6</kbd> 做工作；<kbd>Space</kbd>／<kbd>Enter</kbd> 結算。</p>
-</section>
-<aside class="side">
-<div class="panel"><h2>練習設定</h2>
-<div class="controls"><button type="button" id="hint" aria-pressed="true">分階段練習（有提示）</button><select id="pattern" aria-label="相對北水柱方位"><option value="random">水柱方向：隨機</option><option value="0">尖端朝北（練習）</option><option value="90">尖端朝東（練習）</option><option value="180">尖端朝南（練習）</option><option value="270">尖端朝西（練習）</option></select></div>
-<p class="muted">本工具為可旋轉的分鏡站位練習。方位、職能分工和先後順序可練。黃圈是示意站位，不是實際判定邊界；跳到下一格代表事件已結算。本工具不重現即時走速、技能冷卻、精確碰撞、傷害或所有出生位置。</p></div>
-<div class="panel"><h2>目前分鏡</h2><p id="cue"></p><p class="muted" id="pick" aria-live="polite"></p><button id="confirm" class="primary" type="button">結算站位與工作</button></div>
-<div class="panel"><h2>判定紀錄</h2><ol id="attempts"></ol><div id="result" role="status"></div></div>
-<div class="panel muted"><h2>場地圖例</h2><p>藍環＝水柱；金色＝你的角色／練習提示；紅點＝王的參考位置或小怪。橘虛線＝已鎖定的第一輪扇形方向。水球圖只示意可能的路徑。</p><p>採 らげクワ版本：D3／D4／H2 引水扇，H1 拉一隻西南小怪。</p></div>
-</aside>
-</main>
+<html lang="zh-Hant" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>早八健康步道｜絕亞 P1 活水・小怪無視模擬器</title><style>
+
+:root, html[data-theme="dark"] {
+  --bg:#0f1218; --bg-elevated:#171c26; --bg-card:#1c2330; --bg-soft:#222a3a;
+  --line:rgba(212,168,83,.22); --line-strong:rgba(230,194,120,.45);
+  --text:#f3ead6; --text-muted:#b7ad97; --text-faint:#8d8473;
+  --brass:#d4a853; --brass-bright:#e6c278; --brass-deep:#9a7428;
+  --danger:#e07a6a; --ok:#7dcea0; --shadow:0 18px 50px rgba(0,0,0,.38);
+  --header-bg:rgba(15,18,24,.88); --code-bg:#121722;
+  --callout-tip:rgba(212,168,83,.12); --callout-note:rgba(125,176,206,.12); --callout-warning:rgba(224,122,106,.14);
+  --focus:#e6c278;
+  --surface:var(--bg-card); --surface-elevated:var(--bg-elevated); --border:var(--line); --border-strong:var(--line-strong);
+  --accent-gold:var(--brass); --accent-gold-hover:var(--brass-bright);
+  --warn:#e6c278; --on-accent:#1b1408; --arena-bg:#0b0d12; --sel-bg:rgba(212,168,83,.16);
+}
+html[data-theme="light"] {
+  --bg:#f6f0e4; --bg-elevated:#fffaf1; --bg-card:#fffdf8; --bg-soft:#efe4cf;
+  --line:rgba(122,90,28,.18); --line-strong:rgba(154,116,40,.4);
+  --text:#241c12; --text-muted:#5d5344; --text-faint:#7a6f5e;
+  --brass:#9a7428; --brass-bright:#b8892f; --brass-deep:#7a5a1c;
+  --danger:#b42318; --ok:#1f7a4d; --shadow:0 16px 40px rgba(70,50,16,.12);
+  --header-bg:rgba(246,240,228,.9); --code-bg:#f3ead8;
+  --callout-tip:rgba(184,137,47,.12); --callout-note:rgba(47,102,144,.1); --callout-warning:rgba(180,35,24,.1);
+  --focus:#9a7428; --warn:#8a5a00; --on-accent:#1b1408; --arena-bg:#0b0d12; --sel-bg:rgba(184,137,47,.18);
+}
+:root {
+  --font-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","WenQuanYi Micro Hei",sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:20px; --radius-pill:999px;
+}
+* { box-sizing:border-box; }
+html, body { height:100%; margin:0; background:var(--bg); }
+body { color:var(--text); font-family:var(--font-sans); line-height:1.5; font-size:15px; overflow:hidden; }
+.mono, .timer, kbd { font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
+kbd { font-size:.82em; padding:1px 6px; border-radius:6px; border:1px solid var(--line-strong); background:var(--code-bg); color:var(--text); margin:0 1px; }
+.sim-root { height:100vh; height:100dvh; display:flex; flex-direction:column; background:var(--bg); color:var(--text); }
+.sim-topbar { flex:0 0 auto; display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; padding:8px 14px; background:var(--header-bg); border-bottom:1px solid var(--line); }
+.sim-badge { border-radius:999px; padding:2px 10px; font-size:.75rem; font-weight:750; color:var(--brass-bright); background:rgba(212,168,83,.12); border:1px solid var(--line); white-space:nowrap; }
+.sim-title { font-weight:800; font-size:1rem; white-space:nowrap; }
+.sim-sub { font-size:.74rem; color:var(--text-faint); white-space:nowrap; }
+.sim-spacer { margin-left:auto; }
+@media (max-width:1520px) { .sim-sub { display:none; } }
+@media (max-width:1400px) {
+  .sim-topbar { gap:6px 10px; padding:8px 10px; }
+  .segmented button { padding:6px 10px; }
+  .btn { padding:6px 12px; }
+}
+.grp { display:inline-flex; align-items:center; gap:6px; }
+.grp-label { font-size:.78rem; color:var(--text-muted); white-space:nowrap; }
+.pills { display:inline-flex; gap:5px; flex-wrap:nowrap; }
+.pill { border-radius:999px; border:1px solid var(--line); background:var(--bg-elevated); color:var(--text); width:30px; height:30px; padding:0; font-weight:750; font-size:.86rem; cursor:pointer; font-family:var(--font-mono); }
+.pill:hover { border-color:var(--line-strong); color:var(--brass-bright); }
+.pill[aria-pressed="true"] { background:var(--sel-bg); border-color:var(--line-strong); color:var(--brass-bright); }
+.segmented { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--bg-elevated); }
+.segmented button { border:0; background:transparent; color:var(--text-muted); padding:6px 12px; cursor:pointer; font-weight:700; font-size:.84rem; font-family:inherit; white-space:nowrap; }
+.segmented button[aria-pressed="true"] { background:var(--sel-bg); color:var(--brass-bright); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:999px; border:1px solid var(--line); background:var(--bg-elevated); color:var(--text); padding:6px 14px; font-size:.86rem; font-weight:650; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.btn:focus-visible, .pill:focus-visible, .segmented button:focus-visible, select:focus-visible, summary:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+.btn-primary { background:linear-gradient(180deg,var(--brass-bright),var(--brass)); color:var(--on-accent); border-color:transparent; }
+.btn-primary:hover { filter:brightness(1.05); }
+.btn-secondary { background:var(--bg-soft); border-color:var(--line-strong); }
+.btn-secondary:hover, .btn-secondary[aria-pressed="true"] { color:var(--brass-bright); background:var(--sel-bg); }
+.btn-ghost { background:transparent; color:var(--text-muted); }
+.btn-ghost:hover, .btn-ghost[aria-pressed="true"] { border-color:var(--line-strong); color:var(--brass-bright); }
+.btn-ghost[aria-pressed="true"] { background:var(--sel-bg); }
+select.sel { border-radius:999px; border:1px solid var(--line-strong); background:var(--bg-soft); color:var(--text); padding:5px 10px; font-size:.82rem; font-family:inherit; cursor:pointer; max-width:270px; }
+.sim-main { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) clamp(300px,26vw,360px); gap:12px; padding:10px 12px 12px; }
+.arena-col { min-height:0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.arena-info { width:100%; display:flex; justify-content:space-between; gap:4px 8px; font-size:.94rem; line-height:1.35; color:var(--text-muted); flex-wrap:wrap; }
+.arena-info .gold { color:var(--brass-bright); }
+.arena-stage { flex:1 1 auto; min-height:0; width:100%; container-type:size; display:flex; align-items:center; justify-content:center; }
+.arena-box { position:relative; width:min(100cqw,100cqh,720px); height:min(100cqw,100cqh,720px); }
+.arena-box canvas { width:100%; height:100%; display:block; border-radius:12px; background:var(--arena-bg); border:1px solid var(--line); touch-action:none; outline:none; }
+.ready-overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; padding:16px; border-radius:12px; background:rgba(9,8,14,.66); color:#f3ead6; }
+.ready-overlay .ttl { font-size:22px; font-weight:800; }
+.ready-overlay .keys { font-size:.82rem; line-height:2; color:#f3ead6; max-width:440px; }
+.ready-overlay kbd { background:rgba(255,255,255,.08); border-color:rgba(230,194,120,.45); color:#f3ead6; }
+.control-dock { flex:0 0 auto; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; }
+.keyhelp { font-size:.78rem; color:var(--text-muted); }
+.side-dock { min-height:0; display:flex; flex-direction:column; gap:8px; overflow:auto; padding-right:2px; }
+.card { background:linear-gradient(180deg,var(--bg-card),var(--bg-elevated)); border:1px solid var(--line); border-radius:16px; padding:10px 12px; flex:0 0 auto; }
+.card h3 { margin:0 0 6px; font-size:.8rem; color:var(--brass-bright); letter-spacing:.04em; }
+details.card > summary { cursor:pointer; font-size:.82rem; font-weight:700; color:var(--brass-bright); letter-spacing:.04em; list-style-position:inside; }
+details.card[open] > summary { margin-bottom:6px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { border-radius:999px; padding:2px 9px; font-size:.78rem; background:var(--bg-soft); border:1px solid var(--line); }
+.chip.ok { color:var(--ok); } .chip.warn { color:var(--warn); } .chip.danger { color:var(--danger); }
+.cue { font-size:1rem; line-height:1.5; }
+.cue.warn { color:var(--warn); font-weight:750; }
+.cue.muted { color:var(--text-muted); font-size:.9rem; }
+.result { border-radius:16px; padding:12px 14px; border:1px solid var(--line); flex:0 0 auto; }
+.result.pass { background:rgba(125,206,160,.14); border-color:var(--ok); }
+.result.fail { background:var(--callout-warning); border-color:var(--danger); }
+.result.demo { background:var(--callout-tip); border-color:var(--line-strong); }
+.result.demo .rt { color:var(--brass-bright); }
+.result .tip { margin-top:8px; padding:6px 8px; border-radius:10px; background:var(--bg-soft); border:1px solid var(--line); font-size:.8rem; line-height:1.5; }
+.result .tip b { color:var(--brass-bright); }
+.result .rt { font-size:1.15rem; font-weight:800; }
+.result.pass .rt { color:var(--ok); } .result.fail .rt { color:var(--danger); }
+.result .rt-sub { font-size:.84rem; font-weight:650; color:var(--text-muted); }
+.sum-meta { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:.78rem; color:var(--text-muted); margin-top:3px; }
+.chk { list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:3px; }
+.chk li { display:grid; grid-template-columns:16px auto 1fr; gap:6px; align-items:baseline; font-size:.8rem; padding:0; }
+.chk .ic { font-weight:800; text-align:center; }
+.chk .dt { text-align:right; color:var(--text-muted); font-size:.76rem; }
+.chk li.ok .ic { color:var(--ok); } .chk li.bad .ic, .chk li.bad .dt { color:var(--danger); } .chk li.na .ic { color:var(--text-faint); }
+.result .why { margin-top:8px; font-size:.82rem; }
+.result .why ul { margin:3px 0 0; }
+.result ul { margin:6px 0 0; padding-left:18px; font-size:.86rem; }
+.result .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.small { font-size:.82rem; line-height:1.6; }
+.small ul { margin:4px 0 0 16px; padding:0; }
+.logline { font-size:.8rem; }
+.logline.bad { color:var(--danger); }
+.logbox { max-height:180px; overflow:auto; }
+@media (max-width:980px) {
+  body { overflow:auto; }
+  .sim-root { height:auto; min-height:100dvh; }
+  .sim-main { grid-template-columns:1fr; }
+  .arena-stage { flex:0 0 auto; aspect-ratio:1/1; width:min(100%,720px); }
+}
+
+.ready-overlay[hidden], [hidden]{display:none!important}.control-dock button{min-height:36px;touch-action:none}.arena-info {max-width:720px}.pills{flex-wrap:wrap}.pill{width:36px}.sim-topbar button{min-height:32px}.logbox{max-height:220px}.result:empty{display:none}.danger{color:var(--danger)}.gold{color:var(--brass-bright)}.meter{height:9px;border-radius:6px;background:var(--bg-soft);overflow:hidden}.meter>i{display:block;height:100%;background:var(--brass)}@media(max-width:600px){.sim-main{padding:8px;gap:8px}.sim-topbar{gap:5px 8px}.control-dock{gap:5px}.btn{padding:5px 10px}.side-dock{overflow:visible}.arena-stage{width:100%}}
+</style></head><body><div class="sim-root">
+<header class="sim-topbar"><span class="sim-badge">TEA P1</span><span class="sim-title">活水・小怪無視</span><span class="sim-sub">らげクワ式</span><span class="sim-spacer"></span><div class="grp"><span class="grp-label">職能</span><div class="pills" id="roles"></div></div><select class="sel" id="pattern" aria-label="水柱方位"><option value="random">水柱：隨機</option><option value="0">北</option><option value="45">東北</option><option value="90">東</option><option value="135">東南</option><option value="180">南</option><option value="225">西南</option><option value="270">西</option><option value="315">西北</option></select><div class="segmented" id="modes"><button data-mode="guide" aria-pressed="true">引導</button><button data-mode="challenge" aria-pressed="false">挑戰</button><button data-mode="demo" aria-pressed="false">自動示範</button></div><button id="theme" class="btn">◐ 主題</button><button id="reset" class="btn btn-ghost">重試 R</button></header>
+<main class="sim-main"><section class="arena-col"><div class="arena-info"><span><b class="gold mono" id="timer">0.0s</b>　<span id="phase">準備就緒</span></span><span id="status">8／8 無失誤</span></div><div class="arena-stage"><div class="arena-box"><canvas id="arena" width="720" height="720" tabindex="0" aria-label="即時活水模擬場，WASD、方向鍵或觸控移動"></canvas><div class="ready-overlay" id="overlay"><div class="ttl" id="overlay-title">活水 P1・小怪無視</div><div class="keys" id="overlay-text">從開打至轉場，七名 AI 會隨時間執行分工。選職能後開始；注意水柱、王的面向、球線與減傷。</div><button class="btn btn-primary" id="start">開始練習</button></div></div></div>
+<div class="control-dock"><button class="btn" data-move="w">↑</button><button class="btn" data-move="a">←</button><button class="btn" data-move="s">↓</button><button class="btn" data-move="d">→</button><button class="btn btn-secondary" id="skill"></button><button class="btn btn-secondary" id="mit"></button><button class="btn btn-secondary" id="burst">X 爆發</button><button class="btn" id="pause">Ⅱ 暫停</button></div><div class="keyhelp">WASD／方向鍵／按住場地移動　Q 職能技能　E 減傷／補血　X 爆發　P 暫停</div></section>
+<aside class="side-dock"><div class="card"><h3>目前提示</h3><div class="cue" id="cue"></div><div class="chips" id="chips"></div></div><div class="card"><h3>人形本體 HP（練習模型）</h3><div class="meter"><i id="hp"></i></div><div class="small" id="hptext"></div></div><div class="result" id="result" hidden></div><div class="card"><h3>戰鬥紀錄</h3><div class="logbox" id="log" aria-live="polite"></div></div><details class="card" open><summary>場地及判定說明</summary><div class="small">青環／黃箭頭：你。藍環：水柱；紅色：王、手／小怪；藍球：沿出生快照位置走直線。引導模式的黃圈是建議站位，挑戰不顯示。<p>採 らげクワ：D3／D4／H2 引扇，H1 拉西南小怪。相對北／西／東為三柱，南側空缺；可整體旋轉。兩輪蒸氣層數保守地累計，不宣稱精確持續時間；高血量小怪碰王／手會爆炸。時間依 <a href="https://github.com/quisquous/cactbot/blob/main/ui/raidboss/data/05-shb/ultimate/the_epic_of_alexander.txt#L7-L23" target="_blank" rel="noopener" style="color:inherit">戰鬥記錄</a>，路線依 <a href="https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815" target="_blank" rel="noopener" style="color:inherit">影片圖解</a>／<a href="https://jp.finalfantasyxiv.com/lodestone/character/29855765/blog/5390102/" target="_blank" rel="noopener" style="color:inherit">實戰筆記</a>。場地尺度、出生點、扇角、蒸氣半徑、速度、技能持續時間／傷害及輸出為近似模型，不是遊戲精確數值。水柱旋轉及球來源為練習變化，不聲稱覆蓋所有實際組合。固定演練 MT 後續雙死刑減傷，不模擬全職業技能循環。</p></div></details></aside></main></div>
 <script>
 "use strict";
-const el=id=>document.getElementById(id);
-const roleNames=["MT","ST","H1","H2","D1","D2","D3","D4"];
-const jobs=["無額外工作","坦克換仇恨／防禦","引水扇","支援／團減","拉西南小怪","原地等約一個 GCD"];
-const points={north:[0,-.72],sw:[-.78,0],se:[.78,0],nv:[-.48,-.66],wv:[-.86,.40],ev:[.86,.40],ni:[.04,.25],wi:[-.70,.62],ei:[.72,.62],center:[0,0],south:[0,.58],outer:[0,.83],west:[-.56,.64],h1:[-.55,.11]};
-const columns=["north","sw","se"], visible=["nv","wv","ev"];
-const bait={D3:["nv","ni"],D4:["wv","wi"],H2:["ev","ei"]};
-const label={nv:"北柱相對西側",wv:"西側水柱的外側",ev:"東側水柱的外側",ni:"本體組前緣／偏中路",wi:"西側水柱的南外緣",ei:"東側水柱的南外緣",center:"場中",south:"南側本體組",outer:"原站位：南側外圈",west:"西南外圈",h1:"西南小怪外側（與大隊分開）"};
-const stages={VISIBLE:1,INVISIBLE:2,PAIN:3,WAIT:4,ORB:5};
-const steps=[
- {name:"三柱出現・手分裂",task:r=>r==="MT"?["south",1,"把本體拉相對南。"]:r==="ST"?["center",1,"拉住手，暫留場中。"]:bait[r]?[bait[r][0],0,"先到自己的水柱誘導位待命。"]:["south",0,"跟本體組準備分裂後爆發。"]},
- {name:"手張掌・可見水扇鎖定",task:r=>r==="MT"?["outer",1,"手亮張掌才挑釁，帶手靠近本體，向外吃雙死刑。"]:r==="ST"?["south",0,"確認 MT 接手後，回南側本體組。"]:bait[r]?[bait[r][0],2,"留在誘導位到第一輪預兆出現。結算後，下一格才移動。"]:["south",0,"留在本體背側，別跟坦站正面。"]},
- {name:"可見扇已亮・躲第一輪、引第二輪",task:r=>bait[r]?[bait[r][1],2,r==="D3"?"扇形已鎖向西。避開那道扇，沿中路朝南，把第二輪引向本體組前緣。":"扇形已亮。走出扇面，留在原水柱的南外緣引第二輪，別先回人群。"]:r==="MT"?["outer",0,"守住原王位，不跟引扇組移動。"]:["south",0,"留南側，避免站到不同水柱的扇面重疊處。"]},
- {name:"水球出現・第一次苦痛之手結算",task:r=>[r==="MT"?"outer":"south",3,"不可見扇已結算。合流上盾／團減；水球亮起時，先在原位吃第一次苦痛之手。"]},
- {name:"苦痛之手已結算・不急著拉王",task:r=>r==="MT"?["outer",5,"留原位再打約一個 GCD；選擇並結算這個動作後才拉王。"]:r==="H1"?["h1",4,"球線出現後，單點西南小怪，別帶到大隊。"]:["south",0,"等坦開始拉王再一起走外圈。"]},
- {name:"沿外側避水球・後續死刑",task:r=>r==="H1"?["h1",0,"已拉走小怪，留在大隊外側並避開水球。"]:["west",r==="MT"?1:0,r==="MT"?"等待已結束，沿南側外圈拉王往西南，開減傷吃後續死刑。":"沿南側外圈往西南，不要從球線中間抄近路。"]}
-];
-const cv=el("arena"), ctx=cv.getContext("2d"), scale=256, c=320;
-let role="MT", started=false, finished=false, angle=0, i=0, hint=true, chosen=null, attempts=0, position=[0,0], last=[0,0], gate=false, cutCenter=false;
-function rotate(v,a=angle){return [v[0]*Math.cos(a)-v[1]*Math.sin(a),v[0]*Math.sin(a)+v[1]*Math.cos(a)]}
-const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-const point=id=>rotate(points[id]);
-function move(x,y){
- if(!started||finished)return;
- const n=Math.hypot(x,y), cl=Math.max(1,n/.98), next=[x/cl,y/cl];
- if(i===stages.ORB&&role!=="H1"){
-   for(let k=0;k<=10;k++){const p=[last[0]+(next[0]-last[0])*k/10,last[1]+(next[1]-last[1])*k/10];
-     const local=rotate(p,-angle); if(local[0]<-.15&&local[0]>-.49&&local[1]>.65)gate=true;
-     if(Math.hypot(...local)<.48)cutCenter=true;
+const $=id=>document.getElementById(id), cv=$("arena"), ctx=cv.getContext("2d");
+const roles=["MT","ST","H1","H2","D1","D2","D3","D4"], bait={D3:0,D4:1,H2:2};
+const C=[[0,-.76],[-.76,0],[.76,0]], V=[[-.36,-.66],[-.84,-.20],[.84,-.20]], I=[[0,.14],[-.76,.38],[.76,.38]];
+const DOLLS=[[.18,-.36],[-.36,-.08],[-.27,.25],[.36,.08]];
+const times=[[11.4,"第一次扇形死刑"],[19.5,"瀑布・水柱／手分裂"],[30.5,"手掌亮起（近似）"],[33.0,"可見水扇鎖定（近似）"],[35.8,"手掌距離判定"],[36.7,"可見水扇"],[37.7,"雙死刑"],[38.7,"不可見水扇"],[39.7,"小怪蒸氣"],[41.6,"水球"],[42.8,"苦痛之手"],[45.3,"MT 拉王（約一 GCD）"],[50.3,"小怪蒸氣"],[56.7,"後續雙死刑"],[70,"第二次苦痛之手"]];
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1]], mul=(a,k)=>[a[0]*k,a[1]*k], dist=(a,b)=>Math.hypot(...sub(a,b)), unit=v=>mul(v,1/(Math.hypot(...v)||1)), copy=v=>[...v];
+const clamp=p=>mul(p,Math.min(1, .974/(Math.hypot(...p)||1)));
+const moveToward=(a,b,s)=>dist(a,b)<=s?copy(b):add(a,mul(unit(sub(b,a)),s));
+const angleDiff=(a,b)=>Math.acos(Math.max(-1,Math.min(1,unit(a)[0]*unit(b)[0]+unit(a)[1]*unit(b)[1])));
+const hitCone=(p,o,d,half,len)=>dist(p,o)<len&&(dist(p,o)<.016||angleDiff(sub(p,o),d)<half);
+const ROT=(p,deg)=>{let r=deg*Math.PI/180;return[p[0]*Math.cos(r)-p[1]*Math.sin(r),p[0]*Math.sin(r)+p[1]*Math.cos(r)]};
+let selected="MT",mode="guide",g=null,keys=new Set(),pointer=null,last=0;
+const assignment={MT:"Q 無敵／挑釁手",ST:"Q 接手",H1:"Q 單點西南小怪",H2:"Q 團盾",D1:"Q 手・牽制",D2:"Q 手・牽制",D3:"Q 遠敏團減",D4:"Q 手・昏亂"};
+const groupSlot={ST:[.12,.48],H1:[-.13,.50],H2:[.15,.50],D1:[-.065,.49],D2:[.065,.49],D3:[0,.39],D4:[-.17,.50]};
+const endSlot={ST:[-.71,.48],H2:[-.63,.52],D1:[-.65,.47],D2:[-.67,.43],D3:[-.58,.48],D4:[-.62,.40]};
+function route(r,t){
+ if(t<19.5)return r==="MT"?[0,.22]:r==="ST"?[.12,-.20]:[(roles.indexOf(r)-4)*.045,-.19];
+ if(t<30.5){if(r==="MT")return[0,.88];if(r==="ST")return[.12,-.04];if(r in bait)return V[bait[r]];return groupSlot[r];}
+ if(t<33.05){if(r==="MT")return[0,.88];if(r==="ST")return[.12,.48];if(r in bait)return V[bait[r]];return groupSlot[r];}
+ if(t<38.75){if(r==="MT")return[0,.88];if(r in bait)return I[bait[r]];return groupSlot[r];}
+ if(t<41.6){return r==="MT"?[0,.88]:groupSlot[r];}
+ if(r==="H1")return t<43.0?[-.38,.63]:[-.46,.77];
+ if(t<45.3)return r==="MT"?[0,.88]:groupSlot[r];
+ if(t<46.35)return r==="MT"?[-.28,.90]:[groupSlot[r][0],.78];
+ if(t<48.15)return r==="MT"?[-.52,.80]:[-.41+groupSlot[r][0]*.3,.77];
+ if(t<50.0)return r==="MT"?[-.81,.49]:[-.64,.62];
+ return r==="MT"?[-.88,.35]:endSlot[r];
+}
+function make(){
+ let deg=$("pattern").value==="random"?Math.floor(Math.random()*8)*45:Number($("pattern").value);
+ let actors=Object.fromEntries(roles.map(r=>[r,{p:route(r,0),face:[0,1],errors:[],hp:100,water:-1,exhaust:0,uses:{},mit:-1,burst:false}]));
+ const first=Math.floor(Math.random()*3),second=(first+1+Math.floor(Math.random()*2))%3;
+ return {t:0,deg,orbPair:[first,second],actors,body:{p:[0,.04],face:[0,1],owner:"MT"},hand:{p:[.05,.02],face:[0,1],owner:"MT"},split:false,palm:null,claimed:false,dolls:DOLLS.map(p=>({p:copy(p),owner:null})),orbs:[],cols:C.map(copy),visible:[],waves:[],flash:[],log:[],done:new Set(),hp:100,state:"ready",mistakes:[],mitigated:false};
+}
+function note(s,text,bad=false){s.log.unshift({t:s.t,text,bad});if(s.log.length>40)s.log.pop();}
+function fail(s,text,r=null){if(s.state!=="running")return;const msg=(r?r+"：":"")+text;s.mistakes.push(msg);if(r)s.actors[r].errors.push(text);note(s,msg,true);if(mode==="challenge"){s.state="failed";}}
+function action(s,r,k,auto=false){
+ const a=s.actors[r],t=s.t;if(s.state!=="running")return;
+ if(k==="x"){if(t<19.5||t>30){if(!a.burst&&!auto)note(s,r+"：爆發須在分裂後使用",true);return;}if(!a.burst){a.burst=true;note(s,r+" 分裂後爆發");}return;}
+ if(k==="e"){
+   if(t<11.4&&t>=5||t>=38.7&&t<42.8||t>=51&&t<=56.7){
+     a.mit=t+10;a.uses[t<11.4?"first":t<42.8?"pain":"last"]=true;note(s,r+" "+(r==="H1"?"補血／團減":"個人／團隊減傷"));if(r==="H1"&&t>=38.7&&t<42.8) s.actors.MT.hp=100;
+   }else if(!auto)note(s,r+"：減傷時機不在本輪演練窗口",true);return;
+ }
+ if(k!=="q")return;
+ if(r==="ST"&&s.split&&t<30.5){s.hand.owner="ST";a.uses.hand=true;note(s,"ST 接手");}
+ else if(r==="MT"&&t>=30.5&&t<35.0&&!s.claimed){
+   if(dist(a.p,s.hand.p)>1.28){if(!auto)note(s,"挑釁距離不足",true);return;}
+   s.hand.owner="MT";s.claimed=true;note(s,"MT 挑釁手");
+ }else if(r==="MT"&&t>=35&&t<37.7){a.uses.inv=true;note(s,"MT 無敵");}
+ else if(r==="H1"&&t>=41.6&&t<45.0&&s.dolls[2].owner===null){if(dist(a.p,s.dolls[2].p)>.83){if(!auto)note(s,"西南小怪超出練習距離",true);return;}s.dolls[2].owner=r;a.uses.doll=true;note(s,"H1 單點西南小怪");}
+ else if(r==="H2"&&t>=38.7&&t<42.8){a.uses.shield=true;note(s,"H2 不可見扇後團盾");}
+ else if((r==="D1"||r==="D2"||r==="D4")&&t>=30.5&&t<42.8){a.uses.handMit=true;note(s,r+" 手・減傷（分工簡化）");}
+ else if(r==="D3"&&t>=30.5&&t<42.8){a.uses.handMit=true;note(s,r+" 團減");}
+ else if(!auto)note(s,r+"：目前沒有可用的指定技能",true);
+}
+function autoActions(s,r){const a=s.actors[r];let acts=[[8,"e","first"],[25,"x","burst"],[40.2,"e","pain"],[54,"e","last"]];
+ if(r==="ST")acts.push([20.0,"q","hand"]);
+ if(r==="MT"){acts.push([30.65,"q","claim"],[35.5,"q","inv"]);}
+ if(r==="H1")acts.push([41.65,"q","doll"]);if(r==="H2")acts.push([40.5,"q","shield"]);
+ if(r.startsWith("D"))acts.push([34,"q","handMit"]);
+ for(const [at,k,tag] of acts)if(s.t>=at&&!a.uses["auto"+tag]){a.uses["auto"+tag]=true;action(s,r,k,true);}
+}
+function followBoss(s,b,dt){let a=s.actors[b.owner];let d=dist(b.p,a.p);if(d>.155)b.p=moveToward(b.p,add(a.p,mul(unit(sub(b.p,a.p)),.155)),dt*.31);b.face=unit(sub(a.p,b.p));}
+function buster(s,b,name,double=false){let owner=s.actors[b.owner];for(const r of roles){let a=s.actors[r];if(r===b.owner){if(double){if(!a.uses.inv)fail(s,"雙死刑未開無敵",r);else a.hp=32;}else if(a.mit<s.t)fail(s,name+" 未開減傷",r);}
+ else if(hitCone(a.p,b.p,b.face,Math.PI/4,.74))fail(s,name+" 掃到非目標",r);}
+ s.flash.push({o:copy(b.p),d:copy(b.face),half:Math.PI/4,len:.74,until:s.t+.45});}
+function nearest(s,o){return roles.slice().sort((a,b)=>dist(s.actors[a].p,o)-dist(s.actors[b].p,o))[0];}
+function waves(s,visible){let list=visible?s.visible:s.cols.map((o,i)=>{const r=nearest(s,o);return {o,d:unit(sub(s.actors[r].p,o)),r,i};});
+ let hits=Object.fromEntries(roles.map(r=>[r,0]));
+ for(const w of list){for(const r of roles)if(hitCone(s.actors[r].p,w.o,w.d,.29,1.28))hits[r]++;
+   const expected=["D3","D4","H2"][w.i];if(w.r!==expected)fail(s,"水柱 "+(w.i+1)+" 被 "+w.r+" 奪走，應由 "+expected+" 引導");
+   s.flash.push({...w,half:.29,len:1.28,until:s.t+.48});
+ }
+ for(const r of roles){const a=s.actors[r];if(hits[r]>1||(hits[r]&&a.water>s.t))fail(s,"水耐性下降，重複命中水扇",r);
+ else if(visible&&hits[r]){fail(s,"沒有躲開可見扇（水傷／擊退）",r);a.p=clamp(add(a.p,mul(unit(sub(a.p,list.find(w=>hitCone(a.p,w.o,w.d,.29,1.28)).o)),.18)));}else if(hits[r])a.water=s.t+5;}
+ note(s,visible?"第一輪水扇結算":"第二輪水扇結算（無預兆）");
+}
+function steam(s){for(const r of roles){const n=s.dolls.filter(d=>!d.fed&&dist(s.actors[r].p,d.p)<.235).length;s.actors[r].exhaust+=n;if(s.actors[r].exhaust>=2)fail(s,"小怪蒸氣累積兩層（跨輪也計）",r);}note(s,"小怪蒸氣結算");s.steamUntil=s.t+.55;}
+function tick(s,dt,input=null){
+ if(s.state!=="running")return;s.t+=dt;let t=s.t;
+ for(const r of roles){const a=s.actors[r];const goal=r===selected&&mode!=="demo"?(input?clamp(input):null):route(r,t);
+  if(goal){let p=moveToward(a.p,goal,.32*dt);if(dist(p,a.p)>.00001)a.face=unit(sub(p,a.p));a.p=p;}
+  if(r!==selected||mode==="demo")autoActions(s,r);
+ }
+ followBoss(s,s.body,dt);if(s.split)followBoss(s,s.hand,dt);
+ if(t>=33)for(const d of s.dolls){if(d.fed)continue;if(d.owner){const a=s.actors[d.owner];if(dist(d.p,a.p)>.15)d.p=moveToward(d.p,add(a.p,mul(unit(sub(d.p,a.p)),.15)),dt*.22);}if(!d.fed&&[s.body,s.hand].some(b=>dist(b.p,d.p)<.13)){d.fed=true;fail(s,"高血量小怪接觸王／手，餵食爆炸");}}
+ if(t<19.5)s.hp=Math.max(78,100-t*1.1);else{const power=roles.filter(r=>s.actors[r].burst).length; s.hp=Math.max(0,s.hp-dt*(.56+power*.065));}
+ for(let i=0;i<times.length;i++){const [at,name]=times[i];if(t<at||s.done.has(at))continue;s.done.add(at);
+   switch(at){
+    case 11.4:buster(s,s.body,name);break;
+    case 19.5:s.split=true;s.hp=50;s.hand.p=[.06,.01];note(s,name);break;
+    case 30.5:s.palm=dist(s.body.p,s.hand.p)>.45?"open":"closed";if(s.palm==="closed")fail(s,"手與本體太近，未引出張掌");note(s,s.palm==="open"?"手張掌 → 接手":"手握拳");break;
+    case 33:s.visible=s.cols.map((o,i)=>{let r=nearest(s,o);return{o,d:unit(sub(s.actors[r].p,o)),r,i}});note(s,name);break;
+    case 35.8:if(!s.claimed||dist(s.body.p,s.hand.p)>.27)fail(s,"張掌判定時本體和手未集合");else note(s,name+" 通過");break;
+    case 36.7:waves(s,true);break;
+    case 37.7:buster(s,s.body,name,true);buster(s,s.hand,name,true);break;
+    case 38.7:waves(s,false);break;
+    case 39.7:steam(s);break;
+    case 41.6:s.orbs=[{p:copy(s.cols[s.orbPair[0]]),target:copy(s.body.p)},{p:copy(s.cols[s.orbPair[1]]),target:copy(s.hand.p)}].map(o=>({...o,origin:copy(o.p),d:unit(sub(o.target,o.p)),gone:false}));note(s,name+"：已鎖定王的位置");break;
+    case 42.8:if(!s.actors.H2.uses.shield||!s.actors.H1.uses.pain||s.actors.MT.hp<90||roles.filter(r=>s.actors[r].uses.pain||s.actors[r].uses.handMit).length<5)fail(s,"苦痛之手：團盾／補血／減傷不足（無敵不生效）");else note(s,"第一次苦痛之手：扛過");s.mitigated=true;break;
+    case 45.3:if(dist(s.actors.MT.p,[0,.88])>.24)fail(s,"MT 過早帶王，應在苦痛之手後約一 GCD 再走");break;
+    case 50.3:steam(s);break;
+    case 56.7:buster(s,s.body,name);buster(s,s.hand,name);if(!s.actors.H1.uses.doll)fail(s,"H1 未拉走西南小怪");note(s,name);break;
+    case 70:fail(s,"第二次苦痛之手前本體未擊殺");if(s.state==="running")s.state="failed";break;
    }
+   if(s.state!=="running")return;
  }
- position=next;last=next;draw();
+ for(const o of s.orbs)if(!o.gone){
+  o.p=add(o.p,mul(o.d,.105*dt));
+  const hits=[...roles.map(r=>({p:s.actors[r].p,n:r,rad:.035})),{p:s.body.p,n:"本體",rad:.095},{p:s.hand.p,n:"手",rad:.08},...s.dolls.filter(d=>!d.fed).map((d,i)=>({p:d.p,n:"小怪"+(i+1),rad:.04}))];
+  for(const h of hits)if(dist(o.p,h.p)<.045+h.rad){fail(s,"水球碰撞："+h.n);o.gone=true;break;}
+  if(Math.hypot(...o.p)>1.04)o.gone=true;
+ }
+ if(s.split&&t>56.7&&s.hp<=0){s.state=s.mistakes.length?"failed":"passed";note(s,s.state==="passed"?"本體擊殺，進入 P1.5":"完成演練，但有失誤");}
 }
-function circle(v,size,fill,stroke){ctx.beginPath();ctx.arc(c+v[0]*scale,c+v[1]*scale,size*scale,0,2*Math.PI);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
-function line(a,b,color,dashed=false){ctx.beginPath();ctx.moveTo(c+a[0]*scale,c+a[1]*scale);ctx.lineTo(c+b[0]*scale,c+b[1]*scale);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.setLineDash(dashed?[6,8]:[]);ctx.stroke();ctx.setLineDash([])}
-function txt(v,t,color="#f3ead6"){ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font='bold 16px sans-serif';ctx.fillText(t,c+v[0]*scale,c+v[1]*scale)}
+const CN=360,S=305;function xy(p){let q=ROT(p,g.deg);return[CN+q[0]*S,CN+q[1]*S]}
+function circle(p,r,fill,stroke,width=2){let [x,y]=xy(p);ctx.beginPath();ctx.arc(x,y,r*S,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+function line(a,b,color,wide=2,dash=[]){ctx.beginPath();ctx.moveTo(...xy(a));ctx.lineTo(...xy(b));ctx.strokeStyle=color;ctx.lineWidth=wide;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
+function text(p,str,color="#f3ead6",size=14){ctx.fillStyle=color;ctx.font="bold "+size+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(str,...xy(p))}
+function cone(w,fill,stroke){let d=ROT(w.d,g.deg),[x,y]=xy(w.o),a=Math.atan2(d[1],d[0]);ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,w.len*S,a-w.half,a+w.half);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}
+function floor(){ctx.fillStyle="#1d1812";ctx.fillRect(0,0,720,720);circle([0,0],1.055,"#2b221c","#3c2d1f",7);circle([0,0],1,"#694c31","#eee5d5",2);circle([0,0],.93,"#59402d","#c19f6b",2);circle([0,0],.82,"#634832","#9b7d54",2);circle([0,0],.47,null,"#a28153",2);circle([0,0],.23,null,"#a28153",2);
+ for(let i=0;i<24;i++){let a=i*Math.PI*2/24,d=[Math.sin(a),Math.cos(a)];circle(mul(d,.98),.013,"#d6b471","#6c4b29",1);if(i%3===0)line(mul(d,.05),mul(d,.93),"#a28452",1.6);}
+ for(let i=0;i<16;i++){let a=i*Math.PI/8,d=[Math.sin(a),Math.cos(a)];line(mul(d,1.01),mul(d,1.05),"#a18550",7);}
+ for(const [p,t,c] of [[[0,-1.12],"A","#f28672"],[[1.12,0],"B","#f5d276"],[[0,1.12],"C","#83bff4"],[[-1.12,0],"D","#bd91e1"]])text(ROT(p,-g.deg),t,c,16);
+}
 function draw(){
- ctx.clearRect(0,0,640,640);circle([0,0],1,"#252c36","#a48858");
- for(let j=0;j<8;j++){const a=j*Math.PI/4;line([0,0],[Math.sin(a),Math.cos(a)],"#494534")}
- circle([0,0],.78,null,"#645c4d");circle([0,0],.48,null,"#645c4d");
- [[0,-1.08,"A","#f08672"],[1.08,0,"B","#edd172"],[0,1.08,"C","#83bff4"],[-1.08,0,"D","#bd91e1"]].forEach(([x,y,t,col])=>txt([x,y],t,col));
- for(const n of columns)circle(point(n),.104,"#284b66","#98d8f8");
- if(i<stages.ORB){circle(point("south"),.080,"#663b3c","#f4a89a");txt(point("south"),"本");circle(i===0?point("center"):rotate([.17,.48]),.066,"#663b3c","#f4a89a");txt(i===0?point("center"):rotate([.17,.48]),"手");}
- if(i===stages.INVISIBLE){
-   for(let k=0;k<columns.length;k++)line(point(columns[k]),point(visible[k]),"#fac092",true);
- }
- if(i>=stages.PAIN){
-   const old=rotate([.17,.51]);if(i===stages.ORB){circle(old,.067,"#663b3c","#f4a89a");txt(old,"舊");}
-   for(const n of ["north","se"]){line(point(n),old,"#8adfff",true);circle(point(n),.040,"#8adfff");}
-   circle(rotate([-.34,.29]),.055,"#674448","#f4a89a");txt(rotate([-.34,.29]),"怪");
- }
- if(started&&hint&&!finished){
-   const [id]=steps[i].task(role);
-   circle(point(id),.125,"rgba(232,197,116,.17)","#ffe096");
-   if(i===stages.ORB&&role!=="H1"){const turn=rotate([-.30,.76]);line(point("outer"),turn,"#e6c278",true);line(turn,point("west"),"#e6c278",true)}
- }
- circle(position,.046,"#f2cd79","#ffedbb");txt(position,role,"#201708");
+ floor();
+ if(g.split){for(const p of g.cols){circle(p,.09,"#2d6583","#8bdbf5",3);circle(p,.045,"#a6e6fa",null);}text(C[0],"相對北","#d3edff",14);}
+ if(g.t>=33){for(const d of g.dolls){if(d.fed)continue;if(g.steamUntil>g.t)circle(d.p,.235,"#ff924944","#ffb879");circle(d.p,.047,"#7b3d30","#ffaf89");text(d.p,"怪","#ffe7c4",12);}}
+ if(g.t>=33&&g.t<36.7)for(const w of g.visible)cone({...w,half:.29,len:1.28},"#ffab5844","#ffbe71");
+ g.flash=g.flash.filter(w=>w.until>g.t);for(const w of g.flash)cone(w,"#ff6e3e44","#fa9563");
+ for(const o of g.orbs)if(!o.gone){if(mode!=="challenge")line(o.p,add(o.p,mul(o.d,1.2)),"#66e4ff",2,[7,8]);circle(o.p,.045,"#76d9f5","#eaffff",3);}
+ for(const b of [g.body,...(g.split?[g.hand]:[])]){circle(b.p,b===g.body?.095:.08,"#954f44","#f9ad91",2);line(b.p,add(b.p,mul(b.face,.12)),"#ffd1a5",3);text(b.p,b===g.body?"本體":g.palm==="open"?"手・掌":"手","#ffedcf",13);}
+ if(mode!=="challenge"&&g.state==="running"){let p=route(selected,g.t);circle(p,.083,"#e6c27822","#e6c278",2);}
+ for(const r of roles.filter(r=>r!==selected).concat(selected)){let a=g.actors[r],human=r===selected,col=r.startsWith("D")?"#dd7e78":r.startsWith("H")?"#8ace9c":"#7aaee4";
+ if(human)circle(a.p,.052,null,"#6be8ff",3);
+ circle(a.p,.035,a.hp>0?col:"#444","#f5eee3",1.5);line(add(a.p,mul(a.face,.045)),add(a.p,mul(a.face,.075)),human?"#ffe34d":"#e5dfce",human?4:2);text(add(a.p,[0,-.068]),r,human?"#89f7ff":"#fff5e3",13);}
 }
-function refresh(){
- const step=steps[i], task=step.task(role);
- el("status").textContent=finished?"本輪已結束":started?`${i+1}／${steps.length}　${step.name}`:"準備就緒";
- el("cue").textContent=finished?"按「重新開始」重練，或換職能練另一個分工。":!started?"選好職能與水柱方向，開始後讀場地。":hint?`${task[2]} 建議站位：${label[task[0]]}。`:"根據場地與階段名稱判斷站位、選工作，再結算。";
- el("pick").textContent=chosen===null?"尚未選工作":`已選：${jobs[chosen]}`;
- el("confirm").disabled=!started||finished;
- document.querySelectorAll("#actions button").forEach((btn,n)=>{btn.disabled=!started||finished;btn.setAttribute("aria-pressed",String(chosen===n))});
- document.querySelectorAll("#roles button").forEach((btn,n)=>btn.setAttribute("aria-pressed",String(roleNames[n]===role)));
- draw();
+function cue(s){let t=s.t,r=selected;if(t<11.4)return r==="MT"?"面向相對場外，開 E 擋第一下死刑。":"在本體背側，避免扇形死刑。";
+ if(t<19.5)return"等瀑布分裂後才爆發（X）。";
+ if(t<30.5)return r==="MT"?"找三柱空缺南側，把本體拉南。":r==="ST"?"Q 拉手到中央附近，讓手張掌。":r in bait?"分裂後爆發（X），到指定水柱旁待命。":"分裂後 X 爆發；只打人形本體。";
+ if(t<33.05)return r==="MT"?"手亮張掌，Q 挑釁手。":r==="ST"?"確認 MT 接手，再回南隊。":r in bait?"等可見扇鎖定才走。":"留本體背側，DPS 交 Q 指定團減。";
+ if(t<38.7)return r==="MT"?"兩王朝外。35 秒起 Q 無敵。":r in bait?"已鎖定！避開可見扇，仍保留最近者引下一輪。":"避免可見水扇；留在本體背側，DPS 交 Q。";
+ if(t<41.6)return r==="H2"?"立即收南，Q 補盾；E 減傷。":r==="H1"?"E 補坦、團減，無敵後坦要補滿。":"收南；E 減傷，等苦痛之手。";
+ if(t<45.3)return r==="H1"?"球亮相，Q單點西南小怪後引走。":"先吃苦痛之手，再等約一個 GCD，不要先拉王。";
+ if(t<51)return r==="H1"?"避球，讓小怪離開球線。":"沿南側外圈跟隊走到西南，別從球線抄近路。";
+ if(t<56.7)return r==="MT"?"面向外側，E 減傷扛第二組死刑。":"避免王正面，E 支援減傷。";
+ return"持續打人形本體，第二次苦痛之手前完成。";}
+function update(){
+ $("timer").textContent=g.t.toFixed(1)+"s";
+ $("phase").textContent=(times.find(([t])=>t>g.t)||times.at(-1))[1];
+ $("status").textContent=g.state==="paused"?"已暫停":g.mistakes.length?g.mistakes.length+" 次失誤":"8／8 無失誤";
+ $("cue").textContent=mode==="challenge"?"自行讀場、執行職能分工。下一事件："+$("phase").textContent:cue(g);
+ $("skill").textContent=selected==="MT"?(g.t<30.5?"Q 挑釁手":!g.claimed?"Q 挑釁手":"Q 無敵"):assignment[selected];
+ $("mit").textContent=selected==="H1"?"E 補血／團減":"E 減傷";
+ $("chips").textContent=(g.actors[selected].burst?"爆發已交　":"")+(g.actors[selected].mit>g.t?"減傷中　":"")+(g.actors[selected].water>g.t?"水耐性下降　":"")+(g.actors[selected].exhaust?"蒸氣 "+g.actors[selected].exhaust+" 層":"");
+ $("hp").style.width=g.hp+"%";$("hptext").textContent=Math.round(g.hp)+"%　｜　第二次苦痛之手 70.0s";
+ $("pause").textContent=g.state==="paused"?"▶ 繼續":"Ⅱ 暫停";$("pause").disabled=!(g.state==="running"||g.state==="paused");
+ $("overlay").hidden=g.state==="running";$("overlay-title").textContent=g.state==="ready"?"活水 P1・小怪無視":g.state==="paused"?"已暫停":g.state==="passed"?(mode==="demo"?"示範完成":"成功！完整通過 P1"):"演練未通過";
+ $("overlay-text").textContent=g.state==="ready"?"由開場到轉場，其他七人由 AI 自動執行；請選職能及模式。":g.state==="paused"?"時間與機制已暫停。":g.state==="passed"?"人形本體已擊殺，可以接 P1.5 麻將 1211。":g.mistakes[0]||"請重試。";
+ $("start").textContent=g.state==="paused"?"繼續":g.state==="ready"?"開始練習":"再試一次";
+ $("result").hidden=!["passed","failed"].includes(g.state);$("result").className="result "+(g.state==="passed"?"pass":"fail");$("result").textContent=g.state==="passed"?"✓ 本體擊殺，完成演練":"失誤："+g.mistakes.join("；");
+ const log=$("log");if(log.dataset.last!==g.log.map(l=>l.t+":"+l.text).join("|")){log.dataset.last=g.log.map(l=>l.t+":"+l.text).join("|");log.replaceChildren(...g.log.map(l=>{let d=document.createElement("div");d.className="logline"+(l.bad?" bad":"");d.textContent=l.t.toFixed(1)+"s　"+l.text;return d;}));}
 }
-function setState(active){
- started=active;finished=false; i=0; chosen=null;attempts=0;gate=false;cutCenter=false;position=[0,0];last=position;
- const mode=el("pattern").value;angle=(mode==="random"?[0,90,180,270][Math.floor(Math.random()*4)]:Number(mode))*Math.PI/180;
- el("overlay").hidden=active;el("attempts").replaceChildren();el("result").textContent="";el("result").className="";refresh();
- if(active)cv.focus();
-}
-function choose(n){if(!started||finished)return;chosen=n;refresh();}
-function check(){
- if(!started||finished)return;
- if(chosen===null){el("pick").textContent="請先選工作；不需要額外動作也有選項。";return}
- const [target, job]=steps[i].task(role), issues=[];
- if(dist(position,point(target))>.145)issues.push("站位不符："+label[target]);
- if(chosen!==job)issues.push("本段應選："+jobs[job]);
- if(i===stages.ORB&&role!=="H1"&&(!gate||cutCenter))issues.push("沒有沿南側外圈進西南，別直線穿過場內。");
- const item=document.createElement("li");
- item.textContent=`${steps[i].name}：${issues.length?issues.join("；"):"通過"}`;
- el("attempts").append(item);
- if(issues.length){
-   item.className="fail";attempts++;
-   if(hint&&i===stages.ORB&&role!=="H1"){position=point("outer");last=position;gate=false;cutCenter=false;}
-   if(!hint){finished=true;el("result").className="fail";el("result").textContent="挑戰未通過。重新開始再試。";}
- }else if(i===steps.length-1){
-   finished=true;el("result").className="pass";el("result").textContent=`六段通過（重試 ${attempts} 次）。接 P1.5：麻將 1211。`;
- }else{
-   i++;chosen=null;
-   if(i===stages.ORB&&role!=="H1"){position=point("outer");last=position;gate=false;cutCenter=false;}
- }
- refresh();
-}
-function addButton(parent,label,fn){const btn=document.createElement("button");btn.type="button";btn.textContent=label;btn.onclick=fn;parent.append(btn)}
-roleNames.forEach(r=>addButton(el("roles"),r,()=>{role=r;setState(started)}));
-jobs.forEach((j,n)=>addButton(el("actions"),`${n+1} ${j}`,()=>choose(n)));
-el("start").onclick=()=>setState(true);el("reset").onclick=()=>setState(true);el("confirm").onclick=check;
-el("pattern").onchange=()=>setState(started);
-el("hint").onclick=()=>{hint=!hint;el("hint").textContent=hint?"分階段練習（有提示）":"正式挑戰（無提示）";el("hint").setAttribute("aria-pressed",String(hint));setState(started)};
-const portalThemeKey="ff14-raid-portal-theme";
-const localThemeKey="p1-tea-theme";
-const validTheme=t=>t==="dark"||t==="light";
-function applyTheme(t){if(validTheme(t))document.documentElement.dataset.theme=t;}
-const queryTheme=new URLSearchParams(location.search).get("theme");
-try{applyTheme(localStorage.getItem(parent===window?localThemeKey:portalThemeKey));}catch{}
-applyTheme(queryTheme);
-el("theme").onclick=()=>{const t=document.documentElement.dataset.theme==="light"?"dark":"light";applyTheme(t);try{localStorage.setItem(localThemeKey,t)}catch{}};
-window.addEventListener("storage",e=>{if(e.key===portalThemeKey)applyTheme(e.newValue);});
-function nudge(x,y){move(position[0]+x*.1,position[1]+y*.1)}
-document.querySelectorAll("[data-move]").forEach(btn=>btn.onclick=()=>nudge(...btn.dataset.move.split(",").map(Number)));
-function ptr(e){const r=cv.getBoundingClientRect();move(((e.clientX-r.left)/r.width*640-c)/scale,((e.clientY-r.top)/r.height*640-c)/scale)}
-cv.addEventListener("pointerdown",e=>{if(!started||finished||!e.isPrimary)return;cv.setPointerCapture(e.pointerId);cv.focus();ptr(e)});
-cv.addEventListener("pointermove",e=>{if(cv.hasPointerCapture(e.pointerId))ptr(e)});
-window.addEventListener("keydown",e=>{
- const k=e.key.toLowerCase();
- if(e.altKey||e.metaKey||e.ctrlKey||e.target instanceof HTMLSelectElement)return;
- if(k==="r"){e.preventDefault();setState(true);return}
- if(!started||finished)return;
- const direction={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[k];
- if(direction){e.preventDefault();nudge(...direction)}
- else if(/^[1-6]$/.test(k)){e.preventDefault();choose(Number(k)-1)}
- else if((k===" "||k==="enter")&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();check();}
-});
-setState(false);
-</script>
-</body>
-</html>
+function reset(start=false){g=make();g.state=start?"running":"ready";keys.clear();pointer=null;last=performance.now();document.querySelectorAll("#roles button").forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===selected)));update();draw();if(start)cv.focus();}
+function pause(){if(g.state==="running"){g.state="paused";keys.clear();pointer=null;}else if(g.state==="paused"){g.state="running";cv.focus();}update();}
+function skill(k){if(mode!=="demo")action(g,selected,k);}
+$("start").onclick=()=>g.state==="paused"?pause():reset(true);$("reset").onclick=()=>reset(true);$("pause").onclick=pause;
+$("skill").onclick=()=>skill("q");$("mit").onclick=()=>skill("e");$("burst").onclick=()=>skill("x");
+roles.forEach(r=>{let b=document.createElement("button");b.textContent=r;b.className="pill";b.onclick=()=>{selected=r;reset();};$("roles").append(b);});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));reset();});
+$("pattern").onchange=()=>reset();
+const keyMap={arrowup:"w",arrowleft:"a",arrowdown:"s",arrowright:"d"};
+window.addEventListener("keydown",e=>{if(e.target instanceof HTMLSelectElement||e.ctrlKey||e.altKey||e.metaKey)return;let k=keyMap[e.key.toLowerCase()]||e.key.toLowerCase();if("wasd".includes(k)&&k.length===1){e.preventDefault();keys.add(k);pointer=null;}else if(!e.repeat&&["q","e","x","p","r"].includes(k)){e.preventDefault();if(k==="p")pause();else if(k==="r")reset(true);else skill(k);}});
+window.addEventListener("keyup",e=>keys.delete(keyMap[e.key.toLowerCase()]||e.key.toLowerCase()));
+window.addEventListener("blur",()=>{keys.clear();pointer=null;});
+document.querySelectorAll("[data-move]").forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.move);pointer=null;};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.move);});
+function ptr(e){let rect=cv.getBoundingClientRect();pointer=clamp(ROT([((e.clientX-rect.left)/rect.width*720-CN)/S,((e.clientY-rect.top)/rect.height*720-CN)/S],-g.deg));}
+cv.onpointerdown=e=>{if(g.state==="running"){cv.setPointerCapture(e.pointerId);cv.focus();ptr(e);}};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))ptr(e);};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>{pointer=null;};
+function frame(now){let dt=Math.min(.1,(now-last)/1000);last=now;if(g.state==="running"){let v=[Number(keys.has("d"))-Number(keys.has("a")),Number(keys.has("s"))-Number(keys.has("w"))];let input=Math.hypot(...v)>0?add(g.actors[selected].p,mul(ROT(unit(v),-g.deg),.2)):pointer;while(dt>.00001){let step=Math.min(dt,.02);tick(g,step,input);dt-=step;} }draw();update();requestAnimationFrame(frame);}
+const themeKey="ff14-raid-portal-theme";function theme(t){if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}
+try{theme(localStorage.getItem(parent===window?"p1-tea-theme":themeKey));}catch{}theme(new URLSearchParams(location.search).get("theme"));
+$("theme").onclick=()=>{let t=document.documentElement.dataset.theme==="dark"?"light":"dark";theme(t);try{localStorage.setItem("p1-tea-theme",t)}catch{}};window.addEventListener("storage",e=>{if(e.key===themeKey)theme(e.newValue);});
+reset();requestAnimationFrame(frame);
+// Read-only telemetry for browser verification; no stage jump or bypass.
+window.__TEA_P1_STATE__=()=>({t:g.t,state:g.state,deg:g.deg,actors:structuredClone(g.actors),mistakes:[...g.mistakes],hp:g.hp,orbs:structuredClone(g.orbs),body:structuredClone(g.body),hand:structuredClone(g.hand)});
+</script></body></html>

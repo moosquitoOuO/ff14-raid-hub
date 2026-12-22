@@ -16,7 +16,7 @@ type SwordKind = "motion" | "stillness";
 type FinalWordRole = "bigLight" | "smallLight" | "bigDark" | "smallDark";
 type AlphaRole = "bigCircle" | "lightning" | "share" | "none";
 type BetaRole = "bigLight" | "bigDark" | "smallLight" | "smallDarkNear" | "smallDarkFar" | "smallDarkNone";
-type ExaPattern = "A" | "A_mirror" | "B" | "B_mirror";
+type ExaPattern = "A" | "A_mirror" | "B" | "B_mirror" | "C" | "C_mirror";
 
 interface Vec2 {
   x: number;
@@ -37,6 +37,8 @@ interface Actor {
   fwRole?: FinalWordRole;
   alphaRole?: AlphaRole;
   betaRole?: BetaRole;
+  betaTether?: "near" | "far";
+  facing?: number;
   prisonOrder?: number;
   jailed?: boolean;
   jailedCage?: number;
@@ -78,6 +80,8 @@ interface SimState {
   fwMarchActive: boolean;
   fwMarchChecked: boolean;
   fwSword2Done: boolean;
+  fwStackMarkers: SlotId[];
+  fwNorth: SlotId[];
   fwGuidanceOrder: ("spread" | "stack")[];
   fwGuidance1Done: boolean;
   fwGuidance2Done: boolean;
@@ -95,10 +99,16 @@ interface SimState {
   betaMarchStarted: boolean;
   betaMarchActive: boolean;
   betaFiveShareDone: boolean;
+  betaJumpsDone: boolean;
+  betaJumpCenters: Partial<Record<"B"|"C"|"D",Vec2>>;
   betaSpreadShareDone: boolean;
   betaDonutDone: boolean;
   // Module 4 (Exatrines)
   exaPattern: ExaPattern;
+  exaRounds: 1|2;
+  exaRound: 1|2;
+  exaRoundStart: number;
+  exaTankHits: number;
   exaWave1Done: boolean;
   exaWave2Done: boolean;
   exaWave3Done: boolean;
@@ -160,52 +170,21 @@ const GEAR_TILES: Record<string, { id: string; x: number; y: number; r: number }
   t10: { id: "t10", x: -145.5, y: -84, r: 76 },
 };
 
-// Accurate 9-tile 3x3 floor for Module 4 (神聖大審判 地火): center + 8 outer tiles
-const EXA_TILES: Record<string, { id: string; x: number; y: number; r: number }> = {
-  nw: { id: "nw", x: -132, y: -132, r: 64 },
-  n:  { id: "n",  x: 0,    y: -132, r: 64 },
-  ne: { id: "ne", x: 132,  y: -132, r: 64 },
-  w:  { id: "w",  x: -132, y: 0,    r: 64 },
-  c:  { id: "c",  x: 0,    y: 0,    r: 64 },
-  e:  { id: "e",  x: 132,  y: 0,    r: 64 },
-  sw: { id: "sw", x: -132, y: 132,  r: 64 },
-  s:  { id: "s",  x: 0,    y: 132,  r: 64 },
-  se: { id: "se", x: 132,  y: 132,  r: 64 },
+// Three fixed overlapping circle groups taken from Tuufless exatrine_01/02/03 diagrams.
+// Diagram-to-canvas scale: 100px spacing at 500px diameter -> 104px; radius ~80px -> 83.2px.
+const EXA_TILES:Record<string,{id:string,x:number,y:number,r:number}>={};
+for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){
+ const id=x+","+y;EXA_TILES[id]={id,x:x*104,y:y*104,r:83.2};
+}
+const L=["-2,-2","2,-2","1,-1","-1,0","0,0","1,0","-1,1","-2,2","2,2"];
+const M=["0,-2","-2,-1","-1,-1","2,0","-2,1","0,1","-1,2","1,2"];
+const R=["-1,-2","1,-2","0,-1","2,-1","-2,0","1,1","2,1","0,2"];
+const EXA_WAVES:Record<ExaPattern,[string[],string[],string[]]>={
+ A:[L,R,M],A_mirror:[R,L,M],B:[L,M,R],B_mirror:[R,M,L],C:[M,R,L],C_mirror:[M,L,R]
 };
-
-const EXA_WAVES: Record<ExaPattern, [string[], string[], string[]]> = {
-  // Pattern A (左→右→中：中間穿左邊): 3 AoEs/wave, C-side watched lane to southwest (s -> sw)
-  A: [
-    ["nw", "w", "sw"],
-    ["ne", "e", "se"],
-    ["n", "c", "s"],
-  ],
-  // Pattern A_mirror (右→左→中：中間穿右邊): 3 AoEs/wave, C-side watched lane to southeast (s -> se)
-  A_mirror: [
-    ["ne", "e", "se"],
-    ["nw", "w", "sw"],
-    ["n", "c", "s"],
-  ],
-  // Pattern B (123 左→中→右：右穿右上): 3 AoEs/wave, southeast toward the B-side tile (se -> e)
-  B: [
-    ["nw", "sw", "e"],
-    ["n", "c", "s"],
-    ["w", "ne", "se"],
-  ],
-  // Pattern B_mirror (321 右→中→左：右上穿右): 3 AoEs/wave, B-side tile to southeast (e -> se)
-  B_mirror: [
-    ["w", "ne", "se"],
-    ["n", "c", "s"],
-    ["nw", "sw", "e"],
-  ],
-};
-
-// Named 3穿1 drills: start in the watched third-wave spot and cross to the watched first-wave spot.
-const EXA_ROUTE: Record<ExaPattern, readonly [start: string, finish: string]> = {
-  A: ["s", "sw"],
-  A_mirror: ["s", "se"],
-  B: ["se", "e"],
-  B_mirror: ["e", "se"],
+const EXA_ROUTE:Record<ExaPattern,readonly [string,string]>={
+ A:["0,1","-1,1"],A_mirror:["0,1","1,1"],B:["1,1","1,0"],B_mirror:["1,0","1,1"],
+ C:["-1,1","0,1"],C_mirror:["1,1","0,1"]
 };
 
 function getExaPatternLabel(pat: ExaPattern, withHints: boolean): string {
@@ -215,6 +194,7 @@ function getExaPatternLabel(pat: ExaPattern, withHints: boolean): string {
       case "A_mirror": return "圖案 A（鏡像）";
       case "B": return "圖案 B";
       case "B_mirror": return "圖案 B（鏡像）";
+      case "C":return "圖案 C";case "C_mirror":return "圖案 C（鏡像）";
     }
   }
   switch (pat) {
@@ -222,6 +202,7 @@ function getExaPatternLabel(pat: ExaPattern, withHints: boolean): string {
     case "A_mirror": return "圖案 A 鏡像（右→左→中：中間穿右邊）";
     case "B": return "圖案 B（123：右穿右上）";
     case "B_mirror": return "圖案 B 鏡像（321：右上穿右）";
+    case "C":return "圖案 C（中→右→左）";case "C_mirror":return "圖案 C 鏡像（中→左→右）";
   }
 }
 
@@ -229,7 +210,7 @@ function getExaPatternLabel(pat: ExaPattern, withHints: boolean): string {
 // starting NE between A & B (45 deg) and going clockwise: 45 -> 90(B) -> 135 -> 180(C) -> 225 -> 270(D) -> 315.
 // North (A) and the center stay empty. 7 players are jailed, the 8th stays outside.
 // V6: clip5 diagram reveals the 7 outer cages clockwise ~2.5s apart (47.5, 50, 52.5, 55, 58, 61, 63.5s)
-const PRISON_INTERVAL = 2.5;
+const PRISON_INTERVAL = 5.0;
 const PRISON_FIRST_SPAWN = 3.0;
 const PRISON_LOCK_DELAY = 3.5;
 const PRISON_CAGE_POS: Vec2[] = [45, 90, 135, 180, 225, 270, 315].map((deg) => ({
@@ -275,7 +256,7 @@ function neutralHudText(sim: SimState, kind: "phase" | "cast"): string {
     case "finalWord":
       if (t < 4.0) return "開場預讀條";
       if (t < 13.0) return kind === "cast" && t >= 6.0 && t < 10.0 ? "動靜劍判定" : "強制移動倒數";
-      if (t < 15.2) return "強制移動判定";
+      if (t < 17.0) return "強制移動判定";
       if (t < 20.0) return "第二次動靜劍";
       if (t < 27.0) return "制導判定";
       return "結算";
@@ -289,13 +270,13 @@ function neutralHudText(sim: SimState, kind: "phase" | "cast"): string {
       if (t < 9.5) return "觀察光暗與連線";
       if (t < 12.5) return "觀察北側綠球";
       if (t < 19.0) return "觀察 B/C/D 分身";
-      if (t < 21.2) return "強制移動判定";
-      if (t < 22.8) return "分攤 / 誘餌結算";
-      if (t < 26.8) return "分散 / 分攤判定";
+      if (t < 23.0) return "強制移動判定";
+      if (t < 28.2) return "分攤 / 誘餌結算";
+      if (t < 32.4) return "分散 / 分攤判定";
       return "安全區判定";
     case "exatrines":
-      if (t < 3.0) return "藍光預覽";
-      if (t < EXA_W3 + 0.3) return kind === "phase" ? "地火判定中" : raw;
+      if (t - sim.exaRoundStart < 3.0) return "藍光預覽";
+      if (t - sim.exaRoundStart < EXA_W3 + 0.3) return kind === "phase" ? "地火判定中" : raw;
       return kind === "phase" ? "地火結束後結算" : raw;
     case "prison":
       return raw;
@@ -308,7 +289,7 @@ const MODULE_META: { id: ModuleId; label: string; short: string; tip: string }[]
     id: "finalWord",
     label: "1. 終審判決 + 動靜劍",
     short: "終審判決",
-    tip: "開場 4 秒預讀條無 Buff；點名後 9 秒倒數（剩 3 秒判第一次動靜劍）。大光站 A 貼邊、大暗站 C 正中、小暗與小光集合於 C 點北側；倒數結束後先強制移動並準備第二劍；第二劍判定完，才依序處理兩次制導：8 人分散固定 H1 站場中 (0,0)、TN 北 / DPS 南；44 分攤固定 A 點（北）TH、C 點（南）DD。本站練習編組：分散 H1 在場中；4/4 分攤 A=TH、C=DD。",
+    tip: "開場 4 秒預讀條無 Buff；點名後 9 秒倒數（剩 3 秒判第一次動靜劍）。大光站 A 貼邊、大暗站 C 正中、小暗與小光集合於 C 點北側；倒數結束後先強制移動並準備第二劍；第二劍判定完，才依序處理兩次制導：8 人分散固定 H1 站場中 (0,0)、TN 北 / DPS 南；44 分攤原則 A 點 TH、C 點 DD；隨機兩個分攤標記同組時交換一名，確保兩邊各一標記四人。",
   },
   {
     id: "alpha",
@@ -326,13 +307,13 @@ const MODULE_META: { id: ModuleId; label: string; short: string; tip: string }[]
     id: "exatrines",
     label: "4. 神聖大審判（地火 3 穿 1）",
     short: "神聖大審判",
-    tip: "練習以九格畫法示意。看 C 側「左／中／右」三處和 B 點旁的「右上」，這裡的「中」不是整個場地中央。先看三波預告，依圖案站到第三波的格子起手；3 穿 1 直線穿不走斜角。圖案 A（左→右→中）：中→左；A 鏡像（右→左→中）：中→右；圖案 B（123）：右→右上；B 鏡像（321）：右上→右。三波結束後立刻回中央集合吃株連。",
+    tip: "三個固定範圍組合依隨機順序出現，本站收錄六種排列。看 C 側「左／中／右」三處和 B 點旁的「右上」，這裡的「中」不是整個場地中央。先看三波預告，依圖案站到第三波的格子起手；3 穿 1 直線穿不走斜角。圖案 A（左→右→中）：中→左；A 鏡像（右→左→中）：中→右；圖案 B（123）：右→右上；B 鏡像（321）：右上→右。三波結束後立刻回中央集合吃株連。",
   },
   {
     id: "prison",
     label: "5. 時間牢獄",
     short: "時間牢獄",
-    tip: "Boss 讀條時間牢獄，7 個金色牢籠全部在外圈，從 A、B 之間（右上 1:30）開始順時針每 45° 一座：1:30→3:00(B)→4:30→6:00(C)→7:30→9:00(D)→10:30，A 點（北）與場中沒有牢籠！每個牢籠出現後約 3.5 秒鎖定，牢籠約每 2.5 秒依次降下，每籠必須剛好 1 人（0 人或 2 人以上即團滅），預設順位 H1→H2→ST→MT→D3→D4→D1→D2，第 8 人留場外輸出。",
+    tip: "Boss 讀條時間牢獄，7 個金色牢籠全部在外圈，從 A、B 之間（右上 1:30）開始順時針每 45° 一座：1:30→3:00(B)→4:30→6:00(C)→7:30→9:00(D)→10:30，A 點（北）與場中沒有牢籠！每個牢籠出現後約 3.5 秒鎖定，牢籠約每 5 秒依次降下，每籠必須剛好 1 人（0 人或 2 人以上即團滅），預設順位 H1→H2→ST→MT→D3→D4→D1→D2，第 8 人留場外輸出。",
   },
 ];
 
@@ -488,6 +469,10 @@ function createInitialSim(
       }
     }
     actors.forEach((a, i) => { a.betaRole = assigned[i]; });
+    const lights = shuffle(actors.filter(a => a.betaRole === "smallLight"));
+    lights[0].betaTether = "near"; lights[1].betaTether = "far";
+    actors.find(a => a.betaRole === "smallDarkNear")!.betaTether = "near";
+    actors.find(a => a.betaRole === "smallDarkFar")!.betaTether = "far";
   }
 
   // Module 5 prison order (1..8, 8 stays outside)
@@ -515,9 +500,9 @@ function createInitialSim(
   const alphaSword1: SwordKind = Math.random() < 0.5 ? "motion" : "stillness";
   const alphaSword2: SwordKind = Math.random() < 0.5 ? "motion" : "stillness";
   const betaDonutClones: ("B" | "C" | "D")[] = ["B", "C", "D"];
-  const allExaPatterns: ExaPattern[] = ["A", "A_mirror", "B", "B_mirror"];
+  const allExaPatterns: ExaPattern[] = ["A", "A_mirror", "B", "C", "B_mirror", "C_mirror"];
   const exaPattern: ExaPattern =
-    roleChoice === "A" || roleChoice === "A_mirror" || roleChoice === "B" || roleChoice === "B_mirror"
+    roleChoice === "A" || roleChoice === "A_mirror" || roleChoice === "B" || roleChoice === "B_mirror" || roleChoice === "C" || roleChoice === "C_mirror"
       ? roleChoice
       : allExaPatterns[Math.floor(Math.random() * allExaPatterns.length)];
 
@@ -531,6 +516,14 @@ function createInitialSim(
     failed: false,
   }));
 
+  const fwStackMarkers=shuffle([...SLOTS]).slice(0,2);
+  const fwNorth:SlotId[]=["MT","ST","H1","H2"];
+  const northMarked=fwStackMarkers.filter(a=>fwNorth.includes(a));
+  if(northMarked.length===2){
+    fwNorth.splice(fwNorth.indexOf(northMarked[1]),1,SLOTS.find(a=>!fwNorth.includes(a)&&!fwStackMarkers.includes(a))!);
+  }else if(northMarked.length===0){
+    fwNorth.splice(0,1,fwStackMarkers[0]);
+  }
   return {
     moduleId,
     running: true,
@@ -549,6 +542,7 @@ function createInitialSim(
     fwMarchActive: false,
     fwMarchChecked: false,
     fwSword2Done: false,
+    fwStackMarkers,fwNorth,
     fwGuidanceOrder: Math.random() < 0.5 ? ["spread", "stack"] : ["stack", "spread"],
     fwGuidance1Done: false,
     fwGuidance2Done: false,
@@ -564,9 +558,15 @@ function createInitialSim(
     betaMarchStarted: false,
     betaMarchActive: false,
     betaFiveShareDone: false,
+    betaJumpsDone: false,
+    betaJumpCenters:{},
     betaSpreadShareDone: false,
     betaDonutDone: false,
     exaPattern,
+    exaRounds: roleChoice==="twoRounds"?2:1,
+    exaRound: 1,
+    exaRoundStart: 0,
+    exaTankHits: 0,
     exaWave1Done: false,
     exaWave2Done: false,
     exaWave3Done: false,
@@ -617,9 +617,11 @@ function getBetaRoleLabel(r?: BetaRole): string {
 
 // Styled build: layout-only CSS. Sizes the square arena to fit one 1280x800 viewport.
 const STYLED_CSS = `
+.p4-mobile-status,.p4-mobile-config-toggle{display:none}
+@media(max-width:980px){.p4-root{padding:4px!important;max-width:100%;overflow-x:hidden}.p4-shell{min-width:0}.p4-mobile-status,.p4-mobile-config-toggle{display:block}.p4-configbar[data-mobile-open="false"]{display:none!important}.p4-topbar{gap:4px!important;padding:4px!important}.p4-pills{gap:3px!important}.p4-pills button{font-size:10px!important;padding:3px 6px!important}.p4-topbar h1{font-size:13px!important}.p4-canvas-wrap{min-width:0}.p4-arena-card{padding:4px!important}.p4-topbar h1{white-space:normal!important}.p4-main>*{min-width:0}.p4-segmented{max-width:100%;flex-wrap:wrap}}
 .p4-root button:focus-visible, .p4-root select:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (min-width: 981px) {
-  .p4-canvas-wrap { max-width: min(680px, calc(100vh - 262px)) !important; }
+  .p4-canvas-wrap { max-width: min(680px, calc(100vh - 180px)) !important; }
 }
 @media (max-width: 980px) {
   .p4-main { grid-template-columns: 1fr !important; }
@@ -643,7 +645,11 @@ export default function TeaP4Simulator() {
   const [roleChoice, setRoleChoice] = useState<string>("random");
   const [prisonChoice, setPrisonChoice] = useState<string>("rolePriority");
   const [speedMult, setSpeedMult] = useState<number>(0.7);
+  const demoRef = useRef(false);
+  const [demo,setDemo] = useState(false);
+  const [paused,setPaused]=useState(false);
   const [showHints, setShowHints] = useState<boolean>(true);
+  const [mobileConfig,setMobileConfig]=useState(false);
   const [showGuide, setShowGuide] = useState<boolean>(false);
   const [autoAttack, setAutoAttack] = useState<boolean>(true);
   const [sprintLeft, setSprintLeft] = useState<number>(0);
@@ -729,6 +735,7 @@ export default function TeaP4Simulator() {
     (mod: ModuleId, slot: SlotId, role: string, pChoice: string, startNow: boolean = false) => {
       const nextSim = createInitialSim(mod, slot, role, pChoice);
       simRef.current = nextSim;
+      setPaused(false);
       keysRef.current.clear();
       pointerTargetRef.current = null;
       pointerDownRef.current = false;
@@ -792,7 +799,7 @@ export default function TeaP4Simulator() {
 
   const jumpToMyPrisonCage = useCallback(() => {
     const sim = simRef.current;
-    if (sim.moduleId !== "prison" || sim.outcome !== "playing") return;
+    if (sim.moduleId !== "prison" || sim.outcome !== "playing" || !showHintsRef.current) return;
     const player = sim.actors.find((a) => a.isPlayer);
     if (!player) return;
     const ord = player.prisonOrder || 8;
@@ -811,6 +818,7 @@ export default function TeaP4Simulator() {
           owner.x = cage.x;
           owner.y = cage.y;
           owner.jailed = true;
+          owner.jailedCage=cage.index; cage.occupantSlot=owner.slot;
         }
       } else if (cage.spawnTime <= jumpT && owner) {
         owner.x = cage.x;
@@ -1003,7 +1011,7 @@ export default function TeaP4Simulator() {
       sim.outcomeDetail = detail;
       addLog(sim, "團滅：" + title + " — " + detail, "fail");
       setFlash(sim, title, "fail", 4.0);
-      if (!outcomeCountedRef.current) {
+      if (!outcomeCountedRef.current && !demoRef.current) {
         outcomeCountedRef.current = true;
         setStats((s) => ({ ...s, fails: s.fails + 1 }));
       }
@@ -1021,7 +1029,7 @@ export default function TeaP4Simulator() {
       sim.outcomeDetail = detail;
       addLog(sim, "通關：" + title, "ok");
       setFlash(sim, title, "ok", 4.0);
-      if (!outcomeCountedRef.current) {
+      if (!outcomeCountedRef.current && !demoRef.current) {
         outcomeCountedRef.current = true;
         setStats((s) => ({ ...s, clears: s.clears + 1 }));
       }
@@ -1029,15 +1037,22 @@ export default function TeaP4Simulator() {
 
     const isPlayerConsideredMoving = (simTime: number): boolean => {
       const m = motionRef.current;
-      return m.actualSpeed > 5 || m.isKeyHeld || m.isJumping || simTime - m.lastMovedAt <= 0.55;
+      return m.actualSpeed > 5 || m.isJumping;
     };
 
     const isPlayerConsideredStill = (): boolean => {
       const m = motionRef.current;
-      return m.actualSpeed <= 5 && !m.isKeyHeld && !m.isJumping && !autoAttackRef.current;
+      return m.actualSpeed <= 5 && !m.isJumping && !autoAttackRef.current;
     };
 
     const evaluateSword = (sim: SimState, kind: SwordKind, label: string): boolean => {
+      if (demoRef.current) {
+        // Demonstrate the same input state a user must produce, then use the ordinary snapshot.
+        autoAttackRef.current=false;
+        motionRef.current.actualSpeed=0;
+        jumpTimerRef.current=kind==="motion"?0.65:0;
+        motionRef.current.isJumping=kind==="motion";
+      }
       if (kind === "motion") {
         if (isPlayerConsideredMoving(sim.simTime)) {
           addLog(sim, label + "（行動命令）回避 ✓", "ok");
@@ -1067,7 +1082,7 @@ export default function TeaP4Simulator() {
       if (a.fwRole === "bigDark") return { x: 0, y: 240 };
       if (a.fwRole === "smallDark") {
         const idx = actors.filter((x) => x.fwRole === "smallDark").indexOf(a);
-        const spots: Vec2[] = [{ x: -58, y: 172 }, { x: 0, y: 162 }, { x: 58, y: 172 }]; // V5 fanned out
+        const spots: Vec2[] = [{ x: -24, y: 176 }, { x: 0, y: 162 }, { x: 24, y: 176 }]; // V5 fanned out
         return spots[idx % 3];
       }
       if (a.fwRole === "smallLight") {
@@ -1122,16 +1137,16 @@ export default function TeaP4Simulator() {
       const idx = group.indexOf(a);
       const offsets: Vec2[] = is11hSafe
         ? [
-            { x: 118, y: 175 },
-            { x: 130, y: 183 },
-            { x: 110, y: 188 },
-            { x: 122, y: 193 },
+            { x: 122, y: 181 },
+            { x: 124, y: 184 },
+            { x: 120, y: 182 },
+            { x: 122, y: 185 },
           ]
         : [
-            { x: -42, y: 195 },
-            { x: -30, y: 203 },
-            { x: -50, y: 208 },
-            { x: -38, y: 214 },
+            { x: -40, y: 202 },
+            { x: -38, y: 205 },
+            { x: -42, y: 204 },
+            { x: -40, y: 207 },
           ];
       return offsets[idx % 4];
     };
@@ -1142,7 +1157,7 @@ export default function TeaP4Simulator() {
         case "bigDark": return { x: 240, y: 0 };         // B outer edge
         case "smallLight": {
           const idx = sim.actors.filter((x) => x.betaRole === "smallLight").indexOf(a);
-          const spots: Vec2[] = [{ x: 82, y: -96 }, { x: 98, y: -82 }, { x: 76, y: -76 }];
+          const spots: Vec2[] = [{ x: 113, y: -60 }, { x: 105, y: -55 }, { x: 124, y: -52 }];
           return spots[idx % 3];                       // NE inner marker (2)
         }
         case "smallDarkNear": return { x: 116, y: -116 }; // NE inner marker (2) aligned to push away from B -> A
@@ -1166,6 +1181,7 @@ export default function TeaP4Simulator() {
       const prevPx = player.x;
       const prevPy = player.y;
 
+      if (startedRef.current && !sim.running && sim.outcome === "playing") return;
       if (jumpTimerRef.current > 0) {
         jumpTimerRef.current = Math.max(0, jumpTimerRef.current - dt);
       }
@@ -1191,7 +1207,7 @@ export default function TeaP4Simulator() {
           (sim.moduleId === "beta" && sim.betaMarchActive) ||
           (sim.moduleId === "prison" && Boolean(player.jailed));
 
-        if (!playerMarchLocked) {
+        if (!playerMarchLocked && !demoRef.current) {
           const moveSpeed = sprintTimerRef.current > 0 ? SPRINT_SPEED : BASE_SPEED;
           let dx = 0;
           let dy = 0;
@@ -1224,6 +1240,10 @@ export default function TeaP4Simulator() {
           }
         }
 
+        // Snapshot voluntary input before scripted forced motion, on the resolving frame.
+        motionRef.current.actualSpeed = Math.hypot(player.x-prevPx,player.y-prevPy) / Math.max(dt,0.001);
+        motionRef.current.isJumping = jumpTimerRef.current > 0;
+        if (motionRef.current.actualSpeed > 5) player.facing = Math.atan2(player.y-prevPy, player.x-prevPx);
         // === MODULE 1: FINAL WORD + STILLNESS/MOTION ===
         if (sim.moduleId === "finalWord") {
           if (t < 4.0) {
@@ -1261,7 +1281,7 @@ export default function TeaP4Simulator() {
               }
 
               sim.actors.forEach((a) => {
-                if (a.isPlayer || aiShouldFreeze) return;
+                if ((a.isPlayer && !demoRef.current) || aiShouldFreeze) return;
                 const tgt = getFwStandTarget(a, sim.actors);
                 const next = moveToward(a.x, a.y, tgt.x, tgt.y, BASE_SPEED * dt);
                 a.x = next.x;
@@ -1275,21 +1295,22 @@ export default function TeaP4Simulator() {
                 sim.fwSword1Done = true;
                 evaluateSword(sim, sim.fwSword1, "第一次動靜劍");
               }
-            } else if (t < 15.2) {
-              // Forced March (2.2s)
+            } else if (t < 17.0) {
+              // Forced March (4s)
               sim.phase = "強制移動中！（小光朝大光拉近 / 小暗背對大暗推開）";
               sim.castName = "強制移動";
-              sim.castProgress = (t - 13.0) / 2.2;
-              sim.castRemaining = 15.2 - t;
+              sim.castProgress = (t - 13.0) / 4;
+              sim.castRemaining = 17.0 - t;
               sim.castKind = "danger";
               sim.fwMarchActive = true;
+              if(t>=16){sim.castName=sim.fwSword2==="motion"?"行動命令（動！）":"靜止命令（停手不動！）";sim.castProgress=(t-16)/4;sim.castRemaining=20-t;sim.castKind=sim.fwSword2;}
 
               const bigLight = sim.actors.find((a) => a.fwRole === "bigLight");
               const bigDark = sim.actors.find((a) => a.fwRole === "bigDark");
 
               if (!sim.fwMarchStarted && bigLight && bigDark) {
                 sim.fwMarchStarted = true;
-                addLog(sim, "9 秒倒數歸零！觸發強制移動（2.2 秒）", "warn");
+                addLog(sim, "9 秒倒數歸零！觸發強制移動（4 秒）", "warn");
                 if (player.fwRole === "bigLight" && Math.hypot(player.x, player.y + 242) > 115) {
                   failSim(sim, "大光未站 A 點", "大光必須在強制移動前站在 A（北側貼邊）！");
                   return;
@@ -1322,25 +1343,25 @@ export default function TeaP4Simulator() {
               // Physically march ALL 3 smallLight and ALL 3 smallDark every frame!
               sim.actors.forEach((a) => {
                 if (a.fwRole === "smallLight" || a.fwRole === "smallDark") {
-                  const step = (a.marchDist / 2.2) * dt;
+                  const step = (a.marchDist / 4) * dt;
                   a.x += a.marchDirX * step;
                   a.y += a.marchDirY * step;
                 }
               });
 
               // Live fail checks during march for player
-              if (bigLight && player.fwRole === "smallLight") {
-                if (Math.hypot(player.x - bigLight.x, player.y - bigLight.y) < 34) {
+              if (bigLight) {
+                if (sim.actors.some(a=>a.fwRole==="smallLight" && Math.hypot(a.x-bigLight.x,a.y-bigLight.y)<34)) {
                   failSim(sim, "小光撞上大光！", "小光起始距離太近，強制移動時與大光相撞即死！");
                   return;
                 }
               }
-              if (bigDark && player.fwRole === "smallDark") {
-                if (Math.hypot(player.x, player.y) > ARENA_R - 6) {
+              if (bigDark) {
+                if (sim.actors.some(a=>a.fwRole==="smallDark" && Math.hypot(a.x,a.y)>ARENA_R-6)) {
                   failSim(sim, "小暗撞牆即死！", "小暗必須站在大暗正北側，否則會被推向場外死亡線！");
                   return;
                 }
-                if (Math.hypot(player.x - bigDark.x, player.y - bigDark.y) > 455) {
+                if (sim.actors.some(a=>a.fwRole==="smallDark" && Math.hypot(a.x-bigDark.x,a.y-bigDark.y)>455)) {
                   failSim(sim, "小暗拉斷連線！", "小暗距離大暗過遠，請先靠近大暗北側再承受推開！");
                   return;
                 }
@@ -1366,7 +1387,7 @@ export default function TeaP4Simulator() {
                   sim.castKind = "normal";
                 }
                 sim.actors.forEach((a) => {
-                  if (a.isPlayer || aiShouldFreeze) return;
+                  if ((a.isPlayer && !demoRef.current) || aiShouldFreeze) return;
                   const next = moveToward(a.x, a.y, a.startX, a.startY, BASE_SPEED * 0.7 * dt);
                   a.x = next.x;
                   a.y = next.y;
@@ -1391,9 +1412,7 @@ export default function TeaP4Simulator() {
                       );
                       return false;
                     }
-                    const tooClose = sim.actors.some(
-                      (a) => !a.isPlayer && Math.hypot(a.x - player.x, a.y - player.y) < 48
-                    );
+                    const tooClose=sim.actors.some(a=>sim.actors.some(b=>a!==b&&Math.hypot(a.x-b.x,a.y-b.y)<48));
                     if (tooClose) {
                       failSim(sim, "制導分散重疊！", "與隊友距離過近，請拉開分散距離（H1 站場中、TN 北 / DPS 南）。");
                       return false;
@@ -1401,26 +1420,12 @@ export default function TeaP4Simulator() {
                     addLog(sim, "制導 8 人分散安全通過 ✓", "ok");
                     return true;
                   } else {
-                    const playerIsTh = isThSlot(player.slot);
+                    const playerIsTh = sim.fwNorth.includes(player.slot);
                     const targetY = playerIsTh ? -165 : 165;
                     const wrongY = playerIsTh ? 165 : -165;
-                    if (Math.hypot(player.x, player.y - targetY) > 88) {
-                      if (Math.hypot(player.x, player.y - wrongY) < 95) {
-                        failSim(
-                          sim,
-                          "制導 44 分攤走錯組別！",
-                          playerIsTh
-                            ? "TH 組（MT/ST/H1/H2）必須去 A 點（北）分攤，不可站 C 點 DD 組！"
-                            : "DD 組（D1–D4）必須去 C 點（南）分攤，不可站 A 點 TH 組！"
-                        );
-                      } else {
-                        failSim(
-                          sim,
-                          "制導未進 44 分攤圈！",
-                          playerIsTh ? "請前往 A 點（北）參與 TH 4 人分攤！" : "請前往 C 點（南）參與 DD 4 人分攤！"
-                        );
-                      }
-                      return false;
+                    const centers=sim.actors.filter(a=>sim.fwStackMarkers.includes(a.slot));
+                    if(centers.length!==2 || centers.some(c=>sim.actors.filter(a=>Math.hypot(a.x-c.x,a.y-c.y)<=58).length!==4) || sim.actors.some(a=>centers.filter(c=>Math.hypot(a.x-c.x,a.y-c.y)<=58).length!==1)){
+                      failSim(sim,"制導 44 分攤失敗！","兩個隨機點名各需四人，範圍不可重疊。");return false;
                     }
                     addLog(sim, "制導 44 分攤安全通過 ✓", "ok");
                     return true;
@@ -1429,16 +1434,16 @@ export default function TeaP4Simulator() {
                 if (t < 23.5) {
                   sim.phase = g1 === "spread"
                     ? "制導 1：8 人分散（H1 場中 / TN 北 / DPS 南）"
-                    : "制導 1：44 分攤（A 點 TH / C 點 DD）";
-                  sim.castName = g1 === "spread" ? "制導：8人分散" : "制導：44分攤（A=TH / C=DD）";
+                    : "制導 1：44 分攤（看兩個玩家標記）";
+                  sim.castName = g1 === "spread" ? "制導：8人分散" : "制導：44分攤（兩個玩家標記）";
                   sim.castProgress = (t - 20.0) / 3.5;
                   sim.castRemaining = 23.5 - t;
                   sim.castKind = "normal";
                   sim.actors.forEach((a) => {
-                    if (a.isPlayer) return;
+                    if (a.isPlayer && !demoRef.current) return;
                     const tgt = g1 === "spread"
                       ? getGuidanceSpreadTarget(a.slot)
-                      : { x: 0, y: isThSlot(a.slot) ? -165 : 165 };
+                      : { x: 0, y: sim.fwNorth.includes(a.slot) ? -165 : 165 };
                     const next = moveToward(a.x, a.y, tgt.x, tgt.y, BASE_SPEED * 1.15 * dt);
                     a.x = next.x;
                     a.y = next.y;
@@ -1450,16 +1455,16 @@ export default function TeaP4Simulator() {
                   }
                   sim.phase = g2 === "spread"
                     ? "制導 2：8 人分散（H1 場中 / TN 北 / DPS 南）"
-                    : "制導 2：44 分攤（A 點 TH / C 點 DD）";
-                  sim.castName = g2 === "spread" ? "制導：8人分散" : "制導：44分攤（A=TH / C=DD）";
+                    : "制導 2：44 分攤（看兩個玩家標記）";
+                  sim.castName = g2 === "spread" ? "制導：8人分散" : "制導：44分攤（兩個玩家標記）";
                   sim.castProgress = (t - 23.5) / 3.5;
                   sim.castRemaining = 27.0 - t;
                   sim.castKind = "normal";
                   sim.actors.forEach((a) => {
-                    if (a.isPlayer) return;
+                    if (a.isPlayer && !demoRef.current) return;
                     const tgt = g2 === "spread"
                       ? getGuidanceSpreadTarget(a.slot)
-                      : { x: 0, y: isThSlot(a.slot) ? -165 : 165 };
+                      : { x: 0, y: sim.fwNorth.includes(a.slot) ? -165 : 165 };
                     const next = moveToward(a.x, a.y, tgt.x, tgt.y, BASE_SPEED * 1.15 * dt);
                     a.x = next.x;
                     a.y = next.y;
@@ -1534,7 +1539,7 @@ export default function TeaP4Simulator() {
               (t >= 28.0 && t <= 29.1 && sim.alphaSword2 === "stillness");
 
             sim.actors.forEach((a) => {
-              if (a.isPlayer || aiFreeze) return;
+              if ((a.isPlayer && !demoRef.current) || aiFreeze) return;
               const tgt = getAlphaSafeTarget(a, sim);
               const next = moveToward(a.x, a.y, tgt.x, tgt.y, BASE_SPEED * 1.05 * dt);
               a.x = next.x;
@@ -1569,13 +1574,6 @@ export default function TeaP4Simulator() {
                   );
                   return;
                 }
-                const overlapElec = sim.actors.some(
-                  (a) => !a.isPlayer && a.alphaRole === "lightning" && Math.hypot(a.x - player.x, a.y - player.y) < 32
-                );
-                if (overlapElec) {
-                  failSim(sim, "電 AoE 重疊！", "3 名電點名在 " + pentLabel + " 左側需稍微散開避免重疊。");
-                  return;
-                }
               } else {
                 // share or none -> RIGHT side of single safe pentagon
                 const grpCenter = is11hSafe ? { x: 120, y: 185 } : { x: -40, y: 205 };
@@ -1592,6 +1590,15 @@ export default function TeaP4Simulator() {
                   return;
                 }
               }
+              const big = sim.actors.find(a => a.alphaRole === "bigCircle")!;
+              const share = sim.actors.find(a => a.alphaRole === "share")!;
+              const nearby = (a: Actor, b: Actor, r: number) => Math.hypot(a.x-b.x,a.y-b.y) <= r;
+              if (sim.actors.some(a => a !== big && nearby(a,big,235))) {
+                failSim(sim,"名譽罪波及隊友！","大圈必須與全隊隔離。"); return;
+              }
+              if (sim.actors.filter(a => nearby(a,share,48)).length !== 4) {
+                failSim(sim,"集團罪分攤人數錯誤！","集團罪需要四人，且不可波及電點名。"); return;
+              }
               addLog(sim, "罪罰通過 ✓ 留在雷射安全區，準備第 2 劍！", "ok");
               setFlash(sim, "罪罰通過 ✓ 準備第 2 劍與十字聖禮", "ok", 1.8);
             }
@@ -1602,7 +1609,7 @@ export default function TeaP4Simulator() {
               if (!evaluateSword(sim, sim.alphaSword2, "一測第 2 劍")) return;
               const hitLaser = ALPHA_CLONES.some((c) => {
                 if (c.innerIndex === sim.alphaSafeInner) return false;
-                return hitByCrossLaser(player.x, player.y, c.x, c.y, c.angle);
+                return sim.actors.some(a=>hitByCrossLaser(a.x,a.y,c.x,c.y,c.angle));
               });
               if (hitLaser) {
                 failSim(
@@ -1624,10 +1631,10 @@ export default function TeaP4Simulator() {
         // 2.5-9.5s Stage 1 Observation: Big Light(A)/Dark(B) stationary, Small Light/Dark move -> tethers appear (6.0-9.5s)
         // 9.5-12.5s Stage 2 A Clone Green Orbs (2 big orbs = 4/4, many small = 8-spread w/ H1 center)
         // 12.5-19.0s Stage 3 B/C/D Chariot (鋼鐵) + Dynamo (月環) telegraphs + Move to Forced March starting spots
-        // 19.0-21.2s Stage 4 Forced March (real pull toward Big Light / push away from Big Dark!)
-        // 21.2-22.8s Stage 5 A 5-man Share + B/C/D 3 Super Jumps
-        // 22.8-26.8s Stage 6 Resolve 4/4 Stack (Light A / Dark C) or 8-man Spread (H1 fixed center)
-        // 26.8-32.0s Stage 7 (V5: 5.2s to reach donut) Sprint into B/C/D Dynamo safe circle -> Clear!
+        // 19.0-23.0s Stage 4 Forced March (real pull toward Big Light / push away from Big Dark!)
+        // 23.0-28.2s Stage 5 A 5-man Share + B/C/D 3 Super Jumps
+        // 28.2-32.4s Stage 6 Resolve 4/4 Stack (Light A / Dark C) or 8-man Spread (H1 fixed center)
+        // 32.4-37.3s Stage 7 (V5: 5.2s to reach donut) Sprint into B/C/D Dynamo safe circle -> Clear!
         if (sim.moduleId === "beta") {
           if (t < 2.5) {
             sim.phase = "讀條：未來觀測 β";
@@ -1657,17 +1664,17 @@ export default function TeaP4Simulator() {
             sim.castRemaining = 19.0 - t;
             sim.castKind = "danger";
             sim.actors.forEach((a) => {
-              if (a.isPlayer) return;
+              if (a.isPlayer && !demoRef.current) return;
               const tgt = getBetaStartTarget(a, sim);
               const next = moveToward(a.x, a.y, tgt.x, tgt.y, BASE_SPEED * 1.15 * dt);
               a.x = next.x;
               a.y = next.y;
             });
-          } else if (t < 21.2) {
+          } else if (t < 23.0) {
             sim.phase = "④ 強制移動中！（小光吸向大光A / 小暗背離大暗B → A 5人分攤、B/C/D 誘餌）";
             sim.castName = "二測強制移動";
-            sim.castProgress = (t - 19.0) / 2.2;
-            sim.castRemaining = 21.2 - t;
+            sim.castProgress = (t - 19.0) / 4;
+            sim.castRemaining = 23.0 - t;
             sim.castKind = "danger";
             sim.betaMarchActive = true;
 
@@ -1679,108 +1686,82 @@ export default function TeaP4Simulator() {
               const blPos = bigLight ? { x: bigLight.x, y: bigLight.y } : { x: 0, y: -240 };
               const bdPos = bigDark ? { x: bigDark.x, y: bigDark.y } : { x: 240, y: 0 };
 
-              sim.actors.forEach((a) => {
-                // V4 forgiving pre-positioning: if the actor stands on its start marker OR somewhat
-                // closer to the anchor (大光 for lights / 大暗 for darks), guide it to the correct endpoint.
-                const intended = getBetaStartTarget(a, sim);
-                const anchor = a.betaRole === "smallLight" ? blPos : bdPos;
-                const nearer = { x: intended.x + (anchor.x - intended.x) * 0.45, y: intended.y + (anchor.y - intended.y) * 0.45 };
-                const inForgivingZone =
-                  Math.hypot(a.x - intended.x, a.y - intended.y) <= 72 ||
-                  Math.hypot(a.x - nearer.x, a.y - nearer.y) <= 52;
-                const endpoint: Vec2 | null =
-                  a.betaRole === "smallLight" || a.betaRole === "smallDarkNear" ? { x: 0, y: -228 }
-                  : a.betaRole === "smallDarkFar" ? { x: 0, y: 228 }
-                  : a.betaRole === "smallDarkNone" ? { x: -228, y: 0 }
-                  : null;
-                if (endpoint && inForgivingZone) {
-                  const vx = endpoint.x - a.x;
-                  const vy = endpoint.y - a.y;
-                  const len = Math.hypot(vx, vy) || 1;
-                  a.marchDirX = vx / len;
-                  a.marchDirY = vy / len;
-                  a.marchDist = len;
-                  return;
-                }
-                if (a.betaRole === "smallLight") {
-                  // Pulled toward Big Light
-                  const vx = blPos.x - a.x;
-                  const vy = blPos.y - a.y;
-                  const len = Math.hypot(vx, vy) || 1;
-                  a.marchDirX = vx / len;
-                  a.marchDirY = vy / len;
-                  a.marchDist = Math.min(205, Math.max(120, len - 8));
-                } else if (
-                  a.betaRole === "smallDarkNear" ||
-                  a.betaRole === "smallDarkFar" ||
-                  a.betaRole === "smallDarkNone"
-                ) {
-                  // Pushed away from Big Dark
-                  const vx = a.x - bdPos.x;
-                  const vy = a.y - bdPos.y;
-                  const len = Math.hypot(vx, vy) || 1;
-                  const ux = vx / len;
-                  const uy = vy / len;
-                  const pushLen = a.betaRole === "smallDarkNone" ? 420 : 180;
-                  const clamped = clampToArena(a.x + ux * pushLen, a.y + uy * pushLen, 16);
-                  const dx = clamped.x - a.x;
-                  const dy = clamped.y - a.y;
-                  const dLen = Math.hypot(dx, dy) || 1;
-                  a.marchDirX = dx / dLen;
-                  a.marchDirY = dy / dLen;
-                  a.marchDist = dLen;
-                }
+              pointerTargetRef.current = null;
+              if(Math.hypot(blPos.x,blPos.y+240)>35 || Math.hypot(bdPos.x-240,bdPos.y)>35){
+                failSim(sim,"光暗親位置錯誤！","大光北、大暗東貼外周。");return;
+              }
+              sim.actors.forEach(a => {
+                if (a.betaRole === "bigLight" || a.betaRole === "bigDark") return;
+                const light = a.betaRole === "smallLight";
+                const anchor = light ? blPos : bdPos;
+                const dx = light ? anchor.x-a.x : a.x-anchor.x;
+                const dy = light ? anchor.y-a.y : a.y-anchor.y;
+                const len = Math.hypot(dx,dy);
+                if (len < 1) { failSim(sim,"親斥方向重合！","不能站在判決親身上。"); return; }
+                a.marchDirX = dx/len; a.marchDirY = dy/len; a.marchDist = 180;
               });
             }
-
-            sim.actors.forEach((a) => {
-              if (a.betaRole !== "bigLight" && a.betaRole !== "bigDark") {
-                const step = (a.marchDist / 2.2) * dt;
-                const next = clampToArena(a.x + a.marchDirX * step, a.y + a.marchDirY * step, 14);
-                a.x = next.x;
-                a.y = next.y;
+            const bigLight = sim.actors.find(a=>a.betaRole==="bigLight")!;
+            const bigDark = sim.actors.find(a=>a.betaRole==="bigDark")!;
+            for (const a of sim.actors) {
+              if (a.betaRole === "bigLight" || a.betaRole === "bigDark") continue;
+              const step = a.marchDist / 4 * dt;
+              a.x += a.marchDirX * step; a.y += a.marchDirY * step;
+              if (Math.hypot(a.x,a.y) > ARENA_R || (a.betaRole==="smallLight" && Math.hypot(a.x-bigLight.x,a.y-bigLight.y)<18) ||
+                (a.betaRole!=="smallLight" && Math.hypot(a.x-bigDark.x,a.y-bigDark.y)>455)) {
+                failSim(sim,"強制移動親斥失敗！",a.slot+" 撞親／場外或離暗親過遠。"); return;
               }
-            });
-          } else if (t < 22.8) {
-            sim.betaMarchActive = false;
-            sim.phase = "⑤ 練習落點：A 側 5 人分攤，接著 B/C/D 誘導超級跳";
-            sim.castName = "A 點 5 人分攤 + 三跳";
-            sim.castProgress = (t - 21.2) / 1.6;
-            sim.castRemaining = 22.8 - t;
-            sim.castKind = "danger";
-            if (t >= 22.5 && !sim.betaFiveShareDone) {
-              sim.betaFiveShareDone = true;
-              const needA =
-                player.betaRole === "bigLight" ||
-                player.betaRole === "smallLight" ||
-                player.betaRole === "smallDarkNear";
-              if (needA) {
-                if (Math.hypot(player.x, player.y + 235) > 105) {
-                  failSim(sim, "未到 A 側參與 5 人分攤！", "大光、3 小光與小暗近線必須於強制移動後抵達 A 側貼邊分攤！");
-                  return;
-                }
-              } else if (player.betaRole === "bigDark" && Math.hypot(player.x - 240, player.y) > 95) {
-                failSim(sim, "大暗未在 B 點誘導超級跳！", "大暗必須留在 B 點貼邊。");
-                return;
-              } else if (player.betaRole === "smallDarkFar" && Math.hypot(player.x, player.y - 240) > 105) {
-                failSim(sim, "小暗遠線未到 C 點！", "小暗遠線從 SE(3) 被大暗推離後應抵達 C 點貼邊。");
-                return;
-              } else if (player.betaRole === "smallDarkNone" && Math.hypot(player.x + 240, player.y) > 110) {
-                failSim(sim, "小暗無線未到 D 點！", "小暗無線從大暗左側被推離後應抵達 D 點貼邊。");
-                return;
-              }
-              addLog(sim, "A 側分攤／B、C、D 誘跳落點符合練習條件 ✓", "ok");
             }
-          } else if (t < 26.8) {
+          } else if (t < 28.2) {
+            sim.betaMarchActive = false;
+            const needA = (a: Actor) => a.betaRole==="bigLight" || a.betaRole==="smallLight" || a.betaRole==="smallDarkNear";
+            const bait = (a: Actor): Vec2 => needA(a) ? {x:0,y:-235} : a.betaRole==="bigDark" ? {x:240,y:0} : a.betaRole==="smallDarkFar" ? {x:0,y:240} : {x:-240,y:0};
+            sim.phase = t<27.2 ? "⑤ 靠外周：A 側 5 人分攤／遠近線判定" : "⑤ B/C/D 三次超級跳";
+            sim.castName = t<27.2 ? "遠近線與集團罪" : "超級跳";
+            sim.castRemaining = (t<27.2?27.2:28.2)-t;
+            sim.castProgress = Math.max(0,1-sim.castRemaining/(t<27.2?4.2:1));
+            sim.castKind = "danger";
+            for (const a of sim.actors) {
+              if (a.isPlayer && !demoRef.current) continue;
+              const dest=bait(a), next=moveToward(a.x,a.y,dest.x,dest.y,BASE_SPEED*dt);
+              a.x=next.x;a.y=next.y;
+            }
+            if(t>=27.2 && !sim.betaFiveShareDone) {
+              sim.betaFiveShareDone=true;
+              for(const kind of ["near","far"] as const) {
+                const [a,b]=sim.actors.filter(a=>a.betaTether===kind);
+                const d=Math.hypot(a.x-b.x,a.y-b.y);
+                if(kind==="near"?d>54:d<350){ failSim(sim,"遠近線判定失敗！",kind==="near"?"近線需靠攏":"遠線需拉開");return; }
+              }
+              if(sim.actors.filter(a=>Math.hypot(a.x,a.y+235)<=65).length!==5){ failSim(sim,"集團罪分攤失敗！","A 側需要五人。");return;}
+              addLog(sim,"五人分攤與遠近線通過 ✓","ok");
+            }
+          } else if (t < 32.4) {
+            if(!sim.betaJumpsDone){
+              sim.betaJumpsDone=true;
+              const origins={B:{x:-195,y:-170},C:{x:0,y:-260},D:{x:195,y:-170}};
+              const hits=new Map<Actor,number>();
+              for(const cid of ["B","C","D"] as const){
+                const o=origins[cid];
+                const target=sim.actors.reduce((f,a)=>Math.hypot(a.x-o.x,a.y-o.y)>Math.hypot(f.x-o.x,f.y-o.y)?a:f);
+                sim.betaJumpCenters[cid]={x:target.x,y:target.y};
+                for(const a of sim.actors.filter(a=>Math.hypot(a.x-target.x,a.y-target.y)<82))hits.set(a,(hits.get(a)||0)+1);
+              }
+              if([...hits].some(([a,n])=>n>1||["bigLight","smallLight","smallDarkNear"].includes(a.betaRole||"")) || hits.size!==3){
+                failSim(sim,"超級跳誘導失敗！","分身選擇距離最遠的人；重複跳或波及北側分攤會致死。");return;
+              }
+              addLog(sim,"超級跳通過 ✓","ok");
+            }
+
             sim.phase = sim.betaIsShare
               ? "⑥ 北分身結算：4/4 分攤（光上 A / 暗下 C）"
               : "⑥ 北分身結算：8 人分散（H1 固定場中 / TN 北 / DPS 南）";
             sim.castName = sim.betaIsShare ? "4/4 分攤（光上暗下）" : "8 人分散（H1 場中）";
-            sim.castProgress = (t - 22.8) / 4.0;
-            sim.castRemaining = 26.8 - t;
+            sim.castProgress = (t - 28.2) / 4.2;
+            sim.castRemaining = 32.4 - t;
             sim.castKind = "normal";
             sim.actors.forEach((a) => {
-              if (a.isPlayer) return;
+              if (a.isPlayer && !demoRef.current) return;
               const isLight = a.betaRole === "bigLight" || a.betaRole === "smallLight";
               const tgt = sim.betaIsShare
                 ? isLight ? { x: 0, y: -145 } : { x: 0, y: 145 }
@@ -1789,12 +1770,12 @@ export default function TeaP4Simulator() {
               a.x = next.x;
               a.y = next.y;
             });
-            if (t >= 26.5 && !sim.betaSpreadShareDone) {
+            if (t >= 32.3 && !sim.betaSpreadShareDone) {
               sim.betaSpreadShareDone = true;
               const isLight = player.betaRole === "bigLight" || player.betaRole === "smallLight";
               if (sim.betaIsShare) {
                 const targetY = isLight ? -145 : 145;
-                if (Math.hypot(player.x, player.y - targetY) > 100) {
+                if (Math.hypot(player.x, player.y - targetY) > 58 || sim.actors.filter(a=>Math.hypot(a.x,a.y-targetY)<=58).length!==4) {
                   failSim(
                     sim,
                     "4/4 分攤站位錯誤！",
@@ -1813,9 +1794,7 @@ export default function TeaP4Simulator() {
                   );
                   return;
                 }
-                const overlap = sim.actors.some(
-                  (a) => !a.isPlayer && Math.hypot(a.x - player.x, a.y - player.y) < 46
-                );
+                const overlap=sim.actors.some(a=>sim.actors.some(b=>a!==b&&Math.hypot(a.x-b.x,a.y-b.y)<46));
                 if (overlap) {
                   failSim(sim, "8 人分散重疊！", "多顆小綠球為 8 人分散（H1 固定站場中 (0,0)），請與隊友拉開距離！");
                   return;
@@ -1824,22 +1803,22 @@ export default function TeaP4Simulator() {
               addLog(sim, (sim.betaIsShare ? "4/4 分攤" : "8 人分散") + "安全通過 ✓ 立刻衝進月環安全區！", "ok");
             }
           } else {
-            const donutCenter = getBetaDonutCenter(sim.betaDonutClone);
+            const donutCenter = sim.betaJumpCenters[sim.betaDonutClone] ?? getBetaDonutCenter(sim.betaDonutClone);
             sim.phase = "⑦ 鋼鐵＋月環結算：立刻衝進 " + sim.betaDonutClone + " 點月環分身安全圈！";
             sim.castName = "月環安全圈（" + sim.betaDonutClone + " 點）";
-            sim.castProgress = Math.min(1, (t - 26.8) / 5.2);
-            sim.castRemaining = Math.max(0, 32.0 - t);
+            sim.castProgress = Math.min(1, (t - 32.4) / 4.9);
+            sim.castRemaining = Math.max(0, 37.3 - t);
             sim.castKind = "danger";
             sim.actors.forEach((a) => {
-              if (a.isPlayer) return;
+              if (a.isPlayer && !demoRef.current) return;
               const tgt = moveToward(donutCenter.x, donutCenter.y, 0, 0, 26);
               const next = moveToward(a.x, a.y, tgt.x, tgt.y, SPRINT_SPEED * 0.92 * dt);
               a.x = next.x;
               a.y = next.y;
             });
-            if (t >= 32.0 && !sim.betaDonutDone) {
+            if (t >= 37.3 && !sim.betaDonutDone) {
               sim.betaDonutDone = true;
-              if (Math.hypot(player.x - donutCenter.x, player.y - donutCenter.y) > 96) {
+              if (sim.actors.some(a=>Math.hypot(a.x-donutCenter.x,a.y-donutCenter.y)>84 || (["B","C","D"] as const).some(c=>c!==sim.betaDonutClone&&Math.hypot(a.x-(sim.betaJumpCenters[c]??getBetaDonutCenter(c)).x,a.y-(sim.betaJumpCenters[c]??getBetaDonutCenter(c)).y)<=82))) {
                 failSim(sim, "命中鋼鐵/月環 AoE！", "請在結算前衝進 " + sim.betaDonutClone + " 點月環分身腳下安全圓內！");
                 return;
               }
@@ -1848,13 +1827,14 @@ export default function TeaP4Simulator() {
           }
         }
 
-        // === MODULE 4: EXATRINES (9-tile 3x3 3穿1 地火) ===
+        // === MODULE 4: EXATRINES (3 fixed groups, six permutations 地火) ===
         if (sim.moduleId === "exatrines") {
+          const t = sim.simTime - sim.exaRoundStart;
           const waves = EXA_WAVES[sim.exaPattern];
           const checkWaveHit = (tileIds: string[]): boolean =>
             tileIds.some((tid) => {
               const tile = EXA_TILES[tid];
-              return Math.hypot(player.x - tile.x, player.y - tile.y) < tile.r + 4;
+              return Math.hypot(player.x - tile.x, player.y - tile.y) < tile.r;
             });
 
           const [fromId, toId] = EXA_ROUTE[sim.exaPattern];
@@ -1864,9 +1844,10 @@ export default function TeaP4Simulator() {
           const getAiExaTarget = (a: Actor): Vec2 => {
             const ox = ((a.id % 3) - 1) * 12;
             const oy = (Math.floor(a.id / 3) - 1) * 12;
+            if(sim.exaRounds===2 && sim.exaRound===1 && t>=EXA_W1+14 && t<EXA_W1+25) return a.slot==="MT"?{x:0,y:-145}:{x:ox,y:75+oy};
             if (t >= EXA_W3 + 0.1) return { x: ox, y: oy };
             const spot = t < EXA_W1 + 0.1 ? from : to;
-            return { x: spot.x + ox * 0.6, y: spot.y + oy * 0.6 };
+            return { x: spot.x + ox * 0.2, y: spot.y + oy * 0.2 };
           };
 
           if (sim.exaWave1Done && !sim.exaWave3Done &&
@@ -1876,7 +1857,7 @@ export default function TeaP4Simulator() {
           }
 
           sim.actors.forEach((a) => {
-            if (a.isPlayer) return;
+            if (a.isPlayer && !demoRef.current) return;
             const tgt = getAiExaTarget(a);
             const next = moveToward(a.x, a.y, tgt.x, tgt.y, SPRINT_SPEED * 0.85 * dt);
             a.x = next.x;
@@ -1943,8 +1924,8 @@ export default function TeaP4Simulator() {
               sim.castRemaining = Math.max(0, EXA_W3 + 3.0 - t);
               sim.castKind = "danger";
             } else {
-              sim.phase = "加重誅罰：MT 承受坦克死刑（演出）";
-              sim.castName = "加重誅罰（MT 死刑）";
+              sim.phase = sim.exaRound===2?"第二輪株連結束":"加重誅罰：MT 承受坦克死刑（演出）";
+              sim.castName = sim.exaRound===2?"結算":"加重誅罰（MT 死刑）";
               sim.castProgress = Math.min(1, (t - (EXA_W3 + 3.0)) / 1.4);
               sim.castRemaining = Math.max(0, EXA_W3 + 4.4 - t);
               sim.castKind = "danger";
@@ -1955,10 +1936,33 @@ export default function TeaP4Simulator() {
                 failSim(sim, "未進株連分攤！", "三波地火結束後請立刻回中央集合分攤株連！");
                 return;
               }
-              addLog(sim, "株連分攤成功 ✓ 接著 MT 承受加重誅罰！", "ok");
+              addLog(sim, sim.exaRound===2?"第二輪株連分攤成功 ✓":"株連分攤成功 ✓ 接著 MT 承受加重誅罰！", "ok");
             }
             if (t >= EXA_W3 + 4.4 && sim.exaStackDone) {
-              clearSim(sim, "神聖大審判（3 穿 1 地火 + 株連）通關！", "完美穿過三波地火並完成株連分攤！");
+              if (sim.exaRounds===2 && sim.exaRound===1) {
+                // Real log: first-to-first wave gap 45.5s. The tank hits are visual only.
+                const tankTimes=[EXA_W1+18.3,EXA_W1+19.4,EXA_W1+20.5,EXA_W1+24.4];
+                if(t<EXA_W1+15.2){sim.phase="第一輪株連完成・等候第三次死刑";sim.castName="加重誅罰（準備）";sim.castRemaining=EXA_W1+15.2-t;}
+                else if(t<tankTimes[3]){
+                  sim.phase="第三次死刑：MT 無敵接加重誅罰三連與誅罰（演出）";
+                  sim.castName=t<tankTimes[2]?"加重誅罰（三連）":"誅罰";
+                  sim.castRemaining=Math.max(0,tankTimes[3]-t);
+                } else {sim.phase="第二輪神聖大審判準備";sim.castName="神聖大審判";sim.castRemaining=Math.max(0,45.5-t);}
+                for(let i=sim.exaTankHits;i<tankTimes.length&&t>=tankTimes[i];i++){
+                  sim.exaTankHits=i+1;
+                  addLog(sim,i===3?"誅罰（MT 死刑演出）":"加重誅罰 第 "+(i+1)+" 段（演出）","info");
+                }
+                if(t>=45.5) {
+                  const patterns:ExaPattern[]=["A","A_mirror","B","C","B_mirror","C_mirror"];
+                  sim.exaRound=2;sim.exaRoundStart+=45.5;
+                  sim.exaPattern=patterns[Math.floor(Math.random()*patterns.length)];
+                  sim.exaWave1Done=false;sim.exaWave2Done=false;sim.exaWave3Done=false;sim.exaStackDone=false;
+                  sim.castProgress=0;sim.castRemaining=EXA_W1;sim.castKind="normal";
+                  addLog(sim,"第二輪神聖大審判！重新觀察預告順序。","warn");
+                }
+              } else {
+                clearSim(sim, "神聖大審判（3 穿 1 地火 + 株連）通關！", sim.exaRounds===2?"兩輪地火與株連走位完成（死刑為演出）。":"完美穿過三波地火並完成株連分攤！");
+              }
             }
           }
         }
@@ -1979,7 +1983,7 @@ export default function TeaP4Simulator() {
 
           // AI enters its assigned cage on time
           sim.actors.forEach((a) => {
-            if (a.isPlayer || a.jailed) return;
+            if ((a.isPlayer && !demoRef.current) || a.jailed) return;
             const ord = a.prisonOrder || 8;
             if (ord <= 7) {
               const cage = sim.cages[ord - 1];
@@ -2035,19 +2039,20 @@ export default function TeaP4Simulator() {
             }
           }
 
-          if (t >= 22.3 && t < 23.6) {
-            sim.prisonTimeStopFlash = 1 - (t - 22.3) / 1.3;
+          if (t >= 37.3 && t < 38.6) {
+            sim.prisonTimeStopFlash = 1 - (t - 37.3) / 1.3;
           } else {
             sim.prisonTimeStopFlash = 0;
           }
 
-          if (t >= 23.6) {
+          if (sim.cages.every(c=>c.locked) && t >= 38.6) {
             clearSim(sim, "時間牢獄 通關！", "7 個金色牢籠都由一人進入；這裡只驗收站位，不驗證團隊能否在狂暴前擊殺。");
           }
         }
       }
 
       // === UPDATE MUTABLE MOTION REF EVERY RAF ===
+      if(Math.hypot(player.x-prevPx,player.y-prevPy)>0.1) player.facing=Math.atan2(player.y-prevPy,player.x-prevPx);
       const actualSpeed = Math.hypot(player.x - prevPx, player.y - prevPy) / Math.max(dt, 0.001);
       const isKeyHeld = keysRef.current.size > 0;
       const isJumping = jumpTimerRef.current > 0;
@@ -2065,7 +2070,7 @@ export default function TeaP4Simulator() {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
       const sim = simRef.current;
-      const t = sim.simTime;
+      const t = sim.moduleId==="exatrines" ? sim.simTime-sim.exaRoundStart : sim.simTime;
       const player = sim.actors.find((a) => a.isPlayer);
 
       ctx.save();
@@ -2073,9 +2078,9 @@ export default function TeaP4Simulator() {
 
       // Background
       const bgGrad = ctx.createRadialGradient(CX, CY, 30, CX, CY, 330);
-      bgGrad.addColorStop(0, "#1d1a2c");
-      bgGrad.addColorStop(0.75, "#13111d");
-      bgGrad.addColorStop(1, "#09080e");
+      bgGrad.addColorStop(0, "#2c2218");
+      bgGrad.addColorStop(0.75, "#1d1812");
+      bgGrad.addColorStop(1, "#1d1812");
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
 
@@ -2088,15 +2093,25 @@ export default function TeaP4Simulator() {
       // Outer death wall + arena floor
       ctx.beginPath();
       ctx.arc(0, 0, ARENA_R, 0, Math.PI * 2);
-      ctx.fillStyle = "#191624";
+      ctx.fillStyle = "#694c31";
       ctx.fill();
       ctx.lineWidth = 4;
-      ctx.strokeStyle = "#d97706";
+      ctx.strokeStyle = "#f3eee2";
       ctx.stroke();
 
-      // Floor pattern: 9-tile 3x3 grid for Module 4 (Exatrines), 7-gear hexagon for other modules
       ctx.save();
-      Object.values(sim.moduleId === "exatrines" ? EXA_TILES : GEAR_TILES).forEach((tile) => {
+      for(let i=0;i<16;i++){
+        const a=i*Math.PI/8;ctx.beginPath();
+        ctx.moveTo(Math.cos(a-.045)*ARENA_R,Math.sin(a-.045)*ARENA_R);
+        ctx.lineTo(Math.cos(a+.045)*ARENA_R,Math.sin(a+.045)*ARENA_R);
+        ctx.lineTo(Math.cos(a)*ARENA_R*.89,Math.sin(a)*ARENA_R*.89);
+        ctx.closePath();ctx.fillStyle="#8f7651";ctx.fill();
+      }
+      for(const r of [.87,.81,.74,.56]) {ctx.beginPath();ctx.arc(0,0,ARENA_R*r,0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle="rgba(22,13,6,.75)";ctx.stroke();}
+      ctx.restore();
+      // Floor pattern: 7-gear hexagon in every module
+      ctx.save();
+      Object.values(GEAR_TILES).forEach((tile) => {
         ctx.beginPath();
         ctx.arc(tile.x, tile.y, tile.r, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(226, 185, 79, 0.045)";
@@ -2170,7 +2185,7 @@ export default function TeaP4Simulator() {
           ctx.restore();
         }
 
-        // Bright pull/push arrows during Forced March (13.0 - 15.2s)
+        // Bright pull/push arrows during Forced March (13.0 - 17.0s)
         if (sim.fwMarchActive) {
           const bigLight = sim.actors.find((a) => a.fwRole === "bigLight");
           const bigDark = sim.actors.find((a) => a.fwRole === "bigDark");
@@ -2202,11 +2217,11 @@ export default function TeaP4Simulator() {
           const isStack = (t < 23.5 ? sim.fwGuidanceOrder[0] : sim.fwGuidanceOrder[1]) === "stack";
           if (isStack) {
             const stackSpots = [
-              { y: -165, label: "A點 TH 4人分攤", isTh: true },
-              { y: 165, label: "C點 DD 4人分攤", isTh: false },
+              { y: -165, label: "A點 "+sim.fwNorth.join("/"), isTh: true },
+              { y: 165, label: "C點 "+SLOTS.filter(a=>!sim.fwNorth.includes(a)).join("/"), isTh: false },
             ];
             stackSpots.forEach((sp) => {
-              const isMine = player ? isThSlot(player.slot) === sp.isTh : false;
+              const isMine = player ? sim.fwNorth.includes(player.slot) === sp.isTh : false;
               ctx.save();
               ctx.beginPath();
               ctx.arc(0, sp.y, 76, 0, Math.PI * 2);
@@ -2301,19 +2316,19 @@ export default function TeaP4Simulator() {
           }
         } else {
           // 4/4 stack: glowing golden/orange rings + inward-pointing arrows at A (TH) and C (DD)
-          [{ y: -165, dir: 1 }, { y: 165, dir: -1 }].forEach((sp) => {
+          sim.actors.filter(a=>sim.fwStackMarkers.includes(a.slot)).map(a=>({x:a.x,y:a.y,dir:a.y<0?1:-1})).forEach((sp) => {
             ctx.save();
             ctx.shadowColor = "#fbbf24";
             ctx.shadowBlur = 18 + pulse * 10;
             ctx.beginPath();
-            ctx.arc(0, sp.y, 76, 0, Math.PI * 2);
+            ctx.arc(sp.x, sp.y, 58, 0, Math.PI * 2);
             ctx.fillStyle = "rgba(251, 146, 60, " + (0.16 + pulse * 0.12).toFixed(3) + ")";
             ctx.fill();
             ctx.strokeStyle = "#fbbf24";
             ctx.lineWidth = 4;
             ctx.stroke();
             ctx.beginPath();
-            ctx.arc(0, sp.y, 76 + 8 + pulse * 8, 0, Math.PI * 2);
+            ctx.arc(sp.x, sp.y, 76 + 8 + pulse * 8, 0, Math.PI * 2);
             ctx.strokeStyle = "rgba(253, 186, 116, " + (0.8 - pulse * 0.4).toFixed(3) + ")";
             ctx.lineWidth = 2.5;
             ctx.stroke();
@@ -2324,8 +2339,8 @@ export default function TeaP4Simulator() {
               const ux = Math.cos(ang), uy = Math.sin(ang);
               const tipR = 26 + pulse * 6;      // tip close to center
               const tailR = 70 + pulse * 6;
-              const tx = ux * tipR, ty = sp.y + uy * tipR;
-              const bx = ux * tailR, by = sp.y + uy * tailR;
+              const tx = sp.x + ux * tipR, ty = sp.y + uy * tipR;
+              const bx = sp.x + ux * tailR, by = sp.y + uy * tailR;
               ctx.beginPath();
               ctx.moveTo(bx, by);
               ctx.lineTo(tx, ty);
@@ -2335,7 +2350,7 @@ export default function TeaP4Simulator() {
               // arrow head
               const px = -uy, py = ux;
               ctx.beginPath();
-              ctx.moveTo(ux * (tipR - 12), sp.y + uy * (tipR - 12));
+              ctx.moveTo(sp.x + ux * (tipR - 12), sp.y + uy * (tipR - 12));
               ctx.lineTo(tx + px * 9, ty + py * 9);
               ctx.lineTo(tx - px * 9, ty - py * 9);
               ctx.closePath();
@@ -2344,7 +2359,7 @@ export default function TeaP4Simulator() {
             }
             // stack marker core
             ctx.beginPath();
-            ctx.arc(0, sp.y, 9 + pulse * 3, 0, Math.PI * 2);
+            ctx.arc(sp.x, sp.y, 9 + pulse * 3, 0, Math.PI * 2);
             ctx.fillStyle = "#fde047";
             ctx.fill();
             ctx.restore();
@@ -2485,7 +2500,7 @@ export default function TeaP4Simulator() {
                 ctx.beginPath();
                 ctx.moveTo(c.x - Math.cos(ang) * len, c.y - Math.sin(ang) * len);
                 ctx.lineTo(c.x + Math.cos(ang) * len, c.y + Math.sin(ang) * len);
-                ctx.lineWidth = 64;
+                ctx.lineWidth = 68;
                 ctx.strokeStyle = t >= 28.85 ? "rgba(248, 113, 113, 0.62)" : "rgba(248, 113, 113, 0.32)";
                 ctx.stroke();
               });
@@ -2496,8 +2511,18 @@ export default function TeaP4Simulator() {
 
         // Observation phase (2.5 - 15.5s): 8 golden shadows + mutual arrows + spaced cues
         if (t >= 2.5 && t < 15.5 && player) {
-          const sx = Math.cos((player.id / 8) * Math.PI * 2 - Math.PI / 2) * 140;
-          const sy = Math.sin((player.id / 8) * Math.PI * 2 - Math.PI / 2) * 140;
+          const shadowPos=(a:Actor):Vec2=>({x:Math.cos(a.id*Math.PI/4+t*.8)*140,y:Math.sin(a.id*Math.PI/4+t*.8)*140});
+          const {x:sx,y:sy}=shadowPos(player);
+          for(const a of sim.actors.filter(a=>!a.isPlayer)){
+            const pos=shadowPos(a);ctx.save();
+            ctx.beginPath();ctx.arc(pos.x,pos.y,12,0,Math.PI*2);ctx.fillStyle="rgba(250,204,21,.32)";ctx.fill();
+            ctx.strokeStyle="#fde047";ctx.stroke();
+            if(t>=6.5&&t<10.5&&a.alphaRole!=="none"){
+              ctx.beginPath();ctx.arc(pos.x,pos.y-18,a.alphaRole==="bigCircle"?12:7,0,Math.PI*2);
+              ctx.fillStyle=a.alphaRole==="bigCircle"?"#c084fc":a.alphaRole==="lightning"?"#fde047":"#93c5fd";ctx.fill();
+            }
+            ctx.fillStyle="#fff";ctx.font="10px sans-serif";ctx.textAlign="center";ctx.fillText(a.slot,pos.x,pos.y+18);ctx.restore();
+          }
 
           ctx.save();
           ctx.beginPath();
@@ -2817,49 +2842,30 @@ export default function TeaP4Simulator() {
       if (sim.moduleId === "beta") {
         // Stage 1: Observation cues (2.5 - 9.5s) — Big Light/Dark stationary at A/B, Small move -> Tethers at 6.0-9.5s
         if (t >= 2.5 && t < 9.5 && player) {
-          const isFixed = player.betaRole === "bigLight" || player.betaRole === "bigDark";
-          const isLight = player.betaRole === "bigLight" || player.betaRole === "smallLight";
-          const sx = isFixed ? (player.betaRole === "bigLight" ? 0 : 215) : Math.cos(t * 1.4) * 105;
-          const sy = isFixed ? (player.betaRole === "bigLight" ? -215 : 0) : Math.sin(t * 1.4) * 105;
-          ctx.save();
-          ctx.beginPath();
-          ctx.moveTo(player.x, player.y);
-          ctx.lineTo(sx, sy);
-          ctx.strokeStyle = "#86efac";
-          ctx.setLineDash([5, 4]);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          ctx.beginPath();
-          ctx.arc(sx, sy, 16, 0, Math.PI * 2);
-          ctx.fillStyle = isLight ? "rgba(250, 204, 21, 0.45)" : "rgba(168, 85, 247, 0.45)";
-          ctx.fill();
-          ctx.strokeStyle = "#ffffff";
-          ctx.stroke();
-
-          // Head light halo for Light roles
-          if (isLight) {
-            ctx.beginPath();
-            ctx.arc(sx, sy - 24, 6, 0, Math.PI * 2);
-            ctx.fillStyle = "#fef08a";
-            ctx.fill();
+          const shadowPos=(a:Actor):Vec2 => a.betaRole==="bigLight"?{x:0,y:-215}:a.betaRole==="bigDark"?{x:215,y:0}:{
+            x:Math.cos(t*1.4+a.id*Math.PI/4)*105,y:Math.sin(t*1.4+a.id*Math.PI/4)*105};
+          const own=shadowPos(player);
+          ctx.save();ctx.beginPath();ctx.moveTo(player.x,player.y);ctx.lineTo(own.x,own.y);
+          ctx.strokeStyle="#86efac";ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+          if(t>=6.0) for(const kind of ["near","far"] as const){
+            const [a,b]=sim.actors.filter(a=>a.betaTether===kind);
+            const pa=shadowPos(a),pb=shadowPos(b);
+            ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);
+            ctx.strokeStyle=kind==="near"?"#22c55e":"#93c5fd";ctx.lineWidth=3.2;ctx.stroke();
+            if(kind==="far"){ctx.lineWidth=1;ctx.strokeStyle="#ffffff";ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([]);}
           }
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 10px sans-serif";
-          ctx.textAlign = "center";
-          if (showHintsRef.current) ctx.fillText(isFixed ? (player.betaRole === "bigLight" ? "大光(不動)" : "大暗(不動)") : isLight ? "小光(頭光)" : "小暗", sx, sy + 26);
-
-          // Tethers appear in second half of observation (6.0 - 9.5s)
-          if (t >= 6.0 && (player.betaRole === "smallDarkNear" || player.betaRole === "smallDarkFar")) {
-            ctx.beginPath();
-            ctx.moveTo(sx, sy);
-            ctx.lineTo(sx + (player.betaRole === "smallDarkNear" ? 45 : 130), sy - 20);
-            ctx.strokeStyle = player.betaRole === "smallDarkNear" ? "#22c55e" : "#93c5fd";
-            ctx.lineWidth = 3.2;
-            ctx.stroke();
-            ctx.fillStyle = player.betaRole === "smallDarkNear" ? "#86efac" : "#dbeafe";
-            if (showHintsRef.current) ctx.fillText(player.betaRole === "smallDarkNear" ? "綠線(近)" : "藍白線(遠)", sx + 38, sy - 26);
+          for(const a of sim.actors){
+            const q=shadowPos(a); const light=a.betaRole==="bigLight"||a.betaRole==="smallLight";
+            ctx.beginPath();ctx.arc(q.x,q.y,13,0,Math.PI*2);
+            ctx.fillStyle=light?"rgba(250,204,21,.65)":"rgba(168,85,247,.65)";ctx.fill();
+            ctx.strokeStyle=a.isPlayer?"#22d3ee":"#f3eee2";ctx.lineWidth=a.isPlayer?3:1.5;ctx.stroke();
+            ctx.beginPath();ctx.arc(q.x,q.y-22,6,0,Math.PI*2);ctx.fillStyle=light?"#fef08a":"#c084fc";ctx.fill();
+            ctx.fillStyle="#fff";ctx.font="bold 10px sans-serif";ctx.textAlign="center";
+            ctx.fillText(a.slot,q.x,q.y+17);
+          }
+          if(showHintsRef.current) {
+            ctx.font="bold 11px sans-serif";ctx.fillStyle="#e6c278";
+            ctx.fillText(getBetaRoleLabel(player.betaRole)+(t>=6&&player.betaTether?(player.betaTether==="near"?"・近線":"・遠線"):""),own.x,own.y+32);
           }
           ctx.restore();
         }
@@ -2933,30 +2939,31 @@ export default function TeaP4Simulator() {
 
         // Stage 3 & Stage 7: B/C/D clones with Chariot (鋼鐵) on 2 unsafe clones + Dynamo (月環) on 1 safe clone
         if (t >= 12.5) {
-          const showTelegraph = (t >= 12.5 && t < 16.5) || t >= 26.8;
+          const showTelegraph = (t >= 12.5 && t < 16.5) || (t >= 32.4 && (showHintsRef.current || sim.betaDonutDone));
           (["B", "C", "D"] as ("B" | "C" | "D")[]).forEach((cid) => {
-            const pos = getBetaDonutCenter(cid);
+            const pos = sim.betaJumpCenters[cid] ?? getBetaDonutCenter(cid);
             const isDonut = cid === sim.betaDonutClone;
             ctx.save();
             ctx.beginPath();
             ctx.arc(pos.x, pos.y, 16, 0, Math.PI * 2);
-            ctx.fillStyle = isDonut ? "rgba(250, 204, 21, 0.42)" : "rgba(239, 68, 68, 0.28)";
+            ctx.fillStyle = !showTelegraph ? "#676f7e" : isDonut ? "rgba(250, 204, 21, 0.42)" : "rgba(239, 68, 68, 0.28)";
             ctx.fill();
-            ctx.strokeStyle = isDonut ? "#facc15" : "#f87171";
+            ctx.strokeStyle = !showTelegraph ? "#ded8c7" : isDonut ? "#facc15" : "#f87171";
             ctx.lineWidth = isDonut ? 3 : 2;
             ctx.stroke();
 
             if (showTelegraph) {
+              ctx.beginPath();ctx.arc(0,0,ARENA_R,0,Math.PI*2);ctx.clip();
               const pulse = 0.5 + 0.5 * Math.sin(t * 6);
               if (isDonut) {
                 // Safe Dynamo (月環): bright cyan/gold donut ring with glowing inner safe core
                 ctx.beginPath();
-                ctx.arc(pos.x, pos.y, 150, 0, Math.PI * 2);
+                ctx.arc(pos.x, pos.y, 600, 0, Math.PI * 2);
                 ctx.arc(pos.x, pos.y, 84, 0, Math.PI * 2, true);
                 ctx.fillStyle = "rgba(34, 211, 238, " + (0.22 + pulse * 0.14).toFixed(3) + ")";
                 ctx.fill("evenodd");
                 ctx.beginPath();
-                ctx.arc(pos.x, pos.y, 150, 0, Math.PI * 2);
+                ctx.arc(pos.x, pos.y, 600, 0, Math.PI * 2);
                 ctx.lineWidth = 3;
                 ctx.strokeStyle = "#fde047";
                 ctx.stroke();
@@ -2982,7 +2989,7 @@ export default function TeaP4Simulator() {
               } else {
                 // Dangerous Chariot (鋼鐵): pulsing crimson filled circle
                 ctx.beginPath();
-                ctx.arc(pos.x, pos.y, 82 + pulse * 4, 0, Math.PI * 2);
+                ctx.arc(pos.x, pos.y, 82, 0, Math.PI * 2);
                 ctx.fillStyle = "rgba(220, 38, 38, " + (0.28 + pulse * 0.2).toFixed(3) + ")";
                 ctx.fill();
                 ctx.strokeStyle = "#ef4444";
@@ -3026,8 +3033,13 @@ export default function TeaP4Simulator() {
           ctx.restore();
         }
 
-        // Execution hint for Stage 6 (4/4 stack or 8-man spread w/ H1 center, 22.8 - 26.8s)
-        if (showHintsRef.current && t >= 22.8 && t < 26.8 && player) {
+        if(showHintsRef.current && t>=23.0 && t<28.2 && player){
+          const r=player.betaRole;
+          const dest=r==="bigDark"?{x:240,y:0}:r==="smallDarkFar"?{x:0,y:240}:r==="smallDarkNone"?{x:-240,y:0}:{x:0,y:-235};
+          ctx.save();ctx.beginPath();ctx.arc(dest.x,dest.y,32,0,Math.PI*2);ctx.strokeStyle="#4ade80";ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.stroke();ctx.restore();
+        }
+        // Execution hint for Stage 6 (4/4 stack or 8-man spread w/ H1 center, 28.2 - 32.4s)
+        if (showHintsRef.current && t >= 28.2 && t < 32.4 && player) {
           const isLight = player.betaRole === "bigLight" || player.betaRole === "smallLight";
           const tgt = sim.betaIsShare
             ? { x: 0, y: isLight ? -145 : 145 }
@@ -3179,7 +3191,7 @@ export default function TeaP4Simulator() {
       }
 
       // V4: 加重誅罰 MT tank-buster visual right after 株連 resolves
-      if (sim.moduleId === "exatrines" && sim.exaStackDone && sim.outcome !== "fail") {
+      if (sim.moduleId === "exatrines" && sim.exaStackDone && sim.outcome !== "fail" && sim.exaRound===1 && (sim.exaRounds===1?t<EXA_W3+4.4:t>=EXA_W1+15.2&&t<EXA_W1+24.7)) {
         const mt = sim.actors.find((a) => a.slot === "MT");
         if (mt) {
           const k = Math.max(0, Math.min(1, (t - (EXA_W3 + 3.0)) / 1.4));
@@ -3275,6 +3287,13 @@ export default function TeaP4Simulator() {
           ctx.stroke();
         }
 
+        if(a.isPlayer){
+          const f=a.facing ?? -Math.PI/2;
+          ctx.beginPath();ctx.moveTo(a.x+Math.cos(f)*24,a.y-jumpOffset+Math.sin(f)*24);
+          ctx.lineTo(a.x+Math.cos(f+.35)*15,a.y-jumpOffset+Math.sin(f+.35)*15);
+          ctx.lineTo(a.x+Math.cos(f-.35)*15,a.y-jumpOffset+Math.sin(f-.35)*15);
+          ctx.closePath();ctx.fillStyle="#fde047";ctx.fill();
+        }
         // Token circle
         ctx.beginPath();
         ctx.arc(a.x, a.y - jumpOffset, r, 0, Math.PI * 2);
@@ -3575,7 +3594,7 @@ export default function TeaP4Simulator() {
                   (sim.simTime >= 12.5 ? "｜月環：" + sim.betaDonutClone + " 點" : "")
                 : "";
           } else if (sim.moduleId === "exatrines") {
-            playerRoleText = getExaPatternLabel(sim.exaPattern, showHintsRef.current);
+            playerRoleText = (sim.exaRounds===2?"第 "+sim.exaRound+" / 2 輪・":"")+getExaPatternLabel(sim.exaPattern, showHintsRef.current);
           } else if (sim.moduleId === "prison") {
             playerRoleText =
               player.prisonOrder === 8
@@ -3591,7 +3610,7 @@ export default function TeaP4Simulator() {
           if (sim.fwSword1 === "stillness" && sim.simTime >= 4.5 && sim.simTime < 10.0 && !sim.fwSword1Done) {
             stillnessWarn = true;
             stillnessLeadSec = Math.max(0, 10.0 - sim.simTime);
-          } else if (sim.fwSword2 === "stillness" && sim.simTime >= 15.2 && sim.simTime < 20.0 && !sim.fwSword2Done) {
+          } else if (sim.fwSword2 === "stillness" && sim.simTime >= 17.0 && sim.simTime < 20.0 && !sim.fwSword2Done) {
             stillnessWarn = true;
             stillnessLeadSec = Math.max(0, 20.0 - sim.simTime);
           }
@@ -3735,7 +3754,7 @@ export default function TeaP4Simulator() {
               TEA P4
             </span>
             <h1
-              title="對照 Bilibili BV1DD4y1t7LZ（子言 / 魚子醬攻略）全五階段精準實作"
+              title="對照 Bilibili BV1DD4y1t7LZ（子言 / 魚子醬攻略）五段單人走位練習（近似判定）"
               style={{ margin: 0, fontSize: 16, fontWeight: 800, color: theme.text.primary, whiteSpace: "nowrap" }}
             >
               絕亞歷山大 P4（完美亞歷山大）模擬器
@@ -3788,9 +3807,10 @@ export default function TeaP4Simulator() {
           </button>
         </div>
 
+        <button className="p4-mobile-config-toggle" data-testid="mobile-config-toggle" onClick={()=>setMobileConfig(v=>!v)} style={btnStyle(false)}>{mobileConfig?"收起設定":"展開職能／模式設定"}</button>
         {/* Styled top bar — row 2: slot pills + role/pattern select + speed + restart */}
         <div
-          className="p4-configbar"
+          className="p4-configbar" data-mobile-open={mobileConfig}
           style={{
             display: "flex",
             flexWrap: "wrap",
@@ -3874,10 +3894,12 @@ export default function TeaP4Simulator() {
                   {moduleId === "exatrines" && (
                     <>
                       <option value="random">隨機圖案（本站收錄 4 種）</option>
+                      <option value="twoRounds">兩輪連續（隨機圖案）</option>
                       <option value="A">{getExaPatternLabel("A", showHints)}</option>
                       <option value="A_mirror">{getExaPatternLabel("A_mirror", showHints)}</option>
                       <option value="B">{getExaPatternLabel("B", showHints)}</option>
                       <option value="B_mirror">{getExaPatternLabel("B_mirror", showHints)}</option>
+                      <option value="C">{getExaPatternLabel("C",showHints)}</option><option value="C_mirror">{getExaPatternLabel("C_mirror",showHints)}</option>
                     </>
                   )}
                 </select>
@@ -3947,22 +3969,29 @@ export default function TeaP4Simulator() {
             <button
               type="button"
               data-testid="btn-hints"
-              aria-pressed={showHints}
-              onClick={() => setShowHints(true)}
-              style={segStyle(showHints)}
+              aria-pressed={showHints && !demo}
+              onClick={() => {const wasDemo=demoRef.current;demoRef.current=false;setDemo(false);setShowHints(true);if(wasDemo)restartSim(moduleId,playerSlot,roleChoice,prisonChoice,false);}}
+              style={segStyle(showHints && !demo)}
             >
               練習（有提示）
             </button>
             <button
               type="button"
               data-testid="btn-hints-off"
-              aria-pressed={!showHints}
-              onClick={() => setShowHints(false)}
-              style={segStyle(!showHints)}
+              aria-pressed={!showHints && !demo}
+              onClick={() => {const wasDemo=demoRef.current;demoRef.current=false;setDemo(false);setShowHints(false);if(wasDemo)restartSim(moduleId,playerSlot,roleChoice,prisonChoice,false);}}
+              style={segStyle(!showHints && !demo)}
             >
               正式挑戰（無提示）
             </button>
+            <button type="button" data-testid="btn-demo" aria-pressed={demo}
+              onClick={()=>{demoRef.current=true;setDemo(true);setShowHints(true);restartSim(moduleId,playerSlot,roleChoice,prisonChoice,true);}}
+              style={segStyle(demo)}>自動演示</button>
           </div>
+          <button type="button" data-testid="btn-pause" disabled={!started || hud.outcome!=="playing"}
+            onClick={()=>{const next=!paused;setPaused(next);simRef.current.running=!next;}}
+            style={btnStyle(paused)}>{paused?"繼續":"暫停"}</button>
+
             <button
               type="button"
               data-testid="btn-restart"
@@ -3978,7 +4007,12 @@ export default function TeaP4Simulator() {
         <div className="p4-main" style={{ display: "grid", gridTemplateColumns: "minmax(320px, 1fr) clamp(300px, 28vw, 380px)", gap: 12, alignItems: "start" }}>
           {/* Arena Canvas */}
           <div className="p4-arena-card" style={{ ...cardStyle, padding: 8, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-            <div className="p4-canvas-wrap" style={{ position: "relative", width: "100%", maxWidth: 620 }}>
+            <div className="p4-mobile-status" data-testid="mobile-status" style={{width:"100%",fontSize:12,lineHeight:1.5}}>
+              <strong>{hud.castName || "準備"}</strong> <span>{hud.castRemaining.toFixed(1)}s</span> · {hud.playerRoleText}
+              <button data-testid="mobile-pause" disabled={!started||hud.outcome!=="playing"} onClick={()=>{const next=!paused;setPaused(next);simRef.current.running=!next;}} style={{...btnStyle(paused),padding:"2px 7px",fontSize:10}}>{paused?"繼續":"暫停"}</button> <button data-testid="mobile-retry" onClick={()=>restartSim(moduleId,playerSlot,roleChoice,prisonChoice,true)} style={{...btnStyle(false),padding:"2px 7px",fontSize:10}}>重試</button>
+              <div style={{height:5,background:theme.bg.subtle,borderRadius:8}}><div style={{height:5,width:Math.max(0,Math.min(100,hud.castProgress*100))+"%",background:theme.text.accent}}/></div>
+            </div>
+            <div className="p4-canvas-wrap" style={{ position: "relative", width: "100%", maxWidth: 680 }}>
             <canvas
               ref={canvasRef}
               width={CANVAS_SIZE}

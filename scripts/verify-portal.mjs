@@ -63,6 +63,34 @@ async function smokeSimulator(spec, frame) {
     }, stateOpts);
     return "role-and-challenge-start";
   }
+  if (spec.name === "tea/p1/sim" || spec.name === "tea/p3/sim") {
+    const p1 = spec.name === "tea/p1/sim";
+    await frame.waitForSelector("#start", opts);
+    await frame.click("#start");
+    await frame.waitForFunction(p1 => p1 ? window.__TEA_P1_STATE__?.().t > 0.1
+      : window.__TEA_P3__?.snapshot().time > 0.1, stateOpts, p1);
+    const coords = () => frame.evaluate(p1 => p1 ? window.__TEA_P1_STATE__().actors.MT.p
+      : window.__TEA_P3__.snapshot().actors[window.__TEA_P3__.snapshot().role].p, p1);
+    const before = await coords();
+    await frame.focus("#arena");
+    await frame.page().keyboard.down("d");
+    try {
+      await frame.waitForFunction((p1, before) => {
+        const pos = p1 ? window.__TEA_P1_STATE__().actors.MT.p
+          : window.__TEA_P3__.snapshot().actors[window.__TEA_P3__.snapshot().role].p;
+        return Math.hypot(pos[0]-before[0],pos[1]-before[1]) > (p1 ? .025 : 1);
+      }, stateOpts, p1, before);
+    } finally { await frame.page().keyboard.up("d"); }
+    await frame.click("#pause");
+    const clock = () => frame.evaluate(p1 => p1 ? window.__TEA_P1_STATE__().t : window.__TEA_P3__.snapshot().time, p1);
+    const paused = await clock();
+    await new Promise(resolve => setTimeout(resolve, 180));
+    if (await clock() !== paused) fail(spec.name + ": clock advanced while paused");
+    await frame.click("#reset");
+    await frame.waitForFunction(p1 => p1 ? window.__TEA_P1_STATE__().t < .1
+      : window.__TEA_P3__.snapshot().time < .1, stateOpts, p1);
+    return "real-time clock, actual movement, pause and reset";
+  }
   if (spec.name.startsWith("uwu/")) {
     await frame.waitForSelector("#start", opts);
     await frame.click("#start");
@@ -113,7 +141,7 @@ async function smokeSimulator(spec, frame) {
     }
     return "phase-selected, held key moved player, pause froze clock and retry reset position";
   }
-  const label = { "tea/p1/sim": "開始練習", "tea/p15/sim": "▶ 開始", "tea/p3/sim": "▶ 開始", "tea/p4/sim": "▶ 開始練習" }[spec.name];
+  const label = { "tea/p15/sim": "▶ 開始", "tea/p4/sim": "▶ 開始練習" }[spec.name];
   if (label) {
     const control = await frame.waitForFunction((value) => Array.from(document.querySelectorAll("button")).find((b) => b.innerText.trim() === value && b.getClientRects().length > 0), stateOpts, label);
     const button = control.asElement();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>早八健康步道｜絕亞歷山大 P2 sep改 互動式模擬器 v9</title>
+  <title>早八健康步道｜絕亞歷山大 P2 sep改 互動式模擬器</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23d4a853%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%231b1408%22>P2</text></svg>" />
   <script>
     /* 主題：?theme= → 整合站 ff14-raid-portal-theme → 自己的 tea-sim-theme → 預設 dark */
@@ -399,15 +399,30 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   .control-dock { flex-wrap: wrap; }
 }
 
+[hidden] { display:none !important; }
+.arena-svg { background:#1d1812; }
+.card { background:linear-gradient(180deg,var(--bg-card),var(--bg-elevated)); }
+.control-dock { flex-wrap:wrap; }
+#settingsMobile{display:none}
+@media(min-width:1121px){ .sim-main{grid-template-columns:minmax(0,1fr) minmax(285px,330px);gap:10px}.arena-col{grid-column:1;grid-row:1}.left-panel{grid-column:2;grid-row:1}.left-panel .log-card{flex:0 0 auto;max-height:225px}.left-panel .legend-card{flex:0 0 auto} }
+
+@media(max-width:1120px){ .sim-main {flex:none;grid-auto-rows:auto;} .arena-wrap{flex:0 0 auto;} .arena-col { order:-1; } .arena-box { min-height:0; } .stage-prompt { font-size:.82rem; } }
+@media(max-width:600px){
+ #settingsMobile{display:inline-flex}.sim-topbar{padding:5px 8px}.sim-title{font-size:.87rem}.brand-sub{display:none}.bar-right{margin-left:0}.bar-row{gap:4px 7px}
+ .sim-topbar:not(.mobile-open) .bar-controls{display:none}.sim-topbar:not(.mobile-open) .brand-badge{display:none}
+ .sim-main{padding:6px;gap:8px}.stage-prompt,.practice-hint{max-height:46px;overflow:auto;font-size:.72rem;padding:3px 6px}.stage-header{gap:3px}.cast-row{grid-template-columns:70px 1fr 94px;gap:4px}
+ .arena-footer-bar{gap:2px}.arena-hint-pill{font-size:.65rem}.control-dock .btn{padding:4px 8px}
+}
 </style>
 </head>
 <body>
   <header class="sim-topbar">
     <div class="bar-row">
-      <span class="sim-badge brand-badge">TEA P2 v9</span>
+      <span class="sim-badge brand-badge">TEA P2</span>
       <h1 class="sim-title">絕亞歷山大 P2 sep改 互動式模擬器</h1>
-      <span class="brand-sub">依據 BV1Hd4y1S7yg</span>
+      <span class="brand-sub">SEP改・D找TH</span>
       <div class="bar-right">
+        <button id="settingsMobile" class="btn btn-ghost" type="button" aria-expanded="false">設定 ▾</button>
         <button id="themeBtn" class="btn btn-ghost" type="button" aria-label="切換深淺色">◐ 主題</button>
         <button id="startBtn" class="btn btn-secondary" type="button">重新開始</button>
       </div>
@@ -420,8 +435,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       <div class="ctl">
         <span class="ctl-label">模式</span>
         <div class="segmented" id="modeSeg" role="group" aria-label="模式">
-          <button type="button" data-mode="practice" aria-pressed="true">練習（有提示）</button>
-          <button type="button" data-mode="challenge" aria-pressed="false">正式挑戰（無提示）</button>
+          <button type="button" data-mode="practice" aria-pressed="true">引導練習</button>
+          <button type="button" data-mode="challenge" aria-pressed="false">挑戰</button>
         </div>
       </div>
       <div class="ctl">
@@ -431,6 +446,10 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           <button type="button" data-pass3="vaccine_to_poison" aria-pressed="false" title="帶毒者原地等，無毒者找同色毒">疫苗找毒</button>
         </div>
       </div>
+      <label class="ctl">
+        <span class="ctl-label">配置 Seed</span>
+        <input id="seedInput" inputmode="numeric" type="number" min="0" max="4294967295" placeholder="隨機" aria-label="配置 Seed" style="width:112px">
+      </label>
       <label class="ctl" id="stageJumpWrap" style="display:none;">
         <span class="ctl-label">階段</span>
         <select id="stageJumpSelect"></select>
@@ -481,7 +500,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         <ul class="help-list">
           <li><strong>點擊／拖曳場地</strong>：點擊或按住拖曳移動角色</li>
           <li><strong>WASD / 方向鍵</strong>：微調角色位置</li>
-          <li><kbd>Space</kbd> <strong>/ 確認站位</strong>：立即結算本階段</li>
+          <li>各讀條倒數完畢自動判定，無須手動確認。</li>
           <li><kbd>P</kbd>：暫停／繼續（凍結移動與倒數）</li>
           <li><kbd>R</kbd>：重試本階段（結果視窗為通關時＝從頭挑戰）</li>
           <li><strong>倍速 / 示範走位</strong>：練習模式可切換 0.5x／1x／1.5x 與自動示範走位</li>
@@ -556,13 +575,12 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           </div>
         </div>
         <div class="arena-footer-bar">
-          <div id="arenaControlHint" class="arena-hint-pill">操作：點擊／拖曳移動・WASD 微調・Space 結算・P 暫停・R 重試</div>
+          <div id="arenaControlHint" class="arena-hint-pill">操作：點擊／拖曳移動・WASD 微調・自動判定・P 暫停・R 重試</div>
           <div id="coordReadout" class="coord-readout mono">座標: (0.00, 0.00) | 場中</div>
         </div>
       </div>
 
       <div class="action-bar control-dock">
-        <button id="resolveBtn" class="btn btn-primary" type="button">確認站位 (Space)</button>
         <button id="actionShieldBtn" class="btn btn-secondary btn-warn" type="button" style="display:none;">轉火打破護盾</button>
         <button id="actionMitBtn" class="btn btn-secondary btn-info" type="button" style="display:none;">開減傷與疾跑</button>
         <button id="actionTankMitBtn" class="btn btn-secondary btn-info" type="button" style="display:none;">開減傷分攤死刑</button>
@@ -578,7 +596,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     </section>
 
     <!-- Right: Legend & Event Log -->
-    <aside class="side-dock right-panel">
+    <aside class="side-dock right-panel" hidden>
       <details class="card legend-card" open>
         <summary class="card-title">圖例（Buff / Debuff）</summary>
         <div class="legend-grid">
@@ -680,7 +698,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 0,
       title: "開場八方站位",
-      duration: 14,
+      duration: 15.2,
       bjCast: "非最終審判（準備）",
       ccCast: "龍捲風",
       prompt: "殘暴正義號與巡航驅逐者落地至場中。請移動至你的開場八方站位（場中小圓圈上分散），準備迎接「非最終審判」與「系統連接」。",
@@ -689,16 +707,16 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 1,
       title: "飛輪躲避、制導與光子砲",
-      duration: 15,
+      duration: 21.2,
       bjCast: "待機",
-      ccCast: "制導 / 光子砲",
-      prompt: "場外出現一組呈 180° 面對面的飛輪（共 4 種軸向：南北／東西／東北↔西南／西北↔東南），兩輪沿穿過場中的同一條直線對衝，同時巡航驅逐者讀條「制導」與「光子砲」。請先至安全區場邊躲避飛輪並引導制導（點擊場邊或直接原路退回場中八方），確保結算時已躲開飛輪與場邊即死制導區！",
+      ccCast: "系統連接 → 飛輪 → 制導",
+      prompt: "場外出現一組呈 180° 面對面的飛輪（共 4 種軸向：南北／東西／東北↔西南／西北↔東南），兩輪沿穿過場中的同一條直線對衝，同時巡航驅逐者讀條「制導」與「光子砲」。請先至安全區場邊躲避飛輪並引導制導（先跑到安全場邊，待飛輪判定與制導鎖定後再退回場中），確保結算時已躲開飛輪與場邊即死制導區！",
       hint: "先認飛輪：兩顆飛輪一定 180° 面對面，直線穿過場中；飛輪兩側各有一個 90° 安全扇區（共 2 個，各站 4 人）。正好在飛輪線上的 2 人沿場邊走 45° 圓弧進相鄰安全扇區，隊友互讓一站位置；制導鎖定後原路返回場中八方小圓圈，避免踩中飛輪或留在場邊即死區。",
     },
     {
       id: 2,
       title: "第一次傳毒 + 迴旋碎踢",
-      duration: 15,
+      duration: 10.2,
       bjCast: "待機",
       ccCast: "迴旋碎踢",
       prompt: "光子砲剛結束，巡航驅逐者已在 C 點面向場外讀條「迴旋碎踢」（正面大扇形擊退）。請完成第一次傳毒並避開正面擊退。",
@@ -707,7 +725,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 3,
       title: "第一次水雷分攤",
-      duration: 15,
+      duration: 6,
       bjCast: "待機（AD 之間）",
       ccCast: "待機（C 點）",
       prompt: "系統連接的「壓縮水（3-4人）」與「壓縮雷（精準2人）」即將判定！請依自己與隊友的 Buff 前往對應分攤位置（雷點名者須先站穩場中靠右分攤中心）。",
@@ -716,7 +734,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 4,
       title: "飛彈齊發（黃圈・地雷・生命計算術・冰圈）",
-      duration: 18,
+      duration: 15.4,
       bjCast: "飛彈齊發",
       ccCast: "待機",
       prompt: "正義號讀條「飛彈齊發」：D3/D4 腳下出現黃圈 AoE 並留下即死區與 2 顆地雷；隨機 2 名 DPS 出現三人「生命計算術」圈；隨機 1 名坦克被點名「寒冰飛彈」。請在判定前完成各自站位！",
@@ -725,7 +743,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 5,
       title: "第二次傳毒 + ST 踩地雷",
-      duration: 16,
+      duration: 8,
       bjCast: "待機",
       ccCast: "待機",
       prompt: "生命計算術結束後即可開始傳毒（不必等冰圈完全擴大）；此時 D 點水龍捲會凍成冰塊，東南有 2 顆未爆地雷與 2 塊橙色即死區。請完成第二次傳毒（ST 須開減傷踩掉兩顆地雷）。",
@@ -734,7 +752,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 6,
       title: "第二次水雷分攤 + 終審開庭",
-      duration: 15,
+      duration: 6,
       bjCast: "終審開庭",
       ccCast: "待機",
       prompt: "第二次水雷分攤即將判定，同時正義號讀條「終審開庭」！請依自身水/雷與易傷狀態就位。",
@@ -743,7 +761,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 7,
       title: "大火炎放射 + 電漿護盾",
-      duration: 16,
+      duration: 8.8,
       bjCast: "大火炎放射",
       ccCast: "電漿護盾",
       prompt: "終審開庭已賦予全員四色疫苗。正義號讀條「大火炎放射」（對最近玩家扇形噴火並消除範圍內水龍捲/冰塊），同時飛機正面展開「電漿護盾」！",
@@ -752,7 +770,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 8,
       title: "第三次傳毒（依疫苗配對）",
-      duration: 16,
+      duration: 12.1,
       bjCast: "待機",
       ccCast: "龍捲風（準備）",
       prompt: "電漿護盾已破除，準備進行第三次傳毒，讓不帶毒的 4 人取得與自己疫苗同色的毒。請依目前選擇的三傳打法移動或原地等待！",
@@ -761,7 +779,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 9,
       title: "第三次水雷分攤",
-      duration: 15,
+      duration: 8.6,
       bjCast: "待機",
       ccCast: "待機",
       prompt: "最後一次水雷分攤即將判定！同時巡航驅逐者須被拉至冰塊正下方。請依自身水弱/雷弱/水雷點名就位。",
@@ -770,7 +788,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 10,
       title: "終審排隊 + 螺旋槳強風 + 終審閉庭",
-      duration: 20,
+      duration: 20.3,
       bjCast: "終審閉庭",
       ccCast: "螺旋槳強風",
       prompt: "巡航驅逐者在 D 點冰塊正下方讀條「螺旋槳強風」（須躲冰塊後遮擋視線），同時正義號讀條「終審閉庭」（全員須持有疫苗＋同色毒）！",
@@ -779,7 +797,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 11,
       title: "收尾：雙重火箭拳擊 + 超級跳躍",
-      duration: 15,
+      duration: 25.6,
       bjCast: "雙重火箭拳擊 / 超級跳躍",
       prompt: "終審通過！毒與疫苗已解除。正義號即將對雙 T 釋放分攤死刑「雙重火箭拳擊」（雙 T 須開啟減傷並集合分攤），隨後對最遠玩家發動「超級跳躍」（落地擊退＋眩暈周圍玩家）。",
       ccCast: "待機",
@@ -788,7 +806,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     {
       id: 12,
       title: "收尾：末世宣言 + 同步擊殺進入 P3",
-      duration: 12,
+      duration: 22,
       bjCast: "末世宣言",
       ccCast: "龍捲風 ×2",
       prompt: "正義號已超級跳躍落地於東南，正回頭朝向大團方向讀條「末世宣言」大扇形掃射！請完成最後躲避並同步擊殺雙 Boss。",
@@ -966,7 +984,6 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     layerPlayers: document.getElementById("layerPlayers"),
     layerOverlay: document.getElementById("layerOverlay"),
     coordReadout: document.getElementById("coordReadout"),
-    resolveBtn: document.getElementById("resolveBtn"),
     actionShieldBtn: document.getElementById("actionShieldBtn"),
     actionMitBtn: document.getElementById("actionMitBtn"),
     actionTankMitBtn: document.getElementById("actionTankMitBtn"),
@@ -1006,24 +1023,23 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
   function drawStaticFloor() {
     el.layerFloor.innerHTML = "";
-    // Main arena circle
-    el.layerFloor.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 100, fill: "url(#arenaBg)", stroke: "#9c8759", "stroke-width": 2.2 }));
-    // Outer decorative rings
-    el.layerFloor.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 78, fill: "none", stroke: "#5c4f37", "stroke-width": 1.1, "stroke-dasharray": "3 3" }));
-    el.layerFloor.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 54, fill: "none", stroke: "#695b3f", "stroke-width": 1.2 }));
-    // Inner 8-way small circle
-    el.layerFloor.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 24, fill: "none", stroke: "#8f7c52", "stroke-width": 1.4 }));
-    el.layerFloor.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 12, fill: "#231e16", stroke: "#6e5f41", "stroke-width": 1 }));
-    // 8 radial lines
-    for (let i = 0; i < 8; i++) {
-      const a = (i * Math.PI) / 4;
-      el.layerFloor.appendChild(svgEl("line", {
-        x1: Math.cos(a) * 12, y1: Math.sin(a) * 12,
-        x2: Math.cos(a) * 100, y2: Math.sin(a) * 100,
-        stroke: i % 2 === 0 ? "#5a4e36" : "#443a28",
-        "stroke-width": i % 2 === 0 ? 1.1 : 0.7,
-      }));
+    const circle=(r,fill,stroke="none",width=1)=>el.layerFloor.appendChild(svgEl("circle",{cx:0,cy:0,r,fill,stroke,"stroke-width":width}));
+    circle(110,"#2c2218"); circle(100,"#694c31");
+    for(let i=0;i<16;i++){
+      const a=i*Math.PI/8, pts=[[a-.045,99.5],[a+.045,99.5],[a,89]].map(([t,r])=>[Math.cos(t)*r,Math.sin(t)*r].join(","));
+      el.layerFloor.appendChild(svgEl("polygon",{points:pts.join(" "),fill:"#8f7651",stroke:"#49341f","stroke-width":.5}));
     }
+    circle(87,"#765d3d","#302215"); circle(81,"#5c452b","#302215"); circle(74,"#4b2c1a","#302215"); circle(56,"#857153","#302215");
+    for(let i=0;i<24;i++){
+      const a=(i+.5)*Math.PI/12,cx=65*Math.cos(a),cy=65*Math.sin(a);
+      el.layerFloor.appendChild(svgEl("circle",{cx,cy,r:1.8,fill:"#ece1c6",stroke:"#302215","stroke-width":.9}));
+    }
+    circle(100,"none","#f3eee2",1.4);
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4;
+      for(const [r1,r2,color] of [[11,56,"#c9bda1"],[56,100,"#9a8065"]])el.layerFloor.appendChild(svgEl("line",{x1:r1*Math.cos(a),y1:r1*Math.sin(a),x2:r2*Math.cos(a),y2:r2*Math.sin(a),stroke:color,"stroke-width":.65}));
+    }
+    circle(24,"none","#b6a07b",.6); circle(11,"#5b4a33","#302215"); circle(6.5,"none","#b99b69",.6);
 
     // Compass labels outside arena
     const dirs = [
@@ -1068,6 +1084,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   function initScenario(seedOverride) {
     state.seed = seedOverride != null ? seedOverride : (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
     state.rng = createRng(state.seed);
+    document.getElementById("seedInput").value=String(state.seed);
     state.initialPoisonGroup = state.rng() < 0.5 ? "DPS" : "TN";
     const initColors = shuffle(POISONS, state.rng);
     const waterHealer = state.rng() < 0.5 ? "H1" : "H2";
@@ -1109,13 +1126,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     }
 
     const pGroup = state.initialPoisonGroup === "DPS" ? DPS_ROLES : TN_ROLES;
-    pGroup.forEach((r, idx) => {
-      state.players[r].poison = initColors[idx];
-      state.players[r].poisonTimer = 36;
-    });
-    state.players[waterHealer].water = true;
-    state.players[lightningDps].lightning = true;
-
+    state.initialNisi=Object.fromEntries(pGroup.map((r,i)=>[r,initColors[i]]));
+    state.firstWater=waterHealer;state.firstLightning=lightningDps;
     state.waterTornadoes = [];
     state.iceBlock = null;
     state.orangeZones = [];
@@ -1141,12 +1153,15 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     state.paused = false;
     state.demoReadyAt = 0;
 
-    addLog(`新對局開始（職能：${state.playerRole}，初始毒：${state.initialPoisonGroup === "DPS" ? "4DPS" : "4TN"}，水：${waterHealer}，雷：${lightningDps}，Seed：${state.seed}）`, "info");
+    addLog(`新對局開始（職能：${state.playerRole}，Seed：${state.seed}）`, "info");
   }
 
   function captureStageSnapshot() {
     state.stageSnapshot = {
       stageIdx: state.stageIdx,
+      bossGoals:JSON.parse(JSON.stringify(state.bossGoals??state.bosses)),
+      missilesLocked:state.missilesLocked,
+      pass3Hold:state.pass3Hold,
       bosses: JSON.parse(JSON.stringify(state.bosses)),
       waterTornadoes: JSON.parse(JSON.stringify(state.waterTornadoes)),
       iceBlock: state.iceBlock ? { ...state.iceBlock } : null,
@@ -1174,6 +1189,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     const snap = state.stageSnapshot;
     state.stageIdx = snap.stageIdx;
     state.bosses = JSON.parse(JSON.stringify(snap.bosses));
+    state.bossGoals=JSON.parse(JSON.stringify(snap.bossGoals));state.missilesLocked=snap.missilesLocked;state.pass3Hold=snap.pass3Hold;state.rayLocked=false;state.rayDirection=null;state.windResolved=false;
     state.waterTornadoes = JSON.parse(JSON.stringify(snap.waterTornadoes));
     state.iceBlock = snap.iceBlock ? { ...snap.iceBlock } : null;
     state.orangeZones = JSON.parse(JSON.stringify(snap.orangeZones));
@@ -1189,6 +1205,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     state.pass3Partners = { ...snap.pass3Partners };
     state.pass3ColorMismatch = snap.pass3ColorMismatch ? { ...snap.pass3ColorMismatch } : null;
     state.players = JSON.parse(JSON.stringify(snap.players));
+    state.tornadoEscape=Object.fromEntries(ROLES.map(r=>[r,new Set(state.waterTornadoes.filter(w=>dist(state.players[r],w)<.14).map(w=>w.id))]));
+    state.contactExit=new Set(ROLES.flatMap((a,i)=>ROLES.slice(i+1).filter(b=>dist(state.players[a],state.players[b])<.09).map(b=>[a,b].sort().join("-"))));
 
     const def = STAGES[state.stageIdx];
     state.poisonStageUsed = 0;
@@ -1197,6 +1215,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     state.passedThisStage = new Set();
     state.swappedPairs = new Set();
     state.stPassD2Done = false;
+    state.chakramResolved = false;
+    state.guidedResolved = false;
+    state.playerVisitedEdgeForChakram = false;
     state.running = true;
     state.ended = false;
     state.paused = false;
@@ -1370,7 +1391,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       }
 
       case 7: { // Flamethrower + Plasma Shield
-        t.MT = { x: 0.46,  y: -0.36 }; // inside BJ (0.38,-0.42) eastern edge -> baits fire East to B (0.76,0)
+        {const b=state.bosses.bj, w=state.waterTornadoes.find(w=>w.id==="wt2")??{x:.76,y:0},d=dist(b,w)||1;t.MT={x:b.x+(w.x-b.x)/d*.095,y:b.y+(w.y-b.y)/d*.095};}
         t.D1 = { x: 0,     y: -0.62 }; // south of A, outside BJ hitbox
         t.D3 = { x: -0.28, y: -0.36 };
         t.D4 = { x: -0.34, y: -0.10 };
@@ -1397,11 +1418,11 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           : (state.pass3Mode === "vaccine_to_poison" ? getPoisonedRoles() : TN_ROLES);
         const movers = ROLES.filter(r => !stationary.includes(r));
 
-        for (const r of stationary) t[r] = { ...base[r] };
+        for (const r of stationary) {const p=state.pass3Hold?.[r] ?? base[r];t[r]={x:p.x,y:p.y};}
         for (const m of movers) {
           const partner = state.pass3Partners[m];
           if (partner) {
-            t[m] = { x: base[partner].x + 0.05, y: base[partner].y };
+            const p=state.pass3Hold?.[partner] ?? base[partner]; t[m] = { x: p.x + .05, y:p.y };
           } else {
             t[m] = { ...base[m] };
           }
@@ -1484,13 +1505,15 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
   // Returns true if the player must actively move to touch their partner (AI must NOT auto-run into them)
   function isPlayerActivePasser(role, stageIdx) {
-    if (stageIdx === 2) return role !== "D2"; // D2 waits behind CC for ST; all other 7 roles must actively walk to touch partner
+    if (stageIdx === 2) return ["D1","D3","D4","ST"].includes(role); // D1/D3/D4 seek TH; ST seeks D2 behind CC
     if (stageIdx === 5) return ["D1", "D3", "D4", "ST", "MT"].includes(role);
     if (stageIdx === 8) return !state.pass3Stationary.includes(role);
     return false;
   }
 
-  function setupStage(stageIdx) {
+  function setupStage(stageIdx, continuous=false) {
+    const previous=continuous ? Object.fromEntries(ROLES.map(r=>[r,{x:state.players[r].x,y:state.players[r].y,tx:state.players[r].tx,ty:state.players[r].ty}])) : null;
+    const previousBosses=continuous ? JSON.parse(JSON.stringify(state.bosses)):null;
     state.pass3ColorMismatch = null;
     if ([3, 6, 9, 10].includes(stageIdx)) {
       for (const r of ROLES) {
@@ -1510,6 +1533,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     state.swappedPairs = new Set();
     state.stPassD2Done = false;
     state.playerVisitedEdgeForChakram = false;
+    state.chakramResolved = false;
+    state.guidedResolved = false;
     state.resolveLockUntil = performance.now() + 350;
 
     state.demoReadyAt = 0;
@@ -1534,22 +1559,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         const ep = getChakramEdgePos(r);
         return { x: ep.x, y: ep.y, r: 0.18, role: r };
       });
-      // Start players at edge (post-Chakram dodge) or near edge so they dodge & return to center
-      for (const r of ROLES) {
-        const ep = getChakramEdgePos(r);
-        if (r === state.playerRole) {
-          // Place player on their 8-way outer ring so they must check chakram & return
-          const b = EIGHT_WAY[r];
-          const ang = Math.atan2(b.y, b.x);
-          state.players[r].x = Math.cos(ang) * 0.80;
-          state.players[r].y = Math.sin(ang) * 0.80;
-          state.players[r].tx = state.players[r].x;
-          state.players[r].ty = state.players[r].y;
-        } else {
-          state.players[r].x = ep.x;
-          state.players[r].y = ep.y;
-        }
-      }
+      // Players start at prior inner positions; first bait/snapshot happens 15s after Nisi.
+      // Guided puddles use the actual locked positions, not prerecorded edge coordinates.
+      state.guidedSpots=[];
     } else if (stageIdx === 2) {
       state.bosses.bj = { x: 0, y: -0.45, facing: Math.PI / 2, name: "殘暴正義號", radius: 0.16 };
       state.bosses.cc = { x: 0, y: 0.62,  facing: Math.PI / 2, name: "巡航驅逐者", radius: 0.14 }; // facing South (out)
@@ -1564,7 +1576,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         H1: { x: -0.26, y: 0 },
         D3: { x: -0.20, y: -0.20 },
       };
-      for (const r of ROLES) {
+      if(!continuous) for (const r of ROLES) {
         state.players[r].x = pass1Start[r].x;
         state.players[r].y = pass1Start[r].y;
         state.players[r].tx = pass1Start[r].x;
@@ -1577,15 +1589,15 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       state.bosses.bj = { x: -0.34, y: -0.44, facing: -Math.PI / 2, name: "殘暴正義號", radius: 0.16 };
       state.bosses.cc = { x: -0.14, y: 0.56,  facing: Math.PI * 0.75, name: "巡航驅逐者", radius: 0.14 };
       // Ensure ST inherits SW position from Stage 4 rather than inner-ring (0, 0.24)
-      if (dist(state.players.ST, EIGHT_WAY.ST) < 0.08) {
+      if (!continuous && dist(state.players.ST, EIGHT_WAY.ST) < 0.08) {
         state.players.ST.x = -0.42; state.players.ST.y = 0.42;
         state.players.ST.tx = -0.42; state.players.ST.ty = 0.42;
       }
       // Place D3/D4 at SE yellow-AoE bait spots (both player & AI so everyone visibly watches D3/D4 cross-run into Enumeration!)
-      state.players.D3.x = 0.62; state.players.D3.y = 0.56;
+      if(!continuous){state.players.D3.x = 0.62; state.players.D3.y = 0.56;
       state.players.D3.tx = 0.62; state.players.D3.ty = 0.56;
       state.players.D4.x = 0.18; state.players.D4.y = 0.82;
-      state.players.D4.tx = 0.18; state.players.D4.ty = 0.82;
+      state.players.D4.tx = 0.18; state.players.D4.ty = 0.82;}
       state.orangeZones = [
         { x: 0.62, y: 0.56, r: 0.22 },
         { x: 0.16, y: 0.84, r: 0.22 },
@@ -1602,15 +1614,15 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       state.stMitigated = false;
       // Guarantee separated starts (> 0.21) for Pass 2 pairs so zero instant overlap at t=0
       const up = state.enumUpperDps, lo = state.enumLowerDps;
-      if (dist(state.players.H1, state.players[up]) < 0.21) {
+      if (!continuous && dist(state.players.H1, state.players[up]) < 0.21) {
         state.players[up].x = 0.22; state.players[up].y = -0.24;
         state.players[up].tx = 0.22; state.players[up].ty = -0.24;
       }
-      if (dist(state.players.H2, state.players[lo]) < 0.21) {
+      if (!continuous && dist(state.players.H2, state.players[lo]) < 0.21) {
         state.players[lo].x = 0.22; state.players[lo].y = 0.24;
         state.players[lo].tx = 0.22; state.players[lo].ty = 0.24;
       }
-      if (dist(state.players.MT, state.players.D1) < 0.21) {
+      if (!continuous && dist(state.players.MT, state.players.D1) < 0.21) {
         state.players.D1.x = 0; state.players.D1.y = -0.34;
         state.players.D1.tx = 0; state.players.D1.ty = -0.34;
       }
@@ -1638,7 +1650,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         H1: { x: 0,     y: -0.12 },
         H2: { x: 0,     y: 0.12 },
       };
-      for (const r of ROLES) {
+      if(!continuous) for (const r of ROLES) {
         state.players[r].x = pre[r].x;
         state.players[r].y = pre[r].y;
         state.players[r].tx = pre[r].x;
@@ -1680,14 +1692,27 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     } else if (stageIdx === 12) {
       state.bosses.bj = { x: 0.66,  y: 0.20,  facing: Math.PI * 1.15, name: "殘暴正義號", radius: 0.16 }; // jumped to SE, aiming NW
       state.bosses.cc = { x: -0.44, y: 0.34,  facing: Math.PI / 2,    name: "巡航驅逐者", radius: 0.14 };
-      if (state.playerRole === "D3") {
+      if (!continuous && state.playerRole === "D3") {
         // Place D3 right where BJ landed so D3 must step aside!
         state.players.D3.x = 0.62; state.players.D3.y = 0.18;
         state.players.D3.tx = 0.62; state.players.D3.ty = 0.18;
       }
     }
 
-    // Set AI teammates' targets to canonical positions
+    if(previous) for(const r of ROLES) Object.assign(state.players[r],previous[r]);
+    // Bosses keep their prior positions and walk to their next formation, following tank displacement
+    // relative to the nominal practice position until a cast locks.
+    state.bossGoals=JSON.parse(JSON.stringify(state.bosses));
+    if(previousBosses) state.bosses=previousBosses;
+    if(stageIdx===12 && previous){const p=previous.D3;state.bossGoals.bj.x=p.x;state.bossGoals.bj.y=p.y;state.bosses.bj.x=p.x;state.bosses.bj.y=p.y;}
+    if(stageIdx===8) state.pass3Hold=Object.fromEntries(ROLES.map(r=>[r,{x:state.players[r].x,y:state.players[r].y}]));
+    state.rayLocked=false;state.rayDirection=null;state.windResolved=false;
+    state.missilesLocked=stageIdx!==4;
+    state.missileBaits={D3:{x:.62,y:.56},D4:{x:.18,y:.82}};
+    if(stageIdx===4){state.orangeZones=[];state.mines=[];}
+    state.tornadoEscape=Object.fromEntries(ROLES.map(r=>[r,new Set(state.waterTornadoes.filter(w=>dist(state.players[r],w)<.14).map(w=>w.id))]));
+    state.contactExit=new Set(ROLES.flatMap((a,i)=>ROLES.slice(i+1).filter(b=>dist(state.players[a],state.players[b])<.09).map(b=>[a,b].sort().join("-"))));
+        // Set AI teammates' targets to canonical positions
     const targets = getCanonicalTargets(stageIdx);
     for (const r of ROLES) {
       if (r !== state.playerRole) {
@@ -1695,11 +1720,12 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         state.players[r].ty = targets[r].y;
       }
     }
+    if(stageIdx===4) for(const r of ["D3","D4"]) if(r!==state.playerRole) Object.assign(state.players[r],{tx:state.missileBaits[r].x,ty:state.missileBaits[r].y});
+    if (stageIdx === 1) for (const r of ROLES) if (r !== state.playerRole) {
+      Object.assign(state.players[r], {tx:getChakramEdgePos(r).x,ty:getChakramEdgePos(r).y});
+    }
     // v6-gameplay: Active-pass protection so AI partner waits at holding spot instead of auto-running onto the player
     if (stageIdx === 2) {
-      if (state.playerRole === "MT") { state.players.D1.tx = 0.20; state.players.D1.ty = -0.20; }
-      else if (state.playerRole === "H1") { state.players.D3.tx = -0.20; state.players.D3.ty = -0.20; }
-      else if (state.playerRole === "H2") { state.players.D4.tx = 0.20; state.players.D4.ty = 0.20; }
       // AI ST runs smooth 2-waypoint arc around CC to touch D2 then retreat SW
       if (state.playerRole !== "ST") {
         state.players.ST.waypoints = [
@@ -1775,7 +1801,6 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     if (!roleA || !roleB) return false;
     const key = [roleA, roleB].sort().join("-");
     if (state.swappedPairs.has(key)) return false;
-    state.swappedPairs.add(key);
 
     const pa = state.players[roleA], pb = state.players[roleB];
     const aHasActive = Boolean(pa.poison && !pa.poisonExpiring);
@@ -1787,12 +1812,14 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       pb.poisonTimer = 36;
       pb.poisonExpiring = false;
       pa.poisonExpiring = true;
+      state.swappedPairs.add(key);state.passedThisStage.add(roleA);state.passedThisStage.add(roleB);
       return true;
     } else if (bHasActive && !pa.poison) {
       pa.poison = pb.poison;
       pa.poisonTimer = 36;
       pa.poisonExpiring = false;
       pb.poisonExpiring = true;
+      state.swappedPairs.add(key);state.passedThisStage.add(roleA);state.passedThisStage.add(roleB);
       return true;
     }
     // v5: 對象身上仍有殘留舊毒 → 本次不傳毒，明確提示原因；解除配對標記，待舊毒消失後可再接觸傳毒
@@ -1801,7 +1828,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     const target = giverRole ? state.players[targetRole] : null;
     if (giverRole && target && target.poison && target.poisonExpiring) {
       state.swappedPairs.delete(key);
-      state.passedThisStage.delete(giverRole);
+      state.passedThisStage.delete(roleA);state.passedThisStage.delete(roleB);
       state._swapBlocked = true;
       const now = performance.now();
       state.poisonBlockLog = state.poisonBlockLog || {};
@@ -1820,10 +1847,15 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     const waterV = getWaterVulnHolder();
     const lightV = getLightVulnHolder();
 
-    if (stageIdx === 2) {
+    if(stageIdx===0){
+      for(const [r,c] of Object.entries(state.initialNisi)){state.players[r].poison=c;state.players[r].poisonTimer=36;}
+      if(!silent)addLog("非最終審判：四色毒已發放。","info");
+    } else if(stageIdx===1){
+      state.players[state.firstWater].water=true;state.players[state.firstLightning].lightning=true;
+    } else if (stageIdx === 2) {
       // Pass 1 complete: swap poison group via fixed pairs (D1<->MT, D3<->H1, D4<->H2, D2<->ST)
       const pairs = [["D1", "MT"], ["D3", "H1"], ["D4", "H2"], ["D2", "ST"]];
-      for (const [a, b] of pairs) performPoisonSwap(a, b, 2);
+      if (silent) for (const [a, b] of pairs) performPoisonSwap(a, b, 2);
     } else if (stageIdx === 3) {
       // 1st Water/Lightning resolve -> Water Tornado #1 at D (-0.74, 0)
       const otherH = waterH === "H1" ? "H2" : "H1";
@@ -1837,11 +1869,13 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       state.players[lightH].lightVuln = true;
       state.players[otherH].lightning = true;
 
-      state.waterTornadoes = [{ id: "wt1", x: -0.74, y: 0 }];
+      state.waterTornadoes = [{ id: "wt1", x: state.players[waterH].x, y: state.players[waterH].y }];
     } else if (stageIdx === 4) {
+      if(silent){state.orangeZones=[{x:.62,y:.56,r:.22},{x:.16,y:.84,r:.22}];state.mines=[{id:1,x:.36,y:.68,cleared:false},{id:2,x:.48,y:.60,cleared:false}];}
       // Ice freezes Water Tornado #1 at D into Ice Block
+      const wt=state.waterTornadoes.find(w=>w.id==="wt1");
       state.waterTornadoes = state.waterTornadoes.filter(w => w.id !== "wt1");
-      state.iceBlock = { x: -0.74, y: 0, r: 0.14 };
+      state.iceBlock = { x: wt?.x??-0.74, y: wt?.y??0, r: 0.14 };
     } else if (stageIdx === 5) {
       // Pass 2 complete: MT<->D1, H1<->enumUpperDps, H2<->enumLowerDps, ST<->D2
       const pairs = [
@@ -1850,7 +1884,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         ["H2", state.enumLowerDps],
         ["ST", "D2"],
       ];
-      for (const [a, b] of pairs) performPoisonSwap(a, b, 5);
+      if (silent) for (const [a, b] of pairs) performPoisonSwap(a, b, 5);
       state.mines.forEach(m => { m.cleared = true; });
     } else if (stageIdx === 6) {
       // 2nd Water/Lightning resolve + Final Judgment: Verdict (Vaccines)
@@ -1869,7 +1903,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       state.players[waterH].waterVuln = true;
       state.players[nextWater].water = true;
 
-      state.waterTornadoes.push({ id: "wt2", x: 0.76, y: 0 });
+      state.waterTornadoes.push({ id: "wt2", x: state.players[waterH].x, y: state.players[waterH].y });
       // Assign Vaccines
       for (const r of ROLES) {
         state.players[r].vaccine = state.players[r]._futureVaccine;
@@ -1888,7 +1922,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           const key = [r, partner].sort().join("-");
           if (!seen.has(key)) {
             seen.add(key);
-            performPoisonSwap(r, partner, 8);
+            if (silent) performPoisonSwap(r, partner, 8);
           }
         }
       }
@@ -1900,7 +1934,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         state.players[r].waterVuln = false;
         state.players[r].lightVuln = false;
       }
-      state.waterTornadoes.push({ id: "wt3", x: 0.66, y: 0.14 });
+      state.waterTornadoes.push({ id: "wt3", x: state.players[waterH].x, y: state.players[waterH].y });
     } else if (stageIdx === 10) {
       // The preceding close check proved all eight actually hold the required status.
       // Practice jumps use the same matching logic with all roles on canonical slots.
@@ -1983,6 +2017,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       }
     }
 
+    if([2,5,8].includes(s) && state.swappedPairs.size!==4) errors.push("傳毒未完成：四組必須實際接觸傳毒。");
     // Stage-specific rules
     if (s === 0) {
       const target = EIGHT_WAY[r];
@@ -1992,11 +2027,11 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     } else if (s === 1) {
       // Chakram lines
       const a1 = (state.chakramAngleDeg * Math.PI) / 180;
-      if (isPointInChakram(p, a1)) {
+      if (!state.chakramResolved) {
         errors.push("位於 180° 面對面飛輪的直線衝擊路徑上，遭飛輪擊退致死！");
       }
       // Guided AoE at arena edge
-      if (Math.hypot(p.x, p.y) > 0.56) {
+      if (!state.guidedResolved) {
         errors.push("制導判定時仍停留在外圈場邊，遭制導即死傷害命中（須返回內圈安全區）！");
       }
       // Prevent colliding with teammates
@@ -2030,7 +2065,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       // Fixed Pass 1 pairs
       const pairMap = { D1: "MT", MT: "D1", D3: "H1", H1: "D3", D4: "H2", H2: "D4", D2: "ST", ST: "D2" };
       const partner = pairMap[r];
-      if (!state.passedThisStage.has(r) && dist(p, state.players[partner]) > 0.16) {
+      if (!state.passedThisStage.has(r)) {
         errors.push(`第一次傳毒失敗：未與搭檔 ${partner} 完成接觸傳毒！`);
       }
     } else if (s === 3) {
@@ -2106,7 +2141,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         ST: "D2", D2: "ST",
       };
       const partner = pairMap[r];
-      if (!state.passedThisStage.has(r) && dist(p, state.players[partner]) > 0.16) {
+      if (!state.passedThisStage.has(r)) {
         errors.push(`第二次傳毒失敗：未與搭檔 ${partner} 完成接觸傳毒！`);
       }
     } else if (s === 6) {
@@ -2121,10 +2156,10 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       if (dist(waterCenter, { x: 0.74, y: 0 }) > 0.28) {
         errors.push("第二次水分攤未放置於 B 點（東側 3/4 點之間）附近！");
       }
-      if (inWater.length < 3 || inWater.length > 4) {
+      if (inWater.length !== 3 || !["D1","D3","D4"].every(r=>inWater.includes(r))) {
         errors.push(`第二次水分攤人數錯誤：範圍內共 ${inWater.length} 人（應由 D1/D3/D4 共 3 人分攤）。`);
       }
-      if (inLight.length !== 2) {
+      if (inLight.length !== 2 || !["H1","H2"].every(r=>inLight.includes(r))) {
         errors.push(`第二次雷分攤人數錯誤：範圍內共 ${inLight.length} 人（應由雙補 2 人於場中分攤）。`);
       }
       if (inWater.some(x => state.players[x].waterVuln)) {
@@ -2142,15 +2177,16 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         const d = dist(state.players[x], bj);
         if (d < bestD) { bestD = d; closest = x; }
       }
-      if (r === "D1" && closest === "D1") {
-        errors.push("D1 進入殘暴正義號目標圈內搶走了 MT 的大火炎放射引導，導致噴火方向錯誤！");
+      if (r !== "MT" && closest === r) {
+        errors.push("你搶走了 MT 的大火炎放射引導，導致噴火方向錯誤！");
       }
-      if (r === "MT") {
+      if (true) {
+        const bait=state.players.MT;
         if (closest !== "MT") {
           errors.push("MT 未成為距離殘暴正義號最近的玩家，未能成功引導大火炎放射！");
         } else {
           // Check cone from BJ through MT hits B Water Tornado (0.76, 0)
-          const fireDir = Math.atan2(p.y - bj.y, p.x - bj.x);
+          const fireDir = Math.atan2(bait.y - bj.y, bait.x - bj.x);
           const wt = state.waterTornadoes.find(w => w.id === "wt2") || { x: 0.76, y: 0 };
           const dirToWt = Math.atan2(wt.y - bj.y, wt.x - bj.x);
           let diff = Math.abs(fireDir - dirToWt);
@@ -2166,6 +2202,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       }
     } else if (s === 8) {
       // Pass 3: validate BOTH correct target AND exact poison color === receiver vaccine
+      if(!state.passedThisStage.has(r)) errors.push("第三次傳毒失敗：尚未接觸配對完成傳毒。");
       const stationary = state.pass3Stationary;
       const isStationary = stationary.includes(r);
       if (state.pass3ColorMismatch) {
@@ -2209,7 +2246,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       } else if (!hasSepThirdLightningPartner(inLight)) {
         errors.push("本模擬器的三雷配對是雷補＋水弱 DPS；ST 分雷是另約的變體。");
       }
-      if (inWater.length < 3 || inWater.length > 4) {
+      if (inWater.length !== 3) {
         errors.push(`第三次水分攤人數錯誤：範圍內共 ${inWater.length} 人（應由雷弱奶＋另外兩名 D1/D3/D4 共 3 人於場地右邊分攤）。`);
       }
       if (inWater.some(x => state.players[x].waterVuln)) {
@@ -2236,7 +2273,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           if (Math.abs(player.y - slot.y) > FINAL_QUEUE_ROW_TOLERANCE) {
             errors.push(`終審排隊順序錯誤：${role} 沒有站在${name}格（由下而上藍、橙、綠、紫）。`);
           }
-          if (ice && !(player.y < ice.y - 0.08 && segmentIntersectsCircle(cc, player, ice, ice.r + 0.05))) {
+          if (!state.windResolved && ice && !(player.y < ice.y - 0.08 && segmentIntersectsCircle(cc, player, ice, ice.r + 0.05))) {
             errors.push(`${role} 未被 D 點冰塊遮擋來自巡航驅逐者的視線，遭螺旋槳強風命中！`);
           }
         }
@@ -2272,109 +2309,21 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     } else if (s === 12) {
       // Apocalyptic Ray (BJ at (0.66, 0.20) aiming toward NW (-0.75, -0.45))
       const bj = state.bosses.bj;
-      const rayDir = Math.atan2(-0.45 - bj.y, -0.75 - bj.x);
+      const rayDir = state.rayDirection ?? Math.atan2(-0.45 - bj.y, -0.75 - bj.x);
       const pDir = Math.atan2(p.y - bj.y, p.x - bj.x);
       let diff = Math.abs(pDir - rayDir);
       if (diff > Math.PI) diff = 2 * Math.PI - diff;
-      if (r === "D3") {
-        if (dist(p, bj) < 0.24 || diff < Math.PI / 5) {
-          errors.push("超級跳躍落地後 D3 未往旁邊／外側走開，遭「末世宣言」扇形掃射命中！");
-        }
-      } else {
-        if (Math.hypot(p.x, p.y) < 0.65 || p.x > -0.25) {
-          errors.push("未貼緊西北場邊安全集合，遭「末世宣言」掃射命中！");
-        }
-      }
+      if (!state.rayLocked) errors.push("未避開末世宣言扇形！");
     }
 
     return errors;
-  }
-
-  function snapAiAndCompleteAutoPasses() {
-    const s = state.stageIdx;
-    const r = state.playerRole;
-    const me = state.players[r];
-    if (s === 10) return; // Final Queue never teleports NPCs into contact at validation.
-    const targets = getCanonicalTargets(s);
-
-    const activePartner = isPlayerActivePasser(r, s) ? getCurrentStagePartner(r, s) : null;
-    for (const role of ROLES) {
-      if (role !== r) {
-        // Do not snap the player's partner onto the player if the player hasn't actively touched them yet!
-        if (role === activePartner && !state.passedThisStage.has(r) && (s === 2 || s === 5 || s === 8)) {
-          continue;
-        }
-        state.players[role].x = targets[role].x;
-        state.players[role].y = targets[role].y;
-        state.players[role].tx = targets[role].x;
-        state.players[role].ty = targets[role].y;
-        state.players[role].waypoints = [];
-      }
-    }
-
-    // Complete AI-initiated passes ONLY when player is stationary/waiting and in valid position
-    if (s === 2) {
-      if (r === "D2" && !state.passedThisStage.has("D2")) {
-        if (dist(me, { x: 0, y: 0.44 }) <= 0.24) {
-          state.passedThisStage.add("D2");
-          state.stPassD2Done = true;
-          performPoisonSwap("ST", "D2", 2);
-          addLog("ST 穿過飛機身後與 D2 完成接觸傳毒並退回側面！", "ok");
-        }
-      } else if (!state.passedThisStage.has(r)) {
-        const partner = getCurrentStagePartner(r, 2);
-        if (partner && dist(me, state.players[partner]) <= PASS_TOUCH_RADIUS) {
-          state.passedThisStage.add(r);
-          performPoisonSwap(r, partner, 2);
-        }
-      }
-    } else if (s === 5 && !state.passedThisStage.has(r)) {
-      const partner = getCurrentStagePartner(r, 5);
-      if (partner) {
-        const playerIsStationary = ["H1", "H2", "D2"].includes(r);
-        if (playerIsStationary && dist(me, targets[r]) <= 0.22) {
-          state.passedThisStage.add(r);
-          performPoisonSwap(r, partner, 5);
-        } else if (dist(me, state.players[partner]) <= PASS_TOUCH_RADIUS) {
-          state.passedThisStage.add(r);
-          performPoisonSwap(r, partner, 5);
-        }
-      }
-    } else if (s === 8) {
-      const partner = state.pass3Partners[r];
-      if (state.pass3Stationary.includes(r)) {
-        if (partner && dist(me, state.stageStartPos) <= 0.16) {
-          state.players[partner].x = me.x + 0.05;
-          state.players[partner].y = me.y;
-          state.players[partner].tx = me.x + 0.05;
-          state.players[partner].ty = me.y;
-          state.passedThisStage.add(r);
-          performPoisonSwap(r, partner, 8);
-        }
-      } else if (!state.passedThisStage.has(r)) {
-        const touchedWrong = state.pass3Stationary.find(other => other !== partner && dist(me, state.players[other]) <= 0.16);
-        if (touchedWrong) {
-          const op = state.players[touchedWrong];
-          const giver = (me.poison && !me.poisonExpiring) ? me : ((op.poison && !op.poisonExpiring) ? op : null);
-          const receiver = giver === me ? op : me;
-          if (giver && receiver && receiver.vaccine && giver.poison !== receiver.vaccine) {
-            state.pass3ColorMismatch = { other: touchedWrong, got: giver.poison, need: receiver.vaccine };
-          }
-          state.passedThisStage.add(r);
-          performPoisonSwap(r, touchedWrong, 8);
-        } else if (partner && dist(me, state.players[partner]) <= 0.16) {
-          state.passedThisStage.add(r);
-          performPoisonSwap(r, partner, 8);
-        }
-      }
-    }
   }
 
   function resolveStageNow(force = false) {
     if (!state.running || state.ended || state.waitingStart) return;
     if (!force && performance.now() < state.resolveLockUntil) return;
 
-    snapAiAndCompleteAutoPasses();
+
 
     const errors = validateCurrentStage();
     if (errors.length > 0) {
@@ -2386,7 +2335,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     if (state.stageIdx + 1 >= STAGES.length) {
       triggerWin();
     } else {
-      setupStage(state.stageIdx + 1);
+      setupStage(state.stageIdx + 1,true);
     }
   }
 
@@ -2402,12 +2351,12 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   function triggerWin() {
     state.running = false;
     state.ended = true;
-    addLog("恭喜！已完成絕亞歷山大 P2 sep改 全 13 階段機制並擊殺雙 Boss，進入 P3！", "ok");
+    addLog("恭喜！已完成絕亞歷山大 P2 sep改 全 13 階段機制；雙 Boss 輸出檢定不在模擬範圍。", "ok");
     showModal(true, `恭喜通關絕亞歷山大 P2（sep改）！`, [
       `遊玩職能：${state.playerRole}`,
-      `模式：${state.mode === "challenge" ? "正式挑戰（無提示）" : "分階段練習"}`,
+      `模式：${state.mode === "challenge" ? "挑戰" : "分階段練習"}`,
       `三傳打法：${state.pass3Mode === "vaccine_to_poison" ? "疫苗找毒" : "D找TH"}`,
-      "全程零失誤完成三次傳毒、三次水雷分攤、飛彈齊發、冰圈凍水龍捲、噴火破盾、終審排隊與收尾！",
+      "全程完成四次傳毒、三次水雷分攤、飛彈齊發、冰圈凍水龍捲、噴火破盾、終審排隊與收尾！",
     ]);
     renderAll();
   }
@@ -2432,7 +2381,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     el.stageTitle.textContent = def.title;
     el.bjCastText.textContent = def.bjCast;
     el.ccCastText.textContent = def.ccCast;
-    el.stagePrompt.textContent = def.prompt;
+    el.stagePrompt.textContent = state.mode==="challenge" ? [def.bjCast,def.ccCast].filter(t=>!t.startsWith("待機")).join(" ／ ") : def.prompt;
     el.stageJumpSelect.value = String(state.stageIdx);
 
     // Practice hints strictly disabled in Challenge mode
@@ -2528,10 +2477,10 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
     // 1. Hazards
     // Chakrams in Stage 2 (v9: two chakrams 180deg face to face, one dash lane through the center + two 90deg safe fans)
-    if (s === 1) {
+    if (s === 1 && !state.chakramResolved) {
       const a1 = (state.chakramAngleDeg * Math.PI) / 180;
       // safe fans (bisector axis+90 / axis+270, +-45deg)
-      for (const k of [1, 3]) {
+      for (const k of state.mode==="practice" && state.showHints ? [1,3] : []) {
         const bis = a1 + (k * Math.PI) / 2;
         const R = 100;
         const p0 = [Math.cos(bis - Math.PI / 4) * R, Math.sin(bis - Math.PI / 4) * R];
@@ -2562,6 +2511,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       }));
     }
 
+    if(s===1 && state.chakramResolved && !state.guidedResolved) for(const spot of state.guidedSpots) {
+      el.layerHazards.appendChild(svgEl("circle",{cx:spot.x*100,cy:spot.y*100,r:spot.r*100,fill:"rgba(251,146,60,.38)",stroke:"#fb923c","stroke-width":1.2}));
+    }
     // Spin Crusher cone in Stage 3
     if (s === 2) {
       const cc = state.bosses.cc;
@@ -2676,7 +2628,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     // Apocalyptic Ray cone in Stage 12 (finite range r=100, stopping well before NW 7-player safe edge)
     if (s === 12) {
       const bj = state.bosses.bj;
-      const rayDir = Math.atan2(-0.45 - bj.y, -0.75 - bj.x);
+      const rayDir = state.rayDirection ?? Math.atan2(-0.45 - bj.y, -0.75 - bj.x);
       const cx = bj.x * 100, cy = bj.y * 100, r = 100;
       const a1 = rayDir - Math.PI / 6, a2 = rayDir + Math.PI / 6;
       const d = `M ${cx} ${cy} L ${cx + Math.cos(a1) * r} ${cy + Math.sin(a1) * r} A ${r} ${r} 0 0 1 ${cx + Math.cos(a2) * r} ${cy + Math.sin(a2) * r} Z`;
@@ -2727,9 +2679,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
     // 3. Players (always draw the player's own role LAST so it sits on top in SVG)
     const meForHl = state.players[state.playerRole];
-    const stagePartner = ([2, 5, 8, 10].includes(s) && !state.passedThisStage.has(state.playerRole))
+    const stagePartner = (state.mode==="practice" && state.showHints && [2, 5, 8, 10].includes(s) && !state.passedThisStage.has(state.playerRole))
       ? getCurrentStagePartner(state.playerRole, s)
-      : (s === 10 ? getCurrentStagePartner(state.playerRole, 10) : null);
+      : (s === 10 && state.mode==="practice" && state.showHints ? getCurrentStagePartner(state.playerRole, 10) : null);
     let targetTagRole = null;
     const drawOrder = ROLES.filter(x => x !== state.playerRole).concat([state.playerRole]);
     for (const r of drawOrder) {
@@ -2766,14 +2718,18 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       // Player highlight ring
       if (isMe) {
         g.appendChild(svgEl("circle", {
-          r: 12.8, fill: "none", stroke: "#fde047", "stroke-width": 1.6, "stroke-dasharray": "3 2",
+          r: 10.3, fill: "none", stroke: "#67e8f9", "stroke-width": 1.6,
         }));
+      }
+      if(isMe) {
+        const a=p.facing ?? -Math.PI/2;
+        g.appendChild(svgEl("path",{d:"M 11 -2.4 L 15 0 L 11 2.4 Z",fill:"#fde047",transform:"rotate("+a*180/Math.PI+")"}));
       }
       // Role body
       g.appendChild(svgEl("circle", {
-        r: 7.5,
+        r: 6.2,
         fill: p.alive ? ROLE_COLOR[ROLE_GROUP[r]] : "#475569",
-        stroke: isMe ? "#fef08a" : "#0f172a",
+        stroke: isMe ? "#67e8f9" : "#0f172a",
         "stroke-width": isMe ? 1.8 : 1.1,
       }));
       const t = svgEl("text", { x: 0, y: 2.6, "text-anchor": "middle", fill: "#fff", "font-size": 6.2, "font-weight": "900" });
@@ -2847,7 +2803,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     el.coordReadout.textContent = `座標: (${me.x.toFixed(2)}, ${me.y.toFixed(2)}) | ${compassLabel(me.x, me.y)}`;
   }
 
+  let steppingForTest=false;
   function renderAll() {
+    if(steppingForTest) return;
     renderPartyAndSelf();
     renderArena();
     const def = STAGES[state.stageIdx];
@@ -2873,19 +2831,19 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   function demoSafeWaypoint(from, goal, discs, R) {
     const blocked = (a, b, skipInsideStart) => {
       for (const d of discs) {
-        if (skipInsideStart && Math.hypot(a.x - d.x, a.y - d.y) < R) continue; // 起點已在圈內：允許直接走出
-        if (segPointDist(a.x, a.y, b.x, b.y, d.x, d.y) < R - 1e-4) return true;
+        if (skipInsideStart && Math.hypot(a.x - d.x, a.y - d.y) < (d.avoid??R) && Math.hypot(b.x-d.x,b.y-d.y)>Math.hypot(a.x-d.x,a.y-d.y)) continue; // 起點已在圈內：允許直接走出
+        if (segPointDist(a.x, a.y, b.x, b.y, d.x, d.y) < (d.avoid??R) - 1e-4) return true;
       }
       return false;
     };
     if (!blocked(from, goal, true)) return goal;
     const nodes = [from, goal];
     for (const d of discs) {
-      for (let k = 0; k < 20; k++) {
-        const ang = (k / 20) * Math.PI * 2;
-        const pt = { x: d.x + Math.cos(ang) * R * 1.07, y: d.y + Math.sin(ang) * R * 1.07 };
+      for (let k = 0; k < 16; k++) {
+        const ang = (k / 16) * Math.PI * 2;
+        const pt = { x: d.x + Math.cos(ang) * (d.avoid??R) * 1.09, y: d.y + Math.sin(ang) * (d.avoid??R) * 1.09 };
         if (Math.hypot(pt.x, pt.y) > 0.97) continue;
-        if (discs.some(o => Math.hypot(pt.x - o.x, pt.y - o.y) < R)) continue;
+        if (discs.some(o => Math.hypot(pt.x - o.x, pt.y - o.y) < (o.avoid??R))) continue;
         nodes.push(pt);
       }
     }
@@ -2907,17 +2865,38 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       }
     }
     if (prev[1] < 0) return goal;
-    let cur = 1;
-    while (prev[cur] > 0) cur = prev[cur];
-    return nodes[cur];
+    const route=[]; for(let cur=1;cur>0;cur=prev[cur])route.unshift(nodes[cur]);
+    return route.find(q=>dist(from,q)>.008)??goal;
   }
 
+  function safetySteer(role,goal) {
+    const p=state.players[role],s=state.stageIdx;
+    const partner=[2,5,8,10].includes(s)?getCurrentStagePartner(role,s):null;
+    if(s===9 && role===getWaterHolder() && goal.x>.55 && p.x<goal.x-.12 && Math.abs(p.y-goal.y)>.055) goal={x:Math.min(p.x,.5),y:goal.y};
+    const discs=ROLES.filter(o=>o!==role && o!==partner && (s===8 || p.poison!==state.players[o].poison && (p.poison || state.players[o].poison))).map(o=>({...state.players[o],avoid:s===8 && !state.passedThisStage.has(role) && state.pass3Stationary.includes(o) ? .18:.111}));
+    for(const w of state.waterTornadoes) discs.push({...w,avoid:.16});
+    if(s===5 || s===4 && state.missilesLocked && state.stageElapsed>6.2) for(const w of state.orangeZones) discs.push({...w,avoid:w.r+.005});
+    return demoSafeWaypoint(p,goal,discs,.111);
+  }
+  function escapeTornado(p){
+    const w=state.waterTornadoes.find(w=>dist(p,w)<.18);
+    if(!w)return null;
+    let a=Math.atan2(p.y-w.y,p.x-w.x);
+    if(dist(p,w)<.005)a=Math.PI;
+    const goals=Array.from({length:16},(_,i)=>({x:w.x+Math.cos(a+i*Math.PI/8)*.21,y:w.y+Math.sin(a+i*Math.PI/8)*.21}));
+    return goals.filter(q=>Math.hypot(q.x,q.y)<.94).sort((a,b)=>dist(p,a)-dist(p,b))[0]??null;
+  }
+  function mineApproach(p,m){
+    const candidates=[m];
+    for(let i=0;i<24;i++){const a=i*Math.PI/12;candidates.push({x:m.x+Math.cos(a)*.135,y:m.y+Math.sin(a)*.135});}
+    return candidates.filter(q=>Math.hypot(q.x,q.y)<.94 && state.orangeZones.every(z=>dist(q,z)>.235)).sort((a,b)=>dist(p,a)-dist(p,b))[0]??m;
+  }
   function driveDemoPlayer(dt) {
     const s = state.stageIdx;
     const r = state.playerRole;
     const me = state.players[r];
     const targets = getCanonicalTargets(s);
-    let goal = targets[r];
+    let goal = s===1 && !state.chakramResolved ? getChakramEdgePos(r) : s===4 && !state.missilesLocked && state.missileBaits[r] ? state.missileBaits[r] : targets[r];
 
     if (s === 2 && isPlayerActivePasser(r, 2) && !state.passedThisStage.has(r)) {
       const partner = getCurrentStagePartner(r, 2);
@@ -2929,12 +2908,12 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         updateStageUI();
       }
       const nextMine = state.mines.find(m => !m.cleared);
-      if (nextMine) goal = { x: nextMine.x, y: nextMine.y };
+      if (nextMine) goal = mineApproach(me,nextMine);
       else if (!state.passedThisStage.has("ST")) goal = { x: state.players.D2.x, y: state.players.D2.y };
     } else if (s === 5 && isPlayerActivePasser(r, 5) && !state.passedThisStage.has(r)) {
       const partner = getCurrentStagePartner(r, 5);
       if (partner) goal = { x: state.players[partner].x, y: state.players[partner].y };
-    } else if (s === 7 && ["D2", "D4", "D3", "ST"].includes(r) && !state.shieldBroken && state.stageElapsed >= 1.1) {
+    } else if (s === 7 && ["D2", "D4", "D3", "ST"].includes(r) && !state.shieldBroken && state.stageElapsed >= 1.1 && shieldFront(r)) {
       state.shieldHp = 0;
       state.shieldBroken = true;
       addLog("[示範] 轉火打破電漿護盾！", "ok");
@@ -2948,35 +2927,11 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       updateStageUI();
     }
 
-    // v7-final: 階段 9 帶毒前往搭檔時，繞開所有非目標的被找方（任何接觸都會被判定毒色錯誤／誤傳）
-    let steer = goal;
-    if (s === 8 && !state.pass3Stationary.includes(r) && !state.passedThisStage.has(r)) {
-      const partner9 = state.pass3Partners[r];
-      const discs = state.pass3Stationary.filter(o => o !== r && o !== partner9).map(o => ({ x: state.players[o].x, y: state.players[o].y }));
-      steer = demoSafeWaypoint(me, goal, discs, DEMO_AVOID_R);
-    }
+    if(s===10){const pair=state.finalQueue.find(p=>p.receiver===r);if(pair && pair.donor!=="ST" && r!=="ST" && dist(state.players[pair.donor],{x:STAGE11_SLOTS[pair.color].leftX,y:STAGE11_SLOTS[pair.color].y})>FINAL_QUEUE_ROW_TOLERANCE)goal=escapeTornado(me)??{x:me.x,y:me.y};}
+    const steer=safetySteer(r,goal);
     me.tx = steer.x;
     me.ty = steer.y;
 
-    // Check if player reached goal & completed stage requirements -> auto-advance after brief view pause
-    const atGoal = dist(me, goal) <= 0.04;
-    const passOk = ![2, 5, 8].includes(s) || state.passedThisStage.has(r);
-    const mineOk = !(s === 5 && r === "ST") || (state.stMitigated && state.mines.every(m => m.cleared));
-    const shieldOk = !(s === 7 && ["D2", "D4", "D3", "ST"].includes(r)) || state.shieldBroken;
-    const queueReady = s !== 10 || state.finalQueue.every(({ donor, receiver, color }) => {
-      const slot = STAGE11_SLOTS[color];
-      return donor && receiver
-        && dist(state.players[donor], { x: slot.leftX, y: slot.y }) <= 0.04
-        && dist(state.players[receiver], { x: slot.rightX, y: slot.y }) <= 0.04;
-    });
-    const tankOk = !(s === 11 && (r === "MT" || r === "ST")) || state.tankMitigated;
-    if (atGoal && passOk && mineOk && shieldOk && queueReady && tankOk && state.stageElapsed >= 1.4) {
-      if (!state.demoReadyAt) state.demoReadyAt = state.stageElapsed + 0.7;
-      if (state.stageElapsed >= state.demoReadyAt) {
-        state.demoReadyAt = 0;
-        resolveStageNow(true);
-      }
-    }
   }
 
   // v7-final: 動畫迴圈永遠先排下一幀，再執行本幀邏輯；任何 return／例外都不會讓迴圈中斷
@@ -2989,8 +2944,13 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       if (m !== lastTickErr) { lastTickErr = m; console.error("[tick]", m); }
     }
   }
+  function rayHits(p,b,direction){
+    const angle=Math.atan2(p.y-b.y,p.x-b.x);
+    return dist(p,b)<1 && Math.abs(Math.atan2(Math.sin(angle-direction),Math.cos(angle-direction)))<Math.PI/6;
+  }
+
   function tickBody(now) {
-    const rawDt = Math.min(0.05, (now - lastTs) / 1000);
+    const rawDt = Math.max(0,Math.min(0.05, (now - lastTs) / 1000));
     lastTs = now;
 
     if (state.running && !state.ended && !state.waitingStart) {
@@ -3016,7 +2976,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           const len = Math.hypot(kx, ky);
           const kSpeed = 0.90;
           const clamped = clampToArena(me.x + (kx / len) * kSpeed * dt, me.y + (ky / len) * kSpeed * dt);
-          me.x = clamped.x; me.y = clamped.y;
+          me.facing = Math.atan2(ky,kx); me.x = clamped.x; me.y = clamped.y;
           me.tx = me.x; me.ty = me.y;
         }
       }
@@ -3032,10 +2992,12 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         if (pair && r !== "ST" && pair.donor !== "ST") {
           const slot = STAGE11_SLOTS[pair.color];
           const donor = state.players[pair.donor];
-          if (!donor || dist(donor, { x: slot.leftX, y: slot.y }) > FINAL_QUEUE_ROW_TOLERANCE) continue;
+          if (!donor || dist(donor, { x: slot.leftX, y: slot.y }) > FINAL_QUEUE_ROW_TOLERANCE) {const g=escapeTornado(p); if(!g)continue; p.tx=g.x;p.ty=g.y;} else {p.tx=slot.rightX;p.ty=slot.y;}
         }
       }
 
+        if(!isMe&&r==="ST"&&state.stageIdx===5){const m=state.mines.find(m=>!m.cleared); const g=m?mineApproach(p,m):{x:-.05,y:.36}; p.tx=g.x;p.ty=g.y;p.waypoints=[];}
+        if(!isMe&&r==="MT"&&state.stageIdx===7){const t=getCanonicalTargets(7).MT;p.tx=t.x;p.ty=t.y;}
         // Advance waypoints if present
         if (!isMe && p.waypoints && p.waypoints.length > 0) {
           const wp = p.waypoints[0];
@@ -3046,15 +3008,75 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           }
         }
 
-        const d = dist(p, { x: p.tx, y: p.ty });
-        if (d > 0.005) {
+        if(!isMe && state.stageIdx===8 && !state.pass3Stationary.includes(r) && !state.swappedPairs.has([r,state.pass3Partners[r]].sort().join("-"))) {
+          const partner=state.pass3Partners[r], target=state.players[partner];
+          if(target){
+            p.tx=target.x+.05;p.ty=target.y;
+          }
+        }
+        const escape=(!isMe||state.demoMode) && state.stageElapsed<.8 ? escapeTornado(p):null;
+        const destination=escape??(isMe ? {x:p.tx,y:p.ty} : safetySteer(r,{x:p.tx,y:p.ty}));
+        const d = dist(p,destination);
+        if (d > 0.0005) {
           const moveSpeed = isMe ? (state.demoMode ? 0.68 : 1.05) : 0.54;
           const step = Math.min(d, moveSpeed * dt);
-          p.x += ((p.tx - p.x) / d) * step;
-          p.y += ((p.ty - p.y) / d) * step;
+          const proposed={x:p.x+(destination.x-p.x)/d*step,y:p.y+(destination.y-p.y)/d*step};
+          const s=state.stageIdx, partner=getCurrentStagePartner(r,s);
+          const entering=(q,w,R)=>dist(q,w)<R && dist(q,w)<=dist(p,w);
+          const blocked=q=>state.waterTornadoes.some(w=>entering(q,w,.145)) || ((s===5 || s===4&&state.missilesLocked&&state.stageElapsed>6.2)&&state.orangeZones.some(w=>entering(q,w,w.r-.015))) || ROLES.some(o=>{
+            if(o===r)return false;
+            const other=state.players[o], mismatch=s===8 || p.poison!==other.poison&&(p.poison||other.poison);
+            if(!mismatch || o===partner && (!p.poison||!other.poison||p.poison===other.poison))return false;
+            const R=s===8&&!state.passedThisStage.has(r)&&state.pass3Stationary.includes(o) ? .165:.099;
+            return entering(q,other,R);
+          });
+          if((!isMe || state.demoMode) && blocked(proposed)){
+            // Yield and sidestep instead of both actors freezing nose-to-nose.
+            const angle=Math.atan2(destination.y-p.y,destination.x-p.x);
+            const options=[Math.PI/2,-Math.PI/2,Math.PI*.75,-Math.PI*.75,Math.PI].map(q=>({x:p.x+Math.cos(angle+q)*step,y:p.y+Math.sin(angle+q)*step})).filter(q=>Math.hypot(q.x,q.y)<.94 && !blocked(q) && state.waterTornadoes.every(w=>dist(q,w)>=.14 || dist(q,w)>dist(p,w)) && state.orangeZones.every(w=>dist(q,w)>=w.r-.02 || dist(q,w)>dist(p,w)));
+            if(!options.length)continue;
+            Object.assign(proposed,options[0]);
+          }
+          p.facing = Math.atan2(proposed.y-p.y,proposed.x-p.x);
+          p.x=proposed.x;p.y=proposed.y;
         }
       }
 
+      // Follow tanks relative to canonical formations; lock cast locations after travel.
+      if(state.stageElapsed<Math.min(4,STAGES[state.stageIdx].duration*.45) && state.bossGoals){
+        const canonical=getCanonicalTargets(state.stageIdx);
+        for(const [key,tank] of [["bj","MT"],["cc","ST"]]){
+          const b=state.bosses[key],g=state.bossGoals[key],t=state.players[tank],c=canonical[tank];
+          let x=g.x,y=g.y;
+          if([3,4,6,9].includes(state.stageIdx) && c){x+=Math.max(-.25,Math.min(.25,t.x-c.x));y+=Math.max(-.25,Math.min(.25,t.y-c.y));}
+          if(state.stageIdx===12 && key==="bj"){x=state.stageSnapshot?.players.D3.x??g.x;y=state.stageSnapshot?.players.D3.y??g.y;}
+          const d=Math.hypot(x-b.x,y-b.y),k=d?Math.min(d,dt*.8)/d:0;
+          b.x+=(x-b.x)*k;b.y+=(y-b.y)*k;if(!state.rayLocked)b.facing=g.facing;
+        }
+      }
+      if(state.stageIdx===4 && !state.missilesLocked && state.stageElapsed+dt>=5){
+        if(["D3","D4"].some(r=>dist(state.players[r],state.missileBaits[r])>.18)){triggerFail(["飛彈引導位置錯誤：D3/D4 要分別到東南場邊。"]);return;}
+        state.missilesLocked=true;
+        state.orangeZones=["D3","D4"].map(r=>({x:state.players[r].x,y:state.players[r].y,r:.22}));
+        state.mines=[{id:1,x:.36,y:.68,cleared:false},{id:2,x:.48,y:.60,cleared:false}];
+        const targets=getCanonicalTargets(4);
+        for(const r of ["D3","D4"]) if(r!==state.playerRole) Object.assign(state.players[r],{tx:targets[r].x,ty:targets[r].y});
+        addLog("飛彈鎖定東南；離開落點，補生命計算術。","info");
+      }
+      if(state.stageIdx===12 && !state.rayLocked && state.stageElapsed+dt>=2.3){
+        const b=state.bosses.bj,target=ROLES.map(r=>state.players[r]).sort((a,c)=>dist(c,b)-dist(a,b))[0];
+        state.rayDirection=Math.atan2(target.y-b.y,target.x-b.x);state.rayLocked=true;
+        b.facing=state.rayDirection;addLog("末世宣言鎖定最遠玩家方向。","info");
+      }
+      if(state.stageIdx===12 && state.rayLocked && state.stageElapsed<6.7 && ROLES.some(r=>rayHits(state.players[r],state.bosses.bj,state.rayDirection))){
+        triggerFail(["末世宣言扇形命中！"]);return;
+      }
+      if(state.stageIdx===10 && !state.windResolved && state.stageElapsed+dt>=STAGES[10].duration-2){
+        const ice=state.iceBlock,cc=state.bosses.cc;
+        const exposed=ROLES.filter(r=>{const p=state.players[r];return !ice || !(p.y<ice.y-.08 && segmentIntersectsCircle(cc,p,ice,ice.r+.05));});
+        if(exposed.length){triggerFail(["螺旋槳強風："+exposed.join("、")+" 未躲冰塊後方！"]);return;}
+        state.windResolved=true;addLog("螺旋槳強風通過，終審閉庭仍未結算。","ok");
+      }
       // Real-time ST mine clearing in Stage 6 (both player ST and AI ST!)
       if (state.stageIdx === 5) {
         const stP = state.players.ST;
@@ -3077,7 +3099,6 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         }
         if (dist(stP, me) <= PASS_TOUCH_RADIUS) {
           state.stPassD2Done = true;
-          state.passedThisStage.add("D2");
           performPoisonSwap("ST", "D2", 2);
           stP.waypoints = [{ x: -0.22, y: 0.62 }];
           stP.tx = -0.22; stP.ty = 0.62;
@@ -3123,8 +3144,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
               const op = state.players[touched];
               const giver = (me.poison && !me.poisonExpiring) ? me : ((op.poison && !op.poisonExpiring) ? op : null);
               const receiver = giver === me ? op : me;
-              state.passedThisStage.add(state.playerRole);
-              performPoisonSwap(state.playerRole, touched, 8);
+                  performPoisonSwap(state.playerRole, touched, 8);
               if (state._swapBlocked) {
                 renderPartyAndSelf();
               } else if (giver && receiver && receiver.vaccine && giver.poison !== receiver.vaccine) {
@@ -3140,8 +3160,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
               }
             }
           } else if (partner && state.stageElapsed >= AI_PASS_DELAY && dist(me, state.players[partner]) <= PASS_TOUCH_RADIUS) {
-            state.passedThisStage.add(state.playerRole);
-            performPoisonSwap(state.playerRole, partner, 8);
+              performPoisonSwap(state.playerRole, partner, 8);
             if (!state._swapBlocked) addLog("已與 " + partner + " 完成同色傳毒，傳出者保留舊毒剩餘時間至自然消失！", "ok");
             renderPartyAndSelf();
             renderArena();
@@ -3150,8 +3169,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           const partner = getCurrentStagePartner(state.playerRole, state.stageIdx);
           const allowTouch = isPlayerActivePasser(state.playerRole, state.stageIdx) || state.stageElapsed >= AI_PASS_DELAY;
           if (partner && allowTouch && dist(me, state.players[partner]) <= PASS_TOUCH_RADIUS) {
-            state.passedThisStage.add(state.playerRole);
-            performPoisonSwap(state.playerRole, partner, state.stageIdx);
+              performPoisonSwap(state.playerRole, partner, state.stageIdx);
             if (!state._swapBlocked) addLog("已與 " + partner + " 完成接觸傳毒（傳出者保留舊毒剩餘時間至自然消失）！", "ok");
             renderPartyAndSelf();
             renderArena();
@@ -3159,10 +3177,54 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         }
       }
 
-      // Timer countdown (Practice mode stops gently at 0.0s without auto-wiping; Challenge auto-resolves at 0.0s)
+      // Player hazard/collision checks during actual motion where the hazards are active.
+      if((state.stageIdx===5 || state.stageIdx===4 && state.missilesLocked && state.stageElapsed>6.2) && ROLES.some(r=>state.orangeZones.some(z=>dist(state.players[r],z)<z.r-.02))){
+        triggerFail(["踩進飛彈留下的橙色即死區！"]);return;
+      }
+      // Unlike Nisi contact is fatal in every phase (including NPCs), not only at the end.
+      for(let i=0;i<ROLES.length;i++) for(let j=i+1;j<ROLES.length;j++){
+        const a=state.players[ROLES[i]],b=state.players[ROLES[j]];
+        if(a.poison && b.poison && a.poison!==b.poison && dist(a,b)<.09){
+          triggerFail([ROLES[i]+" 與 "+ROLES[j]+" 異色毒接觸！"]);return;
+        }
+        const key=[ROLES[i],ROLES[j]].sort().join("-");
+        if(dist(a,b)>=.09)state.contactExit?.delete(key);
+        if(Boolean(a.poison)!==Boolean(b.poison) && dist(a,b)<.09 && !state.contactExit?.has(key) && getCurrentStagePartner(ROLES[i],state.stageIdx)!==ROLES[j]){
+          triggerFail([ROLES[i]+" 與 "+ROLES[j]+" 非指定傳毒對象接觸（誤傳毒）！"]);return;
+        }
+      }
+      for(const r of ROLES) for(const w of state.waterTornadoes){
+        const inside=dist(state.players[r],w)<.14, grace=state.tornadoEscape?.[r];
+        if(!inside) grace?.delete(w.id);
+        else if(!grace?.has(w.id) || state.stageElapsed>.8){triggerFail(["踩進水龍捲，受到重傷並擊退！"]);return;}
+      }
+      // Both practice and challenge use automatic cast expiration.
+      if(state.stageIdx===1 && state.stageElapsed<6.1 && state.stageElapsed+dt>=6.1){ state.players[state.firstWater].water=true;state.players[state.firstLightning].lightning=true;addLog("系統連接：壓縮水／雷已發放。","info");}
+      if (state.stageIdx===1 && !state.chakramResolved && state.stageElapsed+dt>=15) {
+        const angle=state.chakramAngleDeg*Math.PI/180;
+        if(isPointInChakram(me,angle) || Math.hypot(me.x,me.y)<.68) {
+          triggerFail(["飛輪／制導鎖定：須在安全場邊引導，且避開飛輪直線。"]);return;
+        }
+        state.chakramResolved=true;
+        state.guidedSpots=ROLES.map(r=>({...state.players[r],r:.18,role:r}));
+        for(const r of ROLES) if(r!==state.playerRole) {
+          const dest=getChakramSafeReturnPos(r);state.players[r].tx=dest.x;state.players[r].ty=dest.y;
+        }
+        el.ccCastText.textContent="制導鎖定 → 光子砲";
+        addLog("飛輪通過，制導已鎖定腳下。退回場中！","info");
+      }
+      if(state.stageIdx===1 && state.chakramResolved && !state.guidedResolved && state.stageElapsed+dt>=19.4){
+        if(state.guidedSpots.some(g=>dist(me,g)<g.r)){triggerFail(["制導落地：仍在已鎖定的圓形攻擊範圍內！"]);return;}
+        state.guidedResolved=true;
+        el.ccCastText.textContent="光子砲";
+        addLog("制導落地，躲避成功。","ok");
+      }
+      if(state.stageIdx===5 && state.playerRole==="ST" && !state.stMitigated && state.mines.some(m=>m.cleared)){
+        triggerFail(["ST 未開減傷便踩地雷！"]);return;
+      }
       state.stageElapsed += dt;
       state.timer = Math.max(0, state.timer - dt);
-      if (state.timer <= 0 && state.mode === "challenge") {
+      if (state.timer <= 0) {
         state.timer = 0;
         resolveStageNow(true);
       }
@@ -3208,9 +3270,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       el.challengeStartOverlay.style.display =
         (state.mode === "challenge" && state.waitingStart && !state.ended) ? "flex" : "none";
     }
-    if (el.resolveBtn) {
-      el.resolveBtn.disabled = Boolean(state.waitingStart);
-    }
+
   }
 
   function beginChallenge() {
@@ -3227,6 +3287,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   }
 
   window.addEventListener("keydown", (e) => {
+    if (document.activeElement?.tagName === "INPUT" || document.activeElement?.tagName === "SELECT") return;
     if (state.waitingStart && !state.ended && (e.code === "Enter" || e.code === "Space")) {
       if (document.activeElement && document.activeElement.tagName === "SELECT") return;
       e.preventDefault();
@@ -3238,16 +3299,22 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       e.preventDefault();
     }
     state.keys[e.code] = true;
-    if (e.code === "Space" && state.running && !state.ended && !state.waitingStart) {
-      resolveStageNow();
-    }
+
   });
   window.addEventListener("keyup", (e) => { state.keys[e.code] = false; });
+  window.addEventListener("blur",()=>{state.keys={};});
 
-  el.resolveBtn.addEventListener("click", () => resolveStageNow(false));
 
+
+  function shieldFront(role){
+    const c=state.bosses.cc,p=state.players[role];
+    const a=Math.atan2(p.y-c.y,p.x-c.x);
+    const diff=Math.abs(Math.atan2(Math.sin(a-c.facing),Math.cos(a-c.facing)));
+    return diff<=Math.PI/3 && dist(p,c)<=.82;
+  }
   el.actionShieldBtn.addEventListener("click", () => {
     if (state.stageIdx !== 7 || state.shieldBroken) return;
+    if(!shieldFront(state.playerRole)){addLog("請從飛機正面攻擊電漿護盾。","warn");return;}
     state.shieldBroken = true;
     state.shieldHp = 0;
     addLog(`${state.playerRole} 轉火打破了「電漿護盾」！`, "ok");
@@ -3326,8 +3393,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     const keepStage = state.stageIdx;
     state.playerRole = newRole;
     hideModal();
-    if (keepStage === 0) {
-      startFresh(state.seed, !state.waitingStart);
+    if (keepStage === 0 || state.mode === "challenge") {
+      startFresh(state.seed, state.mode !== "challenge");
     } else {
       buildStateForStage(keepStage);
       state.waitingStart = false;
@@ -3378,6 +3445,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     startFresh();
   }
 
+  document.getElementById("seedInput").addEventListener("change",e=>{const v=e.target.value;exitDemoForManual(true,"更換配置");startFresh(v===""?undefined:Number(v)>>>0);e.target.blur();});
   el.startBtn.addEventListener("click", () => restartFromBeginning("重新開始"));
   el.modalRestartBtn.addEventListener("click", () => restartFromBeginning("從頭挑戰"));
   el.modalRetryStageBtn.addEventListener("click", () => {
@@ -3437,6 +3505,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       chakramAnglesDeg: [mod360(state.chakramAngleDeg), mod360(state.chakramAngleDeg + 180)],
       chakramSlotsDeg: Object.fromEntries(ROLES.map(r => [r, getChakramSlots(state.chakramAngleDeg)[r].deg])),
       mines: state.mines,
+      bosses:state.bosses,
+      rayDirection:state.rayDirection,
+      waterTornadoes:state.waterTornadoes,
       orangeZones: state.orangeZones,
       stMitigated: state.stMitigated,
       tankMitigated: state.tankMitigated,
@@ -3450,6 +3521,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     // v5-polish 邊界測試用鉤子（僅改狀態／推進毒時鐘，不揭露答案）
     testHooks: {
       hasSepThirdLightningPartner,
+      resetDemoForTest:(seed,role,mode)=>{state.playerRole=role;state.pass3Mode=mode;state.mode="practice";state.demoMode=true;startFresh(seed);},
+      stepForTest: (seconds) => { steppingForTest=true; try{for(let i=0;i<seconds*20 && !state.ended;i++) tickBody(lastTs+50);}finally{steppingForTest=false;lastTs=performance.now();renderAll();} },
+      elapseForTest: () => { state.paused=false;state.timer=0; tickBody(lastTs+16); },
       setPoison: (role, color, timer, expiring = false) => {
         const p = state.players[role];
         p.poison = color || null;
@@ -3469,6 +3543,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     },
   };
 
+  document.querySelector(".left-panel").append(...document.querySelector(".right-panel").children);
+  document.getElementById("settingsMobile").addEventListener("click",e=>{const open=document.querySelector(".sim-topbar").classList.toggle("mobile-open");e.currentTarget.setAttribute("aria-expanded",String(open));});
   drawStaticFloor();
   syncModeControls();
   startFresh(seedParam, autoStartParam);

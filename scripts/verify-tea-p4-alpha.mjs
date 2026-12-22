@@ -131,17 +131,17 @@ async function betaH1(outOfPosition) {
     await frame.click('[data-testid="btn-start"]');
     const { step, move } = controls(page, frame);
     await move(0, -239); // Big light at A; wait for the initial five-person stack.
-    await step(461, 22.95);
+    await step(566, 28.2);
     const startTheme = await frame.$eval("html", el => el.dataset.theme);
     await page.click(".theme-toggle");
     await frame.waitForFunction((initial) => document.documentElement.dataset.theme !== initial, {polling: 50, timeout: 4000}, startTheme);
     assert.equal(await frame.$eval(arena, el => el.dataset.started), "1");
     assert.equal(await frame.$eval('[data-testid="slot-H1"]', el => el.getAttribute("aria-pressed")), "true");
     await move(outOfPosition ? 211 : 0, outOfPosition ? 30 : 0);
-    await step(78, 26.5);
+    await step(83, 32.3);
     if (!outOfPosition) {
       await move(-230, 0); // Go to safe ring at D after spread resolves.
-      await step(109, 32);
+      await step(105, 37.3);
     }
     const result = await (await frame.waitForSelector('[data-testid="result-banner"]')).evaluate(el => el.innerText);
     assert.match(result, outOfPosition ? /H1 未回到分散中央/ : /未來觀測 β（二測）通關/);
@@ -210,7 +210,7 @@ async function exatrines(pattern, from, to, bad) {
       await step(87, 13.6);
     }
     const outcome = await (await frame.waitForSelector('[data-testid="result-banner"]')).evaluate(el => el.innerText);
-    const expected = { wall: /未站到第三波練習起點/, hold: /未穿進已炸過的第一波位置/, detour: /離開 3 穿 1 練習路線/ };
+    const expected = { wall: /未站到第三波練習起點|命中第 1 波地火/, hold: /未穿進已炸過的第一波位置/, detour: /離開 3 穿 1 練習路線/ };
     assert.match(outcome, expected[bad] || /神聖大審判.*通關/);
     assert.deepEqual(errors, []);
   } finally {
@@ -218,7 +218,177 @@ async function exatrines(pattern, from, to, bad) {
   }
 }
 
+async function betaRoles(random) {
+  const page = await browser.newPage();
+  try {
+    await page.setViewport({ width: 1440, height: 1100 });
+    await controlClock(page, random);
+    await page.goto(base + "/#/raid/tea/p4/sim");
+    const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
+    await frame.click('[data-testid="tab-beta"]');
+    await frame.click('[data-testid="btn-speed"]');
+    for(const [role,start,bait] of [
+      ["bigLight",[0,-240],[0,-235]],["bigDark",[240,0],[240,0]],
+      ["smallLight",[115,-55],[0,-235]],["smallDarkNear",[116,-116],[0,-235]],
+      ["smallDarkFar",[116,116],[0,240]],["smallDarkNone",[186,0],[-240,0]],
+    ]){
+      await frame.select('[data-testid="role-select"]',role);
+      await frame.click('[data-testid="btn-restart"]');
+      const {step,move}=controls(page,frame);
+      await move(...start);await step(466,23.2);
+      await move(...bait);await step(101,28.2);
+      await move(...(random<.5?[0,role.includes("Light")?-145:145]:[150,55]));
+      await step(82,32.3);
+      await move(...(random<.5?[230,0]:[-230,0]));await step(105,37.3);
+      assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"clear",role+" "+random+" "+await frame.$eval('[data-testid="event-log"]',el=>el.textContent));
+    }
+    // Negative: deliberately reverse small dark from correct north-west side to outer east side.
+    await frame.select('[data-testid="role-select"]',"smallDarkNear");
+    await frame.click('[data-testid="btn-restart"]');
+    const {step,move}=controls(page,frame);
+    await move(250,0);await step(430,19.2);
+    assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"fail");
+  } finally {await page.close();}
+}
+
+async function demoAndPrison() {
+  const page=await browser.newPage();
+  try{
+    await page.setViewport({width:1440,height:1100});await controlClock(page,.75);
+    await page.goto(base+"/#/raid/tea/p4/sim");
+    const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
+    await frame.click('[data-testid="btn-speed"]');
+    for(const [module,roles,secs] of [
+      ["finalWord",["bigLight","smallLight","bigDark","smallDark"],27.2],
+      ["alpha",["bigCircle","lightning","share","none"],29.2],
+      ["beta",["bigLight","bigDark","smallLight","smallDarkNear","smallDarkFar","smallDarkNone"],37.5],
+      ["exatrines",["A","A_mirror","B","B_mirror","C","C_mirror"],13.7],
+      ["prison",["1","2","3","4","5","6","7","8"],38.8],
+    ]){
+      await frame.click('[data-testid="tab-'+module+'"]');
+      for(const role of roles){
+        await frame.select(module==="prison"?'[data-testid="prison-select"]':'[data-testid="role-select"]',role);
+        await frame.click('[data-testid="btn-demo"]');
+
+        await frame.evaluate(n=>window.tickTestFrames(n),Math.ceil(secs/.035)+20);
+        await frame.waitForFunction(sel=>document.querySelector(sel)?.dataset.outcome!=="playing",{timeout:4000},arena);
+        assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"clear",module+" "+role+" "+await frame.$eval('[data-testid="event-log"]',el=>el.textContent));
+      }
+    }
+  }finally{await page.close();}
+}
+
+async function twoExatrines() {
+ const page=await browser.newPage();
+ try {
+  await page.setViewport({width:1440,height:1100});await controlClock(page,.75);
+  await page.goto(base+"/#/raid/tea/p4/sim");
+  const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
+  await frame.click('[data-testid="tab-exatrines"]');
+  await frame.select('[data-testid="role-select"]',"twoRounds");
+  await frame.click('[data-testid="btn-speed"]');
+  await frame.click('[data-testid="btn-start"]');
+  const {step,move}=controls(page,frame);
+  await move(104,0);await step(106,5.2);
+  await move(104,104);await step(82,9.3);
+  await move(0,0);await step(751,46.9); // second independently rolled B_mirror with fixture
+  assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"playing");
+  await move(104,0);await step(78,50.7);
+  await move(104,104);await step(81,54.7);
+  await move(0,0);await step(100,59.1);
+  assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"clear");
+  await frame.click('[data-testid="btn-demo"]');
+  await frame.evaluate(()=>window.tickTestFrames(1250));
+  await frame.waitForFunction(sel=>document.querySelector(sel)?.dataset.outcome==="clear",{timeout:4000},arena);
+ } finally {await page.close();}
+}
+async function wrongBait(){
+ const page=await browser.newPage();
+ try{
+  await page.setViewport({width:1440,height:1100});await controlClock(page,.75);
+  await page.goto(base+"/#/raid/tea/p4/sim");
+  const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
+  await frame.click('[data-testid="tab-beta"]');await frame.select('[data-testid="role-select"]',"smallDarkNone");
+  await frame.click('[data-testid="btn-speed"]');await frame.click('[data-testid="btn-start"]');
+  const {step,move}=controls(page,frame);await move(186,0);await step(466,23.2);
+  await move(-150,-100);await step(101,28.2);
+  assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"fail");
+  assert.match(await frame.$eval('[data-testid="result-banner"]',el=>el.innerText),/超級跳誘導失敗/);
+ }finally{await page.close();}
+}
+async function alphaRng(random) {
+ const page=await browser.newPage();
+ try{
+  await page.setViewport({width:1440,height:1100});await controlClock(page,random);
+  await page.goto(base+"/#/raid/tea/p4/sim");
+  const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
+  await frame.click('[data-testid="tab-alpha"]');
+  for(const slot of ["MT","ST","H1","H2","D1","D2","D3","D4"]){
+   await frame.click('[data-testid="slot-'+slot+'"]');
+   for(const role of ["bigCircle","lightning","share","none"]){
+    await frame.select('[data-testid="role-select"]',role);
+    await frame.click('[data-testid="btn-demo"]');
+    await frame.evaluate(()=>window.tickTestFrames(850));
+    assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"clear",random+" "+slot+" "+role+" "+await frame.$eval('[data-testid="event-log"]',el=>el.textContent));
+   }
+  }
+ }finally{await page.close();}
+}
+async function mobileP4(width){
+ const page=await browser.newPage();
+ try{
+  await page.setViewport({width,height:844,isMobile:true,hasTouch:true});await controlClock(page,.75);
+  await page.goto(base+"/#/raid/tea/p4/sim");
+  const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
+  await frame.waitForSelector(arena);
+  const dims=await frame.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth,y:document.querySelector('[data-testid="arena-canvas"]').getBoundingClientRect().top,status:document.querySelector('[data-testid="mobile-status"]').getBoundingClientRect().top}));
+  assert.ok(dims.scroll<=dims.w+1,JSON.stringify(dims));assert.ok(dims.status<dims.y);assert.ok(dims.y<280,JSON.stringify(dims));
+  await frame.click('[data-testid="btn-start"]');
+  const {move,step}=controls(page,frame);await move(0,-120);await step(24,.6);
+  assert.ok(Number(await frame.$eval(arena,el=>el.dataset.playerY))<0);
+  await frame.click('[data-testid="mobile-pause"]');
+  await frame.click('[data-testid="mobile-config-toggle"]');
+  assert.ok(await frame.$eval('[data-testid="btn-demo"]',el=>el.getBoundingClientRect().width>0));
+ }finally{await page.close();}
+}
+async function prisonManual(negative) {
+ const page=await browser.newPage();
+ try{
+  await page.setViewport({width:1440,height:1100});await controlClock(page,.75);
+  await page.goto(base+"/#/raid/tea/p4/sim");
+  const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
+  await frame.click('[data-testid="tab-prison"]');
+  await frame.select('[data-testid="prison-select"]',negative==="double"?"8":"1");
+  if(await frame.$eval('[data-testid="btn-speed"]',el=>el.dataset.speed)!=="1.0")await frame.click('[data-testid="btn-speed"]');
+  await frame.click('[data-testid="btn-start"]');
+  const {step,move}=controls(page,frame);
+  if(negative!=="empty")await move(120,-120);
+  await step(134,6.5);
+  if(negative){
+   assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"fail");
+   return;
+  }
+  await frame.click('[data-testid="btn-pause"]');
+  const before=await frame.$eval(arena,el=>el.dataset.simTime);
+  await frame.evaluate(()=>window.tickTestFrames(200));
+  assert.equal(await frame.$eval(arena,el=>el.dataset.simTime),before);
+  await frame.click('[data-testid="btn-pause"]');
+  await frame.evaluate(()=>window.tickTestFrames(650));
+  await frame.waitForFunction(sel=>document.querySelector(sel)?.dataset.outcome!=="playing",{timeout:4000},arena);
+  assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"clear");
+ }finally{await page.close();}
+}
+
 try {
+  if(process.env.P4_BAIT_ONLY){await wrongBait();console.log("PASS dynamic wrong bait");}else{
+  for(const w of [320,390])await mobileP4(w);
+  for(const r of [.38,.75])await alphaRng(r);
+  console.log("PASS P4 mobile 320/390 and alpha all slots/roles with RNG .38/.75");
+  await wrongBait();
+  await twoExatrines();
+  for(const state of [null,"empty","double"]) await prisonManual(state);
+  await betaRoles(.75); await betaRoles(.25);
+  await demoAndPrison();
   for (const motion of [false, true]) {
     await scenario({ leaveSafePocket: false, motion });
     await scenario({ leaveSafePocket: true, motion });
@@ -232,14 +402,15 @@ try {
   await betaH1(false);
   await betaH1(true);
   for (const [pattern, start, end] of [
-    ["A", [0, 132], [-132, 132]], ["A_mirror", [0, 132], [132, 132]],
-    ["B", [132, 132], [132, 0]], ["B_mirror", [132, 0], [132, 132]],
+    ["A", [0, 104], [-104, 104]], ["A_mirror", [0, 104], [104, 104]], ["C",[-104,104],[0,104]],["C_mirror",[104,104],[0,104]],
+    ["B", [104, 104], [104, 0]], ["B_mirror", [104, 0], [104, 104]],
   ]) await exatrines(pattern, start, end);
-  for (const bad of ["wall", "hold", "detour"]) await exatrines("A", [0, 132], [-132, 132], bad);
-  console.log("PASS P4 Exatrines: all four routes and wall/no-move/detour negatives.");
+  for (const bad of ["wall", "hold", "detour"]) await exatrines("A", [0, 104], [-104, 104], bad);
+  console.log("PASS P4 Exatrines: six permutations, two-round manual/demo, and wall/no-move/detour negatives.");
   console.log("PASS P4 Final Word: stack then spread; H1 must return to center.");
   console.log("PASS P4 Beta: H1 center required, D ring clear, and theme switch preserves the drill.");
   console.log("PASS P4 Alpha: mirror pockets and both sword cues; pass in pocket, fail in a laser lane at sword two or on the lightning side at penalties.");
+  }
 } finally {
   await browser.close();
 }
