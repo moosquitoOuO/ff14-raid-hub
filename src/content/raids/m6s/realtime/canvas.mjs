@@ -4,7 +4,7 @@ export function tbs(nb,previous={},boss=[0,3]){
  const near=!previous.MT||previous.MT!==nb?'MT':'ST';
  const far=near==='MT'?'ST':'MT';
  const targets=obj(k=>add(boss,k===near?[0,-2]:k===far?[7,0]:[0,4.8]));
- return {name:'色彩狂熱',sec:7,targets,boss,initialTint:previous,expectedTint:{[near]:nb,[far]:nb==='暖'?'冷':'暖'},cue:'高舉：'+nb+'色',apply({pos,mem,fail,effect}){
+ return {name:'色彩暴亂',sec:7,targets,boss,initialTint:previous,expectedTint:{[near]:nb,[far]:nb==='暖'?'冷':'暖'},cue:'高舉：'+nb+'色',apply({pos,mem,fail,effect}){
    const ranks=[...roles].sort((a,b)=>dist(pos[a],boss)-dist(pos[b],boss));
    for(const [k,color] of [[ranks[0],nb],[ranks.at(-1),nb==='暖'?'冷':'暖']]){
       if(!tank.includes(k))fail(k,'遠近死刑誤誘導');

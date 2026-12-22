@@ -24,8 +24,8 @@ export const arrowLayout=n=>{
  return locations.flatMap(p=>[rect(p,0,7,40,'箭矢突進'),rect(0,p,40,7,'箭矢突進')]);
 };
 function lightning(steps,initialBait,landing){
- steps.push({name:'糖糖閃雷：等提示出現才離開',sec:3,targets:initialBait,apply({pos,mem}){mem.swirls=roles.map(k=>circle(...pos[k],3,'糖糖閃雷'));}},
-  {name:'糖糖閃雷：離開原站位',sec:3.1,targets:landing,apply({pos,mem,fail}){
+ steps.push({name:'糖糖雷電：等提示出現才離開',sec:3,targets:initialBait,apply({pos,mem}){mem.swirls=roles.map(k=>circle(...pos[k],3,'糖糖雷電'));}},
+  {name:'糖糖雷電：離開原站位',sec:3.1,targets:landing,apply({pos,mem,fail}){
     for(const h of mem.swirls||[]){mem.resolvedShapes.push(h);for(const k of roles)if(hits(pos[k],h))fail(k,'停留在延遲閃雷');}
   }});
 }
@@ -120,7 +120,7 @@ function storm(r){
    }});
   prev=aimed;
  }
- for(let z=0;z<5;z++)steps.push({name:'軟糊怪派對 · '+(z+1)+'/5',sec:z?1:4,targets:obj(()=>final),terrain,boss:final,apply({effect}){effect(healer,6,8,'五連全隊分攤，必須八人就位',roles);}});
+ for(let z=0;z<5;z++)steps.push({name:'布丁派對 · '+(z+1)+'/5',sec:z?1:4,targets:obj(()=>final),terrain,boss:final,apply({effect}){effect(healer,6,8,'五連全隊分攤，必須八人就位',roles);}});
  return steps;
 }
 const nearM=['D1','MT','ST','D2'],pg=[nearM,['H1','D3'],['H2','D4']];
@@ -170,7 +170,7 @@ function lava(r){
    }
   }});
  }
- steps.push({name:'第一輪：等待閃雷，然後踩塔',sec:2,targets:bait,boss,terrain:lava,props:roles.map(k=>point(first[k],3,'塔',{active:true})),apply({pos,mem}){mem.swirls=roles.map(k=>circle(...pos[k],3,'糖糖閃雷'));}},towerStep('第一輪塔：4／2／2',first,boss));
+ steps.push({name:'第一輪：等待閃雷，然後踩塔',sec:2,targets:bait,boss,terrain:lava,props:roles.map(k=>point(first[k],3,'塔',{active:true})),apply({pos,mem}){mem.swirls=roles.map(k=>circle(...pos[k],3,'糖糖雷電'));}},towerStep('第一輪塔：4／2／2',first,boss));
  // Exact in-game tower coordinates with MMW role assignments from Explosion diagrams 2–4.
  const second=allSouth?{
    MT:south[0],ST:south[2],H1:south[4],H2:south[6],D1:south[5],D2:south[7],D3:south[1],D4:south[3]
@@ -215,7 +215,7 @@ function lava(r){
  steps.push(
  {name:allSouth?'第二輪：南島 8 塔':'第二輪：4 塔在'+(clockwise?'西北':'東北'),sec:10,boss,terrain:lava,props:nextprops,targets:launch,status:landStatus},
  {name:'第二輪：面向目的島飛行',sec:1.8,boss,terrain:lava,props:nextprops,flight:34,flyDirs,status:landStatus,apply:checkLanding},
- {name:'第二輪：落地等糖糖閃雷',sec:2,boss,terrain:lava,props:nextprops,targets:waiting,apply({pos,mem}){mem.swirls=roles.map(k=>circle(...pos[k],3,'糖糖閃雷'));}},
+ {name:'第二輪：落地等糖糖雷電',sec:2,boss,terrain:lava,props:nextprops,targets:waiting,apply({pos,mem}){mem.swirls=roles.map(k=>circle(...pos[k],3,'糖糖雷電'));}},
  towerStep('第二輪：一人一座塔',second,boss)
  );
  return steps.map(step=>({...step,lavaCheck:step.terrain.lava?lavaAt:null}));

@@ -15,7 +15,7 @@ const spread=(rs,r)=>({kind:'spread',roles:rs,r,message:'分散範圍重疊'});
 const stack=(rs,r,aim=rs.at(-1))=>({kind:'stack',target:aim,roles:rs,r,message:'分攤人數不符'});
 const place=(groups)=>Object.fromEntries(groups.flatMap(([rs,p])=>rs.map((k,j)=>[k,[p[0]+(j%4-1)*.65,p[1]+Math.floor(j/4)*.8]])));
 const pairBy=(rs,p)=>Object.fromEntries(rs.map(k=>[k,p(k)]));
-const entries={p1:'風嘯劍嚎',p2:'光狼招來',p3:'殘影幻狼',p4:'風震魔印',p5:'颶風之相',p6:'咒刃之相',p7:'八連光彈'};
+const entries={p1:'風嘯劍嚎',p2:'光狼召喚',p3:'殘影幻狼',p4:'風震魔印',p5:'颶風之相',p6:'咒刃之相',p7:'八連光彈'};
 export function getPhases(seed){
  const random=rng(seed), coin=()=>random()<.5, num=n=>Math.floor(random()*n), all=[];
  const add=(id,brief,sections)=>{
@@ -30,7 +30,7 @@ export function getPhases(seed){
  const tremors=(firstSec=6)=>Array.from({length:8},(_,i)=>({name:'連震擊・第 '+(i+1)+' 下',sec:i?(i===5?1.1:1):firstSec,arenaRadius:12,targets:center,checks:[stack(roles,6)]}));
  const divide=role=>{const others=roles.filter(k=>k!==role);return {name:'一刀兩斷・'+role+' 單獨引導',sec:5,arenaRadius:12,targets:place([[[role],[0,-7]],[others,[0,4]]]),marks:[role],checks:[{kind:'line',target:role,roles:[role],width:6,min:1,message:'一刀兩斷直線只由指定坦克承受'}]};};
  add('p1','錯開光牙；讀土離王、讀風進王。群狼劍以衝鋒終點當北。', [['土／風魔技',earthCast()],['群狼劍',...p1Wolves(random)],...p1Sections(random),['連震擊／一刀兩斷',...tremors(),divide('MT')],...p1Extra(random),['第二次群狼劍',...p1Wolves(random)]]);
- add('p2','先換到非連線的狼，狼陣後按短至長、先風後土消除詛咒；以太用實際接觸判定。',addsSections(random));
+ add('p2','先換到非連線的狼，狼陣後按短至長、先風後土消除詛咒；乙太用實際接觸判定。',addsSections(random));
  function shadowChase(){
   const slash=coin()?Math.PI/4:-Math.PI/4;
   const normal=d=>[Math.cos(slash+Math.PI/2)*d,Math.sin(slash+Math.PI/2)*d];
@@ -92,14 +92,14 @@ export function getPhases(seed){
  add('p3','兩輪分散職能互換；幻狼依分身的半場刀交集辨認安全象限。', [
    ['大地之怒／殘影劍',...shadowChase()],
    ['群狼劍／一刀兩斷',...p1Wolves(random,true),divide('ST')],
-   ['幻狼招來',...moon],
+   ['幻狼召喚',...moon],
    ['地烈波／土風魔技',...fourWeal(),{...earthCast(),sec:4.9}],
    ['八次連震擊與狂暴',{...tremors(9.9)[0],initial:center},...tremors(9.9).slice(1),raidwide('空間斬・第一次',5.9),raidwide('空間斬・第二次',14.8),{name:'回到場中・準備狂暴',sec:1,arenaRadius:12,targets:center},raidwide('空間滅斬・狂暴',4,true)]
  ]);
  const islandSpot=(i,dx=0,dy=0)=>[islands[i][0]+dx,islands[i][1]+dy];
  const spawn=place([[roles,islands[0]]]);
  const groupSide=place(G.map((g,i)=>[g,islands[i?4:1]]));
- const burst={name:'爆震・四四分攤',sec:5,initial:spawn,targets:groupSide,marks:['H1','H2'],checks:G.map(g=>({kind:'islandStack',target:g.at(-1),roles:g,message:'爆震：指定補師所在平台須四人分攤'}))};
+ const burst={name:'大地槌・四四分攤',sec:5,initial:spawn,targets:groupSide,marks:['H1','H2'],checks:G.map(g=>({kind:'islandStack',target:g.at(-1),roles:g,message:'大地槌：指定補師所在平台須四人分攤'}))};
  function beams(facing=0){
    const removed=[];const from=i=>(i+facing)%5;
    const first=coin()?TH:DD, other=first===TH?DD:TH, marked=[...first,other[num(4)]];
@@ -141,7 +141,7 @@ export function getPhases(seed){
    const left=coin(), donut=coin(), start=place([[roles,islands[0]]]);
    return {name:'鎧袖一觸',cue:(left?'左半刀':'右半刀')+'＋'+(donut?'月環':'鋼鐵'),sec:7,initial:start,targets:place([[roles,[left?2.8:-2.8,donut?12.5:23.5]]]),islandSide:[left, ...Array(4).fill(null)],checks:[{kind:'islandHalf',safe:[left,...Array(4).fill(null)]},seek(islands[0],8,roles,'由南島處理鎧袖一觸')],hazards:[donut?{kind:'donut',x:0,y:0,r:30,inner:15,show:true}:fl([0,0],22)]};
  }
- add('p4','靠近傳送點換島。藍標由北到南分北島、原位、南島。', [['爆震／魔光／雙牙擊',burst,beams(),tank],['鎧袖一觸／第二次魔光',sleeve(),{name:'魔光・回兩側排隊',sec:6,targets:groupSide},{...beams(),initial:undefined},{...burst,initial:undefined}],['剛刃一閃／風震魔印',{...bait,initial:spawn},breakS,...sigil()]]);
+ add('p4','靠近傳送點換島。藍標由北到南分北島、原位、南島。', [['大地槌／魔光／雙牙擊',burst,beams(),tank],['鎧袖一觸／第二次魔光',sleeve(),{name:'魔光・回兩側排隊',sec:6,targets:groupSide},{...beams(),initial:undefined},{...burst,initial:undefined}],['剛刃一閃／風震魔印',{...bait,initial:spawn},breakS,...sigil()]]);
  const towerLayout=[['MT','H1'],['D1','D3'],['D2','D4'],['ST','H2']];
  const towers={name:'風狼陣・四座雙人塔',sec:8,removed:[0],initial:place(towerLayout.map((g,i)=>[g,islandSpot(i+1,0,2)])),targets:place(towerLayout.map((g,i)=>[g,islands[i+1]])),tower:islands.slice(1),towerRadius:2,checks:towerLayout.map((g,i)=>({kind:'stack',x:islands[i+1][0],y:islands[i+1][1],roles:g,r:2,message:'雙人塔人數不符'}))};
  add('p5','紅門七秒。辨認首線坦克，分別處理連線與最近分攤；回天動地則看島上光牙。', [['風狼陣',towers],...p5Sections(random),['魔光／雙牙擊',burst,beams(),tank]]);
@@ -181,6 +181,6 @@ export function getPhases(seed){
     const shatter={name:'剛刃一閃・等鎖定再順時針撤離',sec:4,removed:prior,breaking:dest,breakTarget:takes[num(takes.length)],targets:place([[roles,other]]),checks:[{kind:'notIsland',island:dest}]};
     return [gather,...casts,...(i<4?[shatter]:[])];
  });
- add('p7','81128：先集合鎖分攤，再按順序留人；每輪光彈後看鎖島，轉去順時針鄰島。',[['八連光彈',...finale,{name:'剛刃一閃・終（狂暴）',cue:'無法迴避；實戰須在讀條完成前擊倒王',sec:10,removed:spiral.slice(0,4),targets:finale.at(-1).targets}]]);
+ add('p7','81128：先集合鎖分攤，再按順序留人；每輪光彈後看鎖島，轉去順時針鄰島。',[['八連光彈',...finale,{name:'剛刃一閃・終（狂暴）',cue:'無法迴避；實戰須在詠唱完成前擊倒王',sec:10,removed:spiral.slice(0,4),targets:finale.at(-1).targets}]]);
  return all;
 }

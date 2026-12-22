@@ -34,7 +34,7 @@ export function resolve(s,pos,mem,facing,lost){
 export function phase(id,title,parts,initialTint={}){
  let steps=[],checkpoints=[],tint={...initialTint};
  for(const [name,arr] of parts){
-   checkpoints.push({index:steps.length,name,initialTint:{...tint},brief:'判定按跑位、面向與隊伍配置；預設不顯示解答。'});
+   checkpoints.push({index:steps.length,name,initialTint:{...tint},brief:'判定按走位、面向與隊伍配置；預設不顯示解答。'});
    steps.push(...arr);
    for(const s of arr)if(s.expectedTint)tint={...s.expectedTint};
  }

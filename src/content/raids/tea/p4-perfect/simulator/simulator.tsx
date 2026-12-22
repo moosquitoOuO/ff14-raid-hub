@@ -1504,8 +1504,8 @@ export default function TeaP4Simulator() {
             const is11hSafe = sim.alphaSafeInner === 0;
             const pentLabel = is11hSafe ? "右下 SE 五邊形" : "左下 SW 五邊形";
             if (t < 19.5) {
-              sim.phase = "跑位緩衝期：前往安全區就位（" + pentLabel + "：左 3 電 / 右分攤）";
-              sim.castName = "準備第 1 劍（跑位中）";
+              sim.phase = "走位緩衝期：前往安全區就位（" + pentLabel + "：左 3 電 / 右分攤）";
+              sim.castName = "準備第 1 劍（走位中）";
               sim.castProgress = (t - 15.5) / 4.0;
               sim.castRemaining = 23.5 - t;
               sim.castKind = "normal";

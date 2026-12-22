@@ -35,8 +35,8 @@ export function moonlight(random){
  });
  const [q1,q2]=safe;
  return [
-  {name:'幻狼招來・等第一隻分身',sec:2},
-  ...p.map((_,i)=>({name:'幻狼招來・分身 '+(i+1)+' 現身',sec:i===3?2:1,props:p.slice(0,i+1),targets:i>=1?layout(q1,spread1):undefined})),
+  {name:'幻狼召喚・等第一隻分身',sec:2},
+  ...p.map((_,i)=>({name:'幻狼召喚・分身 '+(i+1)+' 現身',sec:i===3?2:1,props:p.slice(0,i+1),targets:i>=1?layout(q1,spread1):undefined})),
   {name:'大地之怒・第一輪分散／分攤',sec:5.6,props:p,targets:layout(q1,spread1),...pulse(spread1)},
   ...shadows.map(({hit},i)=>({
    name:'幻狼劍・第 '+(i+1)+' 刀',sec:i===0?1.4:2,props:p.slice(i),hazards:[hit],

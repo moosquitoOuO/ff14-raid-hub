@@ -412,6 +412,8 @@ try {
     page.evaluate(() => document.body.innerText),
   );
   if (!credits.includes("霜璃娜")) fail("home is missing editor 霜璃娜");
+  const disclaimer = await page.$eval(".site-disclaimer", el => el.textContent);
+  if (!disclaimer.includes("AI") || !disclaimer.includes("固定團自用") || !disclaimer.includes("不對因參考本站所造成的後果負責")) fail("AI disclaimer missing");
 
   // Exercise actual phase links in both raids, both modes and narrow viewports.
   const navigationPage = await newSmokePage();
@@ -440,11 +442,66 @@ try {
   await navTo("/");
   await assertHeader(null);
   const readCards = () => navigationPage.$$eval(".raid-card", (cards) => cards.map((el) => el.getAttribute("href")));
-  for (const [category, expected] of [["ultimate", ["#/raid/tea", "#/raid/uwu"]], ["savage", ["#/raid/m5s", "#/raid/m6s", "#/raid/m7s", "#/raid/m8s"]]]) {
-    await navigationPage.click(`.header-nav a[href="#/category/${category}"]`);
-    await waitForRoute(`/category/${category}`);
-    await navigationPage.waitForSelector(`.header-nav a[href="#/category/${category}"][aria-current="page"]`);
-    if ((await readCards()).join() !== expected.join()) fail("category mixes raids: " + category);
+  const ultimate = '[data-category="ultimate"]';
+  const savage = '[data-category="savage"]';
+  const seriesRoute = "#/category/savage/arcadion";
+  const waitForCard = async (selector, href) => {
+    await navigationPage.waitForFunction((section, target) => {
+      const cards = document.querySelectorAll(section + " .raid-card");
+      return cards.length === 1 && cards[0].getAttribute("href") === target;
+    }, { timeout: 9000 }, selector, href);
+  };
+  // One actual card per group, with embedded edge controls only when another item exists.
+  await waitForCard(ultimate, "#/raid/tea");
+  await waitForCard(savage, seriesRoute);
+  if (await navigationPage.$(savage + " .carousel-edge")) fail("single series exposes unusable edges");
+  if (await navigationPage.$(".carousel-arrow")) fail("external carousel navigation remained");
+  await navigationPage.mouse.move(0, 0);
+  const resting = await navigationPage.$eval(ultimate + " .carousel-edge--next", el => getComputedStyle(el.querySelector("svg")).opacity);
+  if (resting !== "0") fail("desktop edge is visible at rest");
+  await navigationPage.hover(ultimate + " .carousel-edge--next");
+  await navigationPage.waitForFunction(selector => Number(getComputedStyle(document.querySelector(selector + " svg")).opacity) > .5, {}, ultimate + " .carousel-edge--next");
+  await navigationPage.click(ultimate + " .carousel-edge--next");
+  await waitForCard(ultimate, "#/raid/uwu");
+  await navigationPage.click(ultimate + " .carousel-edge--prev");
+  await waitForCard(ultimate, "#/raid/tea");
+  if (!navigationPage.url().endsWith("#/")) fail("edge click navigates away from carousel");
+  await navigationPage.click('.header-nav a[href="#/category/ultimate"]');
+  await waitForRoute("/category/ultimate");
+  await waitForCard(ultimate, "#/raid/tea");
+  await navigationPage.focus(ultimate + " .carousel-edge--prev");
+  await navigationPage.keyboard.press("ArrowLeft");
+  await waitForCard(ultimate, "#/raid/uwu");
+  await navigationPage.keyboard.press("ArrowRight");
+  await waitForCard(ultimate, "#/raid/tea");
+  for (const [i, id] of ["tea","uwu"].entries()) {
+    await navigationPage.click(ultimate + ` .carousel-dots button:nth-child(${i+1})`);
+    await waitForCard(ultimate, "#/raid/" + id);
+    await navigationPage.click(ultimate + " .raid-card");
+    await waitForRoute("/raid/" + id);
+    await navigationPage.waitForSelector(".roadmap-item");
+    await navigationPage.click(".back-link");
+    await waitForRoute("/category/ultimate");
+    await waitForCard(ultimate, "#/raid/tea");
+  }
+  await navigationPage.click('.header-nav a[href="#/category/savage"]');
+  await waitForRoute("/category/savage");
+  await waitForCard(savage, seriesRoute);
+  if ((await readCards()).join() !== seriesRoute) fail("Savage category contains individual floor instead of series");
+  await navigationPage.click(savage + " .raid-card");
+  await waitForRoute(seriesRoute.slice(1));
+  await navigationPage.waitForSelector(".series-floors");
+  const expectedFloors = ["m5s","m6s","m7s","m8s"].map(id => "#/raid/" + id);
+  if ((await readCards()).join() !== expectedFloors.join()) fail("series omits/mixes live floors");
+  const tiers = await navigationPage.$$eval(".series-tier-status > span", items => items.map(el => ({text:el.textContent, live:el.classList.contains("series-tier-live")})));
+  if (tiers.length !== 3 || tiers[0].live || !tiers[1].live || tiers[2].live || !tiers[1].text.includes("次重量級") || !tiers[0].text.includes("未收錄")) fail("wrong live tier classification");
+  for (const href of expectedFloors) {
+    await navigationPage.click(`.series-floor[href="${href}"]`);
+    await waitForRoute(href.slice(1));
+    await navigationPage.waitForSelector(".roadmap-item");
+    await navigationPage.click(".back-link");
+    await waitForRoute(seriesRoute.slice(1));
+    await navigationPage.waitForSelector(".series-floors");
   }
   await navigationPage.click('.raid-card[href="#/raid/m5s"]');
   await waitForRoute("/raid/m5s");
@@ -462,6 +519,35 @@ try {
   if (returnHref !== "#" + guideReturn) fail("M5S feedback lost its guide context");
   await navigationPage.click(".feedback-page .back-link");
   await waitForRoute(guideReturn);
+  // Localized guide headings retain their public section IDs; both spellings
+  // must survive a feedback round-trip and resolve to exactly one real heading.
+  const renamedSections = [
+    ["m6s","p1","色彩狂熱-看高舉的手","色彩暴亂-看高舉的手","色彩暴亂"],
+    ["m8s","p1","大地的呼喚-石柱與十字光牙","大地之喚-石柱與十字光牙","大地之喚"],
+    ["m8s","p2","光狼招來-mmw","光狼召喚-mmw","光狼召喚"],
+    ["m8s","p2","光狼陣與三輪以太","光狼陣與三輪乙太","光狼陣與三輪乙太"],
+    ["m8s","p3","幻狼招來-一-二刀的安全角-換到三-四刀的安全角","幻狼召喚-一-二刀的安全角-換到三-四刀的安全角","幻狼召喚"],
+    ["m8s","p4","傳送與爆震","傳送與大地槌","傳送與大地槌"],
+    ["m8s","p5","雙牙暴風擊-為甚麼要兩島同時引導","雙牙暴風擊-為什麼要兩島同時引導","為什麼要兩島同時引導"],
+    ["m8s","p5","光牙招來-回天動地-先讀本島-再讀隔壁","光牙召喚-回天動地-先讀本島-再讀隔壁","光牙召喚"],
+  ];
+  for (const [raid, phase, canonical, corrected, label] of renamedSections) {
+    const expected = "/raid/" + raid + "/" + phase + "/guide?" + new URLSearchParams({section:canonical});
+    for (const section of [canonical, corrected]) {
+      const feedback = "/feedback?" + new URLSearchParams({raid,phase,view:"guide",section});
+      await navTo(feedback);
+      await navigationPage.waitForSelector(".feedback-context");
+      if (!(await navigationPage.$eval(".feedback-context", el => el.textContent)).includes(label))
+        fail("localized feedback lost section: " + section);
+      await assertLink(".feedback-page .back-link", "#" + expected);
+      await navigationPage.click(".feedback-page .back-link");
+      await waitForRoute(expected);
+      await navigationPage.waitForFunction((id, text) => {
+        const matches = [...document.querySelectorAll("[id]")].filter(el => el.id === id);
+        return matches.length === 1 && matches[0].matches("h2,h3") && matches[0].textContent.includes(text);
+      }, {}, canonical, label);
+    }
+  }
   for (const [raid, final] of [["m6s",5], ["m7s",3], ["m8s",7]]) {
     await navTo("/raid/" + raid + "/p1/guide");
     await assertHeader(raid);
@@ -530,6 +616,18 @@ try {
       arena: frame.getBoundingClientRect().height,
     }));
     if (!metrics.pageFits || metrics.arena < 420) fail("mobile navigation crowds or overflows simulator: " + JSON.stringify({ width, ...metrics }));
+    await navigationPage.focus(".sim-disclaimer summary");
+    await navigationPage.keyboard.press("Space");
+    await navigationPage.waitForSelector(".sim-disclaimer[open] > p", { visible: true });
+    const disclosureFits = await navigationPage.$eval(".sim-disclaimer[open] > p", el => {
+      const rect = el.getBoundingClientRect();
+      return rect.left >= 0 && rect.right <= innerWidth + 1 && el.textContent.includes("AI") && el.textContent.includes("固定團自用");
+    });
+    if (!disclosureFits) fail("mobile simulator disclaimer clipped/missing");
+    await navigationPage.focus(".sim-disclaimer summary");
+    await navigationPage.keyboard.press("Space");
+    await navigationPage.waitForSelector(".sim-disclaimer:not([open])");
+
     await navigationPage.click('.phase-navigation--simulator a[rel="next"]');
     await waitForRoute("/raid/uwu/p3/sim");
     await navigationPage.select(".sim-toolbar select", "p1");

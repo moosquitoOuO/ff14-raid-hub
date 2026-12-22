@@ -524,6 +524,26 @@ function runSelfTest(helpers) {
   if (!anchors.has("stage-1")) details.push("self-test: expected stage-1 heading anchor");
   if (!anchors.has("fig-10")) details.push("self-test: expected fig-10 html anchor");
   if (anchors.has("stage-99")) details.push("self-test: missing heading was treated as present");
+  for (const [heading, previous] of [
+    ["阿卡狄亞夜狂熱：鋼鐵、月環與重播扇形", "登天夜狂熱-鋼鐵-月環與重播扇形"],
+    ["第二組青蛙：畫線與引導疊在一起", "第二組青蛙-划線與引導疊在一起"],
+    ["2．兩輪水扇與第一次苦痛之手", "2-兩輪水扇與第一次痛苦之手"],
+    ["1. 場標與職能", "1-場地標點與職能"],
+    ["雙牙暴風擊：為什麼要兩島同時引導？", "雙牙暴風擊-為甚麼要兩島同時引導"],
+    ["光牙召喚＋回天動地：先讀本島，再讀隔壁", "光牙招來-回天動地-先讀本島-再讀隔壁"],
+    ["傳送與大地槌", "傳送與爆震"],
+    ["幻狼召喚：一、二刀的安全角，換到三、四刀的安全角", "幻狼招來-一-二刀的安全角-換到三-四刀的安全角"],
+    ["光狼召喚｜MMW", "光狼招來-mmw"],
+    ["光狼陣與三輪乙太", "光狼陣與三輪以太"],
+    ["大地之喚：石柱與十字光牙", "大地的呼喚-石柱與十字光牙"],
+    ["色彩暴亂：看高舉的手", "色彩狂熱-看高舉的手"],
+  ]) {
+    if (helpers.extractToc("## " + heading)[0]?.id !== previous ||
+        !collectGuideAnchors("## " + heading, helpers).has(previous) ||
+        helpers.canonicalGuideAnchor(helpers.slugifyHeading(heading)) !== previous) {
+      details.push("self-test: legacy section ID changed: " + previous);
+    }
+  }
 
   const rawLeak = [
     "# 標題（v6-polish）",

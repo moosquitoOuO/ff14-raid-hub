@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { siteConfig } from "../data/siteConfig";
 import { phaseFeedbackPath } from "../pages/FeedbackPage";
 import { livePhases, type PhaseDefinition, type RaidDefinition } from "../data/raids";
 import { PhaseNavigation, phaseDestination } from "./PhaseNavigation";
@@ -52,7 +53,7 @@ function isTypingTarget(target: EventTarget | null): boolean {
 
 function isChromeControl(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
-  return Boolean(target.closest("button, a, select, input, textarea, label"));
+  return Boolean(target.closest("button, a, select, input, textarea, label, summary"));
 }
 
 export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
@@ -190,6 +191,10 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
               ))}
             </select>
           </label>
+          <details className="sim-disclaimer">
+            <summary>AI 編輯・免責</summary>
+            <p>{siteConfig.disclaimer}</p>
+          </details>
         </div>
         <div className="sim-toolbar-group">
           {phase.guide ? (

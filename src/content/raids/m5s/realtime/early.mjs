@@ -146,7 +146,7 @@ export function early(seed){
      const couple=roles.filter(k=>k!==previous&&(TH.includes(k)===TH.includes(previous))).sort((u,v)=>Math.abs(delta(angles[u],angles[previous]))-Math.abs(delta(angles[v],angles[previous])))[0];
      targets[previous]=[...targets[couple]];
    }
-   push(i===8?'第九拍｜最後一發復讀':(out?'鋼鐵':'月環')+'＋扇形｜第 '+(i+1)+' 拍',i===0?5.474:i===8?2.45:2.452,targets,i<8?[radial(out)]:[],role?[{kind:'cleave',role,replay:true,message:'點名扇形波及其他人'}]:[],{repeat:!!previous,marks:role?[role]:[],memoryRole:previous,showHazards:i===0});
+   push(i===8?'第九拍｜最後一發重播':(out?'鋼鐵':'月環')+'＋扇形｜第 '+(i+1)+' 拍',i===0?5.474:i===8?2.45:2.452,targets,i<8?[radial(out)]:[],role?[{kind:'cleave',role,replay:true,message:'點名扇形波及其他人'}]:[],{repeat:!!previous,marks:role?[role]:[],memoryRole:previous,showHazards:i===0});
    previous=role;
  }
  const frogSeq=Array.from({length:8},()=>pick(2)?1:-1);
@@ -160,5 +160,5 @@ export function early(seed){
    push('青蛙 '+(i+1)+'／8'+(i%2?'｜音頻炸彈配對':''),i===0?5.8:i===1?3.474:2.5,q,[half(d)],i%2?[{kind:'pair',roles:[dn[j]],target:tn[j],r:2,message:'α／β 需在 2 格內配到同秒數且不串組'}]:[],{props:frogSeq.map((s,t)=>({kind:'frog',x:t*4.8-16.8,y:-18.7,label:s<0?'←':'→',active:t===i})),status:m(k=>{const j=(TH.includes(k)?tn:dn).indexOf(k);return j>=i>>1?(TH.includes(k)?'α ':'β ')+[8,13,18,23][j]+' 秒':null;})});
  }
  push('停頓｜P1 結算',3.5,oct(6));
- return [{id:'p1',title:'P1 · 登天夜狂熱',brief:'讀王頭唱片和指向、觀察地板與聚光燈，接著練八方向扇形復讀和青蛙配對。',checkpoints:[{id:'opener',name:'開場：雙坦／唱片',index:0},{id:'floor',name:'第一次熱舞地板',index:startFloor},{id:'disco',name:'鋼鐵月環＋青蛙配對',index:startDisco}],steps}];
+ return [{id:'p1',title:'P1 · 阿卡狄亞夜狂熱',brief:'讀王頭唱片和指向、觀察地板與聚光燈，接著練八方向扇形重播和青蛙配對。',checkpoints:[{id:'opener',name:'開場：雙坦／唱片',index:0},{id:'floor',name:'第一次熱舞地板',index:startFloor},{id:'disco',name:'鋼鐵月環＋青蛙配對',index:startDisco}],steps}];
 }

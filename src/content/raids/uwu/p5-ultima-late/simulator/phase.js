@@ -8,7 +8,7 @@ const A=[-14,-56], AN=[-14,-83], M2=[26,-58], M3=[60,-39];
 const mix=([ax,ay],[bx,by],f)=>[ax+(bx-ax)*f,ay+(by-ay)*f];
 const color=r=>r.startsWith('H')?'#68dcad':r.startsWith('D')?'#ff9c92':'#88b9fb';
 export default {
- title:'究極神兵後半｜新 Minto',
+ title:'究極武器後半｜新 Minto',
  description:'從爆擊 3111 到家長會連續實跑。隊友會自行處理分工；判定是本站示意範圍，不等於遊戲伺服器快照。',
  chapters:[{id:'all',label:'後半全段'},{id:'ann',label:'二運・爆擊'},{id:'sup',label:'三運・亂擊'},{id:'boom',label:'乙太波動・紫球'},{id:'final',label:'家長會'}],
  build({role,chapter='all',seed,api}) {

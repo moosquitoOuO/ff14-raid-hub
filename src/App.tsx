@@ -5,6 +5,7 @@ import { useTheme } from "./hooks/useTheme";
 import { FeedbackPage } from "./pages/FeedbackPage";
 import { HomePage } from "./pages/HomePage";
 import { PhasePage } from "./pages/PhasePage";
+import { SavageSeriesPage } from "./pages/SavageSeriesPage";
 import { RaidPage } from "./pages/RaidPage";
 
 export function App() {
@@ -18,6 +19,7 @@ export function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/category/:categoryId" element={<HomePage />} />
+        <Route path="/category/savage/:seriesId" element={<SavageSeriesPage />} />
         <Route path="/feedback" element={<FeedbackPage />} />
         <Route path="/raid/:raidId" element={<RaidPage />} />
         <Route path="/raid/:raidId/:phaseId" element={<PhasePage theme={theme} />} />

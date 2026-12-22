@@ -25,6 +25,7 @@ import {
   type ScrollRoot,
 } from "../lib/guideScrollSpy";
 import {
+  canonicalGuideAnchor,
   extractToc,
   flattenText,
   playerFacingMarkdown,
@@ -55,10 +56,10 @@ const CALLOUT_RE = /^\s*\[!(TIP|NOTE|WARNING|IMPORTANT|CAUTION)\]\s*/i;
 
 function readGuideSection(search: string, hash: string): string {
   const fromSearch = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search).get("section");
-  if (fromSearch) return fromSearch;
+  if (fromSearch) return canonicalGuideAnchor(fromSearch);
   const nested = /#(?:\/[^#]*)?#([^?]+)$/.exec(hash);
   if (!nested?.[1] || nested[1].startsWith("/")) return "";
-  try { return decodeURIComponent(nested[1]); } catch { return ""; }
+  try { return canonicalGuideAnchor(decodeURIComponent(nested[1])); } catch { return ""; }
 }
 
 function guideSectionHref(pathname: string, search: string, id: string): string {

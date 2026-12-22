@@ -6,7 +6,7 @@ import { PhaseNavigation } from "../components/PhaseNavigation";
 import { SimulatorHost } from "../components/SimulatorHost";
 import { getPhase, getRaid } from "../data/raids";
 import type { ThemeKind } from "../hooks/useTheme";
-import { extractToc, playerFacingMarkdown } from "../lib/markdown";
+import { canonicalGuideAnchor, extractToc, playerFacingMarkdown } from "../lib/markdown";
 
 type PhasePageProps = {
   theme: ThemeKind;
@@ -74,7 +74,7 @@ export function PhasePage({ theme }: PhasePageProps) {
     );
   }
 
-  const explicitSection = new URLSearchParams(location.search).get("section") || decodeLegacySection(location.hash);
+  const explicitSection = canonicalGuideAnchor(new URLSearchParams(location.search).get("section") || decodeLegacySection(location.hash));
   const currentSection = reading?.guideKey === guideKey ? reading.id : "";
   const section = guideToc.find(({ id }) => id === currentSection)?.id
     ?? guideToc.find(({ id }) => id === explicitSection)?.id;

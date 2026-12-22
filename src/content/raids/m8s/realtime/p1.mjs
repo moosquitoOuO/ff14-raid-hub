@@ -86,14 +86,14 @@ export function p1Sections(random){
  return [['千年風化・IQ6000 改',
    step('千年風化・讀第一、第二隻狼首',7.5,map(k=>[(k==='MT'||k==='H1'||k==='D1'||k==='D3')?-2:2,0]),
       {initial:init,props:props(wolves.slice(0,2))}),
-   step('暴風・讀首輪點名',3.3,init,{knockback:kb,marks:first,status:roleStatus(first),
-      props:props(wolves.slice(0,4)),previewHazards:beamAngles.slice(0,2).map(shape),cue:'暴風：從場心向外擊退 8m'}),
+   step('大勁風・讀首輪點名',3.3,init,{knockback:kb,marks:first,status:roleStatus(first),
+      props:props(wolves.slice(0,4)),previewHazards:beamAngles.slice(0,2).map(shape),cue:'大勁風：從場心向外擊退 8m'}),
    beam(0,1.4,b1,first),
    step('狂風・首輪分散',.4,b1,{marks:first,status:roleStatus(first),checks:spreadChecks(first),props:props(wolves.slice(0,4))}),
    beam(1,1.5,target2,second),beam(2,2,target3,second),
    step('狂風・第二輪分散',1.6,b2,{marks:second,status:roleStatus(second),checks:spreadChecks(second),props:props(wolves)}),
    beam(3,.6,target4),beam(4,2,target5),
-   step('暴風・第二次擊退',6.1,map(k=>nearKnock(output[k])),{...tt,knockback:kb}),
+   step('大勁風・第二次擊退',6.1,map(k=>nearKnock(output[k])),{...tt,knockback:kb}),
    step('風狼陣・四座單人塔',2.1,output,{...tt,checks:towers.map(tower)}),
    step('千年狂風・四道拉遠線',.1,output,{...tt,custom:coneResolve}),
  ]];
@@ -118,8 +118,8 @@ export function p1Extra(random){
  const labels=columns.map(([x,y])=>({x,y,r:1,label:'石柱'}));
  const fangLabel=fangs.map(([x,y],i)=>({x,y,r:1,label:i?'＋光牙':'×光牙'}));
  const diagLabel=Math.sin(2*(diag+colRot))<0?'左上↘右下':'左下↗右上';
- return [['大地的呼喚',
-  {name:'大地的呼喚・石柱隆起',sec:4,arenaRadius:12,targets:center,initial:center,hazards:circles,props:labels},
+ return [['大地之喚',
+  {name:'大地之喚・石柱隆起',sec:4,arenaRadius:12,targets:center,initial:center,hazards:circles,props:labels},
   {name:'斬空劍・看斜切',sec:8,arenaRadius:12,targets:center,props:labels,cue:'斬空劍切口：'+diagLabel,previewHazards:falls},
   {name:'石柱崩塌與十字光牙',sec:7,arenaRadius:12,targets:toSafe,props:[...labels,...fangLabel],hazards:[...falls,...crosses],cue:'用切口縮小到兩角，再選靠 × 光牙的外角'},
  ]];

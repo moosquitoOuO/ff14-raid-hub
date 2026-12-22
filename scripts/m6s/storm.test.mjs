@@ -139,5 +139,5 @@ test('P5 final cast and enrage resolution are separate from a normal clear',asyn
  const {getPhases}=await import('../../src/content/raids/m6s/realtime/phases.mjs');
  const [cast,resolve]=getPhases('enrage')[4].steps.slice(-2);
  assert.deepEqual([cast.sec,resolve.sec],[8,3]);
- assert.match(cast.name,/狂暴讀條/);assert.match(resolve.name,/沒有安全區/);assert.equal(resolve.enrage,true);
+ assert.match(cast.name,/狂暴詠唱/);assert.match(resolve.name,/沒有安全區/);assert.equal(resolve.enrage,true);
 });

@@ -80,7 +80,7 @@ function disco(spotOffset,move,thShort){
       checks.push({kind:'near',roles:[light[i]],x:xy[0],y:xy[1],r:2.7,message:'倒數歸零時，去自己色標的聚光燈。'},bait(src,baiters[i]));
     }
     const cue=wave===0?` · 燈光${move>0?'順':'逆'}時針`:' · 換人引導';
-    return {...step(`激熱跳舞街${cue} · ${lightTH?'坦補踩燈':'輸出踩燈'}`,wave===0?secs(335.964,324.141):secs(346.038,335.964),t,[],checks,props),freeze:light,status:map(role=>light.includes(role)?'舞姿倒數・聚光燈':'伴舞扇形・找同色青蛙')};
+    return {...step(`激熱夜舞廳${cue} · ${lightTH?'坦補踩燈':'輸出踩燈'}`,wave===0?secs(335.964,324.141):secs(346.038,335.964),t,[],checks,props),freeze:light,status:map(role=>light.includes(role)?'舞姿倒數・聚光燈':'伴舞扇形・找同色青蛙')};
   });
 }
 function replay(rng,side,castAt,firstHeroHit,recordHit,recordAlreadySet=false){
@@ -168,7 +168,7 @@ export function late(seed){
     status:map(r=>[s.status?.[r], `已錄入 ${firstSide?'A':'B'} 面`].filter(Boolean).join('　')),
   }));
   const weave=roll(), swap=(first)=>[step(first?'外側 · 鋼鐵':'內側 · 月環',secs(261.122,253.76),spreadPos(first?12:4),[inout(!first,8)]),step(first?'內側 · 月環':'外側 · 鋼鐵',2.5,spreadPos(first?4:12),[inout(first,8)])];
-  result.push(phase('waves','舞浪全開','地火由北向南推進。處理第一次節奏時，近戰組留南、遠程組留北；等地火拐彎，再調整南側站位。',[
+  result.push(phase('waves','舞浪全開','地火由北向南推進。處理第一次節奏時，近戰組留南、遠隔組留北；等地火拐彎，再調整南側站位。',[
     waveSetup,...waveSteps,...swap(weave),...replay(rng,firstSide,266.1,271.1,275.233,true),buster(),step('歡慶時刻 · 全體傷害',5,spreadPos(8)),
   ]));
 
@@ -179,14 +179,14 @@ export function late(seed){
     const end=axis===0?[side*5,19*spawns[axis]]:[19*spawns[axis],side*5];
     const out=(axis===0)===safeNorth;
     const turn=axis===0?[out?side*19:0,end[1]]:[end[0],out?side*19:0];
-    strips.push({...prop('frog',start,'划線'),to:end});
+    strips.push({...prop('frog',start,'畫線'),to:end});
     turns.push({...prop('frog',end,out?'相背':'相向'),to:turn});
   }
   result.push(phase('frog-lanes','青蛙劃線・節奏','從 A／C 出發的一組折返時相背，選 A／C 外側；相向就選 B／D 外側。在安全帶內照節奏分攤或分散。',[
     step('青蛙劃線 · 先看折返方向',secs(311.014,301.849),spreadPos(7),[],[],strips),
     step(frogPair?'4 拍節奏 · 雙人':'8 拍節奏 · 分散',5,frogs.t,frogs.hazards,rhythm(frogPair,frogPairs,thMark()),turns),
   ]));
-  result.push(phase('disco-frogs','激熱跳舞街・輪流引導','短倒數先踩燈、長倒數先引導；下一輪換手。聚光燈及青蛙皆按同色標點分配，引導扇形不要掃進燈。',[
+  result.push(phase('disco-frogs','激熱夜舞廳・輪流引導','短倒數先踩燈、長倒數先引導；下一輪換手。聚光燈及青蛙皆按同色場標分配，引導扇形不要掃進燈。',[
     ...disco(rng(2),roll()?1:-1,roll()),...replay(rng,roll(),347.508,352.508,356.641),step('歡慶時刻 · 全體傷害',5,spreadPos(8)),
   ]));
 
@@ -205,7 +205,7 @@ export function late(seed){
       })[0];
       destinations[previous]=[...destinations[other]];
     }
-    const note=i===8?'第九拍 · 最後的復讀扇形':`返場夜狂熱 · ${inside?'月環':'鋼鐵'} · ${target} 扇形`;
+    const note=i===8?'第九拍 · 最後的重播扇形':`返場夜狂熱 · ${inside?'月環':'鋼鐵'} · ${target} 扇形`;
     encore.push({...step(note,secs(encoreTime[i],i===0?378.474:encoreTime[i-1]),destinations,i===8?[]:[inout(inside)],target?[{...bait([0,0],target,true),replay:true}]:[]),repeat:!!previous,marks:target?[target]:[],memoryRole:previous});
     previous=target;
   }

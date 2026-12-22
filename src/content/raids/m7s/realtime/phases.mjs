@@ -126,7 +126,7 @@ function wallWeapons(r){
  const gaze=rect(0,0,40,14,a);
  const steps=[
    step('雙持石製武器：第一把發光，先讀連線',7,base,{clear:true,boss:b,bossFrom:[0,0],wallTell:b,cue:steel?'棍棒':'長刀',hazards:[slideAOE(b,steel)]}),
-   step('藤蔓碎頸臂：與發光側相反',6,mid,{boss:cross,bossFrom:b,hazards:[rect(...p(left*6.5,0),27,40,a)]}),
+   step('藤蔓金臂鉤：與發光側相反',6,mid,{boss:cross,bossFrom:b,hazards:[rect(...p(left*6.5,0),27,40,a)]}),
    step('雙持石製武器：第二把發光',7,second,{boss:b2,bossFrom:cross,wallTell:b2,cue:steel?'長刀':'棍棒',hazards:[slideAOE(b2,!steel)]}),
    step('雷擊：八人各有半徑 6 米點名',5,spread,{boss:b2,marks:roles,checks:[{kind:'spread',roles,r:6}],floorDisplay:[gaze]}),
    step('野蠻怒視：雷擊後另判定 14 米直線',.17,spread,{boss:b2,hazards:[gaze]}),
@@ -164,7 +164,7 @@ function wallLines(r,late){
  const boss=[0,0];
  const steps=[
   step('荊棘生死戰：四面牆先對最近角色放出虛線',4,{...map(ring(7)),...at},{clear:true,tether:t,tetherPreview:true}),
-  step('孢囊讀條：虛線可攔截；讀完按位置與距離鎖定',5,{...map(ring(7)),...at},{tetherFix:true,tetherLimit:5.5}),
+  step('孢囊詠唱：虛線可攔截；讀完按位置與距離鎖定',5,{...map(ring(7)),...at},{tetherFix:true,tetherLimit:5.5}),
   step('花粉之後：四邊中點兩人分攤放冰花',7,pairPos,{tetherLimit:4,tetherThreat:true,checks:pairs.map(roles=>({kind:'stack',target:roles[1],r:6,roles})) ,bloom:pairs.map(p=>p[1]),flowerBuddies:Object.fromEntries(pairs.map(([a,b])=>[b,a]))}),
   step('四朵冰花結算：從牆中點各自離開米字線',4,Object.fromEntries(roles.map(k=>[k,nearby(pairPos[k],pairPos[k],p=>t.every(w=>[0,1,2,3].every(i=>!hit(rect(...w.at.map(v=>v*.92),116,4.2,i*pi/4),p))),23)])),{bloomBlast:true,tetherThreat:true}),
   step('石化波動：到花芽的背後',7,hidden,{boss,cover:coverSpots,props:coverSpots.map(([x,y])=>({x,y,r:2,label:'花'}))})
@@ -281,7 +281,7 @@ function raidwidePackets(first,total){
  // Uniform display cadence is interpolated across the observed 6.2s / 7.2s span.
  const duration=total===7?6.2:7.2, hitTimes=Array.from({length:total},(_,i)=>first+duration*i/(total-1));
  return [
-   timedParty('野蠻碎擊開始讀條',first-5.2,first-5),
+   timedParty('野蠻碎擊開始詠唱',first-5.2,first-5),
    ...hitTimes.map((time,i)=>timedParty('野蠻碎擊：第 '+(i+1)+'／'+total+' 下全場傷害',i?hitTimes[i-1]:first-5,time,{raidwide:i+1,raidwideTotal:total,raidwideFirst:first,cue:'團傷'}))
  ];
 }
@@ -290,9 +290,9 @@ export function endingPackets(){
  timedParty('最後一次野蠻碎擊前，準備團補與減傷',628.4,632.2),
  ...raidwidePackets(637.4,8),
  timedParty('八下團傷結束，王準備回場中',644.6,653.3),
- timedParty('王回到場中，狂暴讀條前',653.3,659.5),
- timedParty('究極超豪華野蠻大亂擊：狂暴讀條',659.5,665.6,{enrage:true,enrageCarry:3.9,cue:'狂暴'}),
- timedParty('王上空不可選中，狂暴即將結算',665.6,669.5,{enrage:true,cue:'狂暴',enrageEnd:true})
+ timedParty('王回到場中，狂暴詠唱前',653.3,659.5),
+ timedParty('究極超豪華野蠻大亂擊：狂暴詠唱',659.5,665.6,{enrage:true,enrageCarry:3.9,cue:'狂暴'}),
+ timedParty('王上空不可選取，狂暴即將結算',665.6,669.5,{enrage:true,cue:'狂暴',enrageEnd:true})
  ]);
 }
 function stitch(id,title,sections){
@@ -307,10 +307,10 @@ export function getPhases(seed){
  const p3Wall=wallLines(r,true);
  return [
  stitch('p1','P1 · 爆裂開場',[
-  make('weapons-1','石製武器①','先看武器，再看近遠讀條。第一輪由 MT 單吃。',makeWeapon(r,'MT',[0,1])),
+  make('weapons-1','石製武器①','先看武器，再看近遠詠唱。第一輪由 MT 單吃。',makeWeapon(r,'MT',[0,1])),
   make('seeds-1','種彈播撒①','分清四個冰花和四個追蹤黃圈。黃圈落點取決於你實際站的位置。',[...p1Spore.steps,...seedRun(r,false,pattern,p1Spore.initial,p1Spore.landing)]),
   make('plants-1','花芽與石化','兩坦把四花芽拉往西側打斷，閃開交叉突風、擊殺後躲在屍體後面。',p1Adds(p1Spore.landing,r).map((s,i)=>i===0?{...s,initial:{...s.targets,MT:[-4,-4],ST:[4,4]}}:s)),
-  make('meteors','三顆隕石','練習離開當前落點，不模擬距離衰減傷害值。',meteors(r,p1WeaponTwo[0])),
+  make('meteors','三顆隕石','練習離開當前落點，不模擬距離衰降低造成的傷害值。',meteors(r,p1WeaponTwo[0])),
   make('weapons-2','石製武器②','由 ST 引導第二輪。',p1WeaponTwo.map((s,i)=>i===0?{...s,sec:7.9}:s)),
   make('thorn-1','分攤與荊棘','集合後再按王面向分開。',thorns(r)),
   make('transition-1','P1 到 P2','站夠靠北，擊飛後才會落到平台上。',transition('p1'))

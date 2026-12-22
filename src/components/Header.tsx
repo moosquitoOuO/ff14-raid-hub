@@ -12,6 +12,7 @@ type HeaderProps = {
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
   const match = useMatch("/raid/:raidId/*");
+  const savageSeriesMatch = useMatch("/category/savage/:seriesId");
   const currentRaid = match?.params.raidId ? getRaid(match.params.raidId) : undefined;
 
   return (
@@ -25,7 +26,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       <div className="header-actions">
         <nav className="header-nav" aria-label="副本導覽">
           {raidCategories.map(({ id, name }) => (
-            <NavLink key={id} className={`nav-link${currentRaid?.category === id ? " nav-current-category" : ""}`}
+            <NavLink key={id} className={`nav-link${(currentRaid?.category === id || (id === "savage" && savageSeriesMatch)) ? " nav-current-category" : ""}`}
               to={`/category/${id}`} end>{name}</NavLink>
           ))}
           {currentRaid && (

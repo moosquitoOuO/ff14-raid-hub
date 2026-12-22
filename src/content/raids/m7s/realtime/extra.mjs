@@ -80,7 +80,7 @@ export function transition(from){
  if(from==='p2')return start([stage('強震衝：全員掉到 P3，不需跑特定點',6,pMap([0,0]),{clear:true,boss:[0,0]})]);
  const boss=[0,0], targets=pMap([0,-19]);
  // Floor destinations follow BossMod world bounds; push length is a practice approximation.
- return start([stage('新式超豪華野蠻大亂擊：靠北準備擊飛',8,targets,{
+ return start([stage('新生超豪華野蠻大亂擊：靠北準備擊飛',8,targets,{
     clear:true,boss,knockback:{boss,distance:57,landing:{x:12.5,minY:-120,maxY:-70}},
     props:[{x:0,y:-18,r:2.8,label:'轉場',positive:true,kind:'spotlight'}]
  })]);

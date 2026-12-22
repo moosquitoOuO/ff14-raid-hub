@@ -380,7 +380,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   border: 1px dashed rgba(255, 255, 255, 0.75);
 }
 
-/* ===== v6-gameplay: 暫停、倍速、示範跑位精簡控制列 ===== */
+/* ===== v6-gameplay: 暫停、倍速、示範走位精簡控制列 ===== */
 .control-dock { gap: 6px; flex-wrap: nowrap; }
 .control-dock .btn { padding: 5px 11px; font-size: 0.80rem; white-space: nowrap; }
 .speed-seg button { padding: 4px 8px; font-size: 0.78rem; }
@@ -484,7 +484,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           <li><kbd>Space</kbd> <strong>/ 確認站位</strong>：立即結算本階段</li>
           <li><kbd>P</kbd>：暫停／繼續（凍結移動與倒數）</li>
           <li><kbd>R</kbd>：重試本階段（結果視窗為通關時＝從頭挑戰）</li>
-          <li><strong>倍速 / 示範跑位</strong>：練習模式可切換 0.5x／1x／1.5x 與自動示範跑位</li>
+          <li><strong>倍速 / 示範走位</strong>：練習模式可切換 0.5x／1x／1.5x 與自動示範走位</li>
           <li><strong>特殊動作鍵</strong>：特定機制（如打破護盾、開減傷）時啟用</li>
         </ul>
       </details>
@@ -572,7 +572,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           <button type="button" data-speed="1" aria-pressed="true">1x</button>
           <button type="button" data-speed="1.5" aria-pressed="false">1.5x</button>
         </div>
-        <button id="demoBtn" class="btn btn-secondary" type="button" aria-pressed="false" title="由系統自動示範本階段正確跑位與操作">示範跑位</button>
+        <button id="demoBtn" class="btn btn-secondary" type="button" aria-pressed="false" title="由系統自動示範本階段正確走位與操作">示範走位</button>
         <button id="retryStageBtn" class="btn btn-ghost" type="button">重試 (R)</button>
       </div>
     </section>
@@ -688,21 +688,21 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     },
     {
       id: 1,
-      title: "飛輪躲避、制導與光子炮",
+      title: "飛輪躲避、制導與光子砲",
       duration: 15,
       bjCast: "待機",
-      ccCast: "制導 / 光子炮",
-      prompt: "場外出現一組呈 180° 面對面的飛輪（共 4 種軸向：南北／東西／東北↔西南／西北↔東南），兩輪沿穿過場中的同一條直線對衝，同時巡航驅逐者讀條「制導」與「光子炮」。請先至安全區場邊躲避飛輪並引導制導（點擊場邊或直接原路退回場中八方），確保結算時已躲開飛輪與場邊即死制導區！",
-      hint: "先認飛輪：兩顆飛輪一定 180° 面對面，直線穿過場中；飛輪兩側各有一個 90° 安全扇區（共 2 個，各站 4 人）。正好在飛輪線上的 2 人沿場邊走 45° 圓弧進相鄰安全扇區，隊友互讓一點位置；制導鎖定後原路返回場中八方小圓圈，避免踩中飛輪或留在場邊即死區。",
+      ccCast: "制導 / 光子砲",
+      prompt: "場外出現一組呈 180° 面對面的飛輪（共 4 種軸向：南北／東西／東北↔西南／西北↔東南），兩輪沿穿過場中的同一條直線對衝，同時巡航驅逐者讀條「制導」與「光子砲」。請先至安全區場邊躲避飛輪並引導制導（點擊場邊或直接原路退回場中八方），確保結算時已躲開飛輪與場邊即死制導區！",
+      hint: "先認飛輪：兩顆飛輪一定 180° 面對面，直線穿過場中；飛輪兩側各有一個 90° 安全扇區（共 2 個，各站 4 人）。正好在飛輪線上的 2 人沿場邊走 45° 圓弧進相鄰安全扇區，隊友互讓一站位置；制導鎖定後原路返回場中八方小圓圈，避免踩中飛輪或留在場邊即死區。",
     },
     {
       id: 2,
-      title: "第一次傳毒 + 回旋碎踢",
+      title: "第一次傳毒 + 迴旋碎踢",
       duration: 15,
       bjCast: "待機",
-      ccCast: "回旋碎踢",
-      prompt: "光子炮剛結束，巡航驅逐者已在 C 點面向場外讀條「回旋碎踢」（正面大扇形擊退）。請完成第一次傳毒並避開正面擊退。",
-      hint: "一傳固定：D1 逆時針找 MT(北)、D3 逆時針找 H1(西)、D4 逆時針找 H2(東)；ST 於回旋碎踢讀條時穿到飛機身後找 D2 傳毒，傳完退回飛機側面。",
+      ccCast: "迴旋碎踢",
+      prompt: "光子砲剛結束，巡航驅逐者已在 C 點面向場外讀條「迴旋碎踢」（正面大扇形擊退）。請完成第一次傳毒並避開正面擊退。",
+      hint: "一傳固定：D1 逆時針找 MT(北)、D3 逆時針找 H1(西)、D4 逆時針找 H2(東)；ST 於迴旋碎踢讀條時穿到飛機身後找 D2 傳毒，傳完退回飛機側面。",
     },
     {
       id: 3,
@@ -711,16 +711,16 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       bjCast: "待機（AD 之間）",
       ccCast: "待機（C 點）",
       prompt: "系統連接的「壓縮水（3-4人）」與「壓縮雷（精準2人）」即將判定！請依自己與隊友的 Buff 前往對應分攤位置（雷點名者須先站穩場中靠右分攤中心）。",
-      hint: "水奶去 D 點(正西)，D1/D3/D4 中無雷點名者去 D 點分攤水；雷點名者（雷 D）須站穩場中靠右分攤中心，由閒奶貼近精準 2 人分攤雷；D2 除非帶雷否則不參與分攤。",
+      hint: "水補去 D 點(正西)，D1/D3/D4 中無雷點名者去 D 點分攤水；雷點名者（雷 D）須站穩場中靠右分攤中心，由閒奶貼近精準 2 人分攤雷；D2 除非帶雷否則不參與分攤。",
     },
     {
       id: 4,
-      title: "導彈齊發（黃圈・地雷・生命計算法・冰圈）",
+      title: "飛彈齊發（黃圈・地雷・生命計算術・冰圈）",
       duration: 18,
-      bjCast: "導彈齊發",
+      bjCast: "飛彈齊發",
       ccCast: "待機",
-      prompt: "正義號讀條「導彈齊發」：D3/D4 腳下出現黃圈 AoE 並留下即死區與 2 顆地雷；隨機 2 名 DPS 出現三人「生命計算法」圈；隨機 1 名坦克被點名「冰導彈」。請在判定前完成各自站位！",
-      hint: "D1/H1/H2/D2 在中軸線由北到南原地不動；D3/D4 躲開東南黃圈後補位生命計算法（D3 優先上組 H1、D4 優先下組 H2，同組重疊時換邊）；被點冰圈的 T 將冰圈放在 D 點水龍卷旁（不踩水龍卷、遠離場中、擴大能凍住水龍卷）。",
+      prompt: "正義號讀條「飛彈齊發」：D3/D4 腳下出現黃圈 AoE 並留下即死區與 2 顆地雷；隨機 2 名 DPS 出現三人「生命計算術」圈；隨機 1 名坦克被點名「寒冰飛彈」。請在判定前完成各自站位！",
+      hint: "D1/H1/H2/D2 在中軸線由北到南原地不動；D3/D4 躲開東南黃圈後補位生命計算術（D3 優先上組 H1、D4 優先下組 H2，同組重疊時換邊）；被點冰圈的 T 將冰圈放在 D 點水龍捲旁（不踩水龍捲、遠離場中、擴大能凍住水龍捲）。",
     },
     {
       id: 5,
@@ -728,8 +728,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       duration: 16,
       bjCast: "待機",
       ccCast: "待機",
-      prompt: "生命計算法結束後即可開始傳毒（不必等冰圈完全擴大）；此時 D 點水龍卷會凍成冰塊，東南有 2 顆未爆地雷與 2 塊橙色即死區。請完成第二次傳毒（ST 須開減傷踩掉兩顆地雷）。",
-      hint: "生命計算法結束後即可開始傳毒，不必等冰圈完全擴大。ST 開減傷與疾跑踩掉兩顆地雷後找 D2 傳毒；MT 回 A 點附近，D1 找 MT 傳毒；D3/D4 找剛才同一個生命計算法圈內的奶媽（H1 或 H2）傳毒。",
+      prompt: "生命計算術結束後即可開始傳毒（不必等冰圈完全擴大）；此時 D 點水龍捲會凍成冰塊，東南有 2 顆未爆地雷與 2 塊橙色即死區。請完成第二次傳毒（ST 須開減傷踩掉兩顆地雷）。",
+      hint: "生命計算術結束後即可開始傳毒，不必等冰圈完全擴大。ST 開減傷與疾跑踩掉兩顆地雷後找 D2 傳毒；MT 回 A 點附近，D1 找 MT 傳毒；D3/D4 找剛才同一個生命計算術圈內的補師（H1 或 H2）傳毒。",
     },
     {
       id: 6,
@@ -738,16 +738,16 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       bjCast: "終審開庭",
       ccCast: "待機",
       prompt: "第二次水雷分攤即將判定，同時正義號讀條「終審開庭」！請依自身水/雷與易傷狀態就位。",
-      hint: "雙奶此時必為一雷分攤一水弱，留在場中原地不動分攤雷；D1/D3/D4 三人前往 B 點（東側 3/4 點之間）分攤水；D2 待在飛機附近躲避分攤。",
+      hint: "雙補此時必為一雷分攤一水弱，留在場中原地不動分攤雷；D1/D3/D4 三人前往 B 點（東側 3/4 點之間）分攤水；D2 待在飛機附近躲避分攤。",
     },
     {
       id: 7,
-      title: "大火炎放射 + 等離子護盾",
+      title: "大火炎放射 + 電漿護盾",
       duration: 16,
       bjCast: "大火炎放射",
-      ccCast: "等離子護盾",
-      prompt: "終審開庭已賦予全員四色疫苗。正義號讀條「大火炎放射」（對最近玩家扇形噴火並消除範圍內水龍卷/冰塊），同時飛機正面展開「等離子護盾」！",
-      hint: "MT 進入正義號目標圈東側將火引導至 B 點水龍卷（勿燒到冰塊與隊友）；D1 站在 A 點下方、正義號目標圈外不可搶火；D2/D4（及 ST/D3）轉火打破等離子護盾。",
+      ccCast: "電漿護盾",
+      prompt: "終審開庭已賦予全員四色疫苗。正義號讀條「大火炎放射」（對最近玩家扇形噴火並消除範圍內水龍捲/冰塊），同時飛機正面展開「電漿護盾」！",
+      hint: "MT 進入正義號目標圈東側將火引導至 B 點水龍捲（勿燒到冰塊與隊友）；D1 站在 A 點下方、正義號目標圈外不可搶火；D2/D4（及 ST/D3）轉火打破電漿護盾。",
     },
     {
       id: 8,
@@ -755,7 +755,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       duration: 16,
       bjCast: "待機",
       ccCast: "龍捲風（準備）",
-      prompt: "等離子護盾已破除，準備進行第三次傳毒，讓不帶毒的 4 人取得與自己疫苗同色的毒。請依目前選擇的三傳打法移動或原地等待！",
+      prompt: "電漿護盾已破除，準備進行第三次傳毒，讓不帶毒的 4 人取得與自己疫苗同色的毒。請依目前選擇的三傳打法移動或原地等待！",
       hint: "「D找TH」：坦補原地等。DPS 無毒看自己的疫苗找同色毒；DPS 帶毒看自己的毒找同色疫苗。「疫苗找毒」：帶毒者原地等，無毒者找同色毒。",
     },
     {
@@ -765,7 +765,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       bjCast: "待機",
       ccCast: "待機",
       prompt: "最後一次水雷分攤即將判定！同時巡航驅逐者須被拉至冰塊正下方。請依自身水弱/雷弱/水雷點名就位。",
-      hint: "ST 貼邊把飛機拉到 D 點冰塊正下方；雷奶與水弱 DPS（D1/D3/D4 中水弱者）在冰塊靠右 2 人分攤雷；雷弱奶與另外兩名 D1/D3/D4 在場地右邊（B 點附近）3 人分攤水。",
+      hint: "ST 貼邊把飛機拉到 D 點冰塊正下方；雷補與水弱 DPS（D1/D3/D4 中水弱者）在冰塊靠右 2 人分攤雷；雷弱奶與另外兩名 D1/D3/D4 在場地右邊（B 點附近）3 人分攤水。",
     },
     {
       id: 10,
@@ -778,12 +778,12 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     },
     {
       id: 11,
-      title: "收尾：雙重火箭飛拳 + 超級跳",
+      title: "收尾：雙重火箭拳擊 + 超級跳躍",
       duration: 15,
-      bjCast: "雙重火箭飛拳 / 超級跳",
-      prompt: "終審通過！毒與疫苗已解除。正義號即將對雙 T 釋放分攤死刑「雙重火箭飛拳」（雙 T 須開啟減傷並集合分攤），隨後對最遠玩家發動「超級跳」（落地擊退＋眩暈周圍玩家）。",
+      bjCast: "雙重火箭拳擊 / 超級跳躍",
+      prompt: "終審通過！毒與疫苗已解除。正義號即將對雙 T 釋放分攤死刑「雙重火箭拳擊」（雙 T 須開啟減傷並集合分攤），隨後對最遠玩家發動「超級跳躍」（落地擊退＋眩暈周圍玩家）。",
       ccCast: "待機",
-      hint: "雙 T 到 D 點偏下集合分攤死刑；D3 前往場地對面（東南 B/3 附近）當最遠者單獨引導超級跳；其餘 5 人在正義號身後西北場邊集合。",
+      hint: "雙 T 到 D 點偏下集合分攤死刑；D3 前往場地對面（東南 B/3 附近）當最遠者單獨引導超級跳躍；其餘 5 人在正義號身後西北場邊集合。",
     },
     {
       id: 12,
@@ -791,8 +791,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       duration: 12,
       bjCast: "末世宣言",
       ccCast: "龍捲風 ×2",
-      prompt: "正義號已超級跳落地於東南，正回頭朝向大團方向讀條「末世宣言」大扇形掃射！請完成最後躲避並同步擊殺雙 Boss。",
-      hint: "超級跳落地後 D3 往旁邊/外側走一步躲開回頭扇形掃射；其餘 7 名玩家貼緊西北場邊集合即可安全通關 P2！",
+      prompt: "正義號已超級跳躍落地於東南，正回頭朝向大團方向讀條「末世宣言」大扇形掃射！請完成最後躲避並同步擊殺雙 Boss。",
+      hint: "超級跳躍落地後 D3 往旁邊/外側走一步躲開回頭扇形掃射；其餘 7 名玩家貼緊西北場邊集合即可安全通關 P2！",
     },
   ];
 
@@ -1964,7 +1964,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     // Universal hazard checks
     for (const wt of state.waterTornadoes) {
       if (dist(p, wt) < 0.14) {
-        errors.push("踩入水龍卷範圍，受到大量傷害並被擊退致死！");
+        errors.push("踩入水龍捲範圍，受到大量傷害並被擊退致死！");
       }
     }
     for (const oz of state.orangeZones) {
@@ -2025,7 +2025,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       let dAng = Math.abs(angToP - cc.facing);
       if (dAng > Math.PI) dAng = 2 * Math.PI - dAng;
       if (dist(p, cc) < 0.45 && dAng < Math.PI / 3) {
-        errors.push("位於巡航驅逐者「回旋碎踢」正面扇形範圍內，遭擊退致死！");
+        errors.push("位於巡航驅逐者「迴旋碎踢」正面扇形範圍內，遭擊退致死！");
       }
       // Fixed Pass 1 pairs
       const pairMap = { D1: "MT", MT: "D1", D3: "H1", H1: "D3", D4: "H2", H2: "D4", D2: "ST", ST: "D2" };
@@ -2044,7 +2044,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
       // Water must be placed near D (West)
       if (dist(waterCenter, { x: -0.74, y: 0 }) > 0.28) {
-        errors.push(`第一次水分攤未放置於 D 點（正西）附近（水龍卷位置錯誤將導致後續冰圈無法凍結）！`);
+        errors.push(`第一次水分攤未放置於 D 點（正西）附近（水龍捲位置錯誤將導致後續冰圈無法凍結）！`);
       }
       if (inWater.length < 3 || inWater.length > 4) {
         errors.push(`水分攤人數錯誤：範圍內共 ${inWater.length} 人（需要 3～4 人）。`);
@@ -2067,23 +2067,23 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       const r1 = ROLES.filter(x => dist(state.players[x], c1) <= 0.24);
       const r2 = ROLES.filter(x => dist(state.players[x], c2) <= 0.24);
       if (r1.length !== 3) {
-        errors.push(`生命計算法（${e1} 圈）人數錯誤：範圍內為 ${r1.length} 人（必須正好 3 人）。`);
+        errors.push(`生命計算術（${e1} 圈）人數錯誤：範圍內為 ${r1.length} 人（必須正好 3 人）。`);
       }
       if (r2.length !== 3) {
-        errors.push(`生命計算法（${e2} 圈）人數錯誤：範圍內為 ${r2.length} 人（必須正好 3 人）。`);
+        errors.push(`生命計算術（${e2} 圈）人數錯誤：範圍內為 ${r2.length} 人（必須正好 3 人）。`);
       }
       const overlap = r1.filter(x => r2.includes(x));
       if (overlap.length > 0) {
-        errors.push(`兩個生命計算法圈重疊共用玩家（${overlap.join("、")}），判定失敗！`);
+        errors.push(`兩個生命計算術圈重疊共用玩家（${overlap.join("、")}），判定失敗！`);
       }
       // Ice placement check if player is iceTank
       if (r === state.iceTank) {
         const wt = state.waterTornadoes[0] || { x: -0.74, y: 0 };
         const dWt = dist(p, wt);
         if (dWt < 0.16) {
-          errors.push("冰圈放置離 D 點水龍卷太近，被水龍卷擊退致死！");
+          errors.push("冰圈放置離 D 點水龍捲太近，被水龍捲擊退致死！");
         } else if (dWt > 0.50) {
-          errors.push("冰圈離 D 點水龍卷太遠，擴大後無法凍住水龍卷（後續螺旋槳強風必定團滅）！");
+          errors.push("冰圈離 D 點水龍捲太遠，擴大後無法凍住水龍捲（後續螺旋槳強風必定團滅）！");
         } else if (Math.hypot(p.x, p.y) < 0.42) {
           errors.push("冰圈放得離場中太近，會干擾隊友站位！");
         }
@@ -2125,7 +2125,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
         errors.push(`第二次水分攤人數錯誤：範圍內共 ${inWater.length} 人（應由 D1/D3/D4 共 3 人分攤）。`);
       }
       if (inLight.length !== 2) {
-        errors.push(`第二次雷分攤人數錯誤：範圍內共 ${inLight.length} 人（應由雙奶 2 人於場中分攤）。`);
+        errors.push(`第二次雷分攤人數錯誤：範圍內共 ${inLight.length} 人（應由雙補 2 人於場中分攤）。`);
       }
       if (inWater.some(x => state.players[x].waterVuln)) {
         errors.push("帶水弱易傷的玩家參與了水分攤，直接死亡！");
@@ -2156,13 +2156,13 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
           let diff = Math.abs(fireDir - dirToWt);
           if (diff > Math.PI) diff = 2 * Math.PI - diff;
           if (diff > Math.PI / 3.5) {
-            errors.push("大火炎放射扇形未對準 B 點水龍卷，水龍卷未被消除！");
+            errors.push("大火炎放射扇形未對準 B 點水龍捲，水龍捲未被消除！");
           }
         }
       }
       // Shield check for D2/D4 (primary shield hitters)
       if ((r === "D2" || r === "D4") && !state.shieldBroken) {
-        errors.push("未於 3 GCD 內轉火打破巡航驅逐者的「等離子護盾」，飛機狂暴團滅！");
+        errors.push("未於 3 GCD 內轉火打破巡航驅逐者的「電漿護盾」，飛機狂暴團滅！");
       }
     } else if (s === 8) {
       // Pass 3: validate BOTH correct target AND exact poison color === receiver vaccine
@@ -2205,9 +2205,9 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       const inLight = ROLES.filter(x => dist(state.players[x], lightCenter) <= 0.32);
 
       if (inLight.length !== 2) {
-        errors.push(`第三次雷分攤人數錯誤：範圍內共 ${inLight.length} 人（應由雷奶＋水弱 DPS 共 2 人於冰塊靠右分攤）。`);
+        errors.push(`第三次雷分攤人數錯誤：範圍內共 ${inLight.length} 人（應由雷補＋水弱 DPS 共 2 人於冰塊靠右分攤）。`);
       } else if (!hasSepThirdLightningPartner(inLight)) {
-        errors.push("本模擬器的三雷配對是雷奶＋水弱 DPS；ST 分雷是另約的變體。");
+        errors.push("本模擬器的三雷配對是雷補＋水弱 DPS；ST 分雷是另約的變體。");
       }
       if (inWater.length < 3 || inWater.length > 4) {
         errors.push(`第三次水分攤人數錯誤：範圍內共 ${inWater.length} 人（應由雷弱奶＋另外兩名 D1/D3/D4 共 3 人於場地右邊分攤）。`);
@@ -2254,19 +2254,19 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       }
       if (r === "D3") {
         if (farthest !== "D3" || p.x < 0.35) {
-          errors.push("D3 未前往場地對面（東南 B/3 附近）成為最遠玩家，未能單獨引導「超級跳」！");
+          errors.push("D3 未前往場地對面（東南 B/3 附近）成為最遠玩家，未能單獨引導「超級跳躍」！");
         }
       } else if (r === "MT" || r === "ST") {
         const otherT = r === "MT" ? "ST" : "MT";
         if (!state.tankMitigated) {
-          errors.push(`${r} 未開啟減傷分攤「雙重火箭飛拳」死刑，直接被秒殺！`);
+          errors.push(`${r} 未開啟減傷分攤「雙重火箭拳擊」死刑，直接被秒殺！`);
         }
         if (dist(p, state.players[otherT]) > 0.22) {
-          errors.push("雙 T 未在 D 點偏下集合分攤「雙重火箭飛拳」死刑！");
+          errors.push("雙 T 未在 D 點偏下集合分攤「雙重火箭拳擊」死刑！");
         }
       } else {
         if (farthest === r) {
-          errors.push("你距離正義號比 D3 更遠，搶走了 D3 的「超級跳」引導！");
+          errors.push("你距離正義號比 D3 更遠，搶走了 D3 的「超級跳躍」引導！");
         }
       }
     } else if (s === 12) {
@@ -2278,7 +2278,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       if (diff > Math.PI) diff = 2 * Math.PI - diff;
       if (r === "D3") {
         if (dist(p, bj) < 0.24 || diff < Math.PI / 5) {
-          errors.push("超級跳落地後 D3 未往旁邊／外側走開，遭「末世宣言」扇形掃射命中！");
+          errors.push("超級跳躍落地後 D3 未往旁邊／外側走開，遭「末世宣言」扇形掃射命中！");
         }
       } else {
         if (Math.hypot(p.x, p.y) < 0.65 || p.x > -0.25) {
@@ -2407,7 +2407,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       `遊玩職能：${state.playerRole}`,
       `模式：${state.mode === "challenge" ? "正式挑戰（無提示）" : "分階段練習"}`,
       `三傳打法：${state.pass3Mode === "vaccine_to_poison" ? "疫苗找毒" : "D找TH"}`,
-      "全程零失誤完成三次傳毒、三次水雷分攤、導彈齊發、冰圈凍水龍卷、噴火破盾、終審排隊與收尾！",
+      "全程零失誤完成三次傳毒、三次水雷分攤、飛彈齊發、冰圈凍水龍捲、噴火破盾、終審排隊與收尾！",
     ]);
     renderAll();
   }
@@ -2466,7 +2466,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     if (el.demoBtn) {
       el.demoBtn.style.display = state.mode === "practice" ? "inline-flex" : "none";
       el.demoBtn.setAttribute("aria-pressed", String(state.demoMode));
-      el.demoBtn.textContent = state.demoMode ? "停止示範" : "示範跑位";
+      el.demoBtn.textContent = state.demoMode ? "停止示範" : "示範走位";
     }
   }
 
@@ -2511,8 +2511,8 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       me.lightning ? "壓縮雷" : null,
       me.waterVuln ? "水弱" : null,
       me.lightVuln ? "雷弱" : null,
-      me.hasEnum ? "三人生命計算法" : null,
-      me.hasIce ? "冰導彈" : null,
+      me.hasEnum ? "三人生命計算術" : null,
+      me.hasIce ? "寒冰飛彈" : null,
     ].filter(Boolean);
     items.push(`<div><strong>其他點名</strong>：${wl.length ? wl.join("、") : "無"}</div>`);
     el.selfStatus.innerHTML = items.join("");
@@ -2688,7 +2688,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       const g = svgEl("g", { transform: `translate(${wt.x * 100}, ${wt.y * 100})` });
       g.appendChild(svgEl("circle", { r: 14, fill: "url(#tornadoGrad)", stroke: "#38bdf8", "stroke-width": 1.5 }));
       const t = svgEl("text", { x: 0, y: 2.5, "text-anchor": "middle", fill: "#fff", "font-size": 6, "font-weight": "800" });
-      t.textContent = "水龍卷";
+      t.textContent = "水龍捲";
       g.appendChild(t);
       el.layerHazards.appendChild(g);
     }
@@ -2859,7 +2859,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
 
   // Real-time simulation tick
   let lastTs = performance.now();
-  // v7-final: 示範跑位安全繞行。
+  // v7-final: 示範走位安全繞行。
   // 以「禁入圓」(非目標隊友的接觸半徑 + 安全邊際) 建立可視圖，Dijkstra 求最短安全路徑，回傳下一個路點。
   // 禁入半徑 0.22 > 接觸半徑 0.16 + 1.5x 倍速單幀最大步長 (~0.051)，不會在單幀內穿進異色隊友的接觸範圍。
   const DEMO_AVOID_R = 0.22;
@@ -2937,7 +2937,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     } else if (s === 7 && ["D2", "D4", "D3", "ST"].includes(r) && !state.shieldBroken && state.stageElapsed >= 1.1) {
       state.shieldHp = 0;
       state.shieldBroken = true;
-      addLog("[示範] 轉火打破等離子護盾！", "ok");
+      addLog("[示範] 轉火打破電漿護盾！", "ok");
       updateStageUI();
     } else if (s === 8 && !state.pass3Stationary.includes(r) && !state.passedThisStage.has(r)) {
       const partner = state.pass3Partners[r];
@@ -3250,7 +3250,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     if (state.stageIdx !== 7 || state.shieldBroken) return;
     state.shieldBroken = true;
     state.shieldHp = 0;
-    addLog(`${state.playerRole} 轉火打破了「等離子護盾」！`, "ok");
+    addLog(`${state.playerRole} 轉火打破了「電漿護盾」！`, "ok");
     updateStageUI();
     renderArena();
   });
@@ -3266,7 +3266,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
   el.actionTankMitBtn.addEventListener("click", () => {
     if (state.stageIdx !== 11 || (state.playerRole !== "MT" && state.playerRole !== "ST")) return;
     state.tankMitigated = true;
-    addLog(`${state.playerRole} 已開啟減傷分攤「雙重火箭飛拳」死刑！`, "ok");
+    addLog(`${state.playerRole} 已開啟減傷分攤「雙重火箭拳擊」死刑！`, "ok");
     updateStageUI();
     renderPartyAndSelf();
   });
@@ -3297,7 +3297,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
       state.demoMode = !state.demoMode;
       state.demoReadyAt = 0;
       if (state.demoMode && state.paused) state.paused = false;
-      addLog(state.demoMode ? "已開啟「示範跑位」：系統自動演練本階段正確跑位與操作" : "已停止「示範跑位」，恢復手動操作", "info");
+      addLog(state.demoMode ? "已開啟「示範走位」：系統自動演練本階段正確走位與操作" : "已停止「示範走位」，恢復手動操作", "info");
       updateStageUI();
     });
   }
@@ -3351,7 +3351,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     updateStageUI();
   });
 
-  // v8-release：手動重來（從頭挑戰／重新開始／重試）時，退出「示範跑位」並交還玩家手動控制
+  // v8-release：手動重來（從頭挑戰／重新開始／重試）時，退出「示範走位」並交還玩家手動控制
   function exitDemoForManual(resetSpeed, verb) {
     const wasDemo = state.demoMode;
     state.demoMode = false;
@@ -3360,7 +3360,7 @@ html[data-theme="light"] .btn-primary { color: var(--on-accent); }
     if (resetSpeed) state.speed = 1;
     state.keys = {};
     if (wasDemo || speedChanged) {
-      addLog(verb + "：已" + (wasDemo ? "停止「示範跑位」並" : "") + "交還手動操作" + (speedChanged ? "（倍速恢復 1x）" : ""), "info");
+      addLog(verb + "：已" + (wasDemo ? "停止「示範走位」並" : "") + "交還手動操作" + (speedChanged ? "（倍速恢復 1x）" : ""), "info");
     }
   }
 

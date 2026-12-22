@@ -15,10 +15,10 @@ export function tickOrbContacts(mem, positions, orbs, owners, elapsed, expected)
  for(const [o,role] of entrants){
    const owner=owners.find(x=>x.k===role&&x.type===o.type&&!mem.contacts[x.id]);
    if(!owner){
-     mem.orbFaults.push({who:role,msg:'無相應詛咒時觸碰以太：團滅',wipe:true});continue;
+     mem.orbFaults.push({who:role,msg:'無相應詛咒時觸碰乙太：團滅',wipe:true});continue;
    }
    if(elapsed-(mem.lastOrbAt??-Infinity)<4-1e-6){
-     mem.orbFaults.push({who:role,msg:'上一次以太爆炸後四秒易傷未消：團滅',wipe:true});continue;
+     mem.orbFaults.push({who:role,msg:'上一次乙太爆炸後四秒易傷未消：團滅',wipe:true});continue;
    }
    mem.contacts[owner.id]=true;mem.lastOrbAt=elapsed;
    mem.orbAt??={};mem.orbAt[owner.id]=elapsed;
@@ -36,7 +36,7 @@ export function tickWolves(mem,positions,tracking,t,dt,activeOrbs=[]){
    const orb=activeOrbs.find(b=>b.type===i);
    if(orb&&dist(mem.wolfPos[i],orb.p)<orb.r+1&&!mem.wolfCatch?.[i]){
      mem.wolfCatch??={};mem.wolfCatch[i]=true;mem.orbFaults??=[];
-     mem.orbFaults.push({who:o.tank,msg:'狼首追上同屬性以太：團滅',wipe:true});
+     mem.orbFaults.push({who:o.tank,msg:'狼首追上同屬性乙太：團滅',wipe:true});
    }
  }
 }
@@ -78,14 +78,14 @@ export function addsSections(random){
  };
  const props=(t,mem={})=>{
    const wolves=[0,1].map(i=>{const [x,y]=mem.wolfPos?.[i]||wolf(i,t);return {x,y,label:el(i)+'狼',r:1.1,color:rgba(i)};});
-   return [...wolves,...orbs(t,mem).map(({type,p:[x,y],appearance,r})=>({x,y,label:el(type)+'以太',r:appearance,contactRadius:r,color:rgba(type)}))];
+   return [...wolves,...orbs(t,mem).map(({type,p:[x,y],appearance,r})=>({x,y,label:el(type)+'乙太',r:appearance,contactRadius:r,color:rgba(type)}))];
  };
  const assign=Object.fromEntries(roles.map(k=>[k,before(k)]));
  const pfor=(k,t)=>k.endsWith('T')?tank(assign[k],t):safe(assign[k],t,players.filter(m=>assign[m]===assign[k]).indexOf(k));
  const radial={kind:'circle',x:0,y:0,r:8,show:true,message:'踩進中央即死區'};
  const seek=(p,g)=>({kind:'near',x:p[0],y:p[1],r:11,roles:g,message:'去與自身連線相反屬性的狼首'});
  let start=0;
- const steps=[{name:'光狼招來・確認線後換邊',sec:7,arenaRadius:12,centralAt:5.6,bench:'狼首',props:props(0).slice(0,2),hazards:[radial],initial:Object.fromEntries(roles.map((k,i)=>[k,polar(i*pi/4,10)])),targets:Object.fromEntries(roles.map(k=>[k,pfor(k,0)])),checks:group.map((g,i)=>seek(wolf(1-i,0),g)),tethers:roles.map(k=>[k,wolf(1-before(k),0)]),status:baseStatus}];
+ const steps=[{name:'光狼召喚・確認線後換邊',sec:7,arenaRadius:12,centralAt:5.6,bench:'狼首',props:props(0).slice(0,2),hazards:[radial],initial:Object.fromEntries(roles.map((k,i)=>[k,polar(i*pi/4,10)])),targets:Object.fromEntries(roles.map(k=>[k,pfor(k,0)])),checks:group.map((g,i)=>seek(wolf(1-i,0),g)),tethers:roles.map(k=>[k,wolf(1-before(k),0)]),status:baseStatus}];
  function make(name,sec,round,extra){
    const t0=start;start+=sec;
    const fixed={...assign};
@@ -103,14 +103,14 @@ export function addsSections(random){
    for(let i=0;i<2;i++){
       const {k,type}=timing[2*round+i], old=assign[k], next=1-old;
       const id=el(type)+round,windId='風'+round;
-      steps.push(make(el(type)+'以太・第 '+(round+1)+' 輪',i?7:4.5,round,t0=>({
+      steps.push(make(el(type)+'乙太・第 '+(round+1)+' 輪',i?7:4.5,round,t0=>({
         marks:[k],
         contacts:{ id, role:k, orb:t=>orb(type,t+t0), wrong:t=>orb(1-type,t+t0), radius:2 },
         follow:{role:k, target:(t,mem,elapsed)=>mem.contacts?.[id]?safe(next,t+t0,1):type&&(!mem.orbAt?.[windId]||elapsed<mem.orbAt[windId]+4)?safe(old,t+t0,1):orb(type,t+t0,mem)},
-        checks:[{kind:'contact',id,role:k,message:'未在這輪接觸對應屬性的以太'}],
+        checks:[{kind:'contact',id,role:k,message:'未在這輪接觸對應屬性的乙太'}],
       })));
       assign[k]=next;delete baseStatus[k];
    }
  }
- return [['光狼招來／光狼陣／以太',...steps]];
+ return [['光狼召喚／光狼陣／乙太',...steps]];
 }

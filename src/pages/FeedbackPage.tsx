@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getPhase, getRaid } from "../data/raids";
-import { extractToc, playerFacingMarkdown } from "../lib/markdown";
+import { canonicalGuideAnchor, extractToc, playerFacingMarkdown } from "../lib/markdown";
 
 const endpoint = "https://ff14-raid-hub-feedback-cyrus.tenaciousode8.chatgpt.site/api/feedback";
 const categories = [
   { id: "guide", title: "攻略有誤", detail: "請寫出哪個機制或站位有誤、正確做法；如有公開影片，可附連結和時間點。" },
-  { id: "sim", title: "模擬器判定有誤", detail: "請寫出角色、出現的組合、實際發生的判定和你的預期。" },
+  { id: "sim", title: "模擬器判定有誤", detail: "請寫出練習職能（MT、H1、D1 等）、出現的組合、實際發生的判定和你的預期。" },
   { id: "website", title: "網站或操作問題", detail: "請寫下操作步驟、看到的問題，以及裝置或瀏覽器。" },
 ] as const;
 type Kind = typeof categories[number]["id"];
@@ -23,7 +23,7 @@ export function FeedbackPage() {
     ? { raid: raid.id, phase: phase.id, view, label: `${raid.name} · ${phase.code} ${phase.name}` }
     : null;
   // The section only controls navigation; it is not part of the report payload.
-  const sectionId = params.get("section");
+  const sectionId = canonicalGuideAnchor(params.get("section") ?? "");
   const section = sectionId && context?.view === "guide" && phase?.guide
     ? extractToc(playerFacingMarkdown(phase.guide.markdown)).find(({ id }) => id === sectionId)
     : undefined;

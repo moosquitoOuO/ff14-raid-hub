@@ -2,7 +2,7 @@
 <title id="h">千年風化 IQ6000 改：正點塔</title><desc id="d">圓形場地中央為擊退來源。坦補站正點塔，四個 DPS 各走到其連線狼首對側。</desc>
 <rect width="660" height="480" rx="20" fill="#111a29"/>
 <g font-family="system-ui,sans-serif" fill="#ebf5ff">
-<text id="heading" x="26" y="44" font-size="26" font-weight="bold">千年風化 · 第二次暴風後</text>
+<text id="heading" x="26" y="44" font-size="26" font-weight="bold">千年風化 · 第二次大勁風後</text>
 <circle cx="220" cy="265" r="172" fill="#1a293c" stroke="#7691ae" stroke-width="2"/>
 <path d="M220 105V425M60 265H380" stroke="#475f7b" stroke-dasharray="5 7"/>
 <g stroke="#b6a4ff" stroke-width="2" stroke-dasharray="7 6" opacity=".75">

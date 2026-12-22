@@ -60,7 +60,7 @@ export function desert(r){
   ['流沙雙補分散',big],
   ['炸彈投入流沙',[
    {name:'雙手塗鴉：八人分散，翅膀組面向流沙',sec:9,arena:'sand',targets:park,area:[sand],marks:wing,status:obj(k=>wing.includes(k)?'翅膀爆彈怪：站外朝流沙':'普通爆彈怪：直接放入流沙'),apply({pos,facing,effect,mem}){
-     for(const k of roles)effect(k,6,1,'軟糊怪分散重疊',[k]);
+     for(const k of roles)effect(k,6,1,'布丁分散重疊',[k]);
      mem.bombsStart=roles.map(k=>[k,[...pos[k]]]);
      mem.bombs=roles.map(k=>[k,wing.includes(k)?add(pos[k],mul(wing.includes(k)&&k===mem.hero?facing[k]:rotate([0,-1],turn),16)):[...pos[k]]]);
    }},

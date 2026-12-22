@@ -156,7 +156,7 @@ export default {
     if(a==="interact"&&t>=49.1&&t<58&&w.state.reversible[role]){
      w.state.fallen[role]=false;w.state.downed=false;w.player.locked=false;
      w.heal(100);w.buff("rezProtect",2.2);w.note("接受復活，短暫保護。先離泥。");
-    }else if(a==="interact")w.note("仍未到這套跑法的起身時點。等石牢連爆後。");
+    }else if(a==="interact")w.note("仍未到這套跑法的起身時機。等石牢連爆後。");
     return;
    }
    if(w.state.encased)return;
@@ -222,9 +222,9 @@ export default {
     if(second&&sacrifice){
      w.state.downed=true;w.state.fallen[role]=true;w.player.locked=true;w.player.hp=1;
      corpses[role]=loc(w.player);w.note("已依分工倒地，等待桶爆後起身。");
-    }else w.fail(second?"你是存活組，不能倒在第二輪重量。":"踩進大地之重。");
+    }else w.fail(second?"你是存活組，不能倒在第二輪重量。":"踩進大地重壓。");
    }
-   for(let i=0;i<4;i++)hit(t,end,()=>origins[i]?circle(origins[i],cover):null,second?"第二輪大地之重":"大地之重",{
+   for(let i=0;i<4;i++)hit(t,end,()=>origins[i]?circle(origins[i],cover):null,second?"第二輪大地重壓":"大地重壓",{
     damage:0,active:living,onHit:touched
    });
    if(second&&sacrifice)endCheck(end,"犧牲組要在第二輪重量倒地，不能閃開。",w=>!living(w));
@@ -452,8 +452,8 @@ export default {
      targets(w,r=>perimeter(r,i+1));
      if(i===0)w.cue("第一輪重量已鎖：現在分開。MT 逆時針，大隊順時針，不從中間抄近路。");
     });
-    hit(start,end,()=>circle(mt??perimeter("MT",i),23),"大地之重・主坦誘導");
-    for(let j=0;j<3;j++)hit(start,end,()=>raid[j]?circle(raid[j],23):null,"大地之重・大隊誘導");
+    hit(start,end,()=>circle(mt??perimeter("MT",i),23),"大地重壓・主坦誘導");
+    for(let j=0;j<3;j++)hit(start,end,()=>raid[j]?circle(raid[j],23):null,"大地重壓・大隊誘導");
    }
    splitWeight(96,98,0);
    splitWeight(98.1,100.1,1);

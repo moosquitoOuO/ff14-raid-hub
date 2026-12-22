@@ -133,6 +133,6 @@ export function circuitSections(random){
   steps.push({...common,name:'光牙・第 '+(i+1)+' 輪半島刀',sec:i?3.7:7.3,initial:i?undefined:start,cue:dir>0?'順時針':'逆時針',hazards:fang,showHazards:true,visualAt:()=>boss,custom(pos,mem){mem.resolvedShapes=fang;return bad(roles.filter(k=>fang[on(pos[k])]&&hit(fang[on(pos[k])],pos[k])),'未避開身後亮起的光牙');}});
   steps.push({...common,name:'回天動地・第 '+(i+1)+' 輪王攻擊',sec:i?.7:.6,hazards:boss,showHazards:true,custom(pos,mem){mem.resolvedShapes=boss;return bad(roles.filter(k=>boss.some(h=>isin(h,pos[k]))),'未避開回天動地');}});
  }
- return ['光牙招來／回天動地',...steps];
+ return ['光牙召喚／回天動地',...steps];
 }
 export function p5Sections(random){return [tempestSections(random),circuitSections(random)];}

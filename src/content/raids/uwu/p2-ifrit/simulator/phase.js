@@ -5,7 +5,7 @@ const BAIT=["D3","D4"];
 const chapters=[
  {id:"all",label:"火神完整流程",description:"入場 → 四柱覺醒 → 雙熱風 → 四連衝 → 土神落地，時間不中斷。"},
  {id:"entry",label:"入場與第一次三連死刑",description:"找缺口、避開衝鋒、各坦分工。"},
- {id:"nails",label:"火柱：地火養柱與逆 Z",description:"兩名遠程引火，每柱養兩次，分開拆。"},
+ {id:"nails",label:"火柱：地火養柱與逆 Z",description:"兩名遠隔引火，每柱養兩次，分開拆。"},
  {id:"awake",label:"覺醒後雙熱風與六人分攤",description:"斜角牽王、連續地火、正點十字與熱風交接。"},
  {id:"dash",label:"覺醒四連衝",description:"四柱衝鋒軸加上藍火十字，移動途中也會判定。"},
  {id:"tail",label:"第二次死刑與土神落地",description:"末輪地火、分攤、距離衰減與 D4 拾光。"},
@@ -26,7 +26,7 @@ const NAIL_ERUPTION={radius:23,preview:1.95};
 
 export default {
  title:"火神・伊弗利特｜新 Minto 逆 Z",
- description:"跑位、地火、拆柱與衝鋒都在場上按時間結算。可使用數字鍵作戰：1 攻擊最近的火柱，2 防護，3 職能技能；D4 走到覺醒光上自動拾取。單人版以隊友機器人示範分工；場地尺度／秒數為練習用。",
+ description:"走位、地火、拆柱與衝鋒都在場上按時間結算。可使用數字鍵作戰：1 攻擊最近的火柱，2 防護，3 職能技能；D4 走到覺醒光上自動拾取。單人版以隊友機器人示範分工；場地尺度／秒數為練習用。",
  chapters,
  build({role,chapter,seed,api}){
   const raw=seed>>>0;
@@ -122,7 +122,7 @@ export default {
    api.at(s,w=>{
     setBoss(w,[0,0]);spread(w,behind,[tankRole]);aim(tankRole,far);
     windowName=tankRole==="ST"?"tank1":"tank2";actualAggro=tankRole==="ST"&&role==="ST"&&selected!=="tail"?"":tankRole;
-    w.cue((tankRole==="ST"?"第一次":"第二次")+"三連烈焰焚燒：由 "+tankRole+" 把正面朝離團一側，減傷後接三發。");
+    w.cue((tankRole==="ST"?"第一次":"第二次")+"三連焚燬：由 "+tankRole+" 把正面朝離團一側，減傷後接三發。");
    });
    const cone=()=>({kind:"cone",x:0,y:0,angle:northAngle,spread:1.28,r:58});
    for(let j=0;j<3;j++){
@@ -131,15 +131,15 @@ export default {
      if(actualAggro!==tankRole)return "沒有先用職能技能建立仇恨。";
      const [x,y]=player(w), radius=Math.hypot(x,y), face=Math.atan2(y,x);
      if(radius<13||radius>59||Math.cos(face-northAngle)<Math.cos(.6))return "死刑坦需要在王正面隔離接招。";
-     return hitGuard(w)||"三連烈焰焚燒前沒有開防護。";
+     return hitGuard(w)||"三連焚燬前沒有開防護。";
     });
-    api.danger({start:end-.86,end,shape:cone,label:"烈焰焚燒：避開正面扇形",active:()=>role!==tankRole});
+    api.danger({start:end-.86,end,shape:cone,label:"焚燬：避開正面扇形",active:()=>role!==tankRole});
    }
    api.at(s+6.2,w=>{
     if(tankRole==="ST"){
      actualAggro=role==="MT"?"":"MT";windowName="taunt";
      w.cue("第三下已判定：由 MT 接回仇恨，ST 留二仇。");
-    }else{windowName="";w.cue("三連死刑結束，留意遠程地火。");}
+    }else{windowName="";w.cue("三連死刑結束，留意遠隔地火。");}
     healBot(w);
    });
    if(tankRole==="ST"&&role==="MT")api.check(s+9,"MT 沒有接回仇恨",()=>actualAggro==="MT");
@@ -158,7 +158,7 @@ export default {
      const p=pos(w,r);
      if(r===role){
       if(ROLES.some(q=>q!==r&&dist(pos(w,q),p)<20))return w.fail("你身上的熱風波及了隊友。");
-     } else if(closeTo(p,20,w))return w.fail(r+" 的熱風擊退命中；不要站在熱風奶身旁。");
+     } else if(closeTo(p,20,w))return w.fail(r+" 的熱風擊退命中；不要站在熱風補身旁。");
     }
    });
   }
@@ -242,7 +242,7 @@ export default {
     const fallback=tracks.map(track=>heading(track[i].angle,track[i].radius));
     snapshotErupt(o+nailCasts[i],{round:i,targets:BAIT,spots:fallback,nailRound:true,...NAIL_ERUPTION});
    }
-   api.at(o+6.4,w=>w.note("炎獄之鎖：ST 連 "+chained+"。近距離較安全，不要因此搶到遠程地火。"));
+   api.at(o+6.4,w=>w.note("炎獄之鎖：ST 連 "+chained+"。近距離較安全，不要因此搶到遠隔地火。"));
    for(const s of [8.9,13.5]) api.at(o+s,w=>{
     if(role==="ST"||chained===role){
      const other=role==="ST"?chained:"ST";

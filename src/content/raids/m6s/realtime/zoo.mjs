@@ -82,7 +82,7 @@ function attack(z,k,a,pos,explicit){
 }
 export function fishSnapshot(z,a,pos){
  const linked=a.tether;if(!linked)return;
- const h=zone('狂水：8m 噴水／易傷',pos[linked],8);flash(z,h);
+ const h=zone('大水花：8m 噴水／易傷',pos[linked],8);flash(z,h);
  for(const k of roles)if(hits(pos[k],h)){
    z.vuln[k]=z.age+8;
    if(k!==linked)fail(z,k,tank.includes(k)?'坦克被羽魟 8m 噴水命中，帶怪期間易傷致命':'羽魟 8m 噴水波及隊友');
@@ -107,7 +107,7 @@ export function catJump(z,a,pos,num){
  if(a.jumps%7===0)a.hitAt=z.age+2.5;
 }
 export function catHit(z,a,pos){
- const h=zone('歸我了喵：6m',a.p,6);flash(z,h);
+ const h=zone('收下了喵：6m',a.p,6);flash(z,h);
  const caught=roles.filter(k=>hits(pos[k],h));
  if(!caught.length){if(++a.misses>=3)a.enrage=z.age+3;}
  else for(const k of caught){
@@ -128,7 +128,7 @@ function horseTick(z,a,pos,dt){
  if(a.stunUntil>z.age)return;
  a.p=toward(a.p,a.root,dt*3.1);
  if(dist(a.p,a.root)<1.35&&!a.caught){
-   a.caught=true;fail(z,a.owner,'馬追上被止步補師');
+   a.caught=true;fail(z,a.owner,'馬追上被束縛補師');
  }
 }
 const together=(z,pos)=>{
@@ -140,7 +140,7 @@ function runWave(z,t,dt,pos,spawns,L,seed){
  if(z.wave===3&&t>=26.9&&!z.ore3){
    z.ore3=true;
    for(const a of z.actors.filter(a=>a.alive&&a.kind==='squirrel'))for(const k of roles)
-     fail(z,k,'給你原石時仍有松鼠活著：謝謝原石追加團傷');
+     fail(z,k,'送你原石時仍有松鼠活著：謝謝原石追加團傷');
  }
 
  for(let i=0;i<spawns.length;i++)if(t>=spawns[i][0]&&!z.spawned.has(i)){
@@ -243,8 +243,8 @@ export function zoo(r){
      const goal=targetAt(w,k,pos,mem,mark,t),z=mem.zoo;if(!z)return goal;
      const hazards=[
        ...z.waters.filter(h=>h.owner!==k||z.age>h.born+.53),
-       ...z.actors.filter(a=>a.alive&&a.kind==='cat'&&a.hitAt).map(a=>zone('歸我了喵',a.p,6.65)),
-       ...z.actors.filter(a=>a.alive&&a.kind==='fish'&&a.tether&&a.tether!==k&&a.drop===null&&a.burst-z.age<1.65).map(a=>zone('狂水',pos[a.tether],8.65)),
+       ...z.actors.filter(a=>a.alive&&a.kind==='cat'&&a.hitAt).map(a=>zone('收下了喵',a.p,6.65)),
+       ...z.actors.filter(a=>a.alive&&a.kind==='fish'&&a.tether&&a.tether!==k&&a.drop===null&&a.burst-z.age<1.65).map(a=>zone('大水花',pos[a.tether],8.65)),
        ...z.actors.filter(a=>a.kind==='fish'&&a.tether&&a.tether!==k&&a.drop!==null).map(a=>zone('即將落下的水圈',pos[a.tether],9.75))
      ];
      return safeMove(pos[k],goal,hazards);
@@ -255,13 +255,13 @@ export function zoo(r){
     runWave(mem.zoo,t,dt,pos,timeline,mem.hero,seed);
    },
    creatures:(t,pos,mem)=>mem.zoo?.actors.filter(a=>a.alive).map(a=>[...a.p,(a.id===mem.zoo.target?'◆':'')+labels[a.kind]+' '+Math.ceil(a.hp/a.max*100)+'%'])||[],
-   persistent:mem=>mem.zoo?[...mem.zoo.waters,...mem.zoo.flashes,...mem.zoo.actors.filter(a=>a.alive&&a.kind==='cat'&&a.hitAt).map(a=>zone('歸我了喵',a.p,6))]:[],
+   persistent:mem=>mem.zoo?[...mem.zoo.waters,...mem.zoo.flashes,...mem.zoo.actors.filter(a=>a.alive&&a.kind==='cat'&&a.hitAt).map(a=>zone('收下了喵',a.p,6))]:[],
    liveStatus:mem=>{
     const z=mem.zoo;if(!z)return '';
     const h=z.actors.find(a=>a.alive&&a.owner===mem.hero&&a.kind==='horse');
     const f=z.actors.find(a=>a.alive&&a.tether===mem.hero);
     const target=z.actors.find(a=>a.alive&&a.id===z.target)||z.actors.find(a=>a.alive&&a.kind==='fish'&&a.owner===mem.hero&&!a.tether)||mainTarget(z,mem.hero);
-    return [h?(h.root?'止步：馬正追你':'馬點名：往東南'):null,f?(f.drop?'水圈將在'+Math.max(0,f.drop-z.age).toFixed(1)+'s 落腳下':'羽魟連線：'+Math.max(0,f.burst-z.age).toFixed(1)+'s 狂水'):null,z.vuln[mem.hero]>z.age?'噴水易傷':null,z.catDebuff[mem.hero]>z.age?'被貓打中：HP 上限／攻擊下降':null,target?'攻擊目標：'+labels[target.kind]:null].filter(Boolean).join('　');
+    return [h?(h.root?'束縛：馬正追你':'馬點名：往東南'):null,f?(f.drop?'水圈將在'+Math.max(0,f.drop-z.age).toFixed(1)+'s 落腳下':'羽魟連線：'+Math.max(0,f.burst-z.age).toFixed(1)+'s 大水花'):null,z.vuln[mem.hero]>z.age?'噴水易傷':null,z.catDebuff[mem.hero]>z.age?'被貓打中：HP 上限／攻擊下降':null,target?'攻擊目標：'+labels[target.kind]:null].filter(Boolean).join('　');
    },
    apply({mem,fail}){
     const z=mem.zoo;if(!z)return;

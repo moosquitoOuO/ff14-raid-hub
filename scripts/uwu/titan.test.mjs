@@ -116,7 +116,7 @@ go(standInGap,5.72,[3.9,-38]);till(standInGap,6.26);current(standInGap);
 till(standInGap,9.73);current(standInGap,"failed");
 assert.match(standInGap.snapshot().resolution,/缺口後補落石/);
 const wait=T("ST");till(wait,29.01);current(wait,"failed");assert.match(wait.snapshot().resolution,/起身/);
-const awaken=T("H1","woken");till(awaken,3.41);current(awaken,"failed");assert.match(awaken.snapshot().resolution,/大地之重/);
+const awaken=T("H1","woken");till(awaken,3.41);current(awaken,"failed");assert.match(awaken.snapshot().resolution,/大地重壓/);
 console.log("PASS opening two-row rocks and gaol chain in 64 role × rotated/mirrored paths, plus wrong gap and early movement negatives");
 function aimsDouble(t,start,p){
  till(t,start+.02);
@@ -202,7 +202,7 @@ function full(r,seed){
  till(t,19.55);
  if(!["ST","D1","D2","D3"].includes(r))go(t,22.04,best(t,p(-24,52),2.37));
  else {
-  const w=t.snapshot(), spots=w.activeDangers.filter(d=>d.label==="第二輪大地之重").map(d=>d.shape).sort((a,b)=>Math.hypot(a.x-w.player.x,a.y-w.player.y)-Math.hypot(b.x-w.player.x,b.y-w.player.y));
+  const w=t.snapshot(), spots=w.activeDangers.filter(d=>d.label==="第二輪大地重壓").map(d=>d.shape).sort((a,b)=>Math.hypot(a.x-w.player.x,a.y-w.player.y)-Math.hypot(b.x-w.player.x,b.y-w.player.y));
   assert.equal(spots.length,4);go(t,22.04,[spots[0].x,spots[0].y]);
  }
  current(t);

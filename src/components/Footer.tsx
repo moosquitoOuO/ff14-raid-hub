@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { siteCreditLine } from "../data/siteConfig";
+import { siteConfig, siteCreditLine } from "../data/siteConfig";
 
 export function Footer() {
   return (
@@ -7,6 +7,7 @@ export function Footer() {
       <div className="footer-inner">
         <div className="muted">{siteCreditLine}</div>
         <Link to="/feedback">回報問題</Link>
+        <p className="site-disclaimer">{siteConfig.disclaimer}</p>
       </div>
     </footer>
   );

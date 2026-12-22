@@ -19,14 +19,14 @@ const patternData=[
   earth2:[[[-110,-23],[108,61],38], [[-110,87],[108,2],36]]}
 ];
 const chapters=[
- {id:'all',label:'完整流程',description:'四連極限技 → 神兵開場 → 追擊 → 一運後'},
- {id:'lb',label:'轉場：四連極限技',description:'做自己職位的工作；限時排出法、補、近、坦四段接力。'},
+ {id:'all',label:'完整流程',description:'四連極限爆發 → 神兵開場 → 追擊 → 一運後'},
+ {id:'lb',label:'轉場：四連極限爆發',description:'做自己職位的工作；限時排出法、補、近、坦四段接力。'},
  {id:'opening',label:'神兵開場：掛彈及二仇',description:'雙坦建立仇恨並各自離隊，依判定對象處理雷射與爆彈。'},
- {id:'predation',label:'一運：追擊十字無視',description:'兩種布局、每種四個方位。第一拍全閃，第二拍帶減傷吃十字。'},
+ {id:'predation',label:'一運：追擊十字無視',description:'兩種配置、每種四個方位。第一拍全閃，第二拍帶減傷吃十字。'},
  {id:'post',label:'1.5 運：地火、雙地裂、換坦',description:'兩人誘導、東北切線，原主坦帶彈單吃並復位。'}
 ];
 export default {
- title:'究極神兵前段｜新 Minto',
+ title:'究極武器前段｜新 Minto',
  description:'按開始後全程照時間跑。其他七職由隊友模型補位；相對走位、點名、觸及範圍與順序會實際判定，不重現遊戲伺服器判定框、精確秒數或技能循環。',
  chapters,
  build({role,chapter,seed,api}) {
@@ -137,15 +137,15 @@ export default {
     event(t+22.9,w=>{place(w,bossId,center,'王','#89d5ff',11);w.cue('究極讀條。首棒坦克為 MT：按 E 放坦克 LB3。');});
     open(22.9,'MT','tank',w=>{charge(w,3,false);w.buff('坦克 LB3',8);w.note('坦克 LB3 生效。')});
     exact(t+27.9,'第一次究極：未被坦克 LB3 覆蓋',w=>w.has('坦克 LB3'));
-    event(t+28,w=>{health(w,35,'第一次究極');w.cue('究極已結算；本體即將可選中。')});
+    event(t+28,w=>{health(w,35,'第一次究極');w.cue('究極已結算；本體即將可選取。')});
    }
    if(id==='opening'){
     event(t,w=>{
      killTargets(w);place(w,bossId,center,'王','#89d5ff',11);moveBots([0,18],5);
      w.state.window='open';w.state.aggro='MT';w.state.off='ST';w.state.openAssigned=!isTank;
-     w.cue('本體可攻擊，魔導核爆將至。雙坦以 3 建立各自的仇恨，補師盾與團補。');
+     w.cue('本體可攻擊，魔導火光將至。雙坦以 3 建立各自的仇恨，補師盾與團補。');
     });
-    event(t+4.4,w=>{health(w,42,'魔導核爆');});
+    event(t+4.4,w=>{health(w,42,'魔導火光');});
     event(t+5.2,w=>{w.heal(47);});
     exact(t+5.5,'雙坦尚未建立一、二仇',w=>got(w,'openAssigned'));
     event(t+5.6,w=>{
@@ -189,7 +189,7 @@ export default {
     exact(t+13.0,'羽雨鎖定前已離團，落點會散在下一段路上',w=>groupNear(w,player(w),25)>=4);
     event(t+13.03,w=>{w.state.predRain=player(w);w.sound();moveBots(inner,4);w.cue('鳥叫，現在動！別站在羽雨鎖定的位置。');});
     danger(t+13.03,t+14.18,w=>circle(w.state.predRain??p2,13),'追擊羽雨');
-    event(t+16.4,w=>{moveBots([0,6],5);w.cue('羽雨結束，回場中；遠程準備下一段地火。');});
+    event(t+16.4,w=>{moveBots([0,6],5);w.cue('羽雨結束，回場中；遠隔準備下一段地火。');});
    }
    if(id==='post'){
     const mtTank=role==='MT',offTank=role==='ST';

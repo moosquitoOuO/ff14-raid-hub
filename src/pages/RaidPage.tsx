@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { RaidCrest } from "../components/RaidCrest";
 import { raidCategories } from "../data/raidCategories";
 import { getRaid, livePhases } from "../data/raids";
 
@@ -19,17 +20,18 @@ export function RaidPage() {
   const category = raidCategories.find(({ id }) => id === raid.category);
 
   return (
-    <main className="page">
-      {category && <Link className="back-link" to={`/category/${category.id}`}>返回{category.name}目錄</Link>}
-      <section className="hero-panel">
+    <main className="page raid-overview">
+      {category && <Link className="back-link" to={raid.savageSeries ? `/category/savage/${raid.savageSeries}` : `/category/${category.id}`}>返回{raid.savageSeries ? "系列" : category.name}目錄</Link>}
+      <section className="hero-panel raid-hero" data-raid={raid.id}>
+        <RaidCrest raidId={raid.id} />
         <span className="eyebrow">{raid.shortName}</span>
         <h1>{raid.name}</h1>
         <p className="lede">{raid.englishName}</p>
-        <p className="muted">{raid.summary}</p>
+        <p className="raid-hero-summary">{raid.summary}</p>
       </section>
 
       <div className="section-head">
-        <h2 className="section-title">階段</h2>
+        <div><p className="section-kicker">ENCOUNTER ROADMAP</p><h2 className="section-title">攻略階段</h2></div><span className="muted">{phases.length} 個階段</span>
       </div>
       <div className="roadmap">
         {phases.map((phase) => {
@@ -38,7 +40,7 @@ export function RaidPage() {
             <article key={phase.id} className="roadmap-item">
               <div className="roadmap-code">{phase.code}</div>
               <div>
-                <strong>{phase.name}</strong>
+                <h3>{phase.name}</h3>
                 <div className="muted">{phase.subtitle}</div>
                 <p>{phase.summary}</p>
               </div>

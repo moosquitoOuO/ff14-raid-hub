@@ -27,7 +27,7 @@ import p15GuideMarkdown from "../content/raids/tea/p15-1211/guide/tea-p15-1211-g
 import p2GuideMarkdown from "../content/raids/tea/p2-sep/guide/tea-p2-sep-guide.md?raw";
 import p4GuideMarkdown from "../content/raids/tea/p4-perfect/guide/notes.md?raw";
 import { assetUrl } from "../lib/assetUrl";
-import type { RaidCategory } from "./raidCategories";
+import type { RaidCategory, SavageSeriesId, SavageTier } from "./raidCategories";
 
 export type ContentStatus = "live" | "coming-soon";
 
@@ -64,6 +64,8 @@ export type RaidDefinition = {
   name: string;
   englishName: string;
   category: RaidCategory;
+  savageSeries?: SavageSeriesId;
+  savageTier?: SavageTier;
   status: ContentStatus;
   summary: string;
   phases: PhaseDefinition[];
@@ -77,11 +79,11 @@ export const raids: RaidDefinition[] = [
   {
     id: "tea",
     shortName: "TEA",
-    name: "絕亞歷山大討滅戰",
+    name: "絕 亞歷山大殲滅戰",
     englishName: "The Epic of Alexander",
     category: "ultimate",
     status: "live",
-    summary: "P1 活水、P1.5 骰子、P2 sep改、P3 斷絕與 P4 完美亞歷山大的圖文攻略和跑位練習。",
+    summary: "P1 活水、P1.5 骰子、P2 sep改、P3 斷絕與 P4 完美亞歷山大的圖文攻略和走位練習。",
     phases: [
       {
         id: "p1",
@@ -89,7 +91,7 @@ export const raids: RaidDefinition[] = [
         code: "P1",
         name: "活水（小怪無視）",
         subtitle: "Living Liquid",
-        summary: "看風圈定南北，分工誘導與處理雙拍。含相對方位跑位練習。",
+        summary: "看風圈定南北，分工誘導與處理雙拍。含相對方位走位練習。",
         status: "live",
         guide: {
           title: "P1 活水・小怪無視",
@@ -98,7 +100,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: 2,
         },
         simulator: {
-          title: "P1 活水・小怪無視跑位練習",
+          title: "P1 活水・小怪無視走位練習",
           src: assetUrl("sims/tea/p1-living-liquid/index.html"),
           kind: "iframe-html",
         },
@@ -129,7 +131,7 @@ export const raids: RaidDefinition[] = [
         code: "P2",
         name: "雙體（sep改・D找TH）",
         subtitle: "殘暴正義號＋巡航驅逐者",
-        summary: "13 階段圖文攻略與模擬器，預設台服野團常見的 D找TH。",
+        summary: "13 階段圖文攻略與模擬器，預設繁中服野團常見的 D找TH。",
         status: "live",
         guide: {
           title: "P2 sep改・D找TH 圖文攻略",
@@ -149,7 +151,7 @@ export const raids: RaidDefinition[] = [
         code: "P3",
         name: "本體（斷絕 3、4 固定）",
         subtitle: "Prime / Inception / Wormhole",
-        summary: "ぬけまる式時停、時空潛行與斷絕 3、4 固定的圖解和跑位練習。",
+        summary: "ぬけまる式時停、時空潛行與斷絕 3、4 固定的圖解和走位練習。",
         status: "live",
         guide: {
           title: "P3 時空潛行・斷絕 3、4 固定",
@@ -158,7 +160,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: 2,
         },
         simulator: {
-          title: "P3 ぬけまる式・斷絕 3、4 固定跑位練習",
+          title: "P3 ぬけまる式・斷絕 3、4 固定走位練習",
           src: assetUrl("sims/tea/p3-inception/index.html"),
           kind: "iframe-html",
         },
@@ -188,7 +190,7 @@ export const raids: RaidDefinition[] = [
   {
     id: "uwu",
     shortName: "UWU",
-    name: "絕究極神兵",
+    name: "絕 究極武器破壞作戰",
     englishName: "The Weapon’s Refrain (Ultimate)",
     category: "ultimate",
     status: "live",
@@ -253,18 +255,18 @@ export const raids: RaidDefinition[] = [
         id: "p4a",
         order: 4,
         code: "P4A",
-        name: "究極神兵・開場與追擊",
+        name: "究極武器・開場與追擊",
         subtitle: "Ultima Weapon / Predation",
-        summary: "轉場後的爆雷、追擊與爆擊前跑位。",
+        summary: "轉場後的爆雷、追擊與爆擊前走位。",
         status: "live",
         guide: {
-          title: "究極神兵・開場與追擊圖文攻略",
+          title: "究極武器・開場與追擊圖文攻略",
           markdown: uwuGuide4,
           imageBase: assetUrl("guides/uwu/p4-ultima-early"),
           diagramCount: 3,
         },
         simulator: {
-          title: "究極神兵・開場與追擊｜即時走位模擬器",
+          title: "究極武器・開場與追擊｜即時走位模擬器",
           src: assetUrl("sims/uwu/p4-ultima-early/index.html"),
           kind: "iframe-html",
         },
@@ -273,18 +275,18 @@ export const raids: RaidDefinition[] = [
         id: "p4b",
         order: 5,
         code: "P4B",
-        name: "究極神兵・爆擊至收尾",
+        name: "究極武器・爆擊至收尾",
         subtitle: "Annihilation / Suppression",
         summary: "綠球 3111、亂擊坦 LB、紫球與三蠻神收尾。",
         status: "live",
         guide: {
-          title: "究極神兵・爆擊至收尾圖文攻略",
+          title: "究極武器・爆擊至收尾圖文攻略",
           markdown: uwuGuide5,
           imageBase: assetUrl("guides/uwu/p5-ultima-late"),
           diagramCount: 3,
         },
         simulator: {
-          title: "究極神兵・爆擊至收尾｜即時走位模擬器",
+          title: "究極武器・爆擊至收尾｜即時走位模擬器",
           src: assetUrl("sims/uwu/p5-ultima-late/index.html"),
           kind: "iframe-html",
         },
@@ -297,14 +299,16 @@ export const raids: RaidDefinition[] = [
     name: "阿卡狄亞零式登天鬥技場 次重量級1",
     englishName: "AAC Cruiserweight M1 (Savage)",
     category: "savage",
+    savageSeries: "arcadion",
+    savageTier: "cruiserweight",
     status: "live",
-    summary: "MMW 打法的圖文攻略與即時跑位模擬器。",
+    summary: "MMW 打法的圖文攻略與即時走位模擬器。",
     phases: [
       {
         id: "p1",
         order: 1,
         code: "P1",
-        name: "登天夜狂熱",
+        name: "阿卡狄亞夜狂熱",
         subtitle: "Opening",
         summary: "從開場開始，練習判讀、站位及隊伍分工。",
         status: "live",
@@ -315,7 +319,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m5sGuide1),
         },
         simulator: {
-          title: "M5S P1・MMW 即時跑位模擬器",
+          title: "M5S P1・MMW 即時走位模擬器",
           src: assetUrl("sims/m5s/index.html?phase=p1"),
           kind: "iframe-html",
         },
@@ -326,7 +330,7 @@ export const raids: RaidDefinition[] = [
         code: "P2",
         name: "返場夜狂熱",
         subtitle: "Mid-fight",
-        summary: "分段複習舞池機制，並實際跑位驗證。",
+        summary: "分段複習舞池機制，並實際走位驗證。",
         status: "live",
         guide: {
           title: "M5S P2・MMW 攻略",
@@ -335,7 +339,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m5sGuide2),
         },
         simulator: {
-          title: "M5S P2・MMW 即時跑位模擬器",
+          title: "M5S P2・MMW 即時走位模擬器",
           src: assetUrl("sims/m5s/index.html?phase=p2"),
           kind: "iframe-html",
         },
@@ -355,7 +359,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m5sGuide3),
         },
         simulator: {
-          title: "M5S P3・MMW 即時跑位模擬器",
+          title: "M5S P3・MMW 即時走位模擬器",
           src: assetUrl("sims/m5s/index.html?phase=p3"),
           kind: "iframe-html",
         },
@@ -368,8 +372,10 @@ export const raids: RaidDefinition[] = [
     name: "阿卡狄亞零式登天鬥技場 次重量級2",
     englishName: "AAC Cruiserweight M2 (Savage)",
     category: "savage",
+    savageSeries: "arcadion",
+    savageTier: "cruiserweight",
     status: "live",
-    summary: "MMW 打法的圖文攻略與即時跑位模擬器。",
+    summary: "MMW 打法的圖文攻略與即時走位模擬器。",
     phases: [
       {
         id: "p1",
@@ -386,7 +392,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m6sGuide1),
         },
         simulator: {
-          title: "M6S P1・MMW 即時跑位模擬器",
+          title: "M6S P1・MMW 即時走位模擬器",
           src: assetUrl("sims/m6s/index.html?phase=p1"),
           kind: "iframe-html",
         },
@@ -406,7 +412,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m6sGuide2),
         },
         simulator: {
-          title: "M6S P2・MMW 即時跑位模擬器",
+          title: "M6S P2・MMW 即時走位模擬器",
           src: assetUrl("sims/m6s/index.html?phase=p2"),
           kind: "iframe-html",
         },
@@ -426,7 +432,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m6sGuide3),
         },
         simulator: {
-          title: "M6S P3・MMW 即時跑位模擬器",
+          title: "M6S P3・MMW 即時走位模擬器",
           src: assetUrl("sims/m6s/index.html?phase=p3"),
           kind: "iframe-html",
         },
@@ -446,7 +452,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m6sGuide4),
         },
         simulator: {
-          title: "M6S P4・MMW 即時跑位模擬器",
+          title: "M6S P4・MMW 即時走位模擬器",
           src: assetUrl("sims/m6s/index.html?phase=p4"),
           kind: "iframe-html",
         },
@@ -466,7 +472,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m6sGuide5),
         },
         simulator: {
-          title: "M6S P5・MMW 即時跑位模擬器",
+          title: "M6S P5・MMW 即時走位模擬器",
           src: assetUrl("sims/m6s/index.html?phase=p5"),
           kind: "iframe-html",
         },
@@ -479,8 +485,10 @@ export const raids: RaidDefinition[] = [
     name: "阿卡狄亞零式登天鬥技場 次重量級3",
     englishName: "AAC Cruiserweight M3 (Savage)",
     category: "savage",
+    savageSeries: "arcadion",
+    savageTier: "cruiserweight",
     status: "live",
-    summary: "MMW 打法的圖文攻略與即時跑位模擬器。",
+    summary: "MMW 打法的圖文攻略與即時走位模擬器。",
     phases: [
       {
         id: "p1",
@@ -497,7 +505,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m7sGuide1),
         },
         simulator: {
-          title: "M7S P1・MMW 即時跑位模擬器",
+          title: "M7S P1・MMW 即時走位模擬器",
           src: assetUrl("sims/m7s/index.html?phase=p1"),
           kind: "iframe-html",
         },
@@ -517,7 +525,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m7sGuide2),
         },
         simulator: {
-          title: "M7S P2・MMW 即時跑位模擬器",
+          title: "M7S P2・MMW 即時走位模擬器",
           src: assetUrl("sims/m7s/index.html?phase=p2"),
           kind: "iframe-html",
         },
@@ -537,7 +545,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m7sGuide3),
         },
         simulator: {
-          title: "M7S P3・MMW 即時跑位模擬器",
+          title: "M7S P3・MMW 即時走位模擬器",
           src: assetUrl("sims/m7s/index.html?phase=p3"),
           kind: "iframe-html",
         },
@@ -550,8 +558,10 @@ export const raids: RaidDefinition[] = [
     name: "阿卡狄亞零式登天鬥技場 次重量級4",
     englishName: "AAC Cruiserweight M4 (Savage)",
     category: "savage",
+    savageSeries: "arcadion",
+    savageTier: "cruiserweight",
     status: "live",
-    summary: "MMW 打法的圖文攻略與即時跑位模擬器。",
+    summary: "MMW 打法的圖文攻略與即時走位模擬器。",
     phases: [
       {
         id: "p1",
@@ -568,7 +578,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m8sGuide1),
         },
         simulator: {
-          title: "M8S P1・MMW 即時跑位模擬器",
+          title: "M8S P1・MMW 即時走位模擬器",
           src: assetUrl("sims/m8s/index.html?phase=p1"),
           kind: "iframe-html",
         },
@@ -588,7 +598,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m8sGuide2),
         },
         simulator: {
-          title: "M8S P2・MMW 即時跑位模擬器",
+          title: "M8S P2・MMW 即時走位模擬器",
           src: assetUrl("sims/m8s/index.html?phase=p2"),
           kind: "iframe-html",
         },
@@ -608,7 +618,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m8sGuide3),
         },
         simulator: {
-          title: "M8S P3・MMW 即時跑位模擬器",
+          title: "M8S P3・MMW 即時走位模擬器",
           src: assetUrl("sims/m8s/index.html?phase=p3"),
           kind: "iframe-html",
         },
@@ -628,7 +638,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m8sGuide4),
         },
         simulator: {
-          title: "M8S P4・MMW 即時跑位模擬器",
+          title: "M8S P4・MMW 即時走位模擬器",
           src: assetUrl("sims/m8s/index.html?phase=p4"),
           kind: "iframe-html",
         },
@@ -648,7 +658,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m8sGuide5),
         },
         simulator: {
-          title: "M8S P5・MMW 即時跑位模擬器",
+          title: "M8S P5・MMW 即時走位模擬器",
           src: assetUrl("sims/m8s/index.html?phase=p5"),
           kind: "iframe-html",
         },
@@ -668,7 +678,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m8sGuide6),
         },
         simulator: {
-          title: "M8S P6・MMW 即時跑位模擬器",
+          title: "M8S P6・MMW 即時走位模擬器",
           src: assetUrl("sims/m8s/index.html?phase=p6"),
           kind: "iframe-html",
         },
@@ -688,7 +698,7 @@ export const raids: RaidDefinition[] = [
           diagramCount: illustratedDiagramCount(m8sGuide7),
         },
         simulator: {
-          title: "M8S P7・MMW 即時跑位模擬器",
+          title: "M8S P7・MMW 即時走位模擬器",
           src: assetUrl("sims/m8s/index.html?phase=p7"),
           kind: "iframe-html",
         },
