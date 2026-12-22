@@ -217,19 +217,154 @@ try {
   const themeBack = await page.evaluate(() => document.documentElement.dataset.theme);
   if (themeBack !== "dark") fail(`theme did not return to dark: ${themeBack}`);
 
-  await page.click(".diagram-figure img");
-  await page.waitForSelector(".lightbox", { timeout: 5000 });
-  const lightboxText = await page.$eval(".lightbox", (el) => el.textContent || "");
-  if (!lightboxText.includes("放大檢視") || !lightboxText.includes("圖 01")) {
-    fail(`lightbox caption unexpected: ${lightboxText}`);
+  await page.focus(".diagram-open");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("dialog.lightbox[open]", { timeout: 5000 });
+  const lightboxInfo = await page.$eval(".lightbox", (el) => ({
+    name: el.getAttribute("aria-label"), text: el.querySelector(".lightbox-caption")?.textContent,
+    closeFocused: document.activeElement === el.querySelector(".lightbox-close"),
+  }));
+  if (!lightboxInfo.name?.includes("放大檢視") || !lightboxInfo.text?.includes("圖 01") || !lightboxInfo.closeFocused) {
+    fail("lightbox did not expose caption, dialog name, or Close focus");
   }
   await page.keyboard.press("Escape");
   await page.waitForSelector(".lightbox", { hidden: true, timeout: 5000 });
+  if (!await page.$eval(".diagram-open", (el) => document.activeElement === el)) fail("Escape lost diagram focus");
 
-  await page.click(".diagram-figure img");
-  await page.waitForSelector(".lightbox", { timeout: 5000 });
-  await page.click(".lightbox", { offset: { x: 8, y: 8 } });
+  await page.click(".diagram-open");
+  await page.waitForSelector(".lightbox[open]", { timeout: 5000 });
+  await page.mouse.click(2, 2);
   await page.waitForSelector(".lightbox", { hidden: true, timeout: 5000 });
+
+  const polishPage = await newSmokePage();
+  await polishPage.setViewport({ width: 1363, height: 936 });
+  await polishPage.goto(`${BASE}/#/raid/tea/p4/guide`, { waitUntil: "networkidle0" });
+  await polishPage.click(".diagram-open");
+  await polishPage.waitForFunction(() => !document.querySelector(".lightbox-toolbar button:nth-child(3)")?.disabled);
+  await polishPage.keyboard.press("+");
+  await polishPage.keyboard.press("+");
+  await polishPage.waitForFunction(() => document.querySelector(".lightbox-zoom")?.textContent === "150%");
+  const measurements = await polishPage.$eval(".lightbox", (dialog) => {
+    const pane = dialog.querySelector(".lightbox-viewport");
+    const rect = pane.getBoundingClientRect();
+    const buttons = [...dialog.querySelectorAll("button")].every((button) => {
+      const b = button.getBoundingClientRect();
+      return button.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)) && b.bottom <= rect.top;
+    });
+    return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2,
+      overflows: pane.scrollWidth > pane.clientWidth || pane.scrollHeight > pane.clientHeight, buttons,
+      left: pane.scrollLeft, top: pane.scrollTop };
+  });
+  if (!measurements.buttons || !measurements.overflows) fail("P4 zoom clipped or covered the toolbar");
+  await polishPage.mouse.move(measurements.x, measurements.y);
+  await polishPage.mouse.down();
+  await polishPage.mouse.move(measurements.x - 90, measurements.y - 100, { steps: 4 });
+  await polishPage.mouse.up();
+  const moved = await polishPage.$eval(".lightbox-viewport", (el) => [el.scrollLeft, el.scrollTop]);
+  if (moved[0] === measurements.left && moved[1] === measurements.top) fail("desktop image pan did not scroll");
+  await polishPage.click(".lightbox-close");
+  await polishPage.waitForSelector(".lightbox", { hidden: true });
+
+  await polishPage.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await polishPage.reload({ waitUntil: "networkidle0" });
+  const scrolled = await polishPage.$$eval(".toc a[data-toc-id]", (links) => {
+    const id = links[Math.floor(links.length / 2)]?.getAttribute("data-toc-id");
+    const heading = id && document.getElementById(id);
+    if (!heading) return null;
+    window.scrollTo({ top: scrollY + heading.getBoundingClientRect().top - 170, behavior: "instant" });
+    return id;
+  });
+  if (!scrolled) fail("P4 manual-scroll test could not find a section");
+  await polishPage.waitForFunction((id) => scrollY > 700 &&
+    document.querySelector(".toc a[aria-current=location]")?.getAttribute("data-toc-id") === id, {}, scrolled);
+  const startingScroll = await polishPage.evaluate(() => scrollY);
+  await polishPage.tap(".toc-toggle");
+  await polishPage.waitForSelector(".toc.open", { visible: true });
+  if (await polishPage.evaluate(() => scrollY) !== startingScroll) fail("opening mobile contents moved the page");
+
+  const sectionLink = await polishPage.$eval(".toc-feedback", (el) =>
+    new URLSearchParams(el.getAttribute("href").split("?")[1]).get("section"));
+  if (sectionLink !== scrolled) fail("mobile feedback link did not track the manually scrolled section");
+  await polishPage.tap(".toc-feedback");
+  await polishPage.waitForSelector(".feedback-form");
+  const returnSection = await polishPage.$eval(".feedback-page .back-link", (el) =>
+    new URLSearchParams(el.getAttribute("href").split("?")[1]).get("section"));
+  if (returnSection !== scrolled || await polishPage.evaluate(() => scrollY > 1)) {
+    fail("feedback lost its section or opened below the form");
+  }
+  await polishPage.evaluate(() => {
+    window.previewFeedback = null;
+    window.fetch = async (_url, options) => {
+      const feedback = JSON.parse(options.body);
+      window.previewFeedback = feedback;
+      return Response.json({ ok: true, id: feedback.id }, { status: 201 });
+    };
+  });
+  await polishPage.type("#feedback-title", "測試回報後返回攻略");
+  await polishPage.type("#feedback-body", "這是本機測試，確認送出回報後可以回到同一個小節。");
+  await polishPage.tap('.feedback-form button[type="submit"]');
+  await polishPage.waitForSelector(".feedback-success");
+  const guidePayload = await polishPage.evaluate(() => window.previewFeedback);
+  if (guidePayload?.raid !== "tea" || guidePayload?.phase !== "p4" || guidePayload?.view !== "guide" ||
+      Object.hasOwn(guidePayload, "section")) fail("guide feedback leaked section metadata or had wrong context");
+  await polishPage.tap(".feedback-page .back-link");
+  await polishPage.waitForFunction((id) => {
+    const h = document.getElementById(id), top = h?.getBoundingClientRect().top;
+    return location.hash.startsWith("#/raid/tea/p4/guide?section=") && scrollY > 700 && top > 44 && top < 225;
+  }, {}, scrolled);
+  await new Promise((resolve) => setTimeout(resolve, 1850));
+  const settledSection = await polishPage.$eval(".toc a[aria-current=location]", (el) => el.getAttribute("data-toc-id"));
+  if (settledSection !== scrolled) fail("scroll tracking lost the returned section after settling");
+  await polishPage.tap(".toc-toggle");
+  const nextSection = await polishPage.$$eval(".toc.open a[data-toc-id]", (links) =>
+    links[Math.floor(links.length / 2) + 1]?.getAttribute("data-toc-id"));
+  if (!nextSection) fail("mobile TOC has no alternate section");
+  await polishPage.tap(`.toc.open a[data-toc-id="${nextSection}"]`);
+  await polishPage.waitForFunction((id) => {
+    const top = document.getElementById(id)?.getBoundingClientRect().top;
+    return document.querySelector(".toc-toggle")?.getAttribute("aria-expanded") === "false" && top > 44 && top < 225;
+  }, {}, nextSection);
+  await new Promise((resolve) => setTimeout(resolve, 1850));
+  const selectedSection = await polishPage.$eval(".toc a[aria-current=location]", (el) => el.getAttribute("data-toc-id"));
+  if (selectedSection !== nextSection) fail("mobile contents reverted to the prior heading after settling");
+  const penultimate = await polishPage.$$eval(".toc a[data-toc-id]", (links) => links.at(-2)?.getAttribute("data-toc-id"));
+  if (!penultimate) fail("mobile guide has no penultimate section");
+  await polishPage.goto(`${BASE}/#/raid/tea/p4/guide?${new URLSearchParams({ section: penultimate })}`);
+  await polishPage.waitForFunction((id) =>
+    document.querySelector(".toc a[aria-current=location]")?.getAttribute("data-toc-id") === id, {}, penultimate);
+  await new Promise((resolve) => setTimeout(resolve, 1850));
+  const lastReport = await polishPage.$eval(".toc-feedback", (el) =>
+    new URLSearchParams(el.getAttribute("href").split("?")[1]).get("section"));
+  if (lastReport !== penultimate) fail("an explicit near-bottom link was replaced by the last section");
+  await polishPage.goto(`${BASE}/#/feedback?raid=tea&phase=p4&view=guide&section=https%3A%2F%2Fexample.invalid`);
+  await polishPage.waitForSelector(".feedback-page .back-link");
+  if (await polishPage.$eval(".feedback-page .back-link", (el) => el.getAttribute("href")) !== "#/raid/tea/p4/guide") {
+    fail("invalid section was not stripped from feedback return");
+  }
+  await polishPage.goto(`${BASE}/#/raid/tea/p4/guide`, { waitUntil: "networkidle0" });
+  await polishPage.tap(".diagram-open");
+  await polishPage.waitForSelector(".lightbox[open]");
+  await polishPage.tap(".lightbox-toolbar button:nth-child(3)");
+  await polishPage.tap(".lightbox-toolbar button:nth-child(3)");
+  await polishPage.waitForFunction(() => document.querySelector(".lightbox-zoom")?.textContent === "150%");
+  const touchPane = await polishPage.$eval(".lightbox-viewport", (el) => {
+    const box = el.getBoundingClientRect();
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2,
+      left: el.scrollLeft, top: el.scrollTop, canPan: el.scrollWidth > el.clientWidth };
+  });
+  if (!touchPane.canPan) fail("mobile zoom did not allow horizontal pan");
+  const touch = await polishPage.createCDPSession();
+  await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: touchPane.x, y: touchPane.y }] });
+  for (const px of [12, 35, 67, 96]) {
+    await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: touchPane.x - px, y: touchPane.y }] });
+  }
+  await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await touch.detach();
+  await polishPage.waitForFunction((x) => document.querySelector(".lightbox-viewport")?.scrollLeft > x + 10,
+    { timeout: 5000 }, touchPane.left);
+  await polishPage.tap(".lightbox-close");
+  await polishPage.waitForSelector(".lightbox", { hidden: true });
+  await polishPage.close();
 
   const credits = await page.goto(`${BASE}/#/`, { waitUntil: "networkidle0" }).then(() =>
     page.evaluate(() => document.body.innerText),

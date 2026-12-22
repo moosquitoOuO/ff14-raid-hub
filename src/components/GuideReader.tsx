@@ -9,14 +9,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import ReactMarkdown from "react-markdown";
-import { useLocation, useNavigate } from "react-router-dom";
+import ReactMarkdown, { type Components } from "react-markdown";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkGfm from "remark-gfm";
 import {
   activationLineFor,
   collectHeadingPositions,
   findScrollRoot,
+  GUIDE_SCROLL_SPY_OFFSET,
   isScrolledToBottom,
   keepTocItemVisible,
   pickActiveHeadingId,
@@ -38,6 +39,8 @@ import { Lightbox, type LightboxImage } from "./Lightbox";
 type GuideReaderProps = {
   markdown: string;
   imageBase: string;
+  feedbackHref?: string;
+  onSectionChange?: (id: string) => void;
 };
 
 const CALLOUT_LABELS: Record<string, string> = {
@@ -52,10 +55,10 @@ const CALLOUT_RE = /^\s*\[!(TIP|NOTE|WARNING|IMPORTANT|CAUTION)\]\s*/i;
 
 function readGuideSection(search: string, hash: string): string {
   const fromSearch = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search).get("section");
-  if (fromSearch) return decodeURIComponent(fromSearch);
+  if (fromSearch) return fromSearch;
   const nested = /#(?:\/[^#]*)?#([^?]+)$/.exec(hash);
-  if (nested?.[1] && !nested[1].startsWith("/")) return decodeURIComponent(nested[1]);
-  return "";
+  if (!nested?.[1] || nested[1].startsWith("/")) return "";
+  try { return decodeURIComponent(nested[1]); } catch { return ""; }
 }
 
 function guideSectionHref(pathname: string, search: string, id: string): string {
@@ -92,23 +95,26 @@ function stripCalloutMarker(node: ReactNode, state = { stripped: false }): React
   return node;
 }
 
-export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
+export function GuideReader({ markdown, imageBase, feedbackHref, onSectionChange }: GuideReaderProps) {
   const visibleMarkdown = useMemo(() => playerFacingMarkdown(markdown), [markdown]);
   const toc = useMemo(() => extractToc(visibleMarkdown), [visibleMarkdown]);
-  const [activeId, setActiveId] = useState(toc[0]?.id ?? "");
+  const location = useLocation();
+  const [activeId, setActiveId] = useState(() => {
+    const section = readGuideSection(location.search, window.location.hash);
+    return toc.find((item) => item.id === section)?.id ?? toc[0]?.id ?? "";
+  });
   const [tocOpen, setTocOpen] = useState(false);
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
   const articleRef = useRef<HTMLElement>(null);
   const tocRef = useRef<HTMLElement>(null);
+  const tocToggleRef = useRef<HTMLButtonElement>(null);
+  const tocListRef = useRef<HTMLDivElement>(null);
   const spyLockRef = useRef(false);
   const spyUnlockTimerRef = useRef(0);
   const scrollRootRef = useRef<ScrollRoot>(window);
-  const location = useLocation();
   const navigate = useNavigate();
   const tocIds = useMemo(() => toc.map((item) => item.id), [toc]);
   const headingIdPlugin = useMemo(() => remarkGuideHeadingIds(tocIds), [tocIds]);
-  const syncActiveHeadingRef = useRef<() => void>(() => {});
-
   const unlockSpy = () => {
     spyLockRef.current = false;
     window.clearTimeout(spyUnlockTimerRef.current);
@@ -117,25 +123,26 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
   const lockSpyUntilScrollSettles = () => {
     spyLockRef.current = true;
     window.clearTimeout(spyUnlockTimerRef.current);
-    spyUnlockTimerRef.current = window.setTimeout(() => {
-      spyLockRef.current = false;
-      syncActiveHeadingRef.current();
-    }, 1800);
+    // Keep the explicitly selected section through the programmatic scroll;
+    // a later manual scroll can change it, including when the jump was clamped at the end.
+    spyUnlockTimerRef.current = window.setTimeout(unlockSpy, 1800);
   };
 
   const syncActiveHeading = () => {
     const article = articleRef.current;
     if (!article || spyLockRef.current) return;
     const root = scrollRootRef.current;
+    const heading = article.querySelector("h2, h3");
+    const anchorOffset = heading ? Number.parseFloat(getComputedStyle(heading).scrollMarginTop) || 0 : 0;
     const nextId = pickActiveHeadingId(
       collectHeadingPositions(article),
-      activationLineFor(root),
+      // A completed jump leaves the section below the header, at its scroll margin.
+      // The activation line must include that section on both desktop and mobile.
+      activationLineFor(root, Math.max(GUIDE_SCROLL_SPY_OFFSET, anchorOffset + 12)),
       isScrolledToBottom(root),
     );
     if (nextId) setActiveId((current) => (current === nextId ? current : nextId));
   };
-  syncActiveHeadingRef.current = syncActiveHeading;
-
   useLayoutEffect(() => {
     const article = articleRef.current;
     if (!article) return;
@@ -143,10 +150,35 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
   });
 
   useEffect(() => {
-    setActiveId(tocIds[0] ?? "");
     const section = readGuideSection(location.search, window.location.hash);
-    if (!section) window.scrollTo(0, 0);
+    const recognized = tocIds.includes(section);
+    setActiveId(recognized ? section : tocIds[0] ?? "");
+    if (!recognized) window.scrollTo(0, 0);
   }, [visibleMarkdown]);
+
+  useEffect(() => { onSectionChange?.(activeId); }, [activeId, onSectionChange]);
+
+  useEffect(() => {
+    if (!tocOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.key !== "Escape" ||
+        !window.matchMedia("(max-width: 900px)").matches || document.querySelector("dialog.lightbox[open]")) return;
+      setTocOpen(false);
+      tocToggleRef.current?.focus({ preventScroll: true });
+    };
+    const dismissOutside = (event: PointerEvent) => {
+      const target = event.target;
+      if (target instanceof Node && !tocRef.current?.contains(target) && !tocToggleRef.current?.contains(target)) {
+        setTocOpen(false);
+      }
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", dismissOutside);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", dismissOutside);
+    };
+  }, [tocOpen]);
 
   useEffect(() => {
     const article = articleRef.current;
@@ -166,18 +198,16 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
     const onScroll = () => {
       if (spyLockRef.current) {
         window.clearTimeout(spyUnlockTimerRef.current);
-        spyUnlockTimerRef.current = window.setTimeout(() => {
-          spyLockRef.current = false;
-          syncActiveHeadingRef.current();
-        }, 140);
+        spyUnlockTimerRef.current = window.setTimeout(unlockSpy, 140);
         return;
       }
       scheduleSync();
     };
 
-    const unlockAndSync = () => {
-      unlockSpy();
-      scheduleSync();
+    const onScrollKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.target instanceof HTMLElement && event.target.closest("a,button,input,select,textarea,[contenteditable],dialog")) return;
+      if ([" ", "PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"].includes(event.key)) unlockSpy();
     };
 
     syncGuideHeadingIds(article, tocIds);
@@ -186,9 +216,9 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
     const scrollTarget: HTMLElement | Window = root === window ? window : root;
     scrollTarget.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", scheduleSync);
-    window.addEventListener("wheel", unlockAndSync, { passive: true });
-    window.addEventListener("touchmove", unlockAndSync, { passive: true });
-    window.addEventListener("keydown", unlockAndSync);
+    window.addEventListener("wheel", unlockSpy, { passive: true });
+    window.addEventListener("touchmove", unlockSpy, { passive: true });
+    window.addEventListener("keydown", onScrollKey);
 
     const images = [...article.querySelectorAll("img")];
     images.forEach((image) => {
@@ -200,9 +230,10 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
       if (frame) window.cancelAnimationFrame(frame);
       scrollTarget.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", scheduleSync);
-      window.removeEventListener("wheel", unlockAndSync);
-      window.removeEventListener("touchmove", unlockAndSync);
-      window.removeEventListener("keydown", unlockAndSync);
+      window.removeEventListener("wheel", unlockSpy);
+      window.removeEventListener("touchmove", unlockSpy);
+      window.removeEventListener("keydown", onScrollKey);
+      unlockSpy();
       images.forEach((image) => {
         image.removeEventListener("load", scheduleSync);
         image.removeEventListener("error", scheduleSync);
@@ -211,7 +242,7 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
   }, [tocIds, visibleMarkdown]);
 
   useEffect(() => {
-    const tocNav = tocRef.current;
+    const tocNav = tocListRef.current;
     if (!tocNav || !activeId) return;
     const activeItem = tocNav.querySelector<HTMLElement>(`[data-toc-id="${CSS.escape(activeId)}"]`);
     if (activeItem) keepTocItemVisible(tocNav, activeItem);
@@ -230,7 +261,16 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
     if (article) syncGuideHeadingIds(article, tocIds);
     const target = document.getElementById(id);
     lockSpyUntilScrollSettles();
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target && updateUrl) {
+      window.requestAnimationFrame(() => {
+        const heading = articleRef.current?.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
+        if (!heading) return;
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      });
+    }
+    const motion = updateUrl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target?.scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "start" });
     setActiveId(id);
     setTocOpen(false);
     if (updateUrl && id) {
@@ -242,7 +282,7 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
 
   useEffect(() => {
     const section = readGuideSection(location.search, window.location.hash);
-    if (!section) return;
+    if (!tocIds.includes(section)) return;
     let tries = 0;
     let frame = 0;
     const tick = () => {
@@ -257,19 +297,82 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
     return () => window.cancelAnimationFrame(frame);
   }, [location.pathname, location.search, visibleMarkdown]);
 
+  const markdownComponents = useMemo<Components>(() => ({
+    h1: ({ children }) => renderHeading(1, children),
+    h2: ({ id, children }) => renderHeading(2, children, typeof id === "string" ? id : undefined),
+    h3: ({ id, children }) => renderHeading(3, children, typeof id === "string" ? id : undefined),
+    p: ({ node, children }) => node?.children.some((child) => child.type === "element" && child.tagName === "img")
+      ? <div>{children}</div> : <p>{children}</p>,
+    table: ({ children }) => (
+      <div className="table-wrap">
+        <table>{children}</table>
+      </div>
+    ),
+    a: ({ href, children }) => {
+      if (href?.startsWith("#")) {
+        const id = decodeURIComponent(href.slice(1));
+        return (
+          <a
+            href={guideSectionHref(location.pathname, location.search, id)}
+            onClick={(event) => {
+              event.preventDefault();
+              jumpTo(id);
+            }}
+          >
+            {children}
+          </a>
+        );
+      }
+      return <a href={href}>{children}</a>;
+    },
+    img: ({ src, alt }) => {
+      const resolved = resolveAssetUrl(typeof src === "string" ? src : "", imageBase);
+      const caption = alt || "站位圖";
+      return (
+        <figure className="diagram-figure">
+          <button type="button" className="diagram-open" aria-label={`放大：${caption}`}
+            onClick={() => setLightbox({ src: resolved, alt: caption })}>
+            <img src={resolved} alt={caption} loading="eager" />
+          </button>
+          <figcaption>{caption}</figcaption>
+        </figure>
+      );
+    },
+    blockquote: ({ children }) => {
+      const text = flattenText(children).trim();
+      const match = CALLOUT_RE.exec(text);
+      if (!match) return <blockquote>{children}</blockquote>;
+      const kind = match[1].toUpperCase();
+      return (
+        <aside className={`callout callout-${kind.toLowerCase()}`}>
+          <span className="callout-label">{CALLOUT_LABELS[kind] ?? kind}</span>
+          <div>{Children.map(children, (child) => stripCalloutMarker(child))}</div>
+        </aside>
+      );
+    },
+  }), [imageBase, location.pathname, location.search]);
+
   return (
     <div className="guide-layout">
-      <button type="button" className="ghost-btn toc-toggle" onClick={() => setTocOpen((open) => !open)}>
-        {tocOpen ? "收合目錄導覽" : "展開目錄導覽"}
-      </button>
-      <nav ref={tocRef} className={`toc${tocOpen ? " open" : ""}`} aria-label="目錄導覽">
-        <h2>目錄導覽</h2>
+      {toc.length > 0 && (
+        <button ref={tocToggleRef} type="button" className="ghost-btn toc-toggle"
+          aria-controls="guide-toc" aria-expanded={tocOpen} onClick={() => setTocOpen((open) => !open)}>
+          {tocOpen ? "收合目錄" : "目錄"}
+        </button>
+      )}
+      <nav ref={tocRef} id="guide-toc" className={`toc${tocOpen ? " open" : ""}`} aria-label="目錄導覽">
+        <div className="toc-heading">
+          <h2>目錄導覽</h2>
+          {feedbackHref && <Link className="toc-feedback" to={feedbackHref}>回報這節</Link>}
+        </div>
+        <div className="toc-list" ref={tocListRef}>
         {toc.map((item) => (
           <a
             key={item.id}
             data-toc-id={item.id}
             href={guideSectionHref(location.pathname, location.search, item.id)}
             className={`level-${item.level}${activeId === item.id ? " active" : ""}`}
+            aria-current={activeId === item.id ? "location" : undefined}
             onClick={(event) => {
               event.preventDefault();
               jumpTo(item.id);
@@ -278,64 +381,12 @@ export function GuideReader({ markdown, imageBase }: GuideReaderProps) {
             {item.text}
           </a>
         ))}
+        </div>
       </nav>
       <article className="guide-body" ref={articleRef}>
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkCjkFriendly, remarkHtmlIdAnchors, headingIdPlugin]}
-          components={{
-            h1: ({ children }) => renderHeading(1, children),
-            h2: ({ id, children }) => renderHeading(2, children, typeof id === "string" ? id : undefined),
-            h3: ({ id, children }) => renderHeading(3, children, typeof id === "string" ? id : undefined),
-            table: ({ children }) => (
-              <div className="table-wrap">
-                <table>{children}</table>
-              </div>
-            ),
-            a: ({ href, children }) => {
-              if (href?.startsWith("#")) {
-                const id = decodeURIComponent(href.slice(1));
-                return (
-                  <a
-                    href={guideSectionHref(location.pathname, location.search, id)}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      jumpTo(id);
-                    }}
-                  >
-                    {children}
-                  </a>
-                );
-              }
-              return <a href={href}>{children}</a>;
-            },
-            img: ({ src, alt }) => {
-              const resolved = resolveAssetUrl(typeof src === "string" ? src : "", imageBase);
-              const caption = alt || "站位圖";
-              return (
-                <figure className="diagram-figure">
-                  <img
-                    src={resolved}
-                    alt={caption}
-                    loading="eager"
-                    onClick={() => setLightbox({ src: resolved, alt: caption })}
-                  />
-                  <figcaption>{caption}</figcaption>
-                </figure>
-              );
-            },
-            blockquote: ({ children }) => {
-              const text = flattenText(children).trim();
-              const match = CALLOUT_RE.exec(text);
-              if (!match) return <blockquote>{children}</blockquote>;
-              const kind = match[1].toUpperCase();
-              return (
-                <aside className={`callout callout-${kind.toLowerCase()}`}>
-                  <span className="callout-label">{CALLOUT_LABELS[kind] ?? kind}</span>
-                  <div>{Children.map(children, (child) => stripCalloutMarker(child))}</div>
-                </aside>
-              );
-            },
-          }}
+          components={markdownComponents}
         >
           {visibleMarkdown}
         </ReactMarkdown>

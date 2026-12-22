@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { phaseFeedbackPath } from "./FeedbackPage";
 import { GuideReader } from "../components/GuideReader";
@@ -6,10 +6,15 @@ import { PhaseNavigation } from "../components/PhaseNavigation";
 import { SimulatorHost } from "../components/SimulatorHost";
 import { getPhase, getRaid } from "../data/raids";
 import type { ThemeKind } from "../hooks/useTheme";
+import { extractToc, playerFacingMarkdown } from "../lib/markdown";
 
 type PhasePageProps = {
   theme: ThemeKind;
 };
+
+function decodeLegacySection(hash: string): string {
+  try { return decodeURIComponent(hash.slice(1)); } catch { return ""; }
+}
 
 export function PhasePage({ theme }: PhasePageProps) {
   const { raidId = "", phaseId = "", view } = useParams();
@@ -23,6 +28,13 @@ export function PhasePage({ theme }: PhasePageProps) {
 
   const raid = getRaid(raidId);
   const phase = raid ? getPhase(raidId, phaseId) : undefined;
+  const guideKey = `${raidId}/${phaseId}`;
+  const [reading, setReading] = useState<{ guideKey: string; id: string } | null>(null);
+  const reportSectionChange = useCallback((id: string) => {
+    setReading((current) => current?.guideKey === guideKey && current.id === id ? current : { guideKey, id });
+  }, [guideKey]);
+  const guideMarkdown = phase?.guide?.markdown;
+  const guideToc = useMemo(() => guideMarkdown ? extractToc(playerFacingMarkdown(guideMarkdown)) : [], [guideMarkdown]);
 
   if (!raid || !phase) {
     return (
@@ -62,8 +74,14 @@ export function PhasePage({ theme }: PhasePageProps) {
     );
   }
 
+  const explicitSection = new URLSearchParams(location.search).get("section") || decodeLegacySection(location.hash);
+  const currentSection = reading?.guideKey === guideKey ? reading.id : "";
+  const section = guideToc.find(({ id }) => id === currentSection)?.id
+    ?? guideToc.find(({ id }) => id === explicitSection)?.id;
+  const feedbackHref = phaseFeedbackPath(raid.id, phase.id, "guide", section);
+
   return (
-    <main className="page">
+    <main className="page guide-page">
       <section className="phase-hero">
         <div>
           <Link className="back-link" to={`/raid/${raid.id}`}>
@@ -75,7 +93,7 @@ export function PhasePage({ theme }: PhasePageProps) {
           <h1 ref={titleRef} tabIndex={-1}>{phase.name}</h1>
         </div>
         <div className="card-actions">
-          <Link className="ghost-btn" to={phaseFeedbackPath(raid.id, phase.id, "guide")}>回報問題</Link>
+          <Link className="ghost-btn" to={feedbackHref}>回報問題</Link>
           <div className="tab-row">
             <Link className="active" aria-current="page" to={`/raid/${raid.id}/${phase.id}/guide`}>
               攻略
@@ -91,6 +109,8 @@ export function PhasePage({ theme }: PhasePageProps) {
         key={`${raid.id}/${phase.id}`}
         markdown={phase.guide.markdown}
         imageBase={phase.guide.imageBase}
+        feedbackHref={feedbackHref}
+        onSectionChange={reportSectionChange}
       />
       <PhaseNavigation raid={raid} phase={phase} view="guide" position="bottom" />
     </main>

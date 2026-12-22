@@ -1,6 +1,7 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getPhase, getRaid } from "../data/raids";
+import { extractToc, playerFacingMarkdown } from "../lib/markdown";
 
 const endpoint = "https://ff14-raid-hub-feedback-cyrus.tenaciousode8.chatgpt.site/api/feedback";
 const categories = [
@@ -21,13 +22,22 @@ export function FeedbackPage() {
     ((view === "guide" && phase.guide) || (view === "sim" && phase.simulator))
     ? { raid: raid.id, phase: phase.id, view, label: `${raid.name} · ${phase.code} ${phase.name}` }
     : null;
-  const returnTo = context ? `/raid/${context.raid}/${context.phase}/${context.view}` : "/";
+  // The section only controls navigation; it is not part of the report payload.
+  const sectionId = params.get("section");
+  const section = sectionId && context?.view === "guide" && phase?.guide
+    ? extractToc(playerFacingMarkdown(phase.guide.markdown)).find(({ id }) => id === sectionId)
+    : undefined;
+  const returnTo = context
+    ? `/raid/${context.raid}/${context.phase}/${context.view}${section ? `?${new URLSearchParams({ section: section.id })}` : ""}`
+    : "/";
+
+  useLayoutEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); }, [returnTo]);
 
   return (
     <main className="page feedback-page">
       <Link className="back-link" to={returnTo}>{context ? "返回原頁面" : "返回副本總覽"}</Link>
       <h1>回報問題</h1>
-      {context && <p className="feedback-context">目前頁面：{context.label} · {context.view === "sim" ? "模擬器" : "攻略"}</p>}
+      {context && <p className="feedback-context">目前頁面：{context.label} · {context.view === "sim" ? "模擬器" : "攻略"}{section ? ` · ${section.text}` : ""}</p>}
       <p className="feedback-notice">
         無需登入，回報內容不會公開。請勿填寫電郵、帳號資料或未公開連結。
       </p>
@@ -126,6 +136,8 @@ function FeedbackForm({ context }: { context: ReportContext | null }) {
   );
 }
 
-export function phaseFeedbackPath(raidId: string, phaseId: string, view: View) {
-  return `/feedback?${new URLSearchParams({ raid: raidId, phase: phaseId, view })}`;
+export function phaseFeedbackPath(raidId: string, phaseId: string, view: View, section?: string) {
+  const params = new URLSearchParams({ raid: raidId, phase: phaseId, view });
+  if (view === "guide" && section) params.set("section", section);
+  return `/feedback?${params}`;
 }
