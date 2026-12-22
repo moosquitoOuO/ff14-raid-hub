@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f1218"/>
-  <circle cx="32" cy="32" r="22" fill="none" stroke="#d4a853" stroke-width="2.4"/>
-  <circle cx="32" cy="32" r="14" fill="none" stroke="#e6c278" stroke-width="1.4"/>
-  <circle cx="32" cy="32" r="4.5" fill="#d4a853"/>
-  <g stroke="#d4a853" stroke-width="2" stroke-linecap="round">
-    <path d="M32 8v6M32 50v6M8 32h6M50 32h6"/>
-    <path d="M15 15l4.2 4.2M44.8 44.8L49 49M49 15l-4.2 4.2M19.2 44.8L15 49"/>
-  </g>
-</svg>
+<svg viewBox="0 0 128 128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+<style>
+  svg { color: #916825; }
+  @media (prefers-color-scheme: dark) { svg { color: #e4ba6b; } }
+</style>
+<path d="M64 7 103 24 121 64 104 103 64 121 24 103 7 64 24 24Z" stroke-width="3"/>
+<circle cx="64" cy="64" r="43" stroke-width="3.7"/>
+<g stroke-width="4.5"><path d="M64 16v10M98 30l-7 7M112 64h-10M98 98l-7-7M64 112v-10M30 98l7-7M16 64h10M30 30l7 7"/></g>
+<path d="M64 35v29L40 78" stroke-width="6.2"/>
+<circle cx="64" cy="64" r="5" fill="currentColor" stroke="none"/>
+<circle cx="64" cy="64" r="2" fill="#151923" stroke="none"/>
+<path d="M64 8 60 14h8z" fill="currentColor" stroke="none"/></svg>
