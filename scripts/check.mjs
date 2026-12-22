@@ -216,7 +216,7 @@ function collectGuideAnchors(markdown, helpers) {
 }
 
 function collectPortalRoutes(raids) {
-  const routes = new Set(["/"]);
+  const routes = new Set(["/", "/category/ultimate", "/category/savage"]);
   for (const raid of raids) {
     if (raid.status !== "live") continue;
     routes.add(`/raid/${raid.id}`);

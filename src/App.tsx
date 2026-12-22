@@ -17,6 +17,7 @@ export function App() {
       <Header theme={theme} onToggleTheme={toggleTheme} />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/category/:categoryId" element={<HomePage />} />
         <Route path="/feedback" element={<FeedbackPage />} />
         <Route path="/raid/:raidId" element={<RaidPage />} />
         <Route path="/raid/:raidId/:phaseId" element={<PhasePage theme={theme} />} />

@@ -72,6 +72,47 @@ async function smokeSimulator(spec, frame) {
     }, stateOpts);
     return "real-time-clock-start";
   }
+  if (spec.name.startsWith("m5s/")) {
+    const phase = spec.name.split("/")[1];
+    if (new URL(frame.url()).searchParams.get("phase") !== phase) fail(spec.name + ": wrong iframe phase");
+    await frame.waitForFunction((id) => document.querySelector("#phase")?.value === id, stateOpts, phase);
+    await frame.waitForSelector("#start", opts);
+    await frame.click("#start");
+    await frame.waitForFunction((id) =>
+      document.documentElement.dataset.phase === id &&
+      Number(document.documentElement.dataset.elapsed) > 0.1, stateOpts, phase);
+    const initialX = await frame.evaluate(() => Number(document.documentElement.dataset.x));
+    const keyboard = frame.page().keyboard;
+    await keyboard.down("d");
+    try {
+      await frame.waitForFunction((x) =>
+        Number(document.documentElement.dataset.x) > x + 0.3, stateOpts, initialX);
+    } finally {
+      await keyboard.up("d");
+    }
+    await frame.click("#pause");
+    await frame.waitForFunction(() => document.documentElement.dataset.running === "false", stateOpts);
+    const pausedTime = await frame.evaluate(() => document.documentElement.dataset.elapsed);
+    await new Promise((resolve) => setTimeout(resolve, 180));
+    if (pausedTime !== await frame.evaluate(() => document.documentElement.dataset.elapsed)) {
+      fail(spec.name + ": clock advanced while paused");
+    }
+    await frame.click("#restart");
+    await frame.waitForFunction((x) =>
+      document.documentElement.dataset.running === "true" &&
+      Math.abs(Number(document.documentElement.dataset.x) - x) < 0.01 &&
+      Number(document.documentElement.dataset.elapsed) < 1, stateOpts, initialX);
+    if (phase === "p2") {
+      await frame.waitForFunction(() => {
+        const readout = document.querySelector("#status")?.textContent ?? "";
+        const mechanic = document.querySelector("#mechanic")?.textContent ?? "";
+        return !document.querySelector("#hints")?.checked &&
+          /王正在讀條：[48] 拍節奏/.test(readout) &&
+          /已錄入 [AB] 面/.test(readout) && /地火第/.test(mechanic);
+      }, { timeout: 25000 });
+    }
+    return "phase-selected, held key moved player, pause froze clock and retry reset position";
+  }
   const label = { "tea/p1/sim": "開始練習", "tea/p15/sim": "▶ 開始", "tea/p3/sim": "▶ 開始", "tea/p4/sim": "▶ 開始練習" }[spec.name];
   if (label) {
     const control = await frame.waitForFunction((value) => Array.from(document.querySelectorAll("button")).find((b) => b.innerText.trim() === value && b.getClientRects().length > 0), stateOpts, label);
@@ -137,6 +178,7 @@ try {
         { timeout: 20000 },
         spec.images,
       );
+      if (spec.name.startsWith("m5s/") && spec.images < 1) fail(spec.name + ": expected illustrated mechanism");
       const imageState = await page.evaluate(() =>
         [...document.querySelectorAll(".diagram-figure img")].map((img) => ({
           src: img.getAttribute("src"),
@@ -378,9 +420,13 @@ try {
     await navigationPage.waitForSelector(".site-header");
   };
   const assertHeader = async (expectedRaid) => {
+    if (expectedRaid) {
+      await navigationPage.waitForSelector(`.header-nav a[href="#/raid/${expectedRaid}"]`);
+    }
     const links = await navigationPage.$$eval(".header-nav a", (anchors) =>
       anchors.map((anchor) => anchor.getAttribute("href")));
-    const expected = expectedRaid ? ["#/", `#/raid/${expectedRaid}`] : ["#/"];
+    const expected = ["#/category/ultimate", "#/category/savage"];
+    if (expectedRaid) expected.push(`#/raid/${expectedRaid}`);
     if (links.join("|") !== expected.join("|")) fail("wrong header raid links: " + links.join(", "));
   };
   const anchorTarget = (selector) => navigationPage.$eval(selector, (anchor) => anchor.getAttribute("href"));
@@ -393,6 +439,29 @@ try {
   await navigationPage.setViewport({ width: 1440, height: 960 });
   await navTo("/");
   await assertHeader(null);
+  const readCards = () => navigationPage.$$eval(".raid-card", (cards) => cards.map((el) => el.getAttribute("href")));
+  for (const [category, expected] of [["ultimate", ["#/raid/tea", "#/raid/uwu"]], ["savage", ["#/raid/m5s"]]]) {
+    await navigationPage.click(`.header-nav a[href="#/category/${category}"]`);
+    await waitForRoute(`/category/${category}`);
+    await navigationPage.waitForSelector(`.header-nav a[href="#/category/${category}"][aria-current="page"]`);
+    if ((await readCards()).join() !== expected.join()) fail("category mixes raids: " + category);
+  }
+  await navigationPage.click('.raid-card[href="#/raid/m5s"]');
+  await waitForRoute("/raid/m5s");
+  await assertHeader("m5s");
+  await navigationPage.click('.roadmap-item a[href="#/raid/m5s/p1/guide"]');
+  await waitForRoute("/raid/m5s/p1/guide");
+  await assertLink('.phase-navigation--top a[rel="next"]', "#/raid/m5s/p2/guide");
+  await navigationPage.click('.phase-hero a[href*="/feedback?"]');
+  await navigationPage.waitForSelector(".feedback-context");
+  if (!(await navigationPage.$eval(".feedback-context", (el) => el.textContent.includes("P1"))))
+    fail("M5S feedback omitted phase context");
+  const returnHref = await anchorTarget(".feedback-page .back-link");
+  const section = new URLSearchParams(new URL(navigationPage.url()).hash.split("?")[1]).get("section");
+  const guideReturn = "/raid/m5s/p1/guide" + (section ? `?${new URLSearchParams({ section })}` : "");
+  if (returnHref !== "#" + guideReturn) fail("M5S feedback lost its guide context");
+  await navigationPage.click(".feedback-page .back-link");
+  await waitForRoute(guideReturn);
   await navTo("/raid/uwu/p2/guide");
   await assertHeader("uwu");
   await assertLink('.phase-navigation--top a[rel="prev"]', "#/raid/uwu/p1/guide");
@@ -419,6 +488,11 @@ try {
   if (await navigationPage.$('.phase-navigation--top a[rel="prev"]')) fail("first phase must not wrap");
   for (const width of [320, 390]) {
     await navigationPage.setViewport({ width, height: 720, isMobile: true, hasTouch: true });
+    await navTo("/raid/m5s/p2/sim");
+    await assertHeader("m5s");
+    await assertLink('.phase-navigation--simulator a[rel="next"]', "#/raid/m5s/p3/sim");
+    const m5Fits = await navigationPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+    if (!m5Fits) fail("M5S simulator shell overflows at " + width);
     await navTo("/raid/uwu/p2/sim");
     await assertHeader("uwu");
     await assertLink('.phase-navigation--simulator a[rel="prev"]', "#/raid/uwu/p1/guide");

@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { raidCategories } from "../data/raidCategories";
 import { getRaid, livePhases } from "../data/raids";
 
 export function RaidPage() {
@@ -15,9 +16,11 @@ export function RaidPage() {
   }
 
   const phases = livePhases(raid);
+  const category = raidCategories.find(({ id }) => id === raid.category);
 
   return (
     <main className="page">
+      {category && <Link className="back-link" to={`/category/${category.id}`}>返回{category.name}目錄</Link>}
       <section className="hero-panel">
         <span className="eyebrow">{raid.shortName}</span>
         <h1>{raid.name}</h1>

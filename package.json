@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check.mjs",
     "check:browser": "node scripts/verify-portal.mjs",
-    "check:uwu": "node --test scripts/uwu/*.test.mjs"
+    "check:uwu": "node --test scripts/uwu/*.test.mjs",
+    "check:m5s": "node --test scripts/m5s/*.test.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -61,6 +61,27 @@ test("rejects reads, other browser origins, injected context and large or invali
   assert.equal((await send({ ...valid(), kind: "website", raid: "", phase: "", view: "", seed: "" })).status, 201);
 });
 
+test("M5S accepts only released phase routes, for both guides and simulations", async () => {
+  const { db, send } = setup();
+  for (const phase of ["p1", "p2", "p3"]) {
+    for (const view of ["guide", "sim"]) {
+      const payload = { ...valid(), raid: "m5s", phase, view, kind: view, seed: view === "sim" ? "m5-seed" : "" };
+      for (const expected of [201, 200]) {
+        const response = await send(payload);
+        assert.equal(response.status, expected);
+        assert.deepEqual(await response.json(), { ok: true, id: payload.id });
+      }
+      const row = db.prepare("SELECT page,seed FROM feedback WHERE id=?").get(payload.id);
+      assert.equal(row.page, origin + "/ff14-raid-hub/#/raid/m5s/" + phase + "/" + view);
+      assert.equal(row.seed, payload.seed);
+    }
+  }
+  for (const phase of ["p4", "P1", "../p1"]) {
+    assert.equal((await send({ ...valid(), raid: "m5s", phase })).status, 400);
+  }
+  assert.equal(db.prepare("SELECT count(*) AS n FROM feedback").get().n, 6);
+});
+
 test("the atomic cap still allows receipt replays", async () => {
   const { send } = setup();
   const payload = valid();

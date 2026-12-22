@@ -91,4 +91,8 @@ for (const [phase, hasSimulator] of [
   }
 }
 
+// M5S shares one simulator host; its phase query selects the starting section.
+copyDir(join(root, "src/content/raids/m5s/realtime"), join(root, "public/sims/m5s"));
+copyDir(join(root, "src/content/raids/m5s/guide/images"), join(root, "public/guides/m5s/images"));
+
 console.log("Synced simulator hosts and guide diagrams into public/.");

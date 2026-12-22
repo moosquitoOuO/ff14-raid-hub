@@ -1104,3 +1104,12 @@ select {
     padding: 4px 6px;
   }
 }
+
+.raid-category + .raid-category {
+  margin-block-start: 32px;
+}
+
+.nav-link.nav-current-category {
+  color: var(--brass-bright);
+  border-color: var(--line-strong);
+}

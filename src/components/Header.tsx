@@ -1,5 +1,6 @@
 import { Link, NavLink, useMatch } from "react-router-dom";
 import { getRaid } from "../data/raids";
+import { raidCategories } from "../data/raidCategories";
 import { siteConfig, siteFullTitle } from "../data/siteConfig";
 import type { ThemeKind } from "../hooks/useTheme";
 import { assetUrl } from "../lib/assetUrl";
@@ -23,7 +24,10 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       </Link>
       <div className="header-actions">
         <nav className="header-nav" aria-label="副本導覽">
-          <NavLink className="nav-link" to="/" end>副本總覽</NavLink>
+          {raidCategories.map(({ id, name }) => (
+            <NavLink key={id} className={`nav-link${currentRaid?.category === id ? " nav-current-category" : ""}`}
+              to={`/category/${id}`} end>{name}</NavLink>
+          ))}
           {currentRaid && (
             <NavLink className="nav-link raid-nav-current" to={`/raid/${currentRaid.id}`} end aria-label={currentRaid.name}>
               <span className="raid-nav-full">{currentRaid.name}</span>

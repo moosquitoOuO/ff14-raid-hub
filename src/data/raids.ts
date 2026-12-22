@@ -1,3 +1,6 @@
+import m5sGuide1 from "../content/raids/m5s/guide/p1.md?raw";
+import m5sGuide2 from "../content/raids/m5s/guide/p2.md?raw";
+import m5sGuide3 from "../content/raids/m5s/guide/p3.md?raw";
 import uwuGuide1 from "../content/raids/uwu/p1-garuda/guide/uwu-p1-garuda-guide.md?raw";
 import uwuGuide2 from "../content/raids/uwu/p2-ifrit/guide/uwu-p2-ifrit-guide.md?raw";
 import uwuGuide3 from "../content/raids/uwu/p3-titan/guide/uwu-p3-guide.md?raw";
@@ -9,6 +12,7 @@ import p15GuideMarkdown from "../content/raids/tea/p15-1211/guide/tea-p15-1211-g
 import p2GuideMarkdown from "../content/raids/tea/p2-sep/guide/tea-p2-sep-guide.md?raw";
 import p4GuideMarkdown from "../content/raids/tea/p4-perfect/guide/notes.md?raw";
 import { assetUrl } from "../lib/assetUrl";
+import type { RaidCategory } from "./raidCategories";
 
 export type ContentStatus = "live" | "coming-soon";
 
@@ -44,11 +48,15 @@ export type RaidDefinition = {
   shortName: string;
   name: string;
   englishName: string;
-  category: "ultimate" | "savage";
+  category: RaidCategory;
   status: ContentStatus;
   summary: string;
   phases: PhaseDefinition[];
 };
+
+// M5S keeps its standalone illustrated figures in the phase Markdown.
+const m5sDiagramCount = (markdown: string) =>
+  (markdown.match(/^\s{0,3}!\[/gm) ?? []).length;
 
 export const raids: RaidDefinition[] = [
   {
@@ -263,6 +271,77 @@ export const raids: RaidDefinition[] = [
         simulator: {
           title: "究極神兵・爆擊至收尾｜即時走位模擬器",
           src: assetUrl("sims/uwu/p5-ultima-late/index.html"),
+          kind: "iframe-html",
+        },
+      },
+    ],
+  },
+  {
+    id: "m5s",
+    shortName: "M5S",
+    name: "阿卡狄亞零式登天鬥技場 次重量級1",
+    englishName: "AAC Cruiserweight M1 (Savage)",
+    category: "savage",
+    status: "live",
+    summary: "MMW 打法的圖文攻略與即時跑位模擬器。",
+    phases: [
+      {
+        id: "p1",
+        order: 1,
+        code: "P1",
+        name: "登天夜狂熱",
+        subtitle: "Opening",
+        summary: "從開場開始，練習判讀、站位及隊伍分工。",
+        status: "live",
+        guide: {
+          title: "M5S P1・MMW 攻略",
+          markdown: m5sGuide1,
+          imageBase: assetUrl("guides/m5s"),
+          diagramCount: m5sDiagramCount(m5sGuide1),
+        },
+        simulator: {
+          title: "M5S P1・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m5s/index.html?phase=p1"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p2",
+        order: 2,
+        code: "P2",
+        name: "返場夜狂熱",
+        subtitle: "Mid-fight",
+        summary: "分段複習舞池機制，並實際跑位驗證。",
+        status: "live",
+        guide: {
+          title: "M5S P2・MMW 攻略",
+          markdown: m5sGuide2,
+          imageBase: assetUrl("guides/m5s"),
+          diagramCount: m5sDiagramCount(m5sGuide2),
+        },
+        simulator: {
+          title: "M5S P2・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m5s/index.html?phase=p2"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p3",
+        order: 3,
+        code: "P3",
+        name: "高能夜狂熱",
+        subtitle: "Finale",
+        summary: "練習後半組合與收尾判定。",
+        status: "live",
+        guide: {
+          title: "M5S P3・MMW 攻略",
+          markdown: m5sGuide3,
+          imageBase: assetUrl("guides/m5s"),
+          diagramCount: m5sDiagramCount(m5sGuide3),
+        },
+        simulator: {
+          title: "M5S P3・MMW 即時跑位模擬器",
+          src: assetUrl("sims/m5s/index.html?phase=p3"),
           kind: "iframe-html",
         },
       },
