@@ -97,4 +97,8 @@ for (const raid of ["m5s", "m6s", "m7s", "m8s"]) {
   copyDir(join(root, "src/content/raids", raid, "guide/images"), join(root, "public/guides", raid, "images"));
 }
 
+// DSR shares one real-time engine with phase query routes.
+copyDir(join(root, "src/content/raids/dsr/realtime"), join(root, "public/sims/dsr"));
+copyDir(join(root, "src/content/raids/dsr/guide/images"), join(root, "public/guides/dsr/images"));
+
 console.log("Synced simulator hosts and guide diagrams into public/.");

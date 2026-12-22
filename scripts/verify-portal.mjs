@@ -100,7 +100,7 @@ async function smokeSimulator(spec, frame) {
     }, stateOpts);
     return "real-time-clock-start";
   }
-  if (/^m[5-8]s\//.test(spec.name)) {
+  if (/^(?:m[5-8]s|dsr)\//.test(spec.name)) {
     const phase = spec.name.split("/")[1];
     if (new URL(frame.url()).searchParams.get("phase") !== phase) fail(spec.name + ": wrong iframe phase");
     await frame.waitForFunction((id) => document.querySelector("#phase")?.value === id, stateOpts, phase);
@@ -109,6 +109,9 @@ async function smokeSimulator(spec, frame) {
     await frame.waitForFunction((id) =>
       document.documentElement.dataset.phase === id &&
       Number(document.documentElement.dataset.elapsed) > 0.1, stateOpts, phase);
+    // P4.5 DSR opens with a forced pull west and a short movement lock.
+    if (spec.name === "dsr/p45/sim") await frame.waitForFunction(() =>
+      Number(document.documentElement.dataset.elapsed)>1.2 && Number(document.documentElement.dataset.x)<-10, stateOpts);
     const initialX = await frame.evaluate(() => Number(document.documentElement.dataset.x));
     const keyboard = frame.page().keyboard;
     await keyboard.down("d");
@@ -505,10 +508,10 @@ try {
   await assertHomeBanner();
   await navigationPage.focus(ultimate + " .carousel-edge--prev");
   await navigationPage.keyboard.press("ArrowLeft");
-  await waitForCard(ultimate, "#/raid/uwu");
+  await waitForCard(ultimate, "#/raid/" + raids.filter(raid => raid.status === "live" && raid.category === "ultimate").at(-1).id);
   await navigationPage.keyboard.press("ArrowRight");
   await waitForCard(ultimate, "#/raid/tea");
-  for (const [i, id] of ["tea","uwu"].entries()) {
+  for (const [i, id] of raids.filter(raid => raid.status === "live" && raid.category === "ultimate").map(raid=>raid.id).entries()) {
     await navigationPage.click(ultimate + ` .carousel-dots button:nth-child(${i+1})`);
     await waitForCard(ultimate, "#/raid/" + id);
     await assertHomeBanner();
