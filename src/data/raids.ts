@@ -1,3 +1,11 @@
+import dsrGuide1 from "../content/raids/dsr/guide/p1.md?raw";
+import dsrGuide2 from "../content/raids/dsr/guide/p2.md?raw";
+import dsrGuide3 from "../content/raids/dsr/guide/p3.md?raw";
+import dsrGuide4 from "../content/raids/dsr/guide/p4.md?raw";
+import dsrGuide5 from "../content/raids/dsr/guide/p45.md?raw";
+import dsrGuide6 from "../content/raids/dsr/guide/p5.md?raw";
+import dsrGuide7 from "../content/raids/dsr/guide/p6.md?raw";
+import dsrGuide8 from "../content/raids/dsr/guide/p7.md?raw";
 import m6sGuide1 from "../content/raids/m6s/guide/p1.md?raw";
 import m6sGuide2 from "../content/raids/m6s/guide/p2.md?raw";
 import m6sGuide3 from "../content/raids/m6s/guide/p3.md?raw";
@@ -711,9 +719,170 @@ export const raids: RaidDefinition[] = [
     name: "絕龍詩戰爭",
     englishName: "Dragonsong's Reprise",
     category: "ultimate",
-    status: "coming-soon",
-    summary: "絕龍詩戰爭。",
-    phases: [],
+    status: "live",
+    summary: "TUUF Elemental：HMRT、DRK 相對方向、Easthogg、T/H 紅 DPS 藍、死宣固定、Δ 吐息／DTTMR、原版 5-1／三輪 332；另收錄繁中 PF 固定冰火二、332/116/116 參考變體。圖文攻略與即時走位練習。",
+    phases: [
+      {
+        id: "p1",
+        order: 1,
+        code: "P1",
+        name: "門神（聖騎士）",
+        subtitle: "The Holy See",
+        summary: "HMRT：雙王、擊退、PS 連線、純潔心。",
+        status: "live",
+        guide: {
+          title: "P1 門神（聖騎士）・TUUF 圖文攻略",
+          markdown: dsrGuide1,
+          imageBase: assetUrl("guides/dsr"),
+          diagramCount: illustratedDiagramCount(dsrGuide1),
+        },
+        simulator: {
+          title: "P1 門神（聖騎士）・TUUF 走位練習",
+          src: assetUrl("sims/dsr/index.html?phase=p1"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p2",
+        order: 2,
+        code: "P2",
+        name: "騎神托爾丹",
+        subtitle: "King Thordan",
+        summary: "雷槍、聖杖：DRK 相對方向、職能調整及隕石塔。",
+        status: "live",
+        guide: {
+          title: "P2 騎神托爾丹・TUUF 圖文攻略",
+          markdown: dsrGuide2,
+          imageBase: assetUrl("guides/dsr"),
+          diagramCount: illustratedDiagramCount(dsrGuide2),
+        },
+        simulator: {
+          title: "P2 騎神托爾丹・TUUF 走位練習",
+          src: assetUrl("sims/dsr/index.html?phase=p2"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p3",
+        order: 3,
+        code: "P3",
+        name: "尼德霍格",
+        subtitle: "Nidhogg",
+        summary: "Easthogg：三輪數字龍腳、東向箭頭、四塔踩塔。",
+        status: "live",
+        guide: {
+          title: "P3 尼德霍格・TUUF 圖文攻略",
+          markdown: dsrGuide3,
+          imageBase: assetUrl("guides/dsr"),
+          diagramCount: illustratedDiagramCount(dsrGuide3),
+        },
+        simulator: {
+          title: "P3 尼德霍格・TUUF 走位練習",
+          src: assetUrl("sims/dsr/index.html?phase=p3"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p4",
+        order: 4,
+        code: "P4",
+        name: "龍眼",
+        subtitle: "Eyes",
+        summary: "T/H 起紅、DPS 起藍，換色、分攤光球與四輪跳擊。",
+        status: "live",
+        guide: {
+          title: "P4 龍眼・TUUF 圖文攻略",
+          markdown: dsrGuide4,
+          imageBase: assetUrl("guides/dsr"),
+          diagramCount: illustratedDiagramCount(dsrGuide4),
+        },
+        simulator: {
+          title: "P4 龍眼・TUUF 走位練習",
+          src: assetUrl("sims/dsr/index.html?phase=p4"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p45",
+        order: 5,
+        code: "P4.5",
+        name: "回溯（救援奧爾什方）",
+        subtitle: "Intermission",
+        summary: "坦克 LB3、HMRT 誘導與白圈放置。",
+        status: "live",
+        guide: {
+          title: "P4.5 回溯（救援奧爾什方）・TUUF 圖文攻略",
+          markdown: dsrGuide5,
+          imageBase: assetUrl("guides/dsr"),
+          diagramCount: illustratedDiagramCount(dsrGuide5),
+        },
+        simulator: {
+          title: "P4.5 回溯（救援奧爾什方）・TUUF 走位練習",
+          src: assetUrl("sims/dsr/index.html?phase=p45"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p5",
+        order: 6,
+        code: "P5",
+        name: "騎神托爾丹（異史）",
+        subtitle: "Alternate Thordan",
+        summary: "風槍、死刻：死宣固定與回溯後放過托爾丹。",
+        status: "live",
+        guide: {
+          title: "P5 騎神托爾丹（異史）・TUUF 圖文攻略",
+          markdown: dsrGuide6,
+          imageBase: assetUrl("guides/dsr"),
+          diagramCount: illustratedDiagramCount(dsrGuide6),
+        },
+        simulator: {
+          title: "P5 騎神托爾丹（異史）・TUUF 走位練習",
+          src: assetUrl("sims/dsr/index.html?phase=p5"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p6",
+        order: 7,
+        code: "P6",
+        name: "雙龍",
+        subtitle: "Double Dragons",
+        summary: "雙龍吐息、傳毒、十字火、雙龍 HP 差與第二輪吐息（TUUF 5-1／繁中 PF 固定）。",
+        status: "live",
+        guide: {
+          title: "P6 雙龍・TUUF 圖文攻略",
+          markdown: dsrGuide7,
+          imageBase: assetUrl("guides/dsr"),
+          diagramCount: illustratedDiagramCount(dsrGuide7),
+        },
+        simulator: {
+          title: "P6 雙龍・TUUF 走位練習",
+          src: assetUrl("sims/dsr/index.html?phase=p6"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p7",
+        order: 8,
+        code: "P7",
+        name: "龍威騎神托爾丹",
+        subtitle: "Dragonking Thordan",
+        summary: "三次循環：連續地火、分攤與距離衰減，TUUF 332×3 或繁中 PF 332/116/116。",
+        status: "live",
+        guide: {
+          title: "P7 龍威騎神托爾丹・TUUF 圖文攻略",
+          markdown: dsrGuide8,
+          imageBase: assetUrl("guides/dsr"),
+          diagramCount: illustratedDiagramCount(dsrGuide8),
+        },
+        simulator: {
+          title: "P7 龍威騎神托爾丹・TUUF 走位練習",
+          src: assetUrl("sims/dsr/index.html?phase=p7"),
+          kind: "iframe-html",
+        },
+      },
+    ],
   },
   {
     id: "top",

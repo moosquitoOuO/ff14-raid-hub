@@ -15,6 +15,7 @@
     "check:m5s": "node --test scripts/m5s/*.test.mjs",
     "check:m678s": "node --test scripts/m6s/*.test.mjs scripts/m7s/*.test.mjs scripts/m8s/*.test.mjs",
     "check:tea": "node --test scripts/check-tea-p1-engine.test.mjs scripts/check-tea-p3-engine.test.mjs",
+    "check:dsr": "node --test scripts/dsr/*.test.mjs",
     "check:gallery": "node scripts/verify-gallery.mjs"
   },
   "dependencies": {

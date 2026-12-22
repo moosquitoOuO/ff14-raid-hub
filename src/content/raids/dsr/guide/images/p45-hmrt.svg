@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="430" viewBox="0 0 620 430" role="img" aria-label="回溯真西空間牢獄、南側引導扇形、補遠真東近坦真西">
+ <rect width="620" height="430" rx="16" fill="#111c2e"/>
+ <text x="25" y="34" fill="#eef4fb" font-size="19" font-weight="700">回溯 · 真西空間牢獄與 HMRT</text>
+ <text x="25" y="56" fill="#aebed4" font-size="12">真南引導；補／遠放真東，近／坦放真西，留在小圓環內</text>
+ <circle cx="310" cy="224" r="151.2" fill="#1a2940" stroke="#7289a6"/>
+ <g fill="none" stroke="#40536c" stroke-dasharray="4 3"><circle cx="310" cy="224" r="36"/><circle cx="310" cy="224" r="86.4"/><circle cx="310" cy="224" r="129.6"/></g>
+ <g text-anchor="middle" fill="#b6c8df" font-size="10"><text x="310" y="81">真北</text><text x="468" y="229">真東</text><text x="310" y="370">真南</text><text x="152" y="229">真西</text></g>
+ <!-- Map-scaled safe ring: center (89,100) -> relative (-11,0), radius approx 9.3. -->
+ <circle cx="230.8" cy="224" r="66.96" fill="#7ebf9b" fill-opacity=".17" stroke="#8be4ae" stroke-width="2"/>
+ <text x="231" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8be4ae">牢獄半徑約 9.3m</text>
+ <circle cx="230.8" cy="224" r="9" fill="#edf4fb" fill-opacity=".35" stroke="#edf4fb"/><text x="231" y="214" text-anchor="middle" font-size="10" fill="#edf4fb">其餘六人</text>
+ <circle cx="230.8" cy="269.4" r="7" fill="#edf4fb" fill-opacity=".32" stroke="#edf4fb"/><text x="231" y="263" text-anchor="middle" font-size="9" fill="#edf4fb">騎士</text>
+ <g stroke="#75e3bc" stroke-dasharray="4 3" fill="none" stroke-width="1.8"><path d="M216 280 Q249 269 277 242"/><path d="M246 280 Q274 263 284 233"/></g>
+ <g stroke="#ffd17c" stroke-dasharray="4 3" fill="none" stroke-width="1.8"><path d="M246 280 Q214 269 185 242"/><path d="M216 280 Q188 263 178 233"/></g>
+ <g fill="#75e3bc" fill-opacity=".15" stroke="#75e3bc" stroke-dasharray="3 3"><circle cx="276.2" cy="242" r="21.6"/><circle cx="283.4" cy="232.6" r="21.6"/></g>
+ <g fill="#ffd17c" fill-opacity=".15" stroke="#ffd17c" stroke-dasharray="3 3"><circle cx="185.4" cy="242" r="21.6"/><circle cx="178.2" cy="232.6" r="21.6"/></g>
+ <g fill="#eaf3ff" stroke="#102030" stroke-width="1"><circle cx="215.7" cy="280.2" r="7"/><circle cx="245.9" cy="280.2" r="7"/></g>
+ <g text-anchor="middle" fill="#101c2e" font-size="8" font-weight="700"><text x="216" y="283">1</text><text x="246" y="283">2</text></g>
+ <text x="178" y="205" text-anchor="middle" fill="#ffd17c" font-size="10" font-weight="700">近／坦 真西</text>
+ <text x="284" y="205" text-anchor="middle" fill="#75e3bc" font-size="10" font-weight="700">補／遠 真東</text>
+ <text x="231" y="311" text-anchor="middle" font-size="10" fill="#aebed4">南側兩人引導扇形</text>
+ <path d="M310 217 L310 231 M303 224 L317 224" stroke="#b8c7e0" stroke-width="1.3"/><text x="310" y="210" fill="#b8c7e0" font-size="10" text-anchor="middle">全場中心</text>
+ <text x="22" y="390" fill="#a6c9b4" font-size="10">牢獄到純潔心靈結算才解除；出圈致死。</text>
+ <text x="22" y="409" fill="#9fb2cd" font-size="10">TUUF 主巨集與圖 01–06 · 示意圖（非精確圓環半徑）</text>
+</svg>

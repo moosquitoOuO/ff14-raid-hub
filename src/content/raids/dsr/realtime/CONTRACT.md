@@ -1,0 +1,13 @@
+# DSR module interface
+Shared engine imports rules.mjs (copied from M5, adding fields below) and phases.mjs.
+Each group module exports default function(random) returning raw phases as array
+`{id:'p1'|'p2'|...|'p7'|'p45',title:'P1 · ...',brief:'...', sections:[['section title', step, step,...],...]}`.
+Root flattens sections into steps/checkpoints. Each step:
+- name, sec (>0, timestamp until resolution; use sourced relative durations or clearly disclosed practice scales), targets: all 8 role coords, initial optional at checkpoint. World centered x=0,y=0, x east y south, arena shape and radius depend on the phase; positions arrays.
+- cue: visible player information only; status: per-role debuff/number; marks: array; props: array {x,y,r,label,color,kind,to?}; boss coords optional; no future solution in default prompts unless real telegraph.
+- hazards: {kind:'circle',x,y,r,roles?,show?,message?}, donut with inner, rect with w/h/a (radians horizontal axis), cone with a/r/arc; hidden by default unless show true; all hazards flash on resolution. Use real geometry, not only target checking. checks existing rules.mjs: near, spread, stack, line, lineStack, bait, cleave; add custom function `custom(pos,mem,step)` returns [{who,msg}]; called in addition to standard checks; use actual positions, don't overwrite hero.
+- step.effects(pos,mem,step) optional AFTER resolution, can apply forced motion to all as true knockback or store state; no teleport unrelated to mechanics. step.targetAt(role,t,pos,mem) optional for continuous bot routing, step.tickCheck(pos,mem,t) optional returns errors.
+- step.action object optional {roles:[...],label:'...',key:'Q', require:true, window?:seconds} checks user must use action for LB, KB immunity, etc. Root engine keeps mem.action (role→timestamp) each step; only one action per step, team bots execute if required; action only simulated, not actual heal/damage.
+- step.checkpointSafe optional; initial for each section first step strongly recommended. If a standalone checkpoint relies on earlier state use section beginning to initialize it, no hidden assumptions.
+- Export helpers/tests for deterministic seeds, good/bad geometry, ensure every target in arena and each planned solution passes. Use exact TUUF Elemental strategy not Mana. Use clear practice approximations if source lacks hitbox numbers, and don't pretend unsupported full exact mechanics are covered.
+Markdown: src/content/raids/dsr/guide/pN.md (p45.md for rewind), diagrams original SVG own drawings in guide/images/pN-*.svg. Cite Tuufless and independent sources (no copy). Traditional Chinese terms, include why and role/pattern table. No edits beyond your assigned phase files; do not commit or push.

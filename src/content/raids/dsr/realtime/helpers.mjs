@@ -1,0 +1,18 @@
+import {roles,dist} from './rules.mjs';
+export {roles,dist};
+export const TH=roles.slice(0,4), DPS=roles.slice(4);
+export const groups=[['MT','H1','D1','D3'],['ST','H2','D2','D4']];
+export const polar=(deg,r)=>[Math.sin(deg*Math.PI/180)*r,-Math.cos(deg*Math.PI/180)*r];
+export const rotate=(p,deg)=>{const a=deg*Math.PI/180;return [p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a)]};
+export const shuffle=(arr,rng)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+export const byRole=fn=>Object.fromEntries(roles.map(k=>[k,fn(k)]));
+export const place=(pairs)=>Object.fromEntries(pairs.flatMap(([rs,p])=>rs.map((k,i)=>[k,[p[0]+(i%4-(Math.min(rs.length,4)-1)/2)*.65,p[1]+Math.floor(i/4)*.8]])));
+export const circle=(p,r,extra={})=>({kind:'circle',x:p[0],y:p[1],r,...extra});
+export const donut=(p,r,inner,extra={})=>({kind:'donut',x:p[0],y:p[1],r,inner,...extra});
+export const rect=(p,a,w,h,extra={})=>({kind:'rect',x:p[0],y:p[1],a,w,h,...extra});
+export const cone=(p,a,r,arc,extra={})=>({kind:'cone',x:p[0],y:p[1],a,r,arc,...extra});
+export const near=(p,r,rs,message='未到對應處理區')=>({kind:'near',x:p[0],y:p[1],r,roles:rs,message});
+export const spread=(rs,r,message='個人範圍重疊')=>({kind:'spread',roles:rs,r,message});
+export const stack=(rs,r,target=rs[0],message='分攤人數不符')=>({kind:'stack',roles:rs,r,target,message});
+export const flag=(map,k,v)=>({...map,[k]:v});
+export const prop=(p,label,color='#83a9e5',r=.9)=>({x:p[0],y:p[1],label,color,r});
