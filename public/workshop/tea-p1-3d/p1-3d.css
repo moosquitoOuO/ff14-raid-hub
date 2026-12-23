@@ -1,0 +1,40 @@
+/* Preserve the existing warm/dark TEA shell. This layer only changes presentation. */
+body[data-tea-shell=p1] .arena-box.p1-webgl{width:100%!important;max-width:640px!important;aspect-ratio:4/3!important;background:#141a23;overflow:hidden}
+body[data-tea-shell=p1] .arena-box.p1-webgl #arena{position:absolute!important;inset:0;opacity:0!important;pointer-events:none!important}
+body[data-tea-shell=p1] .arena-box.p1-webgl #p1-3d-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;touch-action:none;cursor:crosshair}
+body[data-tea-shell=p1] .ready-overlay{z-index:6}
+.p1-camera{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;width:100%;font-size:.78rem;color:var(--tea-muted);}
+.p1-camera button{min-width:2.3rem;border:1px solid var(--tea-border);padding:.3rem .5rem;border-radius:.45rem;cursor:pointer;color:var(--tea-ink);background:var(--tea-panel);font:inherit;}
+.p1-camera button:hover{border-color:#cda969}
+.p1-view-label{position:absolute;z-index:3;right:.7rem;top:.7rem;color:#f8eedb;background:#151923d9;border:1px solid #c6a35b80;border-radius:.5rem;padding:.3rem .6rem;font-size:.8rem;pointer-events:none}
+.p1-webgl-fallback{color:var(--tea-muted);border:1px solid var(--tea-border);border-radius:.5rem;margin:.45rem 0;padding:.6rem}
+#p1-seed{width:12ch}
+.arena-box:has(#p1-tutorial:not([hidden])) #overlay{display:none!important}
+.p1-tutorial[hidden]{display:none!important}
+.p1-tutorial{--glass:rgba(12,18,27,.76);--ink:#fff3dc;--muted:#f1d9ac;--border:#d6b478aa;position:absolute;z-index:7;top:.55rem;left:.55rem;width:min(72%,23rem);max-height:56%;display:flex;flex-direction:column;gap:.18rem;padding:.5rem .6rem;border:1px solid var(--border);border-left:3px solid #e4b85f;border-radius:.7rem;background:var(--glass);color:var(--ink);backdrop-filter:blur(2px);line-height:1.35;pointer-events:none;overflow:hidden}
+html[data-theme=light] .p1-tutorial{--glass:rgba(249,239,219,.82);--ink:#21170e;--muted:#624c28;--border:#9b723faa;border-left-color:#946a28}
+.p1-tutorial[data-edge=bottom]{top:auto;bottom:.55rem}
+.p1-tutorial strong{color:var(--muted);font-size:.72rem}
+.p1-tutorial h2{font-size:.95rem;margin:.05rem 0;line-height:1.25}
+.p1-tutorial p{font-size:.81rem;margin:.15rem 0;line-height:1.35}
+.p1-coach-copy{min-height:0;overflow:auto;overscroll-behavior:contain;pointer-events:auto}
+.p1-tutorial button{pointer-events:auto;align-self:flex-start;min-height:34px!important;padding:.3rem .7rem;background:#e3ba77;color:#20170d;font-weight:750;border:1px solid #e3ba77;cursor:pointer}
+.p1-tutorial :focus-visible{outline:2px solid var(--border);outline-offset:-2px;}
+@media(max-width:700px){body[data-tea-shell=p1] .arena-box.p1-webgl{aspect-ratio:1/1!important}.p1-camera{font-size:.72rem}.p1-tutorial{width:calc(100% - .8rem);max-height:58%;left:.4rem}.p1-tutorial p{font-size:.77rem}.p1-tutorial button{min-height:42px!important}}
+/* Same-origin outer fullscreen and standalone fullscreen use the full game canvas. */
+html[data-p1-fullscreen=true]{font-size:clamp(16px,min(1.15vw,2.2vh),24px)!important;overflow:auto!important}
+html[data-p1-fullscreen=true] body[data-tea-shell=p1]{font-size:inherit!important;width:100%;max-width:none!important;min-height:100dvh;padding:clamp(.6rem,1vw,1rem)!important;overflow:auto!important}
+@media(min-width:880px) and (min-height:520px){
+ html[data-p1-fullscreen=true] body[data-tea-native=ready] .sim-main{grid-template-columns:minmax(0,var(--p1-board-side,60vw)) minmax(0,var(--p1-sidebar-size,28vw))!important;justify-content:center!important;align-items:start!important}
+ html[data-p1-fullscreen=true] body[data-tea-native=ready] .tea-shell-heading{display:none!important}
+ html[data-p1-fullscreen=true] body[data-tea-native=ready] > .tea-controls{width:100%;justify-content:center;align-items:center!important}
+ html[data-p1-fullscreen=true] body[data-tea-native=ready] > .tea-controls label:not([hidden]){display:flex!important;align-items:center}
+ html[data-p1-fullscreen=true] body[data-tea-native=ready] .arena-box{width:100%!important;max-width:none!important;aspect-ratio:1/1!important}
+ html[data-p1-fullscreen=true] body[data-tea-native=ready] .side-dock{max-height:var(--p1-board-side,80dvh)!important;overflow:auto!important;align-self:start!important}
+ html[data-p1-fullscreen=true] .p1-camera>span{display:none}
+}
+@media(max-width:879px),(max-height:519px){
+ html[data-p1-fullscreen=true] body[data-tea-native=ready] .sim-main{grid-template-columns:minmax(0,1fr)!important}
+ html[data-p1-fullscreen=true] body[data-tea-native=ready] .arena-box{width:min(100%,100dvh)!important;max-width:none!important;aspect-ratio:1/1!important}
+ html[data-p1-fullscreen=true] body[data-tea-native=ready] .side-dock{grid-column:1!important;grid-row:2!important;max-height:none!important;overflow:visible!important}
+}

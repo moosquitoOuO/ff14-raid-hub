@@ -1793,10 +1793,10 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
 .workshop-game-shell:fullscreen { border-radius: 0; border: 0; }
 .workshop-game-shell:fullscreen .workshop-game-frame { flex: 1; height: auto; min-height: 0; }
 /* Only P2 gets a scaled play layout inside its fullscreen iframe. */
-.workshop-game-shell[data-p2-workshop="true"]:fullscreen { width: 100%; height: 100%; max-width: none; max-height: none; }
-.workshop-game-shell[data-p2-workshop="true"]:fullscreen .workshop-game-toolbar { flex: 0 0 auto; }
-.workshop-game-shell[data-p2-workshop="true"]:fullscreen .workshop-game-toolbar .muted { font-size: clamp(.9rem, 1vw, 1.15rem); }
-.workshop-game-shell[data-p2-workshop="true"]:fullscreen .workshop-game-frame { flex: 1 1 0; width: 100%; height: 0; min-height: 0; }
+.workshop-game-shell[data-responsive-workshop="true"]:fullscreen { width: 100%; height: 100%; max-width: none; max-height: none; }
+.workshop-game-shell[data-responsive-workshop="true"]:fullscreen .workshop-game-toolbar { flex: 0 0 auto; }
+.workshop-game-shell[data-responsive-workshop="true"]:fullscreen .workshop-game-toolbar .muted { font-size: clamp(.9rem, 1vw, 1.15rem); }
+.workshop-game-shell[data-responsive-workshop="true"]:fullscreen .workshop-game-frame { flex: 1 1 0; width: 100%; height: 0; min-height: 0; }
 .workshop-frame-note { padding: 7px 12px; margin: 0; color: var(--text-muted); font-size: .8rem; }
 .workshop-instructions { padding: 18px; margin-top: 20px; border-radius: 14px; }
 .workshop-instructions h2 { margin: 0 0 12px; font-size: 1.1rem; }
@@ -2150,3 +2150,26 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
 @media (min-width: 320px) and (max-width: 760px) {
   .site-header .raid-dropdown-trigger { font-size: .78rem; gap: 4px; }
 }
+
+/* Compact stage directory: ordered cards, no horizontal scroller or duplicate CTAs. */
+.workshop-list { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.workshop-card { grid-template-columns: minmax(0,1fr); align-content: stretch; grid-template-rows: 68px 1fr; }
+.workshop-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.workshop-card-art { display:flex; align-items:center; justify-content:space-between; gap:12px; border-right:0; border-bottom:1px solid var(--line); padding: 8px 18px; }
+.workshop-card-art .workshop-glyph { max-width:48px; opacity:.82; }
+.workshop-phase-art { position:static; font-size:1.65rem; font-weight:700; letter-spacing:.08em; }
+.workshop-card-copy { padding:16px 18px; gap:8px; }
+.workshop-card-copy h3 { font-size:1.05rem; }
+.workshop-card-copy p { font-size:.88rem; line-height:1.6; }
+.workshop-card-action { display:flex; align-items:center; gap:8px; color:var(--brass-bright); font-weight:650; min-height:0; margin-top:auto; padding-top:8px; }
+.workshop-card-action > span { font-size:1.2em; transition:transform .18s ease; }
+.workshop-card:hover .workshop-card-action > span { transform:translateX(3px); }
+@media (max-width:1000px) { .workshop-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:620px) { .workshop-list { grid-template-columns:minmax(0,1fr); gap:10px; }
+ .workshop-card { grid-template-columns:68px minmax(0,1fr); grid-template-rows:1fr; }
+ .workshop-card-art { flex-direction:column; justify-content:center; border-bottom:0; border-right:1px solid var(--line); padding:9px 5px; }
+ .workshop-phase-art { font-size:1.1rem; }
+ .workshop-card-art .workshop-glyph { max-width:34px; }
+ .workshop-card-copy { padding:12px; }
+}
+@media (prefers-reduced-motion:reduce) { .workshop-card-action > span { transition:none; } }

@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import puppeteer from 'puppeteer-core';
+const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const base=process.env.P4_TEST_BASE||'http://127.0.0.1:8914';
+const read=()=>page.evaluate(()=>({view:window.__P4_3D__?.snapshot(),sim:window.__P4_VIEW__?.read().state}));
+try {
+ await page.setViewport({width:1000,height:780});
+ await page.goto(base+'/workshop/tea-p4-3d/index.html?seed=123');
+ await page.waitForFunction(()=>window.__P4_3D__&&document.querySelector('#tea-mode'));
+ assert.equal((await read()).view.webgl,true);
+ await page.select('#tea-mode','practice');
+ await page.waitForFunction(()=>!document.querySelector('#tea-checkpoint').closest('label').hidden);
+ await page.select('#tea-checkpoint','alpha');
+ await page.waitForFunction(()=>window.__P4_VIEW__.read().state.moduleId==='alpha');
+ await page.click('#tea-start');
+ const sample=async(t)=>{await page.waitForFunction(t=>window.__P4_VIEW__.read().state.simTime>=t,{timeout:90000},t);return read();};
+ let s=await sample(3.9);
+ assert.equal(s.view.projections.length,8);assert.equal(s.view.projections.filter(x=>x.sword).length,8);
+ assert.equal(new Set(s.view.projections.map(x=>x.sword)).size,1);assert.equal(s.view.projections[0].sword,s.sim.alphaSword1==='motion'?'fff8dd':'8853bb');
+ assert.equal(s.view.projections.filter(x=>x.aura).length,0);
+ console.log('first sword: all eight upright blades',s.view.projections.map(x=>x.slot));
+ s=await sample(7.1);assert.equal(s.view.projections.length,8);assert.equal(s.view.projections.filter(x=>x.sword).length,0);assert.equal(s.view.projections.filter(x=>x.aura).length,5);
+ s=await sample(11.0);
+ const survivors=s.sim.actors.filter(x=>['bigCircle','none'].includes(x.alphaRole)).map(x=>x.slot).sort();
+ assert.deepEqual(s.view.projections.map(x=>x.slot).sort(),survivors);
+ assert.equal(s.view.projections.filter(x=>x.sword).length,4);assert.equal(s.view.projections[0].sword,s.sim.alphaSword2==='motion'?'fff8dd':'8853bb');
+ console.log('second sword: only Defamation and unmarked',survivors);
+ s=await sample(14.0);assert.equal(s.view.projections.length,0);
+ assert.deepEqual(errors,[]);console.log('PASS α actual WebGL projection survival and sword cues');
+}finally{await browser.close()}

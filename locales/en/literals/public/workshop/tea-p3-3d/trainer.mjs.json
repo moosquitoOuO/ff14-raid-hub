@@ -1,0 +1,31 @@
+{
+  "translations": {
+    "隨機": "Random",
+    " 號": " #",
+    "退出全螢幕": "Exit fullscreen",
+    "全螢幕": "Fullscreen",
+    "中央": "Center",
+    "目標：": "Target: ",
+    "內圈": "Inner ring",
+    "青色標記；V 可切換北向俯視。": "Cyan marker; press V for north-up overhead.",
+    " · 時間停止（無法移動）": " · Temporal Stasis (movement locked)",
+    "準備中": "Preparing",
+    "準備下一段": "Next segment",
+    "防擊退 Q · ": "Knockback immunity Q · ",
+    "就緒": "Ready",
+    "疾跑 E · ": "Sprint E · ",
+    "全程通過": "Full phase clear",
+    "分段通過": "Segment clear",
+    "全程未通過": "Full phase failed",
+    "分段未通過": "Segment failed",
+    "已完成四段時序判定。": "Completed all four simulated segments.",
+    " · 已完成選定段落。": " · Completed the selected segment.",
+    "請查看判定紀錄。": "Check the mechanic log.",
+    "北向俯視": "North-up overhead",
+    "向視角": " camera",
+    "北向俯視・2D": "North-up overhead · 2D",
+    "V 第三人稱": "V Third person",
+    "V 戰術俯視": "V Overhead"
+  },
+  "keep": {}
+}

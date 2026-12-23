@@ -1,0 +1,26 @@
+{
+  "translations": {
+    "全螢幕": "Fullscreen",
+    "此瀏覽器不支援內嵌全螢幕": "This browser does not support embedded fullscreen.",
+    "隨機種子 ": "Random seed ",
+    "套用種子": "Apply Seed",
+    "E／Esc 收刀 · Shift 疾跑 · Space 跳躍 · R 重試；全程為五段走位練習（兩輪地火），坦克死刑僅演出。": "E/Esc sheathe · Shift Sprint · Space jump · R retry. Full run covers five movement sections (two Exatrines rounds); tankbusters are visual cues only.",
+    "絕亞 P4 立體競技場": "TEA P4 3D Arena",
+    "此裝置未能啟用 WebGL 2，保留原本 2D 練習與完全相同的機制判定。": "WebGL 2 is unavailable on this device. The original 2D practice view is available with the same mechanic checks.",
+    "2D 備用模式": "2D Fallback Mode",
+    "V 戰術俯視": "V Tactical Overhead",
+    "鏡頭復位": "Reset Camera",
+    " WASD 依鏡頭走位 · 左鍵只轉鏡頭／點擊走位 · 按住右鍵轉角色，鬆開解鎖 · V 北向俯視。": " WASD moves relative to camera · left drag orbits only / click to move · hold right mouse to turn character, release to unlock · V north-up overhead.",
+    "北向俯視": "North-up Overhead",
+    "第三人稱視角": "Third-person View",
+    "V 第三人稱": "V Third-person",
+    "隨機新種子": "New Random Seed",
+    "大光": "Light Beacon",
+    "小光": "Light",
+    "大暗": "Dark Beacon",
+    "小暗": "Dark",
+    "行動命令": "Ordained Motion",
+    "靜止命令": "Ordained Stillness"
+  },
+  "keep": {}
+}

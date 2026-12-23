@@ -111,7 +111,7 @@ export const raids: RaidDefinition[] = [
         code: "P1",
         name: "活水（小怪無視）",
         subtitle: "Living Liquid",
-        summary: "看風圈定南北，分工誘導與處理雙拍。含相對方位走位練習。",
+        summary: "看水柱定南北，分工誘導與處理雙拍。含相對方位走位練習。",
         status: "live",
         guide: {
           title: "P1 活水・小怪無視",

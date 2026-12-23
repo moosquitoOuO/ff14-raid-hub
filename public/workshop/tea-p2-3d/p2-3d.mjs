@@ -101,7 +101,7 @@ function initialise(){const tutorial=createTutorial(bridge);let arena;try{arena=
   for(const k of ['pointercancel','lostpointercapture'])cv.addEventListener(k,e=>{if(active?.id===e.pointerId)active=null;});
   window.addEventListener('blur',()=>{active=null;});document.addEventListener('visibilitychange',()=>{if(document.hidden)active=null;});cv.addEventListener('webglcontextlost',()=>mouseOrbit.release());
   cv.addEventListener('wheel',e=>{e.preventDefault();arena.zoom(Math.sign(e.deltaY)*2)},{passive:false});
-  const theme=new URLSearchParams(location.search).get('theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme;
+  // The early shared head script owns theme; do not replay stale iframe query.
   function loop(){requestAnimationFrame(loop);if(mouseOrbit.isHeld())alignFacing();arena.render();badge.textContent=arena.overhead?'北向俯視':`${['北','西北','西','西南','南','東南','東','東北'][((Math.round(arena.orbit/(Math.PI/4))%8)+8)%8]}向視角`;toggle.textContent=arena.overhead?'V 第三人稱':'V 戰術俯視';}
   window.__P2_3D__={snapshot:()=>({overhead:arena.overhead,orbit:arena.orbit,mouseOrbit:mouseOrbit.snapshot(),pitch:arena.pitch,distance:arena.distance,renderCalls:arena.renderer.info.render.calls,triangles:arena.renderer.info.render.triangles,actors:Object.keys(arena.actors),coachMarker:arena.coachRing.visible?[arena.coachRing.position.x/R,arena.coachRing.position.z/R]:null,worldPositions:Object.fromEntries(Object.entries(arena.actors).map(([r,a])=>[r,[a.group.position.x/R,a.group.position.z/R]]))})};loop();
 }

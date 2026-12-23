@@ -9,8 +9,11 @@ const executablePath = process.env.CHROME_PATH ||
 if (!executablePath) throw new Error("Set CHROME_PATH to Chrome/Chromium.");
 const screenshotDir = process.env.WORKSHOP_SCREENSHOT_DIR;
 const tools = [
+  {id:"tea-p1-3d", phase:"P1", guide:"#/raid/tea/p1/guide"},
   {id:"tea1211-3d", phase:"P1.5", guide:"#/raid/tea/p15/guide"},
   {id:"tea-p2-3d", phase:"P2", guide:"#/raid/tea/p2/guide"},
+  {id:"tea-p3-3d", phase:"P3", guide:"#/raid/tea/p3/guide"},
+  {id:"tea-p4-3d", phase:"P4", guide:"#/raid/tea/p4/guide"},
 ];
 const filteredTools = process.env.WORKSHOP_TOOL_FILTER ? tools.filter(tool => tool.id === process.env.WORKSHOP_TOOL_FILTER) : tools;
 assert(filteredTools.length > 0, "Unknown workshop test tool filter");
@@ -76,6 +79,8 @@ try {
       assert.equal(await page.$$eval(".workshop-section", sections => sections.length), 1);
       assert.deepEqual(await page.$$eval('[data-workshop-section="tea"] [data-workshop-tool]', cards => cards.map(card=>card.dataset.workshopTool)), tools.map(tool=>tool.id));
       await fits(label + " catalog");
+      const columns = await page.$eval(".workshop-list", el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
+      assert.equal(columns, width > 1000 ? 3 : width > 620 ? 2 : 1, "workshop cards must remain compact and responsive");
       if (screenshotDir && [1440,390].includes(width)) await page.screenshot({ path: join(screenshotDir, `workshop-${width}-${theme}.png`), fullPage: true });
       for (const tool of filteredTools) {
         const card = `[data-workshop-tool="${tool.id}"]`;
@@ -87,7 +92,7 @@ try {
         const frameElement = await page.$(".workshop-game-frame");
         const frame = await frameElement.contentFrame();
         assert(frame, label + ": missing frame");
-        await frame.waitForSelector("canvas", { visible: true, timeout: 30000 });
+        await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>c.clientWidth>0&&c.clientHeight>0&&getComputedStyle(c).visibility!=="hidden"&&getComputedStyle(c).display!=="none"),{timeout:30000});
         const frameUrl = new URL(frame.url());
         assert.equal(frameUrl.origin, new URL(base).origin);
         assert(frameUrl.pathname.endsWith(`/workshop/${tool.id}/index.html`));
@@ -98,12 +103,20 @@ try {
         if(tool.id === "tea1211-3d") {
           await frame.waitForSelector("#splash:not([hidden])", {visible:true});
           assert.equal(await frame.$eval("#state", el => el.textContent), "準備中");
-        } else {
+        } else if (tool.id === "tea-p2-3d") {
           await frame.waitForFunction(() => window.__TEA_SIM__?.getState().waitingStart === true);
           assert(await frame.evaluate(() => { const s=window.__TEA_SIM__.getState(); return s.mode === "challenge" && s.stageIdx === 0 && !s.demoMode && s.waitingStart; }), "P2 must default to full challenge from stage 1, without auto-start");
           assert.match(await frame.$eval("#tea-mode option:checked", el => el.textContent), /全程挑戰/);
           await new Promise(resolve=>setTimeout(resolve,150));
           assert(await frame.evaluate(() => window.__TEA_SIM__.getState().waitingStart), "P2 started without user action");
+        }
+        if (tool.id === "tea-p1-3d") {
+          await frame.waitForFunction(() => window.__P1_VIEW__?.read().state.state === "ready");
+        } else if (tool.id === "tea-p3-3d") {
+          await frame.waitForFunction(() => window.__TEA_P3_3D__?.snapshot().playing === false);
+          assert.equal(await frame.evaluate(() => window.__TEA_P3_3D__.snapshot().t),0);
+        } else if (tool.id === "tea-p4-3d") {
+          await frame.waitForFunction(() => window.__P4_VIEW__?.read() && document.querySelector('[data-testid="arena-canvas"]')?.dataset.started === "0");
         }
         const embeddedSource = await frameElement.evaluate(el => el.getAttribute("src"));
         await toggleTheme(theme === "dark" ? "light" : "dark");
@@ -154,6 +167,20 @@ try {
           assert.equal(resumed.stage,0,"tutorial must not automatically clear the first stage");
           assert(Math.hypot(resumed.x-paused.x,resumed.y-paused.y)<.001,"tutorial must not move the player upon resume");
         }
+        if (width === 1440 && theme === "dark" && tool.id !== "tea1211-3d") {
+          const button = ".workshop-game-toolbar button";
+          await page.click(button);
+          await page.waitForFunction(() => document.fullscreenElement?.classList.contains("workshop-game-shell"));
+          assert.equal(await page.$eval(button,el=>el.getAttribute("aria-pressed")),"true");
+          const shellSize = await page.evaluate(() => {
+            const shell=document.fullscreenElement, frame=shell.querySelector("iframe"),toolbar=shell.querySelector(".workshop-game-toolbar");
+            return {w:frame.clientWidth,h:frame.clientHeight,vw:innerWidth,vh:innerHeight,bar:toolbar.offsetHeight};
+          });
+          assert(shellSize.w >= shellSize.vw-2 && shellSize.h >= shellSize.vh-shellSize.bar-3, JSON.stringify(shellSize));
+          await page.click(button);
+          await page.waitForFunction(() => document.fullscreenElement===null);
+          assert.equal(await frameElement.evaluate(el => el.getAttribute("src")), embeddedSource, "fullscreen reset the trainer");
+        }
         await page.click(".workshop-trainer .back-link");
         await expectRoute("/workshop");
         await page.waitForSelector(".workshop-page .back-link", { visible: true });
@@ -162,7 +189,8 @@ try {
       await expectRoute("/");
       await page.waitForSelector(".home-workshop-entry", { visible: true });
       for (const category of ["ultimate", "savage"]) {
-        await page.click(".raid-dropdown-trigger");
+        await page.waitForSelector(".raid-dropdown-trigger");
+        if (await page.$eval(".raid-dropdown-trigger",el=>el.getAttribute("aria-expanded"))!=="true") await page.click(".raid-dropdown-trigger");
         await page.click(`.header-nav a[href="#/category/${category}"]`);
         await expectRoute("/category/" + category);
         await page.waitForSelector(`[data-category="${category}"] .raid-list`);
