@@ -160,6 +160,9 @@ function circle(x,y,r){c.beginPath();c.arc(x,y,r,0,2*Math.PI);}
 function shape(o,color){
  c.save();c.fillStyle=color;c.translate(o.x,o.y);c.rotate(o.a||0);c.beginPath();
  if(o.kind==='rect'){c.fillRect(-o.w/2,-o.h/2,o.w,o.h);}
+ // Physical P5 exaline cue: draw a vector arrow so CJK fonts do not
+ // turn diagonal Unicode arrows into empty boxes. It is never a hitbox.
+ else if(o.kind==='directionArrow'){c.moveTo(1.0,0);c.lineTo(.05,-.65);c.lineTo(.05,-.28);c.lineTo(-.95,-.28);c.lineTo(-.95,.28);c.lineTo(.05,.28);c.lineTo(.05,.65);c.closePath();c.fill();}
  else if(o.kind==='donut'){c.arc(0,0,o.r,0,2*Math.PI);c.arc(0,0,o.inner,0,2*Math.PI,true);c.fill('evenodd');}
  else if(o.kind==='cone'){c.moveTo(0,0);c.arc(0,0,o.r,-o.arc/2,o.arc/2);c.closePath();c.fill();}
  else {circle(0,0,o.r??2);c.fill();}
