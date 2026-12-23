@@ -1,3 +1,9 @@
+import topGuide1 from "../content/raids/top/guide/p1.md?raw";
+import topGuide2 from "../content/raids/top/guide/p2.md?raw";
+import topGuide3 from "../content/raids/top/guide/p3.md?raw";
+import topGuide4 from "../content/raids/top/guide/p4.md?raw";
+import topGuide5 from "../content/raids/top/guide/p5.md?raw";
+import topGuide6 from "../content/raids/top/guide/p6.md?raw";
 import fruGuide1 from "../content/raids/fru/guide/p1.md?raw";
 import fruGuide2 from "../content/raids/fru/guide/p2.md?raw";
 import fruGuide3 from "../content/raids/fru/guide/p25.md?raw";
@@ -893,12 +899,133 @@ export const raids: RaidDefinition[] = [
   {
     id: "top",
     shortName: "TOP",
-    name: "絕歐米茄驗證戰",
+    name: "絕 歐米茄驗證戰",
     englishName: "The Omega Protocol",
     category: "ultimate",
-    status: "coming-soon",
-    summary: "絕歐米茄驗證戰。",
-    phases: [],
+    status: "live",
+    summary: "莫古力攻略組全套：六階段機制圖解與即時走位練習。部分戰鬥距離、判定容差及時間採訓練近似。",
+    phases: [
+      {
+        id: "p1",
+        order: 1,
+        code: "P1",
+        name: "歐米茄",
+        subtitle: "Omega",
+        summary: "循環程式的四輪塔、衝擊波與全能之主的分工。",
+        status: "live",
+        guide: {
+          title: "P1 歐米茄・莫古力圖文攻略",
+          markdown: topGuide1,
+          imageBase: assetUrl("guides/top"),
+          diagramCount: illustratedDiagramCount(topGuide1),
+        },
+        simulator: {
+          title: "P1 歐米茄・莫古力走位練習",
+          src: assetUrl("sims/top/index.html?phase=p1"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p2",
+        order: 2,
+        code: "P2",
+        name: "歐米茄M＆F",
+        subtitle: "Omega M & F",
+        summary: "協作程式PT／LB：索尼點名、分身與雙王連擊，接續轉場。",
+        status: "live",
+        guide: {
+          title: "P2 歐米茄M＆F・莫古力圖文攻略",
+          markdown: topGuide2,
+          imageBase: assetUrl("guides/top"),
+          diagramCount: illustratedDiagramCount(topGuide2),
+        },
+        simulator: {
+          title: "P2 歐米茄M＆F・莫古力走位練習",
+          src: assetUrl("sims/top/index.html?phase=p2"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p3",
+        order: 3,
+        code: "P3",
+        name: "改裝後歐米茄",
+        subtitle: "Final Omega",
+        summary: "Hello, World 四輪傳遞與探測式波動砲。",
+        status: "live",
+        guide: {
+          title: "P3 改裝後歐米茄・莫古力圖文攻略",
+          markdown: topGuide3,
+          imageBase: assetUrl("guides/top"),
+          diagramCount: illustratedDiagramCount(topGuide3),
+        },
+        simulator: {
+          title: "P3 改裝後歐米茄・莫古力走位練習",
+          src: assetUrl("sims/top/index.html?phase=p3"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p4",
+        order: 4,
+        code: "P4",
+        name: "歐米茄（藍屏）",
+        subtitle: "Final Omega",
+        summary: "波動砲與散開／分攤，銜接藍屏。",
+        status: "live",
+        guide: {
+          title: "P4 歐米茄（藍屏）・莫古力圖文攻略",
+          markdown: topGuide4,
+          imageBase: assetUrl("guides/top"),
+          diagramCount: illustratedDiagramCount(topGuide4),
+        },
+        simulator: {
+          title: "P4 歐米茄（藍屏）・莫古力走位練習",
+          src: assetUrl("sims/top/index.html?phase=p4"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p5",
+        order: 5,
+        code: "P5",
+        name: "歐米茄M＆F（運動會）",
+        subtitle: "Run: Dynamis",
+        summary: "德爾塔、西格瑪、歐米茄三次運動會與潛能分配。德爾塔斷線距離及等待時間、甲蟲線交接容差為近似；詳見練習限制。",
+        status: "live",
+        guide: {
+          title: "P5 歐米茄M＆F（運動會）・莫古力圖文攻略",
+          markdown: topGuide5,
+          imageBase: assetUrl("guides/top"),
+          diagramCount: illustratedDiagramCount(topGuide5),
+        },
+        simulator: {
+          title: "P5 歐米茄M＆F（運動會）・莫古力走位練習",
+          src: assetUrl("sims/top/index.html?phase=p5"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p6",
+        order: 6,
+        code: "P6",
+        name: "阿爾法歐米茄",
+        subtitle: "Alpha Omega",
+        summary: "宇宙天箭、宇宙龍炎、波動砲：限制解除、宇宙流星與極限技。",
+        status: "live",
+        guide: {
+          title: "P6 阿爾法歐米茄・莫古力圖文攻略",
+          markdown: topGuide6,
+          imageBase: assetUrl("guides/top"),
+          diagramCount: illustratedDiagramCount(topGuide6),
+        },
+        simulator: {
+          title: "P6 阿爾法歐米茄・莫古力走位練習",
+          src: assetUrl("sims/top/index.html?phase=p6"),
+          kind: "iframe-html",
+        },
+      },
+    ],
   },
   {
     id: "fru",

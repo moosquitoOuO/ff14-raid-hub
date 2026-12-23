@@ -1,0 +1,13 @@
+{
+  "translations": {
+    "一傳：南側安全示例": "First pass: South safe example",
+    "近": "N",
+    "遠": "F",
+    "危": "U",
+    "安": "S",
+    "閒": "–",
+    "甲蟲": "Beetle",
+    "危險側": "Danger side"
+  },
+  "keep": {}
+}

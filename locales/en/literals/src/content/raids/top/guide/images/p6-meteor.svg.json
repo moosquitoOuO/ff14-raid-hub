@@ -1,0 +1,13 @@
+{
+  "translations": {
+    "D3 固定": "D3 locked",
+    "D3 有距離衰減": "D3 has flare",
+    "D3 無距離衰減": "D3 no flare",
+    "D4 中央法系 LB3；D3 北→南遠敏 LB3。距離衰減分別拉到各正點。": "D4 caster LB3 center; D3 ranged LB3 A→C. Flares at cardinals.",
+    "五人": "5 stack",
+    "初始八方／LB": "Initial clocks / LB",
+    "宇宙流星：MT 與 D3 換位，D3 決定分攤方向": "Cosmo Meteor: swap MT/D3; D3 sets stack side",
+    "衰": "Flare"
+  },
+  "keep": {}
+}

@@ -1,0 +1,11 @@
+{
+  "translations": {
+    "小運動會：標記參考方向": "Intermission: marker positions",
+    "禁1": "Ig1",
+    "禁2": "Ig2",
+    "鏈1": "B1",
+    "鏈2": "B2",
+    "鎖鏈分攤，禁止無點名；攻擊散開。": "Bind stack; Ignore unmarked; Attack spread."
+  },
+  "keep": {}
+}

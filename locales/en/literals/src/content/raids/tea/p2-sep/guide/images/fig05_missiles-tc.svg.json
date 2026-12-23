@@ -1,0 +1,30 @@
+{
+  "translations": {
+    "水": "Water",
+    "P2 飛彈齊發：黃圈、地雷、計數三段": "P2 Missile Command: Yellow Circles, Mines, Enumeration",
+    "D3 D4 在東南場邊分開引導黃圈，朝彼此靠近後等地雷第二次鎖定，才轉北補位計數。圖示為本站固定 H1 上 H2 下的其中一種點名。": "D3/D4 separate at southeast wall to bait yellow circles, approach each other, wait for second mine lock, then north to fill Enumeration. Example uses site-fixed H1 upper and H2 lower.",
+    "TEA P2｜飛彈齊發": "TEA P2 | Missile Command",
+    "兩次最遠點名不能當成同一拍：先引黃圈，再引地雷，最後補位計數。": "The two farthest baits are separate: yellow circles first, mines second, then fill Enumeration.",
+    "01 · 第一次鎖定": "01 · First Lock",
+    "引導黃圈": "Bait Yellow Circles",
+    "D3 在 BC 約 4 點鐘；D4 靠 C 點。": "D3 around 4 o'clock between B/C; D4 near C.",
+    "正": "BJ",
+    "其他人不要搶到正義號最遠兩位。": "Everyone else must avoid stealing two farthest targets from BJ.",
+    "此時尚未出現地雷。": "No mines yet.",
+    "02 · 約兩秒後": "02 · About Two Seconds Later",
+    "靠近，引導地雷": "Approach to Bait Mines",
+    "黃圈已鎖；D3/D4 朝彼此移動。": "Yellow circles locked; D3/D4 approach.",
+    "再次選最遠兩位；地雷落在當下腳下。": "Two farthest selected again; mines lock beneath actual positions.",
+    "第二次鎖定前不可跑北。": "Do not move north before second lock.",
+    "03 · 地雷鎖定後": "03 · After Mines Lock",
+    "轉北，計數補位": "Turn North and Fill Enumeration",
+    "示例 D3／D4 同時中計數點名。": "Example: D3/D4 marked simultaneously.",
+    "兩圈恰好各三人；冰圈靠 D 水龍捲。": "Exactly three per circle; ice beside D tornado.",
+    "D1+D3 或 D2+D4 點名時交換補位。": "Swap if D1+D3 or D2+D4 are marked.",
+    "已鎖黃圈／橙色即死區": "Locked Yellow Circle / Lethal Orange Zone",
+    "第二次鎖定地雷（ST 階段 6 開減傷踩）": "Second Mine Lock (ST Mitigates and Clears in Stage 6)",
+    "寒冰圈：MT 西北／ST 西南": "Earth Missile (Ice): MT NW / ST SW",
+    "本站固定 H1 上／H2 下；箭頭示意，避開橙區及異色毒（交叉 D4 先、D3 後）；圈半徑非遊戲精確碼數。": "Site fixed H1 upper/H2 lower; illustrative arrows. Avoid orange AoEs and mixed Nisi (D4 crosses first, then D3). Radii are approximate."
+  },
+  "keep": {}
+}

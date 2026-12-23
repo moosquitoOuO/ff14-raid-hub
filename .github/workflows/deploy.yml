@@ -28,7 +28,10 @@ jobs:
           cache: npm
 
       - name: Install and check
-        run: npm ci && npm run check && npm run check:uwu && npm run check:m5s && npm run check:m678s && npm run check:tea
+        run: npm ci && npm run check && npm run check:uwu && npm run check:m5s && npm run check:m678s && npm run check:tea && npm run check:top
+
+      - name: Build both locales (strict translation coverage)
+        run: npm run build:all && node scripts/i18n/check-1211-results.mjs
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

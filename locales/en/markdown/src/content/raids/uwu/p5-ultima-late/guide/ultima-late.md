@@ -1,0 +1,86 @@
+# Ultima Weapon Later Half | Annihilation to primal finale
+
+> **Key point:** New Minto, green orb 3111, Suppression tank LB3. Know whether you have special duty, then follow group movement. Three common wipes: Wind healer rejoins too soon, Suppression gaol not broken, purple orbs merge before being intercepted.
+
+Starts at **Ultimate Annihilation**, then **Ultimate Suppression**, Ultima, Aetheric Boom, primal finale and enrage. Directions below are **absolute map directions**, A north, B east, C south, D west; 2/3 use this strat's markers, not other macros. MT/ST tanks, H1/H2 healers, D1–D4 DPS; TLB3 tank level-three Limit Break.
+
+## 1 | Ultimate Annihilation
+
+Ultima moves north, Garuda south, Ifrit/Titan SE/SW can swap. **Start with group; move separately only on assignment cue.**
+
+1. **Stack first, stay near boss during second Weight.** Face north, gather, dodge first Weight west, eat Flaming Crush together, dodge second east. Garuda donut overlaps; stay near Ultima hitbox instead of running outer. Ground AoEs sample positions, early dispersal spreads next puddles everywhere.
+2. **First Mesohigh and green ① appear: split while dodging third Weight.** Don't wait third resolve. D3 takes tether south; three green-① soakers go toward orb. H1/H2/D2/D4 gather west-front of boss, wait first Feather Rain bird call then go north 2; marked Searing Wind healer moves south instead at cue. Mesohigh consumes Thermal Low and damages nearby teammates. D3 returns north around edge after tether; don't bring Feather Rain to party's feet.
+3. **Green orb ① MT/ST/D1 together; ②③④ only MT.** Three first assigned players soak near boss's left foot, map SE; everyone else avoids explosion. MT plans personal mitigation for remaining three, north healer watches MT. Follow actual spawns, not fixed seconds. **③ moves toward a player immediately:** MT reads its actual trajectory, mitigates, intercepts between orb and target along safe path. Don't wait at spawn or cut into Wind healer, Titan Landslide or Ifrit cross.
+4. **Wind healer isolates south, takes second Mesohigh.** Whichever healer receives Wind goes; other heals north. Second tether usually appears around last orb; take on actual tether, not orb ③ cue. Searing Wind repeatedly hits nearby players; don't rejoin while active even if boss moves center.
+5. **North group and south healer independently read Ifrit/Titan.** Ifrit charges first, then Woken cross; don't ignore cross like Predation. Titan visible first Landslide and invisible follow-up; each group's route can differ. North moves outside first visible line then waits in that spot for invisible follow-up, no instant reverse. Wind healer moves toward Ifrit's side (SE/SW) and stays away from north. After both, watch Ifrit cross; as orb ③ moves, next Garuda donut incoming, move inward slightly even when chasing orb. Wind healer heal/shield self before second Mesohigh and solo south during heavy raidwide. After raidwide wait bird call/locked Feather Rain then move, still south not toward party. **Only rejoin when Wind icon disappears.**
+
+![Annihilation: green orbs north group, D3 first tether, Wind healer second, isolate both](annihilation.svg)
+
+> **3111 explained:** number of players hit by four green Aetheroplasm explosions: 3,1,1,1, **not shared damage**. Each additional hit adds 1 Ultima Aether gauge but makes corresponding purple orb pair farther apart, giving more time. ①→NW AD, ②→NE AB, ③→SE BC, ④→SW CD; thus MT takes AD second in finale. 3311 and 2211 are other strats, don't mix.
+
+**Return center to Suppression:** stay inside hitbox to dodge transitional Garuda donut; ST maintain second enmity, isolate Homing Lasers (planned mitigation/invuln). Ultima can transition early below 50%; if slower, watch plumes, MT frontal beams and knockback. Knockback can be prevented with shield fully absorbing damage or immunity. For double TLB3, tanks/healers check planned LB gauge before Suppression, not HP alone.
+
+## 2 | Ultimate Suppression
+
+Two major party mitigations cover first half, not full invulnerability. Ultima NE, Garuda NW, Titan SW, Ifrit SE, clones inside. Multiple Eruptions, two Mistral Songs, gaol and chasing light pillars overlap. **Do not mix individual Eruption routes from other strats.**
+
+| What you see | New Minto | Why |
+| --- | --- | --- |
+| Four corners spawn | MT slightly south, ST NW, healers/DPS center ★ | Tanks intercept heavy clone shots; gaol target also easy to hit |
+| First Eruption telegraph | MT first TLB3; ST/physical ranged raid mitigation; healers anti-interrupt and AoE healing/shields | One LB not enough; HP still drops while mitigated |
+| First LB buff ~2s remaining | MT second TLB3; healers keep healing, not wait for low HP | Overlap before Feather Rain/Mistral Song to prevent gap |
+| Feather Rain bird call, gaol attackable | Party ★→A→inside D, break gaol en route, gather inside D | Don't leave trapped player to die or stand in NE Ultima laser trying to break gaol; macro route mainly Feathers, doesn't guarantee arbitrary movement avoids laser |
+| Titan Landslides and stack | Party baits inside D; wait both beats then stack. ST takes Mesohigh at AD and returns, isolate AoE | Edge plumes explode; don't move to wall; ST tether not inside stack |
+| Last Feather Rain → raidwide → Ultima | Return mid, heal/shield; ST TLB3 first half of Ultima cast, don't wait end; MT assists boss mitigation | Double LB done doesn't mean next raidwide covered. Late cast or distant allies may miss buff |
+
+![Suppression opening and after Feather Rain party route, ST AD tether](suppression.svg)
+
+> **Wipe warning:** Before double LB confirm Thermal Low holders and later Mesohigh. Similar macros may have ST first two LBs and MT Ultima. This guide/sim follows Lily Doll/TC macro **MT twice → ST Ultima**. Don't swap based on another video mid-pull.
+
+## 3 | Aetheric Boom: intercept assigned purple orbs
+
+After Ultima, **ST TLB1 before knockback**. Four purple orb pairs move toward each other along connecting lines. **Two orbs merging wipes**, touch and detonate **both** orbs of each group, not only one or wait on line. Shield, confirm sectors, take knockback toward yours without wall.
+
+| Group | Path | Rule |
+| --- | --- | --- |
+| MT | **AB (NE) → AD (NW)** | Personal mitigation + Sprint, both AB then AD; confirm heals/shield/mitigation before second pair. AD has extra time from 3-person first green orb. |
+| ST | **BC (SE)** | After TLB1 intercept own pair, plan mitigation. |
+| H1/H2/D1–D4 | **CD (SW)** | Together for same pair so all receive heals/shields; don't independently assist MT. |
+
+![Purple orbs and finale waymarks: MT AB→AD, ST BC, party CD](boom.svg)
+
+## 4 | Primal finale and enrage
+
+**First primal determines order.** Three random players receive staggered Aetheroplasm explosions; regardless targets, party moves and stacks together. Primal raidwides from untargetable summons; Feint/Addle/Reprisal on Ultima won't mitigate them. Assign **party-applied mitigation, shields and AoE healing** across three primals; reserve small cooldowns for MT.
+
+| First | Order | Party positions |
+| --- | --- | --- |
+| Garuda | Wind → Fire → Earth | North of A→A→2 / 2→3 / 3→between 2/3→3 |
+| Ifrit | Fire → Wind → Earth | 2→3 / north of A→A→2 / 2→between 2/3→2 |
+| Titan | Earth → Fire → Wind | 2→between 2/3→2 / 2→3 / north of A→A→2 |
+
+- **Garuda:** wait north of A for point-blank, then enter A for immediate donut. Move to 2 with Feather Rain, don't wait for damage numbers before entering.
+- **Ifrit:** stack at 2 for Eruptions, Sprint to 3 on telegraph; dodge Eruption, charge and cross; share Aetheroplasm.
+- **Titan:** three Weight waves; move start→between 2/3→start together. Only Garuda-first Titan starts at 3.
+- **Final DPS:** boss returns north, full damage. At 100 Aether players are sequentially captured, then hard enrage. Capture animation is not stop-DPS cue.
+
+## Role quick reference
+
+| Role | Annihilation | Suppression | Orbs / finale |
+| --- | --- | --- | --- |
+| MT | Green ① with group, ②③④ solo; mitigate | Two TLB3s; assist boss mitigation mid | AB→AD; keep with party later |
+| ST | Green ①, second enmity afterwards | Early raid mit, D late Mesohigh, Ultima TLB3 | Pre-knockback LB1, BC |
+| H1/H2 | Wind south second tether; other north/MT healing | Anti-interrupt, healing/shield, possible gaol; free healer covers | CD; distribute three raid mits/shields and party heals |
+| D1 | Green ①, no other green | Break gaol/stack with party | CD; dodge together |
+| D2/D4 | North party, no green | Break gaol/stack with party | CD; dodge together |
+| D3 | First Mesohigh→south→north | Ranged raid mit, break gaol/stack | CD; dodge together |
+
+## Videos and references
+
+- [TC New Minto DRK MT perspective](https://www.youtube.com/watch?v=4I789E_sdkc&t=667s): 11:07 Annihilation, 12:05 Suppression, 13:18 finale.
+- [TC SGE H2 perspective](https://www.youtube.com/watch?v=tcX4OcNr4Lw): Titan sacrifice and Suppression TLB3.
+- [TC community Yezhiyue New Minto macro](https://forum.gamer.com.tw/C.php?bsn=17608&snA=28918); [Lily Doll original New Minto macro](https://na.finalfantasyxiv.com/lodestone/character/34120564/blog/5248065).
+- [Annihilation combat measurements and diagrams](https://asellog.com/uwu-annihilation/) ([event timeline](https://github.com/OverlayPlugin/cactbot/blob/main/ui/raidboss/data/04-sb/ultimate/ultima_weapon_ultimate.txt)) ([MT third-orb movement example](https://2aka-ff14.hatenablog.com/entry/2024/05/11/224521)) / [Suppression and finale measurements](https://asellog.com/uwu-suppression/): latter reverses tank LB assignments, not adopted here. [TC combat notes (green/purple orbs)](https://forum.gamer.com.tw/G2.php?bsn=17608&gothis=74613&page=1&snA=20444).
+- [Clees world-first mechanic notes](https://clees.me/guides/uwu/): cross-check mechanics, not its 3311 green orb strategy.
+
+Solo simulator resolves by time, position, action state; practice relative directions, markers, duties and sequence. Collisions, coordinates, timing and mitigation use training scales, not server exact values. Confirm macro before joining any different waymark or assignment group.

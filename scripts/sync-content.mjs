@@ -105,4 +105,8 @@ copyDir(join(root, "src/content/raids/dsr/guide/images"), join(root, "public/gui
 copyDir(join(root, "src/content/raids/fru/realtime"), join(root, "public/sims/fru"));
 copyDir(join(root, "src/content/raids/fru/guide/images"), join(root, "public/guides/fru/images"));
 
+// TOP 莫古力 uses one real-time host and original phase illustrations.
+copyDir(join(root, "src/content/raids/top/realtime"), join(root, "public/sims/top"));
+copyDir(join(root, "src/content/raids/top/guide/images"), join(root, "public/guides/top/images"));
+
 console.log("Synced simulator hosts and guide diagrams into public/.");

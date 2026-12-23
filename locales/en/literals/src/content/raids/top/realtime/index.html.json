@@ -1,0 +1,16 @@
+{
+  "translations": {
+    "絕 歐米茄驗證戰・莫古力模擬器": "The Omega Protocol (Ultimate) · Moogle Simulator",
+    "TOP · 莫古力模擬器": "TOP · Moogle Simulator",
+    "選擇職能與練習段。以 WASD、方向鍵或觸控走位；隊友會按莫古力打法跑機制。IJKL 或點場地原地轉向，Q 使用機制專用技能。": "Choose your role and drill. Move with WASD, arrow keys or touch; teammates follow the Moogle strategy. IJKL or click arena to turn in place, Q for mechanic-specific actions.",
+    "絕歐米茄戰鬥場地，場地標記依該階段顯示。使用 WASD 或方向鍵走位。": "TOP arena with phase-specific waymarks. Use WASD or arrow keys to move.",
+    "WASD／方向鍵移動・IJKL 或點場地面向・Q 機制技能": "WASD/arrows move · IJKL or click arena to face · Q mechanic action",
+    "Q 技能": "Q Action",
+    "原地轉向": "Turn in Place",
+    "面北 I": "Face North I",
+    "面東 L": "Face East L",
+    "面南 K": "Face South K",
+    "面西 J": "Face West J",
+    "莫古力攻略組全套（繁中固定團使用、通關影片有實證）；不混用其他野團巨集。各段以攻略與記錄時間軸建模；未有精確數據的幾何及部分提示時機採練習近似。只模擬走位及標示的機制技能，不模擬完整輸出、減傷或補血。": "Full Moogle strategy (used by TC statics and supported by clear footage); no mixed PF macros. Timelines follow guide and log evidence. Geometry and cue timing without precise data are training approximations. Simulates movement and marked mechanic actions only, not full damage, mitigation or healing."
+  }
+}

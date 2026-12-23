@@ -1,0 +1,14 @@
+{
+  "translations": {
+    "水球瞄準與避球概念": "Embolus Targeting and Avoidance",
+    "兩水球瞄準先前的王位置直線前進。團隊沿南邊外圈往西南移動；H1 拉離該側小怪。": "Two Embolus orbs travel straight toward previous boss positions. Party moves southwest along southern edge; H1 pulls that side's doll away.",
+    "舊王位": "Previous Boss Position",
+    "球出來，別抄捷徑": "Orbs: No Shortcuts",
+    "藍色虛線：球朝先前的王位前進。": "Blue: orbs target old boss spot.",
+    "金色箭頭：七人沿外側往西南。": "Gold: party moves SW outside.",
+    "綠色：H1 拉離西南小怪。": "Green: H1 pulls SW doll.",
+    "人、王、小怪都不能碰球。": "Avoid all orb contact.",
+    "僅示意一種球線，不是固定落點。": "Example, not fixed positions."
+  },
+  "keep": {}
+}

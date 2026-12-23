@@ -1,0 +1,10 @@
+{
+  "translations": {
+    "同符號高順位在左，低順位在右。": "Matching symbols: high left, low right.",
+    "眼": "Eye",
+    "索尼連線：眼睛為新北": "Party Synergy: eye as new north",
+    "近線：同序": "Mid: same order",
+    "遠線：右組倒序": "Remote: right reversed"
+  },
+  "keep": {}
+}

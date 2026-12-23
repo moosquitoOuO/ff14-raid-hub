@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="一運：眼睛為北，綠左藍右"><rect width="600" height="450" rx="12" fill="#121c2b"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#e9c37e" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<text x="300" y="28" fill="#ead9b6" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold">一運：眼睛為北，綠左藍右</text>
+<circle cx="300" cy="238" r="180" fill="#1b293b" stroke="#758299" stroke-width="2"/>
+<circle cx="300" cy="238" r="45" fill="none" stroke="#374b62" stroke-dasharray="5 5"/>
+<circle cx="300" cy="238" r="90" fill="none" stroke="#374b62" stroke-dasharray="5 5"/>
+<circle cx="300" cy="238" r="135" fill="none" stroke="#374b62" stroke-dasharray="5 5"/>
+<text x="300.0" y="125.0" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#6f8298">A</text>
+<text x="382.73149339882605" y="159.26850660117393" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#6f8298">1</text>
+<text x="417.0" y="242.0" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#6f8298">B</text>
+<text x="382.73149339882605" y="324.73149339882605" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#6f8298">2</text>
+<text x="300.0" y="359.0" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#6f8298">C</text>
+<text x="217.26850660117395" y="324.73149339882605" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#6f8298">3</text>
+<text x="183.0" y="242.00000000000003" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#6f8298">D</text>
+<text x="217.26850660117393" y="159.26850660117395" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#6f8298">4</text>
+<path d="M201 157L156 148" stroke="#e9c37e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M201 319L156 328" stroke="#e9c37e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M237 157L282 85" stroke="#e9c37e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M237 319L282 391" stroke="#e9c37e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M408 211L444 148" stroke="#e9c37e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M408 265L444 328" stroke="#e9c37e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M372 175L300 202" stroke="#e9c37e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<path d="M372 301L300 274" stroke="#e9c37e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+<circle cx="201" cy="157" r="10" stroke="#f4efdf" fill="#9ce0ad" stroke-width="1.5"/><text x="201" y="161" font-family="sans-serif" font-size="10" font-weight="bold" fill="#10202d" text-anchor="middle">外</text>
+<circle cx="201" cy="319" r="10" stroke="#f4efdf" fill="#9ce0ad" stroke-width="1.5"/><text x="201" y="323" font-family="sans-serif" font-size="10" font-weight="bold" fill="#10202d" text-anchor="middle">外</text>
+<circle cx="237" cy="157" r="10" stroke="#f4efdf" fill="#9ce0ad" stroke-width="1.5"/><text x="237" y="161" font-family="sans-serif" font-size="10" font-weight="bold" fill="#10202d" text-anchor="middle">內</text>
+<circle cx="237" cy="319" r="10" stroke="#f4efdf" fill="#9ce0ad" stroke-width="1.5"/><text x="237" y="323" font-family="sans-serif" font-size="10" font-weight="bold" fill="#10202d" text-anchor="middle">內</text>
+<circle cx="408" cy="211" r="10" stroke="#f4efdf" fill="#8fbdff" stroke-width="1.5"/><text x="408" y="215" font-family="sans-serif" font-size="10" font-weight="bold" fill="#10202d" text-anchor="middle">外</text>
+<circle cx="408" cy="265" r="10" stroke="#f4efdf" fill="#8fbdff" stroke-width="1.5"/><text x="408" y="269" font-family="sans-serif" font-size="10" font-weight="bold" fill="#10202d" text-anchor="middle">外</text>
+<circle cx="372" cy="175" r="10" stroke="#f4efdf" fill="#8fbdff" stroke-width="1.5"/><text x="372" y="179" font-family="sans-serif" font-size="10" font-weight="bold" fill="#10202d" text-anchor="middle">內</text>
+<circle cx="372" cy="301" r="10" stroke="#f4efdf" fill="#8fbdff" stroke-width="1.5"/><text x="372" y="305" font-family="sans-serif" font-size="10" font-weight="bold" fill="#10202d" text-anchor="middle">內</text>
+<text x="300" y="67" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#f0dbb6">眼睛</text>
+<text x="93" y="238" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#f0dbb6">甲蟲 Ω</text>
+<text x="507" y="238" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#f0dbb6">Final Ω</text>
+<text x="300" y="238" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#f0dbb6">盾擊</text>
+</svg>

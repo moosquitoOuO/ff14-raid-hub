@@ -1,0 +1,11 @@
+{
+  "translations": {
+    "三男方向為新北：擊退分攤": "Three M clones: new north / knockback",
+    "右組": "Right",
+    "左組": "Left",
+    "左組西；近線右組南、遠線右組東。": "Left west; right Mid south, Remote east.",
+    "近線": "Mid",
+    "遠線": "Remote"
+  },
+  "keep": {}
+}

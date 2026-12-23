@@ -24,7 +24,9 @@ TUUF Elemental 原版與繁中 PF 固定冰火 2／332-116-116 參考變體，�
 
 繁中服日野主流：P1–P3 Lily Doll、P4–P5 ぬけまる，採啟示基準、扇前調整、1:7、赤爆走。含冰塊階段（P2.5），六階段圖解、可實際走位的八人模擬及分段練習。使用 `npm run check:fru` 驗證，詳情見 [FRU 來源與範圍](src/content/raids/fru/README.md)。
 
-TOP 仍預留欄位。
+## 絕 歐米茄驗證戰（TOP，絕歐）
+
+採莫古力攻略組全套（不同繁中固定團招募與實際通關影片佐證；非最新野團招募的統計結論）。六階段圖文、即時走位與分段練習；不混用其他巨集。詳見 [TOP 來源與範圍](src/content/raids/top/README.md)。
 
 線上版：https://moosquitoOuO.github.io/ff14-raid-hub/
 

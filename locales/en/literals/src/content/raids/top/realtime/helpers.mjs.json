@@ -1,0 +1,7 @@
+{
+  "translations": {
+    "未到對應處理區": "Not in assigned mechanic area",
+    "個人範圍重疊": "Personal AoEs overlap",
+    "分攤人數不符": "Incorrect stack count"
+  }
+}

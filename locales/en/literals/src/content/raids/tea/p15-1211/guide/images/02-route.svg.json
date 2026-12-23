@@ -1,0 +1,23 @@
+{
+  "translations": {
+    "相對線號與各組就位點": "Relative Lines and Pair Positions",
+    "本例以北起，順時針依次為線一東北、線二東、線三東南、線四南、線五西南。": "North start example: line 1 NE, line 2 E, line 3 SE, line 4 S, line 5 SW clockwise.",
+    "同一條路，依起點旋轉": "Same Route, Rotate to Starting Direction",
+    "北起示例  ／  起點不計線號": "North Start Example / Starting line = 0",
+    "起點（北）": "Start (North)",
+    "首炸後進炸區": "Enter after explosion",
+    "線 1｜1・2": "Line 1 | 1/2",
+    "2 炸後": "After Explosion 2",
+    "線 2": "Line 2",
+    "經過，不就位": "Pass Through",
+    "線 3｜3・4": "Line 3 | 3/4",
+    "4 炸後": "After Explosion 4",
+    "線 4｜5・6": "Line 4 | 5/6",
+    "6 炸後": "After Explosion 6",
+    "線 5｜7・8": "Line 5 | 7/8",
+    "7 炸後": "After Explosion 7",
+    "中央爆炸": "Center Explosions",
+    "第 5、10 炸": "Explosions 5 and 10"
+  },
+  "keep": {}
+}

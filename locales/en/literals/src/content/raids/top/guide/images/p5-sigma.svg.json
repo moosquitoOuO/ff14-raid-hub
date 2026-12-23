@@ -1,0 +1,13 @@
+{
+  "translations": {
+    "二運中遠線塔，場標中間塔忽略的範例": "Sigma Mid and Remote Glitch towers; ignore the tower directly behind",
+    "故障：中 · 六塔": "Mid Glitch · Six towers",
+    "轉 22.5°": "Turn 22.5°",
+    "A 轉半格，忽略正後方單塔": "A turns halfway; ignore the tower behind",
+    "去另一側唯一鄰近單塔": "Take the other adjacent single tower",
+    "故障：遠 · 五塔": "Remote Glitch · Five towers",
+    "A 轉半格，相鄰雙塔優先": "A turns halfway; adjacent double first",
+    "遠線落在塔外緣拉長連線": "Land on outer edge to stretch tether"
+  },
+  "keep": {}
+}

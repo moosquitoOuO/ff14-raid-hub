@@ -1,0 +1,10 @@
+{
+  "translations": {
+    "例：順時針地火": "Example: CW AoEs",
+    "兩次波動砲：C 點擋槍": "Two Wave Cannons: stack C",
+    "六人": "6 stack",
+    "限制解除：看第一顆地火，六圈依次落地": "Unlimited Wave Cannon: read first AoE, six baits",
+    "順時針示例；逆時針鏡像。地火與黃圈各自獨立判定。": "CW example; mirror CCW. Ground AoEs and baits resolve separately."
+  },
+  "keep": {}
+}

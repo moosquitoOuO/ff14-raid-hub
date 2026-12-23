@@ -95,7 +95,7 @@ async function smokeSimulator(spec, frame) {
     }, stateOpts);
     return "real-time-clock-start";
   }
-  if (/^(?:m[5-8]s|dsr|fru)\//.test(spec.name)) {
+  if (/^(?:m[5-8]s|dsr|fru|top)\//.test(spec.name)) {
     const phase = spec.name.split("/")[1];
     if (new URL(frame.url()).searchParams.get("phase") !== phase) fail(spec.name + ": wrong iframe phase");
     await frame.waitForFunction((id) => document.querySelector("#phase")?.value === id, stateOpts, phase);
@@ -109,12 +109,14 @@ async function smokeSimulator(spec, frame) {
       Number(document.documentElement.dataset.elapsed)>1.2 && Number(document.documentElement.dataset.x)<-10, stateOpts);
     const initialX = await frame.evaluate(() => Number(document.documentElement.dataset.x));
     const keyboard = frame.page().keyboard;
-    await keyboard.down("d");
+    const direction = spec.name.startsWith("top/") && initialX > 16 ? -1 : 1;
+    const key = direction > 0 ? "d" : "a";
+    await keyboard.down(key);
     try {
-      await frame.waitForFunction((x) =>
-        Number(document.documentElement.dataset.x) > x + 0.3, stateOpts, initialX);
+      await frame.waitForFunction((x, direction) =>
+        direction * (Number(document.documentElement.dataset.x) - x) > 0.3, stateOpts, initialX, direction);
     } finally {
-      await keyboard.up("d");
+      await keyboard.up(key);
     }
     await frame.click("#pause");
     await frame.waitForFunction(() => document.documentElement.dataset.running === "false", stateOpts);
