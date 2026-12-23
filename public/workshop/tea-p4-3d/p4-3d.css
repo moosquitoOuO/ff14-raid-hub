@@ -1,3 +1,4 @@
+@import url("../shared/teaching-overlay.css");
 /* Same warm brass / cool cyan workshop visual language, and a transparent lesson
    over (not above) the arena. The source 2D canvas remains available if WebGL fails. */
 .p4-canvas-wrap{isolation:isolate;position:relative}
