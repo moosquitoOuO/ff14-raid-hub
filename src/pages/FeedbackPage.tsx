@@ -51,6 +51,16 @@ function FeedbackForm({ context }: { context: ReportContext | null }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [message, setMessage] = useState("");
   const [receipt, setReceipt] = useState("");
+  const successRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (status !== "sent") return;
+    // The shorter receipt replaces a tall form. Reset scroll *after* the
+    // replacement has committed; otherwise scroll anchoring can leave the
+    // return link covered by the sticky header on a small screen.
+    successRef.current?.focus({ preventScroll: true });
+    const frame = requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [status]);
   const inFlight = useRef(false);
   const retry = useRef<{ payload: string; id: string } | null>(null);
   const chosen = categories.find((category) => category.id === kind);
@@ -102,7 +112,7 @@ function FeedbackForm({ context }: { context: ReportContext | null }) {
   }
 
   return status === "sent" ? (
-    <section className="feedback-success" role="status">
+    <section ref={successRef} tabIndex={-1} className="feedback-success" role="status">
       <h2>已收到回報</h2>
       <p>回報編號：<code>{receipt}</code></p>
       <button className="ghost-btn" onClick={() => { setKind(context?.view ?? ""); setStatus("idle"); }}>再填一份</button>

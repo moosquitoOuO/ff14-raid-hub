@@ -455,9 +455,9 @@ try {
     }
     const links = await navigationPage.$$eval(".header-nav a", (anchors) =>
       anchors.map((anchor) => anchor.getAttribute("href")));
+    if (await navigationPage.$eval(".brand-lockup", anchor => anchor.getAttribute("href")) !== "#/") fail("brand must return home");
     const expected = ["#/category/ultimate", "#/category/savage", "#/workshop"];
     if (new URL(navigationPage.url()).hash === "#/") {
-      expected.unshift("#/");
       expected.push("#/gallery");
     }
     if (expectedRaid) expected.push(`#/raid/${expectedRaid}`);
@@ -551,6 +551,7 @@ try {
         await navigationPage.waitForFunction(theme => document.documentElement.dataset.theme === theme, {}, theme);
       }
       await assertHomeBanner();
+      await navigationPage.click(".raid-dropdown-trigger");
       await navigationPage.click('.header-nav a[href="#/category/ultimate"]');
       await waitForRoute("/category/ultimate");
       await assertList(expectedUltimate, ultimate);
@@ -565,6 +566,7 @@ try {
         await waitForRoute("/category/ultimate");
         await assertList(expectedUltimate, ultimate);
       }
+      await navigationPage.click(".raid-dropdown-trigger");
       await navigationPage.click('.header-nav a[href="#/category/savage"]');
       await waitForRoute("/category/savage");
       await assertList([seriesRoute], savage);

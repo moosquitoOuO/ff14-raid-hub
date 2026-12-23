@@ -117,9 +117,11 @@ try {
   await page.click(`${ult} .carousel-edge--prev`);
   await movement("previous", first);
   // Category overview remains a stacked list, not a carousel.
+  await page.click(".raid-dropdown-trigger");
   await page.click('.header-nav a[href="#/category/ultimate"]');
   await page.waitForSelector('[data-category="ultimate"] .raid-list');
   assert.equal(await page.$(".raid-carousel"), null);
+  await page.click(".raid-dropdown-trigger");
   await page.click('.header-nav a[href="#/category/savage"]');
   await page.waitForSelector('[data-category="savage"] .raid-list');
   assert.equal(await page.$(".raid-carousel"), null);

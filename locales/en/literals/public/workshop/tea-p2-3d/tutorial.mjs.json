@@ -142,7 +142,10 @@
     "（青色標記，V 俯視可查看）": " (cyan marker; press V for overhead)",
     "。先沿障礙外側繞往 ": ". First go around the obstacle toward ",
     "，勿直穿隊友或危險區": "; do not cut through teammates or hazards",
-    "原因：": "Why: "
+    "原因：": "Why: ",
+    "（青色標記）": " (cyan marker)",
+    "中央小圓圈・": "Small central ring · ",
+    "先散開到場中央小圓圈上的八方點，不是場邊或較大的內圈。": "Spread to your eight-direction position on the small central ring, not the outer edge or the larger inner ring."
   },
   "keep": {}
 }
