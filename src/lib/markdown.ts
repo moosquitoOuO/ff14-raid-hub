@@ -160,6 +160,12 @@ function rewriteHtmlIdAnchors(node: MdNode): void {
   for (let index = 0; index < node.children.length; index += 1) {
     const child = node.children[index];
     if (child.type === "html" && typeof child.value === "string") {
+      // Convert only an exact, attribute-free line break into a Markdown node.
+      // No raw HTML is enabled, and code spans/blocks remain literal.
+      if (/^<br\s*\/?\s*>$/i.test(child.value.trim())) {
+        next.push({ type: "break" });
+        continue;
+      }
       const id = htmlAnchorId(child.value);
       if (id) {
         next.push(makeGuideAnchor(id));

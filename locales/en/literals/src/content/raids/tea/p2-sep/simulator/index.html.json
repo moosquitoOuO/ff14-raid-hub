@@ -443,7 +443,18 @@
     "轉左": "Rotate Left",
     "轉右": "Rotate Right",
     "觸控機制技能": "Touch Mechanic Actions",
-    "時間\\s*([\\d.]+)": "Time\\s*([\\d.]+)"
+    "時間\\s*([\\d.]+)": "Time\\s*([\\d.]+)",
+    "本次結果不代表未練習階段或無重試的全程通關。": "This result does not count unplayed stages or a full clear without retries.",
+    " 次": "",
+    "本次重試：": "Retries this run: ",
+    "絕亞歷山大 P2（sep改）：": "The Epic of Alexander P2 (modified SEP): ",
+    "；雙 Boss 輸出檢定不在模擬範圍。": "; the two-boss DPS check is not simulated.",
+    " 段）": " stages)",
+    " 階段（共 ": " (",
+    "本次完成第 ": "Completed stages ",
+    "練習完成": "Practice complete",
+    "示範完成": "Demonstration complete",
+    "全程通關": "Full clear"
   },
   "keep": {}
 }

@@ -70,7 +70,17 @@ class P2Arena{
     const me=players[state.playerRole],target=v(me.x,me.y,1.4),dist=this.distance;this.camera.position.copy(target).add(new THREE.Vector3(Math.sin(this.orbit)*Math.cos(this.pitch)*dist,Math.sin(this.pitch)*dist,Math.cos(this.orbit)*Math.cos(this.pitch)*dist));this.camera.lookAt(target.clone().add(new THREE.Vector3(-Math.sin(this.orbit)*3,0,-Math.cos(this.orbit)*3)));if(lesson){const lessonCamera=this.overhead?this.top:this.camera;lessonCamera.updateMatrixWorld();window.__P2_TEACHING__?.place(v(lesson.x,lesson.y,.16).project(lessonCamera));}this.scene.background.set(document.documentElement.dataset.theme==='light'?'#5b5148':'#111722');this.renderer.render(this.scene,this.overhead?this.top:this.camera);
   }
 }
-function initialise(){createTutorial(bridge);let arena;try{arena=new P2Arena()}catch(e){const p=document.createElement('p');p.className='p2-webgl-fallback';p.textContent='此裝置未能啟用 WebGL 2，保留原本 2D 練習版本，機制判定完全相同。';box.after(p);bindFullscreenLayout();return;}
+// A non-WebGL device still shows the exact same canonical coaching target.
+function bindFallbackCoach(tutorial){
+  const ns='http://www.w3.org/2000/svg',svg=$('arenaSvg'),g=document.createElementNS(ns,'g');
+  g.id='p2-fallback-coach-marker';g.setAttribute('pointer-events','none');g.setAttribute('aria-hidden','true');g.style.display='none';
+  const ring=document.createElementNS(ns,'circle');for(const [k,val] of Object.entries({r:7,fill:'none',stroke:'#56edf5','stroke-width':2.2}))ring.setAttribute(k,String(val));
+  const cross=document.createElementNS(ns,'path');for(const [k,val] of Object.entries({d:'M -3 0 H 3 M 0 -3 V 3',stroke:'#56edf5','stroke-width':1.4,fill:'none'}))cross.setAttribute(k,String(val));
+  g.append(ring,cross);svg.append(g);
+  function loop(){requestAnimationFrame(loop);const goal=tutorial.guide();g.style.display=goal?'':'none';if(goal){g.setAttribute('transform',`translate(${goal.x*100}, ${goal.y*100})`);tutorial.place({x:goal.x/1.2,y:-goal.y/1.2});}}
+  loop();
+}
+function initialise(){const tutorial=createTutorial(bridge);let arena;try{arena=new P2Arena()}catch(e){const p=document.createElement('p');p.className='p2-webgl-fallback';p.textContent='此裝置未能啟用 WebGL 2，保留原本 2D 練習版本，機制判定完全相同。';box.after(p);bindFullscreenLayout();bindFallbackCoach(tutorial);return;}
   const cv=arena.renderer.domElement,controls=document.createElement('div'),badge=document.createElement('div');controls.className='p2-camera';badge.className='p2-view-label';box.append(badge);box.after(controls);
   const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>{fn();cv.focus({preventScroll:true})});controls.append(b);return b;};const toggle=btn('V 戰術俯視',()=>arena.overhead=!arena.overhead);btn('−',()=>arena.zoom(3));btn('+',()=>arena.zoom(-3));btn('↶',()=>arena.drag(32,0));btn('↷',()=>arena.drag(-32,0));btn('鏡頭復位',()=>arena.reset());const note=document.createElement('span');note.textContent='WASD 依鏡頭走位（右鍵 W 前進、A/D 側移；V 俯視北向）｜左鍵點擊走位、拖曳只轉鏡頭｜右鍵鎖定並轉角色面向・鬆開解鎖｜觸控走位・滾輪縮放';controls.append(note);
   bindFullscreenLayout();

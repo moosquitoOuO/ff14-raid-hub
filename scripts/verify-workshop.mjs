@@ -162,6 +162,7 @@ try {
       await expectRoute("/");
       await page.waitForSelector(".home-workshop-entry", { visible: true });
       for (const category of ["ultimate", "savage"]) {
+        await page.click(".raid-dropdown-trigger");
         await page.click(`.header-nav a[href="#/category/${category}"]`);
         await expectRoute("/category/" + category);
         await page.waitForSelector(`[data-category="${category}"] .raid-list`);

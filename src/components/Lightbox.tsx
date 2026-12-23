@@ -32,7 +32,7 @@ function ImageDialog({ image, onClose }: { image: LightboxImage; onClose: () => 
     const viewport = viewportRef.current;
     const img = imageRef.current;
     if (!viewport || !img?.naturalWidth || !viewport.clientHeight) return;
-    const fitRatio = Math.min(1, viewport.clientWidth / img.naturalWidth, viewport.clientHeight / img.naturalHeight);
+    const fitRatio = Math.min(viewport.clientWidth / img.naturalWidth, viewport.clientHeight / img.naturalHeight);
     const width = Math.floor(img.naturalWidth * fitRatio);
     const height = Math.floor(img.naturalHeight * fitRatio);
     setBase((current) => current?.width === width && current.height === height ? current : { width, height });

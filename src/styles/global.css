@@ -1861,7 +1861,7 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
 .site-header .theme-icon-toggle { display:inline-grid;place-items:center;min-width:38px;min-height:38px;padding:6px; }
 .site-header .theme-icon-toggle svg { display:block;flex:none; }
 .site-header .locale-toggle { display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;text-decoration:none; }
-.site-header .theme-icon-toggle:focus-visible,.site-header .locale-toggle:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
+.site-header .theme-icon-toggle:focus-visible,.site-header .locale-toggle:focus-visible { outline:2px solid var(--focus);outline-offset:-2px; }
 @media (max-width: 600px) { .site-header .theme-icon-toggle,.site-header .locale-toggle { min-width:32px;min-height:32px;padding:4px; } }
 
 @media(max-width: 380px) {
@@ -1869,4 +1869,284 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
   html[lang="en"] .cinematic-categories .section-head > div { min-width:0;flex-wrap:wrap;gap:4px 7px; }
   html[lang="en"] .cinematic-categories .section-title { font-size:1.12rem; }
   html[lang="en"] .cinematic-categories .section-head .ghost-btn { margin-inline-start:auto; }
+}
+
+/* Compact header: plain primary links, a restrained active underline, and
+   one lightweight utility group. Only the site header is affected. */
+.site-header,
+.cinematic-shell .site-header,
+.app-shell.sim-mode .site-header {
+  --header-control-height: 44px;
+  --header-link-color: var(--text-muted);
+  min-height: 62px;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding-block: 8px;
+}
+.cinematic-shell .site-header { --header-link-color: var(--home-muted); }
+.site-header .brand-lockup {
+  min-height: var(--header-control-height);
+  flex: 0 1 auto;
+  gap: 9px;
+}
+.site-header .brand-mark,
+.cinematic-shell .site-header .brand-mark { width: 36px; height: 36px; }
+.site-header .brand-title,
+.cinematic-shell .site-header .brand-title { font-size: 1rem; line-height: 1.35; }
+.site-header .brand-copy { display: block; }
+.site-header .brand-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-header .header-actions,
+.cinematic-shell .site-header .header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.site-header .header-nav,
+.cinematic-shell .site-header .header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+.site-header .nav-link,
+.site-header .header-icon-link,
+.site-header .locale-toggle,
+.site-header .theme-icon-toggle,
+.cinematic-shell .site-header .nav-link,
+.cinematic-shell .site-header .home-feedback {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--header-control-height);
+  min-height: var(--header-control-height);
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--header-link-color);
+  line-height: 1.2;
+  font-size: .88rem;
+  font-weight: 640;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header .nav-link:hover,
+.site-header .header-icon-link:hover,
+.site-header .locale-toggle:hover,
+.site-header .theme-icon-toggle:hover,
+.cinematic-shell .site-header .nav-link:hover,
+.cinematic-shell .site-header .home-feedback:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.site-header .nav-link[aria-current="page"],
+.site-header .nav-link.nav-current-category,
+.cinematic-shell .site-header .nav-link[aria-current="page"] {
+  border: 0;
+  background: transparent;
+  color: var(--brass-bright);
+}
+.site-header .nav-link[aria-current="page"]::after,
+.site-header .nav-link.nav-current-category::after {
+  position: absolute;
+  content: "";
+  height: 2px;
+  border-radius: 1px;
+  inset-inline: 11px;
+  bottom: 4px;
+  background: var(--brass);
+}
+.site-header .raid-nav-current {
+  margin-inline-start: 5px;
+  padding-inline: 9px;
+  color: var(--brass-bright);
+  font-size: .79rem;
+}
+.site-header .raid-nav-full { display: none; }
+.site-header .raid-nav-short { display: inline; }
+.site-header .workshop-nav-full { display: inline; }
+.site-header .workshop-nav-short { display: none; }
+.site-header .header-tools {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 1px;
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 9px;
+}
+.site-header .header-icon-link,
+.site-header .theme-icon-toggle,
+.site-header .locale-toggle {
+  width: var(--header-control-height);
+  padding: 0;
+  flex: 0 0 auto;
+}
+.site-header .header-gallery { margin-inline-start: 4px; }
+.site-header .locale-toggle {
+  font-size: .79rem;
+  font-weight: 750;
+  letter-spacing: .025em;
+}
+.site-header .header-icon-link svg,
+.site-header .theme-icon-toggle svg { flex: none; display: block; }
+.site-header :is(a,button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+@media (max-width: 960px) {
+  .site-header .workshop-nav-full { display: none; }
+  .site-header .workshop-nav-short { display: inline; }
+  .site-header .header-actions,
+  .cinematic-shell .site-header .header-actions { gap: 7px; }
+  .site-header .header-tools { padding-inline-start: 5px; }
+}
+@media (max-width: 760px) {
+  .site-header,
+  .cinematic-shell .site-header,
+  .app-shell.sim-mode .site-header {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 0 4px;
+    min-height: 0;
+    padding: 4px 12px;
+  }
+  .site-header .brand-lockup,
+  .cinematic-shell .site-header .brand-lockup { grid-area: 1 / 1; min-width: 0; gap: 7px; }
+  .site-header .brand-mark,
+  .cinematic-shell .site-header .brand-mark { width: 32px; height: 32px; }
+  .site-header .brand-title,
+  .cinematic-shell .site-header .brand-title,
+  .app-shell.sim-mode .site-header .brand-title {
+    display: block;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: .84rem;
+    letter-spacing: .02em;
+  }
+  .site-header .header-actions,
+  .cinematic-shell .site-header .header-actions { display: contents; }
+  .site-header .header-tools {
+    grid-area: 1 / 2;
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    gap: 0;
+  }
+  .site-header .header-nav,
+  .cinematic-shell .site-header .header-nav {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-content: center;
+    gap: 3px;
+    border-top: 1px solid var(--line);
+  }
+  .site-header .nav-link,
+  .cinematic-shell .site-header .nav-link { padding-inline: 9px; }
+}
+
+/* Most phones have enough space for one line with short link labels and a
+   compass home button. On very narrow screens the two-row version above keeps
+   every target at 44px. Feedback is still available from the footer. */
+@media (min-width: 320px) and (max-width: 760px) {
+  .site-header,
+  .cinematic-shell .site-header,
+  .app-shell.sim-mode .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 4px 5px;
+  }
+  .site-header .brand-lockup,
+  .cinematic-shell .site-header .brand-lockup { min-width: 44px; }
+  .site-header .header-actions,
+  .cinematic-shell .site-header .header-actions { display: flex; gap: 1px; }
+  .site-header .header-nav,
+  .cinematic-shell .site-header .header-nav {
+    gap: 0;
+    border-top: 0;
+  }
+  .site-header .nav-link,
+  .cinematic-shell .site-header .nav-link { padding-inline: 5px; font-size: .78rem; }
+  .site-header .header-gallery,
+  .site-header .raid-nav-current { margin-inline-start: 0; }
+  .site-header .nav-link[aria-current="page"]::after,
+  .site-header .nav-link.nav-current-category::after { inset-inline: 6px; }
+}
+@media (min-width: 320px) and (max-width: 519px) {
+  .site-header .brand-lockup { justify-content: center; }
+  .site-header .brand-copy { display: none; }
+}
+@media (min-width: 320px) and (max-width: 579px) {
+  .site-header .home-feedback,
+  .cinematic-shell .site-header .home-feedback { display: none; }
+}
+
+
+/* One compact raid disclosure; the absolute panel is contiguous with its
+   trigger so crossing from a fine pointer does not dismiss it. */
+.site-header .raid-dropdown { position: relative; flex: 0 0 auto; }
+.site-header .raid-dropdown-trigger {
+  gap: 5px;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 640;
+  line-height: 1.2;
+}
+.site-header .raid-dropdown-trigger svg { flex: none; }
+.site-header .raid-dropdown-trigger[aria-expanded="true"] {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.site-header .raid-dropdown-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+.site-header .raid-dropdown-options {
+  position: absolute;
+  inset-block-start: calc(100% - 1px);
+  inset-inline-start: 0;
+  z-index: 2;
+  min-width: 154px;
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+}
+.site-header .raid-dropdown-options[hidden] { display: none; }
+.site-header .raid-dropdown-option {
+  min-height: 44px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  line-height: 1.35;
+  text-decoration: none;
+  font-weight: 640;
+  font-size: .88rem;
+}
+.site-header .raid-dropdown-option:hover {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+.site-header .raid-dropdown-option[aria-current] {
+  color: var(--brass-bright);
+  background: var(--bg-soft);
+}
+.site-header .raid-dropdown :is(button,a):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+@media (min-width: 320px) and (max-width: 760px) {
+  .site-header .raid-dropdown-trigger { font-size: .78rem; gap: 4px; }
 }

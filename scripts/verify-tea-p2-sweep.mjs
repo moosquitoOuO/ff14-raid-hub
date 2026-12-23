@@ -12,7 +12,7 @@ for(const mode of ['dps_to_tn','vaccine_to_poison']){
 for(const seed of process.env.SEED_LIST?process.env.SEED_LIST.split(",").map(Number):Array.from({length:limit-Number(process.env.SEED_START??1)+1},(_,i)=>i+Number(process.env.SEED_START??1)))for(const role of process.env.ALL_ROLES==="1"?roles:[roles[(seed-1)%8]]){
  const res=await f.evaluate(({role,seed,mode})=>{
  const sim=window.__TEA_SIM__;sim.testHooks.resetDemoForTest(seed,role,mode);sim.testHooks.stepForTest(210);
- return {ok:document.querySelector('#modalTitle').textContent.includes('通關成功'),stage:sim.getState().stageIdx,logs:sim.testHooks.getLogs().slice(0,3),positions:Object.fromEntries(Object.entries(sim.getState().players).map(([r,p])=>[r,[p.x,p.y,p.poison,p.vaccine]]))};},{role,seed,mode});
+ return {ok:document.querySelector('#modalTitle').textContent.includes('示範完成'),stage:sim.getState().stageIdx,logs:sim.testHooks.getLogs().slice(0,3),positions:Object.fromEntries(Object.entries(sim.getState().players).map(([r,p])=>[r,[p.x,p.y,p.poison,p.vaccine]]))};},{role,seed,mode});
  if(!res.ok){failures.push({mode,seed,role,...res});console.log(JSON.stringify(failures.at(-1)));}else if(seed%8===0)console.log('PASS',mode,seed,role);
 }
 }

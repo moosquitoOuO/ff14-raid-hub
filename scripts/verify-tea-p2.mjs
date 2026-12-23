@@ -192,7 +192,7 @@ try {
       sim.testHooks.stepForTest(210);
       return {title:document.querySelector("#modalTitle").textContent,logs:sim.testHooks.getLogs()};
     });
-    assert.match(result.title,/通關成功/,role+JSON.stringify(result.logs.slice(0,4)));
+    assert.match(result.title,/示範完成/,role+JSON.stringify(result.logs.slice(0,4)));
   }
   async function freshRole(role,stage){
     simUrl.searchParams.set("seed","123");

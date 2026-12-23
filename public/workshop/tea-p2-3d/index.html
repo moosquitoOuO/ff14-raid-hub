@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Generated from P2 source SHA256 a56c11f07bfb8028a6186978471f3e8f866bb50ac452e05ad021f75f79d8f2d3; run node scripts/workshop/generate-p2-3d.mjs -->
+  <!-- Generated from P2 source SHA256 ba4e92dda54615b86f2602c0f99b02df0c5fb6b58794b2582ff25b83862a9f3b; run node scripts/workshop/generate-p2-3d.mjs -->
   <title>早八健康步道｜絕亞歷山大 P2 sep改 3D 即時模擬器</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23d4a853%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%231b1408%22>P2</text></svg>" />
   <script>
@@ -1468,6 +1468,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     state.running = true;
     state.paused = false;
     state.demoReadyAt = 0;
+    state.runStartStage = 0; state.runRetries = 0; state.runDemoUsed = state.demoMode;
 
     addLog(`新對局開始（職能：${state.playerRole}，Seed：${state.seed}）`, "info");
   }
@@ -1500,8 +1501,10 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
   function restoreStageSnapshot() {
     if (!state.stageSnapshot) {
       buildStateForStage(state.stageIdx);
+      state.runRetries++;
       return;
     }
+    state.runRetries++;
     const snap = state.stageSnapshot;
     state.stageIdx = snap.stageIdx;
     state.bosses = JSON.parse(JSON.stringify(snap.bosses));
@@ -1558,6 +1561,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
       }
       applyStageCompletion(s, true);
     }
+    state.runStartStage = targetStageIdx;
     setupStage(targetStageIdx);
   }
 
@@ -2645,6 +2649,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     }
 
     if (!applyStageCompletion(state.stageIdx, false)) return;
+    if (state.demoMode) state.runDemoUsed = true;
     if (state.stageIdx + 1 >= STAGES.length) {
       triggerWin();
     } else {
@@ -2664,20 +2669,26 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
   function triggerWin() {
     state.running = false;
     state.ended = true;
-    addLog("恭喜！已完成絕亞歷山大 P2 sep改 全 13 階段機制；雙 Boss 輸出檢定不在模擬範圍。", "ok");
-    showModal(true, `恭喜通關絕亞歷山大 P2（sep改）！`, [
+    const fullClear = state.runStartStage === 0 && state.runRetries === 0 && !state.runDemoUsed;
+    const scope = fullClear ? "全程通關" : state.runDemoUsed ? "示範完成" : "練習完成";
+    const range = `本次完成第 ${state.runStartStage + 1}–${STAGES.length} 階段（共 ${STAGES.length - state.runStartStage} 段）`;
+    addLog(`${scope}：${range}；雙 Boss 輸出檢定不在模擬範圍。`, "ok");
+    showModal(true, `絕亞歷山大 P2（sep改）：${scope}！`, [
       `遊玩職能：${state.playerRole}`,
       `模式：${state.mode === "challenge" ? "挑戰" : "分階段練習"}`,
       `三傳打法：${state.pass3Mode === "vaccine_to_poison" ? "疫苗找毒" : "D找TH"}`,
-      "全程完成四次傳毒、三次水雷分攤、飛彈齊發、冰圈凍水龍捲、噴火破盾、終審排隊與收尾！",
-    ]);
+      range,
+      `本次重試：${state.runRetries} 次`,
+      ...(fullClear ? ["全程完成四次傳毒、三次水雷分攤、飛彈齊發、冰圈凍水龍捲、噴火破盾、終審排隊與收尾！"] :
+        ["本次結果不代表未練習階段或無重試的全程通關。"]),
+    ], fullClear ? "P2 通關成功！" : `P2 ${scope}！`);
     renderAll();
   }
 
-  function showModal(win, summary, reasons) {
+  function showModal(win, summary, reasons, winTitle = "P2 通關成功！") {
     const card = el.resultModal.querySelector(".modal-card");
     card.className = "modal-card " + (win ? "win" : "fail");
-    el.modalTitle.textContent = win ? "P2 通關成功！" : "機制判定失敗（團滅）";
+    el.modalTitle.textContent = win ? winTitle : "機制判定失敗（團滅）";
     el.modalSummary.textContent = summary;
     el.modalReasons.innerHTML = reasons.map(x => `<li>${x}</li>`).join("");
     el.modalRetryStageBtn.style.display = win ? "none" : "inline-block";
@@ -3279,6 +3290,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
 
       // Demo mode auto-drives player role in Practice mode
       if (state.mode === "practice" && state.demoMode) {
+        state.runDemoUsed = true;
         driveDemoPlayer(dt);
       } else {
         // Keyboard movement for player
@@ -3690,6 +3702,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     el.demoBtn.addEventListener("click", () => {
       if (state.mode !== "practice" || state.ended) return;
       state.demoMode = !state.demoMode;
+      if (state.demoMode) state.runDemoUsed = true;
       state.demoReadyAt = 0;
       if (state.demoMode && state.paused) state.paused = false;
       addLog(state.demoMode ? "已開啟「示範走位」：系統自動演練本階段正確走位與操作" : "已停止「示範走位」，恢復手動操作", "info");
