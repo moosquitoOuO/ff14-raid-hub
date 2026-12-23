@@ -21,11 +21,11 @@
   </header>
   <section class="workspace">
     <div class="stage" id="stage">
-      <div class="canvas-wrap" id="canvasWrap" tabindex="0" aria-label="3D 戰鬥場地；WASD 走位，滑鼠右鍵旋轉鏡頭，V 切換俯視">
+      <div class="canvas-wrap" id="canvasWrap" tabindex="0" aria-label="3D 戰鬥場地；WASD 走位，左鍵拖曳旋轉鏡頭，按住右鍵鎖定並帶動角色面向，V 切換俯視">
         <div id="arena"></div>
         <div class="viewport-top"><div class="status-pill" id="state">準備中</div><div class="compass"><span id="cameraHeading">北</span><span>視角</span></div></div>
         <div class="hint" id="sceneHint">全員中央集合</div>
-        <div id="splash" class="splash"><div class="splash-card"><p class="eyebrow">1211 • 原地機制訓練</p><h1>準備開跑</h1><p>選擇骰號與模式，按開始進入實際演算。</p><button id="begin" class="primary">開始練習</button><p class="small">WASD 走位 · 右鍵／觸控拖曳鏡頭 · Q 防擊退 · V 俯視</p></div></div>
+        <div id="splash" class="splash"><div class="splash-card"><p class="eyebrow">1211 • 原地機制訓練</p><h1>準備開跑</h1><p>選擇骰號與模式，按開始進入實際演算。</p><button id="begin" class="primary">開始練習</button><p class="small">WASD 走位 · 左鍵拖曳鏡頭 · 右鍵鎖定並轉角色面向 · 鬆開解鎖 · Q 防擊退 · V 俯視</p></div></div>
         <div class="touch-panel" aria-label="觸控操作">
           <div class="dpad"><button data-hold="KeyW" aria-label="上">▲</button><button data-hold="KeyA" aria-label="左">◀</button><button data-hold="KeyS" aria-label="下">▼</button><button data-hold="KeyD" aria-label="右">▶</button></div>
           <div class="touch-actions"><button data-hold="KeyJ">↶ J</button><button data-hold="KeyL">L ↷</button><button data-skill="q">Q 防擊退</button><button data-skill="e">E 疾跑</button></div>
@@ -39,7 +39,7 @@
       <div class="card"><h2>走位提示</h2><p id="cue">確認頭上的骰子號碼。</p><div class="skillrow"><button id="arm">Q <span>防擊退</span><small id="armTime">就緒</small></button><button id="sprint">E <span>疾跑</span><small id="sprintTime">就緒</small></button></div><div id="vuln" hidden class="warn">魔法易傷 — 避開其他攻擊</div></div>
       <div class="card result" id="resultCard" hidden><h2>結果</h2><p id="result"></p><button class="primary" id="again">再練一次</button></div>
       <div class="card compact"><h2>判定紀錄</h2><ul id="log"><li>開始後記錄即時判定。</li></ul></div>
-      <details class="card compact"><summary>操作與練習範圍</summary><p><b>WASD／方向鍵：</b>走位（預設依鏡頭方向）。<b>J／L：</b>角色轉向；右鍵拖曳或觸控拖曳只轉鏡頭，不改角色面向。<b>Q：</b>防擊退。<b>E：</b>疾跑。<b>V：</b>俯視切換。<b>Space：</b>開始／暫停；<b>R：</b>重試。</p><p>練習模式可繼續並記錄錯誤；挑戰模式遇致命錯誤停止；示範由 AI 自動完成。四種首炸、八個骰號及判定沿用已驗證的 1211 練習模型。</p><p>非官方 AI 輔助製作機制練習，傷害與場地距離為練習用近似值，不代表 FF14 伺服器精準判定。</p></details>
+      <details class="card compact"><summary>操作與練習範圍</summary><p><b>WASD／方向鍵：</b>走位（預設依鏡頭方向）。<b>J／L：</b>角色轉向；左鍵／中鍵／觸控拖曳只轉鏡頭，不改角色面向；按住右鍵鎖定滑鼠，轉鏡頭時角色也朝鏡頭方向轉，鬆開立即解鎖。實際演算中的角色面向會影響機制判定。<b>Q：</b>防擊退。<b>E：</b>疾跑。<b>V：</b>俯視切換。<b>Space：</b>開始／暫停；<b>R：</b>重試。</p><p>練習模式可繼續並記錄錯誤；挑戰模式遇致命錯誤停止；示範由 AI 自動完成。四種首炸、八個骰號及判定沿用已驗證的 1211 練習模型。</p><p>非官方 AI 輔助製作機制練習，傷害與場地距離為練習用近似值，不代表 FF14 伺服器精準判定。</p></details>
     </aside>
   </section>
 </main>

@@ -47,7 +47,7 @@ export const workshopSections: readonly WorkshopSection[] = [
         guideLabel: "查看 1211 圖文攻略",
         controls: [
           { keys: ["WASD"], action: "走位" },
-          { label: "右鍵拖曳・滾輪", action: "旋轉鏡頭、縮放" },
+          { label: "左鍵拖曳・右鍵按住", action: "左鍵只轉鏡頭；右鍵鎖定並轉角色面向，鬆開解鎖；滾輪縮放" },
           { keys: ["J", "L"], action: "角色轉向" },
           { keys: ["V"], action: "切換第三人稱／戰術俯視" },
           { keys: ["Q", "E"], action: "防擊退／疾跑" },
@@ -68,7 +68,7 @@ export const workshopSections: readonly WorkshopSection[] = [
         controls: [
           { keys: ["WASD", "方向鍵"], action: "依固定北向走位" },
           { label: "左鍵點擊場地", action: "移動至指定位置" },
-          { label: "右鍵拖曳・滾輪", action: "旋轉鏡頭、縮放" },
+          { label: "左鍵拖曳・右鍵按住", action: "左鍵只轉鏡頭；右鍵鎖定並轉角色面向，鬆開解鎖；滾輪縮放" },
           { keys: ["V"], action: "切換第三人稱／戰術俯視" },
           { keys: ["Enter", "Space"], action: "開始練習" },
           { keys: ["P", "R"], action: "暫停或繼續／重試" },

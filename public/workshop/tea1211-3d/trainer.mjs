@@ -1,4 +1,5 @@
 import { Arena3D } from './scene.mjs';
+import {bindRightOrbit} from '../shared/right-orbit.mjs';
 import { makeGame, step, note, END_T, TELE, hitT, cueFor } from './rules.mjs';
 
 const $=id=>document.getElementById(id);
@@ -21,6 +22,7 @@ catch(error){
 applyTheme(theme);
 if(arena){
   let g,role=1,pattern=2,mode='practice',running=false,started=false,acc=0,last=performance.now(),lastHud=0;
+  let rightFacePending=null;
   const keys=new Set(), getMe=()=>g.actors.find(a=>a.human);
   const selectNumber=(id,max)=>Number($(id).value)||1+Math.floor(Math.random()*max);
   const speed=()=>Number($('speed').value)||1;
@@ -29,7 +31,7 @@ if(arena){
   const setModeLabel=()=>({practice:'練習',challenge:'挑戰',demo:'示範'}[mode]);
   const clearKeys=()=>{keys.clear();document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))};
   function reset(same=false){
-    running=false;started=false;acc=0;clearKeys();mode=$('mode').value;
+    running=false;started=false;acc=0;rightFacePending=null;clearKeys();mode=$('mode').value;
     if(!same||!g){role=selectNumber('role',8);pattern=selectNumber('pattern',4)}
     g=makeGame(pattern,role,mode!=='challenge');
     $('splash').hidden=false; $('state').textContent='準備中';$('resultCard').hidden=true;
@@ -38,7 +40,7 @@ if(arena){
   }
   function toggleRun(){
     if(g.over) reset(true);
-    running=!running;started=true;acc=0;clearKeys();
+    running=!running;started=true;acc=0;rightFacePending=null;clearKeys();
     $('splash').hidden=true;$('state').textContent=running?'演算中':'已暫停';
     $('start').textContent=running?'暫停':'繼續';
     focusArena();updateHud();
@@ -50,7 +52,7 @@ if(arena){
     return false;
   }
   function turnView(){
-    arena.overhead=!arena.overhead;
+    arena.overhead=!arena.overhead;rightFacePending=null;
     $('view').textContent=arena.overhead?'V 第三人稱':'V 戰術俯視';
     focusArena();updateHud();
   }
@@ -81,7 +83,8 @@ if(arena){
     const has=(...args)=>args.some(k=>keys.has(k));let mx=(has('KeyD','ArrowRight')?1:0)-(has('KeyA','ArrowLeft')?1:0),my=(has('KeyW','ArrowUp')?1:0)-(has('KeyS','ArrowDown')?1:0);
     if(!$('worldMove').checked) ({mx,my}=arena.direction(mx,my));
     const turn=(has('KeyL')?2.6:0)-(has('KeyJ')?2.6:0);
-    return {mx,my,turn,face:null,demo:demo()};
+    const face=!demo()&&!arena.overhead?(mouseOrbit.isHeld()?cameraForwardFace():rightFacePending):null;
+    return {mx,my,turn,face,demo:demo()};
   }
   // Fixed 120Hz simulation from the reviewed prototype. Camera frame rate is independent.
   const STEP=1/120;
@@ -89,7 +92,7 @@ if(arena){
     const elapsed=Math.max(0,Math.min(.10,(now-last)/1000));last=now;
     if(running&&!g.over){
       acc+=elapsed*speed();const input=controlsInput();
-      while(acc>=STEP&&!g.over){step(g,STEP,input);acc-=STEP}
+      let stepped=false;while(acc>=STEP&&!g.over){step(g,STEP,input);acc-=STEP;stepped=true}if(stepped)rightFacePending=null;
       if(g.over)updateHud();
     }
     arena.update(g,practice(),demo());
@@ -118,12 +121,15 @@ if(arena){
   window.addEventListener('storage',e=>{if(e.key===themeKey&&e.newValue)applyTheme(e.newValue)});
   $('full').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{ /* parent frame may disallow; existing view remains usable */ }});
   const pan={id:null,x:0,y:0};const cv=arena.renderer.domElement;
-  cv.addEventListener('contextmenu',e=>e.preventDefault());
-  cv.addEventListener('pointerdown',e=>{focusArena();if(e.pointerType==='touch'||e.button===2||e.button===1){e.preventDefault();pan.id=e.pointerId;pan.x=e.clientX;pan.y=e.clientY;cv.setPointerCapture(e.pointerId)}})
-  cv.addEventListener('pointermove',e=>{if(e.pointerId!==pan.id)return;arena.drag(e.clientX-pan.x,e.clientY-pan.y);pan.x=e.clientX;pan.y=e.clientY});
+  const cameraForwardFace=()=>Math.atan2(-Math.sin(arena.orbit),Math.cos(arena.orbit));
+  const requestCameraFace=()=>{if(running&&!g.over&&!demo()&&!arena.overhead)rightFacePending=cameraForwardFace()};
+  const mouseOrbit=bindRightOrbit(cv,{drag:(dx,dy)=>{arena.drag(dx,dy);requestCameraFace()},focus:focusArena,onStart:()=>{pan.id=null;requestCameraFace()}});
+  cv.addEventListener('pointerdown',e=>{focusArena();if((e.pointerType==='touch'||e.button===0||e.button===1)&&!mouseOrbit.isHeld()){if(e.pointerType==='touch')e.preventDefault();pan.id=e.pointerId;pan.x=e.clientX;pan.y=e.clientY;cv.setPointerCapture(e.pointerId)}})
+  cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});
+  cv.addEventListener('pointermove',e=>{if(e.pointerId!==pan.id||mouseOrbit.isHeld())return;arena.drag(e.clientX-pan.x,e.clientY-pan.y);pan.x=e.clientX;pan.y=e.clientY});
   for(const event of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(event,e=>{if(e.pointerId===pan.id)pan.id=null});
   cv.addEventListener('wheel',e=>{e.preventDefault();arena.zoom(Math.sign(e.deltaY)*2)}, {passive:false});
-  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();running=false;clearKeys();$('state').textContent='WebGL 已中斷';$('cue').textContent='WebGL context 已遺失，請重新載入頁面。';});
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();mouseOrbit.release();running=false;clearKeys();$('state').textContent='WebGL 已中斷';$('cue').textContent='WebGL context 已遺失，請重新載入頁面。';});
   const touch=$('touchToggle');touch.checked=matchMedia('(pointer: coarse)').matches;
   function showTouch(){document.querySelector('.touch-panel').classList.toggle('show',touch.checked)}touch.addEventListener('change',showTouch);showTouch();
   for(const b of document.querySelectorAll('[data-hold]')){
@@ -135,6 +141,6 @@ if(arena){
   $('role').value='0';$('pattern').value='0';
   reset(false);
   // Browser smoke tests may inspect a read-only snapshot without touching runtime state.
-  if(TEST)window.__tea1211={snapshot:()=>({t:g.t,pattern:g.pattern,mode,role,running,started,over:g.over,result:g.result,actors:g.actors.map(a=>({n:a.n,x:a.x,y:a.y,face:a.face,mistakes:[...a.mistakes],armUntil:a.armUntil,armCd:a.armCd,sprintUntil:a.sprintUntil,sprintCd:a.sprintCd,dead:a.dead})),booms:g.booms.filter(b=>b.done).length,cones:g.lcs.filter(l=>l.doneC).length,dashes:g.lcs.filter(l=>l.doneD).length,view:arena.overhead?'overhead':'third-person',orbit:arena.orbit,camera:arena.perspective.position.toArray(),renderCalls:arena.renderer.info.render.calls,triangles:arena.renderer.info.render.triangles})};
+  if(TEST)window.__tea1211={snapshot:()=>({t:g.t,pattern:g.pattern,mode,role,running,started,over:g.over,result:g.result,actors:g.actors.map(a=>({n:a.n,x:a.x,y:a.y,face:a.face,mistakes:[...a.mistakes],armUntil:a.armUntil,armCd:a.armCd,sprintUntil:a.sprintUntil,sprintCd:a.sprintCd,dead:a.dead})),booms:g.booms.filter(b=>b.done).length,cones:g.lcs.filter(l=>l.doneC).length,dashes:g.lcs.filter(l=>l.doneD).length,view:arena.overhead?'overhead':'third-person',orbit:arena.orbit,mouseOrbit:mouseOrbit.snapshot(),camera:arena.perspective.position.toArray(),renderCalls:arena.renderer.info.render.calls,triangles:arena.renderer.info.render.triangles})};
   requestAnimationFrame(tick);
 }

@@ -16,5 +16,22 @@ body[data-tea-shell=p2] #challengeStartOverlay .challenge-overlay-desc{color:#f0
 
 .p2-title-badge{display:inline-block;border:1px solid var(--tea-border);border-radius:.35rem;font-size:.65em;padding:.06em .4em;color:var(--tea-accent);vertical-align:.12em;}
 
-.p2-tutorial[hidden]{display:none!important}.p2-tutorial{border:1px solid var(--tea-accent);border-left:4px solid var(--tea-accent);border-radius:.8rem;padding:.75rem;background:var(--tea-panel);color:var(--tea-ink);width:100%;box-sizing:border-box;line-height:1.45;}
-.p2-tutorial-badge{display:inline-block;font-size:.77rem;color:var(--tea-accent);letter-spacing:.04em}.p2-tutorial h2{font-size:1.05rem!important;margin:.25rem 0!important}.p2-tutorial p{font-size:.83rem!important;color:var(--tea-ink);margin:.3rem 0!important;line-height:1.45}.p2-tutorial #p2-tutorial-status{color:var(--tea-muted);font-size:.78rem!important}.p2-tutorial-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.55rem}.p2-tutorial-controls button{border:1px solid var(--tea-border);border-radius:.45rem;padding:.45rem .8rem;background:var(--tea-panel);color:var(--tea-ink);font:inherit;cursor:pointer}.p2-tutorial-controls #p2-tutorial-continue{background:#d9ad67;color:#21170e;font-weight:750;border-color:#d9ad67}
+/* Coaching overlays the actual arena instead of increasing the page height.
+ * Transparent text panel preserves camera interaction; only explicit controls
+ * take pointer input. The marker's projected position chooses the opposite edge. */
+.p2-tutorial[hidden],.p2-tutorial-scroll[hidden]{display:none!important}
+.p2-tutorial{--coach-glass:rgba(12,18,27,.76);--coach-ink:#fff3dc;--coach-muted:#f1d9ac;--coach-border:#d6b478aa;position:absolute;z-index:5;top:.55rem;left:.55rem;width:min(72%,22.5rem);max-height:min(54%,var(--coach-cap,54%));box-sizing:border-box;display:flex;flex-direction:column;gap:.16rem;padding:.5rem .6rem;border:1px solid var(--coach-border);border-left:3px solid #e4b85f;border-radius:.7rem;background:var(--coach-glass);color:var(--coach-ink);backdrop-filter:blur(2px);box-shadow:0 3px 14px #0b101a40;line-height:1.35;pointer-events:none;min-height:0;overflow:hidden;}
+html[data-theme=light] .p2-tutorial{--coach-glass:rgba(249,239,219,.82);--coach-ink:#21170e;--coach-muted:#624c28;--coach-border:#9b723faa;border-left-color:#946a28;box-shadow:0 3px 12px #553a1833;}
+.p2-tutorial[data-edge=bottom]{top:auto;bottom:.55rem}.p2-tutorial[data-side=right]{left:auto;right:.55rem}
+.p2-tutorial-badge{display:inline-block;font-size:.69rem;font-weight:800;color:var(--coach-muted);letter-spacing:.025em;flex:none;}
+.p2-tutorial h2{font-size:.91rem!important;color:var(--coach-ink)!important;margin:.06rem 0 .12rem!important;line-height:1.23;flex:none;}
+.p2-tutorial-copy{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--coach-border) transparent;pointer-events:none;}
+.p2-tutorial-copy:focus-visible{outline:2px solid var(--coach-border);outline-offset:-2px;}
+.p2-tutorial p{font-size:.79rem!important;color:var(--coach-ink)!important;margin:.1rem 0 .28rem!important;line-height:1.36;}
+.p2-tutorial #p2-tutorial-status{color:var(--coach-muted)!important;font-size:.72rem!important;margin-bottom:0!important;}
+.p2-tutorial-controls{display:flex;gap:.32rem;align-items:center;flex-wrap:wrap;margin-top:.18rem;flex:none;}
+.p2-tutorial-controls button{pointer-events:auto;border:1px solid var(--coach-border);border-radius:.4rem;padding:.26rem .55rem;background:var(--coach-glass);color:var(--coach-ink);font:inherit;font-size:.78rem;cursor:pointer;min-height:32px;white-space:nowrap;}
+.p2-tutorial-controls button:focus-visible{outline:2px solid #e7bc6c;outline-offset:2px;}.p2-tutorial-controls button:is(:disabled,[aria-disabled=true]){opacity:.44;cursor:default}.p2-tutorial-controls #p2-tutorial-continue{background:#e3ba77;color:#20170d;font-weight:800;border-color:#e3ba77;}
+.p2-tutorial-scroll{display:flex;gap:.22rem;margin-left:auto;}.p2-tutorial-scroll button{padding:.2rem .5rem;}
+.arena-box:has(.p2-tutorial:not([hidden])[data-edge=top][data-side=right]) .p2-view-label{top:auto;bottom:.7rem;}
+@media(max-width:700px){.p2-tutorial{width:calc(100% - .8rem);left:.4rem;right:auto;top:.4rem;max-height:min(60%,var(--coach-cap,60%));padding:.38rem .46rem;gap:.1rem;}.p2-tutorial[data-side=right]{left:.4rem;right:auto;}.p2-tutorial[data-edge=bottom]{top:auto;bottom:.4rem;}.p2-tutorial h2{font-size:.88rem!important}.p2-tutorial p{font-size:.77rem!important;line-height:1.34}.p2-tutorial-controls{gap:.22rem}.p2-tutorial-controls button{padding:.25rem .43rem;min-height:40px}.p2-tutorial-scroll button{min-width:29px;padding:.2rem .4rem}.arena-box:has(.p2-tutorial:not([hidden])[data-edge=top]) .p2-view-label{top:auto;bottom:.4rem;}}

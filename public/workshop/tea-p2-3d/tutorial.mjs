@@ -6,16 +6,36 @@ const dist=(a,b)=>a&&b?Math.hypot(a.x-b.x,a.y-b.y):Infinity;
 const colors={alpha:'藍毒 α',beta:'橙毒 β',delta:'綠毒 δ',gamma:'紫毒 γ'};
 const color=c=>colors[c]||'無';
 export function createTutorial(bridge){
-  const card=document.createElement('section');card.id='p2-tutorial-card';card.className='p2-tutorial';card.hidden=true;card.setAttribute('aria-live','polite');
+  const card=document.createElement('section');card.id='p2-tutorial-card';card.className='p2-tutorial';card.hidden=true;card.setAttribute('aria-live','polite');card.setAttribute('aria-labelledby','p2-tutorial-heading');card.dataset.edge='top';card.dataset.side='left';
   const badge=document.createElement('strong');badge.className='p2-tutorial-badge';badge.textContent='教學暫停 · 倒數已凍結';
   const heading=document.createElement('h2');heading.id='p2-tutorial-heading';
   const status=document.createElement('p');status.id='p2-tutorial-status';const where=document.createElement('p');where.id='p2-tutorial-where';const why=document.createElement('p');why.id='p2-tutorial-why';
-  const controls=document.createElement('div');controls.className='p2-tutorial-controls';const resume=document.createElement('button');resume.type='button';resume.id='p2-tutorial-continue';resume.textContent='繼續演練';const exit=document.createElement('button');exit.type='button';exit.textContent='關閉教學';controls.append(resume,exit);card.append(badge,heading,status,where,why,controls);document.querySelector('.arena-wrap').before(card);
+  const main=document.createElement('div');main.className='p2-tutorial-copy';main.tabIndex=0;main.setAttribute('aria-label','完整走位與原因，可使用方向鍵捲動');main.append(where,why,status);
+  const controls=document.createElement('div');controls.className='p2-tutorial-controls';const resume=document.createElement('button');resume.type='button';resume.id='p2-tutorial-continue';resume.textContent='繼續演練';const exit=document.createElement('button');exit.type='button';exit.id='p2-tutorial-exit';exit.textContent='關閉教學';
+  const scrollControls=document.createElement('span');scrollControls.className='p2-tutorial-scroll';scrollControls.hidden=true;const up=document.createElement('button'),down=document.createElement('button');for(const [b,t,l] of [[up,'↑','向上閱讀提示'],[down,'↓','向下閱讀提示']]){b.type='button';b.textContent=t;b.setAttribute('aria-label',l);b.title=l;}up.addEventListener('click',()=>main.scrollBy({top:-main.clientHeight*.75,behavior:'smooth'}));down.addEventListener('click',()=>main.scrollBy({top:main.clientHeight*.75,behavior:'smooth'}));scrollControls.append(up,down);controls.append(resume,exit,scrollControls);card.append(badge,heading,main,controls);document.querySelector('.arena-box').append(card);
+  function updateScroll(){const overflow=main.scrollHeight>main.clientHeight+2;scrollControls.hidden=!overflow;up.setAttribute('aria-disabled',String(main.scrollTop<2));down.setAttribute('aria-disabled',String(main.scrollTop+main.clientHeight>=main.scrollHeight-2));main.tabIndex=overflow?0:-1;}
+  main.addEventListener('scroll',updateScroll);main.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End','Space'].includes(e.code)){e.stopPropagation();e.preventDefault();const d={ArrowUp:-24,ArrowDown:24,PageUp:-main.clientHeight,PageDown:main.clientHeight,Home:-main.scrollHeight,End:main.scrollHeight,Space:main.clientHeight}[e.code];main.scrollBy({top:d,behavior:'auto'});}});new ResizeObserver(updateScroll).observe(main);
+  // Overlay focus is a UI context, not gameplay input. Preserve the browser's native
+  // Space/Enter button activation and Tab navigation, and legacy keyup clearance.
+  card.addEventListener('keydown',e=>e.stopPropagation());
+  // Prevent the inherited P2 global button-click blur from stealing scroll focus.
+  // Continue still explicitly focuses the arena after resuming the simulation.
+  card.addEventListener('click',e=>e.stopPropagation());
+  function place(projected){if(card.hidden||!projected||!Number.isFinite(projected.x)||!Number.isFinite(projected.y))return;const {x,y}=projected;
+    // A small dead band avoids jumping between edges during a stationary view.
+    // Compute a quantized safe panel height from the target's screen Y with a
+    // 12% board-height gap, including panel margin and the cyan ring footprint.
+    const edge=y>.035?'bottom':y<-.035?'top':card.dataset.edge;const side=x<-.25?'right':x>.25?'left':card.dataset.side;
+    const available=edge==='top'?(1-y)/2:(1+y)/2;const cap=Math.max(34,Math.min(60,Math.floor((available-.12)*50)*2));
+    if(card.dataset.edge!==edge)card.dataset.edge=edge;if(card.dataset.side!==side)card.dataset.side=side;
+    const value=cap+'%';if(card.style.getPropertyValue('--coach-cap')!==value)card.style.setProperty('--coach-cap',value);
+    const mx=x.toFixed(3),my=y.toFixed(3);if(card.dataset.guideX!==mx)card.dataset.guideX=mx;if(card.dataset.guideY!==my)card.dataset.guideY=my;
+  }
   let enabled=false, seen=new Set(),lastStage=-1,lastTime=-1,lastSeed=null,lastRole=null,lastSnapshot=null,active=null,blocked=false;
   function clear(){seen.clear();active=null;blocked=false;card.hidden=true;lastStage=-1;lastTime=-1;lastSnapshot=null;}
   function setEnabled(on){if(!on&&enabled&&blocked&&bridge.read().state.paused&&!bridge.read().state.ended)$('pauseBtn').click();enabled=!!on;clear();if(on){const {state}=bridge.read();if(!state.waitingStart&&(state.stageIdx!==0||state.stageElapsed>0||state.ended)){const seed=$('seedInput');seed.dispatchEvent(new Event('change',{bubbles:true}));}}}
   function resumeCoach(){if(!enabled)return;const {state}=bridge.read();if(state.paused&&!state.ended)$('pauseBtn').click();blocked=false;card.hidden=true;$('p2-3d-canvas')?.focus({preventScroll:true});}
-  resume.addEventListener('click',resumeCoach);exit.addEventListener('click',()=>{setEnabled(false);const mode=$('tea-mode');if(mode){mode.value='challenge';mode.dispatchEvent(new Event('change',{bubbles:true}));}});
+  resume.addEventListener('click',resumeCoach);exit.addEventListener('click',()=>{setEnabled(false);const mode=$('tea-mode');if(mode){mode.value='challenge';mode.dispatchEvent(new Event('change',{bubbles:true}));}$('p2-3d-canvas')?.focus({preventScroll:true});});
   function cueId(s,roles){const r=s.playerRole,n=s.stageIdx;
     if(n===1){if(s.chakramResolved)return 'return';if(s.stageElapsed>=6.1&&roles.some(r=>s.players[r].water||s.players[r].lightning))return 'water-mark';}
     if(n===2&&r==='ST'&&s.passedThisStage.has(r))return 'retreat';
@@ -48,9 +68,9 @@ export function createTutorial(bridge){
     if(s.waitingStart){clear();return;}
     if(s.seed!==lastSeed||s.playerRole!==lastRole||s.stageIdx!==lastStage||s.stageElapsed+.001<lastTime||s.stageSnapshot!==lastSnapshot)seen.clear();lastSeed=s.seed;lastRole=s.playerRole;lastStage=s.stageIdx;lastTime=s.stageElapsed;lastSnapshot=s.stageSnapshot;
     if(blocked){if(s.paused)return;blocked=false;card.hidden=true;}
-    const id=cueId(s,roles),key=`${s.stageIdx}:${id}`;if(seen.has(key)||s.paused)return;seen.add(key);active=build(s,id,roles);heading.textContent=`第 ${s.stageIdx+1}/13 段｜${active.title}`;status.textContent=active.self;where.textContent=`去哪：${active.move} 建議位置：${active.where}${$('p2-3d-canvas')?'（青色標記，V 俯視可查看）':''}${active.waypoint?'。先沿障礙外側繞往 '+bridge.coach().compass(active.waypoint.x,active.waypoint.y)+'，勿直穿隊友或危險區':''}`;why.textContent=`原因：${active.reason}`;card.hidden=false;blocked=true;$('pauseBtn').click();if(!s.paused){blocked=false;card.hidden=true;return;}
+    const id=cueId(s,roles),key=`${s.stageIdx}:${id}`;if(seen.has(key)||s.paused)return;seen.add(key);active=build(s,id,roles);heading.textContent=`第 ${s.stageIdx+1}/13 段｜${active.title}`;status.textContent=active.self;where.textContent=`去哪：${active.move} 建議位置：${active.where}${$('p2-3d-canvas')?'（青色標記，V 俯視可查看）':''}${active.waypoint?'。先沿障礙外側繞往 '+bridge.coach().compass(active.waypoint.x,active.waypoint.y)+'，勿直穿隊友或危險區':''}`;why.textContent=`原因：${active.reason}`;card.dataset.edge='top';card.dataset.side='left';card.style.removeProperty('--coach-cap');delete card.dataset.guideX;delete card.dataset.guideY;main.scrollTop=0;card.hidden=false;requestAnimationFrame(updateScroll);blocked=true;$('pauseBtn').click();if(!s.paused){blocked=false;card.hidden=true;return;}
   }
   // Retry must re-arm even when no simulated time has elapsed at the first pause.
   document.addEventListener('click',e=>{if(e.target.closest('#retryStageBtn,#modalRetryStageBtn,#modalRestartBtn,#startBtn,#tea-retry'))clear();});
-  const api={get enabled(){return enabled},setEnabled,beforeTick,guide:()=>enabled&&active?active.goal:null,snapshot:()=>({enabled,blocked,cue:active?{...active}:null,seen:[...seen]})};window.__P2_TEACHING__=api;if(new URLSearchParams(location.search).get('mode')==='tutorial')setEnabled(true);return api;
+  const api={get enabled(){return enabled},setEnabled,beforeTick,place,guide:()=>enabled&&active?active.goal:null,snapshot:()=>({enabled,blocked,cue:active?{...active}:null,seen:[...seen]})};window.__P2_TEACHING__=api;if(new URLSearchParams(location.search).get('mode')==='tutorial')setEnabled(true);return api;
 }
