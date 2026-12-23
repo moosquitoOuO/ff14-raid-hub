@@ -34,10 +34,17 @@ export function HomePage() {
       </>;
 
   return (
-    <main className="page home-page">
+    <main className={`page home-page${category ? "" : " cinematic-home"}`}>
       {category && <Link className="back-link" to="/">返回副本總覽</Link>}
-      {category ? <section className="hero-panel home-hero">{heroContent}</section> : <PartyHero>{heroContent}</PartyHero>}
+      {category ? <section className="hero-panel home-hero">{heroContent}</section> : <PartyHero>
+        <p className="cinematic-eyebrow">FINAL FANTASY XIV · 繁中服</p>
+        <h1>{siteConfig.raidGroupName}</h1>
+        <p className="cinematic-lead">固團攻略與模擬器</p>
+        <p className="cinematic-desc">{siteConfig.tagline}</p>
+      </PartyHero>}
 
+      {!category && <div className="cinematic-archive"><div><p className="cinematic-eyebrow">DUTY ARCHIVE</p><h2>高難度副本</h2></div><p>圖文攻略 · 即時走位練習</p></div>}
+      <div className={category ? undefined : "cinematic-categories"}>
       {visibleCategories.map(({ id, name }) => (
         <section className="raid-category" data-category={id} key={id} aria-labelledby={`category-${id}`}>
           <div className="section-head">
@@ -51,6 +58,7 @@ export function HomePage() {
           )}
         </section>
       ))}
+      </div>
     </main>
   );
 }
