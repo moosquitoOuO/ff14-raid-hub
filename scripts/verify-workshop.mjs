@@ -14,6 +14,10 @@ const tools = [
   {id:"tea-p2-3d", phase:"P2", guide:"#/raid/tea/p2/guide"},
   {id:"tea-p3-3d", phase:"P3", guide:"#/raid/tea/p3/guide"},
   {id:"tea-p4-3d", phase:"P4", guide:"#/raid/tea/p4/guide"},
+  {id:"uwu-p2-3d", phase:"P2", guide:"#/raid/uwu/p2/guide"},
+  {id:"uwu-p3-3d", phase:"P3", guide:"#/raid/uwu/p3/guide"},
+  {id:"uwu-p4-3d", phase:"P4A", guide:"#/raid/uwu/p4a/guide"},
+  {id:"uwu-p5-3d", phase:"P4B", guide:"#/raid/uwu/p4b/guide"},
 ];
 const filteredTools = process.env.WORKSHOP_TOOL_FILTER ? tools.filter(tool => tool.id === process.env.WORKSHOP_TOOL_FILTER) : tools;
 assert(filteredTools.length > 0, "Unknown workshop test tool filter");
@@ -76,11 +80,14 @@ try {
       assert.equal(await page.$eval(".header-nav a[href='#/workshop']", el => el.getAttribute("aria-current")), "page");
       assert.equal(await page.$(".raid-category,.raid-card,.raid-carousel"), null);
       assert.equal(await page.$eval('[data-workshop-section="tea"] h2', el => el.textContent), "絕亞歷山大");
-      assert.equal(await page.$$eval(".workshop-section", sections => sections.length), 1);
-      assert.deepEqual(await page.$$eval('[data-workshop-section="tea"] [data-workshop-tool]', cards => cards.map(card=>card.dataset.workshopTool)), tools.map(tool=>tool.id));
+      assert.deepEqual(await page.$$eval(".workshop-section", sections => sections.map(s=>s.dataset.workshopSection)), ["tea","uwu"]);
+      assert.equal(await page.$eval('[data-workshop-section="uwu"] h2', el => el.textContent), "絕 究極武器破壞作戰");
+      for(const raid of ["tea","uwu"]){
+        assert.deepEqual(await page.$$eval(`[data-workshop-section="${raid}"] [data-workshop-tool]`, cards=>cards.map(card=>card.dataset.workshopTool)),tools.filter(t=>t.id.startsWith(raid)).map(t=>t.id));
+      }
       await fits(label + " catalog");
-      const columns = await page.$eval(".workshop-list", el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
-      assert.equal(columns, width > 1000 ? 3 : width > 620 ? 2 : 1, "workshop cards must remain compact and responsive");
+      const columns = await page.$$eval(".workshop-list", els=>els.map(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length));
+      assert.deepEqual(columns, Array(2).fill(width > 1000 ? 3 : width > 620 ? 2 : 1), "workshop cards must remain compact and responsive");
       if (screenshotDir && [1440,390].includes(width)) await page.screenshot({ path: join(screenshotDir, `workshop-${width}-${theme}.png`), fullPage: true });
       for (const tool of filteredTools) {
         const card = `[data-workshop-tool="${tool.id}"]`;
@@ -117,6 +124,14 @@ try {
           assert.equal(await frame.evaluate(() => window.__TEA_P3_3D__.snapshot().t),0);
         } else if (tool.id === "tea-p4-3d") {
           await frame.waitForFunction(() => window.__P4_VIEW__?.read() && document.querySelector('[data-testid="arena-canvas"]')?.dataset.started === "0");
+        }
+        if(tool.id.startsWith("uwu-")) {
+          await frame.waitForFunction(()=>window.__UWU_3D__?.snapshot()?.view?.webgl===true,{timeout:30000});
+          const ready=await frame.evaluate(()=>window.__UWU_3D__.snapshot());
+          assert.equal(ready.status,"ready");
+          assert.equal(ready.mode,"challenge");
+          await new Promise(r=>setTimeout(r,120));
+          assert.equal(await frame.evaluate(()=>window.__UWU_3D__.snapshot().time),ready.time);
         }
         const embeddedSource = await frameElement.evaluate(el => el.getAttribute("src"));
         await toggleTheme(theme === "dark" ? "light" : "dark");
