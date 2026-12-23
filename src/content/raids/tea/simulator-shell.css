@@ -203,3 +203,105 @@ body[data-tea-shell="p2"] .challenge-overlay-card {max-width:90%;padding:.7rem;}
   body[data-tea-shell="p4"]:has(#tea-settings-open:checked) .p4-configbar {display:flex!important;}
   body[data-tea-shell="p2"] .stage-prompt {font-size:.78rem!important; line-height:1.35; max-height:4.5rem!important;overflow:auto;}
 }
+
+/* Native DSR/FRU configuration + single readout. Legacy controls are the engine
+   state, not a second visible interface. Their actual handlers receive all input. */
+body[data-tea-native="ready"] .tea-shell-heading {margin:0!important;display:block!important}
+body[data-tea-native="ready"] .tea-shell-heading p {display:block!important;margin:.45rem 0 1rem!important}
+body[data-tea-native="ready"] > .tea-controls {margin:.5rem 0 .8rem!important}
+body[data-tea-native="ready"] .tea-controls {display:flex!important;flex-wrap:wrap;gap:.65rem;align-items:flex-end}
+body[data-tea-native="ready"] .tea-controls label {display:grid;gap:.2rem;min-width:0;color:var(--tea-muted);font-size:1rem}
+body[data-tea-native="ready"] .tea-controls label.tea-check {display:flex;align-items:center;min-height:42px}
+body[data-tea-native="ready"] .tea-controls :is(select,button,input) {font:inherit!important;background:var(--tea-panel)!important;color:var(--tea-ink)!important;border:1px solid var(--tea-border)!important;padding:.45rem .55rem!important;min-height:42px;border-radius:999px!important;max-width:100%;font-weight:400}
+body[data-tea-native="ready"] .tea-controls input#tea-seed {width:10ch}
+body[data-tea-native="ready"] .tea-controls :is(button,select):hover {border-color:var(--tea-accent)!important}
+body[data-tea-native="ready"] .tea-controls button:disabled {opacity:.45;cursor:default}
+body[data-tea-native="ready"] .tea-controls .tea-primary {background:linear-gradient(180deg,#e6c278,#d4a853)!important;color:#1b1408!important;border:0!important;font-weight:750!important}
+body[data-tea-native="ready"] :is(.sim-topbar,.p4-topbar,.p4-configbar,.p4-mobile-config-toggle){display:none!important}
+body[data-tea-native="ready"][data-tea-shell="p3"] > header:not(.tea-shell-heading){display:none!important}
+body[data-tea-native="ready"] :is(.arena-info,.field-head,.stage-header,.stage-prompt,.arena-footer-bar,.control-dock,.actions,.keyhelp,.p4-mobile-status,.arena-col > small){display:none!important}
+body[data-tea-native="ready"][data-tea-shell="p4"] .p4-arena-card > :not(.p4-canvas-wrap):not(.tea-touch){display:none!important}
+body[data-tea-native="ready"] :is(.arena-box,.board,.p4-canvas-wrap) {width:min(100%,560px)!important;max-width:560px!important}
+body[data-tea-native="ready"] :is(.side-dock,.sidebar,.p4-side) {padding:.75rem!important;gap:0!important}
+body[data-tea-native="ready"] :is(.side-dock,.sidebar,.p4-side)>:not(.tea-readout):not(.result):not(.p4-result){display:none!important}
+body[data-tea-native="ready"][data-tea-details="open"] :is(.side-dock,.sidebar,.p4-side)>:not(.tea-readout):not([hidden]){display:block!important;margin-top:.65rem!important}
+body[data-tea-native="ready"] .tea-readout {display:block!important;min-width:0;overflow-wrap:anywhere}
+body[data-tea-native="ready"] .tea-readout p {margin:.3rem 0 .6rem;color:var(--tea-muted)}
+body[data-tea-native="ready"] #tea-mechanic {font-weight:750;color:var(--tea-ink);font-size:1.08rem}
+body[data-tea-native="ready"] #tea-time,body[data-tea-native="ready"] #tea-note{color:var(--tea-accent)}
+body[data-tea-native="ready"] #tea-progress {width:100%;accent-color:var(--tea-accent)}
+body[data-tea-native="ready"] .tea-run {margin:.65rem 0}
+body[data-tea-native="ready"] #tea-skills {margin:.4rem 0 .7rem}
+body[data-tea-native="ready"] .tea-readout > button {min-height:42px;color:var(--tea-ink);background:var(--tea-panel);border:1px solid var(--tea-border);padding:.45rem .55rem;cursor:pointer}
+body[data-tea-native="ready"] .party-status {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem;margin:.5rem 0}
+body[data-tea-native="ready"] .party-status .actor {min-width:0;padding:.25rem .35rem;border:1px solid var(--tea-border);border-radius:.55rem;font-size:.78rem;line-height:1.3;color:var(--tea-muted);overflow-wrap:anywhere}
+body[data-tea-native="ready"] .party-status .actor b {display:block;color:var(--tea-ink)}
+body[data-tea-native="ready"] .party-status .actor.is-you {border-color:var(--tea-accent);background:#d4a85318}
+body[data-tea-native="ready"] .party-status .actor.is-you b {color:var(--tea-accent)}
+body[data-tea-native="ready"] #partyList {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}
+body[data-tea-native="ready"] #partyList .party-row {display:block;min-width:0;padding:.2rem;overflow-wrap:anywhere}
+body[data-tea-native="ready"] .tea-touch {display:none;width:100%;max-width:560px;gap:.4rem}
+body[data-tea-native="ready"] .tea-touch button {touch-action:none;background:var(--tea-panel);border:1px solid var(--tea-border);color:var(--tea-ink);padding:.4rem;min-height:44px}
+body[data-tea-native="ready"] :is(.ready-overlay,.cover,.challenge-overlay,[data-testid="ready-overlay"]) {font-family:inherit!important}
+body[data-tea-native="ready"] :is(.ready-overlay .ttl,.cover strong,.challenge-overlay-title,[data-testid="ready-overlay"] > div:first-child){font-size:1.3rem!important}
+body[data-tea-native="ready"] :is(.ready-overlay .keys,.challenge-overlay-desc,[data-testid="ready-overlay"] > div){line-height:1.45!important}
+body[data-tea-native="ready"] [hidden] {display:none!important}
+@media(pointer:coarse){body[data-tea-native="ready"] .tea-touch {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:700px){
+  body[data-tea-native="ready"] .tea-controls {gap:.35rem}
+  body[data-tea-native="ready"] > .tea-controls {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+  body[data-tea-native="ready"] .tea-controls select {width:100%;max-width:100%}
+  body[data-tea-native="ready"] .tea-controls label {font-size:.85rem}
+  body[data-tea-native="ready"] .tea-controls :is(select,input,button) {min-height:44px}
+  body[data-tea-native="ready"] .tea-shell-heading p {font-size:.85rem}
+  body[data-tea-native="ready"] .tea-touch {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* Same one-row rhythm as DSR; long checkpoint choices do not reserve excess width. */
+body[data-tea-native="ready"] .tea-controls #tea-checkpoint {max-width:228px}
+body[data-tea-native="ready"] .tea-controls #tea-variant {max-width:174px}
+body[data-tea-native="ready"] .tea-controls #tea-mode {max-width:178px}
+body[data-tea-native="ready"] .tea-controls #tea-pattern {max-width:246px}
+body[data-tea-native="ready"] .tea-controls #tea-prison {max-width:250px}
+body[data-tea-native="ready"] .tea-more {display:none!important}
+body[data-tea-native="ready"] .tea-shell-heading p {margin:.35rem 0 .6rem!important}
+body[data-tea-native="ready"] > .tea-controls {margin:.4rem 0 .65rem!important}
+body[data-tea-native="ready"] .challenge-overlay {backdrop-filter:none!important}
+body[data-tea-native="ready"] .challenge-overlay-card {background:none!important;border:0!important;box-shadow:none!important}
+body[data-tea-native="ready"] .challenge-overlay-badge {display:none!important}
+body[data-tea-native="ready"] .challenge-start-btn {width:auto!important;min-width:130px!important}
+@media (min-width:761px) and (max-height:780px) {
+  body[data-tea-native="ready"] :is(.arena-box,.board,.p4-canvas-wrap) {width:min(100%,560px,max(300px,calc(100dvh - 164px)))!important}
+}
+@media(max-width:700px){
+  body[data-tea-native="ready"] .tea-shell-heading p {display:none!important}
+  body[data-tea-native="ready"] > .tea-controls > .tea-more {display:block!important;grid-column:1/-1;order:3}
+  body[data-tea-native="ready"] > .tea-controls > :is(label,button)[data-extra] {order:4}
+  body[data-tea-native="ready"] > .tea-controls:not([data-expanded="true"]) > [data-extra] {display:none!important}
+  body[data-tea-native="ready"] .tea-controls :is(#tea-checkpoint,#tea-variant,#tea-mode,#tea-pattern,#tea-prison) {max-width:100%}
+  body[data-tea-native="ready"] .tea-controls #tea-role {width:100%}
+}
+body[data-tea-native="ready"] .tea-mobile-current,body[data-tea-native="ready"] .tea-touch-skills {display:none!important}
+body[data-tea-native="ready"] #tea-casts {color:var(--tea-ink);font-size:.9rem}
+body[data-tea-native="ready"] #tea-log-wrap {color:var(--tea-muted);font-size:.83rem;margin:.5rem 0 .8rem}
+body[data-tea-native="ready"] #tea-log-wrap b {color:var(--tea-ink)}
+body[data-tea-native="ready"] #tea-recent-log {padding-left:1.25rem;margin:.35rem 0 0;max-height:7rem;overflow:auto}
+body[data-tea-native="ready"] #tea-recent-log li {margin:.2rem 0}
+@media(max-width:700px){
+  body[data-tea-native="ready"] .tea-mobile-current {display:block!important;margin:0!important;color:var(--tea-accent);font-size:.8rem;max-width:100%;line-height:1.35}
+  body[data-tea-native="ready"] .tea-touch-skills {display:flex!important;flex-wrap:wrap;gap:.35rem;width:100%;justify-content:center}
+  body[data-tea-native="ready"] .tea-touch-skills button {min-height:44px;background:var(--tea-panel);color:var(--tea-ink);border:1px solid var(--tea-border);padding:.4rem .55rem}
+  body[data-tea-native="ready"][data-tea-shell="p4"] .p4-arena-card > :is(.tea-touch-skills,.tea-mobile-current) {display:flex!important}
+}
+body[data-tea-native="ready"] .tea-controls input[type="checkbox"] {accent-color:var(--tea-accent)}
+@media(min-width:761px){body[data-tea-native="ready"] :is(.side-dock,.sidebar,.p4-side){align-self:stretch!important;}}
+/* The surround uses the DSR/FRU token family; the game-specific brown arena
+   itself remains unchanged, including all 1211 lamps/lines/waymarks. */
+html:has(body[data-tea-native="ready"]) {--tea-arena-frame:#141e31}
+html[data-theme="light"]:has(body[data-tea-native="ready"]) {--tea-arena-frame:#e6dac5}
+body[data-tea-native="ready"] :is(.arena-box,.board,.p4-canvas-wrap) {background:var(--tea-arena-frame)!important;border:1px solid var(--tea-border)!important;border-radius:1rem!important;overflow:hidden}
+body[data-tea-native="ready"] :is(.ready-overlay,.cover,.challenge-overlay,[data-testid="ready-overlay"]) {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6rem;padding:1rem}
+body[data-tea-native="ready"][data-tea-run="ready"] :is(#overlay-title,#coverTitle){font-size:0!important}
+body[data-tea-native="ready"][data-tea-run="ready"] :is(#overlay-title,#coverTitle)::after{content:"準備就緒";font-size:1.3rem;font-weight:750}
+body[data-tea-native="ready"] #tea-party-caption {font-size:.78rem;color:var(--tea-muted);margin:.5rem 0 .25rem}
+body[data-tea-native="ready"] .tea-face-controls {display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;color:var(--tea-muted);font-size:.85rem;margin:.4rem 0}
+body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-size:.85rem;padding:.25rem .4rem;border:1px solid var(--tea-border);border-radius:999px;color:var(--tea-ink);background:var(--tea-panel);touch-action:none}

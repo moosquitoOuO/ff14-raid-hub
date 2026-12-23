@@ -1,37 +1,38 @@
-# TEA 五階段共用模擬器外框（獨立審查分支）
+# TEA 五階段原生操作介面重做（使用者驗收分支）
+基準為 `84e96f42c07946b0688bfc887829ab6bc1d02bed`。此分支待使用者實際試玩與獨立冷審；未獲同意前不合併 main。
 
-此版本僅供驗收，**不得合併至 main**，不取代正式站原本的攻略／模擬器。
-基準：`2ed4766af3764d30655e68ec3484985412699ba8`。
+## 統一介面
+以 DSR／FRU 實際模擬器為基準，而非只改配色。五個 TEA 頁面共享一套實際可操作的控制列、場地及右側資訊欄：
+- 下拉選擇職能（1211 為骰號）、練習段、點名／打法變體、模式、速度；P2 額外可輸入或重抽種子，P3 可重新抽籤。
+- 統一左方正方形場地、右方目前機制／時間／進度／點名／隊伍狀態／開始、暫停、重試與機制技能。原本詳細角色狀態、完整機制紀錄、攻略與結果仍可開啟；沒有把原本的判定改成問答。
+- 五階段首次進入均先準備，P2 配置與跳段不再自動消耗時間。重試方式依各原引擎定義，保留相同配置或重抽的原本規則。
+- 手機先顯示角色、模式與場地；其他控制可展開；觸控方向鍵、1211 與 P3 轉向鍵及當前技能在場地下方。從資訊欄開始／重試會讓場地回到可視區。
+- 內嵌版使用入口站深／淺色切換，獨立開啟時仍有主題按鈕。玩家驗證過的 1211 地板線、場標、圖形、引擎及套件不變；各階段保留遊戲本身場地辨識線索，而非把地板顏色硬套到不同戰鬥。
 
-## 目前變更
-- P1 活水、P1.5 1211、P2 SEP 改 D找TH、P3 斷絕 34 固定、P4 魚子醬全部採用同一組 DSR 模擬器版面規格：1120px 內容區、場地置左、狀態／提示／紀錄置右；窄螢幕依序排列，場地保持正方形。深色岩墨、金色主操作、米黃淺色及共用焦點樣式。
-- 手機預設收起職能與練習設定；點「職能／練習設定」即展開本來的角色、點名、重試與主題控制。沒有新增假按鈕；仍直接使用各階段的原本控制。
-- P2 雙王讀條與引導提示移到狀態欄，但保留所有原 ID、事件及 prompt；避免額外讀條把場地推得太低。
-- P3 補上同網域 portal 主題 storage 事件（視覺專用），切換不重載或重開本次練習。
-- 現有 Canvas／SVG 原始尺寸、繪畫、技能、鐘、移速、AI、RNG、機制判定、實際鍵盤及滑鼠輸入原封不動。P1.5 已由人類驗證的 1211 JS bundle／TSX 無一個 byte 更動。P2 分階段練習原本自動開始、P4 原有技能和階段功能保持原樣，各階段操作快捷鍵仍不完全相同。
+`native-shell.js` 以各引擎既有的 DOM 狀態及原事件為唯一資料來源。它產生共用標準控制元件、狀態／操作欄及觸控輸入；所有改動仍透過各原按鈕、原控制的 change 或原鍵盤事件進入原機制。這不是另一個會偷偷改變判定的引擎。對 React 單檔保留原本的機制控制來源，不複製判定；P1.5 的 inline 原始 bundle、TSX 與場地繪製均完全同基準 SHA。P1 inline script 亦不變。P2/P3/P4 僅有下列另經研究的精度修正。
 
-## 維護方式
-編輯 `src/content/raids/tea/simulator-shell.css`，再執行
-```
-npm run tea:refresh-shell
-npm run check:tea-style
-npm run build
+## 精度修正與來源
+- **P2 SEP 改 D找TH**：第一拍黃圈與相隔兩秒的地雷分別依當下正義號最遠兩人鎖定，D3/D4 先分開、往彼此靠近、第二拍鎖定後才轉北。地雷使用實際引導座標，ST 須減傷且不能炸到隊友。依 [SEP改原攻略 §2.1](https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5)、[正義號及飛機機制原理](https://www.icy-veins.com/ffxiv/the-epic-of-alexander-ultimate-guides-brute-justice-and-cruise-chaser) 與 [cactbot 事件時間軸](https://raw.githubusercontent.com/OverlayPlugin/cactbot/main/ui/raidboss/data/05-shb/ultimate/the_epic_of_alexander.txt)。雙重判定與人數圈的事件間隔依時間軸，範圍／模擬座標為近似值。
+- **P3 斷絕 34 固定**：飛機出現在奇數玩家背後，扇形按實際面向判定；偶數面向前一輪飛機可避免擊退，或依技能時機防擊退。補上光束第 1 次判定，共五次。依[斷絕實戰記錄](https://jp.finalfantasyxiv.com/lodestone/character/29855765/blog/5384593/)、[時間軸](https://raw.githubusercontent.com/OverlayPlugin/cactbot/main/ui/raidboss/data/05-shb/ultimate/the_epic_of_alexander.txt) 及 [TUUF 本體機制說明](https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/)，仍採原 34 固定站位。
+- **P4 魚子醬 β**：第一次 Shared Sentence 五人分攤實際以唯一沒有連線的小光點名者為中心（不是大光）；後續 Optical Sight 4/4 光暗分攤分別以兩名大點名者為中心，核對各自四名及重疊；魚子醬位置攻略的站位容差另行判定，不取代實際範圍。詳見 [P4 機制驗證](../src/content/raids/tea/p4-perfect/MECHANICS-AUDIT.md) 及其來源。保留既有魚子醬分工與固定方位，沒有把其他攻略混入。
+
+P1 小怪無視及 P1.5 的機制不變；其餘變體與圖文只修改已核實的錯誤。所有模擬器仍為走位與技能時序練習，無精確遊戲封包時採近似判定，不等同完整實戰輸出、減傷及補量。
+
+## 建置與驗證方式
+```sh
+npm run tea:refresh-shell   # 從上面的單一來源重新內嵌 CSS + JS
+npm run check:tea-style     # idempotent；查全部原控制 ID；驗證 P1/1211 原 bundle 未變
+npm run check:tea           # P1、P3 及 P4 β 單元／機制回歸
+npm run check               # 圖文、路由與正式建置
 npm run preview
-# 另一終端（需 Chromium）：
+# 另一終端：CHROME_PATH 與 PREVIEW_URL 按環境設置
 npm run check:tea-style:browser
-npm run check:tea
+node scripts/check-tea-p1-browser.mjs
+node scripts/verify-tea-p2.mjs
+node scripts/check-tea-p2-mines.mjs
+node scripts/verify-tea-p2-sweep.mjs
+node scripts/check-tea-p3-portal.mjs
+node scripts/verify-tea-p4-alpha.mjs
+npm run check:browser
 ```
-共用 CSS／標題及手機設定開關會直接嵌入各原本獨立 HTML，不需額外下載檔案，保留 1211/P4 單檔開啟功能、現有 sync-content 與 portal 路由。若 P4 重新編譯 React bundle，原來的 standalone 建置器只換 script，不會刪掉共用外框。
-
-分支專屬的靜態回歸測試比較舊基準的所有 inline scripts、原始引擎和 React TSX，與原有靜態 ID 集合，明確限制這次重做不得變更機制。未來若需要改正判定，應在獨立變更先取得同意並更新測試基準；這個視覺分支不應通過刪除保護來偷渡判定異動。
-
-## 驗收
-- `npm run check:tea-style`：五個原有 script 區塊保持相同雜湊、既有 ID 不變、原本引擎及 TSX byte-identical、共享外框 idempotent。
-- `npm run check:tea-style:browser`：經真實 portal iframe 瀏覽器驗證全部五個階段；1440×900 的桌面 arena 完整可視、390×844 進入手機後場地可見、設定展開與收合、深淺色不重載、無橫向溢出；1211 以實際 canvas 玩家外環像素驗證 WASD 位移、選號、Q、Space 暫停、R 歸零。
-- `npm run check:tea`：原 17 項 P1／P3 機制及 AI 測試。
-- 原 `check-tea-p1-browser.mjs`、`verify-tea-p2.mjs`、`check-tea-p3-portal.mjs`：實際 iframe 操作及既有判定回歸。
-- P2 `verify-tea-p2-sweep.mjs`：兩種三傳打法各 64 個種子（角色循環），128 場連續示範全部通關。
-- P4 的原 `verify-tea-p4-alpha.mjs` 手機測試使用新的「職能／練習設定」控制，其他判定及位置條件不變；完整測試已通過手機 320／390、Alpha 各職能與點名、Exatrines 六排列／兩輪及反例、Final Word、Beta、牢籠判定等。
-- `npm run check`：圖解連結、公開路由文字與正式建置全部通過。
-
-本改版不宣稱新的機制、精確度或人類實戰驗證；目標是從既有引擎上疊同一套可使用的外框。任何現有戰鬥錯誤需另行研究及修正。
+所有冷審及正式發佈須鎖定同一確切檔案樹；在使用者核准前不要合併。

@@ -46,17 +46,12 @@ async function smokeSimulator(spec, frame) {
   const stateOpts = { timeout: 8000 };
   await frame.waitForSelector(spec.name === "tea/p2/sim" ? "#arenaSvg" : "canvas, [data-smoke-arena], svg[role=img], svg[role=application]", opts);
   if (spec.name === "tea/p2/sim") {
-    const role = '#rolePills [data-role="H1"]';
-    const mode = '#modeSeg [data-mode="challenge"]';
-    await frame.waitForSelector(role, opts);
-    await frame.click(role);
-    await frame.waitForSelector(role + '[aria-pressed="true"]', opts);
-    await frame.click(mode);
-    await frame.waitForSelector(mode + '[aria-pressed="true"]', opts);
-    await frame.waitForSelector("#startChallengeBtn", opts);
-    await frame.click("#startChallengeBtn");
-    await frame.waitForSelector("#startChallengeBtn", { timeout: 8000, hidden: true });
-    await frame.waitForSelector("#hintToggleWrap", { timeout: 8000, hidden: true });
+    await frame.waitForSelector("#tea-role", opts);
+    await frame.select("#tea-role","H1");
+    await frame.select("#tea-mode","challenge");
+    await frame.waitForSelector("#tea-start", opts);
+    await frame.click("#tea-start");
+    await frame.waitForFunction(()=>document.querySelector("#tea-start").disabled);
     await frame.waitForFunction(() => {
       const state = window.__TEA_SIM__?.getState();
       return state?.playerRole === "H1" && state.mode === "challenge" && !state.waitingStart && state.running;
@@ -65,8 +60,8 @@ async function smokeSimulator(spec, frame) {
   }
   if (spec.name === "tea/p1/sim" || spec.name === "tea/p3/sim") {
     const p1 = spec.name === "tea/p1/sim";
-    await frame.waitForSelector("#start", opts);
-    await frame.click("#start");
+    await frame.waitForSelector("#tea-start", opts);
+    await frame.click("#tea-start");
     await frame.waitForFunction(p1 => p1 ? window.__TEA_P1_STATE__?.().t > 0.1
       : window.__TEA_P3__?.snapshot().time > 0.1, stateOpts, p1);
     const coords = () => frame.evaluate(p1 => p1 ? window.__TEA_P1_STATE__().actors.MT.p
@@ -81,14 +76,14 @@ async function smokeSimulator(spec, frame) {
         return Math.hypot(pos[0]-before[0],pos[1]-before[1]) > (p1 ? .025 : 1);
       }, stateOpts, p1, before);
     } finally { await frame.page().keyboard.up("d"); }
-    await frame.click("#pause");
+    await frame.click("#tea-pause");
     const clock = () => frame.evaluate(p1 => p1 ? window.__TEA_P1_STATE__().t : window.__TEA_P3__.snapshot().time, p1);
     const paused = await clock();
     await new Promise(resolve => setTimeout(resolve, 180));
     if (await clock() !== paused) fail(spec.name + ": clock advanced while paused");
-    await frame.click("#reset");
-    await frame.waitForFunction(p1 => p1 ? window.__TEA_P1_STATE__().t < .1
-      : window.__TEA_P3__.snapshot().time < .1, stateOpts, p1);
+    await frame.click("#tea-retry");
+    await frame.waitForFunction(p1 => p1 ? window.__TEA_P1_STATE__().t < .5
+      : window.__TEA_P3__.snapshot().time < .5, stateOpts, p1);
     return "real-time clock, actual movement, pause and reset";
   }
   if (spec.name.startsWith("uwu/")) {

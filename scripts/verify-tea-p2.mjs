@@ -188,6 +188,7 @@ try {
     const result=await frame.evaluate(()=>{
       const sim=window.__TEA_SIM__;
       document.querySelector("#demoBtn").click();
+      sim.startChallenge();
       sim.testHooks.stepForTest(210);
       return {title:document.querySelector("#modalTitle").textContent,logs:sim.testHooks.getLogs()};
     });
@@ -277,13 +278,13 @@ try {
     simUrl.searchParams.set("theme",theme);
     await freshRole("ST",5);
     const bounds=await frame.evaluate(()=>{
-      const rect=s=>document.querySelector(s).getBoundingClientRect(),a=rect("#arenaSvg"),d=rect(".action-bar"),p=rect(".left-panel");
+      const rect=s=>document.querySelector(s).getBoundingClientRect(),a=rect("#arenaSvg"),d=rect(".tea-touch"),p=rect(".left-panel");
       return {overflow:document.documentElement.scrollWidth-innerWidth,width:a.width,arenaBottom:a.bottom,dockTop:d.top,dockBottom:d.bottom,partyTop:p.top};
     });
     assert.ok(bounds.overflow<=2 && bounds.width>=230 && bounds.dockTop>=bounds.arenaBottom && bounds.partyTop>=bounds.dockBottom,JSON.stringify(bounds));
-    await (await frame.$("#pauseBtn")).scrollIntoView();
-    await frame.click("#pauseBtn");
-    assert.ok(await frame.evaluate(()=>window.__TEA_SIM__.getState().paused));
+    await frame.waitForSelector("#tea-pause");await frame.waitForFunction(()=>!document.querySelector("#tea-pause").disabled&&!window.__TEA_SIM__.getState().waitingStart);await (await frame.$("#tea-pause")).scrollIntoView();
+    await frame.click("#tea-pause");
+    await frame.waitForFunction(()=>window.__TEA_SIM__.getState().paused);
   }
   assert.deepEqual(errors, []);
   console.log("PASS portal guide, simulator default, four third-pass variants, third-lightning training pairing, final queue, timed chakram, all roles, movement and hazards");

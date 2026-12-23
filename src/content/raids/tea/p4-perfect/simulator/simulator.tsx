@@ -9,6 +9,7 @@ import {
   type PointerEvent,
   type CSSProperties,
 } from "./grok-canvas";
+import { validBetaFiveStack, validBetaSplitStack, betaFiveMarker, BETA_FIVE_RADIUS, BETA_SPLIT_RADIUS } from "./beta-stack.mts";
 
 type ModuleId = "finalWord" | "alpha" | "beta" | "exatrines" | "prison";
 type SlotId = "MT" | "ST" | "H1" | "H2" | "D1" | "D2" | "D3" | "D4";
@@ -884,6 +885,14 @@ export default function TeaP4Simulator() {
     };
 
     const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      // Native settings and readout buttons own their keyboard interaction.
+      // This engine listens in capture, before the shared bubble-phase guard.
+      // Keep gameplay shortcuts on the arena; never turn select arrows or
+      // Space/Enter on a native button into movement/jump.
+      const target = e.target;
+      if (target instanceof Element &&
+          target.closest(".tea-controls,.tea-readout,.tea-touch,.tea-touch-skills") &&
+          target.closest("button,select,input,textarea,summary")) return;
       const dir = moveKeyMap[e.code];
       if (dir) {
         e.preventDefault();
@@ -1733,7 +1742,8 @@ export default function TeaP4Simulator() {
                 const d=Math.hypot(a.x-b.x,a.y-b.y);
                 if(kind==="near"?d>54:d<350){ failSim(sim,"遠近線判定失敗！",kind==="near"?"近線需靠攏":"遠線需拉開");return; }
               }
-              if(sim.actors.filter(a=>Math.hypot(a.x,a.y+235)<=65).length!==5){ failSim(sim,"集團罪分攤失敗！","A 側需要五人。");return;}
+              if(sim.actors.some(a=>needA(a) && Math.hypot(a.x,a.y+235)>65)){ failSim(sim,"集團罪站位錯誤！","魚子醬打法：大光、3 小光與近線小暗在 A 側集合。");return; }
+              if(!validBetaFiveStack(sim.actors)){ failSim(sim,"集團罪分攤失敗！","以無線小光（集團罪點名）實際位置為圓心；大光、3 小光及近線小暗均需在圈內，其他三名小暗組須在圈外。");return; }
               addLog(sim,"五人分攤與遠近線通過 ✓","ok");
             }
           } else if (t < 32.4) {
@@ -1775,13 +1785,16 @@ export default function TeaP4Simulator() {
               const isLight = player.betaRole === "bigLight" || player.betaRole === "smallLight";
               if (sim.betaIsShare) {
                 const targetY = isLight ? -145 : 145;
-                if (Math.hypot(player.x, player.y - targetY) > 58 || sim.actors.filter(a=>Math.hypot(a.x,a.y-targetY)<=58).length!==4) {
+                if (Math.hypot(player.x, player.y - targetY) > 58) {
                   failSim(
                     sim,
                     "4/4 分攤站位錯誤！",
                     isLight ? "光組（大光+3小光）應在 A 側偏中央分攤！" : "暗組（大暗+3小暗）應在 C 側偏中央分攤！"
                   );
                   return;
+                }
+                if(!validBetaSplitStack(sim.actors)) {
+                  failSim(sim,"4/4 分攤人數錯誤！","兩個圈分別以大光、大暗的實際位置為圓心；每人必須只在自己的四人圈內。");return;
                 }
               } else {
                 // This drill uses the stated Fish/Taiwan spread assignment, not arbitrary empty space.
@@ -3037,6 +3050,16 @@ export default function TeaP4Simulator() {
           const r=player.betaRole;
           const dest=r==="bigDark"?{x:240,y:0}:r==="smallDarkFar"?{x:0,y:240}:r==="smallDarkNone"?{x:-240,y:0}:{x:0,y:-235};
           ctx.save();ctx.beginPath();ctx.arc(dest.x,dest.y,32,0,Math.PI*2);ctx.strokeStyle="#4ade80";ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.stroke();ctx.restore();
+        }
+        // Distinguish fixed strategy targets (dashed green) from real player-centred damage circles.
+        // These are training overlays only: the actual future calibration does not show attack AoEs in advance.
+        if(showHintsRef.current && ((t>=23.0 && t<27.2)||(sim.betaIsShare && t>=28.2 && t<32.3))) {
+          const five=t<27.2;
+          const centers=five?[betaFiveMarker(sim.actors)].filter((a):a is NonNullable<typeof a>=>!!a):sim.actors.filter(a=>a.betaRole==="bigLight" || a.betaRole==="bigDark");
+          for(const beacon of centers) {
+            ctx.save();ctx.beginPath();ctx.arc(beacon.x,beacon.y,five?BETA_FIVE_RADIUS:BETA_SPLIT_RADIUS,0,Math.PI*2);
+            ctx.strokeStyle=five||beacon.betaRole==="bigLight"?"#facc15":"#c084fc";ctx.lineWidth=2;ctx.stroke();ctx.restore();
+          }
         }
         // Execution hint for Stage 6 (4/4 stack or 8-man spread w/ H1 center, 28.2 - 32.4s)
         if (showHintsRef.current && t >= 28.2 && t < 32.4 && player) {

@@ -8,6 +8,7 @@ const browser = await puppeteer.launch({
   args: ["--no-sandbox", "--disable-gpu", "--window-size=1440,1100"],
 });
 const arena = '[data-testid="arena-canvas"]';
+async function pick(frame,selector,value){await frame.waitForFunction((s,v)=>Array.from(document.querySelector(s)?.options||[]).some(o=>o.value===v),{},selector,value);await frame.select(selector,value);}
 
 async function controlClock(page, random) {
   const setupClock = () => {
@@ -47,7 +48,7 @@ function controls(page, frame) {
     await frame.waitForFunction((sel, min) => Number(document.querySelector(sel)?.dataset.simTime) >= min, { polling: 50, timeout: 4000 }, arena, atLeast);
   }
   async function move(x, y) {
-    const box = await (await frame.waitForSelector(arena)).boundingBox();
+    const element=await frame.waitForSelector(arena);await element.scrollIntoView();const box=await element.boundingBox();
     assert.ok(box);
     await page.mouse.click(box.x + (x + 320) / 640 * box.width, box.y + (y + 320) / 640 * box.height);
   }
@@ -65,12 +66,12 @@ async function scenario({ leaveSafePocket, motion, wrongSide = false, circle = f
     await page.goto(base + "/#/raid/tea/p4/sim");
     const handle = await page.waitForSelector("iframe.sim-frame");
     const frame = await handle.contentFrame();
-    await frame.waitForSelector('[data-testid="tab-alpha"]');
-    await frame.click('[data-testid="tab-alpha"]');
-    await frame.select('[data-testid="role-select"]', circle ? "bigCircle" : "share");
-    await frame.click('[data-testid="btn-speed"]');
+    await frame.waitForSelector('#tea-checkpoint');
+    await frame.waitForSelector('#tea-checkpoint');await pick(frame,'#tea-checkpoint','alpha');
+    await pick(frame,'#tea-pattern', circle ? "bigCircle" : "share");
+    await frame.waitForSelector('#tea-speed');await pick(frame,'#tea-speed','1.0');
     await frame.waitForSelector('[data-testid="btn-speed"][data-speed="1.0"]');
-    await frame.click('[data-testid="btn-start"]');
+    await frame.click('#tea-start');
 
     const { step, move } = controls(page, frame);
 
@@ -78,10 +79,10 @@ async function scenario({ leaveSafePocket, motion, wrongSide = false, circle = f
     else if (offPocket) await move(...(motion ? [181, 187] : [25, 219]));
     else if (motion) await move(...(wrongSide ? [68, 206] : [118, 175])); // Southeast.
     else await move(...(wrongSide ? [-85, 192] : [-42, 195])); // Southwest.
-    await frame.click('[data-testid="btn-aa"]');
+    await frame.click(`#tea-skills button[data-source='[data-testid="btn-aa"]']`);
     if (motion) {
       await step(464, 23.15);
-      await frame.click('[data-testid="btn-jump"]');
+      await frame.click(`#tea-skills button[data-source='[data-testid="btn-jump"]']`);
       await step(62, (wrongSide || hugEdge || offPocket) ? 26 : 26.1);
     } else {
       await step(526, (wrongSide || hugEdge || offPocket) ? 26 : 26.1);
@@ -100,7 +101,7 @@ async function scenario({ leaveSafePocket, motion, wrongSide = false, circle = f
     if (leaveSafePocket) await move(0, 0); // Center crosses the active laser lanes.
     if (motion) {
       await step(48, 28.65);
-      await frame.click('[data-testid="btn-jump"]');
+      await frame.click(`#tea-skills button[data-source='[data-testid="btn-jump"]']`);
       await step(17, 29);
     } else {
       await step(65, 29);
@@ -123,12 +124,12 @@ async function betaH1(outOfPosition) {
     await controlClock(page, 0.75); // Spread cue, clone D safe.
     await page.goto(base + "/#/raid/tea/p4/sim");
     const frame = await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
-    await frame.click('[data-testid="tab-beta"]');
-    await frame.click('[data-testid="slot-H1"]');
-    await frame.select('[data-testid="role-select"]', "bigLight");
-    await frame.click('[data-testid="btn-speed"]');
+    await frame.waitForSelector('#tea-checkpoint');await pick(frame,'#tea-checkpoint','beta');
+    await frame.waitForSelector('#tea-role');await pick(frame,'#tea-role','H1');
+    await pick(frame,'#tea-pattern', "bigLight");
+    await frame.waitForSelector('#tea-speed');await pick(frame,'#tea-speed','1.0');
     await frame.waitForSelector('[data-testid="btn-speed"][data-speed="1.0"]');
-    await frame.click('[data-testid="btn-start"]');
+    await frame.click('#tea-start');
     const { step, move } = controls(page, frame);
     await move(0, -239); // Big light at A; wait for the initial five-person stack.
     await step(566, 28.2);
@@ -160,16 +161,16 @@ async function finalWordH1(offCenter) {
     await controlClock(page, 0.75); // Stillness → motion; stack → spread.
     await page.goto(base + "/#/raid/tea/p4/sim");
     const frame = await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
-    await frame.click('[data-testid="slot-H1"]');
-    await frame.select('[data-testid="role-select"]', "bigLight");
-    await frame.click('[data-testid="btn-speed"]');
+    await frame.waitForSelector('#tea-role');await pick(frame,'#tea-role','H1');
+    await pick(frame,'#tea-pattern', "bigLight");
+    await frame.waitForSelector('#tea-speed');await pick(frame,'#tea-speed','1.0');
     await frame.waitForSelector('[data-testid="btn-speed"][data-speed="1.0"]');
-    await frame.click('[data-testid="btn-start"]');
+    await frame.click('#tea-start');
     const { step, move } = controls(page, frame);
     await move(0, -240);
-    await frame.click('[data-testid="btn-aa"]');
+    await frame.click(`#tea-skills button[data-source='[data-testid="btn-aa"]']`);
     await step(392, 19.5);
-    await frame.click('[data-testid="btn-jump"]');
+    await frame.click(`#tea-skills button[data-source='[data-testid="btn-jump"]']`);
     await step(12, 20.1);
     await move(0, -165);
     await step(67, 23.5);
@@ -192,11 +193,11 @@ async function exatrines(pattern, from, to, bad) {
     await controlClock(page, 0.75);
     await page.goto(base + "/#/raid/tea/p4/sim");
     const frame = await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
-    await frame.click('[data-testid="tab-exatrines"]');
-    await frame.select('[data-testid="role-select"]', pattern);
-    await frame.click('[data-testid="btn-speed"]');
+    await frame.waitForSelector('#tea-checkpoint');await pick(frame,'#tea-checkpoint','exatrines');
+    await pick(frame,'#tea-pattern', pattern);
+    await frame.waitForSelector('#tea-speed');await pick(frame,'#tea-speed','1.0');
     await frame.waitForSelector('[data-testid="btn-speed"][data-speed="1.0"]');
-    await frame.click('[data-testid="btn-start"]');
+    await frame.click('#tea-start');
     const { step, move } = controls(page, frame);
 
     await move(...(bad === "wall" ? [240, 42] : from));
@@ -225,15 +226,15 @@ async function betaRoles(random) {
     await controlClock(page, random);
     await page.goto(base + "/#/raid/tea/p4/sim");
     const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
-    await frame.click('[data-testid="tab-beta"]');
-    await frame.click('[data-testid="btn-speed"]');
+    await frame.waitForSelector('#tea-checkpoint');await pick(frame,'#tea-checkpoint','beta');
+    await frame.waitForSelector('#tea-speed');await pick(frame,'#tea-speed','1.0');
     for(const [role,start,bait] of [
       ["bigLight",[0,-240],[0,-235]],["bigDark",[240,0],[240,0]],
       ["smallLight",[115,-55],[0,-235]],["smallDarkNear",[116,-116],[0,-235]],
       ["smallDarkFar",[116,116],[0,240]],["smallDarkNone",[186,0],[-240,0]],
     ]){
-      await frame.select('[data-testid="role-select"]',role);
-      await frame.click('[data-testid="btn-restart"]');
+      await pick(frame,'#tea-pattern',role);
+      await frame.click('#tea-retry');
       const {step,move}=controls(page,frame);
       await move(...start);await step(466,23.2);
       await move(...bait);await step(101,28.2);
@@ -243,8 +244,8 @@ async function betaRoles(random) {
       assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"clear",role+" "+random+" "+await frame.$eval('[data-testid="event-log"]',el=>el.textContent));
     }
     // Negative: deliberately reverse small dark from correct north-west side to outer east side.
-    await frame.select('[data-testid="role-select"]',"smallDarkNear");
-    await frame.click('[data-testid="btn-restart"]');
+    await pick(frame,'#tea-pattern',"smallDarkNear");
+    await frame.click('#tea-retry');
     const {step,move}=controls(page,frame);
     await move(250,0);await step(430,19.2);
     assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"fail");
@@ -257,7 +258,7 @@ async function demoAndPrison() {
     await page.setViewport({width:1440,height:1100});await controlClock(page,.75);
     await page.goto(base+"/#/raid/tea/p4/sim");
     const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
-    await frame.click('[data-testid="btn-speed"]');
+    await frame.waitForSelector('#tea-speed');await pick(frame,'#tea-speed','1.0');
     for(const [module,roles,secs] of [
       ["finalWord",["bigLight","smallLight","bigDark","smallDark"],27.2],
       ["alpha",["bigCircle","lightning","share","none"],29.2],
@@ -265,10 +266,10 @@ async function demoAndPrison() {
       ["exatrines",["A","A_mirror","B","B_mirror","C","C_mirror"],13.7],
       ["prison",["1","2","3","4","5","6","7","8"],38.8],
     ]){
-      await frame.click('[data-testid="tab-'+module+'"]');
+      await frame.waitForSelector('#tea-checkpoint');await pick(frame,'#tea-checkpoint',''+module+'');
       for(const role of roles){
-        await frame.select(module==="prison"?'[data-testid="prison-select"]':'[data-testid="role-select"]',role);
-        await frame.click('[data-testid="btn-demo"]');
+        await pick(frame,module==="prison"?'#tea-prison':'#tea-pattern',role);
+        await pick(frame,'#tea-mode','demo');
 
         await frame.evaluate(n=>window.tickTestFrames(n),Math.ceil(secs/.035)+20);
         await frame.waitForFunction(sel=>document.querySelector(sel)?.dataset.outcome!=="playing",{timeout:4000},arena);
@@ -284,10 +285,10 @@ async function twoExatrines() {
   await page.setViewport({width:1440,height:1100});await controlClock(page,.75);
   await page.goto(base+"/#/raid/tea/p4/sim");
   const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
-  await frame.click('[data-testid="tab-exatrines"]');
-  await frame.select('[data-testid="role-select"]',"twoRounds");
-  await frame.click('[data-testid="btn-speed"]');
-  await frame.click('[data-testid="btn-start"]');
+  await frame.waitForSelector('#tea-checkpoint');await pick(frame,'#tea-checkpoint','exatrines');
+  await pick(frame,'#tea-pattern',"twoRounds");
+  await frame.waitForSelector('#tea-speed');await pick(frame,'#tea-speed','1.0');
+  await frame.click('#tea-start');
   const {step,move}=controls(page,frame);
   await move(104,0);await step(106,5.2);
   await move(104,104);await step(82,9.3);
@@ -297,7 +298,7 @@ async function twoExatrines() {
   await move(104,104);await step(81,54.7);
   await move(0,0);await step(100,59.1);
   assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"clear");
-  await frame.click('[data-testid="btn-demo"]');
+  await pick(frame,'#tea-mode','demo');
   await frame.evaluate(()=>window.tickTestFrames(1250));
   await frame.waitForFunction(sel=>document.querySelector(sel)?.dataset.outcome==="clear",{timeout:4000},arena);
  } finally {await page.close();}
@@ -308,8 +309,8 @@ async function wrongBait(){
   await page.setViewport({width:1440,height:1100});await controlClock(page,.75);
   await page.goto(base+"/#/raid/tea/p4/sim");
   const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
-  await frame.click('[data-testid="tab-beta"]');await frame.select('[data-testid="role-select"]',"smallDarkNone");
-  await frame.click('[data-testid="btn-speed"]');await frame.click('[data-testid="btn-start"]');
+  await frame.waitForSelector('#tea-checkpoint');await pick(frame,'#tea-checkpoint','beta');await pick(frame,'#tea-pattern',"smallDarkNone");
+  await frame.waitForSelector('#tea-speed');await pick(frame,'#tea-speed','1.0');await frame.click('#tea-start');
   const {step,move}=controls(page,frame);await move(186,0);await step(466,23.2);
   await move(-150,-100);await step(101,28.2);
   assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"fail");
@@ -322,12 +323,12 @@ async function alphaRng(random) {
   await page.setViewport({width:1440,height:1100});await controlClock(page,random);
   await page.goto(base+"/#/raid/tea/p4/sim");
   const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
-  await frame.click('[data-testid="tab-alpha"]');
+  await frame.waitForSelector('#tea-checkpoint');await pick(frame,'#tea-checkpoint','alpha');
   for(const slot of ["MT","ST","H1","H2","D1","D2","D3","D4"]){
-   await frame.click('[data-testid="slot-'+slot+'"]');
+   await frame.waitForSelector('#tea-role');await pick(frame,'#tea-role',''+slot+'');
    for(const role of ["bigCircle","lightning","share","none"]){
-    await frame.select('[data-testid="role-select"]',role);
-    await frame.click('[data-testid="btn-demo"]');
+    await pick(frame,'#tea-pattern',role);
+    await pick(frame,'#tea-mode','demo');
     await frame.evaluate(()=>window.tickTestFrames(850));
     assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"clear",random+" "+slot+" "+role+" "+await frame.$eval('[data-testid="event-log"]',el=>el.textContent));
    }
@@ -340,16 +341,16 @@ async function mobileP4(width){
   await page.setViewport({width,height:844,isMobile:true,hasTouch:true});await controlClock(page,.75);
   await page.goto(base+"/#/raid/tea/p4/sim");
   const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
-  await frame.waitForSelector(arena);
-  const dims=await frame.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth,y:document.querySelector('[data-testid="arena-canvas"]').getBoundingClientRect().top,status:document.querySelector('[data-testid="mobile-status"]').getBoundingClientRect().top}));
-  assert.ok(dims.scroll<=dims.w+1,JSON.stringify(dims));assert.ok(dims.status<dims.y);assert.ok(dims.y<280,JSON.stringify(dims));
-  await frame.click('[data-testid="btn-start"]');
+  await frame.waitForSelector('#tea-role');
+  const dims=await frame.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth,y:document.querySelector('[data-testid="arena-canvas"]').getBoundingClientRect().top,status:document.querySelector('.tea-readout').getBoundingClientRect().top}));
+  assert.ok(dims.scroll<=dims.w+1,JSON.stringify(dims));assert.ok(dims.status>dims.y);assert.ok(dims.y<280,JSON.stringify(dims));
+  await frame.click('#tea-start');
   const {move,step}=controls(page,frame);await move(0,-120);await step(24,.6);
   assert.ok(Number(await frame.$eval(arena,el=>el.dataset.playerY))<0);
-  await frame.click('[data-testid="mobile-pause"]');
-  await frame.click('.tea-settings-switch');
-  assert.equal(await frame.$eval('#tea-settings-open',el=>el.checked),true);
-  assert.ok(await frame.$eval('[data-testid="btn-demo"]',el=>el.getBoundingClientRect().width>0));
+  await frame.click('#tea-pause');
+  await frame.click('.tea-more');
+  assert.equal(await frame.$eval('.tea-more',el=>el.getAttribute('aria-expanded')),'true');
+  assert.ok(await frame.$eval('#tea-checkpoint',el=>el.getBoundingClientRect().width>0));
  }finally{await page.close();}
 }
 async function prisonManual(negative) {
@@ -358,10 +359,10 @@ async function prisonManual(negative) {
   await page.setViewport({width:1440,height:1100});await controlClock(page,.75);
   await page.goto(base+"/#/raid/tea/p4/sim");
   const frame=await (await page.waitForSelector("iframe.sim-frame")).contentFrame();
-  await frame.click('[data-testid="tab-prison"]');
-  await frame.select('[data-testid="prison-select"]',negative==="double"?"8":"1");
-  if(await frame.$eval('[data-testid="btn-speed"]',el=>el.dataset.speed)!=="1.0")await frame.click('[data-testid="btn-speed"]');
-  await frame.click('[data-testid="btn-start"]');
+  await frame.waitForSelector('#tea-checkpoint');await pick(frame,'#tea-checkpoint','prison');
+  await pick(frame,'#tea-prison',negative==="double"?"8":"1");
+  if(await frame.$eval('[data-testid="btn-speed"]',el=>el.dataset.speed)!=="1.0")await frame.waitForSelector('#tea-speed');await pick(frame,'#tea-speed','1.0');
+  await frame.click('#tea-start');
   const {step,move}=controls(page,frame);
   if(negative!=="empty")await move(120,-120);
   await step(134,6.5);
@@ -369,11 +370,11 @@ async function prisonManual(negative) {
    assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"fail");
    return;
   }
-  await frame.click('[data-testid="btn-pause"]');
+  await frame.click('#tea-pause');
   const before=await frame.$eval(arena,el=>el.dataset.simTime);
   await frame.evaluate(()=>window.tickTestFrames(200));
   assert.equal(await frame.$eval(arena,el=>el.dataset.simTime),before);
-  await frame.click('[data-testid="btn-pause"]');
+  await frame.click('#tea-pause');
   await frame.evaluate(()=>window.tickTestFrames(650));
   await frame.waitForFunction(sel=>document.querySelector(sel)?.dataset.outcome!=="playing",{timeout:4000},arena);
   assert.equal(await frame.$eval(arena,el=>el.dataset.outcome),"clear");
