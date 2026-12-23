@@ -11,13 +11,13 @@
 |---|---|---|
 | 0:11 | Living Liquid's first Fluid Swing | MT mitigates and faces the boss outward; everyone avoids the front |
 | 0:19.5 | Raidwide, three Liquid Rages spawn; Living Liquid splits off Liquid Hand | Find relative directions from the three adds. MT takes Living Liquid, ST takes Liquid Hand; focus Living Liquid after the split |
-| 0:30–0:40 | Hand opens, four Jagd Dolls, visible Protean Wave, double tankbuster, invisible Protean Wave | MT takes the hand and invulnerabilities; D3/D4/H2 bait cones; healers prepare shields after regrouping |
+| 0:30–0:40 | Hand opens, four Jagd Dolls, visible Rage Wave, double tankbuster, invisible Rage Wave | MT takes the hand and invulnerabilities; D3/D4/H2 bait cones; healers prepare shields after regrouping |
 | 0:41–0:43 | Two Embolus orbs appear before the first Hand of Pain | Do not move the boss merely because the orbs appear. H1 watches the southwest doll and the orbs; shield and mitigate Hand of Pain, which tank invulnerability cannot bypass |
 | After resolution | Separate the boss and doll; subsequent tankbusters | MT waits roughly one GCD after Hand of Pain before moving. The party does not cut across an orb path |
 | Around 1:10 | Second Hand of Pain HP difference check | Living Liquid must be dead; proceed to P1.5 Limit Cut 1211 |
 
 > [!TIP]
-> **The strategy skips feeding dolls and balancing the bosses' HP, not the entire mechanic.** Living Liquid's HP drops after the split. Focus damage on Living Liquid, mitigate the first Hand of Pain, and kill Living Liquid before the second. Protean Waves, tankbusters and Embolus still occur.
+> **The strategy skips feeding dolls and balancing the bosses' HP, not the entire mechanic.** Living Liquid's HP drops after the split. Focus damage on Living Liquid, mitigate the first Hand of Pain, and kill Living Liquid before the second. Rage Waves, tankbusters and Embolus still occur.
 
 ## 2. Arena orientation and core mechanics
 
@@ -28,7 +28,7 @@ Three Liquid Rages occupy three of four equally spaced directions. The empty dir
 ![Figure 01 | Relative orientation and opening assignments](images/fig01_relative.svg)
 
 > [!NOTE]
-> **Check your party's strategy first.** Some Hino macros have H1 instead of H2 bait the east Protean Wave; another variant ignores all four dolls entirely. This guide does not mix them. Bursting at 20 or 25 seconds is a team choice; Living Liquid must already have split, and everyone needs to know the mitigation and damage plan.
+> **Check your party's strategy first.** Some Hino macros have H1 instead of H2 bait the east Rage Wave; another variant ignores all four dolls entirely. This guide does not mix them. Bursting at 20 or 25 seconds is a team choice; Living Liquid must already have split, and everyone needs to know the mitigation and damage plan.
 
 ### Why mitigate the first Hand of Pain instead of balancing HP?
 
@@ -43,16 +43,16 @@ Normally the dolls are damaged to low HP then fed to a boss, and Liquid Hand and
 - **D1/D2**: Continue attacking Living Liquid after the split. If assigned to Feint the hand, switch briefly and immediately return to Living Liquid. Do not chase positionals into the double tankbuster.
 - **Everyone**: Hold raid burst for Living Liquid after the split. If your skill cleaves, ensure it cannot hit a doll.
 
-### 2. Two Protean Waves and the first Hand of Pain
+### 2. Two Rage Waves and the first Hand of Pain
 
 - **D3, D4, H2**: Take your assigned Liquid Rage and wait at the bait location until the first cone telegraph actually appears, then move out of it. Moving early can misdirect the cone. The second wave has no ground telegraph and also targets the nearest player.
 - **D3**: Bait the north add's visible cone toward relative west. Only after the telegraph appears, dodge south toward the front edge of the main group to bait the second cone down the middle toward south. Do not cross D4's bait location or run so far that the north add switches targets.
 - **D4/H2**: After avoiding the visible cone, remain south/outward from your own add to bait the invisible wave; then regroup south. Do not follow D3 into the midline early or sweep your cone across the party. Compare the original [first wave](https://cdn-ak.f.st-hatena.com/images/fotolife/n/niaka3dayo/20240522/20240522191355.png) and [second wave](https://cdn-ak.f.st-hatena.com/images/fotolife/n/niaka3dayo/20240522/20240522191555.png) illustrations. They indicate relative regions, not exact pixels.
-- **Healing and raid mitigation**: Apply short-duration shields after the invisible wave so they are not consumed by Protean Wave. Longer mitigation may be used earlier. Tanks, melee and magical ranged coordinate Reprisal, Feint and Addle on **Liquid Hand**; physical ranged ensure returning baiters receive party mitigation.
+- **Healing and raid mitigation**: Apply short-duration shields after the invisible wave so they are not consumed by Rage Wave. Longer mitigation may be used earlier. Tanks, melee and magical ranged coordinate Reprisal, Feint and Addle on **Liquid Hand**; physical ranged ensure returning baiters receive party mitigation.
 - **MT**: Invulnerability is for the double tankbuster, not Hand of Pain. If your tank invulnerability leaves you at low HP, healers must restore your HP before Hand of Pain.
 
 > [!WARNING]
-> **Wipe conditions**: A player cannot take overlapping invisible Protean Waves. Jagd Doll circular steam hits also cannot accumulate two stacks, including across rounds; the trainer conservatively retains stacks between rounds (exact duration unverified). These are separate checks. Missing shielding or mitigation before the first Hand of Pain is often fatal.
+> **Wipe conditions**: A player cannot take overlapping invisible Rage Waves. Jagd Doll circular steam hits also cannot accumulate two stacks, including across rounds; the trainer conservatively retains stacks between rounds (exact duration unverified). These are separate checks. Missing shielding or mitigation before the first Hand of Pain is often fatal.
 
 ### 3. Embolus, dolls and finishing
 
@@ -67,7 +67,7 @@ Normally the dolls are damaged to low HP then fed to a boss, and Liquid Hand and
 
 | Symptom | Check first |
 |---|---|
-| Multiple deaths at first Hand of Pain | Was mitigation applied to the wrong boss? Did Protean Wave consume the shield? Were D3/D4/H2 within raid mitigation? |
+| Multiple deaths at first Hand of Pain | Was mitigation applied to the wrong boss? Did Rage Wave consume the shield? Were D3/D4/H2 within raid mitigation? |
 | Double tankbuster hits non-tanks | Was Liquid Hand successfully provoked? Were both bosses aimed outward? Did melee cross the front chasing positionals? |
 | Sudden wipe after orbs appear | Did an orb touch a boss, Jagd Doll or player? Did H1 hit the correct doll? Did the group take a shortcut? |
 | A doll moves unexpectedly or explodes | Did someone cleave it, bring a high-HP doll near either boss, or take two steam stacks? |
@@ -80,7 +80,7 @@ Normally the dolls are damaged to low HP then fed to a boss, and Liquid Hand and
 | MT | Move Living Liquid south → Provoke open-palm hand → invuln double tankbuster → restore HP for Hand of Pain → wait one GCD, then lead the group past orbs and handle later tankbusters |
 | ST | Keep hand near middle → call open palm for MT → regroup and use raid mitigation → take hand for later tankbuster if assigned |
 | H1 | Stay with Living Liquid; prepare heals/mitigation; when orbs appear, hit the southwest doll once and pull it according to orb paths, without waiting for MT |
-| H2 | Bait two east Protean Waves → shield after invisible wave → follow group southwest |
+| H2 | Bait two east Rage Waves → shield after invisible wave → follow group southwest |
 | D1 | Attack Living Liquid from south → assigned Feint on the hand → avoid orbs with group |
 | D2 | Attack Living Liquid from south → coordinate Feint with D1 without overlap → avoid orbs with group |
 | D3 | Wait for northern visible cone → dodge south to bait the second → regroup south → assigned mitigation → avoid orbs with group |

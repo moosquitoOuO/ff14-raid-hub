@@ -34,16 +34,14 @@ export function WorkshopPage() {
           <div className="workshop-list">
             {section.tools.map(tool => (
               <Link className="card workshop-card" key={tool.id} to={`/workshop/${tool.id}`} data-workshop-tool={tool.id}>
-                <div className="workshop-card-art"><WorkshopGlyph /><span className="workshop-phase-art" aria-hidden="true">{tool.phase}</span></div>
+                <div className="workshop-card-art"><span className="workshop-phase-art" aria-hidden="true">{tool.phase}</span><WorkshopGlyph /></div>
                 <div className="workshop-card-copy">
                   <div className="workshop-card-tags">
                     <span className="badge workshop-phase-badge">{tool.phase} · {tool.strategy}</span>
-                    <span className="badge">3D 練習</span>
-                    <span className="workshop-version">{tool.version} · 測試版</span>
                   </div>
                   <h3>{tool.name}</h3>
                   <p>{tool.description}</p>
-                  <span className="solid-btn workshop-card-action">開始練習</span>
+                  <span className="workshop-card-action">開始練習 <span aria-hidden="true">›</span></span>
                 </div>
               </Link>
             ))}
@@ -65,15 +63,15 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
   const iframeSrc = withThemeQuery(source, initialTheme);
   const newTabHref = withThemeQuery(source, theme);
   const [fullscreenNote, setFullscreenNote] = useState("");
-  const [p2Fullscreen, setP2Fullscreen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const isP2 = tool.id === "tea-p2-3d";
+  const responsiveFullscreen = tool.id !== "tea1211-3d";
   useLayoutEffect(() => {
-    if (!isP2) return;
-    const sync = () => setP2Fullscreen(document.fullscreenElement === shellRef.current);
+    const sync = () => setIsFullscreen(document.fullscreenElement === shellRef.current);
     sync();
     document.addEventListener("fullscreenchange", sync);
     return () => document.removeEventListener("fullscreenchange", sync);
-  }, [isP2]);
+  }, []);
 
   const fullscreen = async () => {
     setFullscreenNote("");
@@ -90,12 +88,12 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
   };
 
   return (
-    <div className="workshop-game-shell" ref={shellRef} data-p2-workshop={isP2 ? "true" : undefined}>
+    <div className="workshop-game-shell" ref={shellRef} data-p2-workshop={isP2 ? "true" : undefined} data-responsive-workshop={responsiveFullscreen ? "true" : undefined}>
       <div className="workshop-game-toolbar">
-        <span className="muted">{isP2 && p2Fullscreen ? "絕亞 P2 3D 模擬器 · WASD／觸控走位 · 右鍵轉向 · V 俯視" : "點一下遊戲畫面即可操控"}</span>
+        <span className="muted">{responsiveFullscreen && isFullscreen ? <>{tool.name} · WASD／觸控走位 · 右鍵轉向 · V 俯視</> : "點一下遊戲畫面即可操控"}</span>
         <div className="card-actions">
           <a className="ghost-btn" href={newTabHref} target="_blank" rel="noopener noreferrer">新分頁</a>
-          <button className="ghost-btn" type="button" onClick={fullscreen} aria-pressed={isP2 ? p2Fullscreen : undefined}>{isP2 && p2Fullscreen ? "退出全螢幕" : "全螢幕"}</button>
+          <button className="ghost-btn" type="button" onClick={fullscreen} aria-pressed={isFullscreen}>{isFullscreen ? "退出全螢幕" : "全螢幕"}</button>
         </div>
       </div>
       {fullscreenNote && <p role="status" className="workshop-frame-note">{fullscreenNote}</p>}

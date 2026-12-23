@@ -1330,21 +1330,20 @@ export default function TeaP4Simulator() {
                 }
 
                 sim.actors.forEach((a) => {
-                  const hasSprint = a.isPlayer && sprintTimerRef.current > 0;
                   if (a.fwRole === "smallLight") {
                     const vx = bigLight.x - a.x;
                     const vy = bigLight.y - a.y;
                     const len = Math.hypot(vx, vy) || 1;
                     a.marchDirX = vx / len;
                     a.marchDirY = vy / len;
-                    a.marchDist = hasSprint ? 285 : 250; // ~48% of 520px arena diameter
+                    a.marchDist = 250; // Fixed Forced March distance; Sprint affects voluntary travel only.
                   } else if (a.fwRole === "smallDark") {
                     const vx = a.x - bigDark.x;
                     const vy = a.y - bigDark.y;
                     const len = Math.hypot(vx, vy) || 1;
                     a.marchDirX = vx / len;
                     a.marchDirY = vy / len;
-                    a.marchDist = hasSprint ? 280 : 245;
+                    a.marchDist = 245;
                   }
                 });
               }
@@ -2522,11 +2521,13 @@ export default function TeaP4Simulator() {
           });
         }
 
-        // Observation phase (2.5 - 15.5s): 8 golden shadows + mutual arrows + spaced cues
-        if (t >= 2.5 && t < 15.5 && player) {
+        // Observation: all 8 shadows through punishments, then only Defamation and three unmarked survive the second sword.
+        if (t >= 2.5 && t < 13.5 && player) {
           const shadowPos=(a:Actor):Vec2=>({x:Math.cos(a.id*Math.PI/4+t*.8)*140,y:Math.sin(a.id*Math.PI/4+t*.8)*140});
+          const visibleActors=sim.actors.filter(a=>t<10.5||a.alphaRole==="bigCircle"||a.alphaRole==="none");
+          const ownAlive=visibleActors.includes(player);
           const {x:sx,y:sy}=shadowPos(player);
-          for(const a of sim.actors.filter(a=>!a.isPlayer)){
+          for(const a of visibleActors.filter(a=>!a.isPlayer)){
             const pos=shadowPos(a);ctx.save();
             ctx.beginPath();ctx.arc(pos.x,pos.y,12,0,Math.PI*2);ctx.fillStyle="rgba(250,204,21,.32)";ctx.fill();
             ctx.strokeStyle="#fde047";ctx.stroke();
@@ -2537,6 +2538,7 @@ export default function TeaP4Simulator() {
             ctx.fillStyle="#fff";ctx.font="10px sans-serif";ctx.textAlign="center";ctx.fillText(a.slot,pos.x,pos.y+18);ctx.restore();
           }
 
+          if(ownAlive){
           ctx.save();
           ctx.beginPath();
           ctx.moveTo(player.x, player.y);
@@ -2560,11 +2562,14 @@ export default function TeaP4Simulator() {
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           if (showHintsRef.current) ctx.fillText("你的分身", sx, sy + 30);
+          ctx.restore();
+          }
 
           // 1st Sword Cue (3.5 - 6.5s) & 2nd Sword Cue (10.5 - 13.5s): large crisp sword icon above the shadow
           const activeSword: SwordKind | null =
             t >= 3.5 && t < 6.5 ? sim.alphaSword1 : t >= 10.5 && t < 13.5 ? sim.alphaSword2 : null;
-          if (activeSword) {
+          if (activeSword) for(const a of visibleActors) {
+            const {x:sx,y:sy}=shadowPos(a);
             // Match the observed white motion / dark-purple stillness blade cues; keep distinct silhouettes.
             const ix = sx;
             const iy = sy - 66;
@@ -2798,7 +2803,6 @@ export default function TeaP4Simulator() {
             }
             ctx.restore();
           }
-          ctx.restore();
         }
 
         // Execution hints for Alpha: single safe pentagon highlight + player target circle

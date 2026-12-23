@@ -6,15 +6,7 @@
   <!-- Generated from P2 source SHA256 ba4e92dda54615b86f2602c0f99b02df0c5fb6b58794b2582ff25b83862a9f3b; run node scripts/workshop/generate-p2-3d.mjs -->
   <title>早八健康步道｜絕亞歷山大 P2 sep改 3D 即時模擬器</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23d4a853%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%231b1408%22>P2</text></svg>" />
-  <script>
-    /* 主題：?theme= → 整合站 ff14-raid-portal-theme → 自己的 tea-sim-theme → 預設 dark */
-    (function () {
-      var t = null;
-      try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
-      try { t = t || localStorage.getItem("ff14-raid-portal-theme") || localStorage.getItem("tea-sim-theme"); } catch (e) {}
-      document.documentElement.dataset.theme = (t === "light") ? "light" : "dark";
-    })();
-  </script>
+  <script src="../shared/initial-theme.js" data-local-key="tea-sim-theme"></script>
   <style>
 /* 早八健康步道｜絕亞歷山大 P2 sep改 模擬器 v5-polish
    Design Tokens 取自 UNIFIED_STYLE_TEMPLATE.md 第 2 節（整合站 global.css）。
@@ -3931,9 +3923,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     applyTheme(n);
     try { localStorage.setItem("tea-sim-theme", n); localStorage.setItem("ff14-raid-portal-theme", n); } catch (e) {}
   });
-  window.addEventListener("storage", function (e) {
-    if (e.key === "ff14-raid-portal-theme" && (e.newValue === "light" || e.newValue === "dark")) applyTheme(e.newValue);
-  });
+
 
   /* ---------- 狀態來源（app.js 綁定的隱藏 select） ---------- */
   var modeSel = $("modeSelect"), roleSel = $("roleSelect"), pass3Sel = $("pass3Select");

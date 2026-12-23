@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import TeaP4Simulator from "./simulator";
 import { DARK_THEME, LIGHT_THEME, ThemeContext, type ThemeKind } from "./grok-canvas";
@@ -10,7 +10,22 @@ function isTheme(value: string | null): value is ThemeKind {
   return value === "light" || value === "dark";
 }
 
+// A same-origin portal may change theme while this iframe document is loading.
+function parentTheme(): ThemeKind | null {
+  try {
+    if (window.parent !== window) {
+      const value = window.parent.document.documentElement.dataset.theme;
+      if (isTheme(value ?? null)) return value as ThemeKind;
+    }
+  } catch {
+    // Cross-origin embedding cannot read the parent; use the explicit query.
+  }
+  return null;
+}
+
 function initialTheme(): ThemeKind {
+  const embedded = parentTheme();
+  if (embedded) return embedded;
   const query = new URLSearchParams(location.search).get("theme");
   if (isTheme(query)) return query;
   try {
@@ -34,11 +49,14 @@ function App() {
     document.documentElement.style.colorScheme = kind;
   }, [kind, theme]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     function sync(event: StorageEvent) {
       if (event.key === PORTAL_THEME && isTheme(event.newValue)) setKind(event.newValue);
     }
     window.addEventListener("storage", sync);
+    // Recheck after subscribing in case the parent changed after initialization.
+    const embedded = parentTheme();
+    if (embedded) setKind(embedded);
     return () => window.removeEventListener("storage", sync);
   }, []);
 

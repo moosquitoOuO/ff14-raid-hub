@@ -1,0 +1,26 @@
+{
+  "translations": {
+    "V 戰術俯視": "V Tactical View",
+    "V 第三人稱": "V Third Person",
+    "向視角": " facing",
+    "北向俯視": "North-up Tactical View",
+    "WASD 依鏡頭走位（右鍵 W 前進、A/D 側移；V 俯視北向）｜左鍵點擊走位、拖曳只轉鏡頭｜右鍵鎖定並轉角色面向・鬆開解鎖｜觸控走位・滾輪縮放": "WASD camera-relative (hold RMB: W forward, A/D strafe; V north-up) | LMB click to move, drag to orbit only | RMB held: turn facing; release to unlock | Touch movement, scroll to zoom",
+    "鏡頭復位": "Reset Camera",
+    "此裝置未能啟用 WebGL 2，保留原本 2D 練習版本，機制判定完全相同。": "WebGL 2 is unavailable on this device. The original 2D practice view remains active, with identical mechanic checks.",
+    "手": "Hand",
+    "手・掌": "Hand (Open Palm)",
+    "減傷": "Mit",
+    "蒸": "EX",
+    "水弱": "Water",
+    "絕亞歷山大 P1 活水 3D 競技場": "The Epic of Alexander P1 Living Liquid 3D Arena",
+    "本體": "Liquid",
+    "北": "N",
+    "西北": "NW",
+    "西": "W",
+    "西南": "SW",
+    "南": "S",
+    "東南": "SE",
+    "東": "E",
+    "東北": "NE"
+  }
+}

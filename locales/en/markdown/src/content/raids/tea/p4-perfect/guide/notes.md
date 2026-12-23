@@ -119,6 +119,8 @@ About three seconds remain after first movement check before light/dark resoluti
 | Big light | Move A edge → Stillness cast → Esc, stop before half cast → finish position in remaining ~3s |
 | Small dark | Move slightly inward, Sprint → group north of C → Esc stop for Stillness → get close to big dark after check → read second cast during forced movement, move/jump for Motion → prepare Optical Sight |
 
+Sprint only accelerates voluntary positioning; it does not increase the Forced March distance ([mechanic reference](https://ultistrats.com/guides/tea/)).
+
 ### 1-5 Second Motion/Stillness
 
 ![Figure 05 | Second movement check: Ordained Motion](05_final_word_sword2_motion.png)
@@ -147,7 +149,7 @@ Two stack targets or eight spread AoEs. Insufficient spread targets can cause re
 
 ### 2-0 What Is Projection?
 
-A pair of arrows connects player and clone. Follow yours or watch from afar. Each movement check is identical for all eight players, but the two checks are independent (any of Motion/Motion, Stillness/Stillness, Motion/Stillness, Stillness/Motion).
+A pair of arrows connects player and clone. Follow yours or watch from afar. All eight projections show the first sword. After the sentences, only Defamation and the three unmarked projections survive to show the second sword, then all four disappear. If your own projection disappears, watch a surviving one instead ([first-hand observation](https://jp.finalfantasyxiv.com/lodestone/character/3675193/blog/4302240)). Each movement check is identical for all eight players, but the two checks are independent (any of Motion/Motion, Stillness/Stillness, Motion/Stillness, Stillness/Motion).
 
 ### 2-1 Four Punishment Effects
 

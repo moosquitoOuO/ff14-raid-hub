@@ -1,0 +1,46 @@
+/* Same warm brass / cool cyan workshop visual language, and a transparent lesson
+   over (not above) the arena. The source 2D canvas remains available if WebGL fails. */
+.p4-canvas-wrap{isolation:isolate;position:relative}
+.p4-canvas-wrap.p4-webgl>[data-testid="arena-canvas"]{opacity:0!important;pointer-events:none!important}
+#p4-3d-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;outline-offset:-3px}
+.p4-camera{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35rem;width:100%;padding:.45rem 0;color:var(--tea-muted)}
+.p4-camera button,.p4-coach-card button{border:1px solid var(--tea-border);border-radius:.55rem;padding:.52rem .75rem;min-height:44px;background:var(--tea-panel);color:var(--tea-ink);cursor:pointer;font:inherit}
+.p4-camera button:focus-visible,.p4-coach-card button:focus-visible,#p4-3d-canvas:focus-visible{outline:2px solid var(--tea-accent);outline-offset:2px}
+.p4-camera span{font-size:.75rem;max-width:39rem;line-height:1.45;text-align:center}
+.p4-camera input{max-width:9rem;min-height:38px;border:1px solid var(--tea-border);border-radius:.45rem;background:var(--tea-panel);color:var(--tea-ink);padding:.25rem}
+.p4-camera label{font-size:.8rem;color:var(--tea-muted)}
+.p4-coach{position:absolute;inset:0;z-index:30;pointer-events:none}
+.p4-coach-card{pointer-events:auto;position:absolute;left:5%;right:5%;bottom:3%;padding:.8rem 1rem;background:rgba(14,22,32,.87);border:1px solid #65dce9;border-radius:.8rem;color:#f3ead6;box-shadow:0 12px 30px #0006;backdrop-filter:blur(4px);max-height:48%;overflow:auto;text-align:left}
+.p4-coach-card[data-anchor="top"]{bottom:auto;top:3%}
+.p4-coach-card strong,.p4-coach-card p{display:block;margin:.35rem 0;font-size:clamp(.8rem,1.45vw,1rem);line-height:1.45}
+.p4-coach-card button{background:#6bcbce;color:#10252f;font-weight:700}
+.p4-coach-eyebrow{color:#8ee8ef;font-size:.75rem;letter-spacing:.05em}
+.p4-coach-pin{position:absolute;z-index:3;width:8%;aspect-ratio:1;border:3px solid #69efff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px #26efff,inset 0 0 6px #26efff;pointer-events:none}
+.p4-view-badge{position:absolute;top:.42rem;left:.45rem;z-index:8;border-radius:.5rem;padding:.28rem .52rem;color:#f8e5c0;background:#111a28cb;font-size:.75rem;pointer-events:none}
+.p4-webgl-note{margin:.35rem 0;text-align:center;color:var(--tea-muted);font-size:.8rem}
+.p4-camera[hidden],.p4-coach-card[hidden],.p4-coach-pin[hidden]{display:none!important}
+body[data-tea-native="ready"][data-tea-shell="p4"] .p4-arena-card > .p4-camera,body[data-tea-native="ready"][data-tea-shell="p4"] .p4-arena-card > .p4-webgl-note{display:flex!important}
+body[data-tea-shell][data-p4-fullscreen="true"] .p4-canvas-wrap{width:min(100%,var(--p4-fullscreen-arena))!important;max-width:var(--p4-fullscreen-arena)!important}
+body[data-p4-fullscreen="true"] .p4-side{font-size:clamp(14px,1.35vw,23px)!important}
+body[data-p4-fullscreen="true"] .tea-readout .tea-mechanic{font-size:clamp(17px,1.75vw,29px)!important}
+@media(max-width:760px){.p4-camera button{font-size:.78rem;padding:.35rem .52rem}.p4-coach-card{padding:.55rem;max-height:54%}.p4-coach-card p{font-size:.78rem}}
+
+body[data-tea-native="ready"][data-tea-shell="p4"] .p4-arena-card > div.p4-camera.p4-camera,body[data-tea-native="ready"][data-tea-shell="p4"] .p4-arena-card > p.p4-webgl-note.p4-webgl-note{display:flex!important}
+/* Override the canonical 2D shell's 1120px body and 560px grid limits only
+   while fullscreen; otherwise it remains exactly the original layout. */
+body[data-tea-shell="p4"][data-p4-fullscreen="true"]{max-width:none!important;width:100%;padding:.8rem!important;min-height:100dvh!important;font-size:clamp(15px,1.24vw,22px)!important}
+body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .tea-shell-heading p{display:none!important}
+body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-canvas-wrap.p4-canvas-wrap{width:100%!important;max-width:none!important}
+@media(min-width:761px){
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-main.p4-main{
+   grid-template-columns:minmax(0,var(--p4-fullscreen-arena)) minmax(250px,1fr)!important;
+   gap:1rem!important;align-items:start!important;
+ }
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-side.p4-side{max-height:var(--p4-fullscreen-arena);overflow:auto;align-self:start!important}
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-camera>span{display:none}
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] :is(#tea-time,#tea-mechanic,#tea-casts){font-size:clamp(16px,1.35vw,25px)!important}
+}
+@media(max-width:760px){
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-main.p4-main{grid-template-columns:minmax(0,1fr)!important}
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-canvas-wrap.p4-canvas-wrap{width:min(100%,100dvh)!important;max-width:none!important}
+}

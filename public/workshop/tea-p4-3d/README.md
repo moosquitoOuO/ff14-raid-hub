@@ -1,0 +1,33 @@
+# TEA P4 Workshop 3D · 魚子醬
+This independent workshop page is a **movement-practice rehearsal**, not an exact FFXIV combat implementation. It is generated from the canonical P4 2D TypeScript/React source in this repository. The original strategy and diagrams remain intact; independently corroborated corrections to the canonical 2D mechanic also flow into this page.
+
+## Provenance and limitations
+
+- Existing team strategy: 子言／魚子醬, [BV1DD4y1t7LZ](https://www.bilibili.com/video/BV1DD4y1t7LZ/). The public video endpoint was inaccessible during this review (including the earlier mechanics audit). We retain the site's existing variant-specific assignments rather than substitute a different PF strategy, and do not claim a frame-by-frame review of that video.
+- [Az Learza's firsthand Lodestone guide](https://jp.finalfantasyxiv.com/lodestone/character/24746153/blog/4296537/) corroborates Final Word's pull/push and sword ordering, α observation and debuff counts, β six positions and post-march five stack / three jump baits / green orbs / donut. It also confirms that turning one's character can fail Ordained Stillness. We use existing Fish positions, not other regional positions.
+- [Ultistrats](https://ultistrats.com/guides/tea/) explicitly confirms Sprint does not affect Forced March. The canonical practice distances retain their previously calibrated 250/245 values; only the Sprint-dependent increase was removed. [Lucina Eufonie’s firsthand observation](https://jp.finalfantasyxiv.com/lodestone/character/3675193/blog/4302240) confirms all eight α projections show the first sword, only Defamation and three unmarked survive to the second sword, then all four disappear. Both views use that corrected sequence, with upright sword meshes in 3D. β uses compressed observation: the three survivors after punishment (light/dark beacons and unmarked dark), jump removal and final beacon removal are not explicitly rendered during its separate preview windows. These latter visual timings have not been calibrated.
+- [Tuufless's firsthand strategy notes](https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/) corroborate the independent two α swords, giant isolated Defamation, Shared Sentence and three Aggravated Assaults, β beacon-centered stacks (rather than Final Word random markers), random order of the three fixed Almighty Judgment sets, straight 3-to-1 route, and seven clockwise jails from NE. Its separate party assignments are not copied.
+- [cactbot encounter timeline](https://raw.githubusercontent.com/OverlayPlugin/cactbot/main/ui/raidboss/data/05-shb/ultimate/the_epic_of_alexander.txt), P4 lines 166–242: confirms Final Word → Optical Sight twice → Fate Projection/Calibration α → Ordained Capital Punishment/Punishment → Fate Projection/Calibration β → second buster → Almighty Judgment three waves spaced 2 seconds → Irresistible Grace → third buster → second Exatrines → Temporal Interference/Prison. It records β stack/jumps one second apart, and the first-to-first Exatrines gap of 45.5 seconds.
+- The current canonical engine uses 640×640 practice coordinates, arena radius 260, approximate safe zone and collision sizes, condensed section clocks, and estimated movement speed. The 3D floor is **literally copied from that same live canvas before the flat player tokens are rendered**, so telegraph geometry/timing is not a second independent rule set. 3D models, colors, and effect heights are stylized, not ripped FFXIV assets.
+- Full challenge runs the five canonical sections continuously, with both Exatrines rounds and short playable transition windows. The player is never snapped to another section's start position; the AI may regroup, and player actions remain manual. Tankbuster transitions are visual only; healing, job-specific mitigation, boss HP, true DPS/enrage and exact combat snapshots are not modeled. The full clear label expressly means all **modeled movement** checks passed. A checkpoint cannot award a full clear.
+- A reproducible 32-bit seed initializes assignments, swords, guidance order, alpha safe clone, β tethers and donut, and both Exatrines patterns; a fresh seed can be selected. Retry repeats the seed. Default full challenge presents actual cues without revealing destinations; training mode auto-pauses before decisions and displays cyan cues, then requires the player to move after continuing. The tutorial never advances the clock or changes coordinates.
+- Left drag camera only, click floor to walk, hold right mouse to turn camera and role facing (release unlocks), camera-relative WASD, north-up tactical view with V, E/Esc sheathe, Shift Sprint, Space jump, R retry. A voluntary right-mouse character turn close to the Stillness check is counted as an action, consistent with the firsthand player source. This 0.08-second window is a trainer approximation, not a server-verified action timestamp.
+- Native WebGL2 uses the pinned local Three.js from the 1211 workshop. If initialization fails, the original 2D view and identical movement state/checkpoint sequence remain usable. No external CDN/network required; no player data sent.
+
+## Reproducibility
+
+From repository root, after installing the existing locked dependencies:
+```
+node scripts/workshop/generate-p4-3d.mjs --check
+node scripts/i18n/inventory.mjs public/workshop/tea-p4-3d --untranslated
+GITHUB_ACTIONS=1 npm run build:all
+```
+The generator reads the current canonical source, applies explicitly checked source anchors only for the workshop presentation, mode, seeded random, input and transition adapter, then bundles through the repository's existing locked Rolldown dependency. Run without --check only to regenerate. It never edits the canonical 2D source.
+
+Serve `public` with a local HTTP server. In the same permitted local environment:
+```
+CHROME_PATH=/path/to/chromium P4_TEST_BASE=http://127.0.0.1:8914 node scripts/workshop/check-p4-3d-browser.mjs
+CHROME_PATH=/path/to/chromium P4_TEST_BASE=http://127.0.0.1:8914 node scripts/workshop/check-p4-3d-full-browser.mjs
+CHROME_PATH=/path/to/chromium P4_TEST_BASE=http://127.0.0.1:8914 node scripts/workshop/check-p4-3d-projections.mjs
+```
+The first test drives normal real-time Chromium WebGL and live keyboard/mouse, camera, fullscreen and tutorial controls. The second accelerates browser requestAnimationFrame **from the test alone**, uses the same production engine in WebGL-disabled fallback, and performs seeded complete demos plus a real input-driven full challenge and negative case. Reads of exact public coaching geometry are used to choose input locations in the latter; it does not mutate the running state. The tests are not a substitute for a cold reviewer or human in-game validation.

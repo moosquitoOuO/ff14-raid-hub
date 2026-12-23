@@ -13,6 +13,20 @@ let generated=original.replace('<title>','<!-- Generated from P2 source SHA256 '
 // Workshop-specific configuration, not gameplay rules: a fresh visit always awaits Start
 // in full challenge; explicitly requested practice/demo still open in a ready state.
 function once(a,b){if(generated.split(a).length!==2)throw Error('P2 workshop UI anchor changed: '+a);generated=generated.replace(a,b);}
+// Workshop iframe query is an immutable initial hint; the live parent theme
+// can already have changed before this HTML or the renderer arrives.
+once(`  <script>
+    /* 主題：?theme= → 整合站 ff14-raid-portal-theme → 自己的 tea-sim-theme → 預設 dark */
+    (function () {
+      var t = null;
+      try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
+      try { t = t || localStorage.getItem("ff14-raid-portal-theme") || localStorage.getItem("tea-sim-theme"); } catch (e) {}
+      document.documentElement.dataset.theme = (t === "light") ? "light" : "dark";
+    })();
+  </script>`, '  <script src="../shared/initial-theme.js" data-local-key="tea-sim-theme"></script>');
+once(`  window.addEventListener("storage", function (e) {
+    if (e.key === "ff14-raid-portal-theme" && (e.newValue === "light" || e.newValue === "dark")) applyTheme(e.newValue);
+  });`, '');
 once('if (modeParam === "challenge") {','if (modeParam !== "practice" && modeParam !== "guide" && modeParam !== "demo") {');
 once('const autoStartParam = params.get("autostart") === "1";', 'const autoStartParam = false; // workshop always awaits user Start');
 once('  startFresh(seedParam, autoStartParam);','  startFresh(seedParam, autoStartParam);\n  if (modeParam === "demo") { state.demoMode=true; updateStageUI(); renderAll(); }');

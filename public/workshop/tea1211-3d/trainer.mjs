@@ -6,9 +6,9 @@ const $=id=>document.getElementById(id);
 const controls=['role','pattern','mode','speed','start','retry','theme','full','begin','view','zoomOut','zoomIn','resetCamera','arm','sprint','again'];
 const params=new URLSearchParams(location.search), TEST=params.get('test')==='1';
 const focusArena=()=>$('canvasWrap').focus({preventScroll:true});
-const themeKey='ff14-raid-portal-theme',localKey='tea1211-3d-theme';
-let theme='dark';try{theme=params.get('theme')||localStorage.getItem(themeKey)||localStorage.getItem(localKey)||'dark'}catch{}
-theme=theme==='light'?'light':'dark';
+const localKey='tea1211-3d-theme';
+// The early head script has already synchronized the current portal theme.
+let theme=document.documentElement.dataset.theme==='light'?'light':'dark';
 function applyTheme(value){theme=value==='light'?'light':'dark';document.documentElement.dataset.theme=theme;$('theme').textContent=theme==='light'?'深色':'淺色';arena?.setTheme(theme)}
 let arena;
 try{arena=new Arena3D($('arena'))}
@@ -118,7 +118,9 @@ if(arena){
   $('view').addEventListener('click',turnView);$('zoomOut').addEventListener('click',()=>{arena.zoom(3);focusArena()});$('zoomIn').addEventListener('click',()=>{arena.zoom(-3);focusArena()});
   $('resetCamera').addEventListener('click',()=>{arena.resetCamera();$('view').textContent='V 戰術俯視';focusArena()});
   $('theme').addEventListener('click',()=>{applyTheme(theme==='light'?'dark':'light');try{localStorage.setItem(localKey,theme)}catch{}});
-  window.addEventListener('storage',e=>{if(e.key===themeKey&&e.newValue)applyTheme(e.newValue)});
+  // Watch the resolved theme, including same-origin parent changes without storage.
+  const themeObserver=new MutationObserver(()=>{const t=document.documentElement.dataset.theme;if(t!==theme&&(t==='light'||t==='dark'))applyTheme(t);});
+  themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   $('full').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{ /* parent frame may disallow; existing view remains usable */ }});
   const pan={id:null,x:0,y:0};const cv=arena.renderer.domElement;
   const cameraForwardFace=()=>Math.atan2(-Math.sin(arena.orbit),Math.cos(arena.orbit));
