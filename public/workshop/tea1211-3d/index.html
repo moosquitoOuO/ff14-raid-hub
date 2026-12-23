@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>璃娜的工作坊｜絕亞 1211 3D 模擬器</title>
+<link rel="stylesheet" href="./trainer.css">
+</head>
+<body>
+<main class="trainer">
+  <header class="bar">
+    <div class="brand"><small>璃娜的工作坊</small><strong>絕亞 1211 <span>3D</span></strong></div>
+    <div class="settings">
+      <label>骰號<select id="role"><option value="0">隨機</option><option value="1">1 號</option><option value="2">2 號</option><option value="3">3 號</option><option value="4">4 號</option><option value="5">5 號</option><option value="6">6 號</option><option value="7">7 號</option><option value="8">8 號</option></select></label>
+      <label>首炸<select id="pattern"><option value="0">隨機</option><option value="1">模式 1</option><option value="2">模式 2</option><option value="3">模式 3</option><option value="4">模式 4</option></select></label>
+      <label>練習模式<select id="mode"><option value="practice">練習・有提示</option><option value="challenge">挑戰・無提示</option><option value="demo">示範・自動走位</option></select></label>
+      <label>速度<select id="speed"><option value=".5">0.5 倍</option><option value="1" selected>1 倍</option><option value="1.5">1.5 倍</option><option value="2">2 倍</option></select></label>
+    </div>
+    <div class="actions"><button id="start" class="primary">開始</button><button id="retry">重試</button><button id="theme" aria-label="切換主題">淺色</button><button id="full" aria-label="全螢幕">全螢幕</button></div>
+  </header>
+  <section class="workspace">
+    <div class="stage" id="stage">
+      <div class="canvas-wrap" id="canvasWrap" tabindex="0" aria-label="3D 戰鬥場地；WASD 走位，滑鼠右鍵旋轉鏡頭，V 切換俯視">
+        <div id="arena"></div>
+        <div class="viewport-top"><div class="status-pill" id="state">準備中</div><div class="compass"><span id="cameraHeading">北</span><span>視角</span></div></div>
+        <div class="hint" id="sceneHint">全員中央集合</div>
+        <div id="splash" class="splash"><div class="splash-card"><p class="eyebrow">1211 • 原地機制訓練</p><h1>準備開跑</h1><p>選擇骰號與模式，按開始進入實際演算。</p><button id="begin" class="primary">開始練習</button><p class="small">WASD 走位 · 右鍵／觸控拖曳鏡頭 · Q 防擊退 · V 俯視</p></div></div>
+        <div class="touch-panel" aria-label="觸控操作">
+          <div class="dpad"><button data-hold="KeyW" aria-label="上">▲</button><button data-hold="KeyA" aria-label="左">◀</button><button data-hold="KeyS" aria-label="下">▼</button><button data-hold="KeyD" aria-label="右">▶</button></div>
+          <div class="touch-actions"><button data-hold="KeyJ">↶ J</button><button data-hold="KeyL">L ↷</button><button data-skill="q">Q 防擊退</button><button data-skill="e">E 疾跑</button></div>
+        </div>
+      </div>
+      <div class="viewbar"><button id="view">V 戰術俯視</button><button id="zoomOut" aria-label="拉遠鏡頭">−</button><button id="zoomIn" aria-label="拉近鏡頭">＋</button><button id="resetCamera">鏡頭復位</button><label class="check"><input id="worldMove" type="checkbox"> 固定北向走位</label><label class="check touch-toggle"><input id="touchToggle" type="checkbox"> 觸控按鍵</label><span class="viewinfo">白線是場地邊界 · 黃箭頭是角色面向</span></div>
+    </div>
+    <aside class="hud">
+      <div class="card hero"><div class="upper"><span>你的骰號</span><span class="badge" id="modeBadge">練習</span></div><div class="hero-num"><b id="dice">—</b><div><span id="patternLabel">首炸：隨機</span><span id="roleType">奇數：面向外側</span></div></div><div class="clock"><div><b id="time">0.0</b><span> 秒</span></div><span id="faults">失誤 0</span></div><div class="progress"><i id="progress"></i></div></div>
+      <div class="card timing"><h2>判定時間</h2><p id="boomText">等待首炸</p><p id="hitText">等待追擊者</p><div class="legend"><span><i class="dot orange"></i>爆炸預兆</span><span><i class="dot pink"></i>扇形／突進</span><span><i class="dot cyan"></i>建議站位</span></div></div>
+      <div class="card"><h2>走位提示</h2><p id="cue">確認頭上的骰子號碼。</p><div class="skillrow"><button id="arm">Q <span>防擊退</span><small id="armTime">就緒</small></button><button id="sprint">E <span>疾跑</span><small id="sprintTime">就緒</small></button></div><div id="vuln" hidden class="warn">魔法易傷 — 避開其他攻擊</div></div>
+      <div class="card result" id="resultCard" hidden><h2>結果</h2><p id="result"></p><button class="primary" id="again">再練一次</button></div>
+      <div class="card compact"><h2>判定紀錄</h2><ul id="log"><li>開始後記錄即時判定。</li></ul></div>
+      <details class="card compact"><summary>操作與練習範圍</summary><p><b>WASD／方向鍵：</b>走位（預設依鏡頭方向）。<b>J／L：</b>角色轉向；右鍵拖曳或觸控拖曳只轉鏡頭，不改角色面向。<b>Q：</b>防擊退。<b>E：</b>疾跑。<b>V：</b>俯視切換。<b>Space：</b>開始／暫停；<b>R：</b>重試。</p><p>練習模式可繼續並記錄錯誤；挑戰模式遇致命錯誤停止；示範由 AI 自動完成。四種首炸、八個骰號及判定沿用已驗證的 1211 練習模型。</p><p>非官方 AI 輔助製作機制練習，傷害與場地距離為練習用近似值，不代表 FF14 伺服器精準判定。</p></details>
+    </aside>
+  </section>
+</main>
+<noscript>此模擬器需要 JavaScript 與 WebGL 2。</noscript>
+<script type="module" src="./trainer.mjs"></script>
+</body>
+</html>

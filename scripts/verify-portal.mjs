@@ -453,7 +453,11 @@ try {
     }
     const links = await navigationPage.$$eval(".header-nav a", (anchors) =>
       anchors.map((anchor) => anchor.getAttribute("href")));
-    const expected = ["#/category/ultimate", "#/category/savage"];
+    const expected = ["#/category/ultimate", "#/category/savage", "#/workshop"];
+    if (new URL(navigationPage.url()).hash === "#/") {
+      expected.unshift("#/");
+      expected.push("#/gallery");
+    }
     if (expectedRaid) expected.push(`#/raid/${expectedRaid}`);
     if (links.join("|") !== expected.join("|")) fail("wrong header raid links: " + links.join(", "));
   };

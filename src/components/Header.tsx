@@ -25,12 +25,16 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
         </span>
       </Link>
       <div className="header-actions">
-        <nav className="header-nav" aria-label="副本導覽">
+        <nav className="header-nav" aria-label="網站導覽">
           {isHome && <NavLink className="nav-link" to="/" end>首頁</NavLink>}
           {raidCategories.map(({ id, name }) => (
             <NavLink key={id} className={`nav-link${(currentRaid?.category === id || (id === "savage" && savageSeriesMatch)) ? " nav-current-category" : ""}`}
               to={`/category/${id}`} end>{name}</NavLink>
           ))}
+          <NavLink className="nav-link workshop-nav-link" to="/workshop" aria-label="璃娜的工作坊">
+            <span className="workshop-nav-full">璃娜的工作坊</span>
+            <span className="workshop-nav-short" aria-hidden="true">工作坊</span>
+          </NavLink>
           {isHome && <NavLink className="nav-link" to="/gallery">固團相簿</NavLink>}
           {currentRaid && (
             <NavLink className="nav-link raid-nav-current" to={`/raid/${currentRaid.id}`} end aria-label={currentRaid.name}>
