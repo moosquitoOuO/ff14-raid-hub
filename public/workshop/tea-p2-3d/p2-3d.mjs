@@ -71,11 +71,16 @@ class P2Arena{
 }
 function initialise(){createTutorial(bridge);let arena;try{arena=new P2Arena()}catch(e){const p=document.createElement('p');p.className='p2-webgl-fallback';p.textContent='此裝置未能啟用 WebGL 2，保留原本 2D 練習版本，機制判定完全相同。';box.after(p);return;}
   const cv=arena.renderer.domElement,controls=document.createElement('div'),badge=document.createElement('div');controls.className='p2-camera';badge.className='p2-view-label';box.append(badge);box.after(controls);
-  const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>{fn();cv.focus({preventScroll:true})});controls.append(b);return b;};const toggle=btn('V 戰術俯視',()=>arena.overhead=!arena.overhead);btn('−',()=>arena.zoom(3));btn('+',()=>arena.zoom(-3));btn('↶',()=>arena.drag(32,0));btn('↷',()=>arena.drag(-32,0));btn('鏡頭復位',()=>arena.reset());const note=document.createElement('span');note.textContent='WASD 固定北向｜左鍵點擊走位、拖曳只轉鏡頭｜右鍵鎖定鏡頭並轉角色面向・鬆開解鎖｜觸控走位・滾輪縮放';controls.append(note);
+  const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>{fn();cv.focus({preventScroll:true})});controls.append(b);return b;};const toggle=btn('V 戰術俯視',()=>arena.overhead=!arena.overhead);btn('−',()=>arena.zoom(3));btn('+',()=>arena.zoom(-3));btn('↶',()=>arena.drag(32,0));btn('↷',()=>arena.drag(-32,0));btn('鏡頭復位',()=>arena.reset());const note=document.createElement('span');note.textContent='WASD 依鏡頭走位（右鍵 W 前進、A/D 側移；V 俯視北向）｜左鍵點擊走位、拖曳只轉鏡頭｜右鍵鎖定並轉角色面向・鬆開解鎖｜觸控走位・滾輪縮放';controls.append(note);
   const hint=$('arenaControlHint');if(hint)hint.textContent='P 暫停・R 重試｜3D 場地與 2D 判定共用同一套腳本';
   window.addEventListener('keydown',e=>{if(e.code==='KeyV'&&!e.repeat&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();arena.overhead=!arena.overhead}});let active=null;
   const alignFacing=()=>{if(!arena.overhead)bridge.face(Math.atan2(-Math.cos(arena.orbit),-Math.sin(arena.orbit)))};
   const mouseOrbit=bindRightOrbit(cv,{drag:(dx,dy)=>{arena.drag(dx,dy);alignFacing()},focus:()=>cv.focus({preventScroll:true}),onStart:()=>{active=null;alignFacing()}});
+  // P2's canonical world uses +x east, +y south. For a perspective orbit of θ,
+  // W is camera-forward (-sinθ,-cosθ) and D is camera-right (cosθ,-sinθ).
+  // The existing core normalizes the rotated vector, so speed and diagonal
+  // magnitude are unchanged; click-to-move stays in canonical world coordinates.
+  window.__P2_CAMERA_INPUT__={movement:(x,y)=>{if(arena.overhead)return {x,y};const c=Math.cos(arena.orbit),s=Math.sin(arena.orbit);return {x:x*c+y*s,y:-x*s+y*c}},lockedFacing:()=>!arena.overhead&&mouseOrbit.isHeld()?Math.atan2(-Math.cos(arena.orbit),-Math.sin(arena.orbit)):null};
   const DRAG_THRESHOLD=6;
   cv.addEventListener('pointerdown',e=>{if(active!==null||mouseOrbit.isHeld()||(e.pointerType==='mouse'&&e.button!==0&&e.button!==1))return;cv.focus({preventScroll:true});if(e.pointerType!=='mouse')e.preventDefault();const touch=e.pointerType!=='mouse';active={id:e.pointerId,touch,orbit:!touch&&(e.button===1||e.shiftKey),button:e.button,x:e.clientX,y:e.clientY,originX:e.clientX,originY:e.clientY};cv.setPointerCapture(e.pointerId);if(touch)arena.point(e)});
   cv.addEventListener('mousedown',e=>{if(active&&!active.touch&&active.button===0&&e.button!==0)active=null;if(e.button===1||(e.button===0&&e.shiftKey))e.preventDefault()});

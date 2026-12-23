@@ -66,7 +66,7 @@ export const workshopSections: readonly WorkshopSection[] = [
         guidePath: "/raid/tea/p2/guide",
         guideLabel: "查看 P2 sep改・D找TH 圖文攻略",
         controls: [
-          { keys: ["WASD", "方向鍵"], action: "依固定北向走位" },
+          { keys: ["WASD", "方向鍵"], action: "依鏡頭走位；按住右鍵 W／S 前後、A／D 側移；V 俯視固定北向" },
           { label: "左鍵點擊場地", action: "移動至指定位置" },
           { label: "左鍵拖曳・右鍵按住", action: "左鍵只轉鏡頭；右鍵鎖定並轉角色面向，鬆開解鎖；滾輪縮放" },
           { keys: ["V"], action: "切換第三人稱／戰術俯視" },

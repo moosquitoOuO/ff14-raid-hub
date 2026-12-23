@@ -3287,11 +3287,12 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
         if (state.keys["ArrowDown"] || state.keys["KeyS"]) ky += 1;
         if (state.keys["ArrowLeft"] || state.keys["KeyA"]) kx -= 1;
         if (state.keys["ArrowRight"] || state.keys["KeyD"]) kx += 1;
+        ({x:kx,y:ky}=window.__P2_CAMERA_INPUT__?.movement(kx,ky)??{x:kx,y:ky});
         if (kx !== 0 || ky !== 0) {
           const len = Math.hypot(kx, ky);
           const kSpeed = 0.90;
           const clamped = clampToArena(me.x + (kx / len) * kSpeed * dt, me.y + (ky / len) * kSpeed * dt);
-          me.facing = Math.atan2(ky,kx); me.x = clamped.x; me.y = clamped.y;
+          me.facing = window.__P2_CAMERA_INPUT__?.lockedFacing()??Math.atan2(ky,kx); me.x = clamped.x; me.y = clamped.y;
           me.tx = me.x; me.ty = me.y;
         }
       }
@@ -3352,7 +3353,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
             if(!options.length)continue;
             Object.assign(proposed,options[0]);
           }
-          p.facing = Math.atan2(proposed.y-p.y,proposed.x-p.x);
+          p.facing = (isMe && !state.demoMode ? window.__P2_CAMERA_INPUT__?.lockedFacing() : null)??Math.atan2(proposed.y-p.y,proposed.x-p.x);
           p.x=proposed.x;p.y=proposed.y;
         }
       }

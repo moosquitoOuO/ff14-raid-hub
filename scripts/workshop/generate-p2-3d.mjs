@@ -23,5 +23,10 @@ once('正式挑戰（全流程・無提示）','全程挑戰（無提示）');
 once('try { tickBody(now); } catch (err) {','try { window.__P2_TEACHING__?.beforeTick(); tickBody(now); } catch (err) {');
 once("[['guide','分段練習（可開提示）'],['challenge','全程挑戰（無提示）'],['demo','自動示範（可選段）']]", "[['guide','分段練習（可開提示）'],['challenge','全程挑戰（無提示）'],['tutorial','全程教學（暫停提示）'],['demo','自動示範（可選段）']]");
 once("()=>pressed($('#demoBtn'))?'demo':$('#modeSelect').value==='challenge'?'challenge':'guide',v=>{", "()=>window.__P2_TEACHING__?.enabled?'tutorial':pressed($('#demoBtn'))?'demo':$('#modeSelect').value==='challenge'?'challenge':'guide',v=>{\n          if(v==='tutorial'){if(pressed($('#demoBtn')))click('#demoBtn');click('#modeSeg button[data-mode=\"challenge\"]');window.__P2_TEACHING__?.setEnabled(true);return;}\n          window.__P2_TEACHING__?.setEnabled(false);");
-if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==generated)throw Error('P2 3D derived HTML source drift');console.log('P2 3D HTML is the exact validated P2 source plus presentation bridge and workshop entry/mode UI.');}
+// Workshop-only input basis: transform keyboard input before the existing normalized
+// movement calculation; the original 2D engine and all mechanic logic stay unchanged.
+once('        if (kx !== 0 || ky !== 0) {', '        ({x:kx,y:ky}=window.__P2_CAMERA_INPUT__?.movement(kx,ky)??{x:kx,y:ky});\n        if (kx !== 0 || ky !== 0) {');
+once('          me.facing = Math.atan2(ky,kx); me.x = clamped.x; me.y = clamped.y;', '          me.facing = window.__P2_CAMERA_INPUT__?.lockedFacing()??Math.atan2(ky,kx); me.x = clamped.x; me.y = clamped.y;');
+once('          p.facing = Math.atan2(proposed.y-p.y,proposed.x-p.x);', '          p.facing = (isMe && !state.demoMode ? window.__P2_CAMERA_INPUT__?.lockedFacing() : null)??Math.atan2(proposed.y-p.y,proposed.x-p.x);');
+if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==generated)throw Error('P2 3D derived HTML source drift');console.log('P2 3D HTML is the exact validated P2 source plus presentation bridge, workshop entry/mode UI and camera-relative manual-input adapter.');}
 else{fs.writeFileSync(target,generated); console.log('Generated P2 3D HTML source '+hash);}
