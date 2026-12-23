@@ -23,7 +23,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port+prefix;
 const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH||"/usr/bin/chromium",headless:true,args:["--no-sandbox","--disable-webgl","--disable-dev-shm-usage"]});
-const ids=["tea-p1-3d","tea1211-3d","tea-p2-3d","tea-p3-3d","tea-p4-3d"];
+const ids=["tea-p1-3d","tea1211-3d","tea-p2-3d","tea-p3-3d","tea-p4-3d","uwu-p2-3d","uwu-p3-3d","uwu-p4-3d","uwu-p5-3d"];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let count=0;
 try{

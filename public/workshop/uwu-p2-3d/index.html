@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>璃娜的工作坊｜火神・伊弗利特 3D 模擬器</title>
+  <script src="../shared/initial-theme.js"></script>
+  <link rel="stylesheet" href="../uwu-shared/style.css">
+</head>
+<body>
+<div id="uwu-root"></div>
+<script type="module">
+import phase from '../../sims/uwu/p2-ifrit/phase.js';
+import {mountUWU} from '../uwu-shared/trainer.mjs';
+import coach from './coach.mjs';
+mountUWU({phase,coach});
+</script>
+</body>
+</html>

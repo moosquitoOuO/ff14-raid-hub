@@ -18,7 +18,12 @@ const server=createServer((req,res)=>{
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port+prefix;
 const executablePath=process.env.CHROME_PATH||["/usr/bin/google-chrome","/usr/bin/chromium","/usr/bin/chromium-browser"].find(existsSync);
-const ids=["tea-p1-3d","tea1211-3d","tea-p2-3d","tea-p3-3d","tea-p4-3d"], phases=["p1","p15","p2","p3","p4"];
+const sections=[
+ {id:"tea",title:{tc:"絕亞歷山大",en:"The Epic of Alexander"},ids:["tea-p1-3d","tea1211-3d","tea-p2-3d","tea-p3-3d","tea-p4-3d"],phases:["p1","p15","p2","p3","p4"]},
+ {id:"uwu",title:{tc:"絕 究極武器破壞作戰",en:"The Weapon's Refrain (Ultimate)"},ids:["uwu-p2-3d","uwu-p3-3d","uwu-p4-3d","uwu-p5-3d"],phases:["p2","p3","p4a","p4b"]},
+];
+const tools=sections.flatMap(s=>s.ids.map((id,i)=>({id,guide:`/raid/${s.id}/${s.phases[i]}/guide`})));
+const ids=tools.map(t=>t.id);
 const screenshots=process.env.WORKSHOP_SCREENSHOT_DIR;
 const selected = process.env.WORKSHOP_TOOL_FILTER ? ids.indexOf(process.env.WORKSHOP_TOOL_FILTER) : -1;
 if(process.env.WORKSHOP_TOOL_FILTER && selected<0) throw Error("Unknown workshop tool filter");
@@ -39,24 +44,33 @@ for(const width of process.env.WORKSHOP_WIDTHS?process.env.WORKSHOP_WIDTHS.split
   await page.waitForFunction(t=>document.documentElement.dataset.theme===t,{},theme);
  }
  const cardState=await page.evaluate(()=>{
-  const list=document.querySelector(".workshop-list");
   return {title:document.querySelector(".workshop-intro h1").textContent,
-   columns:getComputedStyle(list).gridTemplateColumns.split(" ").length,
    scroll:document.documentElement.scrollWidth,inner:innerWidth,
-   cards:[...list.querySelectorAll(".workshop-card")].map(c=>{const r=c.getBoundingClientRect();return {id:c.dataset.workshopTool,href:c.getAttribute("href"),title:c.querySelector("h3").textContent,bounds:[r.left,r.right,r.height],text:c.innerText};})};
+   sections:[...document.querySelectorAll("[data-workshop-section]")].map(section=>{
+    const list=section.querySelector(".workshop-list");
+    return {id:section.dataset.workshopSection,title:section.querySelector("h2").textContent,
+     columns:getComputedStyle(list).gridTemplateColumns.split(" ").length,
+     cards:[...list.querySelectorAll(".workshop-card")].map(c=>{const r=c.getBoundingClientRect();return {id:c.dataset.workshopTool,href:c.getAttribute("href"),title:c.querySelector("h3").textContent,bounds:[r.left,r.right,r.height],text:c.innerText};})};
+   })};
  });
  assert.equal(cardState.title,locale==="en"?"Rina's Workshop":"璃娜的工作坊");
- assert.equal(cardState.columns,width>1000?3:width>620?2:1);
  assert(cardState.scroll<=cardState.inner+1,JSON.stringify(cardState));
- assert.deepEqual(cardState.cards.map(c=>c.id),ids);
- for(const c of cardState.cards){
+ assert.deepEqual(cardState.sections.map(s=>s.id),sections.map(s=>s.id));
+ assert.deepEqual(cardState.sections.flatMap(s=>s.cards.map(c=>c.id)),ids);
+ for(let i=0;i<sections.length;i++){
+  const actual=cardState.sections[i],expected=sections[i];
+  assert.equal(actual.columns,width>1000?3:width>620?2:1);
+  assert.equal(actual.title,expected.title[locale]);
+  assert.deepEqual(actual.cards.map(c=>c.id),expected.ids);
+ }
+ for(const c of cardState.sections.flatMap(s=>s.cards)){
   assert.equal(c.href,"#/workshop/"+c.id);
   assert(c.bounds[0]>=-1&&c.bounds[1]<=cardState.inner+1&&c.bounds[2]>=44,JSON.stringify(c));
   if(locale==="en")assert(!/[\u3400-\u9fff]/u.test(c.text),c.text);
  }
  if(screenshots&&[390,1440].includes(width))await page.screenshot({path:join(screenshots,`catalog-${locale}-${width}-${theme}.png`),fullPage:true});
  // Check every actual route at one mobile and one desktop size, both locales/themes.
- if([390,1440].includes(width))for(let i=0;i<ids.length;i++){
+ if(process.env.WORKSHOP_CATALOG_ONLY!=="1"&&[390,1440].includes(width))for(let i=0;i<ids.length;i++){
   if(selected>=0&&i!==selected)continue;
   const id=ids[i], sel=`[data-workshop-tool="${id}"]`;
   await page.waitForSelector(sel,{visible:true});
@@ -65,10 +79,18 @@ for(const width of process.env.WORKSHOP_WIDTHS?process.env.WORKSHOP_WIDTHS.split
   await page.waitForSelector(".workshop-game-frame",{visible:true});
   const el=await page.$(".workshop-game-frame"),frame=await el.contentFrame();
   await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>c.clientWidth>0&&c.clientHeight>0&&getComputedStyle(c).display!=="none"),{timeout:30000});
+  if(id.startsWith("uwu-")){
+   await frame.waitForFunction(()=>window.__UWU_3D__?.snapshot()?.view?.webgl===true,{timeout:30000});
+   const ready=await frame.evaluate(()=>window.__UWU_3D__.snapshot());
+   assert.equal(ready.status,"ready","UWU starts only on explicit user action");
+   assert.equal(ready.mode,"challenge","UWU defaults to challenge");
+   await new Promise(r=>setTimeout(r,120));
+   assert.equal(await frame.evaluate(()=>window.__UWU_3D__.snapshot().time),ready.time,"UWU clock started autonomously");
+  }
   const actual=new URL(frame.url());
   assert.equal(actual.pathname,new URL(url+"workshop/"+id+"/index.html").pathname);
   assert.equal(actual.searchParams.get("theme"),theme);
-  assert.equal(await page.$eval(".workshop-instructions>a",e=>e.getAttribute("href")),"#/raid/tea/"+phases[i]+"/guide");
+  assert.equal(await page.$eval(".workshop-instructions>a",e=>e.getAttribute("href")),"#"+tools[i].guide);
   await frame.waitForFunction(theme=>document.documentElement.dataset.theme===theme,{},theme);
   const old=await el.evaluate(e=>e.src);
   await page.click(".theme-toggle");
@@ -78,16 +100,18 @@ for(const width of process.env.WORKSHOP_WIDTHS?process.env.WORKSHOP_WIDTHS.split
   await frame.waitForFunction(t=>document.documentElement.dataset.theme===t,{},theme);
   if(width===1440&&theme==="dark"&&id!=="tea1211-3d"){
    const btn=".workshop-game-toolbar button";
+   const drawBefore=id.startsWith("uwu-")?await frame.evaluate(()=>window.__UWU_3D__.snapshot().view.drawBuffer):null;
    await page.click(btn);
    await page.waitForFunction(()=>document.fullscreenElement?.classList.contains("workshop-game-shell")&&document.querySelector(".workshop-game-toolbar button").getAttribute("aria-pressed")==="true");
    await page.waitForFunction(()=>{const f=document.fullscreenElement.querySelector("iframe"),b=document.fullscreenElement.querySelector(".workshop-game-toolbar");return f.clientWidth>=innerWidth-2&&f.clientHeight>=innerHeight-b.offsetHeight-3;});
+   if(drawBefore) await frame.waitForFunction(s=>{const now=window.__UWU_3D__.snapshot().view.drawBuffer;return now[0]>s[0]&&now[1]>s[1];},{timeout:10000},drawBefore);
    await page.click(btn);
    await page.waitForFunction(()=>document.fullscreenElement===null);
    assert.equal(await el.evaluate(e=>e.src),old);
   }
   // Navigate via the actual guide link and back through browser history.
   await page.click(".workshop-instructions>a");
-  await page.waitForFunction(p=>location.hash==="#/raid/tea/"+p+"/guide",{},phases[i]);
+  await page.waitForFunction(path=>location.hash==="#"+path,{},tools[i].guide);
   await page.goBack();
   await page.waitForSelector(".workshop-game-frame");
   await page.click(".workshop-trainer .back-link");

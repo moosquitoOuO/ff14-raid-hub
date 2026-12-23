@@ -26,6 +26,17 @@ export type WorkshopSection = {
   tools: readonly WorkshopTool[];
 };
 
+// UWU uses a shared 3D renderer; phase-specific duty actions are listed separately.
+const uwuCommonControls: readonly WorkshopControl[] = [
+  { keys: ["WASD", "方向鍵"], action: "依鏡頭走位；按住右鍵 W／S 前後、A／D 側移；V 俯視固定北向" },
+  { label: "左鍵點擊場地", action: "移動至指定位置" },
+  { label: "左鍵拖曳・右鍵按住", action: "左鍵只轉鏡頭；右鍵鎖定並轉角色面向，鬆開解鎖；滾輪縮放" },
+  { keys: ["V"], action: "切換第三人稱／戰術俯視" },
+  { keys: ["Shift"], action: "疾跑" },
+  { keys: ["P", "R"], action: "暫停或繼續／重試" },
+];
+const uwuControlNote = "選擇挑戰或教學模式，可透過種子重現機制。手機可使用畫面上的觸控操作。";
+
 // Workshop groups are independent of the raid registry. Each tool preserves a
 // stable direct route, so grouping the catalog never breaks existing bookmarks.
 export const workshopSections: readonly WorkshopSection[] = [
@@ -135,6 +146,80 @@ export const workshopSections: readonly WorkshopSection[] = [
           { keys: ["R"], action: "重試" },
         ],
         controlNote: "選擇挑戰或教學模式，可透過種子重現機制。手機可使用畫面上的觸控操作。",
+      },
+    ],
+  },
+  {
+    id: "uwu",
+    title: "絕 究極武器破壞作戰",
+    englishTitle: "THE WEAPON'S REFRAIN",
+    description: "以新 Minto 為基礎，練習火神、泰坦及究極武器前後半。",
+    tools: [
+      {
+        id: "uwu-p2-3d",
+        name: "絕神兵 P2 火神 3D 模擬器",
+        phase: "P2",
+        strategy: "新 Minto・火神逆 Z",
+        version: "v0.1",
+        description: "練習地火養柱、逆 Z 拆柱、熱風分工、隨機方向的覺醒四連衝與收尾。",
+        asset: "workshop/uwu-p2-3d/index.html",
+        guidePath: "/raid/uwu/p2/guide",
+        guideLabel: "查看火神逆 Z 圖文攻略",
+        controls: [
+          ...uwuCommonControls,
+          { keys: ["1", "2", "3"], action: "攻擊／防護／職能技能" },
+        ],
+        controlNote: uwuControlNote,
+      },
+      {
+        id: "uwu-p3-3d",
+        name: "絕神兵 P3 泰坦 3D 模擬器",
+        phase: "P3",
+        strategy: "新 Minto・自殺三連石牢",
+        version: "v0.1",
+        description: "讀落石缺口接擊退、斜引衝拳與三桶連爆，練習復活、覺醒雙衝拳及後半外圈跑法。",
+        asset: "workshop/uwu-p3-3d/index.html",
+        guidePath: "/raid/uwu/p3/guide",
+        guideLabel: "查看泰坦三連石牢圖文攻略",
+        controls: [
+          ...uwuCommonControls,
+          { keys: ["1", "2", "3"], action: "攻擊石牢／減傷／復活或治療" },
+          { keys: ["E"], action: "接受復活" },
+        ],
+        controlNote: uwuControlNote,
+      },
+      {
+        id: "uwu-p4-3d",
+        name: "絕神兵 P4A 3D 模擬器",
+        phase: "P4A",
+        strategy: "新 Minto・追擊十字無視",
+        version: "v0.1",
+        description: "四連極限爆發、神兵開場、追擊十字無視與一運後到二運前走位。",
+        asset: "workshop/uwu-p4-3d/index.html",
+        guidePath: "/raid/uwu/p4a/guide",
+        guideLabel: "查看究極武器開場與追擊圖文攻略",
+        controls: [
+          ...uwuCommonControls,
+          { keys: ["1", "2", "3"], action: "攻擊裝置／防護／坦克仇恨或治療" },
+          { keys: ["E"], action: "使用分配的 LB3" },
+        ],
+        controlNote: uwuControlNote,
+      },
+      {
+        id: "uwu-p5-3d",
+        name: "絕神兵 P4B 3D 模擬器",
+        phase: "P4B",
+        strategy: "新 Minto・綠球 3111／亂擊雙坦 LB3",
+        version: "v0.1",
+        description: "練習爆擊、亂擊、紫球與三蠻神收尾，含八職能、隨機點名及分段教學。",
+        asset: "workshop/uwu-p5-3d/index.html",
+        guidePath: "/raid/uwu/p4b/guide",
+        guideLabel: "查看究極武器爆擊至收尾圖文攻略",
+        controls: [
+          ...uwuCommonControls,
+          { keys: ["1", "2", "3"], action: "攻擊或破石牢／防護／職能技能或坦克 LB" },
+        ],
+        controlNote: uwuControlNote,
       },
     ],
   },
