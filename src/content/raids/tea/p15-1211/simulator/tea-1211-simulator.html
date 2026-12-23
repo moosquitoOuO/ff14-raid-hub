@@ -5,8 +5,218 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>早八健康步道｜絕亞歷山大 P1.5 骰子 1211式 模擬器</title>
   <style>html,body{margin:0;padding:0;background:#0f1218;}</style>
+
+<!-- TEA-SHELL:START --><style id="tea-shared-shell">
+/*
+ * TEA unified presentation shell. No simulation JS is changed:
+ * each arena keeps its original backing resolution, input handling, canvas/SVG
+ * drawing, event timing, counters, random assignment and engine.
+ * Inlined into every standalone entry by scripts/tea-refresh-shell.mjs.
+ */
+html:has(body[data-tea-shell]) {
+  --tea-bg:#0f1218; --tea-panel:#1c2330; --tea-ink:#f3ead6;
+  --tea-muted:#b7ad97; --tea-border:rgba(212,168,83,.3);
+  --tea-accent:#e6c278; --tea-danger:#e07a6a; --tea-ok:#7dcea0;
+  --tea-cta:#1b1408; color-scheme:dark;
+}
+html[data-theme="light"]:has(body[data-tea-shell]) {
+  --tea-bg:#f6f0e4; --tea-panel:#fffdf8; --tea-ink:#241c12;
+  --tea-muted:#5d5344; --tea-border:rgba(122,90,28,.27);
+  --tea-accent:#9a7428; --tea-danger:#b42318; --tea-ok:#1f7a4d;
+  color-scheme:light;
+}
+html:has(body[data-tea-shell]), body[data-tea-shell] {
+  height:auto!important; min-height:100%; margin:0!important;
+  background:var(--tea-bg)!important; color:var(--tea-ink)!important;
+  font:15px/1.5 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif!important;
+  overflow:visible!important;
+}
+body[data-tea-shell] {
+  max-width:1120px; margin-inline:auto!important;
+  padding:1rem; box-sizing:border-box;
+}
+body[data-tea-shell] *, body[data-tea-shell] *::before, body[data-tea-shell] *::after { box-sizing:border-box; }
+body[data-tea-shell] .tea-shell-heading {
+  display:block!important; padding:0!important; margin:0 0 .8rem!important;
+  border:0!important; background:transparent!important; min-width:0;
+}
+body[data-tea-shell] .tea-shell-heading h1 {
+  color:var(--tea-ink); font-size:1.35rem; font-weight:750; line-height:1.3; margin:0;
+}
+body[data-tea-shell] .tea-shell-heading p {
+  color:var(--tea-muted); font-size:.94rem; line-height:1.45; margin:.45rem 0 0;
+}
+/* DSR-like controls: the game-specific selector semantics are retained. */
+body[data-tea-shell] :is(.sim-root,#root,.p4-shell) {
+  min-height:0!important; height:auto!important; max-width:none!important; width:100%;
+}
+body[data-tea-shell] :is(.sim-topbar,body > header:not(.tea-shell-heading),.p4-topbar,.p4-configbar) {
+  color:var(--tea-ink); background:transparent!important; border:0!important;
+  padding:0!important; border-radius:0!important; margin:0 0 .8rem!important;
+  gap:.5rem .65rem!important; justify-content:flex-start!important;
+}
+body[data-tea-shell] :is(.sim-title,.sim-badge,.sim-sub,.brand-sub,.spacer,.sim-spacer:not(.grp)) { display:none!important; }
+body[data-tea-shell] .grp.sim-spacer { margin-left:0!important; }
+body[data-tea-shell] :is(.grp,.bar-row,.ctl,.segment,.segmented,.pills,.p4-pills) { min-width:0; flex-wrap:wrap; }
+body[data-tea-shell] :is(.grp-label,.ctl-label,.bar-right,header:not(.tea-shell-heading) label) { color:var(--tea-muted); }
+body[data-tea-shell] :is(.bar-right, .sim-spacer) { margin-left:0; }
+body[data-tea-shell] :is(button,input,select) {
+  font-family:inherit!important; font-size:.9rem!important;
+  line-height:1.25!important; border-radius:999px!important;
+}
+body[data-tea-shell] :is(button,select,input:not([type="checkbox"])) { min-height:42px; }
+body[data-tea-shell] :is(select,input) { min-width:0; max-width:100%; padding:.45rem .65rem; }
+body[data-tea-shell] :is(.grp .pill,.pill-btn) { min-width:38px; width:auto; padding:0 .4rem; }
+body[data-tea-shell] :is(button,select,input,label) { max-width:100%; }
+body[data-tea-shell] :is(button,select,input,summary,canvas):focus-visible {
+  outline:2px solid var(--tea-accent)!important; outline-offset:2px;
+}
+body[data-tea-shell] :is(.btn-primary,.cover .primary,#startChallengeBtn,[data-testid="btn-start"]) {
+  background:linear-gradient(180deg,#e6c278,#d4a853)!important; color:var(--tea-cta)!important;
+  border:1px solid transparent!important; font-weight:750!important; box-shadow:none!important;
+}
+body[data-tea-shell] :is(.ready-overlay,#cover,.challenge-overlay,[data-testid="ready-overlay"]) {
+  border-radius:1rem!important; color:#f3ead6!important; text-align:center;
+  background:rgba(9,8,14,.66)!important;
+}
+/* Natural-flow two-column board + readout; square sizes preserve pointer mapping. */
+body[data-tea-shell] :is(.sim-main,main,.p4-main) {
+  display:grid!important; grid-template-columns:minmax(0,560px) minmax(220px,1fr)!important;
+  align-items:start!important; gap:1rem!important; padding:0!important; margin:0!important;
+  max-width:none!important; min-height:0!important; height:auto!important; flex:none!important;
+  grid-auto-rows:auto!important;
+}
+body[data-tea-shell] :is(.arena-col,.center-stage,.p4-arena-card) {
+  grid-column:1!important; grid-row:1!important; min-width:0!important; min-height:0!important;
+  gap:.5rem!important; align-self:start!important; align-items:stretch!important; flex:none!important;
+}
+body[data-tea-shell] :is(.arena-stage,.arena-wrap) {
+  flex:none!important; min-height:0!important; width:100%!important; height:auto!important;
+  display:flex!important; flex-direction:column; align-items:center!important; container-type:normal!important;
+  aspect-ratio:auto!important;
+}
+body[data-tea-shell] :is(.arena-box,.board,.p4-canvas-wrap) {
+  flex:none!important; position:relative!important; width:min(100%,560px)!important;
+  max-width:100%!important; height:auto!important; aspect-ratio:1/1!important;
+  min-height:0!important; margin:0 auto!important; container-type:normal!important;
+}
+body[data-tea-shell] :is(.arena-box canvas,.arena-svg,.board canvas,.p4-canvas-wrap canvas) {
+  display:block!important; width:100%!important; height:100%!important;
+  max-width:100%!important; aspect-ratio:1/1; border-radius:1rem!important;
+  touch-action:none; outline-offset:2px;
+}
+body[data-tea-shell] :is(.arena-info,.field-head,.stage-header) {
+  color:var(--tea-muted); min-width:0; width:100%; margin:0!important; padding:0!important;
+  font-variant-numeric:tabular-nums;
+}
+body[data-tea-shell] :is(.control-dock,.actions,.action-bar) {
+  width:100%; display:flex; gap:.35rem!important; flex-wrap:wrap!important;
+  justify-content:flex-start!important; min-height:0; padding:0!important; margin:.25rem 0 0!important;
+}
+body[data-tea-shell] :is(.keyhelp,.arena-col small,.arena-hint-pill) {
+  color:var(--tea-muted); font-size:.85rem!important; line-height:1.45;
+}
+body[data-tea-shell] :is(.side-dock,.sidebar,.p4-side) {
+  grid-column:2!important; grid-row:1!important; min-width:0; min-height:0;
+  height:auto!important; max-height:none!important; padding:.75rem!important; margin:0!important;
+  display:flex; flex-direction:column; gap:.65rem!important; overflow:visible!important;
+  align-self:start!important; border:1px solid var(--tea-border); border-radius:1rem;
+  background:var(--tea-panel)!important;
+}
+body[data-tea-shell] :is(.card:not(.result),.p4-side > div:not(.p4-result)) {
+  background:transparent!important; border:1px solid var(--tea-border)!important; border-radius:.7rem!important;
+  box-shadow:none!important; min-width:0; padding:.7rem!important; margin:0!important;
+}
+body[data-tea-shell] :is(.card h3, .card-title, details.card > summary) {
+  color:var(--tea-accent)!important; font-size:.9rem!important; font-weight:750; letter-spacing:normal;
+  margin:0 0 .45rem;
+}
+body[data-tea-shell] :is(.logbox,.event-log,#log) {
+  overflow:auto; max-height:10rem!important; overscroll-behavior:contain;
+}
+body[data-tea-shell] :is(.result,.modal-card) {
+  border-radius:1rem!important; padding:.8rem!important;
+}
+body[data-tea-shell] :is(.result.pass,.result:not(.error):not(.fail):not(.demo)[id="result"]:not([hidden])) { border-color:var(--tea-ok); }
+body[data-tea-shell] :is(.result.error,.result.fail,.modal-card.fail) { border-color:var(--tea-danger)!important; }
+body[data-tea-shell] [hidden] {display:none!important}
+/* Special-case only the existing DOM adapters, never the engine. */
+body[data-tea-shell="p2"] .left-panel {grid-column:2!important;grid-row:1!important;}
+body[data-tea-shell="p2"] .right-panel[hidden] {display:none!important;}
+body[data-tea-shell="p2"] .log-card {min-height:0!important;}
+body[data-tea-shell="p2"] .bar-row {justify-content:flex-start; width:100%;}
+body[data-tea-shell="p2"] .stage-prompt,body[data-tea-shell="p2"] .practice-hint {max-height:none!important;}
+body[data-tea-shell="p2"] .cast-bars {padding:.4rem .2rem;}
+body[data-tea-shell="p3"] .badge,body[data-tea-shell="p3"] > header:not(.tea-shell-heading) > strong {display:none!important}
+body[data-tea-shell="p4"] .p4-root {padding:0!important;min-height:0!important;}
+body[data-tea-shell="p4"] .p4-shell {gap:0!important;}
+body[data-tea-shell="p4"] .p4-topbar > div:first-child {display:none!important;}
+body[data-tea-shell="p4"] .p4-arena-card {padding:0!important;background:none!important;border:0!important;box-shadow:none!important;}
+body[data-tea-shell="p4"] .p4-side > div { color:var(--tea-ink); }
+body[data-tea-shell="p4"] .p4-mobile-status {margin:0!important;}
+/* All controls and status stay reachable on mobile; no viewport-height clipping. */
+@media(max-width:760px){
+  body[data-tea-shell] {padding:.6rem;}
+  body[data-tea-shell] :is(.sim-main,main,.p4-main) {grid-template-columns:minmax(0,1fr)!important;gap:.55rem!important;}
+  body[data-tea-shell] :is(.side-dock,.sidebar,.p4-side,.left-panel) {grid-column:1!important;grid-row:2!important;padding:.6rem!important;}
+  body[data-tea-shell] :is(button,select,input:not([type="checkbox"])) {min-height:44px;}
+  body[data-tea-shell] :is(.pills,.segmented,.segment,.control-dock) {flex-wrap:wrap!important;}
+  body[data-tea-shell] .tea-shell-heading h1 {font-size:1.22rem;}
+  body[data-tea-shell] .tea-shell-heading p {font-size:.85rem;}
+  body[data-tea-shell] :is(.arena-box,.board,.p4-canvas-wrap) {width:min(100%,560px)!important;}
+}
+body[data-tea-shell="p3"] > header:not(.tea-shell-heading) {
+  display:flex;flex-wrap:wrap;gap:.5rem .65rem!important;justify-content:flex-start!important;
+  color:var(--tea-ink);background:transparent!important;border:0!important;padding:0!important;
+  margin:0 0 .8rem!important;
+}
+/* A compact DSR-like top line and visible whole board on a typical iframe. */
+body[data-tea-shell] .tea-settings-switch { display:none; }
+body[data-tea-shell] :is(.sim-topbar,.bar-row) { align-items:center; }
+body[data-tea-shell="p2"] .sim-topbar { flex-direction:row!important; flex-wrap:wrap!important; }
+body[data-tea-shell="p2"] .bar-row { width:auto!important; display:contents; }
+body[data-tea-shell="p2"] .bar-row .bar-right {margin:0!important;order:10;}
+body[data-tea-shell="p2"] .center-stage {
+  background:transparent!important; border:0!important; padding:0!important;
+}
+body[data-tea-shell="p2"] .tea-p2-readout .cast-bars { margin:.4rem 0; }
+body[data-tea-shell="p2"] .tea-p2-readout .practice-hint { margin:.45rem 0 0; }
+body[data-tea-shell="p2"] #seedInput { color:var(--tea-ink); background:var(--tea-panel); border:1px solid var(--tea-border);}
+body[data-tea-shell="p2"] .challenge-overlay {padding:.7rem;}
+body[data-tea-shell="p2"] .challenge-overlay-card {max-width:90%;padding:.7rem;}
+@media(min-width:761px) and (max-height:850px) {
+  body[data-tea-shell] { --tea-board-h:240px; }
+  body[data-tea-shell="p1"] { --tea-board-h:235px; }
+  body[data-tea-shell="p15"] { --tea-board-h:260px; }
+  body[data-tea-shell="p2"] { --tea-board-h:285px; }
+  body[data-tea-shell="p3"] { --tea-board-h:245px; }
+  body[data-tea-shell="p4"] { --tea-board-h:330px; }
+  body[data-tea-shell] :is(.arena-box,.board,.p4-canvas-wrap) {
+    width:min(100%,560px,max(300px,calc(100dvh - var(--tea-board-h))))!important;
+  }
+}
+@media(max-width:760px){
+  body[data-tea-shell] .tea-shell-heading {display:flex!important; flex-wrap:wrap; gap:.35rem .5rem; align-items:center;}
+  body[data-tea-shell] .tea-shell-heading h1 {flex:1 1 220px;}
+  body[data-tea-shell] .tea-shell-heading p {display:none;}
+  body[data-tea-shell] .tea-settings-switch {
+    display:inline-flex; gap:.4rem; align-items:center; color:var(--tea-ink);
+    background:var(--tea-panel); border:1px solid var(--tea-border); border-radius:999px;
+    min-height:44px; padding:.35rem .7rem; font-size:.85rem; font-weight:650; cursor:pointer;
+  }
+  body[data-tea-shell] .tea-settings-switch input {accent-color:var(--tea-accent); width:1rem; height:1rem; margin:0;}
+  body[data-tea-shell]:not(:has(#tea-settings-open:checked)) :is(.sim-topbar,.p4-topbar,.p4-configbar) {display:none!important;}
+  body[data-tea-shell="p3"]:not(:has(#tea-settings-open:checked)) > header:not(.tea-shell-heading) {display:none!important;}
+  body[data-tea-shell="p2"] #settingsMobile,body[data-tea-shell="p4"] .p4-mobile-config-toggle {display:none!important;}
+  body[data-tea-shell="p2"]:has(#tea-settings-open:checked) .bar-row.bar-controls {display:contents!important;}
+  body[data-tea-shell="p4"]:has(#tea-settings-open:checked) .p4-configbar {display:flex!important;}
+  body[data-tea-shell="p2"] .stage-prompt {font-size:.78rem!important; line-height:1.35; max-height:4.5rem!important;overflow:auto;}
+}
+</style><!-- TEA-SHELL:END -->
 </head>
-<body>
+<body data-tea-shell="p15">
+<!-- TEA-HEADING:START --><header class="tea-shell-heading"><h1>TEA · P1.5 限制解除・1211（上方＝頭） 模擬器</h1><p>畫面上方為頭的方向。選擇骰號與模式。WASD／方向鍵移動、J／L 轉身、Q 防擊退、E 疾跑。</p><label class="tea-settings-switch"><input type="checkbox" id="tea-settings-open" aria-label="顯示職能與練習設定"><span>職能／練習設定</span></label></header><!-- TEA-HEADING:END -->
+
   <div id="root"></div>
   <script>(()=>{var Gf=Object.create;var{getPrototypeOf:Yf,defineProperty:bu,getOwnPropertyNames:Xf}=Object;var Gu=Object.prototype.hasOwnProperty;function Jf(e){return this[e]}var Zf,qf,nn=(e,t,n)=>{var r=e!=null&&typeof e==="object";if(r){var o=t?Zf??=new WeakMap:qf??=new WeakMap,l=o.get(e);if(l)return l}n=e!=null?Gf(Yf(e)):{};let i=t||!e||!e.__esModule||!Gu.call(e,"default")?bu(n,"default",{value:e,enumerable:!0}):n;if(e&&typeof e==="object"||typeof e==="function"){for(let u of Xf(e))if(!Gu.call(i,u))bu(i,u,{get:Jf.bind(e,u),enumerable:!0})}if(r)o.set(e,i);return i};var rt=(e,t)=>()=>(t||e((t={exports:{}}).exports,t),t.exports);var is=rt(function(M){var Un=Symbol.for("react.element"),ed=Symbol.for("react.portal"),td=Symbol.for("react.fragment"),nd=Symbol.for("react.strict_mode"),rd=Symbol.for("react.profiler"),ld=Symbol.for("react.provider"),od=Symbol.for("react.context"),id=Symbol.for("react.forward_ref"),ud=Symbol.for("react.suspense"),sd=Symbol.for("react.memo"),ad=Symbol.for("react.lazy"),Yu=Symbol.iterator;function cd(e){if(e===null||typeof e!=="object")return null;return e=Yu&&e[Yu]||e["@@iterator"],typeof e==="function"?e:null}var Zu={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},qu=Object.assign,es={};function rn(e,t,n){this.props=e,this.context=t,this.refs=es,this.updater=n||Zu}rn.prototype.isReactComponent={};rn.prototype.setState=function(e,t){if(typeof e!=="object"&&typeof e!=="function"&&e!=null)throw Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");this.updater.enqueueSetState(this,e,t,"setState")};rn.prototype.forceUpdate=function(e){this.updater.enqueueForceUpdate(this,e,"forceUpdate")};function ts(){}ts.prototype=rn.prototype;function yo(e,t,n){this.props=e,this.context=t,this.refs=es,this.updater=n||Zu}var go=yo.prototype=new ts;go.constructor=yo;qu(go,rn.prototype);go.isPureReactComponent=!0;var Xu=Array.isArray,ns=Object.prototype.hasOwnProperty,xo={current:null},rs={key:!0,ref:!0,__self:!0,__source:!0};function ls(e,t,n){var r,o={},l=null,i=null;if(t!=null)for(r in t.ref!==void 0&&(i=t.ref),t.key!==void 0&&(l=""+t.key),t)ns.call(t,r)&&!rs.hasOwnProperty(r)&&(o[r]=t[r]);var u=arguments.length-2;if(u===1)o.children=n;else if(1<u){for(var s=Array(u),a=0;a<u;a++)s[a]=arguments[a+2];o.children=s}if(e&&e.defaultProps)for(r in u=e.defaultProps,u)o[r]===void 0&&(o[r]=u[r]);return{$$typeof:Un,type:e,key:l,ref:i,props:o,_owner:xo.current}}function fd(e,t){return{$$typeof:Un,type:e.type,key:t,ref:e.ref,props:e.props,_owner:e._owner}}function ko(e){return typeof e==="object"&&e!==null&&e.$$typeof===Un}function dd(e){var t={"=":"=0",":":"=2"};return"$"+e.replace(/[=:]/g,function(n){return t[n]})}var Ju=/\/+/g;function vo(e,t){return typeof e==="object"&&e!==null&&e.key!=null?dd(""+e.key):t.toString(36)}function jr(e,t,n,r,o){var l=typeof e;if(l==="undefined"||l==="boolean")e=null;var i=!1;if(e===null)i=!0;else switch(l){case"string":case"number":i=!0;break;case"object":switch(e.$$typeof){case Un:case ed:i=!0}}if(i)return i=e,o=o(i),e=r===""?"."+vo(i,0):r,Xu(o)?(n="",e!=null&&(n=e.replace(Ju,"$&/")+"/"),jr(o,t,n,"",function(a){return a})):o!=null&&(ko(o)&&(o=fd(o,n+(!o.key||i&&i.key===o.key?"":(""+o.key).replace(Ju,"$&/")+"/")+e)),t.push(o)),1;if(i=0,r=r===""?".":r+":",Xu(e))for(var u=0;u<e.length;u++){l=e[u];var s=r+vo(l,u);i+=jr(l,t,n,s,o)}else if(s=cd(e),typeof s==="function")for(e=s.call(e),u=0;!(l=e.next()).done;)l=l.value,s=r+vo(l,u++),i+=jr(l,t,n,s,o);else if(l==="object")throw t=String(e),Error("Objects are not valid as a React child (found: "+(t==="[object Object]"?"object with keys {"+Object.keys(e).join(", ")+"}":t)+"). If you meant to render a collection of children, use an array instead.");return i}function Or(e,t,n){if(e==null)return e;var r=[],o=0;return jr(e,r,"","",function(l){return t.call(n,l,o++)}),r}function pd(e){if(e._status===-1){var t=e._result;t=t(),t.then(function(n){if(e._status===0||e._status===-1)e._status=1,e._result=n},function(n){if(e._status===0||e._status===-1)e._status=2,e._result=n}),e._status===-1&&(e._status=0,e._result=t)}if(e._status===1)return e._result.default;throw e._result}var ge={current:null},Ur={transition:null},md={ReactCurrentDispatcher:ge,ReactCurrentBatchConfig:Ur,ReactCurrentOwner:xo};function os(){throw Error("act(...) is not supported in production builds of React.")}M.Children={map:Or,forEach:function(e,t,n){Or(e,function(){t.apply(this,arguments)},n)},count:function(e){var t=0;return Or(e,function(){t++}),t},toArray:function(e){return Or(e,function(t){return t})||[]},only:function(e){if(!ko(e))throw Error("React.Children.only expected to receive a single React element child.");return e}};M.Component=rn;M.Fragment=td;M.Profiler=rd;M.PureComponent=yo;M.StrictMode=nd;M.Suspense=ud;M.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=md;M.act=os;M.cloneElement=function(e,t,n){if(e===null||e===void 0)throw Error("React.cloneElement(...): The argument must be a React element, but you passed "+e+".");var r=qu({},e.props),{key:o,ref:l,_owner:i}=e;if(t!=null){if(t.ref!==void 0&&(l=t.ref,i=xo.current),t.key!==void 0&&(o=""+t.key),e.type&&e.type.defaultProps)var u=e.type.defaultProps;for(s in t)ns.call(t,s)&&!rs.hasOwnProperty(s)&&(r[s]=t[s]===void 0&&u!==void 0?u[s]:t[s])}var s=arguments.length-2;if(s===1)r.children=n;else if(1<s){u=Array(s);for(var a=0;a<s;a++)u[a]=arguments[a+2];r.children=u}return{$$typeof:Un,type:e.type,key:o,ref:l,props:r,_owner:i}};M.createContext=function(e){return e={$$typeof:od,_currentValue:e,_currentValue2:e,_threadCount:0,Provider:null,Consumer:null,_defaultValue:null,_globalName:null},e.Provider={$$typeof:ld,_context:e},e.Consumer=e};M.createElement=ls;M.createFactory=function(e){var t=ls.bind(null,e);return t.type=e,t};M.createRef=function(){return{current:null}};M.forwardRef=function(e){return{$$typeof:id,render:e}};M.isValidElement=ko;M.lazy=function(e){return{$$typeof:ad,_payload:{_status:-1,_result:e},_init:pd}};M.memo=function(e,t){return{$$typeof:sd,type:e,compare:t===void 0?null:t}};M.startTransition=function(e){var t=Ur.transition;Ur.transition={};try{e()}finally{Ur.transition=t}};M.unstable_act=os;M.useCallback=function(e,t){return ge.current.useCallback(e,t)};M.useContext=function(e){return ge.current.useContext(e)};M.useDebugValue=function(){};M.useDeferredValue=function(e){return ge.current.useDeferredValue(e)};M.useEffect=function(e,t){return ge.current.useEffect(e,t)};M.useId=function(){return ge.current.useId()};M.useImperativeHandle=function(e,t,n){return ge.current.useImperativeHandle(e,t,n)};M.useInsertionEffect=function(e,t){return ge.current.useInsertionEffect(e,t)};M.useLayoutEffect=function(e,t){return ge.current.useLayoutEffect(e,t)};M.useMemo=function(e,t){return ge.current.useMemo(e,t)};M.useReducer=function(e,t,n){return ge.current.useReducer(e,t,n)};M.useRef=function(e){return ge.current.useRef(e)};M.useState=function(e){return ge.current.useState(e)};M.useSyncExternalStore=function(e,t,n){return ge.current.useSyncExternalStore(e,t,n)};M.useTransition=function(){return ge.current.useTransition()};M.version="18.3.1"});var Ar=rt(function(hd,us){us.exports=is()});var ms=rt(function(A){function So(e,t){var n=e.length;e.push(t);e:for(;0<n;){var r=n-1>>>1,o=e[r];if(0<Vr(o,t))e[r]=t,e[n]=o,n=r;else break e}}function We(e){return e.length===0?null:e[0]}function Qr(e){if(e.length===0)return null;var t=e[0],n=e.pop();if(n!==t){e[0]=n;e:for(var r=0,o=e.length,l=o>>>1;r<l;){var i=2*(r+1)-1,u=e[i],s=i+1,a=e[s];if(0>Vr(u,n))s<o&&0>Vr(a,u)?(e[r]=a,e[s]=n,r=s):(e[r]=u,e[i]=n,r=i);else if(s<o&&0>Vr(a,n))e[r]=a,e[s]=n,r=s;else break e}}return t}function Vr(e,t){var n=e.sortIndex-t.sortIndex;return n!==0?n:e.id-t.id}if(typeof performance==="object"&&typeof performance.now==="function")Eo=performance,A.unstable_now=function(){return Eo.now()};else Wr=Date,Co=Wr.now(),A.unstable_now=function(){return Wr.now()-Co};var Eo,Wr,Co,Xe=[],mt=[],vd=1,De=null,ce=3,$r=!1,Ot=!1,Vn=!1,as=typeof setTimeout==="function"?setTimeout:null,cs=typeof clearTimeout==="function"?clearTimeout:null,ss=typeof setImmediate<"u"?setImmediate:null;typeof navigator<"u"&&navigator.scheduling!==void 0&&navigator.scheduling.isInputPending!==void 0&&navigator.scheduling.isInputPending.bind(navigator.scheduling);function No(e){for(var t=We(mt);t!==null;){if(t.callback===null)Qr(mt);else if(t.startTime<=e)Qr(mt),t.sortIndex=t.expirationTime,So(Xe,t);else break;t=We(mt)}}function Po(e){if(Vn=!1,No(e),!Ot)if(We(Xe)!==null)Ot=!0,zo(To);else{var t=We(mt);t!==null&&Lo(Po,t.startTime-e)}}function To(e,t){Ot=!1,Vn&&(Vn=!1,cs(Wn),Wn=-1),$r=!0;var n=ce;try{No(t);for(De=We(Xe);De!==null&&(!(De.expirationTime>t)||e&&!ps());){var r=De.callback;if(typeof r==="function"){De.callback=null,ce=De.priorityLevel;var o=r(De.expirationTime<=t);t=A.unstable_now(),typeof o==="function"?De.callback=o:De===We(Xe)&&Qr(Xe),No(t)}else Qr(Xe);De=We(Xe)}if(De!==null)var l=!0;else{var i=We(mt);i!==null&&Lo(Po,i.startTime-t),l=!1}return l}finally{De=null,ce=n,$r=!1}}var Kr=!1,Br=null,Wn=-1,fs=5,ds=-1;function ps(){return A.unstable_now()-ds<fs?!1:!0}function wo(){if(Br!==null){var e=A.unstable_now();ds=e;var t=!0;try{t=Br(!0,e)}finally{t?An():(Kr=!1,Br=null)}}else Kr=!1}var An;if(typeof ss==="function")An=function(){ss(wo)};else if(typeof MessageChannel<"u")Hr=new MessageChannel,_o=Hr.port2,Hr.port1.onmessage=wo,An=function(){_o.postMessage(null)};else An=function(){as(wo,0)};var Hr,_o;function zo(e){Br=e,Kr||(Kr=!0,An())}function Lo(e,t){Wn=as(function(){e(A.unstable_now())},t)}A.unstable_IdlePriority=5;A.unstable_ImmediatePriority=1;A.unstable_LowPriority=4;A.unstable_NormalPriority=3;A.unstable_Profiling=null;A.unstable_UserBlockingPriority=2;A.unstable_cancelCallback=function(e){e.callback=null};A.unstable_continueExecution=function(){Ot||$r||(Ot=!0,zo(To))};A.unstable_forceFrameRate=function(e){0>e||125<e?console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported"):fs=0<e?Math.floor(1000/e):5};A.unstable_getCurrentPriorityLevel=function(){return ce};A.unstable_getFirstCallbackNode=function(){return We(Xe)};A.unstable_next=function(e){switch(ce){case 1:case 2:case 3:var t=3;break;default:t=ce}var n=ce;ce=t;try{return e()}finally{ce=n}};A.unstable_pauseExecution=function(){};A.unstable_requestPaint=function(){};A.unstable_runWithPriority=function(e,t){switch(e){case 1:case 2:case 3:case 4:case 5:break;default:e=3}var n=ce;ce=e;try{return t()}finally{ce=n}};A.unstable_scheduleCallback=function(e,t,n){var r=A.unstable_now();switch(typeof n==="object"&&n!==null?(n=n.delay,n=typeof n==="number"&&0<n?r+n:r):n=r,e){case 1:var o=-1;break;case 2:o=250;break;case 5:o=1073741823;break;case 4:o=1e4;break;default:o=5000}return o=n+o,e={id:vd++,callback:t,priorityLevel:e,startTime:n,expirationTime:o,sortIndex:-1},n>r?(e.sortIndex=n,So(mt,e),We(Xe)===null&&e===We(mt)&&(Vn?(cs(Wn),Wn=-1):Vn=!0,Lo(Po,n-r))):(e.sortIndex=o,So(Xe,e),Ot||$r||(Ot=!0,zo(To))),e};A.unstable_shouldYield=ps;A.unstable_wrapCallback=function(e){var t=ce;return function(){var n=ce;ce=t;try{return e.apply(this,arguments)}finally{ce=n}}}});var vs=rt(function(yd,hs){hs.exports=ms()});var xf=rt(function(Re){var gd=Ar(),Le=vs();function S(e){for(var t="https://reactjs.org/docs/error-decoder.html?invariant="+e,n=1;n<arguments.length;n++)t+="&args[]="+encodeURIComponent(arguments[n]);return"Minified React error #"+e+"; visit "+t+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}var wa=new Set,dr={};function Xt(e,t){Nn(e,t),Nn(e+"Capture",t)}function Nn(e,t){dr[e]=t;for(e=0;e<t.length;e++)wa.add(t[e])}var at=!(typeof window>"u"||typeof window.document>"u"||typeof window.document.createElement>"u"),Zo=Object.prototype.hasOwnProperty,xd=/^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/,ys={},gs={};function kd(e){if(Zo.call(gs,e))return!0;if(Zo.call(ys,e))return!1;if(xd.test(e))return gs[e]=!0;return ys[e]=!0,!1}function wd(e,t,n,r){if(n!==null&&n.type===0)return!1;switch(typeof t){case"function":case"symbol":return!0;case"boolean":if(r)return!1;if(n!==null)return!n.acceptsBooleans;return e=e.toLowerCase().slice(0,5),e!=="data-"&&e!=="aria-";default:return!1}}function Sd(e,t,n,r){if(t===null||typeof t>"u"||wd(e,t,n,r))return!0;if(r)return!1;if(n!==null)switch(n.type){case 3:return!t;case 4:return t===!1;case 5:return isNaN(t);case 6:return isNaN(t)||1>t}return!1}function we(e,t,n,r,o,l,i){this.acceptsBooleans=t===2||t===3||t===4,this.attributeName=r,this.attributeNamespace=o,this.mustUseProperty=n,this.propertyName=e,this.type=t,this.sanitizeURL=l,this.removeEmptyString=i}var se={};"children dangerouslySetInnerHTML defaultValue defaultChecked innerHTML suppressContentEditableWarning suppressHydrationWarning style".split(" ").forEach(function(e){se[e]=new we(e,0,!1,e,null,!1,!1)});[["acceptCharset","accept-charset"],["className","class"],["htmlFor","for"],["httpEquiv","http-equiv"]].forEach(function(e){var t=e[0];se[t]=new we(t,1,!1,e[1],null,!1,!1)});["contentEditable","draggable","spellCheck","value"].forEach(function(e){se[e]=new we(e,2,!1,e.toLowerCase(),null,!1,!1)});["autoReverse","externalResourcesRequired","focusable","preserveAlpha"].forEach(function(e){se[e]=new we(e,2,!1,e,null,!1,!1)});"allowFullScreen async autoFocus autoPlay controls default defer disabled disablePictureInPicture disableRemotePlayback formNoValidate hidden loop noModule noValidate open playsInline readOnly required reversed scoped seamless itemScope".split(" ").forEach(function(e){se[e]=new we(e,3,!1,e.toLowerCase(),null,!1,!1)});["checked","multiple","muted","selected"].forEach(function(e){se[e]=new we(e,3,!0,e,null,!1,!1)});["capture","download"].forEach(function(e){se[e]=new we(e,4,!1,e,null,!1,!1)});["cols","rows","size","span"].forEach(function(e){se[e]=new we(e,6,!1,e,null,!1,!1)});["rowSpan","start"].forEach(function(e){se[e]=new we(e,5,!1,e.toLowerCase(),null,!1,!1)});var Ki=/[\-:]([a-z])/g;function bi(e){return e[1].toUpperCase()}"accent-height alignment-baseline arabic-form baseline-shift cap-height clip-path clip-rule color-interpolation color-interpolation-filters color-profile color-rendering dominant-baseline enable-background fill-opacity fill-rule flood-color flood-opacity font-family font-size font-size-adjust font-stretch font-style font-variant font-weight glyph-name glyph-orientation-horizontal glyph-orientation-vertical horiz-adv-x horiz-origin-x image-rendering letter-spacing lighting-color marker-end marker-mid marker-start overline-position overline-thickness paint-order panose-1 pointer-events rendering-intent shape-rendering stop-color stop-opacity strikethrough-position strikethrough-thickness stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity stroke-width text-anchor text-decoration text-rendering underline-position underline-thickness unicode-bidi unicode-range units-per-em v-alphabetic v-hanging v-ideographic v-mathematical vector-effect vert-adv-y vert-origin-x vert-origin-y word-spacing writing-mode xmlns:xlink x-height".split(" ").forEach(function(e){var t=e.replace(Ki,bi);se[t]=new we(t,1,!1,e,null,!1,!1)});"xlink:actuate xlink:arcrole xlink:role xlink:show xlink:title xlink:type".split(" ").forEach(function(e){var t=e.replace(Ki,bi);se[t]=new we(t,1,!1,e,"http://www.w3.org/1999/xlink",!1,!1)});["xml:base","xml:lang","xml:space"].forEach(function(e){var t=e.replace(Ki,bi);se[t]=new we(t,1,!1,e,"http://www.w3.org/XML/1998/namespace",!1,!1)});["tabIndex","crossOrigin"].forEach(function(e){se[e]=new we(e,1,!1,e.toLowerCase(),null,!1,!1)});se.xlinkHref=new we("xlinkHref",1,!1,"xlink:href","http://www.w3.org/1999/xlink",!0,!1);["src","href","action","formAction"].forEach(function(e){se[e]=new we(e,1,!1,e.toLowerCase(),null,!0,!0)});function Gi(e,t,n,r){var o=se.hasOwnProperty(t)?se[t]:null;if(o!==null?o.type!==0:r||!(2<t.length)||t[0]!=="o"&&t[0]!=="O"||t[1]!=="n"&&t[1]!=="N")Sd(t,n,o,r)&&(n=null),r||o===null?kd(t)&&(n===null?e.removeAttribute(t):e.setAttribute(t,""+n)):o.mustUseProperty?e[o.propertyName]=n===null?o.type===3?!1:"":n:(t=o.attributeName,r=o.attributeNamespace,n===null?e.removeAttribute(t):(o=o.type,n=o===3||o===4&&n===!0?"":""+n,r?e.setAttributeNS(r,t,n):e.setAttribute(t,n)))}var pt=gd.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED,br=Symbol.for("react.element"),un=Symbol.for("react.portal"),sn=Symbol.for("react.fragment"),Yi=Symbol.for("react.strict_mode"),qo=Symbol.for("react.profiler"),Sa=Symbol.for("react.provider"),Ea=Symbol.for("react.context"),Xi=Symbol.for("react.forward_ref"),ei=Symbol.for("react.suspense"),ti=Symbol.for("react.suspense_list"),Ji=Symbol.for("react.memo"),vt=Symbol.for("react.lazy"),Ca=Symbol.for("react.offscreen"),xs=Symbol.iterator;function Bn(e){if(e===null||typeof e!=="object")return null;return e=xs&&e[xs]||e["@@iterator"],typeof e==="function"?e:null}var Y=Object.assign,Mo;function Yn(e){if(Mo===void 0)try{throw Error()}catch(n){var t=n.stack.trim().match(/\n( *(at )?)/);Mo=t&&t[1]||""}return`
 `+Mo+e}var Ro=!1;function Do(e,t){if(!e||Ro)return"";Ro=!0;var n=Error.prepareStackTrace;Error.prepareStackTrace=void 0;try{if(t)if(t=function(){throw Error()},Object.defineProperty(t.prototype,"props",{set:function(){throw Error()}}),typeof Reflect==="object"&&Reflect.construct){try{Reflect.construct(t,[])}catch(a){var r=a}Reflect.construct(e,[],t)}else{try{t.call()}catch(a){r=a}e.call(t.prototype)}else{try{throw Error()}catch(a){r=a}e()}}catch(a){if(a&&r&&typeof a.stack==="string"){for(var o=a.stack.split(`
