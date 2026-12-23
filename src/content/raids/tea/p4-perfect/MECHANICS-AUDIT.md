@@ -26,3 +26,7 @@
 - [Untoko Dokkoisho 實戰紀錄](https://jp.finalfantasyxiv.com/lodestone/character/6463428/blog/4299906) 與 Tuufless 都確認 β 分身跳向距其最遠玩家，重複跳會致死，月環隨實際跳點。α 加重罰是單體傷害，不是假造 AoE；集團罰實際圓形範圍計數，修正同組四人目標的位置讓任何分配均可通過。動靜依 Tuufless 的全員處理記載。
 - 終審制導兩個隨機標記依 [Az Learza](https://jp.finalfantasyxiv.com/lodestone/character/24746153/blog/4296537/) 確認；若同 TH/DD 組，實作調換一人（教學約定，並非遊戲點名規則）。
 - 坦克技能與團隊減傷仍未納入傷害模型：獨立的走位練習，並非完整戰鬥技能模擬器。
+
+## β 分攤圓心修正
+
+- [Az Learza 實戰攻略](https://jp.finalfantasyxiv.com/lodestone/character/24746153/blog/4296537/) 與 [Tuufless FAQ](https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/#frequently-asked-questions) 確認 β 光暗雙分攤各以對應的判決親為目標，和開場隨機標記不同。第一個五人集團罰與後續光暗雙分攤是不同點名；[Untoko Dokkoisho 實戰解析](https://jp.finalfantasyxiv.com/lodestone/character/6463428/blog/4599872) 確認集團罰由黃色孩子持有，[實戰攻略機制分配](https://www.icy-veins.com/ffxiv/the-epic-of-alexander-ultimate-guides-perfect-alexander) 確認三名移動小光分別獲得近線、遠線、集團罰，並由 [cactbot 戰鬥記錄觸發規則 TEA Beta Shared Sentence（orangeNoTether）](https://github.com/OverlayPlugin/cactbot/blob/main/ui/raidboss/data/05-shb/ultimate/the_epic_of_alexander.ts#L2401-L2409) 交叉佐證點名者，故第一個五人分攤以無線小光的實際位置為圓心；先驗證魚子醬 A/C 站位，再檢查實際圈內人員與排他性。圈半徑仍為重建估算，不宣稱實測。

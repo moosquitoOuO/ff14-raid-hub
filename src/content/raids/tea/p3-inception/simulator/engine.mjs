@@ -32,13 +32,16 @@ function raidwide(g,name,power){g.raidwide={name,power,end:g.t+.65};note(g,name+
 function stack(g,p,need,r,name,expected){const occupants=g.actors.filter(a=>dist(a.p,p)<=r);hazard(g,circle(p,r));if(occupants.length!==need||expected&&expected.some(a=>!occupants.includes(a)))fail(g,name+'：'+occupants.length+'/'+need+' 人，或人員錯誤')}
 function arm(a,t){if(a.armCd<=t){a.armUntil=t+6;a.armCd=t+120;return true}return false}
 function sprint(a,t){if(a.sprintCd<=t){a.sprintUntil=t+10;a.sprintCd=t+60;return true}return false}
-export function skill(g,k){if(g.done)return;let a=g.actors[g.role];if(k==='arm')arm(a,g.total);else if(k==='sprint')sprint(a,g.total);else if(k==='lb'&&g.current==='finish'&&a.i<2&&g.t>=102.3&&g.lbAt==null){g.lbAt=g.t;note(g,a.role+' 坦克 LB3')}}
-function knock(g,a,from){if(a.armUntil>=g.total)return;const v=unit(from,a.p);a.kb={v,left:16};fail(g,'未防擊退，遭飛機擊退',a)}
+export function skill(g,k){if(g.done)return;let a=g.actors[g.role];if(k==='left'||k==='right'){a.face+=(k==='left'?-1:1)*Math.PI/12;}else if(k==='arm')arm(a,g.total);else if(k==='sprint')sprint(a,g.total);else if(k==='lb'&&g.current==='finish'&&a.i<2&&g.t>=102.3&&g.lbAt==null){g.lbAt=g.t;note(g,a.role+' 坦克 LB3')}}
+function facing(a,p){const v=unit(a.p,p);return Math.cos(a.face)*v[0]+Math.sin(a.face)*v[1]>Math.cos(Math.PI/3)}
+function knock(g,a,from){if(a.armUntil>=g.total||facing(a,from))return;const v=unit(from,a.p);a.kb={v,left:16};fail(g,'未防擊退且未面向飛機，遭飛機擊退',a)}
+const LC_CUTS=[13.2,14.7,17.5,19,21.8,23.1,25.9,27.4].map(t=>t+8.4);
+export function lcFacing(g,a){if(g.current!=='wormhole'||!a.num)return null;const t=LC_CUTS[a.num-1];if(g.t<t-1.1||g.t>=t)return null;if(a.num%2)return Math.atan2(a.p[1]-50,a.p[0]-50);if(g.lcOrigin){return Math.atan2(g.lcOrigin[1]-a.p[1],g.lcOrigin[0]-a.p[0])}return null}
 function autoArm(a,t){a.armAt=t}
 function autoSprint(a,t){a.sprintAt=t}
 function setup(g){
-  g.current=phases[g.phaseIndex];g.t=0;g.events=[];g.hazards=[];g.bosses=[];g.orbs=[];g.crystals=[];g.heartObj=null;g.locked=false;g.special=null;g.ray=null;g.links=[];g.lbAt=null;g.padTurn=3;g.stackMark=null;g.raidwide=null;
-  for(const a of g.actors){a.route=[];a.cmd=-1;a.wp=0;a.armAt=null;a.sprintAt=null;a.kb=null;a.status='';a.num=0;a.dot=null;a.sawHit=false}
+  g.current=phases[g.phaseIndex];g.t=0;g.events=[];g.hazards=[];g.bosses=[];g.orbs=[];g.crystals=[];g.heartObj=null;g.locked=false;g.special=null;g.ray=null;g.links=[];g.lbAt=null;g.padTurn=3;g.stackMark=null;g.raidwide=null;g.lcOrigin=null;
+  for(const a of g.actors){a.route=[];a.cmd=-1;a.wp=0;a.armAt=null;a.sprintAt=null;a.kb=null;a.status='';a.num=0;a.dot=null;a.sawHit=false;a.lcVulnUntil=-1}
   if(g.current==='stasis')stasis(g);else if(g.current==='inception')inception(g);else if(g.current==='wormhole')wormhole(g);else finish(g);
   for(const a of g.actors)a.route.sort((x,y)=>x.t-y.t);g.events.sort((a,b)=>a.t-b.t);
   note(g,labels[g.current]);
@@ -108,7 +111,7 @@ function wormhole(g){
     const a=A(n);waypoint(a,0,add(C,[Math.cos(n*Math.PI/4),Math.sin(n*Math.PI/4)],1));
     waypoint(a,7.7,n<=2?p(n,25,22):n<=4?p(n,31,65):p(n,17,n<=6?36:39));
     if(n<=2){
-      autoArm(a,11.8);waypoint(a,14.75,p(n,34,11));autoSprint(a,15.4);waypoint(a,15.42,p(n,14,29));waypoint(a,18.8,p(n,14,29));waypoint(a,23.3,pad(n,3));waypoint(a,26.5,p(n,22,40),C);
+      autoArm(a,11.8);waypoint(a,13.25,p(n,30,14));autoSprint(a,14.3);waypoint(a,n===1?14.55:14.5,p(n,14,29));waypoint(a,18.8,p(n,14,29));waypoint(a,23.3,pad(n,3));waypoint(a,26.5,p(n,22,40),C);
     } else if(n<=4){
       waypoint(a,11.9,dot(n));autoArm(a,13.5);autoSprint(a,16);waypoint(a,13.4,p(n,20,76));waypoint(a,n===3?17.65:19.15,p(n,14,73),p(n,12,58),p(n,20,54));waypoint(a,26.6,C);
     } else if(n<=6){
@@ -125,17 +128,19 @@ function wormhole(g){
   event(g,11.8,'飛輪通過',()=>{g.special=null});
   let jumpPos=null,rayEnd=null;
   event(g,13.2,'正義號超級跳',()=>{const a=rank(g,bj,true)[0];if(a!==A(left?4:3))fail(g,'超級跳引導錯誤',a);jumpPos=[...a.p];aoe(g,circle(jumpPos,9),'超跳誤掃',[a]);g.bosses[0].p=jumpPos});
-  let origin=null;
-  const cuts=[13.2,14.7,17.5,19,21.8,23.1,25.9,27.4];
+  function resolveLC(shape,from,intended,n){hazard(g,shape);for(const a of g.actors){if(a!==intended&&!hit(shape,a.p))continue;if(a.lcVulnUntil>g.t)fail(g,'飛機易傷尚未解除，再次中招',a);if(a!==intended)fail(g,'被 '+n+' 號飛機攻擊誤掃',a);a.lcVulnUntil=g.t+12;knock(g,a,from)}}
+  const cuts=LC_CUTS.map(t=>t-8.4);
   for(let i=0;i<8;i++){const n=i+1;event(g,cuts[i],n+' 號 '+(n%2?'扇形':'衝鋒'),()=>{
     const a=A(n),odd=n%2===1;
-    if(odd){const dir=unit(C,a.p);origin=add(a.p,dir,-5);aoe(g,cone(origin,a.p,40,31),'被 '+n+' 號扇形誤掃',[a]);knock(g,a,origin)}
-    else{const from=origin??cc;aoe(g,line(from,a.p,3.3),'被 '+n+' 號衝鋒誤掃',[a]);knock(g,a,from)}
+    if(odd){const dir=[Math.cos(a.face),Math.sin(a.face)],out=unit(C,a.p);if(dir[0]*out[0]+dir[1]*out[1]<Math.cos(Math.PI/3))fail(g,'奇數號須面向場外引導扇形',a);g.lcOrigin=add(a.p,dir,-5);resolveLC(cone(g.lcOrigin,a.p,40,31),g.lcOrigin,a,n);g.bosses[1].p=g.lcOrigin}
+    else{const from=g.lcOrigin??cc;resolveLC(line(from,a.p,3.3),from,a,n);g.bosses[1].p=[...a.p]}
     // Training constraint: bait still belongs to the declared fixed quadrant.
     if(n<=6&&dist(a.p,dot(n))>13||n>=7&&dist(a.p,p(n,20,76))>11)fail(g,'飛機誘導偏離固定位置',a);
   })}
-  event(g,15.4,'末世宣言廣扇鎖定',()=>{const a=rank(g,jumpPos,true)[0];if(a!==A(left?1:2))fail(g,'末世宣言引導錯誤',a);rayEnd=[...a.p];g.ray={shape:cone(jumpPos,rayEnd,14),end:29,allowed:a};hazard(g,g.ray.shape,.2)});
-  [16.6,17.6,18.6,19.6].forEach(t=>event(g,t,'末世宣言連續判定',()=>aoe(g,cone(jumpPos,rayEnd,14),'末世宣言廣扇')));
+  // Approximate pre-hit lock; combat log anchors the five damage snapshots, not targeting frame.
+  event(g,14.5,'末世宣言廣扇鎖定',()=>{const a=rank(g,jumpPos,true)[0];if(a!==A(left?1:2))fail(g,'末世宣言引導錯誤',a);rayEnd=[...a.p];g.ray={shape:cone(jumpPos,rayEnd,14),end:29,allowed:a};hazard(g,g.ray.shape,.2)});
+  // First log hit 653.3−629.3 = 24.0s; intervening five-hit cadence approximated.
+  [15.6,16.6,17.6,18.6,19.6].forEach(t=>event(g,t,'末世宣言連續判定',()=>aoe(g,cone(jumpPos,rayEnd,14),'末世宣言廣扇')));
   [17.9,22,26.3].forEach((t,i)=>event(g,t,'懺悔第 '+(i+1)+' 踩',()=>{const r=[7,5.5,4][i];for(let j=0;j<2;j++)stack(g,pads[j],1,r,'懺悔第 '+(i+1)+' 踩',[A([5,7,1][i]+j)]);g.padTurn=i+1}));
   event(g,20.2,'十字聖禮',()=>{aoe(g,line([50,6],[50,94],8),'十字直線命中');aoe(g,line([6,75],[94,75],6),'十字橫線命中')});
   event(g,28.7,'Missile Command：兩名 DPS 人數圈點名',()=>{g.enumMarks=pairs[g.seed%6].map(i=>g.actors[4+i]);});
@@ -178,6 +183,7 @@ export function tick(g,dt,input={}){
     if(auto){if(moveTo(a,target(a),dt,sp)&&a.wp<(a.route[a.cmd]?.ps.length??1)-1)a.wp++;}
     else if(input.vector&&Math.hypot(...input.vector)>.01){const u=unit([0,0],input.vector);moveTo(a,add(a.p,u,100),dt,sp)}
     else if(input.point)moveTo(a,input.point,dt,sp);
+    if(auto){const f=lcFacing(g,a);if(f!==null)a.face=f;}else if(Number.isFinite(input.face)){a.face=input.face;}else if(input.turn){a.face+=input.turn*dt*3;}
     if(!auto&&dist(a.p,target(a))<.7&&a.wp<(a.route[a.cmd]?.ps.length??1)-1)a.wp++;
     if(dist(a.p,C)>RAD+.1){fail(g,'越出白線',a);a.p=clamp(a.p)}
   }

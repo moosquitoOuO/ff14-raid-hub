@@ -14,7 +14,7 @@
     "check:uwu": "node --test scripts/uwu/*.test.mjs",
     "check:m5s": "node --test scripts/m5s/*.test.mjs",
     "check:m678s": "node --test scripts/m6s/*.test.mjs scripts/m7s/*.test.mjs scripts/m8s/*.test.mjs",
-    "check:tea": "node --test scripts/check-tea-p1-engine.test.mjs scripts/check-tea-p3-engine.test.mjs",
+    "check:tea": "node --test scripts/check-tea-p1-engine.test.mjs scripts/check-tea-p3-engine.test.mjs scripts/check-tea-p4-beta-stack.test.mjs",
     "tea:refresh-shell": "node scripts/tea-refresh-shell.mjs",
     "check:tea-style": "node scripts/tea-refresh-shell.mjs --check && node --test scripts/check-tea-shared-shell.test.mjs",
     "check:tea-style:browser": "node scripts/check-tea-style-browser.mjs",
