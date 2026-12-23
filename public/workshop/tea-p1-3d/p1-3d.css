@@ -1,3 +1,4 @@
+@import url("../shared/teaching-overlay.css");
 /* Preserve the existing warm/dark TEA shell. This layer only changes presentation. */
 body[data-tea-shell=p1] .arena-box.p1-webgl{width:100%!important;max-width:640px!important;aspect-ratio:4/3!important;background:#141a23;overflow:hidden}
 body[data-tea-shell=p1] .arena-box.p1-webgl #arena{position:absolute!important;inset:0;opacity:0!important;pointer-events:none!important}

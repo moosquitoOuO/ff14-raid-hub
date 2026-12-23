@@ -1,0 +1,112 @@
+/* Unified paused-lesson presentation. The overlay is bounded by the actual
+ * arena, not the page/viewport, so normal layout and the simulation clock are
+ * unaffected. Keep both themes dark behind high-contrast text. */
+.arena-box :is(#p1-tutorial,#p2-tutorial-card,#coach,#lessonCard),
+.p4-coach .p4-coach-card {
+  position:absolute!important; inset:0!important;
+  width:100%!important; height:100%!important; max-width:none!important; max-height:none!important;
+  box-sizing:border-box; container-type:inline-size;
+  border:0!important; border-radius:0!important; box-shadow:none!important;
+  background:rgba(0,0,0,.74)!important; backdrop-filter:none!important;
+  color:#fff7e8!important; color-scheme:dark;
+  display:flex; flex-direction:column; align-items:center; justify-content:safe center;
+  text-align:center; font-size:16px!important; line-height:1.32;
+  padding:clamp(.5rem,2vw,1.5rem)!important; gap:clamp(.25rem, .8vw,.55rem)!important;
+  min-height:0; overflow:auto!important; overscroll-behavior:contain;
+  pointer-events:none;
+  text-shadow:0 1px 3px #000;
+}
+.arena-box :is(#p1-tutorial,#p2-tutorial-card,#coach,#lessonCard)[hidden],
+.p4-coach .p4-coach-card[hidden]{display:none!important}
+
+/* Content remains horizontally centered; the existing bright cyan marker
+ * stays on the dimmed scene. No opaque miniature popup hides the whole field.
+ * The long-copy region can scroll internally only if the arena is unusually small. */
+.arena-box :is(#p1-tutorial,#p2-tutorial-card,#coach,#lessonCard) > :not(button),
+.p4-coach .p4-coach-card > :not(button) {
+  max-width:min(100%,42rem); width:100%; min-width:0;
+}
+.arena-box :is(#p1-tutorial,#p2-tutorial-card) > :is(strong,.p2-tutorial-badge),
+.p4-coach .p4-coach-card > .p4-coach-eyebrow,
+.arena-box #lessonCard > #lessonMarkerNote {
+  font-size:clamp(14px,2.8cqw,19px)!important; font-weight:750;
+  color:#ffe0a5!important; flex:none; line-height:1.25; margin:0!important;
+}
+.arena-box :is(#p1-tutorial,#p2-tutorial-card) > h2,
+.arena-box :is(#coach,#lessonCard) > strong,
+.p4-coach .p4-coach-card > strong {
+  font-size:clamp(19px,4.3cqw,32px)!important; line-height:1.2;
+  color:#ffe0a5!important; font-weight:800; margin:0!important;
+  flex:none; overflow-wrap:anywhere;
+}
+.arena-box :is(#p1-tutorial,#p2-tutorial-card) p,
+.arena-box :is(#coach,#lessonCard) > #coachText,
+.p4-coach .p4-coach-card > p {
+  font-size:clamp(16px,3.4cqw,24px)!important; line-height:1.35!important;
+  color:#fff7e8!important; margin:.15em 0!important; overflow-wrap:anywhere;
+}
+.arena-box :is(#p1-tutorial,#p2-tutorial-card) :is(.p1-coach-copy,.p2-tutorial-copy),
+.arena-box :is(#coach,#lessonCard) > #coachText,
+.p4-coach .p4-coach-card > p {
+  min-height:0; flex:0 1 auto; overflow:auto; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:#d6b47888 transparent;
+  pointer-events:auto; touch-action:pan-y;
+}
+.arena-box #p2-tutorial-card #p2-tutorial-status{
+  font-size:clamp(14px,2.8cqw,19px)!important; line-height:1.25!important;
+  color:#dceff2!important; margin:0!important;
+}
+.arena-box #lessonCard > #lessonMarkerNote {color:#abf6ff!important;}
+.arena-box :is(#p1-tutorial,#p2-tutorial-card,#coach,#lessonCard) button,
+.p4-coach .p4-coach-card button{
+  pointer-events:auto; flex:none; align-self:center; box-sizing:border-box;
+  min-height:44px!important; max-width:100%; padding:.45rem .85rem!important;
+  background:#e3ba77!important; color:#20170d!important;
+  font-size:clamp(15px,3cqw,21px)!important; font-weight:800;
+  border:1px solid #e3ba77!important; border-radius:.6rem;
+  text-shadow:none; margin:0!important; cursor:pointer;
+}
+.arena-box #p2-tutorial-card .p2-tutorial-controls{
+  justify-content:center; align-items:center; gap:.35rem; flex-wrap:wrap;
+  flex:none; margin:0!important;
+}
+.arena-box #p2-tutorial-card .p2-tutorial-scroll[hidden]{display:none!important}
+.arena-box #p2-tutorial-card .p2-tutorial-scroll{margin:0!important}
+.arena-box #p2-tutorial-card :is(#p2-tutorial-exit,.p2-tutorial-scroll button){
+  background:#201b17!important; color:#ffe0a5!important;
+}
+.arena-box :is(#p1-tutorial,#p2-tutorial-card,#coach,#lessonCard) :focus-visible,
+.p4-coach .p4-coach-card :focus-visible{
+  outline:2px solid #ffe0a5!important; outline-offset:-3px!important;
+}
+.arena-box :is(#p1-tutorial,#p2-tutorial-card,#coach,#lessonCard) button:is(:disabled,[aria-disabled=true]){opacity:.45}
+.p4-coach:has(.p4-coach-card:not([hidden])){background:rgba(0,0,0,.74)}
+.p4-coach .p4-coach-card{background:transparent!important;z-index:4}
+.p4-coach .p4-coach-pin{z-index:3;}
+/* With no overflow the P2 copy is still camera-click-through, as before. */
+.arena-box #p2-tutorial-card:has(.p2-tutorial-scroll[hidden]) .p2-tutorial-copy{pointer-events:none}
+/* Keep the complete instruction and both actions within compact touch arenas.
+ * Native touch/keyboard scrolling remains available for genuinely longer copy;
+ * a second row of scroll buttons would itself create avoidable overflow. */
+@container (max-width:420px){
+  .arena-box :is(#p1-tutorial,#p2-tutorial-card) p,
+  .arena-box :is(#coach,#lessonCard) > #coachText,
+  .p4-coach .p4-coach-card > p{line-height:1.25!important;margin:.1em 0!important}
+  .arena-box #p2-tutorial-card .p2-tutorial-scroll{display:none!important}
+  .arena-box #p2-tutorial-card button{padding:.32rem .65rem!important}
+}
+/* At phone widths the portal's iframe adds its own gutters. Give copy those
+ * pixels back rather than making players scroll a large first lesson. */
+@media(max-width:420px){
+  .arena-box #p2-tutorial-card{padding:4px!important;gap:2px!important}
+  .arena-box #p2-tutorial-card p{line-height:1.17!important;margin:0!important}
+  .arena-box #p2-tutorial-card > h2{font-size:18px!important;line-height:1.14!important}
+}
+
+/* The narrowest TEA P4 arena can fit one extra wrapped line without
+ * shrinking the 16px body or 44px action target. */
+@media(max-width:360px){
+  .p4-coach .p4-coach-card{padding:4px!important;gap:2px!important}
+  .p4-coach .p4-coach-card > strong{font-size:18px!important;line-height:1.14!important}
+  .p4-coach .p4-coach-card > p{line-height:1.17!important;margin:0!important}
+}

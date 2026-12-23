@@ -73,6 +73,61 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
     return () => document.removeEventListener("fullscreenchange", sync);
   }, []);
 
+  useLayoutEffect(() => {
+    // All workshop trainers are trusted same-origin static documents. Observe
+    // the existing lesson visibility only, not the simulation or its inputs.
+    // One nearest scroll on lesson-open keeps the whole arena readable through
+    // both scroll surfaces; never move an already-visible arena or steal focus.
+    if (!responsiveFullscreen) return;
+    const frame = frameRef.current;
+    if (!frame) return;
+    let observer: MutationObserver | undefined;
+    let revealFrame = 0;
+    const connect = () => {
+      observer?.disconnect();
+      cancelAnimationFrame(revealFrame);
+      const child = frame.contentWindow;
+      const card = frame.contentDocument?.querySelector<HTMLElement>(
+        "#p1-tutorial,#p2-tutorial-card,#coach,.p4-coach-card,#lessonCard"
+      );
+      if (!child || !card) return;
+      let wasVisible = false;
+      const reveal = () => {
+        if (card.hidden || !card.isConnected) return;
+        const delta = (top: number, bottom: number, low: number, high: number) =>
+          top < low ? top - low : bottom > high ? bottom - high : 0;
+        let rect = card.getBoundingClientRect();
+        const innerMove = delta(rect.top, rect.bottom, 0, child.innerHeight);
+        if (Math.abs(innerMove) > 1) child.scrollBy({ top: innerMove, behavior: "instant" });
+        rect = card.getBoundingClientRect();
+        const fr = frame.getBoundingClientRect();
+        const header = document.querySelector<HTMLElement>(".site-header");
+        const headerBottom = document.fullscreenElement || !header ? 0 :
+          Math.max(0, header.getBoundingClientRect().bottom);
+        const outerMove = delta(fr.top + rect.top, fr.top + rect.bottom,
+          headerBottom + 4, window.innerHeight - 4);
+        if (!document.fullscreenElement && Math.abs(outerMove) > 1) {
+          window.scrollBy({ top: outerMove, behavior: "instant" });
+        }
+      };
+      const check = () => {
+        const visible = !card.hidden;
+        if (visible && !wasVisible) revealFrame = requestAnimationFrame(reveal);
+        wasVisible = visible;
+      };
+      observer = new MutationObserver(check);
+      observer.observe(card, { attributes: true, attributeFilter: ["hidden"] });
+      check();
+    };
+    frame.addEventListener("load", connect);
+    connect();
+    return () => {
+      frame.removeEventListener("load", connect);
+      observer?.disconnect();
+      cancelAnimationFrame(revealFrame);
+    };
+  }, [responsiveFullscreen]);
+
   const fullscreen = async () => {
     setFullscreenNote("");
     try {

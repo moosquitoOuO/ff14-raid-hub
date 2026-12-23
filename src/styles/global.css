@@ -2173,3 +2173,7 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
  .workshop-card-copy { padding:12px; }
 }
 @media (prefers-reduced-motion:reduce) { .workshop-card-action > span { transition:none; } }
+
+/* Native iframe focus should leave room for the sticky portal navigation.
+   The trainer additionally reveals a newly paused arena only if clipped. */
+html:has(.workshop-game-shell) { scroll-padding-top: 80px; }

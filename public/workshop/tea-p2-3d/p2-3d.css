@@ -1,3 +1,4 @@
+@import url("../shared/teaching-overlay.css");
 /* 3D layer is independent of original P2 controls and exact SVG cues. */
 body[data-tea-shell=p2] .arena-box.p2-webgl {width:100%!important;max-width:640px!important;aspect-ratio:4/3!important;overflow:hidden;border:1px solid var(--tea-border);border-radius:1rem;background:#1b202a;}
 body[data-tea-shell=p2] .arena-box.p2-webgl #arenaSvg{position:absolute!important;inset:0!important;opacity:0!important;pointer-events:none!important;}
@@ -64,4 +65,17 @@ html[data-p2-fullscreen=true] body[data-tea-shell=p2] .tea-shell-heading h1{font
   html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .sim-main{grid-template-columns:minmax(0,1fr)!important;gap:.7rem!important;}
   html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .arena-box{width:min(100%,100dvh)!important;max-width:none!important;aspect-ratio:1/1!important;height:auto!important;}
   html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .side-dock.left-panel{grid-column:1!important;grid-row:2!important;overflow:visible!important;max-height:none!important;}
+}
+
+/* Very narrow phones need portrait real WebGL dimensions to fit a complete
+ * lesson at readable type sizes; keep that shape in every run mode so a lesson
+ * opening or closing never changes the board layout. The camera and raycast
+ * already adapt to the actual canvas dimensions through ResizeObserver. */
+@media(max-width:360px){
+  body[data-tea-shell=p2][data-tea-native=ready] .arena-box.p2-webgl,
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .arena-box.p2-webgl {
+    aspect-ratio:2/3!important;
+  }
+  .arena-box #p2-tutorial-card .p2-tutorial-controls{flex-wrap:nowrap;gap:3px}
+  .arena-box #p2-tutorial-card .p2-tutorial-controls button{padding:.3rem .35rem!important}
 }
