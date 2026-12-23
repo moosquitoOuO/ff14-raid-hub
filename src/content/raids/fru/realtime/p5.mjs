@@ -42,11 +42,28 @@ export function exaHazards(pat,i){
    return [beam(p,heading,5,{message:'光塵之劍・波動命中',origin:n===0,element,pair,axis})];
  });
 }
-function exaProps(pat,i,t=0){
- return pat.pairs.flatMap((lines,j)=>lines.map(({p,a})=>{
-  const glow=i>=0&&i<=2*j&&i>=2*j-2&&(i!==2*j-2||t>=(i===0?6.9:1.9));
+// First origin casts start 4s apart and last 7s. An origin's line
+// therefore starts glowing well BEFORE the previous bundle's next pulse(s).
+// i=0 is the 7s first cast; later steps are 2s between damage snapshots.
+export function exaProps(pat,i,t=0){
+ const castTime=i<0?-1:i===0?t:7+(i-1)*2+t;
+ const lines=pat.pairs.flatMap((lines,j)=>lines.map(({p,a})=>{
+  const glow=castTime>=4*j&&castTime<4*j+7;
   return {...beam(p,a,glow?.5:.12),color:glow?'#ffd477a0':'#dad8e865'};
  }));
+ // Actual ground arrows in each pair's origin cast indicate the two
+ // opposing directions, not safe-zone hints. Show only during its last
+ // ~2s; continuing waves do not receive new origin telegraphs. Neutral
+ // gold avoids asserting unverified light/dark orientation on each axis.
+ const arrows=pat.emissions.flatMap(({pair,axis,origin,heading})=>{
+  const impact=4*pair+7;
+  if(castTime<impact-2||castTime>=impact)return [];
+  return [-10,0,10].flatMap(offset=>{
+   const p=add(add(origin,mul(unit(heading),2.5)),mul(unit(heading+Math.PI/2),offset));
+   return norm(p)<18.7?[{kind:'directionArrow',x:p[0],y:p[1],a:heading,color:'#ffd477d0',directionCue:true,pair,axis,heading}]:[];
+  });
+ });
+ return [...lines,...arrows];
 }
 const PGRID=grid(C,19,.5);
 // Choose waypoints inside genuine safe geometry. No waypoint is a success
@@ -103,20 +120,20 @@ export function safePath(pat){
 function exa(r,n){
  const anchor=mul(unit(randomPick(r,[0,Math.PI/2,Math.PI,-Math.PI/2])),7);
  const pat=exaPattern(anchor,randomPick(r,[0,1,2,3]),randomPick(r,[-1,1]));
- const {path,heading,centers}=safePath(pat), slots=all(path[0]);
+ const {path,heading,centers}=safePath(pat);
  const prefix='光塵之劍 '+n, lockKey='p5ExaHeading'+n;
  const lock=(pos,mem)=>{if(!Number.isFinite(mem[lockKey]))mem[lockKey]=angle(pos.MT);};
  const getHeading=(pos,mem)=>mem[lockKey]??angle(pos.MT);
  const statuses=Object.fromEntries(roles.map(k=>[k,k==='MT'?'地火內角，死亡輪迴讀條鎖王頭':k==='ST'?'維持二仇':'光／暗波動均不可吃']));
  const priorities=groups.map(()=>roles.map(k=>({k,v:r()})).sort((a,b)=>a.v-b.v).map(x=>x.k));
  const steps=[step(prefix+'・全體傷害',6,all([0,4]),{initial:all([0,4]),cue:'物理全體傷害，準備辨識六條地火（減傷與血量不在此模擬）'})];
- steps.push(step(prefix+'・六線現形',4.1,all(path[0]),{props:exaProps(pat,-1),cue:'先辨識三個相交形狀；尚未亮的線不可預判方向。'}));
+ steps.push(step(prefix+'・六線現形',4.1,all(pat.anchor),{props:exaProps(pat,-1),cue:'先辨識三個相交形狀，在皇冠側集合；等第一對線亮起再依方向預備。'}));
  for(let i=0;i<7;i++){
   const sec=i===0?7:2,hs=exaHazards(pat,i);
   steps.push(step(prefix+'・波動 '+(i+1),sec,all(path[i]),{
    propsAt:(_mem,_s,t)=>exaProps(pat,i,t),status:statuses,headingAt:(pos,mem)=>getHeading(pos,mem),
    cue:i===0?'六線先定位；先亮外側的一對決定輪流發動方向':i===4?'死亡輪迴開始詠唱，王頭鎖定；仍有地火':i===6?'等此波通過後，依王面向分成左右 44':'地火每一色沿自身方向推進，踩回已炸過的區域',
-   hazardsAt:(_pos,_mem,_s,t)=>hs.map(h=>({...h,show:h.origin&&t>=sec-.6})),
+   hazardsAt:(_pos,_mem,_s,t)=>hs.map(h=>({...h,show:h.origin&&t>=sec-1})),
    ...(i===4?{tickCheck:(pos,mem,t)=>{if(t>=1.8)lock(pos,mem);return[];},effects:lock}:{}),
   }));
  }

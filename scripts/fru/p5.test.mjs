@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import p5,{exaPattern,exaHazards,safePath} from '../../src/content/raids/fru/realtime/p5.mjs';
+import p5,{exaPattern,exaHazards,exaProps,safePath} from '../../src/content/raids/fru/realtime/p5.mjs';
 import {roles,rng,resolve,hit,dist,angle} from '../../src/content/raids/fru/realtime/rules.mjs';
 import {groups} from '../../src/content/raids/fru/realtime/helpers.mjs';
 const clone=x=>structuredClone(x);
@@ -284,4 +284,66 @@ test('Polarizing randomly aims at actual side player independent of closest in r
  assert.ok(err.some(e=>e.msg.includes('實際直線需四人')||e.msg.includes('沒有進入直線分攤')));
  const again=fresh();resolve(selected,slight,again);
  assert.deepEqual(again.p5Strikes1,result);
+});
+
+// First-origin casts start at 0, 4, 8s and damage at 7, 11, 15s.
+// The glow is a cast cue, not a new premature damage snapshot.
+test('P5 exaline glow starts independently before previous pair resolves',()=>{
+ const pat=exaPattern([-7,0],0,1);
+ const glowing=(i,t)=>exaProps(pat,i,t).map((p,j)=>p.w===.5?Math.floor(j/2):null).filter(v=>v!==null);
+ assert.deepEqual(glowing(-1,3),[]);
+ assert.deepEqual(glowing(0,0),[0,0]);
+ assert.deepEqual(glowing(0,3.99),[0,0]);
+ assert.deepEqual(glowing(0,4),[0,0,1,1]);
+ assert.deepEqual(glowing(1,0),[1,1]);
+ assert.deepEqual(glowing(1,.99),[1,1]);
+ assert.deepEqual(glowing(1,1),[1,1,2,2]);
+ assert.deepEqual(glowing(2,1.99),[1,1,2,2]);
+ assert.deepEqual(glowing(3,0),[2,2]);
+ assert.deepEqual(glowing(5,0),[]);
+ assert.deepEqual(exaHazards(pat,2).filter(h=>h.origin).map(h=>h.pair),[1,1,1,1]);
+ assert.ok(exaHazards(pat,3).every(h=>!h.origin));
+});
+
+test('All 32 modeled variants: NPCs preposition without seeing firing order and run continuous snapshot-safe paths',()=>{
+ for(let a=0;a<4;a++)for(let r=0;r<4;r++){
+  let bases=[];
+  for(let f=0;f<2;f++){
+   const sequence=[(a+.5)/4,(r+.5)/4,(f+.5)/2],fallback=rng('exa-'+a+r+f);
+   const [, ...steps]=p5(()=>sequence.length?sequence.shift():fallback())[0].sections[0];
+   const raidwide=steps[0],base=steps[1],mem=fresh();bases.push(base.targets);
+   let positions=clone(raidwide.initial);
+   for(const s of steps){
+    for(let t=0;t<s.sec-1e-8;){
+     const dt=Math.min(1/120,s.sec-t);t+=dt;
+     for(const k of roles){
+      const dst=s.targetAt?.(k,t,positions,mem)||s.targets[k];
+      const delta=dst.map((v,i)=>v-positions[k][i]),len=Math.hypot(...delta);
+      if(len>1e-8)positions[k]=positions[k].map((v,i)=>v+delta[i]*Math.min(1,6.4*dt/len));
+     }
+     s.tickCheck?.(positions,mem,t,s);
+    }
+    assert.deepEqual(resolve(s,positions,mem),[],[a,r,f,s.name].join('/'));
+    s.effects?.(positions,mem,s);
+   }
+  }
+  assert.deepEqual(bases[0],bases[1],'no foreknowledge of first firing side');
+ }
+});
+
+test('Observed directional arrows appear ~2s before only each new pair first hit, not each propagation',()=>{
+ const pat=exaPattern([-7,0],0,1);
+ const arrows=(i,t)=>exaProps(pat,i,t).filter(p=>p.directionCue);
+ assert.deepEqual(arrows(0,4.99),[]);
+ for(const [i,t,pair] of [[0,5,0],[0,6.99,0],[2,0,1],[2,1.99,1],[4,0,2],[4,1.99,2]]){
+  const cue=arrows(i,t);assert.ok(cue.length>=4);
+  assert.ok(cue.every(p=>p.pair===pair));
+  for(const p of cue){
+   const e=pat.emissions.find(h=>h.pair===pair&&h.axis===p.axis&&h.heading===p.heading);
+   assert.ok(e);
+   const along=(p.x-e.origin[0])*Math.cos(p.heading)+(p.y-e.origin[1])*Math.sin(p.heading);
+   assert.ok(Math.abs(along-2.5)<1e-8,'arrow aligns with first danger band');
+  }
+ }
+ for(const i of [1,3,5,6,7,8])assert.deepEqual(arrows(i,0),[]);
 });
