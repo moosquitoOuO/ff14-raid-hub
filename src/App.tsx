@@ -15,7 +15,7 @@ export function App() {
   const simMode = /\/sim\/?$/.test(location.pathname);
 
   return (
-    <div className={`app-shell${simMode ? " sim-mode" : ""}`}>
+    <div className={`app-shell${simMode ? " sim-mode" : location.pathname === "/" ? " cinematic-shell" : ""}`}>
       <Header theme={theme} onToggleTheme={toggleTheme} />
       <Routes>
         <Route path="/" element={<HomePage />} />

@@ -62,32 +62,50 @@ try {
   if (process.env.GALLERY_SCREENSHOT_DIR) await page.screenshot({ path: process.env.GALLERY_SCREENSHOT_DIR + "/home-warm.png" });
   assert.equal(await page.$$eval(".party-slide img", els => els.length), 2);
   assert.equal(new Set(requests).size, 3, "next photo preload on advancing");
+  assert.equal(await page.$$eval(".party-hero button", buttons => buttons.length), 0, "no manual carousel controls");
+  assert.equal(await page.$$eval(".party-hero a", links => links.length), 1, "one album link covers the banner");
+  assert.ok(await page.$eval(".party-hero", hero => {
+    const h = hero.getBoundingClientRect(), link = hero.querySelector(".party-album-link").getBoundingClientRect();
+    return Math.abs(h.left - link.left) <= 1 && Math.abs(h.right - link.right) <= 1
+      && Math.abs(h.top - link.top) <= 1 && Math.abs(h.bottom - link.bottom) <= 1;
+  }), "album link covers entire banner");
   await page.hover(".party-album-link");
-  assert.equal(await page.$eval(".party-carousel", el => el.dataset.paused), "true");
+  await page.waitForSelector('.party-carousel[data-paused="true"]');
   await delay(5000);
-  assert.equal(await page.$eval(".party-carousel", el => el.dataset.current), photos[1].id);
-  await page.click(".party-toggle");
-  assert.equal(await page.$eval(".party-toggle", el => el.getAttribute("aria-label")), "播放照片輪播");
+  assert.equal(await page.$eval(".party-carousel", el => el.dataset.current), photos[1].id, "hover holds photo");
   await page.mouse.move(0, 0);
-  await page.$eval(".party-toggle", el => el.blur());
-  assert.equal(await page.$eval(".party-carousel", el => el.dataset.paused), "true");
-  await delay(5000);
-  assert.equal(await page.$eval(".party-carousel", el => el.dataset.current), photos[1].id);
-  await page.click(".party-toggle");
-  await page.waitForFunction(() => document.querySelector(".party-toggle")?.getAttribute("aria-label") === "暫停照片輪播");
-  await page.mouse.move(0,0);
-  await page.$eval(".party-toggle", el => el.blur());
-  await page.waitForSelector('.party-carousel[data-paused="false"]', { timeout: 10000 });
-  await page.waitForSelector(`.party-carousel[data-current="${photos[2].id}"]`, { timeout: 15000 });
-  console.log("PASS hero autoplay, hover/manual pause, resume");
+  await page.waitForSelector('.party-carousel[data-paused="false"]');
   await page.focus(".party-album-link");
-  assert.equal(await page.$eval(".party-carousel", el => el.dataset.paused), "true");
+  await page.waitForSelector('.party-carousel[data-paused="true"]');
+  await delay(5000);
+  assert.equal(await page.$eval(".party-carousel", el => el.dataset.current), photos[1].id, "keyboard focus holds photo");
+  await page.$eval(".party-album-link", el => el.blur());
+  await page.waitForSelector('.party-carousel[data-paused="false"]', { timeout: 10000 });
+  await page.waitForSelector(`.party-carousel[data-current="${photos[2].id}"][data-fading="false"]`, { timeout: 15000 });
+  console.log("PASS hero autoplay, hover/focus automatic pause, resume, no manual controls");
+  await page.focus(".party-album-link");
+  await page.waitForSelector('.party-carousel[data-paused="true"]');
   await page.keyboard.press("Enter");
   await page.waitForSelector(".gallery-grid");
   assert.match(page.url(), /#\/gallery$/);
   assert.equal(await page.$$eval(".gallery-item", els => els.length), photos.length);
   assert.equal(await page.$$eval(".gallery-item img", imgs => imgs.every(i => i.loading === "lazy" && i.src.includes("-thumb.webp"))), true);
   assert.equal(requests.some(url => url.endsWith("-full.webp")), false, "no full images until opening");
+  // Verify actual pointer navigation from representative areas of the banner,
+  // not merely the anchor's center (which could hide an obstructed text/caption).
+  for (const selector of [".party-copy h1", ".party-carousel", ".party-photo-caption"]) {
+    await page.click(".gallery-page .back-link");
+    await page.waitForSelector(".party-album-link");
+    const target = await page.$(selector);
+    const box = await target.boundingBox();
+    assert.ok(box && box.width > 0 && box.height > 0, selector + " has visible bounds");
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForSelector(".gallery-grid");
+    assert.match(page.url(), /#\/gallery$/);
+  }
+  assert.equal(requests.some(url => url.endsWith("-full.webp")), false, "banner navigation never requests full images");
+  console.log("PASS entire banner pointer navigation, including title/photo/caption");
+
   if (process.env.GALLERY_SCREENSHOT_DIR) await page.screenshot({ path: process.env.GALLERY_SCREENSHOT_DIR + "/album.png", fullPage: true });
   await page.click(".gallery-item");
   await page.waitForSelector(".gallery-dialog[open]");
@@ -130,13 +148,16 @@ try {
   await page.waitForSelector('.party-carousel[data-paused="true"]');
   await delay(5000);
   assert.equal(await page.$eval(".party-carousel", el => el.dataset.current), photos[0].id);
-  assert.equal(await page.$eval(".party-toggle", el => el.getAttribute("aria-label")), "播放照片輪播");
+  assert.equal(await page.$$eval(".party-hero button", buttons => buttons.length), 0, "reduced motion needs no manual control");
   for (const width of [320, 420, 720]) {
     await page.setViewport({ width, height: 860, isMobile: true, hasTouch: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `homepage horizontal overflow at ${width}`);
     const fits = await page.$eval(".party-hero", hero => {
       const h = hero.getBoundingClientRect(), photo = hero.querySelector(".party-carousel").getBoundingClientRect();
-      return photo.left >= h.left && photo.right <= h.right;
+      const link = hero.querySelector(".party-album-link").getBoundingClientRect();
+      return photo.left >= h.left - 1 && photo.right <= h.right + 1 && photo.top >= h.top - 1 && photo.bottom <= h.bottom + 1
+        && Math.abs(h.left - link.left) <= 1 && Math.abs(h.right - link.right) <= 1
+        && Math.abs(h.top - link.top) <= 1 && Math.abs(h.bottom - link.bottom) <= 1;
     });
     assert.ok(fits, `hero photo overflow at ${width}`);
   }
@@ -162,5 +183,5 @@ try {
   await page.setViewport({ width: 1440, height: 900, isMobile: false, hasTouch: false });
   if (process.env.GALLERY_SCREENSHOT_DIR) await page.screenshot({ path: process.env.GALLERY_SCREENSHOT_DIR + "/home-light-desktop.png" });
   assert.deepEqual(errors, [], "gallery browser errors");
-  console.log(JSON.stringify({ ok: true, photos: photos.length, autoplay: true, pause: true, reducedMotion: true, lazy: true, keyboard: true, mobile: true, isolated: true }));
+  console.log(JSON.stringify({ ok: true, photos: photos.length, autoplay: true, automaticPause: true, manualControls: false, fullBannerLink: true, reducedMotion: true, lazy: true, keyboard: true, mobile: true, isolated: true }));
 } finally { await browser.close(); }

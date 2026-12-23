@@ -11,6 +11,7 @@ type HeaderProps = {
 };
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
+  const isHome = useMatch("/");
   const match = useMatch("/raid/:raidId/*");
   const savageSeriesMatch = useMatch("/category/savage/:seriesId");
   const currentRaid = match?.params.raidId ? getRaid(match.params.raidId) : undefined;
@@ -25,10 +26,12 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       </Link>
       <div className="header-actions">
         <nav className="header-nav" aria-label="副本導覽">
+          {isHome && <NavLink className="nav-link" to="/" end>首頁</NavLink>}
           {raidCategories.map(({ id, name }) => (
             <NavLink key={id} className={`nav-link${(currentRaid?.category === id || (id === "savage" && savageSeriesMatch)) ? " nav-current-category" : ""}`}
               to={`/category/${id}`} end>{name}</NavLink>
           ))}
+          {isHome && <NavLink className="nav-link" to="/gallery">固團相簿</NavLink>}
           {currentRaid && (
             <NavLink className="nav-link raid-nav-current" to={`/raid/${currentRaid.id}`} end aria-label={currentRaid.name}>
               <span className="raid-nav-full">{currentRaid.name}</span>
@@ -36,6 +39,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             </NavLink>
           )}
         </nav>
+        {isHome && <Link className="home-feedback" to="/feedback">回報問題</Link>}
         <button type="button" className="theme-toggle" onClick={onToggleTheme}>
           {theme === "dark" ? "淺色主題" : "深色主題"}
         </button>
