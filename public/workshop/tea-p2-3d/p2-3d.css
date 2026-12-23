@@ -35,3 +35,33 @@ html[data-theme=light] .p2-tutorial{--coach-glass:rgba(249,239,219,.82);--coach-
 .p2-tutorial-scroll{display:flex;gap:.22rem;margin-left:auto;}.p2-tutorial-scroll button{padding:.2rem .5rem;}
 .arena-box:has(.p2-tutorial:not([hidden])[data-edge=top][data-side=right]) .p2-view-label{top:auto;bottom:.7rem;}
 @media(max-width:700px){.p2-tutorial{width:calc(100% - .8rem);left:.4rem;right:auto;top:.4rem;max-height:min(60%,var(--coach-cap,60%));padding:.38rem .46rem;gap:.1rem;}.p2-tutorial[data-side=right]{left:.4rem;right:auto;}.p2-tutorial[data-edge=bottom]{top:auto;bottom:.4rem;}.p2-tutorial h2{font-size:.88rem!important}.p2-tutorial p{font-size:.77rem!important;line-height:1.34}.p2-tutorial-controls{gap:.22rem}.p2-tutorial-controls button{padding:.25rem .43rem;min-height:40px}.p2-tutorial-scroll button{min-width:29px;padding:.2rem .4rem}.arena-box:has(.p2-tutorial:not([hidden])[data-edge=top]) .p2-view-label{top:auto;bottom:.4rem;}}
+
+/* Actual fullscreen play: only toggled for the P2 workshop's fullscreen shell.
+ * The existing ResizeObserver resizes WebGL and camera projection to the CSS board. */
+html[data-p2-fullscreen=true]:has(body[data-tea-shell=p2]){font-size:clamp(16px,min(1.15vw,2.2vh),24px)!important;overflow:auto!important;}
+html[data-p2-fullscreen=true] body[data-tea-shell=p2]{font-size:inherit!important;width:100%;max-width:none!important;min-height:100dvh!important;padding:clamp(.6rem,1vw,1rem);overflow:auto!important;}
+html[data-p2-fullscreen=true] body[data-tea-shell=p2] .tea-shell-heading p{display:none!important;}
+html[data-p2-fullscreen=true] body[data-tea-shell=p2] .tea-shell-heading h1{font-size:1.25rem;}
+@media(min-width:880px) and (min-height:520px){
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .sim-main{grid-template-columns:minmax(0,var(--p2-board-side,60vw)) minmax(0,var(--p2-sidebar-size,28vw))!important;justify-content:center!important;align-items:start!important;gap:1rem!important;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] :is(.tea-shell-heading,.tea-controls){width:min(100%,calc(var(--p2-board-side,60vw) + var(--p2-sidebar-size,28vw) + 1rem));margin-inline:auto!important;}
+  /* The parent toolbar names the game in fullscreen. A single compact controls row
+     leaves the largest possible arena without sacrificing selector legibility. */
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-shell-heading{display:none!important;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-controls{width:100%!important;max-width:none!important;justify-content:center;align-items:center!important;gap:.45rem .65rem!important;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-controls label:not([hidden]){display:flex!important;align-items:center;gap:.3rem;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-controls [hidden]{display:none!important;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-controls :is(#tea-mode,#tea-variant,#tea-checkpoint){max-width:100%!important;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-controls #tea-seed{width:13ch;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2] .p2-camera>span{display:none;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .arena-box{width:100%!important;max-width:none!important;aspect-ratio:1/1!important;height:auto!important;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .side-dock.left-panel{min-height:0!important;max-height:var(--p2-board-side,80dvh)!important;overflow:auto!important;overscroll-behavior:contain;align-self:start!important;scrollbar-width:thin;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2] .tea-touch{max-width:none!important;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2] .tea-readout #tea-time{font-size:1.05rem;font-weight:650;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2] .p2-camera{font-size:.82rem;}
+}
+@media(max-width:879px),(max-height:519px){
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .sim-main{grid-template-columns:minmax(0,1fr)!important;gap:.7rem!important;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .arena-box{width:min(100%,100dvh)!important;max-width:none!important;aspect-ratio:1/1!important;height:auto!important;}
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .side-dock.left-panel{grid-column:1!important;grid-row:2!important;overflow:visible!important;max-height:none!important;}
+}
