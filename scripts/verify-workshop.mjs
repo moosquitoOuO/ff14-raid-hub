@@ -8,6 +8,13 @@ const executablePath = process.env.CHROME_PATH ||
   ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
 if (!executablePath) throw new Error("Set CHROME_PATH to Chrome/Chromium.");
 const screenshotDir = process.env.WORKSHOP_SCREENSHOT_DIR;
+const tools = [
+  {id:"tea1211-3d", phase:"P1.5", guide:"#/raid/tea/p15/guide"},
+  {id:"tea-p2-3d", phase:"P2", guide:"#/raid/tea/p2/guide"},
+];
+const filteredTools = process.env.WORKSHOP_TOOL_FILTER ? tools.filter(tool => tool.id === process.env.WORKSHOP_TOOL_FILTER) : tools;
+assert(filteredTools.length > 0, "Unknown workshop test tool filter");
+const widths = process.env.WORKSHOP_WIDTHS ? process.env.WORKSHOP_WIDTHS.split(",").map(Number) : [1440, 760, 390, 320];
 if (screenshotDir) mkdirSync(screenshotDir, { recursive: true });
 
 const browser = await puppeteer.launch({
@@ -15,9 +22,12 @@ const browser = await puppeteer.launch({
   args: ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
 });
 try {
-  const page = await browser.newPage();
   const errors = [];
-  page.on("pageerror", error => errors.push(error.message));
+  let page;
+  const newPage = async () => {
+    page = await browser.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+  };
   const navigate = async path => {
     await page.goto(`${base}/#${path}`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".site-header");
@@ -31,6 +41,8 @@ try {
     }
   };
   const fits = async label => {
+    assert.equal(await page.$eval(".footer-credit-editors", el=>el.textContent),"早八健康步道 · 編輯：霜璃娜、愛莉",label+": editor credit");
+    assert.equal(await page.$eval(".footer-credit-reviewers", el=>el.textContent),"攻略校對與模擬實測：Jack傑哥",label+": reviewer credit");
     const result = await page.evaluate(() => {
       const bad = [...document.querySelectorAll(".site-header,.header-nav,.home-workshop-entry,.workshop-card,.workshop-game-shell,.workshop-game-frame,.workshop-instructions")]
         .filter(el => el.getBoundingClientRect().width > 0)
@@ -41,9 +53,10 @@ try {
     assert.deepEqual(result.bad, [], label + ": overflow nodes");
     assert(result.scroll <= result.width + 1, label + ": page overflow " + JSON.stringify(result));
   };
-  for (const width of [1440, 760, 390, 320]) {
-    await page.setViewport({ width, height: 900, isMobile: width < 600, hasTouch: width < 600 });
+  for (const width of widths) {
     for (const theme of ["dark", "light"]) {
+      await newPage();
+      await page.setViewport({ width, height: 900, isMobile: width < 600, hasTouch: width < 600 });
       const label = width + " " + theme;
       await navigate("/");
       await toggleTheme(theme);
@@ -59,31 +72,92 @@ try {
       assert.equal(await page.$eval(".workshop-page h1", el => el.textContent), "璃娜的工作坊");
       assert.equal(await page.$eval(".header-nav a[href='#/workshop']", el => el.getAttribute("aria-current")), "page");
       assert.equal(await page.$(".raid-category,.raid-card,.raid-carousel"), null);
+      assert.equal(await page.$eval('[data-workshop-section="tea"] h2', el => el.textContent), "絕亞歷山大");
+      assert.equal(await page.$$eval(".workshop-section", sections => sections.length), 1);
+      assert.deepEqual(await page.$$eval('[data-workshop-section="tea"] [data-workshop-tool]', cards => cards.map(card=>card.dataset.workshopTool)), tools.map(tool=>tool.id));
       await fits(label + " catalog");
       if (screenshotDir && [1440,390].includes(width)) await page.screenshot({ path: join(screenshotDir, `workshop-${width}-${theme}.png`), fullPage: true });
-      await page.click(".workshop-card");
-      await expectRoute("/workshop/tea1211-3d");
-      await page.waitForSelector(".workshop-game-frame", { visible: true });
-      const frameElement = await page.$(".workshop-game-frame");
-      const frame = await frameElement.contentFrame();
-      assert(frame, label + ": missing frame");
-      await frame.waitForSelector("canvas", { visible: true, timeout: 30000 });
-      const frameUrl = new URL(frame.url());
-      assert.equal(frameUrl.origin, new URL(base).origin);
-      assert(frameUrl.pathname.endsWith("/workshop/tea1211-3d/index.html"));
-      assert.equal(frameUrl.searchParams.get("theme"), theme);
-      assert.equal(await page.$eval(".header-nav a[href='#/workshop']", el => el.getAttribute("aria-current")), "page");
-      const embeddedSource = await frameElement.evaluate(el => el.getAttribute("src"));
-      await toggleTheme(theme === "dark" ? "light" : "dark");
-      assert.equal(await frameElement.evaluate(el => el.getAttribute("src")), embeddedSource, "theme changed iframe source/reset the session");
-      await toggleTheme(theme);
-      assert.equal(await page.$eval(".workshop-game-toolbar a", el => new URL(el.href).searchParams.get("theme")), theme);
-      assert.equal(await page.$eval(".workshop-game-toolbar a", el => el.getAttribute("target")), "_blank");
-      await fits(label + " trainer");
-      if (screenshotDir && [1440,390].includes(width)) await page.screenshot({ path: join(screenshotDir, `trainer-${width}-${theme}.png`), fullPage: true });
-      await page.click(".workshop-trainer .back-link");
-      await expectRoute("/workshop");
-      await page.waitForSelector(".workshop-page .back-link", { visible: true });
+      for (const tool of filteredTools) {
+        const card = `[data-workshop-tool="${tool.id}"]`;
+        assert.equal(await page.$eval(card, el => el.getAttribute("href")), `#/workshop/${tool.id}`);
+        assert.match(await page.$eval(`${card} .workshop-phase-badge`, el => el.textContent), new RegExp(`^${tool.phase.replace(".","\\.")}`));
+        await page.click(card);
+        await expectRoute(`/workshop/${tool.id}`);
+        await page.waitForSelector(".workshop-game-frame", { visible: true });
+        const frameElement = await page.$(".workshop-game-frame");
+        const frame = await frameElement.contentFrame();
+        assert(frame, label + ": missing frame");
+        await frame.waitForSelector("canvas", { visible: true, timeout: 30000 });
+        const frameUrl = new URL(frame.url());
+        assert.equal(frameUrl.origin, new URL(base).origin);
+        assert(frameUrl.pathname.endsWith(`/workshop/${tool.id}/index.html`));
+        assert.equal(frameUrl.searchParams.get("theme"), theme);
+        assert.equal(await page.$eval(".header-nav a[href='#/workshop']", el => el.getAttribute("aria-current")), "page");
+        assert.equal(await page.$eval(".workshop-instructions > a", el => el.getAttribute("href")), tool.guide);
+        // No trainer starts moving by visiting the workshop; a start action is required.
+        if(tool.id === "tea1211-3d") {
+          await frame.waitForSelector("#splash:not([hidden])", {visible:true});
+          assert.equal(await frame.$eval("#state", el => el.textContent), "準備中");
+        } else {
+          await frame.waitForFunction(() => window.__TEA_SIM__?.getState().waitingStart === true);
+          assert(await frame.evaluate(() => { const s=window.__TEA_SIM__.getState(); return s.mode === "challenge" && s.stageIdx === 0 && !s.demoMode && s.waitingStart; }), "P2 must default to full challenge from stage 1, without auto-start");
+          assert.match(await frame.$eval("#tea-mode option:checked", el => el.textContent), /全程挑戰/);
+          await new Promise(resolve=>setTimeout(resolve,150));
+          assert(await frame.evaluate(() => window.__TEA_SIM__.getState().waitingStart), "P2 started without user action");
+        }
+        const embeddedSource = await frameElement.evaluate(el => el.getAttribute("src"));
+        await toggleTheme(theme === "dark" ? "light" : "dark");
+        assert.equal(await frameElement.evaluate(el => el.getAttribute("src")), embeddedSource, "theme changed iframe source/reset the session");
+        await frame.waitForFunction(theme => document.documentElement.dataset.theme === theme, {}, theme === "dark" ? "light" : "dark");
+        await toggleTheme(theme);
+        await frame.waitForFunction(theme => document.documentElement.dataset.theme === theme, {}, theme);
+        assert.equal(await page.$eval(".workshop-game-toolbar a", el => new URL(el.href).searchParams.get("theme")), theme);
+        assert.equal(await page.$eval(".workshop-game-toolbar a", el => el.getAttribute("target")), "_blank");
+        await fits(label + " trainer " + tool.id);
+        assert(await frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), label + " " + tool.id + " internal iframe horizontal overflow");
+        if (screenshotDir && [1440,390].includes(width)) await page.screenshot({ path: join(screenshotDir, `trainer-${tool.id}-${width}-${theme}.png`), fullPage: true });
+        if (tool.id === "tea-p2-3d" && width === 1440 && theme === "dark") {
+          // Confirm real controls through the same-origin iframe rather than merely loading a canvas.
+          await frame.click("#tea-start");
+          await frame.waitForFunction(() => { const s=window.__TEA_SIM__.getState(); return s.running && !s.waitingStart && s.stageElapsed > 0; });
+          await frame.focus("#p2-3d-canvas");
+          const before = await frame.evaluate(() => { const s=window.__TEA_SIM__.getState(); return {y:s.players[s.playerRole].y,t:s.stageElapsed}; });
+          await page.keyboard.down("w");
+          try { await frame.waitForFunction(before => { const s=window.__TEA_SIM__.getState(); return s.players[s.playerRole].y < before.y - .01 && s.stageElapsed > before.t; }, {timeout:8000}, before); }
+          finally { await page.keyboard.up("w"); }
+          await page.keyboard.press("v");
+          await frame.waitForFunction(() => window.__P2_3D__?.snapshot().overhead === true);
+          await page.keyboard.press("p");
+          await frame.waitForFunction(() => window.__TEA_SIM__.getState().paused === true);
+          const time = await frame.evaluate(() => window.__TEA_SIM__.getState().stageElapsed);
+          await new Promise(resolve=>setTimeout(resolve,150));
+          assert.equal(await frame.evaluate(() => window.__TEA_SIM__.getState().stageElapsed),time);
+          if (screenshotDir) await page.screenshot({ path: join(screenshotDir, "trainer-tea-p2-3d-running-overhead.png"), fullPage: true });
+          // Tutorial is optional, not a hidden autoplay or a scripted success path.
+          await frame.select("#tea-mode", "tutorial");
+          await frame.waitForFunction(() => window.__P2_TEACHING__?.enabled && window.__TEA_SIM__.getState().waitingStart);
+          await frame.click("#tea-start");
+          await frame.waitForSelector("#p2-tutorial-card:not([hidden])", {visible:true, timeout:15000});
+          await frame.waitForFunction(() => window.__TEA_SIM__.getState().paused && window.__P2_TEACHING__.snapshot().blocked);
+          assert.match(await frame.$eval("#p2-tutorial-heading", el => el.textContent), /1\/13/);
+          assert.match(await frame.$eval("#p2-tutorial-status", el => el.textContent), /職能/);
+          assert.match(await frame.$eval("#p2-tutorial-where", el => el.textContent), /去哪/);
+          assert.match(await frame.$eval("#p2-tutorial-why", el => el.textContent), /原因/);
+          const paused = await frame.evaluate(() => { const s=window.__TEA_SIM__.getState(); const p=s.players[s.playerRole]; return {t:s.stageElapsed,timer:s.timer,x:p.x,y:p.y}; });
+          await new Promise(resolve=>setTimeout(resolve,200));
+          assert.deepEqual(await frame.evaluate(() => { const s=window.__TEA_SIM__.getState();const p=s.players[s.playerRole];return {t:s.stageElapsed,timer:s.timer,x:p.x,y:p.y}; }),paused,"tutorial must freeze clock and not move player");
+          if (screenshotDir) await page.screenshot({ path: join(screenshotDir,"trainer-tea-p2-tutorial-paused.png"), fullPage:true });
+          await frame.click("#p2-tutorial-continue");
+          await frame.waitForFunction(paused=>{const s=window.__TEA_SIM__.getState();return !s.paused && !s.ended && s.stageElapsed > paused.t;}, {timeout:8000},paused);
+          const resumed = await frame.evaluate(() => { const s=window.__TEA_SIM__.getState();const p=s.players[s.playerRole];return {demo:s.demoMode, stage:s.stageIdx,x:p.x,y:p.y}; });
+          assert.equal(resumed.demo,false,"tutorial must not enable auto demonstration");
+          assert.equal(resumed.stage,0,"tutorial must not automatically clear the first stage");
+          assert(Math.hypot(resumed.x-paused.x,resumed.y-paused.y)<.001,"tutorial must not move the player upon resume");
+        }
+        await page.click(".workshop-trainer .back-link");
+        await expectRoute("/workshop");
+        await page.waitForSelector(".workshop-page .back-link", { visible: true });
+      }
       await page.click(".workshop-page .back-link");
       await expectRoute("/");
       await page.waitForSelector(".home-workshop-entry", { visible: true });
@@ -98,9 +172,11 @@ try {
       await expectRoute("/workshop");
       await page.reload({ waitUntil: "domcontentloaded" });
       await page.waitForSelector(".workshop-card");
-      console.log("PASS", label, "home, catalog, actual embedded canvas, theme, return, categories");
+      console.log("PASS", label, "home, grouped catalog, trainers", filteredTools.map(tool=>tool.id).join(", "), "actual embedded canvas, no autoplay, theme, return, categories");
+      await page.close();
     }
   }
+  await newPage();
   await navigate("/workshop/not-a-tool");
   await page.waitForFunction(() => document.querySelector("h1")?.textContent.includes("找不到"));
   assert.equal(await page.$eval(".workshop-page .back-link", el => el.getAttribute("href")), "#/workshop");

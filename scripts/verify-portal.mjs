@@ -437,7 +437,7 @@ try {
   const credits = await page.goto(`${BASE}/#/`, { waitUntil: "networkidle0" }).then(() =>
     page.evaluate(() => document.body.innerText),
   );
-  if (!credits.includes("霜璃娜")) fail("home is missing editor 霜璃娜");
+  if (!credits.includes("編輯：霜璃娜、愛莉") || !credits.includes("攻略校對與模擬實測：Jack傑哥")) fail("home is missing distinct editor/reviewer credits");
   const disclaimer = await page.$eval(".site-disclaimer", el => el.textContent);
   if (!disclaimer.includes("AI") || !disclaimer.includes("固定團自用") || !disclaimer.includes("不對因參考本站所造成的後果負責")) fail("AI disclaimer missing");
 
