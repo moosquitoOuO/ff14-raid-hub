@@ -347,7 +347,8 @@ async function mobileP4(width){
   const {move,step}=controls(page,frame);await move(0,-120);await step(24,.6);
   assert.ok(Number(await frame.$eval(arena,el=>el.dataset.playerY))<0);
   await frame.click('[data-testid="mobile-pause"]');
-  await frame.click('[data-testid="mobile-config-toggle"]');
+  await frame.click('.tea-settings-switch');
+  assert.equal(await frame.$eval('#tea-settings-open',el=>el.checked),true);
   assert.ok(await frame.$eval('[data-testid="btn-demo"]',el=>el.getBoundingClientRect().width>0));
  }finally{await page.close();}
 }

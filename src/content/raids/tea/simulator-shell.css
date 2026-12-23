@@ -1,0 +1,205 @@
+/*
+ * TEA unified presentation shell. No simulation JS is changed:
+ * each arena keeps its original backing resolution, input handling, canvas/SVG
+ * drawing, event timing, counters, random assignment and engine.
+ * Inlined into every standalone entry by scripts/tea-refresh-shell.mjs.
+ */
+html:has(body[data-tea-shell]) {
+  --tea-bg:#0f1218; --tea-panel:#1c2330; --tea-ink:#f3ead6;
+  --tea-muted:#b7ad97; --tea-border:rgba(212,168,83,.3);
+  --tea-accent:#e6c278; --tea-danger:#e07a6a; --tea-ok:#7dcea0;
+  --tea-cta:#1b1408; color-scheme:dark;
+}
+html[data-theme="light"]:has(body[data-tea-shell]) {
+  --tea-bg:#f6f0e4; --tea-panel:#fffdf8; --tea-ink:#241c12;
+  --tea-muted:#5d5344; --tea-border:rgba(122,90,28,.27);
+  --tea-accent:#9a7428; --tea-danger:#b42318; --tea-ok:#1f7a4d;
+  color-scheme:light;
+}
+html:has(body[data-tea-shell]), body[data-tea-shell] {
+  height:auto!important; min-height:100%; margin:0!important;
+  background:var(--tea-bg)!important; color:var(--tea-ink)!important;
+  font:15px/1.5 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif!important;
+  overflow:visible!important;
+}
+body[data-tea-shell] {
+  max-width:1120px; margin-inline:auto!important;
+  padding:1rem; box-sizing:border-box;
+}
+body[data-tea-shell] *, body[data-tea-shell] *::before, body[data-tea-shell] *::after { box-sizing:border-box; }
+body[data-tea-shell] .tea-shell-heading {
+  display:block!important; padding:0!important; margin:0 0 .8rem!important;
+  border:0!important; background:transparent!important; min-width:0;
+}
+body[data-tea-shell] .tea-shell-heading h1 {
+  color:var(--tea-ink); font-size:1.35rem; font-weight:750; line-height:1.3; margin:0;
+}
+body[data-tea-shell] .tea-shell-heading p {
+  color:var(--tea-muted); font-size:.94rem; line-height:1.45; margin:.45rem 0 0;
+}
+/* DSR-like controls: the game-specific selector semantics are retained. */
+body[data-tea-shell] :is(.sim-root,#root,.p4-shell) {
+  min-height:0!important; height:auto!important; max-width:none!important; width:100%;
+}
+body[data-tea-shell] :is(.sim-topbar,body > header:not(.tea-shell-heading),.p4-topbar,.p4-configbar) {
+  color:var(--tea-ink); background:transparent!important; border:0!important;
+  padding:0!important; border-radius:0!important; margin:0 0 .8rem!important;
+  gap:.5rem .65rem!important; justify-content:flex-start!important;
+}
+body[data-tea-shell] :is(.sim-title,.sim-badge,.sim-sub,.brand-sub,.spacer,.sim-spacer:not(.grp)) { display:none!important; }
+body[data-tea-shell] .grp.sim-spacer { margin-left:0!important; }
+body[data-tea-shell] :is(.grp,.bar-row,.ctl,.segment,.segmented,.pills,.p4-pills) { min-width:0; flex-wrap:wrap; }
+body[data-tea-shell] :is(.grp-label,.ctl-label,.bar-right,header:not(.tea-shell-heading) label) { color:var(--tea-muted); }
+body[data-tea-shell] :is(.bar-right, .sim-spacer) { margin-left:0; }
+body[data-tea-shell] :is(button,input,select) {
+  font-family:inherit!important; font-size:.9rem!important;
+  line-height:1.25!important; border-radius:999px!important;
+}
+body[data-tea-shell] :is(button,select,input:not([type="checkbox"])) { min-height:42px; }
+body[data-tea-shell] :is(select,input) { min-width:0; max-width:100%; padding:.45rem .65rem; }
+body[data-tea-shell] :is(.grp .pill,.pill-btn) { min-width:38px; width:auto; padding:0 .4rem; }
+body[data-tea-shell] :is(button,select,input,label) { max-width:100%; }
+body[data-tea-shell] :is(button,select,input,summary,canvas):focus-visible {
+  outline:2px solid var(--tea-accent)!important; outline-offset:2px;
+}
+body[data-tea-shell] :is(.btn-primary,.cover .primary,#startChallengeBtn,[data-testid="btn-start"]) {
+  background:linear-gradient(180deg,#e6c278,#d4a853)!important; color:var(--tea-cta)!important;
+  border:1px solid transparent!important; font-weight:750!important; box-shadow:none!important;
+}
+body[data-tea-shell] :is(.ready-overlay,#cover,.challenge-overlay,[data-testid="ready-overlay"]) {
+  border-radius:1rem!important; color:#f3ead6!important; text-align:center;
+  background:rgba(9,8,14,.66)!important;
+}
+/* Natural-flow two-column board + readout; square sizes preserve pointer mapping. */
+body[data-tea-shell] :is(.sim-main,main,.p4-main) {
+  display:grid!important; grid-template-columns:minmax(0,560px) minmax(220px,1fr)!important;
+  align-items:start!important; gap:1rem!important; padding:0!important; margin:0!important;
+  max-width:none!important; min-height:0!important; height:auto!important; flex:none!important;
+  grid-auto-rows:auto!important;
+}
+body[data-tea-shell] :is(.arena-col,.center-stage,.p4-arena-card) {
+  grid-column:1!important; grid-row:1!important; min-width:0!important; min-height:0!important;
+  gap:.5rem!important; align-self:start!important; align-items:stretch!important; flex:none!important;
+}
+body[data-tea-shell] :is(.arena-stage,.arena-wrap) {
+  flex:none!important; min-height:0!important; width:100%!important; height:auto!important;
+  display:flex!important; flex-direction:column; align-items:center!important; container-type:normal!important;
+  aspect-ratio:auto!important;
+}
+body[data-tea-shell] :is(.arena-box,.board,.p4-canvas-wrap) {
+  flex:none!important; position:relative!important; width:min(100%,560px)!important;
+  max-width:100%!important; height:auto!important; aspect-ratio:1/1!important;
+  min-height:0!important; margin:0 auto!important; container-type:normal!important;
+}
+body[data-tea-shell] :is(.arena-box canvas,.arena-svg,.board canvas,.p4-canvas-wrap canvas) {
+  display:block!important; width:100%!important; height:100%!important;
+  max-width:100%!important; aspect-ratio:1/1; border-radius:1rem!important;
+  touch-action:none; outline-offset:2px;
+}
+body[data-tea-shell] :is(.arena-info,.field-head,.stage-header) {
+  color:var(--tea-muted); min-width:0; width:100%; margin:0!important; padding:0!important;
+  font-variant-numeric:tabular-nums;
+}
+body[data-tea-shell] :is(.control-dock,.actions,.action-bar) {
+  width:100%; display:flex; gap:.35rem!important; flex-wrap:wrap!important;
+  justify-content:flex-start!important; min-height:0; padding:0!important; margin:.25rem 0 0!important;
+}
+body[data-tea-shell] :is(.keyhelp,.arena-col small,.arena-hint-pill) {
+  color:var(--tea-muted); font-size:.85rem!important; line-height:1.45;
+}
+body[data-tea-shell] :is(.side-dock,.sidebar,.p4-side) {
+  grid-column:2!important; grid-row:1!important; min-width:0; min-height:0;
+  height:auto!important; max-height:none!important; padding:.75rem!important; margin:0!important;
+  display:flex; flex-direction:column; gap:.65rem!important; overflow:visible!important;
+  align-self:start!important; border:1px solid var(--tea-border); border-radius:1rem;
+  background:var(--tea-panel)!important;
+}
+body[data-tea-shell] :is(.card:not(.result),.p4-side > div:not(.p4-result)) {
+  background:transparent!important; border:1px solid var(--tea-border)!important; border-radius:.7rem!important;
+  box-shadow:none!important; min-width:0; padding:.7rem!important; margin:0!important;
+}
+body[data-tea-shell] :is(.card h3, .card-title, details.card > summary) {
+  color:var(--tea-accent)!important; font-size:.9rem!important; font-weight:750; letter-spacing:normal;
+  margin:0 0 .45rem;
+}
+body[data-tea-shell] :is(.logbox,.event-log,#log) {
+  overflow:auto; max-height:10rem!important; overscroll-behavior:contain;
+}
+body[data-tea-shell] :is(.result,.modal-card) {
+  border-radius:1rem!important; padding:.8rem!important;
+}
+body[data-tea-shell] :is(.result.pass,.result:not(.error):not(.fail):not(.demo)[id="result"]:not([hidden])) { border-color:var(--tea-ok); }
+body[data-tea-shell] :is(.result.error,.result.fail,.modal-card.fail) { border-color:var(--tea-danger)!important; }
+body[data-tea-shell] [hidden] {display:none!important}
+/* Special-case only the existing DOM adapters, never the engine. */
+body[data-tea-shell="p2"] .left-panel {grid-column:2!important;grid-row:1!important;}
+body[data-tea-shell="p2"] .right-panel[hidden] {display:none!important;}
+body[data-tea-shell="p2"] .log-card {min-height:0!important;}
+body[data-tea-shell="p2"] .bar-row {justify-content:flex-start; width:100%;}
+body[data-tea-shell="p2"] .stage-prompt,body[data-tea-shell="p2"] .practice-hint {max-height:none!important;}
+body[data-tea-shell="p2"] .cast-bars {padding:.4rem .2rem;}
+body[data-tea-shell="p3"] .badge,body[data-tea-shell="p3"] > header:not(.tea-shell-heading) > strong {display:none!important}
+body[data-tea-shell="p4"] .p4-root {padding:0!important;min-height:0!important;}
+body[data-tea-shell="p4"] .p4-shell {gap:0!important;}
+body[data-tea-shell="p4"] .p4-topbar > div:first-child {display:none!important;}
+body[data-tea-shell="p4"] .p4-arena-card {padding:0!important;background:none!important;border:0!important;box-shadow:none!important;}
+body[data-tea-shell="p4"] .p4-side > div { color:var(--tea-ink); }
+body[data-tea-shell="p4"] .p4-mobile-status {margin:0!important;}
+/* All controls and status stay reachable on mobile; no viewport-height clipping. */
+@media(max-width:760px){
+  body[data-tea-shell] {padding:.6rem;}
+  body[data-tea-shell] :is(.sim-main,main,.p4-main) {grid-template-columns:minmax(0,1fr)!important;gap:.55rem!important;}
+  body[data-tea-shell] :is(.side-dock,.sidebar,.p4-side,.left-panel) {grid-column:1!important;grid-row:2!important;padding:.6rem!important;}
+  body[data-tea-shell] :is(button,select,input:not([type="checkbox"])) {min-height:44px;}
+  body[data-tea-shell] :is(.pills,.segmented,.segment,.control-dock) {flex-wrap:wrap!important;}
+  body[data-tea-shell] .tea-shell-heading h1 {font-size:1.22rem;}
+  body[data-tea-shell] .tea-shell-heading p {font-size:.85rem;}
+  body[data-tea-shell] :is(.arena-box,.board,.p4-canvas-wrap) {width:min(100%,560px)!important;}
+}
+body[data-tea-shell="p3"] > header:not(.tea-shell-heading) {
+  display:flex;flex-wrap:wrap;gap:.5rem .65rem!important;justify-content:flex-start!important;
+  color:var(--tea-ink);background:transparent!important;border:0!important;padding:0!important;
+  margin:0 0 .8rem!important;
+}
+/* A compact DSR-like top line and visible whole board on a typical iframe. */
+body[data-tea-shell] .tea-settings-switch { display:none; }
+body[data-tea-shell] :is(.sim-topbar,.bar-row) { align-items:center; }
+body[data-tea-shell="p2"] .sim-topbar { flex-direction:row!important; flex-wrap:wrap!important; }
+body[data-tea-shell="p2"] .bar-row { width:auto!important; display:contents; }
+body[data-tea-shell="p2"] .bar-row .bar-right {margin:0!important;order:10;}
+body[data-tea-shell="p2"] .center-stage {
+  background:transparent!important; border:0!important; padding:0!important;
+}
+body[data-tea-shell="p2"] .tea-p2-readout .cast-bars { margin:.4rem 0; }
+body[data-tea-shell="p2"] .tea-p2-readout .practice-hint { margin:.45rem 0 0; }
+body[data-tea-shell="p2"] #seedInput { color:var(--tea-ink); background:var(--tea-panel); border:1px solid var(--tea-border);}
+body[data-tea-shell="p2"] .challenge-overlay {padding:.7rem;}
+body[data-tea-shell="p2"] .challenge-overlay-card {max-width:90%;padding:.7rem;}
+@media(min-width:761px) and (max-height:850px) {
+  body[data-tea-shell] { --tea-board-h:240px; }
+  body[data-tea-shell="p1"] { --tea-board-h:235px; }
+  body[data-tea-shell="p15"] { --tea-board-h:260px; }
+  body[data-tea-shell="p2"] { --tea-board-h:285px; }
+  body[data-tea-shell="p3"] { --tea-board-h:245px; }
+  body[data-tea-shell="p4"] { --tea-board-h:330px; }
+  body[data-tea-shell] :is(.arena-box,.board,.p4-canvas-wrap) {
+    width:min(100%,560px,max(300px,calc(100dvh - var(--tea-board-h))))!important;
+  }
+}
+@media(max-width:760px){
+  body[data-tea-shell] .tea-shell-heading {display:flex!important; flex-wrap:wrap; gap:.35rem .5rem; align-items:center;}
+  body[data-tea-shell] .tea-shell-heading h1 {flex:1 1 220px;}
+  body[data-tea-shell] .tea-shell-heading p {display:none;}
+  body[data-tea-shell] .tea-settings-switch {
+    display:inline-flex; gap:.4rem; align-items:center; color:var(--tea-ink);
+    background:var(--tea-panel); border:1px solid var(--tea-border); border-radius:999px;
+    min-height:44px; padding:.35rem .7rem; font-size:.85rem; font-weight:650; cursor:pointer;
+  }
+  body[data-tea-shell] .tea-settings-switch input {accent-color:var(--tea-accent); width:1rem; height:1rem; margin:0;}
+  body[data-tea-shell]:not(:has(#tea-settings-open:checked)) :is(.sim-topbar,.p4-topbar,.p4-configbar) {display:none!important;}
+  body[data-tea-shell="p3"]:not(:has(#tea-settings-open:checked)) > header:not(.tea-shell-heading) {display:none!important;}
+  body[data-tea-shell="p2"] #settingsMobile,body[data-tea-shell="p4"] .p4-mobile-config-toggle {display:none!important;}
+  body[data-tea-shell="p2"]:has(#tea-settings-open:checked) .bar-row.bar-controls {display:contents!important;}
+  body[data-tea-shell="p4"]:has(#tea-settings-open:checked) .p4-configbar {display:flex!important;}
+  body[data-tea-shell="p2"] .stage-prompt {font-size:.78rem!important; line-height:1.35; max-height:4.5rem!important;overflow:auto;}
+}
