@@ -1,0 +1,14 @@
+{
+  "translations": {
+    "死1": "D1",
+    "死2": "D2",
+    "死3": "D3",
+    "死4": "D4",
+    "無1": "N1",
+    "無2": "N2",
+    "無3": "N3",
+    "無4": "N4",
+    "死宣中圈兩側和北斜；無死宣外側及南斜": "Doom: mid-ring sides + NE/NW; no Doom: outer sides + SE/SW"
+  },
+  "keep": {}
+}

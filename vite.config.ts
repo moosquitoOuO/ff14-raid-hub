@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-const pagesBase = process.env.GITHUB_ACTIONS ? "/ff14-raid-hub/" : "./";
+const pagesBase = process.env.GITHUB_ACTIONS ? (process.env.FF14_LOCALE === "en" ? "/ff14-raid-hub/en/" : "/ff14-raid-hub/") : "./";
 
 export default defineConfig({
   base: pagesBase,

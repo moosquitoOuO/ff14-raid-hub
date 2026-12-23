@@ -1,0 +1,11 @@
+{
+  "translations": {
+    "早八健康步道｜絕亞歷山大 P2 sep改 3D 即時模擬器": "Early Eight Trail | TEA P2 Modified SEP 3D Real-time Simulator",
+    "全程挑戰（無提示）": "Full Challenge (No Hints)",
+    "分段練習（可開提示）": "Segment Practice (Optional Hints)",
+    "全程教學（暫停提示）": "Full Tutorial (Pause for Hints)",
+    "自動示範（可選段）": "Auto Demo (Selectable Segment)",
+    "時間\\s*([\\d.]+)": "Time\\s*([\\d.]+)"
+  },
+  "keep": {}
+}

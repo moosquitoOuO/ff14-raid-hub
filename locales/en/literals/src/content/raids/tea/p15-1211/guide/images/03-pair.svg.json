@@ -1,0 +1,18 @@
+{
+  "translations": {
+    "飛機": "Cruise Chaser",
+    "扇形": "Cone",
+    "奇偶的扇形與直線": "Odd and Even Cones / Lines",
+    "奇數站外面向外，扇形朝外；偶數站裡面面向飛機，直線朝場內延伸。": "Odd players face outward at edge and bait cone outward; even players face Cruise Chaser inside and bait line into arena.",
+    "奇數引扇形，偶數接直線": "Odd Baits Cone; Even Baits Line",
+    "同一組前後站  ／  兩招先後發生": "Pair Front/Back / Attacks Resolve in Order",
+    "① 奇數：面朝場外": "① Odd: Face Outward",
+    "場外": "Outside",
+    "場內": "Inside",
+    "奇": "Odd",
+    "偶": "Even",
+    "② 偶數：面朝飛機": "② Even: Face Cruise Chaser",
+    "直線": "Line"
+  },
+  "keep": {}
+}

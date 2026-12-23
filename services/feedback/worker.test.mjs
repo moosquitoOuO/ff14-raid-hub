@@ -82,7 +82,7 @@ test("M5S accepts only released phase routes, for both guides and simulations", 
   assert.equal(db.prepare("SELECT count(*) AS n FROM feedback").get().n, 6);
 });
 
-for (const [raid, count] of [["m6s",5], ["m7s",3], ["m8s",7]]) {
+for (const [raid, count] of [["m6s",5], ["m7s",3], ["m8s",7], ["top",6]]) {
   test(raid + " accepts only released guide and sim phase paths", async () => {
     const { db, send } = setup();
     for (let i = 1; i <= count; i++) {
@@ -103,6 +103,26 @@ for (const [raid, count] of [["m6s",5], ["m7s",3], ["m8s",7]]) {
       assert.equal((await send({ ...valid(), raid, phase })).status, 400);
     }
     assert.equal(db.prepare("SELECT count(*) AS n FROM feedback").get().n, count * 2);
+  });
+}
+
+for (const [raid, phases] of [["dsr",["p1","p2","p3","p4","p45","p5","p6","p7"]],["fru",["p1","p2","p25","p3","p4","p5"]]]) {
+  test(raid + " accepts only actual released guide and sim phases including transitions", async () => {
+    const {db,send}=setup();
+    for(const phase of phases)for(const view of ["guide","sim"]){
+      const payload={...valid(),raid,phase,view,kind:view,seed:view==="sim"?raid+"-seed":""};
+      for(const expected of [201,200]){
+        const response=await send(payload);assert.equal(response.status,expected);
+        assert.deepEqual(await response.json(),{ok:true,id:payload.id});
+      }
+      const row=db.prepare("SELECT page,seed FROM feedback WHERE id=?").get(payload.id);
+      assert.equal(row.page,origin+"/ff14-raid-hub/#/raid/"+raid+"/"+phase+"/"+view);
+      assert.equal(row.seed,payload.seed);
+    }
+    for(const phase of ["p0","p8","P1","../p1",raid==="dsr"?"p25":"p45"]){
+      assert.equal((await send({...valid(),raid,phase})).status,400);
+    }
+    assert.equal(db.prepare("SELECT count(*) AS n FROM feedback").get().n,phases.length*2);
   });
 }
 

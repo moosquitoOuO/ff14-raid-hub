@@ -1,0 +1,13 @@
+{
+  "translations": {
+    "低1": "Lo 1",
+    "低3": "Lo 3",
+    "從 A 順時針取塔／空位。線拉外，待機留內。": "Clockwise from A. Tethers out; standby in.",
+    "循環程式：A、D 塔示例": "Program Loop: towers at A/D",
+    "高1": "Hi 1",
+    "高3": "Hi 3",
+    "虛線：其他塔位": "Dashed: other slots",
+    "每塔位只用一次": "Each slot used once"
+  },
+  "keep": {}
+}

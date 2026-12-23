@@ -1,0 +1,21 @@
+{
+  "translations": {
+    "水": "Water",
+    "雷": "Lightning",
+    "水弱": "Water Resistance Down",
+    "雷弱": "Lightning Resistance Down",
+    "飛機": "Cruise Chaser",
+    "目標": "Target",
+    "正義": "BJ",
+    "絕亞歷山大 P2 立體競技場": "TEA P2 3D Arena",
+    "此裝置未能啟用 WebGL 2，保留原本 2D 練習版本，機制判定完全相同。": "WebGL 2 is unavailable on this device. The original 2D practice version remains available with identical mechanic checks.",
+    "V 戰術俯視": "V Tactical Top-down",
+    "鏡頭復位": "Reset Camera",
+    "WASD 依鏡頭走位（右鍵 W 前進、A/D 側移；V 俯視北向）｜左鍵點擊走位、拖曳只轉鏡頭｜右鍵鎖定並轉角色面向・鬆開解鎖｜觸控走位・滾輪縮放": "WASD moves relative to camera (right mouse + W forward, A/D strafe; V north-up overhead) | Left-click to move, drag to orbit camera only | Hold right mouse to lock and turn character; release to unlock | Touch movement · scroll zoom",
+    "P 暫停・R 重試｜3D 場地與 2D 判定共用同一套腳本": "P Pause · R Retry | 3D arena and 2D checks share the same mechanic engine",
+    "北向俯視": "North-up Overhead",
+    "向視角": " view",
+    "V 第三人稱": "V Third Person"
+  },
+  "keep": {}
+}

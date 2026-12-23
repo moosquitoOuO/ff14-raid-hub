@@ -1,0 +1,16 @@
+{
+  "translations": {
+    "6 號跨線示意": "Number 6 Line Crossing",
+    "由左向右過第 4 線一小步，躲後方第 9 炸後再接直線。": "Take a small step from left to right across line 4 to avoid explosion 9 and then bait your line.",
+    "6 號：第 7 炸後，小跨第 4 線": "6: Cross Line 4 After Blast 7",
+    "局部放大  ／  左為逆時針側，右為順時針側": "Close-up / Left = CCW, Right = CW",
+    "外側尖角": "Outer Tip",
+    "第 4 線往場心": "Line 4 Toward Middle",
+    "第 9 炸": "Explosion 9",
+    "① 線前等第 7 炸": "① Wait for Blast 7",
+    "② 順時針跨線": "② Cross Clockwise",
+    "面向飛機，等突進": "Face Cruise Chaser and Wait for Dash",
+    "避開後方爆炸；不要跨太遠把直線拉歪": "Dodge blast; do not overcross."
+  },
+  "keep": {}
+}

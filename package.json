@@ -20,6 +20,7 @@
     "check:tea-style:browser": "node scripts/check-tea-style-browser.mjs",
     "check:dsr": "node --test scripts/dsr/*.test.mjs",
     "check:fru": "node --test scripts/fru/*.test.mjs",
+    "check:top": "node --test scripts/top/*.test.mjs",
     "check:gallery": "node scripts/verify-gallery.mjs",
     "check:carousel": "node scripts/verify-carousel-motion.mjs",
     "check:editor-credit": "node scripts/verify-editor-credit.mjs",
@@ -27,7 +28,12 @@
     "check:workshop:engine": "node --test scripts/workshop/check-1211-3d.test.mjs",
     "check:workshop:engine:browser": "node scripts/workshop/check-1211-3d-browser.mjs",
     "check:workshop:p2": "node scripts/workshop/generate-p2-3d.mjs --check",
-    "check:workshop:p2:browser": "node scripts/workshop/check-p2-3d-browser.mjs"
+    "check:workshop:p2:browser": "node scripts/workshop/check-p2-3d-browser.mjs",
+    "build:en": "node scripts/i18n/stage.mjs",
+    "build:en:preview": "node scripts/i18n/stage.mjs --preview",
+    "build:all": "node scripts/i18n/build-all.mjs",
+    "build:all:preview": "node scripts/i18n/build-all.mjs --preview",
+    "check:i18n:browser": "node scripts/i18n/check-browser.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -38,6 +44,7 @@
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@babel/parser": "7.28.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

@@ -1,0 +1,20 @@
+{
+  "translations": {
+    "三名小電視": "3 monitors",
+    "小電視1": "M1",
+    "小電視2": "M2",
+    "小電視3": "M3",
+    "小電視・鏡像換邊式": "Monitors: mirrored strategy",
+    "每台命中的兩人": "2 per beam",
+    "無1": "U1",
+    "無2": "U2",
+    "無3": "U3",
+    "無4": "U4",
+    "無5": "U5",
+    "無點名 1–5": "Unmarked 1–5",
+    "王的掃射半面": "Boss beam",
+    "示例：王朝右半場，三名小電視在安全側。王朝左時左右鏡像。": "Boss shoots right: monitors left. Mirror for left shot.",
+    "自製示意・非遊戲截圖・位置請配合實際隊友調整": "Original diagram, not a screenshot. Adjust to teammates."
+  },
+  "keep": {}
+}

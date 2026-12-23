@@ -1,0 +1,10 @@
+{
+  "translations": {
+    "繁體中文術語修訂 03": "English Terminology Revision 03",
+    "圖 03 ｜ 階段 3：第一次傳毒（固定 4 組）＋ 飛機迴旋碎踢": "Figure 03 | Stage 3: First Nisi Pass (Four Fixed Pairs) + Cruise Chaser Spin Crusher",
+    "• 「迴旋碎踢」讀條鎖定面向後，ST 穿到飛機身後": "• After Spin Crusher locks facing, ST moves behind Cruise Chaser",
+    "× 站在飛機「迴旋碎踢」正前方紅色扇形內 → 擊退即死": "× Standing inside red frontal Spin Crusher cone → lethal knockback",
+    "迴": "Spin"
+  },
+  "keep": {}
+}

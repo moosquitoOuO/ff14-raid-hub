@@ -1,0 +1,12 @@
+{
+  "translations": {
+    "4 人": "4 players",
+    "C 點兩側分攤": "Stacks at C sides",
+    "八方引導方向": "8-way baits",
+    "同側：南點名交換": "Same side: southern swap",
+    "每輪八條直線記錄原方向；C 點兩側各四人；同側雙點名交換。": "8 saved directions; 4 per side of C. Swap same-side marks.",
+    "自製示意・非遊戲截圖・位置請配合實際隊友調整": "Original diagram, not a screenshot. Adjust to teammates.",
+    "藍屏・先八方引導，後雙分攤": "Blue Screen: baits then stacks"
+  },
+  "keep": {}
+}

@@ -99,6 +99,8 @@ function stripCalloutMarker(node: ReactNode, state = { stripped: false }): React
 export function GuideReader({ markdown, imageBase, feedbackHref, onSectionChange }: GuideReaderProps) {
   const visibleMarkdown = useMemo(() => playerFacingMarkdown(markdown), [markdown]);
   const toc = useMemo(() => extractToc(visibleMarkdown), [visibleMarkdown]);
+  // Stable source heading IDs are metadata, never displayed as literal Markdown HTML.
+  const renderedMarkdown = useMemo(() => visibleMarkdown.replace(/\s*<!--guide-id: [^>]+-->(?=\r?$)/gm, ""), [visibleMarkdown]);
   const location = useLocation();
   const [activeId, setActiveId] = useState(() => {
     const section = readGuideSection(location.search, window.location.hash);
@@ -389,7 +391,7 @@ export function GuideReader({ markdown, imageBase, feedbackHref, onSectionChange
           remarkPlugins={[remarkGfm, remarkCjkFriendly, remarkHtmlIdAnchors, headingIdPlugin]}
           components={markdownComponents}
         >
-          {visibleMarkdown}
+          {renderedMarkdown}
         </ReactMarkdown>
       </article>
       <Lightbox image={lightbox} onClose={() => setLightbox(null)} />

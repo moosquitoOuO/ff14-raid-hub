@@ -1,0 +1,14 @@
+{
+  "translations": {
+    "神聖大審判：觀看 C 側三處與 B 側右上": "Almighty Judgment: Watch three C-side positions and upper-right near B",
+    "A 北、B 東、C 南、D 西。左下、中下、右下為 C 側三個觀察點；右上靠 B 點。最後分攤回場心。": "A north, B east, C south, D west. Lower-left, lower-middle, lower-right are C-side watch points. Upper-right near B. Return center for final stack.",
+    "地火：C 側三處，右上靠 B": "Exaflares: C-Side Watch Points",
+    "場心": "Center",
+    "株連集合": "Stack",
+    "左下": "LL",
+    "中下": "M",
+    "右下": "LR",
+    "右上": "UR",
+    "觀察相鄰落點，不代表整欄，也不是命中框。": "Watch adjacent circles, not columns or hitboxes."
+  }
+}

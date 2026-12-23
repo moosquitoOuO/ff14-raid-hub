@@ -1,0 +1,14 @@
+{
+  "translations": {
+    "北": "North",
+    "四種首炸": "Four First Explosion Patterns",
+    "虛線圈是首炸，箭頭指向全隊首炸後的起點。": "Dashed circles are first explosions; arrows indicate group start after resolution.",
+    "四種首炸：全隊只選一邊": "Four First Patterns: Pick One Side",
+    "上北、右東  ／  等第一對爆炸結束再出發": "Up North, Right East / Wait for first pair to resolve",
+    "模式 1｜西北＋東南": "Pattern 1 | NW + SE",
+    "模式 2｜北＋南": "Pattern 2 | N + S",
+    "模式 3｜東北＋西南": "Pattern 3 | NE + SW",
+    "模式 4｜西＋東": "Pattern 4 | W + E"
+  },
+  "keep": {}
+}

@@ -1,0 +1,11 @@
+{
+  "translations": {
+    "繁體中文術語修訂 06": "English Terminology Revision 06",
+    "D 點水龍捲已凍成冰塊；A 點 MT↔D1、上下組找同圈補師、ST 先開全減傷踩 2 顆地雷再找 D2": "D tornado frozen; MT↔D1 at A, same Enumeration healer for upper/lower, ST full mitigation clears 2 mines then finds D2",
+    "② H1 ↔ 上組補位 DPS：剛才在生命計算術「上組」的": "② H1 ↔ Upper fill DPS: player in upper Enumeration group",
+    "③ H2 ↔ 下組補位 DPS：剛才在生命計算術「下組」的": "③ H2 ↔ Lower fill DPS: player in lower Enumeration group",
+    "• 此時 D 點水龍捲已凍成無害「冰塊」，可放心靠近": "• D tornado is now harmless ice; safe to approach",
+    "× 找錯上下組補師導致漏傳或異色相撞": "× Wrong upper/lower healer results in missed pass or mixed-color collision"
+  },
+  "keep": {}
+}

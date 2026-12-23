@@ -1,0 +1,16 @@
+{
+  "translations": {
+    "繁體中文術語修訂 08": "English Terminology Revision 08",
+    "圖 08 ｜ 階段 8：大火炎放射（MT 引火消水）＋ 電漿護盾（轉火破盾）": "Figure 08 | Stage 8: Flarethrower (MT Burns Tornado) + Plasma Shield (Swap Target)",
+    "MT 進正義號東側目標圈引火消 B 點水龍捲；D1 留圈外絕不搶火；D2/D4(及ST/D3) 轉火打破飛機正面護盾": "MT inside BJ east hitbox baits fire toward B tornado. D1 stays outside; D2/D4 and ST/D3 attack frontal shield.",
+    "① 大火炎放射（MT 單獨引導消除 B 點水龍捲）": "① Flarethrower (MT Solo Bait Removes B Tornado)",
+    "命中並消除 B 點水龍捲（勿踩進水龍捲），噴完回 H1 上方": "Hit and destroy B tornado without stepping in; return above H1 afterward",
+    "② 西側 4DPS 縱列站位 ＋ 轉火打破「電漿護盾」": "② West DPS Lineup + Break Plasma Shield",
+    "• 飛機正面展開「電漿護盾」（約 3 GCD 內必須打破）：": "• Cruise Chaser raises frontal Plasma Shield (break within ~3 GCDs)",
+    "✔ B 點水龍捲成功被火焰消除": "✔ B tornado successfully removed by fire",
+    "✔ 飛機「電漿護盾」已於時限內打破": "✔ Cruise Chaser shield broken within time limit",
+    "電漿": "Plasma",
+    "捲": "Tornado"
+  },
+  "keep": {}
+}

@@ -1,0 +1,19 @@
+{
+  "translations": {
+    "相對北": "Relative North",
+    "三水柱相對方位": "Relative Liquid Rage Positions",
+    "D3 在相對北方，D4 在西側，H2 在東側。ST 讓手留場中，MT 將人形本體帶向南側空缺。": "D3 relative north, D4 west, H2 east. ST keeps Liquid Hand near center; MT moves Living Liquid toward empty south.",
+    "相對南（無水柱）": "Relative South (No Liquid Rage)",
+    "ST＋手": "ST + Hand",
+    "MT＋人形本體": "MT + Living Liquid",
+    "找空缺，不找場標": "Find the Empty Side",
+    "空缺的對面定北。": "Opposite empty side = north.",
+    "兩側水柱互相正對。": "East/west Liquid Rages are opposite.",
+    "ST 暫留手，讓手張掌。": "ST holds Hand to open palm.",
+    "MT 接手，再轉向外側。": "MT takes Hand and faces outward.",
+    "藍點：三柱與水扇誘導位": "Blue: Liquid Rage bait spots",
+    "金箭頭：手接往本體組": "Gold: Hand moves to boss",
+    "示意圖；實際路徑看水扇與球。": "Read actual cones and orbs."
+  },
+  "keep": {}
+}

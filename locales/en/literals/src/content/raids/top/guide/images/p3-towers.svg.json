@@ -1,0 +1,16 @@
+{
+  "translations": {
+    "Hello, World・同色塔與兩種連線": "Hello, World: matching towers and tethers",
+    "例：紅色大圈在北；每輪依顏色旋轉，第四輪紅綠線改去分攤。": "Example: red big circle north. Rotate by color; Local stacks in round 4.",
+    "分攤": "Stack",
+    "分攤持有者": "Stack holder",
+    "大圈": "Big",
+    "大圈持有者": "Big circle",
+    "紅塔範圍": "Red tower area",
+    "紅綠線": "Local",
+    "自製示意・非遊戲截圖・位置請配合實際隊友調整": "Original diagram, not a screenshot. Adjust to teammates.",
+    "藍塔範圍": "Blue tower area",
+    "藍線": "Remote"
+  },
+  "keep": {}
+}

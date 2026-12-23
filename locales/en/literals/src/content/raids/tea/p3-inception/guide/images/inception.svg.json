@@ -1,0 +1,20 @@
+{
+  "translations": {
+    "時空潛行四晶與綠球示意": "Inception Four Crystals and Green Orbs",
+    "以本體相對北為上。四晶放在對側，以兩排兩列留中縫。金心沿中線碰四晶。綠球接線跨到對岸，並對調高低。": "Use Alexander Prime as relative north. Four crystals opposite him in a 2×2 grid with a gap. Golden True Heart passes through all four. Green orb tethers cross to opposite sides with vertically reversed positions.",
+    "時空潛行 · 四球與四晶": "Inception · Four Orbs and Crystals",
+    "初始本體為相對北；不論場上是 A 北或 C 南，都按相對方向解。": "Initial Alexander Prime = relative north; follow relative directions regardless of A north or C south.",
+    "本體（相對北）": "Alexander Prime (Relative North)",
+    "真心": "True Heart",
+    "綠球組（4 人）": "Green Orb Group (4)",
+    "左右對岸，對岸高低再對調。": "Cross sides; reverse height.",
+    "走到點等球，四個落點不重疊。": "Wait at four separate spots.",
+    "結晶組（4 人）": "Crystal Group (4)",
+    "兩排兩列，窄縫、不可相疊。": "2×2 grid, narrow gaps",
+    "放好就往本體側躲距離傷害。": "Place, then move toward boss.",
+    "看真心變金": "Watch True Heart Turn Golden",
+    "真心要碰四晶，才會指下一點": "Heart touches all 4 crystals",
+    "並解鎖 P4 的預告效果。": "Unlock P4 previews."
+  },
+  "keep": {}
+}

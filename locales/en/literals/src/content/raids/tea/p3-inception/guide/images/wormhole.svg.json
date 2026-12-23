@@ -1,0 +1,19 @@
+{
+  "translations": {
+    "本體": "Living Liquid",
+    "次元斷絕 34 固定起手站位": "Wormhole 3/4 Fixed Opening Positions",
+    "場地北為 A，亞歷山大在南。1 西北，2 東北，3 西南，4 東南。5、7 在西側偏北等候，6、8 在東側偏北等候。全體先到中央把雙飛輪誘成十字，再依骰號散開。": "Arena north is A, Alexander Prime south. 1 NW, 2 NE, 3 SW, 4 SE. 5/7 wait west-north, 6/8 east-north. Everyone gathers center to bait the two chakrams in a cross, then spreads by number.",
+    "次元斷絕 · 34 固定": "Wormhole · 3/4 Fixed",
+    "A 北｜先引飛輪，再去初位（示意，不按比例）": "A North | Bait Chakrams First, then Spread (Not to Scale)",
+    "中": "Mid",
+    "① 中央誘十字飛輪": "① Center Bait for Chakram Cross",
+    "號碼確認後別提早離開。": "Read number; do not leave early.",
+    "② 奇數在西、偶數在東": "② Odd West, Even East",
+    "3 西南／4 東南並不互換。": "3 SW / 4 SE never swap.",
+    "③ 認清三次懺悔": "③ Three Repentance Soaks",
+    "西 5 → 7 → 1／東 6 → 8 → 2": "West 5 → 7 → 1 / East 6 → 8 → 2",
+    "④ 5–8 先等飛輪": "④ 5–8 Wait",
+    "別直接去接飛機的最終點。": "Chakrams first; baits later."
+  },
+  "keep": {}
+}

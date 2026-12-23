@@ -1,0 +1,33 @@
+{
+  "translations": {
+    "繼續": "Resume",
+    " 號": " #",
+    "準備中": "Preparing",
+    "暫停": "Pause",
+    " 秒": " seconds",
+    "判定失敗": "Mechanic Failed",
+    "A · 左／西北": "A · Left/NW",
+    "B · 右／東北": "B · Right/NE",
+    "C · 左／西北（圈互換）": "C · Left/NW (circles swapped)",
+    "D · 右／東北（圈互換）": "D · Right/NE (circles swapped)",
+    " · 配對乙": " · Pair B",
+    " · 配對甲": " · Pair A",
+    "暫停 <kbd>Space</kbd>": "Pause <kbd>Space</kbd>",
+    "分攤": "Stack",
+    " · 時間停止（無法移動）": " · Temporal Stasis (immobilized)",
+    " · 人數圈": " · Stack Circle",
+    "準備下一段": "Prepare Next Segment",
+    "示範模式：跟隨八人同步演示。": "Demo: watch all eight players perform together.",
+    "操作凍結，等待時間恢復。": "Controls frozen; wait for time to resume.",
+    "依當前點名及黃色虛線走位。斷絕奇數面向場外＋防擊退；偶數朝飛機或開防擊退；J／L 轉身（綠線＝建議面向）。": "Follow current markers and yellow dashed lines. Wormhole odd numbers face outward + knockback immunity; even players face Cruise Chaser or use immunity. J/L turn (green line = recommended facing).",
+    "防擊退 <kbd>Q</kbd> ": "Knockback Immunity <kbd>Q</kbd> ",
+    "有效 ": "Active ",
+    "就緒": "Ready",
+    "疾跑 <kbd>E</kbd> ": "Sprint <kbd>E</kbd> ",
+    "通過": "Pass",
+    "完成所有時序判定。": "All mechanic snapshots completed.",
+    "練習完成，有失誤": "Practice complete with mistakes",
+    "請查看判定紀錄。": "Please check the mechanic log."
+  },
+  "keep": {}
+}

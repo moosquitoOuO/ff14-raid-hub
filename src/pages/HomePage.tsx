@@ -49,8 +49,8 @@ export function HomePage() {
       {visibleCategories.map(({ id, name }) => (
         <section className="raid-category" data-category={id} key={id} aria-labelledby={`category-${id}`}>
           <div className="section-head">
-            <div><p className="section-kicker">{id === "ultimate" ? "ULTIMATE" : "SAVAGE"}</p><h2 id={`category-${id}`} className="section-title">{name}攻略</h2></div>
-            {!category && <Link className="ghost-btn" to={`/category/${id}`}>查看{name}</Link>}
+            <div><p className="section-kicker">{id === "ultimate" ? "ULTIMATE" : "SAVAGE"}</p><h2 id={`category-${id}`} className="section-title">{name}{document.documentElement.lang === "en" ? " Guides" : "攻略"}</h2></div>
+            {!category && <Link className="ghost-btn" to={`/category/${id}`}>{document.documentElement.lang === "en" ? "View " : "查看"}{name}</Link>}
           </div>
           {category ? (
             <RaidCardList entries={categoryCardEntries({ category: id, raids: raids.filter(raid => raid.category === id) })} />

@@ -53,9 +53,10 @@ export function extractToc(markdown: string): TocItem[] {
     const match = /^(#{2,3})\s+(.+?)\s*$/.exec(line);
     if (!match) continue;
     const level = match[1].length as 2 | 3;
-    const text = match[2].replace(/[*_`]/g, "").trim();
+    const stamp = /\s*<!--guide-id: ([^>]+)-->\s*$/.exec(match[2]);
+    const text = match[2].replace(/\s*<!--guide-id: [^>]+-->\s*$/, "").replace(/[*_`]/g, "").trim();
     items.push({
-      id: uniqueHeadingId(headingAnchorBase(text), seen),
+      id: stamp?.[1] ?? uniqueHeadingId(headingAnchorBase(text), seen),
       text,
       level,
     });
@@ -72,7 +73,7 @@ export function resolveAssetUrl(src: string | undefined, imageBase: string): str
   return `${imageBase.replace(/\/$/, "")}/${cleaned}`;
 }
 
-const INTERNAL_VERSION_LINE = /^>\s*\*\*版本\*\*/;
+const INTERNAL_VERSION_LINE = /^>\s*\*\*(?:版本|Version)\*\*/i;
 const H1_VERSION_SUFFIX = /\s*[（(](?:v\d+(?:-[A-Za-z0-9]+)*|concise)[）)]\s*$/iu;
 
 function htmlishToMarkdown(fragment: string): string {

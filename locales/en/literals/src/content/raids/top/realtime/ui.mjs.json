@@ -1,0 +1,18 @@
+{
+  "translations": {
+    "點名": "Assignment",
+    "凍結・無法移動": "Frozen · Unable to Move",
+    "　強制滑行：首次移動決定方向": " · Forced slide: first movement determines direction",
+    "面向：": "Facing: ",
+    "已使用 ": "Used ",
+    "走出場地外緣": "Left the arena",
+    "機制位移落在場外": "Forced movement ended outside the arena",
+    "：莫古力站位提醒（非滅團判定） ": ": Moogle position guidance (not a wipe check) ",
+    "：實戰判定通過，莫古力站位有偏差。": ": Mechanic passed; Moogle positioning differed.",
+    "練習完成，本段實戰判定全部通過。": "Practice complete. All mechanic checks passed.",
+    " 莫古力站位另有 ": " Additional Moogle positioning guidance: ",
+    " 次提醒，其中 ": " reminders, including ",
+    " 次涉及你（不計滅團）。": " involving you (not a wipe).",
+    "蛙": "Frog"
+  }
+}
