@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import puppeteer from 'puppeteer-core';
+import path from 'node:path';
+const url=process.env.BROWSER_TEST_URL||'http://127.0.0.1:4188/workshop/tea1211-3d/index.html?test=1';
+const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',headless:true,userDataDir:process.env.CHROME_PROFILE||path.resolve('test-results/chrome'),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+const page=await browser.newPage();let errors=[];
+page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+try{
+ await page.setViewport({width:1150,height:700});await page.goto(url,{waitUntil:'networkidle0'});
+ await page.waitForFunction(()=>window.__tea1211?.snapshot().renderCalls>10,{timeout:20000});
+ const snap=()=>page.evaluate(()=>window.__tea1211.snapshot());
+ const a0=await snap();assert.equal(a0.view,'third-person');assert.ok(a0.renderCalls>40);assert.ok(a0.triangles>1000);assert.equal(a0.actors.length,8);
+ await page.select('#role','8');await page.select('#pattern','3');await page.select('#mode','demo');await page.select('#speed','2');
+ await page.click('#begin');await page.waitForFunction(()=>window.__tea1211.snapshot().t>4.3,{timeout:20000});
+ if(process.env.SCREENSHOT_DIR)await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'1211-3d-perspective.png')});
+ await page.keyboard.press('v');assert.equal((await snap()).view,'overhead');await page.waitForFunction(()=>window.__tea1211.snapshot().t>8.2);
+ if(process.env.SCREENSHOT_DIR)await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'1211-3d-overhead.png')});
+ await page.waitForFunction(()=>window.__tea1211.snapshot().over,{timeout:60000});
+ const d=await snap();assert.equal(d.booms,10);assert.equal(d.cones,4);assert.equal(d.dashes,4);assert.ok(d.actors.every(a=>!a.dead&&a.mistakes.length===0));assert.match(d.result,/成功/);
+ console.log('Complete 3D demo passed:',d.t,d.result,'all 8 actors clean.');
+ await page.select('#role','1');await page.select('#pattern','2');await page.select('#mode','practice');await page.select('#speed','1');await page.click('#resetCamera');await page.click('#begin');
+ await page.keyboard.down('w');await new Promise(r=>setTimeout(r,800));await page.keyboard.up('w');await page.keyboard.press('q');await page.keyboard.press('e');
+ const m=await snap();assert.ok(m.actors[0].y>.04);assert.ok(m.actors[0].armUntil>m.t&&m.actors[0].sprintUntil>m.t);assert.ok(m.actors[0].armCd>m.t&&m.actors[0].sprintCd>m.t);
+ await page.keyboard.press('Space');const before=await snap();await new Promise(r=>setTimeout(r,250));assert.equal((await snap()).t,before.t);
+ const box=await (await page.$('#arena')).boundingBox();await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down({button:'right'});await page.mouse.move(box.x+box.width/2+90,box.y+box.height/2+15,{steps:4});await page.mouse.up({button:'right'});
+ assert.ok(Math.abs((await snap()).orbit-before.orbit)>.1);assert.equal((await snap()).actors[0].face,before.actors[0].face);
+ await page.keyboard.press('r');const retry=await snap();assert.equal(retry.t,0);assert.equal(retry.pattern,2);assert.equal(retry.role,1);assert.equal(retry.running,false);
+ await page.select('#mode','challenge');await page.select('#speed','2');await page.click('#begin');
+ await page.waitForFunction(()=>window.__tea1211.snapshot().over,{timeout:60000});
+ assert.ok((await snap()).actors[0].dead);assert.match((await snap()).result,/失敗/);
+ await page.click('#again');const previousTheme=await page.$eval('html',e=>e.dataset.theme);await page.click('#theme');assert.equal(await page.$eval('html',e=>e.dataset.theme),previousTheme==='light'?'dark':'light');if(previousTheme==='light')await page.click('#theme');assert.equal(await page.$eval('html',e=>e.dataset.theme),'light');
+ await page.setViewport({width:375,height:660,isMobile:true,hasTouch:true});await page.$eval('#touchToggle',e=>{e.checked=true;e.dispatchEvent(new Event('change'))});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ if(process.env.SCREENSHOT_DIR)await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'1211-3d-mobile.png'),fullPage:true});
+ assert.deepEqual(errors.filter(m=>!/404.*favicon|Failed to load resource: the server responded with a status of 404/.test(m)),[]);console.log('WebGL perspective + overhead, real-time full demo, keyboard and camera controls, skill cooldowns, pause/retry, challenge failure, theme and mobile smoke passed.');
+}finally{await browser.close();}

@@ -1,0 +1,134 @@
+{
+  "provenance": "Digest of reviewed TypeScript canonical trace CSV also used by the Unity 1211 C# parity check; sampled every 60 ticks at 120Hz and final tick. All numeric fields normalized to 7 decimal places; tiny near zero values treated as zero.",
+  "csvSha256": "eb7f13d21fa69111c73f23c744c5cf25d909fba1ceb2f941ef7d5f27c94cefd5",
+  "traces": {
+    "1/1": {
+      "rows": 66,
+      "sha256": "c4536dd70f62dc59587c0696d87d6cb3bdff74db721f7d45b1ede694db1d5e49"
+    },
+    "1/2": {
+      "rows": 66,
+      "sha256": "44263cc31fbe776917bb7fd4c9609f09a232ea5ab7e800e9e307d58b51100f67"
+    },
+    "1/3": {
+      "rows": 66,
+      "sha256": "8b2331c6d908afc53c5f073b5c950363877d2c1c1f724b10655e8209903c257b"
+    },
+    "1/4": {
+      "rows": 66,
+      "sha256": "f4c224e122136c32304c87a05a29ac549a3a939154af64460d8422509a193a1a"
+    },
+    "1/5": {
+      "rows": 66,
+      "sha256": "e32abf2195e5c77c95788e12db7e0dac717dfd55de19315e36ce6405221f528a"
+    },
+    "1/6": {
+      "rows": 66,
+      "sha256": "f41087004c8924cfe019adaac72c609acb4cf384190f8c890fe631c2964b74dc"
+    },
+    "1/7": {
+      "rows": 66,
+      "sha256": "2ae3390bd7e1fa4828bd22a699af9fcc4ec59baa6ed08742ade6f7f6c8a47923"
+    },
+    "1/8": {
+      "rows": 66,
+      "sha256": "d93a5989987017830eeac23fd01e7ac8feeda45257af28c68ae0ee64a4eb0f76"
+    },
+    "2/1": {
+      "rows": 66,
+      "sha256": "fa1b23c8de9c2b6b37e17a7566e92bf2807de20d1e8105e5b35f17c8168c1bdb"
+    },
+    "2/2": {
+      "rows": 66,
+      "sha256": "93bb36d370975170203e22bc3c0478be1711864b3b40c064e7c19235e8dad178"
+    },
+    "2/3": {
+      "rows": 66,
+      "sha256": "53365672fbfdccc7d289f71e1242bdc4365006d6c2f4e33555e12e705a964da8"
+    },
+    "2/4": {
+      "rows": 66,
+      "sha256": "d78855704b293e3037e3a376d377d8968c88b7eee1aa93e68f3ae991b5b9d42c"
+    },
+    "2/5": {
+      "rows": 66,
+      "sha256": "e4b7c5bde188a72acf202ed898ccdc1981e072a26bc87e11beb645ee00e5b3b9"
+    },
+    "2/6": {
+      "rows": 66,
+      "sha256": "748e81c7310146e0b8e81918a3ba1eca13822346c59488c73993d826b277cb9e"
+    },
+    "2/7": {
+      "rows": 66,
+      "sha256": "5a78cef0517eea63c4c4103980ae8c8578ba3a2b6d82dc3a26fa2c0c718fed50"
+    },
+    "2/8": {
+      "rows": 66,
+      "sha256": "289ad48d24b5af610a17df1c24d797ee5459d902584719f84927c9324bc3e07e"
+    },
+    "3/1": {
+      "rows": 66,
+      "sha256": "fcee454499a033fa3f0aa58a65cb687503e90dbed9c2b3ddff20d8e6e039b429"
+    },
+    "3/2": {
+      "rows": 66,
+      "sha256": "d0f0c1c556614c135a9285d4b5eda344f802b8c77c847ee18c37cf16f498e505"
+    },
+    "3/3": {
+      "rows": 66,
+      "sha256": "04fcedd27113f18af005284da8940e10b660ad32bf296cc1b8780b2ee81e86ad"
+    },
+    "3/4": {
+      "rows": 66,
+      "sha256": "ab0240c405aac4e80598fddbbaa4e77e20f3e0294b9e6b5f9df02a60d2af9b2e"
+    },
+    "3/5": {
+      "rows": 66,
+      "sha256": "743786e7a9362d152c290f7746d3753a4f2ff2fe6f100d97e67225a0769104b8"
+    },
+    "3/6": {
+      "rows": 66,
+      "sha256": "50cbc4470bec30fc90b34c79e235b329f1f5304de67f7a88803f5775f6f1b3ac"
+    },
+    "3/7": {
+      "rows": 66,
+      "sha256": "0a6eacd0d94c5d18304a2bca6d596b3b00b8d50064ae3cedf7a61924f9a21f67"
+    },
+    "3/8": {
+      "rows": 66,
+      "sha256": "aad1eb32f74d5a788887c485c494f277e3a1ea231ba1c2505bdeac28dfd11412"
+    },
+    "4/1": {
+      "rows": 66,
+      "sha256": "6648f2c60ec7f0337f7077284c0a83d38aa86c0138fdb18970c20b9b377664bd"
+    },
+    "4/2": {
+      "rows": 66,
+      "sha256": "7b1faceb341fdca23790c04fc6399ff54642d6a255e219b47accda7864f2cfd1"
+    },
+    "4/3": {
+      "rows": 66,
+      "sha256": "6f12230eb10cc3f39b05055159eb1c945f5f72905178daa42d0783cbf6d21d6c"
+    },
+    "4/4": {
+      "rows": 66,
+      "sha256": "1aa6b1b4dd4945f279d2d5cd549c81e0c58619190e0b44f6b71cb5dc777badc1"
+    },
+    "4/5": {
+      "rows": 66,
+      "sha256": "bfb08d47f8b34f91b60ea36294e533f92c734fe52071d0a2b6adb37b6e067185"
+    },
+    "4/6": {
+      "rows": 66,
+      "sha256": "7605ff707a778908ab5e905609694eed9a6c869a65bdbc75cd6eb9153c9f8028"
+    },
+    "4/7": {
+      "rows": 66,
+      "sha256": "4183c942d354d762d0fcac4848fc13e2123e260b1c679b0c0c5032ebf7a69100"
+    },
+    "4/8": {
+      "rows": 66,
+      "sha256": "c6b001a626ba4acef255dafc1c2279ac8b638f8d795f219dc2c537f485746d5c"
+    }
+  }
+}

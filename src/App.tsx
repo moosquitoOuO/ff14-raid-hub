@@ -8,6 +8,7 @@ import { HomePage } from "./pages/HomePage";
 import { PhasePage } from "./pages/PhasePage";
 import { SavageSeriesPage } from "./pages/SavageSeriesPage";
 import { RaidPage } from "./pages/RaidPage";
+import { WorkshopPage, WorkshopTrainerPage } from "./pages/WorkshopPage";
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
@@ -20,6 +21,8 @@ export function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/workshop" element={<WorkshopPage />} />
+        <Route path="/workshop/:toolId" element={<WorkshopTrainerPage theme={theme} />} />
         <Route path="/category/:categoryId" element={<HomePage />} />
         <Route path="/category/savage/:seriesId" element={<SavageSeriesPage />} />
         <Route path="/feedback" element={<FeedbackPage />} />

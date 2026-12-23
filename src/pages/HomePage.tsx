@@ -4,6 +4,7 @@ import { raidCategories } from "../data/raidCategories";
 import { PartyHero } from "../components/PartyHero";
 import { RaidCrest } from "../components/RaidCrest";
 import { RaidCarousel } from "../components/RaidCarousel";
+import { WorkshopGlyph } from "../components/WorkshopGlyph";
 import { categoryCardEntries, RaidCardList } from "../components/RaidCards";
 import { liveRaids, livePhases } from "../data/raids";
 import { siteConfig } from "../data/siteConfig";
@@ -59,6 +60,17 @@ export function HomePage() {
         </section>
       ))}
       </div>
+      {!category && (
+        <Link className="home-workshop-entry" to="/workshop">
+          <span className="home-workshop-mark"><WorkshopGlyph /></span>
+          <span className="home-workshop-copy">
+            <span className="section-kicker">WORKSHOP</span>
+            <strong>璃娜的工作坊</strong>
+            <span>獨立練習工具與 3D 模擬體驗</span>
+          </span>
+          <span className="home-workshop-link">進入工作坊</span>
+        </Link>
+      )}
     </main>
   );
 }
