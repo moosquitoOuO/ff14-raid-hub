@@ -4,6 +4,7 @@ const glyphs: Record<string, React.ReactNode> = {
   hub: <><circle r="42" strokeDasharray="11 5"/><path d="M0-46 14-14 46 0 14 14 0 46-14 14-46 0-14-14Z"/><circle r="17"/><path d="M-36-36-23-23M36-36 23-23M36 36 23 23M-36 36-23 23"/><circle r="4" fill="currentColor"/></>,
   tea: <><circle r="19"/><circle r="30" strokeDasharray="4 5"/><path d="M0-36v8M36 0h-8M0 36v-8M-36 0h8M0-21V0L13 9"/><path d="M0-45 45 0 0 45-45 0Z"/></>,
   dsr: <><path d="M0-43-12-23-40-35-27-6-43 11-19 16-9 32 0 42 9 32 19 16 43 11 27-6 40-35 12-23Z"/><path d="M-19-4-5 4-12 19M19-4 5 4 12 19M-11-15 0-22 11-15M0 25V40"/><circle cy="2" r="4" fill="currentColor"/></>,
+  fru: <><path d="M0-43 14-18 36-27 31-2 46 17 18 20 0 44-18 20-46 17-31-2-36-27-14-18Z"/><path d="M0-34C-27-12-22 14 0 34C22 14 27-12 0-34Z M0-34V34"/><path d="M-21 0Q0-24 21 0Q0 24-21 0Z"/><circle r="4" fill="currentColor"/></>,
   uwu: <><path d="M0-43 31-14 26 24 0 43-26 24-31-14Z"/><path d="M0-26 14 0 0 26-14 0Z M-31-14-14 0-26 24M31-14 14 0 26 24"/></>,
   m5s: <><circle r="31"/><path d="M-43 0H-26L-18-17-7 20 4-31 14 12 23-8 30 0H43"/><circle r="39" strokeDasharray="2 6"/></>,
   m6s: <><path d="M-30 26Q-38-2-17-24 8-41 31-20 43-6 22 9L6 10Q-3 13 1 24 6 40-13 35Z"/><circle cx="-19" cy="-5" r="4"/><circle cx="-9" cy="-20" r="4"/><circle cx="8" cy="-22" r="4"/><circle cx="24" cy="-13" r="4"/><path d="M-6 31 34-18"/></>,

@@ -1192,6 +1192,7 @@ body::before { display: none; }
 .raid-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap:16px; }
 .raid-category + .raid-category { margin-block-start:42px; }
 [data-raid="tea"]{--raid-dark:#253351;--raid-light:#a8d5ff;}
+[data-raid="fru"]{--raid-dark:#383048;--raid-light:#f0c7e5;}
 [data-raid="uwu"]{--raid-dark:#442e27;--raid-light:#ffd597;}
 [data-raid="m5s"]{--raid-dark:#493151;--raid-light:#edbef4;}
 [data-raid="m6s"]{--raid-dark:#503341;--raid-light:#ffb7a0;}

@@ -100,7 +100,7 @@ async function smokeSimulator(spec, frame) {
     }, stateOpts);
     return "real-time-clock-start";
   }
-  if (/^(?:m[5-8]s|dsr)\//.test(spec.name)) {
+  if (/^(?:m[5-8]s|dsr|fru)\//.test(spec.name)) {
     const phase = spec.name.split("/")[1];
     if (new URL(frame.url()).searchParams.get("phase") !== phase) fail(spec.name + ": wrong iframe phase");
     await frame.waitForFunction((id) => document.querySelector("#phase")?.value === id, stateOpts, phase);

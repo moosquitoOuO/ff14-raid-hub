@@ -19,6 +19,7 @@
     "check:tea-style": "node scripts/tea-refresh-shell.mjs --check && node --test scripts/check-tea-shared-shell.test.mjs",
     "check:tea-style:browser": "node scripts/check-tea-style-browser.mjs",
     "check:dsr": "node --test scripts/dsr/*.test.mjs",
+    "check:fru": "node --test scripts/fru/*.test.mjs",
     "check:gallery": "node scripts/verify-gallery.mjs"
   },
   "dependencies": {
