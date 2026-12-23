@@ -3877,6 +3877,10 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
   window.__P2_VIEW__ = {
     read: () => ({state,roles: ROLES,roleColor: ROLE_COLOR,roleGroup: ROLE_GROUP,poisonMeta: POISON_META}),
     coach: () => ({targets:getCanonicalTargets(state.stageIdx),partner:getCurrentStagePartner(state.playerRole,state.stageIdx),active:isPlayerActivePasser(state.playerRole,state.stageIdx),edge:getChakramEdgePos(state.playerRole),earth:EARTH_BAITS[state.playerRole],mine:MINE_BAITS[state.playerRole],queueSlots:STAGE11_SLOTS,queueTolerance:FINAL_QUEUE_ROW_TOLERANCE,stageTitle:STAGES[state.stageIdx].title,compass:compassLabel,steer:goal=>safetySteer(state.playerRole,goal),escape:()=>escapeTornado(state.players[state.playerRole]),mineApproach:m=>mineApproach(state.players[state.playerRole],m)}),
+    face: (angle) => {
+      if (!state.running || state.ended || state.waitingStart || state.paused || state.demoMode || !Number.isFinite(angle)) return;
+      state.players[state.playerRole].facing=angle;
+    },
     target: (x,y) => {
       if (!state.running || state.ended || state.waitingStart || state.paused || !Number.isFinite(x) || !Number.isFinite(y)) return;
       const point=clampToArena(x,y),me=state.players[state.playerRole];me.tx=point.x;me.ty=point.y;renderArena();
