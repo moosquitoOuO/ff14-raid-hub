@@ -65,6 +65,15 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
   const iframeSrc = withThemeQuery(source, initialTheme);
   const newTabHref = withThemeQuery(source, theme);
   const [fullscreenNote, setFullscreenNote] = useState("");
+  const [p2Fullscreen, setP2Fullscreen] = useState(false);
+  const isP2 = tool.id === "tea-p2-3d";
+  useLayoutEffect(() => {
+    if (!isP2) return;
+    const sync = () => setP2Fullscreen(document.fullscreenElement === shellRef.current);
+    sync();
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, [isP2]);
 
   const fullscreen = async () => {
     setFullscreenNote("");
@@ -81,12 +90,12 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
   };
 
   return (
-    <div className="workshop-game-shell" ref={shellRef}>
+    <div className="workshop-game-shell" ref={shellRef} data-p2-workshop={isP2 ? "true" : undefined}>
       <div className="workshop-game-toolbar">
-        <span className="muted">點一下遊戲畫面即可操控</span>
+        <span className="muted">{isP2 && p2Fullscreen ? "絕亞 P2 3D 模擬器 · WASD／觸控走位 · 右鍵轉向 · V 俯視" : "點一下遊戲畫面即可操控"}</span>
         <div className="card-actions">
           <a className="ghost-btn" href={newTabHref} target="_blank" rel="noopener noreferrer">新分頁</a>
-          <button className="ghost-btn" type="button" onClick={fullscreen}>全螢幕</button>
+          <button className="ghost-btn" type="button" onClick={fullscreen} aria-pressed={isP2 ? p2Fullscreen : undefined}>{isP2 && p2Fullscreen ? "退出全螢幕" : "全螢幕"}</button>
         </div>
       </div>
       {fullscreenNote && <p role="status" className="workshop-frame-note">{fullscreenNote}</p>}

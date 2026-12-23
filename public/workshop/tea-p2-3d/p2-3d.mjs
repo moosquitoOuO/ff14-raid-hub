@@ -4,6 +4,7 @@
 import * as THREE from '../tea1211-3d/three.module.min.js';
 import {createTutorial} from './tutorial.mjs';
 import {bindRightOrbit} from '../shared/right-orbit.mjs';
+import {bindFullscreenLayout} from './fullscreen-layout.mjs';
 const $=id=>document.getElementById(id), R=20, N=1024, D=Math.PI/180;
 const bridge=window.__P2_VIEW__, box=$('arenaSvg').parentElement;
 const v=(x,y,h=0)=>new THREE.Vector3(x*R,h,y*R);
@@ -69,9 +70,10 @@ class P2Arena{
     const me=players[state.playerRole],target=v(me.x,me.y,1.4),dist=this.distance;this.camera.position.copy(target).add(new THREE.Vector3(Math.sin(this.orbit)*Math.cos(this.pitch)*dist,Math.sin(this.pitch)*dist,Math.cos(this.orbit)*Math.cos(this.pitch)*dist));this.camera.lookAt(target.clone().add(new THREE.Vector3(-Math.sin(this.orbit)*3,0,-Math.cos(this.orbit)*3)));if(lesson){const lessonCamera=this.overhead?this.top:this.camera;lessonCamera.updateMatrixWorld();window.__P2_TEACHING__?.place(v(lesson.x,lesson.y,.16).project(lessonCamera));}this.scene.background.set(document.documentElement.dataset.theme==='light'?'#5b5148':'#111722');this.renderer.render(this.scene,this.overhead?this.top:this.camera);
   }
 }
-function initialise(){createTutorial(bridge);let arena;try{arena=new P2Arena()}catch(e){const p=document.createElement('p');p.className='p2-webgl-fallback';p.textContent='此裝置未能啟用 WebGL 2，保留原本 2D 練習版本，機制判定完全相同。';box.after(p);return;}
+function initialise(){createTutorial(bridge);let arena;try{arena=new P2Arena()}catch(e){const p=document.createElement('p');p.className='p2-webgl-fallback';p.textContent='此裝置未能啟用 WebGL 2，保留原本 2D 練習版本，機制判定完全相同。';box.after(p);bindFullscreenLayout();return;}
   const cv=arena.renderer.domElement,controls=document.createElement('div'),badge=document.createElement('div');controls.className='p2-camera';badge.className='p2-view-label';box.append(badge);box.after(controls);
   const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>{fn();cv.focus({preventScroll:true})});controls.append(b);return b;};const toggle=btn('V 戰術俯視',()=>arena.overhead=!arena.overhead);btn('−',()=>arena.zoom(3));btn('+',()=>arena.zoom(-3));btn('↶',()=>arena.drag(32,0));btn('↷',()=>arena.drag(-32,0));btn('鏡頭復位',()=>arena.reset());const note=document.createElement('span');note.textContent='WASD 依鏡頭走位（右鍵 W 前進、A/D 側移；V 俯視北向）｜左鍵點擊走位、拖曳只轉鏡頭｜右鍵鎖定並轉角色面向・鬆開解鎖｜觸控走位・滾輪縮放';controls.append(note);
+  bindFullscreenLayout();
   const hint=$('arenaControlHint');if(hint)hint.textContent='P 暫停・R 重試｜3D 場地與 2D 判定共用同一套腳本';
   window.addEventListener('keydown',e=>{if(e.code==='KeyV'&&!e.repeat&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();arena.overhead=!arena.overhead}});let active=null;
   const alignFacing=()=>{if(!arena.overhead)bridge.face(Math.atan2(-Math.cos(arena.orbit),-Math.sin(arena.orbit)))};
