@@ -11,8 +11,11 @@ export const siteConfig = {
   disclaimerShort: "固定團自用攻略・AI 協助編輯・僅供參考，錯漏及使用後果恕不負責。",
   locale: "zh-Hant",
   defaultTheme: "dark" as const,
-  editors: [{ name: "霜璃娜", role: "編輯" }] satisfies EditorCredit[],
+  editors: [{ name: "霜璃娜", role: "編輯" }, { name: "愛莉", role: "編輯" }] satisfies EditorCredit[],
+  reviewers: [{ name: "Jack傑哥", role: "攻略校對與模擬實測" }] satisfies EditorCredit[],
 };
 
 export const siteFullTitle = `${siteConfig.raidGroupName}｜${siteConfig.siteTitle}`;
 export const siteCreditLine = `${siteConfig.raidGroupName} · 編輯：${siteConfig.editors.map((editor) => editor.name).join("、")}`;
+
+export const siteReviewCreditLine = `攻略校對與模擬實測：${siteConfig.reviewers.map((reviewer) => reviewer.name).join("、")}`;

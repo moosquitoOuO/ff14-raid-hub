@@ -788,6 +788,9 @@ select {
   flex-wrap: wrap;
 }
 
+.footer-credits { display: flex; flex-wrap: wrap; gap: 4px 14px; min-width: 0; }
+.footer-credits > span { min-width: 0; overflow-wrap: anywhere; }
+
 @media (max-width: 900px) {
   .guide-layout {
     grid-template-columns: 1fr;
@@ -1837,3 +1840,13 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
 @keyframes raid-slide-out-right { from { transform:translateX(0); } to { transform:translateX(100%); } }
 @keyframes raid-slide-in-left { from { transform:translateX(-100%); } to { transform:translateX(0); } }
 @media (prefers-reduced-motion:reduce) { .raid-carousel .carousel-panel { animation:none!important; } }
+
+/* Workshop groups keep phases distinct without putting tools into raid categories. */
+.workshop-section + .workshop-section { margin-top: 30px; }
+.workshop-section-heading { margin-bottom: 14px; }
+.workshop-section-description { margin: 4px 0 0; color: var(--text-muted); font-size: .88rem; }
+.workshop-card-art { position: relative; }
+.workshop-phase-art { position: absolute; bottom: 10px; font-size: .76rem; font-weight: 700; letter-spacing: .1em; color: var(--brass); }
+.workshop-phase-badge { color: var(--brass-bright); }
+.workshop-strategy { margin: 4px 0 8px; font-size: .9rem; color: var(--brass-bright); font-weight: 650; }
+@media(max-width: 760px) { .workshop-card-tags { gap: 5px; } .workshop-phase-art { bottom: 12px; font-size: .72rem; } }

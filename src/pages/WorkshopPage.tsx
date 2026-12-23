@@ -1,7 +1,7 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { WorkshopGlyph } from "../components/WorkshopGlyph";
-import { workshopTools, type WorkshopTool } from "../data/workshop";
+import { workshopSections, workshopTools, type WorkshopTool } from "../data/workshop";
 import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 import { assetUrl } from "../lib/assetUrl";
 
@@ -22,30 +22,34 @@ export function WorkshopPage() {
         <div className="workshop-intro-mark"><WorkshopGlyph /></div>
       </section>
 
-      <section aria-labelledby="workshop-tools-title">
-        <div className="section-head">
-          <div>
-            <p className="section-kicker">TOOLS &amp; EXPERIMENTS</p>
-            <h2 id="workshop-tools-title" className="section-title">練習工具</h2>
+      {workshopSections.map(section => (
+        <section className="workshop-section" key={section.id} aria-labelledby={`workshop-section-${section.id}`} data-workshop-section={section.id}>
+          <div className="section-head workshop-section-heading">
+            <div>
+              <p className="section-kicker">{section.englishTitle}</p>
+              <h2 id={`workshop-section-${section.id}`} className="section-title">{section.title}</h2>
+              <p className="workshop-section-description">{section.description}</p>
+            </div>
           </div>
-        </div>
-        <div className="workshop-list">
-          {workshopTools.map(tool => (
-            <Link className="card workshop-card" key={tool.id} to={`/workshop/${tool.id}`}>
-              <div className="workshop-card-art"><WorkshopGlyph /></div>
-              <div className="workshop-card-copy">
-                <div className="workshop-card-tags">
-                  <span className="badge">3D 練習</span>
-                  <span className="workshop-version">{tool.version} · 測試版</span>
+          <div className="workshop-list">
+            {section.tools.map(tool => (
+              <Link className="card workshop-card" key={tool.id} to={`/workshop/${tool.id}`} data-workshop-tool={tool.id}>
+                <div className="workshop-card-art"><WorkshopGlyph /><span className="workshop-phase-art" aria-hidden="true">{tool.phase}</span></div>
+                <div className="workshop-card-copy">
+                  <div className="workshop-card-tags">
+                    <span className="badge workshop-phase-badge">{tool.phase} · {tool.strategy}</span>
+                    <span className="badge">3D 練習</span>
+                    <span className="workshop-version">{tool.version} · 測試版</span>
+                  </div>
+                  <h3>{tool.name}</h3>
+                  <p>{tool.description}</p>
+                  <span className="solid-btn workshop-card-action">開始練習</span>
                 </div>
-                <h3>{tool.name}</h3>
-                <p>{tool.description}</p>
-                <span className="solid-btn workshop-card-action">開始練習</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
       <p className="workshop-note">非官方 AI 輔助製作工具，僅供走位練習；遊戲實際判定請以實戰為準。</p>
     </main>
   );
@@ -119,8 +123,9 @@ export function WorkshopTrainerPage({ theme }: { theme: ThemeKind }) {
       <Link className="back-link" to="/workshop">返回璃娜的工作坊</Link>
       <section className="phase-hero workshop-tool-heading">
         <div>
-          <span className="eyebrow">工作坊 · {tool.version} 測試版</span>
+          <span className="eyebrow">工作坊 · {tool.phase} · {tool.version} 測試版</span>
           <h1>{tool.name}</h1>
+          <p className="workshop-strategy">{tool.strategy}</p>
           <p className="lede">即時 3D 走位練習，需支援 WebGL 的瀏覽器，建議使用電腦、鍵盤與滑鼠；手機可用畫面上的觸控按鍵。</p>
         </div>
       </section>
@@ -128,15 +133,15 @@ export function WorkshopTrainerPage({ theme }: { theme: ThemeKind }) {
       <section className="card workshop-instructions" aria-labelledby="workshop-controls-title">
         <h2 id="workshop-controls-title">操作方式</h2>
         <dl>
-          <div><dt><kbd>WASD</kbd></dt><dd>走位</dd></div>
-          <div><dt>右鍵拖曳・滾輪</dt><dd>旋轉鏡頭、縮放</dd></div>
-          <div><dt><kbd>J</kbd> / <kbd>L</kbd></dt><dd>角色轉向</dd></div>
-          <div><dt><kbd>V</kbd></dt><dd>切換第三人稱／戰術俯視</dd></div>
-          <div><dt><kbd>Q</kbd> / <kbd>E</kbd></dt><dd>防擊退／疾跑</dd></div>
-          <div><dt><kbd>Space</kbd> / <kbd>R</kbd></dt><dd>開始、暫停／重試</dd></div>
+          {tool.controls.map((control, index) => (
+            <div key={index}>
+              <dt>{control.keys ? control.keys.map((key, keyIndex) => <Fragment key={key}>{keyIndex > 0 && " / "}<kbd>{key}</kbd></Fragment>) : control.label}</dt>
+              <dd>{control.action}</dd>
+            </div>
+          ))}
         </dl>
-        <p className="workshop-note">支援相機相對／固定場地方向走位切換。手機可使用畫面方向按鍵及拖曳鏡頭。本模擬器為非官方 AI 輔助編輯的練習原型，機制與碰撞屬於近似模擬，不代表遊戲精確判定。</p>
-        <Link className="ghost-btn" to="/raid/tea/p15/guide">查看 1211 圖文攻略</Link>
+        <p className="workshop-note">{tool.controlNote}本模擬器為非官方 AI 輔助編輯的練習原型，機制與碰撞屬於近似模擬，不代表遊戲精確判定。</p>
+        <Link className="ghost-btn" to={tool.guidePath}>{tool.guideLabel}</Link>
       </section>
     </main>
   );
