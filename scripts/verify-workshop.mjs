@@ -50,7 +50,7 @@ try {
       await page.waitForSelector(".home-workshop-entry", { visible: true });
       assert.equal(await page.$eval(".home-workshop-entry", el => el.getAttribute("href")), "#/workshop");
       assert.equal(await page.$$eval(".cinematic-categories > .raid-category", els => els.length), 2);
-      assert.equal(await page.$$eval(".cinematic-categories .raid-card", els => els.length), 2);
+      assert.equal(await page.$$eval(".cinematic-categories .carousel-panel--active .raid-card", els => els.length), 2);
       await fits(label + " home");
       if (screenshotDir && [1440,390].includes(width)) await page.screenshot({ path: join(screenshotDir, `home-${width}-${theme}.png`), fullPage: true });
       await page.click(".home-workshop-entry");

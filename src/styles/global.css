@@ -1819,3 +1819,21 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
  .header-actions { min-width: 0; }
  .header-nav { flex-wrap: wrap; justify-content: flex-end; }
 }
+
+/* The selected and departing raid cards share a clipped, full-size stage.
+   Both move together, including last-to-first wrap, with only one card at rest. */
+.raid-carousel .carousel-viewport { display:grid; grid-template-columns:minmax(0,1fr); overflow:hidden; border-radius:6px; touch-action:pan-y; }
+.raid-carousel .carousel-panel { grid-area:1/1; min-width:0; }
+.raid-carousel .carousel-panel .raid-card { height:100%; }
+.raid-carousel .carousel-panel .raid-card:focus-visible { outline-offset:-3px; }
+.raid-carousel .carousel-panel--outgoing { pointer-events:none; }
+.raid-carousel[data-sliding="true"] .carousel-panel { animation-duration:var(--carousel-slide-ms,560ms); animation-timing-function:cubic-bezier(.3,.75,.25,1); animation-fill-mode:both; }
+.raid-carousel[data-direction="next"] .carousel-panel--outgoing { animation-name:raid-slide-out-left; }
+.raid-carousel[data-direction="next"][data-sliding="true"] .carousel-panel--active { animation-name:raid-slide-in-right; }
+.raid-carousel[data-direction="previous"] .carousel-panel--outgoing { animation-name:raid-slide-out-right; }
+.raid-carousel[data-direction="previous"][data-sliding="true"] .carousel-panel--active { animation-name:raid-slide-in-left; }
+@keyframes raid-slide-out-left { from { transform:translateX(0); } to { transform:translateX(-100%); } }
+@keyframes raid-slide-in-right { from { transform:translateX(100%); } to { transform:translateX(0); } }
+@keyframes raid-slide-out-right { from { transform:translateX(0); } to { transform:translateX(100%); } }
+@keyframes raid-slide-in-left { from { transform:translateX(-100%); } to { transform:translateX(0); } }
+@media (prefers-reduced-motion:reduce) { .raid-carousel .carousel-panel { animation:none!important; } }

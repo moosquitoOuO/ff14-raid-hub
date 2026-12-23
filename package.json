@@ -21,6 +21,7 @@
     "check:dsr": "node --test scripts/dsr/*.test.mjs",
     "check:fru": "node --test scripts/fru/*.test.mjs",
     "check:gallery": "node scripts/verify-gallery.mjs",
+    "check:carousel": "node scripts/verify-carousel-motion.mjs",
     "check:workshop": "node scripts/verify-workshop.mjs",
     "check:workshop:engine": "node --test scripts/workshop/check-1211-3d.test.mjs",
     "check:workshop:engine:browser": "node scripts/workshop/check-1211-3d-browser.mjs"
