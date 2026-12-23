@@ -1,3 +1,9 @@
+import fruGuide1 from "../content/raids/fru/guide/p1.md?raw";
+import fruGuide2 from "../content/raids/fru/guide/p2.md?raw";
+import fruGuide3 from "../content/raids/fru/guide/p25.md?raw";
+import fruGuide4 from "../content/raids/fru/guide/p3.md?raw";
+import fruGuide5 from "../content/raids/fru/guide/p4.md?raw";
+import fruGuide6 from "../content/raids/fru/guide/p5.md?raw";
 import dsrGuide1 from "../content/raids/dsr/guide/p1.md?raw";
 import dsrGuide2 from "../content/raids/dsr/guide/p2.md?raw";
 import dsrGuide3 from "../content/raids/dsr/guide/p3.md?raw";
@@ -897,12 +903,133 @@ export const raids: RaidDefinition[] = [
   {
     id: "fru",
     shortName: "FRU",
-    name: "絕伊甸希望樂園",
+    name: "絕 光暗未來殲滅戰",
     englishName: "Futures Rewritten",
     category: "ultimate",
-    status: "coming-soon",
-    summary: "絕伊甸希望樂園。",
-    phases: [],
+    status: "live",
+    summary: "繁中服日野主流：P1–P3 Lily Doll、P4–P5 ぬけまる，啟示基準／扇前／1:7／赤爆。包含各 P 的機制圖解及即時走位練習。",
+    phases: [
+      {
+        id: "p1",
+        order: 1,
+        code: "P1",
+        name: "絕命戰士",
+        subtitle: "Fatebreaker",
+        summary: "樂園絕技、光輪召喚、罪壤刺、燃燒擊：日野優先級、ST／D4 交換及固定塔。",
+        status: "live",
+        guide: {
+          title: "P1 絕命戰士・日野圖文攻略",
+          markdown: fruGuide1,
+          imageBase: assetUrl("guides/fru"),
+          diagramCount: illustratedDiagramCount(fruGuide1),
+        },
+        simulator: {
+          title: "P1 絕命戰士・日野走位練習",
+          src: assetUrl("sims/fru/index.html?phase=p1"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p2",
+        order: 2,
+        code: "P2",
+        name: "濕婆・米特隆",
+        subtitle: "Shiva Mitron",
+        summary: "鑽石星塵、鏡中奇遇、光之失控：基本イディル及 HT 暴走。",
+        status: "live",
+        guide: {
+          title: "P2 濕婆・米特隆・日野圖文攻略",
+          markdown: fruGuide2,
+          imageBase: assetUrl("guides/fru"),
+          diagramCount: illustratedDiagramCount(fruGuide2),
+        },
+        simulator: {
+          title: "P2 濕婆・米特隆・日野走位練習",
+          src: assetUrl("sims/fru/index.html?phase=p2"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p25",
+        order: 3,
+        code: "P2.5",
+        name: "冰塊階段",
+        subtitle: "Intermission",
+        summary: "冰水晶、光水晶、近遠程分工與近戰 LB3。",
+        status: "live",
+        guide: {
+          title: "P2.5 冰塊階段・日野圖文攻略",
+          markdown: fruGuide3,
+          imageBase: assetUrl("guides/fru"),
+          diagramCount: illustratedDiagramCount(fruGuide3),
+        },
+        simulator: {
+          title: "P2.5 冰塊階段・日野走位練習",
+          src: assetUrl("sims/fru/index.html?phase=p25"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p3",
+        order: 4,
+        code: "P3",
+        name: "暗之巫女",
+        subtitle: "Oracle of Darkness",
+        summary: "時間壓縮・絕、啟示基準、暗夜舞蹈：跡部王國改及水點名換位。",
+        status: "live",
+        guide: {
+          title: "P3 暗之巫女・日野圖文攻略",
+          markdown: fruGuide4,
+          imageBase: assetUrl("guides/fru"),
+          diagramCount: illustratedDiagramCount(fruGuide4),
+        },
+        simulator: {
+          title: "P3 暗之巫女・日野走位練習",
+          src: assetUrl("sims/fru/index.html?phase=p3"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p4",
+        order: 5,
+        code: "P4",
+        name: "濕婆・米特隆＆暗之巫女",
+        subtitle: "Double Bosses",
+        summary: "光與暗的龍詩、扇前調整、1:7 分攤及時間結晶・赤爆。",
+        status: "live",
+        guide: {
+          title: "P4 濕婆・米特隆＆暗之巫女・日野圖文攻略",
+          markdown: fruGuide5,
+          imageBase: assetUrl("guides/fru"),
+          diagramCount: illustratedDiagramCount(fruGuide5),
+        },
+        simulator: {
+          title: "P4 濕婆・米特隆＆暗之巫女・日野走位練習",
+          src: assetUrl("sims/fru/index.html?phase=p4"),
+          kind: "iframe-html",
+        },
+      },
+      {
+        id: "p5",
+        order: 6,
+        code: "P5",
+        name: "潘朵拉・米特隆",
+        subtitle: "Pandora Mitron",
+        summary: "日野ぬけまる式終盤：光塵之劍、塔、距離判定及連續機制。",
+        status: "live",
+        guide: {
+          title: "P5 潘朵拉・米特隆・日野圖文攻略",
+          markdown: fruGuide6,
+          imageBase: assetUrl("guides/fru"),
+          diagramCount: illustratedDiagramCount(fruGuide6),
+        },
+        simulator: {
+          title: "P5 潘朵拉・米特隆・日野走位練習",
+          src: assetUrl("sims/fru/index.html?phase=p5"),
+          kind: "iframe-html",
+        },
+      },
+    ],
   },
 ];
 
