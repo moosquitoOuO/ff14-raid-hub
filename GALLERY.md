@@ -27,3 +27,9 @@ PY
 
 4. 把指令輸出的項目加入 `galleryPhotos`；`color` 調成照片主氛圍的 RGB 色調 (0–255)。陣列順序就是相簿與輪播順序。照片無需另外改 UI 或網站路由。
 5. 執行 `npm run build && npm run check && npm run check:gallery`；檢查圖像與手機版。若移除照片，移除 manifest 記錄與對應的三個 WebP（若已公開過，Git 歷史可能仍保有先前版本）。
+
+## 首頁分享縮圖
+
+`public/social-preview.jpg` 是首頁連結分享用的 1200×630 JPEG，取自已公開的 `memory-07-full.webp` 合照及現有 `favicon.svg` 羅盤團徽，並非新生成角色圖。若將來更換相簿主圖，先確認公開同意，再更新 `scripts/generate-social-preview.mjs` 所用照片與相符的 `index.html` 分享圖片替代文字。
+
+本機已有 Chromium、Noto Sans CJK TC 字型及專案開發依賴時，可執行 `CHROME_PATH=<Chromium 執行檔> node scripts/generate-social-preview.mjs`。變更後以 `GITHUB_ACTIONS=1 npm run build` 建置、啟動預覽伺服器，再用 `PREVIEW_URL=http://127.0.0.1:4173/ff14-raid-hub/ node scripts/check-social-preview.mjs` 檢查原始 HTML、HTTPS 正規網址、JPEG 尺寸與伺服器回應。已被社群平台擷取的舊縮圖可能仍受平台快取影響。
