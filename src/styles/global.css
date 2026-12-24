@@ -2115,10 +2115,8 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
   margin: 0;
   padding: 4px;
   list-style: none;
-  border: 1px solid var(--line-strong);
   border-radius: 8px;
   background: var(--bg-elevated);
-  box-shadow: var(--shadow);
 }
 .site-header .raid-dropdown-options[hidden] { display: none; }
 .site-header .raid-dropdown-option {
