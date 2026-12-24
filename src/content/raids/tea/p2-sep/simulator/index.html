@@ -2844,39 +2844,19 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     const s = state.stageIdx;
 
     // 1. Hazards
-    // Chakrams in Stage 2 (v9: two chakrams 180deg face to face, one dash lane through the center + two 90deg safe fans)
+    // Stage 2: the two visible chakram bodies alone identify the danger axis.
+    // No floor lane, centerline, safe fans or bait-radius preview in any live arena.
+    // The encounter's collision and timing below remain unchanged.
     if (s === 1 && !state.chakramResolved) {
       const a1 = (state.chakramAngleDeg * Math.PI) / 180;
-      // safe fans (bisector axis+90 / axis+270, +-45deg)
-      for (const k of state.mode==="practice" && state.showHints ? [1,3] : []) {
-        const bis = a1 + (k * Math.PI) / 2;
-        const R = 100;
-        const p0 = [Math.cos(bis - Math.PI / 4) * R, Math.sin(bis - Math.PI / 4) * R];
-        const p1 = [Math.cos(bis + Math.PI / 4) * R, Math.sin(bis + Math.PI / 4) * R];
-        el.layerHazards.appendChild(svgEl("path", {
-          d: "M 0 0 L " + p0[0] + " " + p0[1] + " A " + R + " " + R + " 0 0 1 " + p1[0] + " " + p1[1] + " Z",
-          fill: "rgba(56,189,248,0.12)", stroke: "rgba(56,189,248,0.45)", "stroke-width": 1, "stroke-dasharray": "3 3", class: "chakram-safe-fan",
-        }));
-        const lx = Math.cos(bis) * 70, ly = Math.sin(bis) * 70;
-        const t = svgEl("text", { x: lx, y: ly, "text-anchor": "middle", "dominant-baseline": "middle", fill: "#7dd3fc", "font-size": 5.2, "font-weight": 700, class: "chakram-safe-label" });
-        t.textContent = "安全扇區 90°";
-        el.layerHazards.appendChild(t);
-      }
       const x1 = Math.cos(a1) * 104, y1 = Math.sin(a1) * 104;
-      const x2 = -x1, y2 = -y1;
-      el.layerHazards.appendChild(svgEl("line", {
-        x1, y1, x2, y2, stroke: "rgba(244,63,94,0.38)", "stroke-width": 28, "stroke-linecap": "butt", class: "chakram-lane",
-      }));
-      el.layerHazards.appendChild(svgEl("line", {
-        x1, y1, x2, y2, stroke: "#fb7185", "stroke-width": 1.6, "stroke-dasharray": "4 3",
-      }));
-      for (const [cx, cy] of [[x1, y1], [x2, y2]]) {
-        el.layerHazards.appendChild(svgEl("circle", { cx, cy, r: 6, fill: "#f43f5e", stroke: "#fff", "stroke-width": 1, class: "chakram-orb" }));
+      for (const [cx, cy] of [[x1, y1], [-x1, -y1]]) {
+        const body = svgEl("g", { class: "chakram-body", "data-cx": cx, "data-cy": cy });
+        body.appendChild(svgEl("circle", { cx, cy, r: 6, fill: "#895366", stroke: "#efc6da", "stroke-width": 1.2 }));
+        body.appendChild(svgEl("circle", { cx, cy, r: 4, fill: "#31303e", stroke: "#f7b7d6", "stroke-width": 1.2 }));
+        body.appendChild(svgEl("circle", { cx, cy, r: 1.8, fill: "#e4d1dd", stroke: "#4c3546", "stroke-width": .7 }));
+        el.layerHazards.appendChild(body);
       }
-      // Guided edge rings
-      el.layerHazards.appendChild(svgEl("circle", {
-        cx: 0, cy: 0, r: 56, fill: "none", stroke: "rgba(251,191,36,0.38)", "stroke-width": 1.2, "stroke-dasharray": "4 4",
-      }));
     }
 
     if(s===1 && state.chakramResolved && !state.guidedResolved) for(const spot of state.guidedSpots) {

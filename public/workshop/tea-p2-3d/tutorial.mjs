@@ -75,5 +75,5 @@ export function createTutorial(bridge){
   }
   // Retry must re-arm even when no simulated time has elapsed at the first pause.
   document.addEventListener('click',e=>{if(e.target.closest('#retryStageBtn,#modalRetryStageBtn,#modalRestartBtn,#startBtn,#tea-retry'))clear();});
-  const api={get enabled(){return enabled},setEnabled,beforeTick,place,guide:()=>enabled&&active?active.goal:null,snapshot:()=>({enabled,blocked,cue:active?{...active}:null,seen:[...seen]})};window.__P2_TEACHING__=api;if(new URLSearchParams(location.search).get('mode')==='tutorial')setEnabled(true);return api;
+  const api={get enabled(){return enabled},setEnabled,beforeTick,place,guide:()=>enabled&&active&&(active.stage!==1||(blocked&&!card.hidden&&bridge.read().state.paused))?active.goal:null,snapshot:()=>({enabled,blocked,cue:active?{...active}:null,seen:[...seen]})};window.__P2_TEACHING__=api;if(new URLSearchParams(location.search).get('mode')==='tutorial')setEnabled(true);return api;
 }
