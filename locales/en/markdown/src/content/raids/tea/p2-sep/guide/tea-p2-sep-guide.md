@@ -114,9 +114,9 @@ Three rounds (segments 4, 7, 10).
 
 | See | Interpret | Do |
 |---|---|---|
-| Link-up resolves; **two opposite chakrams** outside | Single line through center; two safe 90° sectors, four people each | Follow your clock position to safe sector at wall |
+| Link-up resolves; **two opposite chakrams** outside | Mentally connect both visible chakrams along a single line through center; two safe 90° sectors, four people each | Follow your clock position to safe sector at wall |
 | On chakram line (2 players for each of 4 axes) | Going straight out would hit line | Follow 45° arc along wall into adjacent safe sector, yield to teammates |
-| Chakram dash/Optical Sight cast resolves | Wall AoE soon becomes lethal | Return along same path to inner clock spots, not into red strip |
+| Chakram dash/Optical Sight cast resolves | Wall AoE soon becomes lethal | Return along same path to inner clock spots, away from the dash path |
 | Photon | Everyone HP = 1, Nisi ticks | Healers shield; others hold positions |
 
 | Chakram axis (Figure 02) | Danger line | Safe sectors, four each | Players who arc 45° |
@@ -127,10 +127,10 @@ Three rounds (segments 4, 7, 10).
 | **NE↔SW** | Diagonal | NW: H1/D3/MT/D1<br>SE: H2/D4/ST/D2 | D1 NE→N, D2 SW→S |
 
 > [!NOTE]
-> **Tip:** Identify the line connecting both chakrams, then your side of it. Stay in your safe sector even when returning to inner circle. Original footage 3:34–4:07 shows E/W axis, H1 SW and H2 NE; remaining players spread into the two groups of four. Rotate the rule for other axes.
+> **Tip:** Sight the two chakram bodies outside the arena and mentally connect them, then identify your side of that line. There is no floor prediction line in the fight; the colored bands and safe sectors in Figure 02 are illustrations only. Stay in your safe sector even when returning to inner circle. Original footage 3:34–4:07 shows E/W axis, H1 SW and H2 NE; remaining players spread into the two groups of four. Rotate the rule for other axes.
 
 > [!WARNING]
-> **Wipe conditions:** Standing in the chakram line/red strip, staying at the wall after Optical Sight locks, treating chakrams as a cross/X instead of one line, or sharing space and colliding with other Nisi colors on retreat.
+> **Wipe conditions:** Standing in the chakram dash path, staying at the wall after Optical Sight locks, treating chakrams as a cross/X instead of one line, or sharing space and colliding with other Nisi colors on retreat.
 
 ![Figure 02 | Chakram avoidance (opposite pairs, four axes) and Optical Sight retreat](images/fig02_chakram-tc.svg)
 

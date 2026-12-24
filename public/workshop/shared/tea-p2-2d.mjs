@@ -4,7 +4,7 @@ function install(){
  if(!window.__TEA2D_BRIDGE__||!document.querySelector(".tea-controls")){requestAnimationFrame(install);return}
  const b=window.__TEA2D_BRIDGE__,arena=b.arena,{cueId,build}=p2Lessons(b);let mark=null,lastKey=null;
  const mode=document.querySelector('#tea-mode');
- const coach=create2DCoach({arena,controls:document.querySelector('.tea-controls'),onResume:()=>{b.clear();arena.focus({preventScroll:true})},onMode:on=>selectLegacy(mode,on,'challenge'),result:()=>document.querySelector('#modalSummary'),outcome:()=>{const {state:s}=b.read();return s.ended?(s.players[s.playerRole].alive?'pass':'fail'):null}});
+ const coach=create2DCoach({arena,controls:document.querySelector('.tea-controls'),onResume:()=>{if(b.read().state.stageIdx===1)marker(null);b.clear();arena.focus({preventScroll:true})},onMode:on=>{marker(null);selectLegacy(mode,on,'challenge')},result:()=>document.querySelector('#modalSummary'),outcome:()=>{const {state:s}=b.read();return s.ended?(s.players[s.playerRole].alive?'pass':'fail'):null}});
  integrateMode(mode);
  const ring=document.createElementNS('http://www.w3.org/2000/svg','circle');for(const [k,v] of Object.entries({r:4,fill:'#56edf522',stroke:'#56edf5','stroke-width':1.2,'pointer-events':'none'}))ring.setAttribute(k,v);ring.style.display='none';arena.append(ring);
  function marker(p){mark=p;ring.style.display=coach.enabled&&p?'':'none';if(p){ring.setAttribute('cx',p.x*100);ring.setAttribute('cy',p.y*100);}}
