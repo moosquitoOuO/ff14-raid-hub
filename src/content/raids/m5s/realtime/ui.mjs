@@ -3,6 +3,7 @@ import {lessonBody,pointOK} from './coach.mjs';
 import {roles,dist,resolve} from './rules.mjs';
 import {getPhases} from './phases.mjs';
 import {floorParity} from './early.mjs';
+import {drawArrowLabel} from './arrow-label.mjs';
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 const canvas=$('arena'), c=canvas.getContext('2d'), floorSize=512;
 const project=()=>{c.setTransform(floorSize/40,0,0,floorSize/40,300,300);};
@@ -117,7 +118,7 @@ function shape(o,color){
  else {circle(0,0,o.r??2);c.fill();}
  c.restore();
 }
-function label(str,x,y,color='#eaf5ff',size=1.05){c.fillStyle=color;c.font='bold '+size+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y);}
+function label(str,x,y,color='#eaf5ff',size=1.05){if(drawArrowLabel(c,str,x,y,color,size))return;c.fillStyle=color;c.font='bold '+size+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y);}
 function draw(){
  c.setTransform(1,0,0,1,0,0);c.fillStyle='#131d31';c.fillRect(0,0,600,600);project();
  const s=phase.steps[index];const f=Math.min(1,t/s.sec);

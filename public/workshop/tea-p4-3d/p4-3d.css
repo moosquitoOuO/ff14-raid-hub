@@ -3,6 +3,10 @@
    over (not above) the arena. The source 2D canvas remains available if WebGL fails. */
 .p4-canvas-wrap{isolation:isolate;position:relative}
 .p4-canvas-wrap.p4-webgl>[data-testid="arena-canvas"]{opacity:0!important;pointer-events:none!important}
+/* In WebGL this legacy ready overlay sits underneath the interactive 3D
+   canvas. Hide its duplicate start from keyboard/AT; the visible sidebar
+   still invokes its original handler, and the 2D fallback keeps its start. */
+.p4-canvas-wrap.p4-webgl>[data-testid="ready-overlay"]{visibility:hidden!important}
 #p4-3d-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;outline-offset:-3px}
 .p4-camera{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35rem;width:100%;padding:.45rem 0;color:var(--tea-muted)}
 .p4-camera button,.p4-coach-card button{border:1px solid var(--tea-border);border-radius:.55rem;padding:.52rem .75rem;min-height:44px;background:var(--tea-panel);color:var(--tea-ink);cursor:pointer;font:inherit}
