@@ -1,0 +1,35 @@
+/* Scoped to teaching cards only. Original simulator controls, layout, and
+ * canvas input remain untouched in Challenge. */
+.mentor-2d-card{
+ position:absolute;z-index:40;box-sizing:border-box;padding:clamp(4px,1.7vw,14px);
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.34em;
+ background:rgba(0,0,0,.74);color:#fff7e8;color-scheme:dark;text-align:center;
+ font-size:16px;line-height:1.28;overflow:hidden;container-type:inline-size;
+ touch-action:pan-y;pointer-events:auto;overscroll-behavior:contain;
+}
+.mentor-2d-card[hidden]{display:none!important}
+.mentor-2d-card > .lina-mentor{max-width:100%;width:100%;flex:none}
+.mentor-2d-card > strong{font-size:clamp(18px,4cqw,28px);margin:0;max-width:100%;overflow-wrap:anywhere;color:#ffe0a5;line-height:1.12;flex:none}
+.mentor-2d-card .mentor-2d-badge{font-size:12px;color:#ffe0a5;font-weight:750;flex:none}
+.mentor-2d-copy{min-height:0;min-width:0;width:100%;white-space:pre-line;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;font-size:clamp(16px,3.1cqw,21px);line-height:1.23;color:#fff7e8;scrollbar-width:thin;flex:0 1 auto;touch-action:pan-y}
+.mentor-2d-card > button{
+ min-height:44px!important;min-width:120px;max-width:100%;font-size:16px;
+ flex:none;background:#e3ba77!important;color:#20170d!important;font-weight:800;cursor:pointer;
+ padding:.35rem .7rem!important;border:1px solid #e3ba77!important;border-radius:.6rem;margin:0!important
+}
+.mentor-2d-card > button:focus-visible{outline:2px solid #fff7e8;outline-offset:-3px}
+.mentor-2d-card.lina-mentor-wide{padding-left:min(29%,205px)}
+.mentor-2d-card.lina-mentor-wide > strong,.mentor-2d-card.lina-mentor-wide > .mentor-2d-copy{width:100%}
+.mentor-2d-card.lina-mentor-wide > .lina-mentor .lina-mentor-caption{align-items:center;text-align:center}
+.mentor-2d-result[hidden],html:not(.mentor-2d-enabled) .mentor-2d-result{display:none!important}
+.mentor-2d-result{
+ display:flex;align-items:center;gap:.4rem;padding:.3rem .45rem;margin:.45rem 0;
+ border:1px solid #8cbeb35c;border-radius:.6rem;background:#263e3b35;color:inherit;font:inherit;font-size:14px;line-height:1.2;min-width:0;pointer-events:none
+}
+.mentor-2d-result[data-outcome=fail]{background:#a95e4e18;border-color:#bc7f6e64}
+.mentor-2d-result .lina-mentor-portrait{width:45px;height:50px}
+.mentor-2d-result > div{display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left;overflow-wrap:anywhere}
+@container(max-width:330px){
+ .mentor-2d-card > strong{font-size:18px}
+ .mentor-2d-copy{font-size:16px;line-height:1.17}
+}

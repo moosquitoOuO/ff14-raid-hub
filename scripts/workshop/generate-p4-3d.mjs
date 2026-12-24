@@ -10,7 +10,7 @@ const sourceDir=new URL('../../src/content/raids/tea/p4-perfect/simulator/',impo
 const sourcePath=fileURLToPath(new URL('simulator.tsx',sourceDir));
 const htmlSource=new URL('ff14-tea-p4-simulator.html',sourceDir);
 const outDir=new URL('../../public/workshop/tea-p4-3d/',import.meta.url);
-const input=readFileSync(sourcePath,'utf8');
+const input=readFileSync(sourcePath,'utf8').replace(/\/\*TEA2D_START\*\/[\s\S]*?\/\*TEA2D_END\*\//g,'');
 let source=input;
 function once(a,b){if(source.split(a).length!==2)throw Error('P4 bridge anchor changed: '+a);source=source.replace(a,b);}
 once('function shuffle<T>(arr: T[]): T[] {',`let rngState=1;
@@ -145,7 +145,7 @@ const bundle=await rolldown({input:fileURLToPath(new URL('entry.tsx',sourceDir))
 const generated=await bundle.generate({format:'iife',minify:true,comments:false});
 const js=generated.output.find(x=>x.type==='chunk').code.replace(/<\/script/gi,'<\\/script');
 await bundle.close();
-const original=readFileSync(htmlSource,'utf8');
+const original=readFileSync(htmlSource,'utf8').replace(/<!--TEA2D_START-->[\s\S]*?<!--TEA2D_END-->/g,'');
 let html=original.replace(/<script>\n[\s\S]*?\n<\/script>/,()=>'<script>\n'+js+'\n</script>');
 const hash=createHash('sha256').update(input).digest('hex');
 html=html.replace('<title>','<!-- P4 Workshop generated from canonical TSX SHA256 '+hash+' -->\n<title>').replace('FF14 絕亞歷山大 P4（完美亞歷山大）互動模擬器 — 子言/魚子醬攻略','FF14 絕亞歷山大 P4 3D 模擬器 — 魚子醬打法').replace('</head>','<link rel="stylesheet" href="./p4-3d.css">\n</head>');

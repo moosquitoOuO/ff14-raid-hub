@@ -1,0 +1,6 @@
+{
+  "translations": {
+    "牆線離牆過遠會受到持續傷害，沿自己負責的牆側移動。": "The wall tether deals repeated damage if too far away. Move along your assigned wall.",
+    "狂暴不能靠走位躲避；本練習不判定輸出過關。": "Enrage cannot be dodged. This practice does not evaluate a DPS clear."
+  }
+}

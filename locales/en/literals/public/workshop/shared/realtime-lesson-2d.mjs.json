@@ -1,0 +1,33 @@
+{
+  "translations": {
+    "場中央附近": "near the center",
+    "側（距中心約 ": " side (about ",
+    "指定站位會在結算時判定，請留在目標範圍內。": "Your assigned position is checked when the attack resolves. Stay within the target area.",
+    "個人範圍不能重疊，與隊友保持 ": "Personal AoEs must not overlap. Keep at least ",
+    "y 以上間距。": "y between teammates.",
+    "與指定組員分攤，避免少人或其他組混入。": "Stack with your assigned group; do not leave it short or mix with another group.",
+    "和指定搭檔會合，其他組的爆炸不能碰到你。": "Meet your assigned partner and avoid the other groups’ explosions.",
+    "各自佔一處光點，不要和別人重複。": "Take one light spot each without doubling up.",
+    "由你引導攻擊，實際引導方向不能掃到隊友。": "You are baiting this attack; keep the actual bait direction away from teammates.",
+    "在指定直線上分攤，不要和另一組混合。": "Stack on the assigned line without joining the other group.",
+    "點名": "Marked",
+    "你的狀態：": "Your status: ",
+    "滑行已鎖定方向，放開移動鍵，等待剩餘 ": "Slide direction is locked. Release movement and wait for the remaining ",
+    "y 自動滑完。": "y of automatic movement.",
+    "目前不能移動，等待拘束結束；按鍵不會改變強制位移。": "Movement is currently locked. Wait for the restraint to end; keys cannot change forced movement.",
+    "這次不需再滑行，等待下一次判定。": "No further sliding is needed this time. Wait for the next resolution.",
+    "朝提示點起滑 ": "Start sliding toward the marker for ",
+    "y；首次輸入鎖定方向，起步後放開按鍵。": "y. The first input locks the direction; release movement afterward.",
+    "跟隨": "Follow the moving cyan marker on the ",
+    "的青色移動提示點。它會按實際時間／狀態更新；避開已出現的危險區域。": ". It updates with the actual time and status; avoid active danger areas.",
+    "前往": "Move toward the cyan marker on the ",
+    "的青色提示點，留意實際範圍與判定時機。": "; watch actual AoE boundaries and resolution timing.",
+    "先觀察場上標記與攻擊範圍，再按分工處理。": "Watch the arena markers and attack areas, then perform your assignment.",
+    "面向": "Face ",
+    "，用原地轉向按鍵調整。": " using the stationary facing controls.",
+    " 秒內": " seconds before resolution",
+    "依當次讀條時機": "At the appropriate cast timing",
+    "使用 Q：": " use Q: ",
+    "避開攻擊範圍及之前留下的地面判定。": "Avoid attack areas and any lingering floor hazards."
+  }
+}

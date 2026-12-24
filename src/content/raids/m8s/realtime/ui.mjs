@@ -1,3 +1,5 @@
+import {create2DCoach} from '../../workshop/shared/mentor-2d.mjs';
+import {lessonBody,pointOK} from '../m5s/coach.mjs';
 import {tickOrbContacts,tickWolves} from './adds.mjs';
 import {roles,dist,resolve,islandAt,hit,lockSigilThreat,lockCollapse,watchLamentLinks} from './rules.mjs';
 import {getPhases,islands} from './phases.mjs';
@@ -19,6 +21,7 @@ setTheme();
 addEventListener('storage',event=>{if(event.key===themeKey||event.key===null)setTheme();});
 let phases, phase, index, t, elapsed, state, pos, fails, hero, mem, flash, mistakes, frozen, gate;
 const keys=new Set(), clicks=new Map(), DT=1/120;
+let lessonOutcome=null, lastCoachAt=-Infinity;
 const movement={KeyW:[0,-1],ArrowUp:[0,-1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyS:[0,1],ArrowDown:[0,1],KeyD:[1,0],ArrowRight:[1,0]};
 const home=(k)=>{const i=roles.indexOf(k);return [(i%4-1.5)*3,i<4?-4:5];};
 function setPhases(want){
@@ -40,6 +43,7 @@ function reset(){
  const init=phase.steps[index].initial||phase.steps[index].spawn;
  pos=Object.fromEntries(roles.map(k=>[k,[...(init?.[k]||(phase.island?islands[0]:home(k)))]]));
  keys.clear();clicks.clear();$('log').replaceChildren();$('result').textContent='';
+ lessonOutcome=null;lastCoachAt=-Infinity;coach.reset();
  $('brief').textContent=phase.checkpoints?.find(x=>x.index===index)?.brief||phase.brief||'';ss();
 }
 function ss(){
@@ -56,6 +60,7 @@ function start(){
  reset();state='running';if(phase.steps[index].breakTarget)lockCollapse(phase.steps[index],pos,mem);ss();canvas.focus({preventScroll:true});
 }
 function toggle(){
+ if(coach.paused)return;
  if(state==='running')state='paused';else if(state==='paused')state='running';else return;
  keys.clear();clicks.clear();ss();canvas.focus({preventScroll:true});
 }
@@ -176,6 +181,7 @@ function tick(){
  flash.push(...mem.resolvedShapes);
  for(const k of s.freeze||[]) frozen[k]=elapsed+1;
  const involved=result.filter(f=>f.who===hero);
+ lessonOutcome=result.length?'fail':s.enrage?null:'pass';
  if(involved.length||result.length){
    if(involved.length)mistakes++;fails++;
    const li=document.createElement('li');li.textContent=s.name+'：'+[...new Set((involved.length?involved:result).map(f=>f.msg))].join('、')+(involved.length?'（你）':'（隊友）');
@@ -183,11 +189,12 @@ function tick(){
    $('result').textContent=involved.length?'本次判定失敗，可繼續練後續。':'隊伍判定失敗，可繼續練後續。';
  } else $('result').textContent=s.name+'：判定通過';
  if(s.breakTarget&&mem.collapse?.actual!==s.breaking){
-   state='done';$('result').textContent='鎖錯平台，後續路線中斷。請重跑本段。';ss();return;
+   state='done';lessonOutcome='fail';$('result').textContent='鎖錯平台，後續路線中斷。請重跑本段。';ss();coach.updateOutcome();return;
  }
  if(index===phase.steps.length-1){
-   state='done';ss();$('result').textContent=fails?'走完了。隊伍有 '+fails+' 次失誤，其中 '+mistakes+' 次涉及你。':'練習完成，本段判定全部通過。';return;
+   state='done';lessonOutcome=fails?'fail':s.enrage?null:'pass';ss();$('result').textContent=fails?'走完了。隊伍有 '+fails+' 次失誤，其中 '+mistakes+' 次涉及你。':'練習完成，本段判定全部通過。';coach.updateOutcome();return;
  }
+ coach.updateOutcome();
  index++;t=0;mem.collapse=undefined;
  if(phase.steps[index].breakTarget)lockCollapse(phase.steps[index],pos,mem);
  ss();
@@ -252,6 +259,7 @@ function draw(){
  const base=s.boss||[0,0], dest=s.bossTo||s.bossImpact, bossMotion=s.bossImpact?Math.max(0,1-(s.sec-t)/.18):Math.min(1,f*1.65);
  const [bx,by]=dest?base.map((v,i)=>v+(dest[i]-v)*bossMotion):base;if(!s.bench){circle(bx,by,5);c.strokeStyle='#d0bcff';c.lineWidth=.13;c.stroke();circle(bx,by,1.25);c.fillStyle='#9b79da';c.fill();label(s.cue||'王',bx,by);}
  if(hints&&s.targets?.[hero]){const [x,y]=s.follow?.role===hero?s.follow.target(t,mem,elapsed):s.targetAt?.[hero]?.(t)||s.targets[hero];circle(x,y,1.15);c.strokeStyle='#e3ff84';c.lineWidth=.19;c.stroke();}
+ coach.drawTarget(c);
  for(const k of [...roles.filter(k=>k!==hero),hero]){
    const [x,y]=pos[k],focus=k===hero;
    circle(x,y,.64);c.fillStyle=focus?'#f3ef89':k[0]==='H'?'#82d9b8':k[0]==='D'?'#ff9e9e':'#80c2ff';c.fill();
@@ -269,7 +277,7 @@ function draw(){
 }
 let prev=performance.now(),acc=0,hud=-1;
 function frame(now){
- if(state==='running'){acc+=Math.min(.05,(now-prev)/1000);while(acc>=DT&&state==='running'){tick();acc-=DT;}}
+ if(state==='running'){acc+=Math.min(.05,(now-prev)/1000);while(acc>=DT&&state==='running'){if(coach.enabled&&beforeCoachTick())break;tick();acc-=DT;}}
  else acc=0;
  prev=now;
  if(hud!==Math.floor(now/70)){
@@ -280,4 +288,51 @@ function frame(now){
  }
  draw();requestAnimationFrame(frame);
 }
+
+function coaching(s){
+ const held=(frozen[hero]??0)>elapsed;
+ const extra=[];
+ let target=s.follow?.role===hero?s.follow.target(t,mem,elapsed):s.targetAt?.[hero]?.(t)||s.targets?.[hero];
+ let key=held?'held':'free',portal=false;
+ if(s.lockSigil&&hero==='ST'){
+   extra.push(s.lockSigil.tankRole==='ST'?'你是本次一仇引導坦，詠唱結束前按 Q 挑釁，避免兩個死刑集中。':'這次保留 MT 一仇，不要挑釁，避免兩個死刑集中。');
+ }
+ if(s.enrage)extra.push('狂暴不能靠走位躲避；本練習不判定輸出過關。');
+ if(phase.island&&pointOK(target)){
+  const src=islandAt(pos[hero],islands),dest=islandAt(target,islands);
+  if(src!==dest&&src>=0&&dest>=0){
+   portal=true;
+   const n=route(src,dest,s.removed||[]);
+   target=n===null?null:mouth(src,n);
+   key+=':island'+src+':'+dest;
+   extra.push(n===null?'找不到可用的相鄰島；先確認鎖島結果。':(gate[hero]??0)>elapsed?'傳送冷卻中，等冷卻結束才走向標記的門。':'走到標記的傳送門，不能直接跨越島間空隙。');
+  }else if(src===dest){extra.push('留在自己的島上處理判定，別誤踩傳送門。');}
+ }else if(pointOK(target)&&centralActive(s,t)){
+  const p=pos[hero],vx=target[0]-p[0],vy=target[1]-p[1],den=vx*vx+vy*vy;
+  const z=den?Math.max(0,Math.min(1,-(p[0]*vx+p[1]*vy)/den)):0;
+  if(Math.hypot(p[0]+z*vx,p[1]+z*vy)<8.4){
+   const a=Math.atan2(p[1],p[0]),b=Math.atan2(target[1],target[0]);
+   const sign=Math.sign(Math.atan2(Math.sin(b-a),Math.cos(b-a)))||1;
+   target=[9.45*Math.cos(a+sign*.22),9.45*Math.sin(a+sign*.22)];
+   extra.push('中央是即死區，沿外圈繞行，不要直接穿過場心。');
+  }
+ }
+ if(held)target=null;
+ if(s.follow?.role===hero)key+=':contact'+Object.keys(mem.contacts||{}).filter(k=>mem.contacts[k]).join(',');
+ return {target,key,extra,held,route:portal};
+}
+
+function beforeCoachTick(){
+ if(t!==0&&elapsed-lastCoachAt<.1)return false;
+ lastCoachAt=elapsed;
+ const s=phase.steps[index],lesson=coaching(s);
+ const show=coach.consider({key:phase.id+':'+index+':'+(lesson.key||''),title:s.name,body:lessonBody({step:s,hero,at:pos[hero],target:lesson.target,status:lesson.status??s.status?.[hero],extra:lesson.extra||[],held:lesson.held,route:lesson.route}),target:lesson.target});
+ if(show){state='paused';keys.clear();clicks.clear();ss();return true;}
+ return false;
+}
+const coach=create2DCoach({arena:canvas,controls:document.querySelector('.controls'),onResume:()=>{
+ if(state!=='paused')return;
+ state='running';keys.clear();clicks.clear();ss();canvas.focus({preventScroll:true});
+},onMode:()=>reset(),result:()=>$('result'),outcome:()=>lessonOutcome});
+
 setPhases(q.get('phase'));requestAnimationFrame(frame);

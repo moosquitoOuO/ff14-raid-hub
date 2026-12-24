@@ -459,7 +459,7 @@ export default function App() {
   const cfg = useRef({ speed, running, demo, guide, faceMouse });
   cfg.current = { speed, running, demo, guide, faceMouse };
 
-  const reset = (p?: number, m?: number, len?: boolean, keepDemo = false) => {
+  const reset = (p?: number, m?: number, len?: boolean, keepDemo = false) => {/*TEA2D_START*/(window as any).__TEA2D__?.reset();/*TEA2D_END*/
     const pat = p ?? (pattern === 0 ? 1 + Math.floor(Math.random() * 4) : pattern);
     gRef.current = makeGame(pat, m ?? me, len ?? lenient);
     shownRef.current = pat;
@@ -490,7 +490,7 @@ export default function App() {
   };
 
   useEffect(() => {
-    const down = (e: KeyboardEvent) => {
+    const down = (e: KeyboardEvent) => {/*TEA2D_START*/if((window as any).__TEA2D__?.paused)return;/*TEA2D_END*/
       const k = e.key.toLowerCase();
       const c = e.code;
       if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k) || ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(c)) e.preventDefault();
@@ -537,10 +537,10 @@ export default function App() {
       if (c.faceMouse && mouse.current.inside) face = Math.atan2(mouse.current.x - meA.x, mouse.current.y - meA.y);
       if (c.running && !g.over) {
         const steps = 3;
-        for (let i = 0; i < steps; i++) step(g, (dtReal * c.speed) / steps, { mx, my, face, turn, demo: c.demo });
+        /*TEA2D_START*/if((window as any).__TEA2D__){for(let i=0;i<steps;i++){if((window as any).__TEA2D__.before(g,c))break;step(g,(dtReal*c.speed)/steps,{mx,my,face,turn,demo:c.demo});if((window as any).__TEA2D__.before(g,c))break;}}else /*TEA2D_END*/for (let i = 0; i < steps; i++) step(g, (dtReal * c.speed) / steps, { mx, my, face, turn, demo: c.demo });
         if (g.over) setRunning(false);
       }
-      draw(canvasRef.current, g, c.guide && !c.demo, now / 1000, c.demo);
+      draw(canvasRef.current, g, c.guide && !c.demo, now / 1000, c.demo);/*TEA2D_START*/(window as any).__TEA2D__?.outcome();/*TEA2D_END*/
       hudTick += dtReal;
       if (hudTick > 0.1) {
         hudTick = 0;
@@ -575,7 +575,8 @@ export default function App() {
     setDemo(false); cfg.current.demo = false;
     setGuide(p); setLenient(p); reset(undefined, undefined, p, false);
   };
-  const toggleRun = () => { if (gRef.current.over) reset(); setRunning((r) => !r); };
+  const toggleRun = () => {/*TEA2D_START*/if((window as any).__TEA2D__?.paused)return;/*TEA2D_END*/ if (gRef.current.over) reset(); setRunning((r) => !r); };
+/*TEA2D_START*/  (window as any).__TEA2D_BRIDGE__={read:()=>({g:gRef.current,config:cfg.current,me,rows:CUES[me],tip:tipFor(me)}),arena:()=>canvasRef.current,clear:()=>{keys.current={};mouse.current.inside=false;},mode:(on:boolean)=>{setDemo(false);cfg.current.demo=false;setGuide(on);setLenient(on);cfg.current.running=false;reset(undefined,undefined,on,false);},};/*TEA2D_END*/
   const blurAfter = (fn: () => void) => (e: { currentTarget: HTMLElement }) => { fn(); e.currentTarget.blur(); };
 
   const g0 = gRef.current;

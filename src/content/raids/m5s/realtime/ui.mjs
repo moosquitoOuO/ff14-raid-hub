@@ -1,3 +1,5 @@
+import {create2DCoach} from '../../workshop/shared/mentor-2d.mjs';
+import {lessonBody,pointOK} from './coach.mjs';
 import {roles,dist,resolve} from './rules.mjs';
 import {getPhases} from './phases.mjs';
 import {floorParity} from './early.mjs';
@@ -19,6 +21,7 @@ setTheme();
 addEventListener('storage',event=>{if(event.key===themeKey||event.key===null)setTheme();});
 let phases, phase, index, t, elapsed, state, pos, fails, hero, mem, flash, mistakes, frozen;
 const keys=new Set(), clicks=new Map(), DT=1/120;
+let lessonOutcome=null, lastCoachAt=-Infinity;
 const movement={KeyW:[0,-1],ArrowUp:[0,-1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyS:[0,1],ArrowDown:[0,1],KeyD:[1,0],ArrowRight:[1,0]};
 const home=(k)=>{const i=roles.indexOf(k);return [(i%4-1.5)*3,i<4?-4:5];};
 function setPhases(want){
@@ -40,6 +43,7 @@ function reset(){
  const init=phase.steps[index].initial||phase.steps[index].spawn;
  pos=Object.fromEntries(roles.map(k=>[k,[...(init?.[k]||home(k))]]));
  keys.clear();clicks.clear();$('log').replaceChildren();$('result').textContent='';
+ lessonOutcome=null;lastCoachAt=-Infinity;coach.reset();
  $('brief').textContent=phase.checkpoints?.find(x=>x.index===index)?.brief||phase.brief||'';ss();
 }
 function ss(){
@@ -54,6 +58,7 @@ function start(){
  reset();state='running';ss();canvas.focus({preventScroll:true});
 }
 function toggle(){
+ if(coach.paused)return;
  if(state==='running')state='paused';else if(state==='paused')state='running';else return;
  keys.clear();clicks.clear();ss();canvas.focus({preventScroll:true});
 }
@@ -90,6 +95,7 @@ function tick(){
  flash.push(...mem.resolvedShapes);
  for(const k of s.freeze||[]) frozen[k]=elapsed+1;
  const involved=result.filter(f=>f.who===hero);
+ lessonOutcome=result.length?'fail':'pass';
  if(involved.length||result.length){
    if(involved.length)mistakes++;fails++;
    const li=document.createElement('li');li.textContent=s.name+'：'+[...new Set((involved.length?involved:result).map(f=>f.msg))].join('、')+(involved.length?'（你）':'（隊友）');
@@ -97,8 +103,9 @@ function tick(){
    $('result').textContent=involved.length?'本次判定失敗，可繼續練後續。':'隊伍判定失敗，可繼續練後續。';
  } else $('result').textContent=s.name+'：判定通過';
  if(index===phase.steps.length-1){
-   state='done';ss();$('result').textContent=fails?'走完了。隊伍有 '+fails+' 次失誤，其中 '+mistakes+' 次涉及你。':'練習完成，本段判定全部通過。';return;
+   state='done';lessonOutcome=fails?'fail':'pass';ss();$('result').textContent=fails?'走完了。隊伍有 '+fails+' 次失誤，其中 '+mistakes+' 次涉及你。':'練習完成，本段判定全部通過。';coach.updateOutcome();return;
  }
+ coach.updateOutcome();
  index++;t=0;ss();
 }
 function circle(x,y,r){c.beginPath();c.arc(x,y,r,0,2*Math.PI);}
@@ -137,6 +144,7 @@ function draw(){
  const base=s.boss||[0,0], bossMotion=Math.min(1,f*1.65);
  const [bx,by]=s.bossTo?base.map((v,i)=>v+(s.bossTo[i]-v)*bossMotion):base;circle(bx,by,5);c.strokeStyle='#d0bcff';c.lineWidth=.13;c.stroke();circle(bx,by,1.25);c.fillStyle='#9b79da';c.fill();label(s.cue||'王',bx,by);
  if(hints&&s.targets?.[hero]){const [x,y]=s.targets[hero];circle(x,y,1.15);c.strokeStyle='#e3ff84';c.lineWidth=.19;c.stroke();}
+ coach.drawTarget(c);
  for(const k of [...roles.filter(k=>k!==hero),hero]){
    const [x,y]=pos[k],focus=k===hero;
    circle(x,y,.64);c.fillStyle=focus?'#f3ef89':k[0]==='H'?'#82d9b8':k[0]==='D'?'#ff9e9e':'#80c2ff';c.fill();
@@ -154,7 +162,7 @@ function draw(){
 }
 let prev=performance.now(),acc=0,hud=-1;
 function frame(now){
- if(state==='running'){acc+=Math.min(.05,(now-prev)/1000);while(acc>=DT&&state==='running'){tick();acc-=DT;}}
+ if(state==='running'){acc+=Math.min(.05,(now-prev)/1000);while(acc>=DT&&state==='running'){if(coach.enabled&&beforeCoachTick())break;tick();acc-=DT;}}
  else acc=0;
  prev=now;
  if(hud!==Math.floor(now/70)){
@@ -164,4 +172,24 @@ function frame(now){
  }
  draw();requestAnimationFrame(frame);
 }
+
+function coaching(s){
+ const held=(frozen[hero]??0)>elapsed;
+ const target=s.targets?.[hero];
+ return {target:held?null:target,held,key:held?'held':'free'};
+}
+
+function beforeCoachTick(){
+ if(t!==0&&elapsed-lastCoachAt<.1)return false;
+ lastCoachAt=elapsed;
+ const s=phase.steps[index],lesson=coaching(s);
+ const show=coach.consider({key:phase.id+':'+index+':'+(lesson.key||''),title:s.name,body:lessonBody({step:s,hero,at:pos[hero],target:lesson.target,status:lesson.status??s.status?.[hero],extra:lesson.extra||[],held:lesson.held,route:lesson.route}),target:lesson.target});
+ if(show){state='paused';keys.clear();clicks.clear();ss();return true;}
+ return false;
+}
+const coach=create2DCoach({arena:canvas,controls:document.querySelector('.controls'),onResume:()=>{
+ if(state!=='paused')return;
+ state='running';keys.clear();clicks.clear();ss();canvas.focus({preventScroll:true});
+},onMode:()=>reset(),result:()=>$('result'),outcome:()=>lessonOutcome});
+
 setPhases(q.get('phase'));requestAnimationFrame(frame);

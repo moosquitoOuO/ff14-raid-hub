@@ -1,0 +1,28 @@
+{
+  "translations": {
+    "你已接近建議站位。": "You are close to the suggested position.",
+    "與 ": "Join ",
+    " 合併，別波及其他組。": " for the pair stack without hitting other groups.",
+    "這組配對不是你；不要靠近正在結算的配對。": "This is not your pair; stay away from the resolving pair.",
+    "你的分組：": "Your group: ",
+    "站入指定直線，讓正確人數分攤。": "Stand in the assigned line so the right number of players share damage.",
+    "留在指定區域，讓正確人數分攤。": "Stay in the assigned area so the right number of players share damage.",
+    "這次分攤不是你的組別；不要混入其他組。": "This is not your stack group; keep clear of other groups.",
+    "分散圈以玩家實際位置結算，別讓圈互相重疊。": "Spread circles resolve at players' actual locations, so keep them from overlapping.",
+    "每個燈光只能由一名指定玩家占用，別搶別人的燈。": "Each spotlight takes one assigned player. Don't steal someone else's light.",
+    "你負責引導扇形，避免掃到隊友。": "Bait the cone away from teammates.",
+    "讓 ": "Let ",
+    " 引導扇形，自己避開扇形。": " bait the cone; stay clear yourself.",
+    "按指定人員承受直線判定，別讓其他角色誤入。": "Only the assigned players should take the line attack.",
+    " 保持近線，不要拉得太遠。": " Stay close; don't stretch the tether.",
+    " 保持遠線，不要靠得太近。": " Stretch the tether; don't stay too close.",
+    "避開攻擊範圍；安全區以本次配置及實際走位判定。": "Avoid the attack areas; safe space depends on this pattern and your actual movement.",
+    "目前不能自由移動，先確認下一次判定。": "You cannot move freely right now; prepare for the next resolution.",
+    "這是 MMW 策略的建議站位，實際判定仍取決於走位與隊伍配置。": "This is the MMW suggested position. Actual resolution still depends on your movement and party setup.",
+    "往青色標記移動，抵達後確認分工。": "Move toward the cyan marker, then confirm your assignment.",
+    "你負責引導扇形，你的分組是 ": "Bait the cone. Your assigned group is ",
+    "；避免掃到其他組。": "; keep it away from other groups.",
+    "留在 ": "Stay in ",
+    " 的指定扇形分組，不要被其他扇形掃到。": "'s assigned cone group and stay clear of the other cones."
+  }
+}

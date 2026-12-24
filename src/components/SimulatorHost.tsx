@@ -152,6 +152,104 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
     };
   }, [phase.id]);
 
+  useEffect(() => {
+    // Only reveal an actual newly opened teaching card inside our same-origin
+    // simulator. Most 2D boards have their own scroll surface; the shell itself
+    // deliberately remains viewport-sized. Keep challenge, guides and already
+    // visible lessons stationary, and never steal the native Continue focus.
+    const frame = iframeRef.current;
+    if (!frame) return;
+    let discovery: MutationObserver | undefined;
+    let visibility: MutationObserver | undefined;
+    let resizeObserver: ResizeObserver | undefined;
+    let revealFrame = 0;
+    let lastCard: HTMLElement | null = null;
+    let wasVisible = false;
+    let child: Window | null = null;
+    const disconnect = () => {
+      discovery?.disconnect();
+      visibility?.disconnect();
+      resizeObserver?.disconnect();
+      cancelAnimationFrame(revealFrame);
+      lastCard = null;
+      child = null;
+      wasVisible = false;
+    };
+    const reveal = () => {
+      const card = lastCard;
+      if (!child || !card?.isConnected || card.hidden) return;
+      const rect = card.getBoundingClientRect();
+      if (!rect.height || !rect.width) return;
+      const fr = frame.getBoundingClientRect();
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const headerBottom = document.fullscreenElement || !header ? 0 :
+        Math.max(0, header.getBoundingClientRect().bottom);
+      // Use the intersection with the actual outer viewport, not just the
+      // iframe's CSS height. Do not resize/scroll the outer page.
+      const top = Math.max(0, headerBottom - fr.top, -fr.top);
+      const bottom = Math.min(child.innerHeight, window.innerHeight - fr.top);
+      if (bottom <= top) return;
+      let y = rect.top < top - 1 ? rect.top - top :
+        rect.bottom > bottom + 1 ? rect.bottom - bottom : 0;
+      // If a landscape/small viewport cannot show the whole board, keep the
+      // native activation button reachable. The user can scroll the child to
+      // read the rest, and we never keep repositioning it during a lesson.
+      if (rect.height > bottom - top + 1) {
+        const button = card.querySelector<HTMLElement>("#mentor2d-continue");
+        const b = button?.getBoundingClientRect();
+        y = b ? b.top < top - 1 ? b.top - top : b.bottom > bottom + 1 ? b.bottom - bottom : 0
+          : rect.top < top - 1 ? rect.top - top : 0;
+      }
+      if (Math.abs(y) > 1) child.scrollBy({ top: y, behavior: "instant" });
+    };
+    const scheduleReveal = () => {
+      cancelAnimationFrame(revealFrame);
+      revealFrame = requestAnimationFrame(reveal);
+    };
+    const connect = () => {
+      disconnect();
+      // Some authentic simulator scripts mount the shared coach after load.
+      // Discover only until it exists, then observe the card's hidden flag.
+      let doc: Document | null = null;
+      try {
+        child = frame.contentWindow;
+        doc = frame.contentDocument;
+        if (!child || !doc || child.location.origin !== window.location.origin) return;
+      } catch { return; }
+      const findCard = () => {
+        const card = doc?.querySelector<HTMLElement>("#mentor2d-card");
+        if (!card || card === lastCard) return;
+        discovery?.disconnect();
+        lastCard = card;
+        const check = () => {
+          const visible = !card.hidden;
+          if (visible && !wasVisible) scheduleReveal();
+          wasVisible = visible;
+        };
+        visibility = new MutationObserver(check);
+        visibility.observe(card, { attributes: true, attributeFilter: ["hidden"] });
+        // On viewport/fullscreen size changes the same lesson can newly clip.
+        // Observe the iframe, not contents or scroll positions.
+        resizeObserver = new ResizeObserver(() => {
+          if (!card.hidden) scheduleReveal();
+        });
+        resizeObserver.observe(frame);
+        check();
+      };
+      findCard();
+      if (!lastCard && doc.documentElement) {
+        discovery = new MutationObserver(findCard);
+        discovery.observe(doc.documentElement, { childList: true, subtree: true });
+      }
+    };
+    frame.addEventListener("load", connect);
+    connect();
+    return () => {
+      frame.removeEventListener("load", connect);
+      disconnect();
+    };
+  }, [iframeSrc]);
+
   const toggleFullscreen = async () => {
     const node = shellRef.current;
     if (!node) return;

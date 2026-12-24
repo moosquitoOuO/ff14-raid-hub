@@ -1,6 +1,6 @@
 // Presentation-only portraits. These helpers never alter the simulation,
 // input, paused state, timer, resolution, target or mechanic instructions.
-import {mentorIntro,mentorName,mentorOutcome} from './lina-mentor-tone.mjs';
+import {mentorName,mentorOutcome} from './lina-mentor-tone.mjs';
 const portraits={
   guide:new URL('./lina-mentor.webp',import.meta.url).href,
   think:new URL('./lina-think.webp',import.meta.url).href,
@@ -22,8 +22,7 @@ export function mountLinaMentor(card){
   const portrait=buildPortrait();portrait.src=portraits.guide;
   const caption=document.createElement('div');caption.className='lina-mentor-caption';
   const who=document.createElement('b');who.textContent=mentorName;
-  const intro=document.createElement('span');intro.className='lina-mentor-intro';intro.textContent=mentorIntro(0);
-  const line=document.createElement('div');line.className='lina-mentor-line';line.append(who,intro);
+  const line=document.createElement('div');line.className='lina-mentor-line';line.append(who);
   caption.append(line);
   // Keep the explicit existing pause status visible inside the same header.
   const badge=card.querySelector(':scope > .p2-tutorial-badge,:scope > .p4-coach-eyebrow,:scope:is(#p1-tutorial) > strong');
@@ -34,7 +33,6 @@ export function mountLinaMentor(card){
   new ResizeObserver(size).observe(card);
   new MutationObserver(()=>{
     if(!card.hidden&&lastHidden){
-      intro.textContent=mentorIntro(n);
       const pose=guiding[n%guiding.length];
       portrait.src=portraits[pose];mentor.dataset.pose=pose;n++;size();
     }

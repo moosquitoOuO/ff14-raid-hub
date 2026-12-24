@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 const source=new URL('../../src/content/raids/tea/p1-living-liquid/simulator/index.html',import.meta.url);
 const target=new URL('../../public/workshop/tea-p1-3d/index.html',import.meta.url);
-const original=fs.readFileSync(source,'utf8');
+const original=fs.readFileSync(source,'utf8').replace(/\/\*TEA2D_START\*\/[\s\S]*?\/\*TEA2D_END\*\//g,'').replace(/<!--TEA2D_START-->[\s\S]*?<!--TEA2D_END-->/g,'');
 let generated=original;
 function once(a,b){if(generated.split(a).length!==2)throw Error('P1 workshop adapter anchor changed: '+a);generated=generated.replace(a,b);}
 const hash=createHash('sha256').update(original).digest('hex');

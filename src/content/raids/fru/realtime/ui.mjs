@@ -1,3 +1,5 @@
+import {create2DCoach} from '../../workshop/shared/mentor-2d.mjs';
+import {lessonFor} from '../../workshop/fru-shared/coach.mjs';
 import {roles,dist,resolve,actorSlide,carrySlides,slideActive} from './rules.mjs';
 import {getPhases} from './phases.mjs';
 
@@ -50,22 +52,24 @@ function renderStatus(step){
  $('status').textContent=(values[roles.indexOf(hero)]==='—'?'':String(values[roles.indexOf(hero)]))+(step.cue?'　'+step.cue:'')+(step.slideDistance&&(!step.slideRoles||step.slideRoles.includes(hero))?'　冰面：首次移動決定滑行方向':'');
 }
 function ss(){
+ if(state==='ready'){coach.reset();lastCoachIndex=-1;lastCoachTime=-Infinity;}
  const step=phase.steps[index];
  $('mechanic').textContent=step.name;
  renderStatus(step);
- $('start').disabled=state==='running';$('readyOverlay').hidden=state!=='ready';
+ $('start').disabled=state==='running'||coach.paused;$('readyOverlay').hidden=state!=='ready';
  const a=step.action,enabled=step.action?.roles?.includes(hero);
  $('action').hidden=!enabled;
  $('action').disabled=state!=='running'||!!(mem.action&&Number.isFinite(mem.action[hero]));
  if(enabled)$('action').textContent='Q '+(a.label||'機制技能');
  $('facing').textContent='面向：'+['東','東南','南','西南','西','西北','北','東北'][((Math.round((mem.facing?.[hero]??0)/(Math.PI/4))%8)+8)%8];
- $('pause').disabled=!['running','paused'].includes(state);
+ $('pause').disabled=coach.paused||!['running','paused'].includes(state);
  $('pause').textContent=state==='paused'?'繼續':'暫停';
 }
 function start(){
- reset();state='running';ss();canvas.focus({preventScroll:true});
+ reset();state='running';ss();maybeCoach(true);if(!coach.paused)canvas.focus({preventScroll:true});
 }
 function toggle(){
+ if(coach.paused)return;
  if(state==='running')state='paused';else if(state==='paused')state='running';else return;
  keys.clear();clicks.clear();ss();canvas.focus({preventScroll:true});
 }
@@ -84,7 +88,7 @@ $('role').onchange=$('checkpoint').onchange=reset;$('phase').onchange=changePhas
 $('random').onclick=()=>{$('seed').value=String(Math.floor(Math.random()*9999999));setPhases(phase.id);};
 $('seed').onchange=()=>setPhases(phase.id);
 addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('input,select'))return;
+ if(coach.paused||e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('input,select'))return;
  if(movement[e.code]){e.preventDefault();keys.add(e.code);}
  if((e.code==='Escape'||e.code==='Space')&&!e.repeat){e.preventDefault();toggle();} if(e.code==='KeyR'&&!e.repeat){e.preventDefault();start();}
  if(e.code==='KeyQ'&&!e.repeat){e.preventDefault();action();}
@@ -95,7 +99,7 @@ addEventListener('keyup',e=>keys.delete(e.code));
 function blur(){keys.clear();clicks.clear();if(state==='running') {state='paused';ss();}}
 addEventListener('blur',blur);document.addEventListener('visibilitychange',()=>{if(document.hidden)blur();});
 for(const b of document.querySelectorAll('button[data-key]')){
- b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);clicks.set(e.pointerId,b.dataset.key);};
+ b.onpointerdown=e=>{e.preventDefault();if(coach.paused)return;b.setPointerCapture(e.pointerId);clicks.set(e.pointerId,b.dataset.key);};
  for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,e=>clicks.delete(e.pointerId));
 }
 function motion(k,v,len,s){
@@ -249,9 +253,19 @@ function draw(){
  label('北',0,-23.3,'#d4e4fc',.9);
 
 }
+const coach=create2DCoach({arena:canvas,controls:document.querySelector('.controls'),onMode:reset,onResume:()=>{state='running';keys.clear();clicks.clear();ss();canvas.focus({preventScroll:true});},result:()=>$('result'),outcome:()=>$('result').dataset.result});
+let lastCoachIndex=-1,lastCoachTime=-Infinity;
+function maybeCoach(force=false){
+ if(!coach.enabled||state!=='running')return;
+ if(!force&&lastCoachIndex===index&&t-lastCoachTime<.05-1e-6)return;
+ lastCoachIndex=index;lastCoachTime=t;
+ const lesson=lessonFor({raid:'fru',phase,step:phase.steps[index],index,t,elapsed,pos,mem,hero,frozen,slide});
+ if(!lesson)return;
+ if(coach.consider({...lesson,body:[lesson.body,lesson.why].filter(Boolean).join('\n')})){state='paused';keys.clear();clicks.clear();ss();}
+}
 let prev=performance.now(),acc=0,hud=-1;
 function frame(now){
- if(state==='running'){acc+=Math.min(.05,(now-prev)/1000);while(acc>=DT&&state==='running'){tick();acc-=DT;}}
+ if(state==='running'){acc+=Math.min(.05,(now-prev)/1000);while(acc>=DT&&state==='running'){if(coach.enabled){maybeCoach();if(state!=='running'){acc=0;break;}}const priorIndex=index;tick();acc-=DT;if(coach.enabled&&(priorIndex!==index||state==='done')){coach.updateOutcome();if(state==='done'){coach.hide();coach.updateTarget(null);}else{maybeCoach(true);if(state!=='running')acc=0;}}}}
  else acc=0;
  prev=now;
  if(hud!==Math.floor(now/70)){
@@ -260,6 +274,6 @@ function frame(now){
    $('facing').textContent='面向：'+['東','東南','南','西南','西','西北','北','東北'][((Math.round((mem.facing?.[hero]??0)/(Math.PI/4))%8)+8)%8];
    Object.assign(document.documentElement.dataset,{running:String(state==='running'),elapsed:elapsed.toFixed(3),phase:phase.id,variant:'hino',step:String(index),x:pos[hero][0].toFixed(3),y:pos[hero][1].toFixed(3)});
  }
- draw();requestAnimationFrame(frame);
+ draw();coach.drawTarget(c);requestAnimationFrame(frame);
 }
 setPhases(q.get('phase'));requestAnimationFrame(frame);

@@ -1,0 +1,8 @@
+{
+  "translations": {
+    "先集合讓初次爆炸的起點公開後再跑。": "Group up until the first explosion reveals the starting point, then move.",
+    "先辨認已經顯示的爆炸方向，再依序追已炸過的安全點。": "Identify the revealed explosion direction, then follow the safe spots after each explosion.",
+    " 號": " number"
+  },
+  "keep": {}
+}

@@ -128,7 +128,6 @@
 .lina-mentor-caption{min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}
 .lina-mentor-line{display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap;font-size:14px;line-height:1.18;color:#f7eddc}
 .lina-mentor-line b{font-size:14px;color:#bcebe4;font-weight:800;white-space:nowrap}
-.lina-mentor-intro{font-size:14px;color:#fff7e8}
 .lina-mentor-pause{font-size:12px!important;line-height:1.15!important;color:#ffe0a5!important;font-weight:700;margin:0!important}
 .arena-box :is(#p1-tutorial,#p2-tutorial-card,#coach,#lessonCard).lina-mentor-card.lina-mentor-wide,
 .p4-coach .p4-coach-card.lina-mentor-wide {padding-left:min(29%,205px)!important}
@@ -141,12 +140,12 @@
 .lina-mentor-card.lina-mentor-wide .lina-mentor-portrait{width:100%;height:auto;max-height:clamp(120px,40cqw,250px);object-fit:contain}
 .lina-mentor-card.lina-mentor-wide .lina-mentor-caption{align-items:center;text-align:center}
 .lina-mentor-card.lina-mentor-wide .lina-mentor-line{justify-content:center;line-height:1.25;font-size:16px}
-.lina-mentor-card.lina-mentor-wide .lina-mentor-line b,.lina-mentor-card.lina-mentor-wide .lina-mentor-intro{font-size:16px}
+.lina-mentor-card.lina-mentor-wide .lina-mentor-line b{font-size:16px}
 .lina-mentor-card.lina-mentor-wide .lina-mentor-pause{font-size:13px!important}
 @media(max-width:360px){
   .lina-mentor-card > .lina-mentor{gap:.3rem}
   .lina-mentor-portrait{width:29px;height:32px}
-  .lina-mentor-line,.lina-mentor-line b,.lina-mentor-intro{font-size:13px}
+  .lina-mentor-line,.lina-mentor-line b{font-size:13px}
   .lina-mentor-pause{font-size:11px!important}
 }
 /* The side portrait reserves some content width, so size desktop instruction
