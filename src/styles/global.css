@@ -881,6 +881,11 @@ select {
   max-width: 760px;
 }
 
+.feedback-workshop-note { margin: 12px 0; color: var(--text-muted); }
+.feedback-workshop-note p { margin: 0 0 8px; }
+.feedback-workshop-note .ghost-btn { min-height: 44px; }
+.feedback-source { overflow-wrap: anywhere; color: var(--text-muted); font-size: .85rem; margin: 0; }
+
 .feedback-notice {
   border-left: 3px solid var(--brass);
   background: var(--callout-note);
@@ -1788,7 +1793,8 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
 .workshop-game-shell { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--bg-elevated); border-radius: 12px; overflow: hidden; }
 .workshop-game-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .workshop-game-toolbar .muted { font-size: .8rem; }
-.workshop-game-toolbar .card-actions { margin: 0; }
+.workshop-game-toolbar .card-actions { margin: 0; min-width: 0; }
+.workshop-game-toolbar .ghost-btn { min-height: 44px; }
 .workshop-game-frame { display: block; width: 100%; height: clamp(540px, 72vh, 820px); border: 0; background: var(--code-bg); }
 .workshop-game-shell:fullscreen { border-radius: 0; border: 0; }
 .workshop-game-shell:fullscreen .workshop-game-frame { flex: 1; height: auto; min-height: 0; }

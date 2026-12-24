@@ -4,6 +4,7 @@ import { WorkshopGlyph } from "../components/WorkshopGlyph";
 import { workshopSections, workshopTools, type WorkshopTool } from "../data/workshop";
 import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 import { assetUrl } from "../lib/assetUrl";
+import { workshopFeedbackPath } from "./FeedbackPage";
 
 export function WorkshopPage() {
   useLayoutEffect(() => {
@@ -62,6 +63,7 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
   const source = assetUrl(tool.asset);
   const iframeSrc = withThemeQuery(source, initialTheme);
   const newTabHref = withThemeQuery(source, theme);
+  const feedbackHref = workshopFeedbackPath(tool.id);
   const [fullscreenNote, setFullscreenNote] = useState("");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const isP2 = tool.id === "tea-p2-3d";
@@ -148,6 +150,8 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
         <span className="muted">{responsiveFullscreen && isFullscreen ? <>{tool.name} · WASD／觸控走位 · 右鍵轉向 · V 俯視</> : "點一下遊戲畫面即可操控"}</span>
         <div className="card-actions">
           <a className="ghost-btn" href={newTabHref} target="_blank" rel="noopener noreferrer">新分頁</a>
+          {feedbackHref && <Link className="ghost-btn workshop-feedback-btn" to={feedbackHref} target="_blank"
+            rel="noopener noreferrer" aria-label="回報問題（新分頁）">回報問題</Link>}
           <button className="ghost-btn" type="button" onClick={fullscreen} aria-pressed={isFullscreen}>{isFullscreen ? "退出全螢幕" : "全螢幕"}</button>
         </div>
       </div>
@@ -202,7 +206,7 @@ export function WorkshopTrainerPage({ theme }: { theme: ThemeKind }) {
             </div>
           ))}
         </dl>
-        <p className="workshop-note">{tool.controlNote}本模擬器為非官方 AI 輔助編輯的練習原型，機制與碰撞屬於近似模擬，不代表遊戲精確判定。</p>
+        <p className="workshop-note">{tool.controlNote}{" "}本模擬器為非官方 AI 輔助編輯的練習原型，機制與碰撞屬於近似模擬，不代表遊戲精確判定。</p>
         <Link className="ghost-btn" to={tool.guidePath}>{tool.guideLabel}</Link>
       </section>
     </main>
