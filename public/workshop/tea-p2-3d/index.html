@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Generated from P2 source SHA256 ba4e92dda54615b86f2602c0f99b02df0c5fb6b58794b2582ff25b83862a9f3b; run node scripts/workshop/generate-p2-3d.mjs -->
+  <!-- Generated from P2 source SHA256 cb407bf5ca01142fa42f1afd9dda8e11cd3e88bf882a5a8cc93631d28f3f84c2; run node scripts/workshop/generate-p2-3d.mjs -->
   <title>早八健康步道｜絕亞歷山大 P2 sep改 3D 即時模擬器</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23d4a853%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%231b1408%22>P2</text></svg>" />
   <script src="../shared/initial-theme.js" data-local-key="tea-sim-theme"></script>
@@ -989,6 +989,18 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
   const FINAL_QUEUE_CONTACT_RADIUS = 0.25;
   const FINAL_QUEUE_ROW_TOLERANCE = 0.08;
   const AI_PASS_DELAY = 0.42;
+  // Hit timestamps are known; cast-start and chase distances are trainer approximations.
+  const SPIN_LOCK_AT=6.8, SPIN_PULL={x:0,y:.84}, PHOTON_LOCK_AT=7.8, PHOTON_HIT_AT=10.3,
+    PUNCH_LOCK_AT=14.3, PUNCH_HIT_AT=18.3, JUMP_CAST_AT=21.3, JUMP_RADIUS=.50;
+  const FLARE_RADIUS=.9, FLARE_HALF=Math.PI/5;
+  const coneAngle=(p,b,f)=>Math.abs(Math.atan2(Math.sin(Math.atan2(p.y-b.y,p.x-b.x)-f),Math.cos(Math.atan2(p.y-b.y,p.x-b.x)-f)));
+  const coneHit=(p,b,f,half,radius)=>dist(p,b)<=radius&&(dist(p,b)<1e-6||coneAngle(p,b,f)<=half);
+  function coneHitsCircle(p,b,f,half,radius,r){
+    if(coneHit(p,b,f,half,radius)||dist(p,b)<=r)return true;
+    if(coneAngle(p,b,f)<=half && dist(p,b)<=radius+r)return true;
+    return [-half,half].some(a=>segmentIntersectsCircle(b,{x:b.x+radius*Math.cos(f+a),y:b.y+radius*Math.sin(f+a)},p,r));
+  }
+  const SHIELD_CORE_ROLES=["D2","D4"], SHIELD_HELP_ROLES=["D3","ST"];
 
   // Opening 8-way positions on inner ring (verified f_0078.jpg)
   const EIGHT_WAY = {
@@ -1027,7 +1039,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
       duration: 10.2,
       bjCast: "待機",
       ccCast: "迴旋碎踢",
-      prompt: "光子砲剛結束，巡航驅逐者已在 C 點面向場外讀條「迴旋碎踢」（正面大扇形擊退）。請完成第一次傳毒並避開正面擊退。",
+      prompt: "光子砲剛結束，ST 先把巡航驅逐者拉到 C 點朝場外，等「迴旋碎踢」讀條鎖定再繞到背後。請完成第一次傳毒並避開正面擊退。",
       hint: "一傳固定：D1 逆時針找 MT(北)、D3 逆時針找 H1(西)、D4 逆時針找 H2(東)；ST 於迴旋碎踢讀條時穿到飛機身後找 D2 傳毒，傳完退回飛機側面。",
     },
     {
@@ -1244,8 +1256,12 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     guidedSpots: [],    // { x, y, r }
     shieldHp: 100,
     shieldBroken: false,
+    shieldHitRoles: new Set(),
+    spinLocked: false,
     stMitigated: false,
     tankMitigated: false,
+    punchResolved: false,
+    jumpSnapshot: null,
     playerVisitedEdgeForChakram: false,
     stageStartPos: { x: 0, y: 0 },
     passedThisStage: new Set(),
@@ -1443,8 +1459,12 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     state.guidedSpots = [];
     state.shieldHp = 100;
     state.shieldBroken = false;
+    state.shieldHitRoles = new Set();
+    state.spinLocked = false;
     state.stMitigated = false;
     state.tankMitigated = false;
+    state.punchResolved=false;
+    state.jumpSnapshot=null;
     state.passedThisStage = new Set();
     state.swappedPairs = new Set();
     state.pass3ColorMismatch = null;
@@ -1479,8 +1499,12 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
       guidedSpots: JSON.parse(JSON.stringify(state.guidedSpots)),
       shieldHp: state.shieldHp,
       shieldBroken: state.shieldBroken,
+      shieldHitRoles: [...state.shieldHitRoles],
+      spinLocked: state.spinLocked,
       stMitigated: state.stMitigated,
       tankMitigated: state.tankMitigated,
+      punchResolved:state.punchResolved,
+      jumpSnapshot:state.jumpSnapshot?JSON.parse(JSON.stringify(state.jumpSnapshot)):null,
       stageStartPos: { ...state.stageStartPos },
       finalQueue: state.finalQueue.map(pair => ({ ...pair })),
       pass3Stationary: [...state.pass3Stationary],
@@ -1508,8 +1532,12 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     state.guidedSpots = JSON.parse(JSON.stringify(snap.guidedSpots));
     state.shieldHp = snap.shieldHp;
     state.shieldBroken = snap.shieldBroken;
+    state.shieldHitRoles = new Set(snap.shieldHitRoles);
+    state.spinLocked = snap.spinLocked;
     state.stMitigated = snap.stMitigated;
     state.tankMitigated = snap.tankMitigated;
+    state.punchResolved=snap.punchResolved;
+    state.jumpSnapshot=snap.jumpSnapshot?JSON.parse(JSON.stringify(snap.jumpSnapshot)):null;
     state.stageStartPos = { ...snap.stageStartPos };
     state.finalQueue = snap.finalQueue.map(pair => ({ ...pair }));
     state.pass3Stationary = [...snap.pass3Stationary];
@@ -1523,6 +1551,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     state.poisonStageUsed = 0;
     state.timer = def.duration;
     state.stageElapsed = 0;
+    state.spinLocked = false;
     state.passedThisStage = new Set();
     state.swappedPairs = new Set();
     state.stPassD2Done = false;
@@ -1544,6 +1573,8 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     initScenario(state.seed);
     for (let s = 0; s < targetStageIdx; s++) {
       setupStage(s);
+      // Fast-forward past completed Spin Crusher, not its new pre-cast waypoint.
+      if(s===2)state.spinLocked=true;
       const targets = getCanonicalTargets(s);
       for (const r of ROLES) {
         state.players[r].x = targets[r].x;
@@ -1642,7 +1673,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
         t.H2 = { x: 0.24,  y: 0 };
         t.D4 = { x: 0.24,  y: 0.04 };  // CCW to H2
         t.D2 = { x: 0,     y: 0.44 };  // behind CC
-        t.ST = { x: -0.22, y: 0.62 };  // after passing D2, step to CC side (SW)
+        t.ST = state.spinLocked ? { x: -0.22, y: 0.62 } : {...SPIN_PULL}; // pull South, then retreat SW
         break;
 
       case 3: { // 1st Water/Lightning Stack (well-spaced >=0.17 to avoid poison collision)
@@ -1690,7 +1721,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
 
       case 6: { // 2nd Water/Lightning Stack + Verdict
         t.MT = { x: 0.42,  y: -0.72 }; // BJ at NE (AB)
-        t.ST = { x: -0.24, y: 0.54 };
+        t.ST = { x: -0.29, y: 0.40 }; // Face the plane NW before Plasma Shield.
         t.H1 = { x: 0,     y: -0.14 }; // healers stay center for lightning (dist 0.28 <= 0.32)
         t.H2 = { x: 0,     y: 0.14 };
         // Water stack at B: spread >=0.18 apart, all <=0.26 from waterH
@@ -1743,7 +1774,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
       }
 
       case 9: { // 3rd Water/Lightning Stack (well-spaced >=0.16 to prevent poison collision)
-        t.ST = { x: -0.72, y: 0.34 }; // CC pulled below ice (-0.72, 0.24)
+        t.ST = { x: -0.85, y: 0.32 }; // Pull CC behind the D ice from east; remain near the west rim.
         t.MT = { x: -0.18, y: -0.68 };
         t.D2 = { x: -0.16, y: 0.46 };
         // Lightning: lightH (Healer) + waterV (DPS among D134) at right of Ice Block
@@ -1817,7 +1848,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
 
   // Returns true if the player must actively move to touch their partner (AI must NOT auto-run into them)
   function isPlayerActivePasser(role, stageIdx) {
-    if (stageIdx === 2) return ["D1","D3","D4","ST"].includes(role); // D1/D3/D4 seek TH; ST seeks D2 behind CC
+    if (stageIdx === 2) return ["D1","D3","D4"].includes(role) || role==="ST" && state.spinLocked; // D1/D3/D4 seek TH; ST seeks D2 behind CC
     if (stageIdx === 5) return ["D1", "D3", "D4", "ST", "MT"].includes(role);
     if (stageIdx === 8) return !state.pass3Stationary.includes(role);
     return false;
@@ -1863,6 +1894,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     const def = STAGES[stageIdx];
     state.timer = def.duration;
     state.stageElapsed = 0;
+    state.spinLocked = false;
     state.passedThisStage = new Set();
     state.swappedPairs = new Set();
     state.stPassD2Done = false;
@@ -1960,6 +1992,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
       state.bosses.cc = { x: -0.12, y: 0.56,  facing: -Math.PI * 0.75, name: "巡航驅逐者", radius: 0.14 }; // facing NW (AD)
       state.shieldHp = 100;
       state.shieldBroken = false;
+      state.shieldHitRoles = new Set();
     } else if (stageIdx === 8) {
       state.bosses.bj = { x: 0.38,  y: -0.42, facing: 0, name: "殘暴正義號", radius: 0.16 };
       state.bosses.cc = { x: -0.12, y: 0.56,  facing: -Math.PI * 0.75, name: "巡航驅逐者", radius: 0.14 };
@@ -2011,6 +2044,8 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
       state.waterTornadoes = [];
       state.iceBlock = null;
       state.tankMitigated = false;
+      state.punchResolved=false;
+      state.jumpSnapshot=null;
       state.bosses.bj = { x: -0.42, y: -0.34, facing: Math.PI * 0.65, name: "殘暴正義號", radius: 0.16 };
       state.bosses.cc = { x: -0.44, y: 0.34,  facing: Math.PI / 2,    name: "巡航驅逐者", radius: 0.14 };
     } else if (stageIdx === 12) {
@@ -2024,11 +2059,19 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     }
 
     if(previous) for(const r of ROLES) Object.assign(state.players[r],previous[r]);
-    // Bosses keep their prior positions and walk to their next formation, following tank displacement
-    // relative to the nominal practice position until a cast locks.
+    // Continuous runs preserve actual positions; idle pursuit uses the tank.
+    // Authored goals remain for cast staging and segment-only checkpoints.
     state.bossGoals=JSON.parse(JSON.stringify(state.bosses));
     if(previousBosses) state.bosses=previousBosses;
-    if(stageIdx===12 && previous){const p=previous.D3;state.bossGoals.bj.x=p.x;state.bossGoals.bj.y=p.y;state.bosses.bj.x=p.x;state.bosses.bj.y=p.y;}
+    // Full run lands at the one actual Super Jump effect snapshot; segment
+    // practice still uses its authored starting point. No subsequent player
+    // movement can change the already resolved attack location.
+    if(stageIdx===12 && previous){
+      const p=state.jumpSnapshot;
+      if(!p)throw new Error("missing Super Jump resolution snapshot");
+      Object.assign(state.bossGoals.bj,{x:p.x,y:p.y});
+      Object.assign(state.bosses.bj,{x:p.x,y:p.y});
+    }
     if(stageIdx===8) state.pass3Hold=Object.fromEntries(ROLES.map(r=>[r,{x:state.players[r].x,y:state.players[r].y}]));
     state.rayLocked=false;state.rayDirection=null;state.windResolved=false;
     state.missilesLocked=stageIdx!==4;
@@ -2050,16 +2093,10 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     }
     // v6-gameplay: Active-pass protection so AI partner waits at holding spot instead of auto-running onto the player
     if (stageIdx === 2) {
-      // AI ST runs smooth 2-waypoint arc around CC to touch D2 then retreat SW
-      if (state.playerRole !== "ST") {
-        state.players.ST.waypoints = [
-          { x: -0.24, y: 0.62 },
-          { x: 0, y: 0.44 },
-          { x: -0.22, y: 0.62 },
-        ];
-        state.players.ST.tx = -0.24;
-        state.players.ST.ty = 0.62;
-      }
+      // Until the cast locks, ST pulls from the previous actual boss location.
+      // The selected player controls their own movement; AI uses the same pursue rule.
+      state.players.ST.waypoints = spinPullWaypoints(state.players.ST);
+      if(state.playerRole!=="ST")Object.assign(state.players.ST,{tx:state.players.ST.waypoints[0].x,ty:state.players.ST.waypoints[0].y});
     } else if (stageIdx === 5) {
       // When player is MT, D1 waits near A (0.04, -0.72) -> MT must move to A to touch D1
       if (state.playerRole === "MT") {
@@ -2225,8 +2262,8 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     } else if (stageIdx === 7) {
       // Flamethrower destroys B Water Tornado, Shield broken
       state.waterTornadoes = state.waterTornadoes.filter(w => w.id !== "wt2");
-      state.shieldBroken = true;
-      state.shieldHp = 0;
+      // Only a segment fast-forward may assume the earlier shield was broken.
+      if(silent){state.shieldBroken = true;state.shieldHp = 0;state.shieldHitRoles=new Set(SHIELD_CORE_ROLES);}
     } else if (stageIdx === 8) {
       // Pass 3 complete: complete any remaining unswapped pairs
       const seen = new Set();
@@ -2368,12 +2405,10 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
         }
       }
     } else if (s === 2) {
-      // Spin Crusher front cone (CC at (0, 0.62) facing South (+Y))
-      const cc = state.bosses.cc;
-      const angToP = Math.atan2(p.y - cc.y, p.x - cc.x);
-      let dAng = Math.abs(angToP - cc.facing);
-      if (dAng > Math.PI) dAng = 2 * Math.PI - dAng;
-      if (dist(p, cc) < 0.45 && dAng < Math.PI / 3) {
+      // Resolve the frozen actual frontal cone against the whole raid.
+      const cc=state.bosses.cc;
+      if(!state.spinLocked)errors.push("迴旋碎踢鎖定時，飛機須在 C 點並朝場外！");
+      if(ROLES.some(role=>coneHit(state.players[role],cc,cc.facing,Math.PI/3,.46))){
         errors.push("位於巡航驅逐者「迴旋碎踢」正面扇形範圍內，遭擊退致死！");
       }
       // Fixed Pass 1 pairs
@@ -2494,19 +2529,18 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
         if (closest !== "MT") {
           errors.push("MT 未成為距離殘暴正義號最近的玩家，未能成功引導大火炎放射！");
         } else {
-          // Check cone from BJ through MT hits B Water Tornado (0.76, 0)
-          const fireDir = Math.atan2(bait.y - bj.y, bait.x - bj.x);
-          const wt = state.waterTornadoes.find(w => w.id === "wt2") || { x: 0.76, y: 0 };
-          const dirToWt = Math.atan2(wt.y - bj.y, wt.x - bj.x);
-          let diff = Math.abs(fireDir - dirToWt);
-          if (diff > Math.PI) diff = 2 * Math.PI - diff;
-          if (diff > Math.PI / 3.5) {
-            errors.push("大火炎放射扇形未對準 B 點水龍捲，水龍捲未被消除！");
-          }
+          // Geometry matches the visible training cone. Hit the B tornado,
+          // preserve D ice and exclude every non-bait player at resolution.
+          const fireDir=Math.atan2(bait.y-bj.y,bait.x-bj.x);
+          const wt=state.waterTornadoes.find(w=>w.id==="wt2");
+          if(!wt||!coneHitsCircle(wt,bj,fireDir,FLARE_HALF,FLARE_RADIUS,.14))errors.push("大火炎放射扇形未對準 B 點水龍捲，水龍捲未被消除！");
+          if(state.iceBlock&&coneHitsCircle(state.iceBlock,bj,fireDir,FLARE_HALF,FLARE_RADIUS,state.iceBlock.r))errors.push("大火炎放射燒到 D 點冰塊！");
+          const hit=ROLES.filter(role=>role!=="MT"&&coneHit(state.players[role],bj,fireDir,FLARE_HALF,FLARE_RADIUS));
+          if(hit.length)errors.push("大火炎放射命中隊友："+hit.join("、")+"！");
         }
       }
       // Shield check for D2/D4 (primary shield hitters)
-      if ((r === "D2" || r === "D4") && !state.shieldBroken) {
+      if (!state.shieldBroken) {
         errors.push("未於 3 GCD 內轉火打破巡航驅逐者的「電漿護盾」，飛機狂暴團滅！");
       }
     } else if (s === 8) {
@@ -2591,30 +2625,14 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
         }
       }
     } else if (s === 11) {
-      // Double Rocket Punch + Super Jump Bait
-      const bj = state.bosses.bj;
-      let farthest = null, maxD = -1;
-      for (const x of ROLES) {
-        const d = dist(state.players[x], bj);
-        if (d > maxD) { maxD = d; farthest = x; }
+      // Punch resolves at its own earlier hit. The later jump selects the
+      // actual farthest player at the modeled ability-effect snapshot.
+      if(!state.punchResolved)errors.push("雙重火箭拳擊尚未結算。");
+      const jump=state.jumpSnapshot;
+      if(!jump||jump.role!=="D3"||jump.x<.35){
+        errors.push("D3 未前往場地對面（東南 B/3 附近）成為最遠玩家，未能單獨引導「超級跳躍」！");
       }
-      if (r === "D3") {
-        if (farthest !== "D3" || p.x < 0.35) {
-          errors.push("D3 未前往場地對面（東南 B/3 附近）成為最遠玩家，未能單獨引導「超級跳躍」！");
-        }
-      } else if (r === "MT" || r === "ST") {
-        const otherT = r === "MT" ? "ST" : "MT";
-        if (!state.tankMitigated) {
-          errors.push(`${r} 未開啟減傷分攤「雙重火箭拳擊」死刑，直接被秒殺！`);
-        }
-        if (dist(p, state.players[otherT]) > 0.22) {
-          errors.push("雙 T 未在 D 點偏下集合分攤「雙重火箭拳擊」死刑！");
-        }
-      } else {
-        if (farthest === r) {
-          errors.push("你距離正義號比 D3 更遠，搶走了 D3 的「超級跳躍」引導！");
-        }
-      }
+      if(jump?.nearby.length)errors.push("超級跳躍波及隊友："+jump.nearby.join("、")+"！");
     } else if (s === 12) {
       // Apocalyptic Ray (BJ at (0.66, 0.20) aiming toward NW (-0.75, -0.45))
       const bj = state.bosses.bj;
@@ -2634,6 +2652,16 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
 
 
 
+    if(state.stageIdx===11 && !state.jumpSnapshot){
+      const bj=state.bosses.bj;
+      const role=ROLES.reduce((far,r)=>dist(state.players[r],bj)>dist(state.players[far],bj)?r:far,ROLES[0]);
+      const land=state.players[role];
+      state.jumpSnapshot={role,x:land.x,y:land.y,nearby:ROLES.filter(r=>r!==role&&dist(state.players[r],land)<=JUMP_RADIUS)};
+      // Resolve at the actual target even on an invalid bait; the failure
+      // display then shows the real landing rather than the planned one.
+      Object.assign(bj,{x:state.jumpSnapshot.x,y:state.jumpSnapshot.y});
+      addLog("超級跳躍判定最遠玩家："+role,"info");
+    }
     const errors = validateCurrentStage();
     if (errors.length > 0) {
       triggerFail(errors);
@@ -2691,13 +2719,31 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     el.resultModal.style.display = "none";
   }
 
+  function updatePullCastUI(){
+    const stage=state.stageIdx,time=state.stageElapsed;
+    let bj=STAGES[stage].bjCast,cc=STAGES[stage].ccCast;
+    if(stage===2&&!state.spinLocked)cc="迴旋碎踢（準備）";
+    if(stage===11){
+      bj=time>=JUMP_CAST_AT?"超級跳躍（讀條）":time>=PUNCH_LOCK_AT&&time<PUNCH_HIT_AT?"雙重火箭拳擊":"待機";
+      cc=time>=PHOTON_LOCK_AT&&time<PHOTON_HIT_AT?"光子砲":"待機";
+    }else if(stage===12){
+      if(time>=6.7)bj="待機";
+      cc=time>=10.4&&time<12.9||time>=18.5&&time<21?"龍捲風":"待機";
+    }
+    if(el.bjCastText.textContent!==bj)el.bjCastText.textContent=bj;
+    if(el.ccCastText.textContent!==cc)el.ccCastText.textContent=cc;
+    if(state.mode==="challenge"){
+      const prompt=[bj,cc].filter(t=>!t.startsWith("待機")).join(" ／ ");
+      if(el.stagePrompt.textContent!==prompt)el.stagePrompt.textContent=prompt;
+    }
+  }
+
   function updateStageUI() {
     const def = STAGES[state.stageIdx];
     el.stageBadge.textContent = `階段 ${state.stageIdx + 1} / ${STAGES.length}`;
     el.stageTitle.textContent = def.title;
-    el.bjCastText.textContent = def.bjCast;
-    el.ccCastText.textContent = def.ccCast;
-    el.stagePrompt.textContent = state.mode==="challenge" ? [def.bjCast,def.ccCast].filter(t=>!t.startsWith("待機")).join(" ／ ") : def.prompt;
+    if(state.mode!=="challenge")el.stagePrompt.textContent=def.prompt;
+    updatePullCastUI();
     el.stageJumpSelect.value = String(state.stageIdx);
 
     // Practice hints strictly disabled in Challenge mode
@@ -2709,12 +2755,12 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     const r = state.playerRole;
     el.actionShieldBtn.style.display =
       state.stageIdx === 7 && ["D2", "D4", "D3", "ST"].includes(r) && !state.shieldBroken
-        ? "inline-block" : "none";
+        && !state.shieldHitRoles.has(r) ? "inline-block" : "none";
     el.actionMitBtn.style.display =
       state.stageIdx === 5 && r === "ST" && !state.stMitigated
         ? "inline-block" : "none";
     el.actionTankMitBtn.style.display =
-      state.stageIdx === 11 && (r === "MT" || r === "ST") && !state.tankMitigated
+      state.stageIdx === 11 && (r === "MT" || r === "ST") && !state.punchResolved && !state.tankMitigated
         ? "inline-block" : "none";
     el.pauseBtn.style.display = "inline-flex";
     el.pauseBtn.textContent = state.paused ? "繼續 (P)" : "暫停 (P)";
@@ -2830,8 +2876,8 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     if(s===1 && state.chakramResolved && !state.guidedResolved) for(const spot of state.guidedSpots) {
       el.layerHazards.appendChild(svgEl("circle",{cx:spot.x*100,cy:spot.y*100,r:spot.r*100,fill:"rgba(251,146,60,.38)",stroke:"#fb923c","stroke-width":1.2}));
     }
-    // Spin Crusher cone in Stage 3
-    if (s === 2) {
+    // Spin Crusher is directional only after its position/facing snapshot.
+    if (s === 2 && state.spinLocked) {
       const cc = state.bosses.cc;
       const cx = cc.x * 100, cy = cc.y * 100;
       const r = 46;
@@ -2901,8 +2947,8 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
         if (d < bestD) { bestD = d; closest = x; }
       }
       const dir = Math.atan2(state.players[closest].y - bj.y, state.players[closest].x - bj.x);
-      const cx = bj.x * 100, cy = bj.y * 100, r = 90;
-      const a1 = dir - Math.PI / 5, a2 = dir + Math.PI / 5;
+      const cx = bj.x * 100, cy = bj.y * 100, r = FLARE_RADIUS*100;
+      const a1 = dir - FLARE_HALF, a2 = dir + FLARE_HALF;
       const d = `M ${cx} ${cy} L ${cx + Math.cos(a1) * r} ${cy + Math.sin(a1) * r} A ${r} ${r} 0 0 1 ${cx + Math.cos(a2) * r} ${cy + Math.sin(a2) * r} Z`;
       el.layerHazards.appendChild(svgEl("path", { d, fill: "rgba(249,115,22,0.25)", stroke: "#fb923c", "stroke-width": 1.2 }));
     }
@@ -2942,8 +2988,16 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
       }
     }
 
-    // Apocalyptic Ray cone in Stage 12 (finite range r=100, stopping well before NW 7-player safe edge)
-    if (s === 12) {
+    // Jump is a location effect on the farthest player. Optional guide mode
+    // shows the current (not locked) bait radius while the visual cast runs.
+    if(s===11&&(state.jumpSnapshot||state.stageElapsed>=JUMP_CAST_AT&&state.mode==="practice"&&state.showHints)){
+      const bj=state.bosses.bj,role=ROLES.reduce((far,r)=>dist(state.players[r],bj)>dist(state.players[far],bj)?r:far,ROLES[0]);
+      const p=state.jumpSnapshot??state.players[role];
+      el.layerHazards.appendChild(svgEl("circle",{cx:p.x*100,cy:p.y*100,r:JUMP_RADIUS*100,fill:"rgba(249,115,22,0.18)",stroke:"#fb923c","stroke-width":1.2,"stroke-dasharray":"4 3"}));
+    }
+
+    // Apocalyptic Ray cone ends before BJ resumes owner pursuit.
+    if (s === 12 && state.stageElapsed<6.7) {
       const bj = state.bosses.bj;
       const rayDir = state.rayDirection ?? Math.atan2(-0.45 - bj.y, -0.75 - bj.x);
       const cx = bj.x * 100, cy = bj.y * 100, r = 100;
@@ -3216,7 +3270,11 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     const targets = getCanonicalTargets(s);
     let goal = s===1 && !state.chakramResolved ? getChakramEdgePos(r) : s===4 && !state.minesLocked && EARTH_BAITS[r] ? (state.missilesLocked?MINE_BAITS:EARTH_BAITS)[r] : targets[r];
 
-    if (s === 2 && isPlayerActivePasser(r, 2) && !state.passedThisStage.has(r)) {
+    if(s===2 && r==="ST" && !state.spinLocked){
+      if(!me.waypoints.length)me.waypoints=spinPullWaypoints(me);
+      if(me.waypoints.length>1&&dist(me,me.waypoints[0])<.035)me.waypoints.shift();
+      goal=me.waypoints[0];
+    } else if (s === 2 && isPlayerActivePasser(r, 2) && !state.passedThisStage.has(r)) {
       const partner = getCurrentStagePartner(r, 2);
       if (partner) goal = { x: state.players[partner].x, y: state.players[partner].y };
     } else if (s === 5 && r === "ST") {
@@ -3231,11 +3289,6 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     } else if (s === 5 && isPlayerActivePasser(r, 5) && !state.passedThisStage.has(r)) {
       const partner = getCurrentStagePartner(r, 5);
       if (partner) goal = { x: state.players[partner].x, y: state.players[partner].y };
-    } else if (s === 7 && ["D2", "D4", "D3", "ST"].includes(r) && !state.shieldBroken && state.stageElapsed >= 1.1 && shieldFront(r)) {
-      state.shieldHp = 0;
-      state.shieldBroken = true;
-      addLog("[示範] 轉火打破電漿護盾！", "ok");
-      updateStageUI();
     } else if (s === 8 && !state.pass3Stationary.includes(r) && !state.passedThisStage.has(r)) {
       const partner = state.pass3Partners[r];
       if (partner) goal = { x: state.players[partner].x, y: state.players[partner].y };
@@ -3261,6 +3314,24 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
       const m = String(err && err.stack || err);
       if (m !== lastTickErr) { lastTickErr = m; console.error("[tick]", m); }
     }
+  }
+  function spinPullWaypoints(p){
+    if(dist(p,SPIN_PULL)<.035 || p.y>.70)return [{...SPIN_PULL}];
+    const side=p.x<0?-.24:.24;
+    return [{x:side,y:.62},{...SPIN_PULL}];
+  }
+  function lockSpinCrusher(){
+    const cc=state.bosses.cc;
+    state.spinLocked=true;
+    if(Math.abs(cc.x)>.18 || cc.y<.50 || cc.y>.78 || Math.sin(cc.facing)<.70){
+      triggerFail(["迴旋碎踢鎖定時，飛機須在 C 點並朝場外！"]);return false;
+    }
+    if(state.playerRole!=="ST"){
+      const st=state.players.ST;
+      st.waypoints=[{x:-.24,y:.62},{x:0,y:.44},{x:-.22,y:.62}];
+      Object.assign(st,{tx:st.waypoints[0].x,ty:st.waypoints[0].y});
+    }
+    addLog("迴旋碎踢已鎖定面向，ST 可繞到飛機背後！","info");updateStageUI();return true;
   }
   function rayHits(p,b,direction){
     const angle=Math.atan2(p.y-b.y,p.x-b.x);
@@ -3362,17 +3433,49 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
         }
       }
 
-      // Follow tanks relative to canonical formations; lock cast locations after travel.
-      if(state.stageElapsed<Math.min(4,STAGES[state.stageIdx].duration*.45) && state.bossGoals){
-        const canonical=getCanonicalTargets(state.stageIdx);
+      // Idle bosses pursue only their own tank. Distances/speed are normalized
+      // training approximations. Casting/forced-position stages take precedence.
+      if(state.bossGoals){
         for(const [key,tank] of [["bj","MT"],["cc","ST"]]){
-          const b=state.bosses[key],g=state.bossGoals[key],t=state.players[tank],c=canonical[tank];
-          let x=g.x,y=g.y;
-          if([3,4,6,9].includes(state.stageIdx) && c){x+=Math.max(-.25,Math.min(.25,t.x-c.x));y+=Math.max(-.25,Math.min(.25,t.y-c.y));}
-          if(state.stageIdx===12 && key==="bj"){x=state.stageSnapshot?.players.D3.x??g.x;y=state.stageSnapshot?.players.D3.y??g.y;}
-          const d=Math.hypot(x-b.x,y-b.y),k=d?Math.min(d,dt*.8)/d:0;
-          b.x+=(x-b.x)*k;b.y+=(y-b.y)*k;if(!state.rayLocked)b.facing=g.facing;
+          const b=state.bosses[key],g=state.bossGoals[key],t=state.players[tank],stage=state.stageIdx,time=state.stageElapsed;
+          let stop=key==="bj"
+            ? ({0:.20,2:.20,3:.30,5:.24,6:.28,8:.22,9:.22})[stage]
+            : ({0:.16,3:.19,4:.19,5:.19,6:.19,8:.19,9:.14})[stage];
+          if(stage===2 && key==="cc" && !state.spinLocked)stop=.18;
+          if(stage===11){
+            if(key==="bj" && (time<PUNCH_LOCK_AT || time>=PUNCH_HIT_AT && time<JUMP_CAST_AT))stop=.22;
+            if(key==="cc" && (time<PHOTON_LOCK_AT || time>=PHOTON_HIT_AT))stop=.19;
+          }
+          if(stage===12){
+            if(key==="bj" && time>=6.7)stop=.22;
+            if(key==="cc" && !(time>=10.4 && time<12.9 || time>=18.5 && time<21))stop=.19;
+          }
+          if(stop!==undefined){
+            const dx=t.x-b.x,dy=t.y-b.y,d=Math.hypot(dx,dy);
+            const travel=Math.min(Math.max(0,d-stop),dt*.8);
+            if(d>1e-6){b.x+=dx/d*travel;b.y+=dy/d*travel;b.facing=Math.atan2(dy,dx);}
+          }else if(stage===10){
+            // Preserve actual pull position; wind presentation turns north.
+            b.facing=g.facing;
+          }
+          // Other cast states are frozen, including Spin Crusher and actual
+          // shield position/facing. Stage 12 setup itself performs Super Jump.
         }
+      }
+      if(state.stageIdx===2 && !state.spinLocked && state.stageElapsed+dt>=SPIN_LOCK_AT){
+        if(!lockSpinCrusher())return;
+      }
+      if(state.stageIdx===11 && state.stageElapsed<PUNCH_HIT_AT && state.stageElapsed+dt>=PUNCH_HIT_AT){
+        if(dist(state.players.MT,state.players.ST)>.22){triggerFail(["雙 T 未在 D 點偏下集合分攤「雙重火箭拳擊」死刑！"]);return;}
+        if(["MT","ST"].includes(state.playerRole)&&!state.tankMitigated){triggerFail([`${state.playerRole} 未開啟減傷分攤「雙重火箭拳擊」死刑，直接被秒殺！`]);return;}
+        state.punchResolved=true;
+        addLog("雙重火箭拳擊判定通過。","ok");updateStageUI();
+      }
+      if(state.stageIdx===7 && state.stageElapsed>=1.1 && !state.shieldBroken){
+        for(const r of SHIELD_CORE_ROLES){
+          if(r!==state.playerRole || state.demoMode)hitPlasmaShield(r);
+        }
+        if(state.demoMode)for(const r of SHIELD_HELP_ROLES)hitPlasmaShield(r);
       }
       if(state.stageIdx===4 && !state.missilesLocked && state.stageElapsed+dt>=EARTH_BAIT_AT){
         const bait=snapshotBait("飛彈",EARTH_BAITS,.14);if(!bait)return;
@@ -3423,7 +3526,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
         }
       }
       // Stage 3 D2 perspective: AI ST smooth path behind CC to touch D2, then retreat SW
-      if (state.stageIdx === 2 && state.playerRole === "D2" && !state.stPassD2Done && state.stageElapsed >= AI_PASS_DELAY) {
+      if (state.stageIdx === 2 && state.playerRole === "D2" && state.spinLocked && !state.stPassD2Done && state.stageElapsed >= AI_PASS_DELAY) {
         const stP = state.players.ST;
         if (dist(me, { x: 0, y: 0.44 }) <= 0.24 && stP.waypoints && stP.waypoints.length <= 2) {
           stP.waypoints = [{ x: me.x, y: me.y }, { x: -0.22, y: 0.62 }];
@@ -3457,6 +3560,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
             : Object.entries(state.pass3Partners).filter(([a, b]) => a < b);
         for (const [a, b] of pairs) {
           if (a === state.playerRole || b === state.playerRole) continue;
+          if(state.stageIdx===2 && a==="ST"&&!state.spinLocked)continue;
           if(state.stageIdx===5 && a==="ST" && state.mines.some(m=>!m.cleared))continue;
           const key = [a, b].sort().join("-");
           if (!state.swappedPairs.has(key) && dist(state.players[a], state.players[b]) <= 0.14) {
@@ -3500,7 +3604,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
         } else {
           const partner = getCurrentStagePartner(state.playerRole, state.stageIdx);
           const allowTouch = isPlayerActivePasser(state.playerRole, state.stageIdx) || state.stageElapsed >= AI_PASS_DELAY;
-          if (partner && allowTouch && !(state.stageIdx===5 && (state.playerRole==="ST"||partner==="ST") && state.mines.some(m=>!m.cleared)) && dist(me, state.players[partner]) <= PASS_TOUCH_RADIUS) {
+          if (partner && allowTouch && !(state.stageIdx===2 && !state.spinLocked && (state.playerRole==="ST"||partner==="ST")) && !(state.stageIdx===5 && (state.playerRole==="ST"||partner==="ST") && state.mines.some(m=>!m.cleared)) && dist(me, state.players[partner]) <= PASS_TOUCH_RADIUS) {
               performPoisonSwap(state.playerRole, partner, state.stageIdx);
             if (!state._swapBlocked) addLog("已與 " + partner + " 完成接觸傳毒（傳出者保留舊毒剩餘時間至自然消失）！", "ok");
             renderPartyAndSelf();
@@ -3556,6 +3660,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
       }
       state.stageElapsed += dt;
       state.timer = Math.max(0, state.timer - dt);
+      if([2,11,12].includes(state.stageIdx))updatePullCastUI();
       if (state.timer <= 0) {
         state.timer = 0;
         resolveStageNow(true);
@@ -3644,15 +3749,20 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     const diff=Math.abs(Math.atan2(Math.sin(a-c.facing),Math.cos(a-c.facing)));
     return diff<=Math.PI/3 && dist(p,c)<=.82;
   }
-  el.actionShieldBtn.addEventListener("click", () => {
-    if (state.stageIdx !== 7 || state.shieldBroken) return;
-    if(!shieldFront(state.playerRole)){addLog("請從飛機正面攻擊電漿護盾。","warn");return;}
-    state.shieldBroken = true;
-    state.shieldHp = 0;
-    addLog(`${state.playerRole} 轉火打破了「電漿護盾」！`, "ok");
-    updateStageUI();
-    renderArena();
-  });
+  function hitPlasmaShield(role,manual=false){
+    if(state.stageIdx!==7 || state.shieldBroken || state.shieldHitRoles.has(role) || ![...SHIELD_CORE_ROLES,...SHIELD_HELP_ROLES].includes(role))return;
+    if(!shieldFront(role)){if(manual)addLog("請從飛機正面攻擊電漿護盾。","warn");return;}
+    // One valid contribution per role is a training approximation; D2/D4 are
+    // the required breakers in this site's SEP variant. ST/D3 may help.
+    state.shieldHitRoles.add(role);
+    const complete=SHIELD_CORE_ROLES.every(r=>state.shieldHitRoles.has(r));
+    state.shieldHp=complete?0:Math.max(1,state.shieldHp-(SHIELD_CORE_ROLES.includes(role)?50:15));
+    state.shieldBroken=complete;
+    addLog(`${role} 攻擊電漿護盾。`,"ok");
+    if(complete)addLog(`${role} 轉火打破了「電漿護盾」！`,"ok");
+    updateStageUI();renderArena();
+  }
+  el.actionShieldBtn.addEventListener("click", () => hitPlasmaShield(state.playerRole,true));
 
   el.actionMitBtn.addEventListener("click", () => {
     if (state.stageIdx !== 5 || state.playerRole !== "ST") return;
@@ -3663,7 +3773,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
   });
 
   el.actionTankMitBtn.addEventListener("click", () => {
-    if (state.stageIdx !== 11 || (state.playerRole !== "MT" && state.playerRole !== "ST")) return;
+    if (state.stageIdx !== 11 || state.punchResolved || (state.playerRole !== "MT" && state.playerRole !== "ST")) return;
     state.tankMitigated = true;
     addLog(`${state.playerRole} 已開啟減傷分攤「雙重火箭拳擊」死刑！`, "ok");
     updateStageUI();
@@ -3847,6 +3957,11 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
       orangeZones: state.orangeZones,
       stMitigated: state.stMitigated,
       tankMitigated: state.tankMitigated,
+      punchResolved:state.punchResolved,
+      jumpSnapshot:state.jumpSnapshot?JSON.parse(JSON.stringify(state.jumpSnapshot)):null,
+      spinLocked: state.spinLocked,
+      shieldBroken: state.shieldBroken,
+      shieldHitRoles: [...state.shieldHitRoles],
       pass3Stationary: state.pass3Stationary,
       pass3Partners: state.pass3Partners,
       finalQueue: state.finalQueue.map(pair => ({ ...pair })),

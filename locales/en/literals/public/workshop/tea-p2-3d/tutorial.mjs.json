@@ -145,7 +145,10 @@
     "原因：": "Why: ",
     "（青色標記）": " (cyan marker)",
     "中央小圓圈・": "Small central ring · ",
-    "先散開到場中央小圓圈上的八方點，不是場邊或較大的內圈。": "Spread to your eight-direction position on the small central ring, not the outer edge or the larger inner ring."
+    "先散開到場中央小圓圈上的八方點，不是場邊或較大的內圈。": "Spread to your eight-direction position on the small central ring, not the outer edge or the larger inner ring.",
+    "把飛機拉到 C 點，站在南側讓飛機朝場外，等迴旋碎踢鎖定再繞到背後。": "Pull Cruise Chaser to C, stand on its south side to face it outward, then wait for Spin Crusher to lock before going behind it.",
+    "飛機會跟著 ST 移動並轉向，技能鎖定後才停下，正面扇形會擊退。": "Cruise Chaser follows and faces ST until the cast locks; its frontal cone knocks players back.",
+    "雙重火箭拳擊由雙坦減傷分攤；超級跳躍判定時取最遠者並波及周圍，因此 D3 在跳躍落地前須保持最遠且遠離隊友。": "Both tanks mitigate and share Double Rocket Punch. Super Jump resolves on the farthest player and hits nearby players, so D3 stays farthest and isolated until the jump lands."
   },
   "keep": {}
 }
