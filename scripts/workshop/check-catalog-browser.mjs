@@ -54,7 +54,7 @@ for(const width of process.env.WORKSHOP_WIDTHS?process.env.WORKSHOP_WIDTHS.split
      cards:[...list.querySelectorAll(".workshop-card")].map(c=>{const r=c.getBoundingClientRect();return {id:c.dataset.workshopTool,href:c.getAttribute("href"),title:c.querySelector("h3").textContent,bounds:[r.left,r.right,r.height],text:c.innerText};})};
    })};
  });
- assert.equal(cardState.title,locale==="en"?"Rina's Workshop":"璃娜的工作坊");
+ assert.equal(cardState.title,locale==="en"?"Lina's Workshop":"璃娜的工作坊");
  assert(cardState.scroll<=cardState.inner+1,JSON.stringify(cardState));
  assert.deepEqual(cardState.sections.map(s=>s.id),sections.map(s=>s.id));
  assert.deepEqual(cardState.sections.flatMap(s=>s.cards.map(c=>c.id)),ids);

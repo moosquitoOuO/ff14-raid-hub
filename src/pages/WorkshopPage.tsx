@@ -15,7 +15,7 @@ export function WorkshopPage() {
       <Link className="back-link" to="/">返回首頁</Link>
       <section className="hero-panel workshop-intro">
         <div className="workshop-intro-copy">
-          <span className="eyebrow">RINA'S WORKSHOP</span>
+          <span className="eyebrow">LINA'S WORKSHOP</span>
           <h1>璃娜的工作坊</h1>
           <p className="lede">獨立於絕本和零式的練習工具與小實驗，直接在瀏覽器體驗。</p>
         </div>

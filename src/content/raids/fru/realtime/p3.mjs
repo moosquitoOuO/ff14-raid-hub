@@ -111,7 +111,7 @@ function relBeamCheck(p,events,pos,mem,t){
         mem.p3Rays[key]={angle:angle(pos[nearest],...src),target:nearest};
       }
       const record=mem.p3Rays[key]||{angle:angle(relBait(r),...src),target:k};
-      const h=beam(src,record.angle+r.spin*deg(15)*shot,shot?50:60);
+      const h={...beam(src,record.angle+r.spin*deg(15)*shot,shot?50:60),relativityBeam:true};
       mem.resolvedShapes.push(h);
       for(const who of roles)if((shot===0&&who===record.target)||hit(h,pos[who])){
         relFireHit(who,t,mem,result);
@@ -138,10 +138,14 @@ function relativitySteps(random){
     const duration=t-prior,start=prior;prior=t;
     const fire=roles.filter(k=>data[k].fire===t),firing=events[t]||[],firstWave=firing.find(e=>e.shot===0)?.wave;
     const ret=roles.filter(k=>data[k].ret===t);
-    const visProps=mem=>[
-      ...roles.map(k=>{const d=data[k],showSpin=(t>=12+(d.wave-1)*10&&t<=16+(d.wave-1)*10);
+    const visProps=(mem,step,localTime=0)=>[
+      ...roles.map(k=>{const d=data[k],reveal=11+(d.wave-1)*10,now=start+localTime;
+        // The observed rotation tell precedes each first laser by 5s.
+        // Angle here is ornamental ring phase, not a preview of the laser's facing.
         const color=d.wave===1?'#f6d665':d.wave===3?'#bd93e3':'#8ed4aa';
-        return prop(relClock(d),showSpin?(d.spin>0?'↻':'↺'):'沙漏',color,1.05);}),
+        const showSpin=now+1e-6>=reveal&&now<reveal+5;
+        return {...prop(relClock(d),'沙漏',color,1.05),
+          ...(showSpin?{rotationCue:{spin:d.spin,angle:d.spin*(now-reveal)*Math.PI*1.25}}:{})};}),
       ...Object.entries(mem.p3Returns||{}).map(([k,r])=>prop(r,k+'回返','#65b4f4',.5)),
     ];
     const finalReturn=byRole(k=>returnSlots[k]),targets=relativeTargets(p,t);

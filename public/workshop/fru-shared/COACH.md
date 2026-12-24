@@ -47,3 +47,28 @@ Tests:
   waypoint. No debug position or state injection is used.
 Source guides and mechanic evidence: `src/content/raids/fru/guide/p{1,2,25,3,4,5}.md`,
 `src/content/raids/fru/realtime/CONTRACT.md`, and linked sources therein.
+
+### P3 hourglass visual tell
+
+The game depicts a clockwise (yellow) or counterclockwise (blue) rotating
+arrow tell around each hourglass before its first Sinbound Meltdown laser.
+The trainer draws a vector ring at the actual hourglass origin from
+relative seconds 11/21/31 until the corresponding first hit at 16/26/36.
+The ring's rotational animation speed is a visual approximation and uses
+the frozen simulation clock, not wall time. Speed-wave clock colors remain
+the existing training legend and are independent of direction colors.
+Once a beam resolves, its canonical collision rectangle is shown as an
+approximately 0.65-second fading pulse (this duration is visual only).
+Challenge mode exposes no future laser rectangle before its resolution;
+teaching mode continues to use its pre-existing hints. The first target,
+10-shot sequence, 15-degree steps, widths, hit times and fire resistance
+checks are unchanged.
+
+Source references:
+[BossMod observed status directions and subsequent shot rects](https://github.com/awgil/ffxiv_bossmod/blob/master/BossMod.Ultimate/Dawntrail/Ultimate/FRU/P3UltimateRelativity.cs),
+[NAUR timing and direction cues](https://naurffxiv.com/ultimate/fru/guide/p3),
+[Tuufless P3](https://ffxiv.tuufless.com/mana/fru/03_oracle_of_darkness/).
+
+Regression: `node --test scripts/fru/p3-hourglass.test.mjs`,
+then strict bilingual build and
+`CHROME_PATH=... node scripts/workshop/check-fru-hourglass-browser.mjs`.
