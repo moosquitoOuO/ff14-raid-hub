@@ -1,4 +1,6 @@
 export const roles=['MT','ST','H1','H2','D1','D2','D3','D4'];
+// Strategy destinations are a teaching aid rather than a status effect or cast tell.
+export const visibleRoleStatus=(step,role,hints=false)=>step.strategyStatus&&!hints?'':step.status?.[role]||'';
 export const obj=f=>Object.fromEntries(roles.map((k,i)=>[k,f(k,i)]));
 export const tank=['MT','ST'],dps=roles.slice(4),heals=['H1','H2'],th=roles.slice(0,4);
 export const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);

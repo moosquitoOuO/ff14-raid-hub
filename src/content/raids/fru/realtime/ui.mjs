@@ -49,7 +49,7 @@ function renderStatus(step){
  const values=roles.map(k=>Number.isFinite(step.lockAt?.[k])&&t>=step.lockAt[k]?'凍結・無法移動':step.statusAt?.(mem,k,step,t,pos)??step.status?.[k]??(step.marks?.includes(k)?'點名':'—'));
  const sign=JSON.stringify([hero,...values]);
  if(sign!==partyStatusSignature){partyStatusSignature=sign;$('partyStatus').replaceChildren(...roles.map((k,i)=>{const chip=document.createElement('span');chip.className='actor'+(k===hero?' is-you':'');const b=document.createElement('b');b.textContent=k+(k===hero?' · 你':'');chip.append(b,document.createTextNode(String(values[i])));return chip;}));}
- $('status').textContent=(values[roles.indexOf(hero)]==='—'?'':String(values[roles.indexOf(hero)]))+(step.cue?'　'+step.cue:'')+(step.slideDistance&&(!step.slideRoles||step.slideRoles.includes(hero))?'　冰面：首次移動決定滑行方向':'');
+ $('status').textContent=(values[roles.indexOf(hero)]==='—'?'':String(values[roles.indexOf(hero)]))+(step.cue&&(!step.cueTeachOnly||coach.enabled||$('hints').checked)?'　'+step.cue:'')+(step.slideDistance&&(!step.slideRoles||step.slideRoles.includes(hero))?'　冰面：首次移動決定滑行方向':'');
 }
 function ss(){
  if(state==='ready'){coach.reset();lastCoachIndex=-1;lastCoachTime=-Infinity;}
@@ -174,6 +174,12 @@ function shape(o,color){
 }
 function label(str,x,y,color='#eaf5ff',size=1.05){c.fillStyle=color;c.font='bold '+size+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y);}
 // The direction tell is a rotating ring, not a font glyph or a future AoE.
+// Abstract boss-attached feather silhouette. Both wings exist; only the
+// dangerous world-side wing is illuminated. No floor coverage is drawn.
+function bossWings(c,p,x,y){
+ if(p.wingGlow!==-1&&p.wingGlow!==1)return;
+ for(const side of [-1,1]){c.save();c.translate(x,y);c.scale(side,1);c.beginPath();c.moveTo(.4,0);c.quadraticCurveTo(1.3,-1.9,4.4,-2.0);c.lineTo(3.4,-.85);c.lineTo(4.05,-.28);c.lineTo(3.0,.02);c.lineTo(3.35,.65);c.quadraticCurveTo(1.4,.95,.4,0);c.closePath();c.fillStyle=side===p.wingGlow?'#fff1af':'#59667a';c.strokeStyle=side===p.wingGlow?'#fffce3':'#9aa6b9';c.lineWidth=.13;c.fill();c.stroke();c.restore();}
+}
 function hourglassSpin(c,p,x,y){
  const q=p.rotationCue;if(!q)return;
  const d=q.spin,r=1.88,color=d>0?'#ffe367':'#78c6ff';
@@ -203,7 +209,7 @@ function draw(){
  const hints=$('hints').checked;
  for(const h of s.persistentAt?.(mem,s,t)||[])shape(h,h.color||'#cf633f80');
  if(state!=='done'){
-   for(const h of [...(s.hazards||[]),...(s.hazardsAt?.(pos,mem,s,t)||[])])if(hints||s.showHazards||h.show)shape(h,'#e8605550');
+   for(const h of [...(s.hazards||[]),...(s.hazardsAt?.(pos,mem,s,t)||[])])if(hints||(h.teachPauseOnly&&coach.enabled&&coach.paused)||s.showHazards||h.show)shape(h,'#e8605550');
    if(s.repeat&&mem.cone&&(hints||s.showReplay))shape(mem.cone,'#d76eff45');
    for(const p of s.propsAt?.(mem,s,t,pos)||s.props||[]){
      const turn=p.viaFraction??.75;
@@ -211,7 +217,7 @@ function draw(){
      const x=to?from[0]+(to[0]-from[0])*u:from[0],y=to?from[1]+(to[1]-from[1])*u:from[1];
      if(!hints&&Number.isFinite(p.visibilityRadius)&&dist([x,y],pos[hero])>p.visibilityRadius)continue;
      shape({...p,x,y},p.color||(p.kind==='spotlight'?'#ffe87595':p.kind==='fire'?'#ff8e47e0':p.active?'#dcff73':'#77d2a7'));
-     if(p.label)label(p.label,x,y,'#10333b');
+     bossWings(c,p,x,y); if(p.label)label(p.label,x,y,'#10333b');
      hourglassSpin(c,p,x,y);
      if(p.kind==='frog')label('蛙',x,y+1.4,'#c3f4db',.7);
    }

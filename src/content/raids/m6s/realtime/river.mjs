@@ -43,7 +43,7 @@ function rivers(r){
   used.push(q);return q;
  });
  const targets=obj((k,i)=>goal[fire?fireGroups.findIndex(g=>g.includes(k)):i]);
- return {name:fire?'火焰＋箭矢：溪水四四分攤':'閃電＋箭矢：離開溪水八人散開',sec:10.2,targets,terrain,hazards:hs,showHazards:true,boss:[-8.422,3.488],marks:fire?heals:roles,cue:fire?'火＋箭':'雷＋箭',status:fire?obj(k=>fireGroups[0].includes(k)?'MMW：西南外側溪水':'MMW：場中內側溪水'):undefined,apply({pos,fail,effect}){
+ return {name:fire?'火焰＋箭矢：溪水四四分攤':'閃電＋箭矢：離開溪水八人散開',sec:10.2,targets,terrain,hazards:hs,showHazards:true,boss:[-8.422,3.488],marks:fire?heals:roles,cue:fire?'火＋箭':'雷＋箭',strategyStatus:fire,status:fire?obj(k=>fireGroups[0].includes(k)?'MMW：西南外側溪水':'MMW：場中內側溪水'):undefined,apply({pos,fail,effect}){
    for(const k of roles)if(inRiver(pos[k])!==fire)fail(k,fire?'火焰必須在溪水吃減傷':'閃電不能在溪水承受');
    if(fire)heals.forEach((k,i)=>effect(k,6,4,'火焰要四四分攤',fireGroups[i]));
    else for(const k of roles)effect(k,6,1,'閃電分散重疊',[k]);
