@@ -277,11 +277,16 @@ function audioPing(ctx){
   osc.connect(gain).connect(ctx.destination);osc.start(now+delay);osc.stop(now+delay+.14);
  }
 }
-export function mount(phase) {
+export async function mount(phase) {
+ const [{create2DCoach},{default:ifritCoach},{default:titanCoach},{default:ultimaEarlyCoach},{default:ultimaLateCoach}]=await Promise.all([import("../../../workshop/shared/mentor-2d.mjs"),import("../../../workshop/uwu-p2-3d/coach.mjs"),import("../../../workshop/uwu-p3-3d/coach.mjs"),import("../../../workshop/uwu-p4-3d/coach.mjs"),import("../../../workshop/uwu-p5-3d/coach.mjs")]);
+ const lessons=[ifritCoach,titanCoach,ultimaEarlyCoach,ultimaLateCoach][["p2-ifrit","p3-titan","p4-ultima-early","p5-ultima-late"].indexOf(location.pathname.split("/").at(-2))];
  const arena=$("arena"), ctx=arena.getContext("2d"), chapter=$("chapter"), role=$("role"), timeLabel=$("elapsed"), status=$("status"), startBtn=$("start"), retryBtn=$("retry");
  const actionButtons=new Map(), pressed=new Set();
  let trial=null,seed=newSeed(), raf=0,lastFrame=null, dims={w:200,h:200,dpr:1,scale:1}, theme,pointer=null,destination=null,audio=null, previousLog="";
  let statusBefore="ready",logPulse=0,paletteCache=palette();
+ const coach=create2DCoach({arena,controls:document.querySelector(".setup"),onResume:()=>{pressed.clear();pointer=null;destination=null;lastFrame=null;arena.focus({preventScroll:true})},onMode:()=>boot(false,false),result:()=>$("result"),outcome:()=>current()?.status==="failed"?"fail":current()?.status==="cleared"?"pass":null});
+ let target=null;
+ function teach(){if(!coach.enabled||current()?.status!=="running")return false;if(coach.paused)return true;const item=lessons?.(trial.snapshot());target=item?.marker||null;if(item&&coach.consider({key:item.id,title:item.title,body:item.text,target:target?[target.x,target.y]:null})){pressed.clear();pointer=null;destination=null;return true}coach.updateTarget(target?[target.x,target.y]:null);return false;}
  $("title").textContent=phase.title;
  document.title=phase.title;
  $("intro").textContent=phase.description;
@@ -333,6 +338,7 @@ export function mount(phase) {
    const d=current();
    if(!d||!ctx)return;
    render(ctx,dims,d,paletteCache,pointer,destination);
+   if(coach.enabled&&target){ctx.save();ctx.setTransform(dims.dpr*dims.scale,0,0,dims.dpr*dims.scale,dims.w*dims.dpr/2,dims.h*dims.dpr/2);coach.drawTarget(ctx);ctx.restore();}
    const stateName={ready:"準備",running:"進行中",failed:"失敗",cleared:"完成"}[d.status];
    changeText(status,stateName);
    const displayTime=(Math.floor(d.time*10)/10).toFixed(1)+" / "+d.duration.toFixed(0)+" 秒";
@@ -345,7 +351,7 @@ export function mount(phase) {
    changeText($("buff"),[...d.buffs].filter(([,end])=>end>d.time).map(([name,end])=>(name==="sprint"?"疾跑":name)+" "+(end-d.time).toFixed(1)+"s").join(" · "));
    const last=d.logs.at(-1), log=last?last.text:"";
    if(previousLog!==log){changeText($("event"),log);previousLog=log;}
-   syncControls(d);
+   syncControls(d);coach.updateOutcome();
    if(d.status!==statusBefore){statusBefore=d.status;if(d.status!=="running"){pressed.clear();pointer=null;destination=null;}}
  }
  function showError(err){
@@ -355,6 +361,7 @@ export function mount(phase) {
    role.disabled=false;chapter.disabled=false;
  }
  function boot(run, randomize){
+   coach.reset();target=null;
    cancelAnimationFrame(raf);raf=0;lastFrame=null;pressed.clear();pointer=null;destination=null;logPulse=0;previousLog="";changeText($("event"),"");
    if(randomize)seed=newSeed();
    const id=chapter.value;
@@ -364,7 +371,7 @@ export function mount(phase) {
     const row=phase.chapters.find(x=>x.id===id);
     changeText($("stageIntro"),row?.description||"");
     if(run){
-     initAudio();trial.start();arena.focus({preventScroll:true});
+     initAudio();trial.start();if(!teach())arena.focus({preventScroll:true});
      raf=requestAnimationFrame(frame);
     }
     paint();
@@ -387,7 +394,8 @@ export function mount(phase) {
      if(lastFrame!==null){
        // Prevent a suspended tab or stalled machine from advancing through unseen cues.
        const dt=Math.min(.10,(stamp-lastFrame)/1000);
-       trial.advance(dt,motion());
+       if(!coach.enabled)trial.advance(dt,motion());
+       else if(!coach.paused&&!teach()){let left=dt;while(left>1e-8&&current().status==="running"){const step=Math.min(.025,left);trial.advance(step,motion());left-=step;if(teach())break;}}
      }
      lastFrame=stamp;paint(stamp);
      if(current().status==="running")raf=requestAnimationFrame(frame);
@@ -403,7 +411,7 @@ export function mount(phase) {
    const r=arena.getBoundingClientRect();return {x:event.clientX-r.left,y:event.clientY-r.top};
  }
  arena.addEventListener("pointerdown",e=>{
-   if(current()?.status!=="running"||pointer||e.button>0)return;
+   if(coach.paused||current()?.status!=="running"||pointer||e.button>0)return;
    const p=localPoint(e);
    if(e.pointerType==="mouse"){
      pointer={id:e.pointerId,kind:"target"};setDestination(p);
@@ -411,7 +419,7 @@ export function mount(phase) {
    arena.setPointerCapture(e.pointerId);arena.focus({preventScroll:true});e.preventDefault();
  });
  arena.addEventListener("pointermove",e=>{
-   if(pointer?.id!==e.pointerId)return;
+   if(coach.paused||pointer?.id!==e.pointerId)return;
    const p=localPoint(e);
    if(pointer.kind==="drag"){
       [pointer.x,pointer.y]=direction({x:(p.x-pointer.originX)/30,y:(p.y-pointer.originY)/30});
@@ -422,6 +430,7 @@ export function mount(phase) {
    if(pointer?.id===e.pointerId)pointer=null;
  });
  window.addEventListener("keydown",e=>{
+   if(coach.paused)return;
    if(e.metaKey||e.ctrlKey||e.altKey||e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement)return;
    if(e.code==="KeyR"&&current()?.status!=="ready"){
      e.preventDefault();if(!e.repeat)boot(true,false);return;
@@ -447,7 +456,7 @@ export function mount(phase) {
    const btn=document.createElement("button");btn.type="button";btn.dataset.action=name;
    btn.textContent=actionKey[name]+" "+label;
    let lastFinger=-Infinity;
-   const fire=()=>{trial?.action(name);arena.focus({preventScroll:true});};
+   const fire=()=>{if(coach.paused)return;trial?.action(name);arena.focus({preventScroll:true});};
    btn.addEventListener("pointerdown",(event)=>{
      if(event.pointerType!=="touch"&&event.pointerType!=="pen")return;
      event.preventDefault();lastFinger=performance.now();fire();
@@ -466,5 +475,5 @@ export function mount(phase) {
  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(arena);
  reflectTheme(mode||cachedTheme()||"dark");
  boot(false,false);resize();
- Object.defineProperty(window,"__UWU_RT__",{value:Object.freeze({snapshot:()=>trial?.snapshot()}),writable:false,configurable:false});
+ Object.defineProperty(window,"__UWU_RT__",{value:Object.freeze({snapshot:()=>trial?.snapshot(),teaching:()=>({enabled:coach.enabled,paused:coach.paused})}),writable:false,configurable:false});
 }

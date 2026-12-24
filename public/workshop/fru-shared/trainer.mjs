@@ -1,4 +1,5 @@
 import {mountLinaMentor,watchLinaOutcome} from '../shared/lina-mentor.mjs';
+import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
 import {createEngine,DT,getPhases,roles} from './engine.generated.mjs';
 import {Arena3D,Arena2D} from './arena.mjs';
 import {lessonFor} from './coach.mjs';
@@ -134,7 +135,7 @@ export function mountFRU({phaseId}){
   if(sig!==partySig){partySig=sig;$('partyStatus').replaceChildren(...roles.map((k,i)=>{const chip=document.createElement('span');chip.className=k===d.hero?'me':'';const b=document.createElement('b');b.textContent=k+(k===d.hero?' · '+L.you:'');chip.append(b,document.createTextNode(' '+String(values[i])));return chip;}));}
   $('viewLabel').textContent=webgl?(renderer.overhead?L.top:L.view3d):L.view2d;$('top').disabled=$('zoomIn').disabled=$('zoomOut').disabled=$('reset').disabled=!webgl;
   $('readyOverlay').hidden=d.state!=='ready';$('lessonCard').hidden=!(coachPaused&&d.state==='paused'&&lesson);
-  if(!$('lessonCard').hidden){$('lessonTitle').textContent=lesson.title;const body=[lesson.body,lesson.why].filter(Boolean).join('\n');$('coachText').textContent=body;}
+  if(!$('lessonCard').hidden){$('lessonTitle').textContent=friendlyInstruction(lesson.title);const body=[lesson.body,lesson.why].filter(Boolean).join('\n');$('coachText').textContent=friendlyInstruction(body);}
   Object.assign(document.documentElement.dataset,{running:String(running),elapsed:d.elapsed.toFixed(3),phase:d.phase.id,variant:'hino',step:String(d.index),x:d.pos[d.hero][0].toFixed(3),y:d.pos[d.hero][1].toFixed(3)});
  }
  function paint(force=false){

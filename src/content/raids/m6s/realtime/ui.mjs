@@ -1,3 +1,6 @@
+import {create2DCoach} from '../../workshop/shared/mentor-2d.mjs';
+import {lessonBody,pointOK,direction} from '../m5s/coach.mjs';
+import {m6Guide} from './coach.mjs';
 import {safeNpcTarget,markLavaExposure,lavaExposureEvents} from './lava-walk.mjs';
 import {roles,dist,resolve} from './rules.mjs';
 import {getPhases} from './phases.mjs';
@@ -20,6 +23,7 @@ setTheme();
 addEventListener('storage',event=>{if(event.key===themeKey||event.key===null)setTheme();});
 let phases, phase, index, t, elapsed, state, pos, fails, hero, mem, flash, mistakes, frozen, facing, paths, lost;
 const keys=new Set(), clicks=new Map(), DT=1/120;
+let lessonOutcome=null, lastCoachAt=-Infinity;
 const movement={KeyW:[0,-1],ArrowUp:[0,-1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyS:[0,1],ArrowDown:[0,1],KeyD:[1,0],ArrowRight:[1,0]};
 const home=(k)=>{const i=roles.indexOf(k);return [(i%4-1.5)*3,i<4?-4:5];};
 function setPhases(want){
@@ -41,6 +45,7 @@ function reset(){
  const init=phase.steps[index].initial||phase.steps[index].spawn;
  pos=Object.fromEntries(roles.map(k=>[k,[...(init?.[k]||home(k))]]));
  keys.clear();clicks.clear();$('log').replaceChildren();$('result').textContent='';
+ lessonOutcome=null;lastCoachAt=-Infinity;coach.reset();
  $('brief').textContent=phase.checkpoints?.find(x=>x.index===index)?.brief||phase.brief||'';ss();
 }
 function ss(){
@@ -56,6 +61,7 @@ function start(){
  reset();state='running';ss();canvas.focus({preventScroll:true});
 }
 function toggle(){
+ if(coach.paused)return;
  if(state==='running')state='paused';else if(state==='paused')state='running';else return;
  keys.clear();clicks.clear();ss();canvas.focus({preventScroll:true});
 }
@@ -136,7 +142,7 @@ function tick(){
    const result=mem.zoo.events.splice(0),involved=result.filter(f=>f.who===hero);
    if(involved.length)mistakes++;fails++;
    const li=document.createElement('li');li.textContent=[...new Set((involved.length?involved:result).map(f=>f.msg))].join('、')+(involved.length?'（你）':'（隊友）');
-   $('log').prepend(li);
+   $('log').prepend(li);lessonOutcome='fail';coach.updateOutcome();
  }
  markLavaExposure(s,pos,mem);
  if(t+1e-6<s.sec)return;
@@ -149,6 +155,7 @@ const result=resolve(s,pos,mem,facing,lost);
  for(const k of s.freeze||[]) frozen[k]=elapsed+1;
  paths=null;mem.action=false;
  const involved=result.filter(f=>f.who===hero);
+ lessonOutcome=result.length?'fail':s.enrage?null:'pass';
  if(involved.length||result.length){
    if(involved.length)mistakes++;fails++;
    const li=document.createElement('li');li.textContent=s.name+'：'+[...new Set((involved.length?involved:result).map(f=>f.msg))].join('、')+(involved.length?'（你）':'（隊友）');
@@ -156,11 +163,12 @@ const result=resolve(s,pos,mem,facing,lost);
    $('result').textContent=involved.length?'本次判定失敗，可繼續練後續。':'隊伍判定失敗，可繼續練後續。';
  } else $('result').textContent=s.name+'：判定通過';
  if(index===phase.steps.length-1){
-   state='done';ss();
+   state='done';lessonOutcome=fails?'fail':s.enrage?null:'pass';ss();
    const score=fails?'隊伍有 '+fails+' 次失誤，其中 '+mistakes+' 次涉及你。':'本段走位判定全部通過。';
    $('result').textContent=s.enrage?'藝術大亂鬥已結算，走位練習結束。'+score+' 未檢定輸出，不代表副本通關。':'練習完成。'+score;
-   return;
+   coach.updateOutcome();return;
  }
+ coach.updateOutcome();
  index++;t=0;ss();
 }
 function circle(x,y,r){c.beginPath();c.arc(x,y,r,0,2*Math.PI);}
@@ -205,6 +213,8 @@ function draw(){
  const dir=s.bossFace||[0,-1];
  c.beginPath();c.moveTo(bx+dir[0]*1.3,by+dir[1]*1.3);c.lineTo(bx+dir[0]*3.4,by+dir[1]*3.4);c.strokeStyle='#d0bcff';c.lineWidth=.19;c.stroke();
  if(hints&&s.targets?.[hero]){const [x,y]=s.targets[hero];circle(x,y,1.15);c.strokeStyle='#e3ff84';c.lineWidth=.19;c.stroke();}
+ coach.drawTarget(c);
+ if(coach.enabled&&state!=='done')drawFlightArrow(s);
  for(const k of [...roles.filter(k=>k!==hero),hero]){
    const [x,y]=pos[k],focus=k===hero;
    circle(x,y,.64);c.fillStyle=focus?'#f3ef89':k[0]==='H'?'#82d9b8':k[0]==='D'?'#ff9e9e':'#80c2ff';c.fill();
@@ -223,7 +233,7 @@ function draw(){
 }
 let prev=performance.now(),acc=0,hud=-1;
 function frame(now){
- if(state==='running'){acc+=Math.min(.05,(now-prev)/1000);while(acc>=DT&&state==='running'){tick();acc-=DT;}}
+ if(state==='running'){acc+=Math.min(.05,(now-prev)/1000);while(acc>=DT&&state==='running'){if(coach.enabled&&beforeCoachTick())break;tick();acc-=DT;}}
  else acc=0;
  prev=now;
  if(hud!==Math.floor(now/70)){
@@ -235,4 +245,34 @@ function frame(now){
  }
  draw();requestAnimationFrame(frame);
 }
+
+function coaching(s){
+ const lesson=m6Guide(s,phase.steps[index+1],hero,mem,t,pos,phase.steps.slice(0,index+1).filter(x=>x.zoo).length);
+ if((frozen[hero]??0)>elapsed){lesson.held=true;lesson.target=null;}
+ lesson.key+=(lesson.held?':held':':free');
+ lesson.status=[mem[hero]?'身上：'+mem[hero]+'色':'',s.status?.[hero],s.liveStatus?.(mem)].filter(Boolean).join('　');
+ lesson.route=!!s.lavaCheck;
+ return lesson;
+}
+function drawFlightArrow(s){
+ if(state!=='running'&&state!=='paused')return;
+ const next=phase.steps[index+1],p=s.targets?.[hero],dir=next?.flight&&(next.flyDirs?.[hero]||next.flyDir);
+ if(!pointOK(p)||!pointOK(dir))return;
+ const [x,y]=p,[dx,dy]=dir,tx=x+dx*3.5,ty=y+dy*3.5;
+ c.save();c.strokeStyle='#e3ff84';c.lineWidth=.3;c.beginPath();c.moveTo(x,y);c.lineTo(tx,ty);c.lineTo(tx-dx*.8-dy*.5,ty-dy*.8+dx*.5);c.moveTo(tx,ty);c.lineTo(tx-dx*.8+dy*.5,ty-dy*.8-dx*.5);c.stroke();c.restore();
+}
+
+function beforeCoachTick(){
+ if(t!==0&&elapsed-lastCoachAt<.1)return false;
+ lastCoachAt=elapsed;
+ const s=phase.steps[index],lesson=coaching(s);
+ const show=coach.consider({key:phase.id+':'+index+':'+(lesson.key||''),title:s.name,body:lessonBody({step:s,hero,at:pos[hero],target:lesson.target,status:lesson.status??s.status?.[hero],extra:lesson.extra||[],held:lesson.held,route:lesson.route}),target:lesson.target});
+ if(show){state='paused';keys.clear();clicks.clear();ss();return true;}
+ return false;
+}
+const coach=create2DCoach({arena:canvas,controls:document.querySelector('.controls'),onResume:()=>{
+ if(state!=='paused')return;
+ state='running';keys.clear();clicks.clear();ss();canvas.focus({preventScroll:true});
+},onMode:()=>reset(),result:()=>$('result'),outcome:()=>lessonOutcome});
+
 setPhases(q.get('phase'));requestAnimationFrame(frame);

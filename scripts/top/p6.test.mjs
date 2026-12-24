@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import p6,{arrowHazards} from '../../src/content/raids/top/realtime/p6.mjs';
+import p6,{arrowHazards,arrowCastSeconds,arrowInitialDelay,arrowPreviewReveal,arrowWarning} from '../../src/content/raids/top/realtime/p6.mjs';
 import {roles,rng,resolve,hit,dist} from '../../src/content/raids/top/realtime/rules.mjs';
 const clone=x=>structuredClone(x);
 function memory(s,m={}){
@@ -101,4 +101,66 @@ test('P6 Q auto-target geometry: real source snapshot hits both meteor hitboxes 
  assert(resolve(ranged,q,off).some(e=>e.msg.includes('未貫穿')));
  const final=meteor.at(-1);
  assert.equal(Object.values(final.status).filter(v=>v==='五人分攤點名').length,1);
+});
+
+// Independently express BossMod's 10y initial and 5y subsequent bands rather
+// than blessing current target coordinates with the production hit helper.
+function referenceArrowHit(crossFirst,pulse,[x,y]){
+ const a=pulse-(crossFirst?0:1), b=pulse-(crossFirst?1:0);
+ const ax=Math.abs(x), ay=Math.abs(y);
+ const band=(center,half)=>Math.abs(ax-center)<=half||Math.abs(ay-center)<=half;
+ return (a===0?band(0,5):a>0&&a<4?band(7.5+(a-1)*5,2.5):false)||
+  (b===0?band(15,5):b>0&&b<7?band(Math.abs(7.5-(b-1)*5),2.5):false);
+}
+test('Arrow: both patterns and volleys have 6s cast + 2s delay; opposite telegraph is visible before, not damaging until pulse 2',()=>{
+ assert.equal(arrowCastSeconds,6);assert.equal(arrowInitialDelay,2);
+ assert(arrowPreviewReveal>0&&arrowPreviewReveal<arrowCastSeconds);
+ for(const first of [true,false]){
+  assert.deepEqual(arrowWarning(first,0),[]);
+  assert.deepEqual(arrowWarning(first,arrowPreviewReveal-.001),[]);
+  const preview=arrowWarning(first,arrowPreviewReveal);
+  assert(preview.length);assert(preview.every(h=>h.color==='#ffcb7650'));
+  assert.deepEqual(preview.map(({color,...h})=>h),arrowHazards(!first,0));
+  assert.equal(arrowWarning(first,7.999).length,preview.length);
+  assert.deepEqual(arrowWarning(first,8),[]);
+  const p=first?[11,11]:[0,0];
+  assert(preview.some(h=>hit(h,p)));
+  assert(!referenceArrowHit(first,0,p));
+  assert(referenceArrowHit(first,1,p));
+ }
+ let checked=0, count={true:0,false:0};
+ for(let n=0;n<1024;n++){
+  const phase=p6(rng('p6-'+n))[0];
+  for(const sec of phase.sections.filter(s=>s[0].startsWith('宇宙天箭'))){
+   const steps=sec.filter(t=>t.name?.startsWith('宇宙天箭')),first=steps.length===8;
+   count[first]++;
+   assert.equal(steps[0].sec,8);
+   assert(steps.slice(1).every(s=>s.sec===2));
+   assert.deepEqual(steps[0].propsAt({},steps[0],arrowPreviewReveal),arrowWarning(first,arrowPreviewReveal));
+   assert(steps.slice(1).every(s=>!s.propsAt));
+   assert(steps[0].cue.includes('尚未判定')&&steps[0].cue.includes('等首擊'));
+   assert(steps[1].cue.includes(first?'向內穿':'向外穿'));
+   assert(steps[2].cue.includes('留在目前安全區'));
+   for(const s of steps)assert.deepEqual(resolve(s,clone(s.targets),{}),[]);
+   for(let i=0;i<steps.length;i++)for(const k of roles){
+    assert(!referenceArrowHit(first,i,steps[i].targets[k]),'physical reference unsafe: '+n+' '+sec[0]+' '+i+' '+k);checked++;
+   }
+   const previewOnly=first?[11,11]:[0,0];
+   for(const k of roles){
+    // The future warning is not a collision even when occupied at the first pulse.
+    const p=clone(steps[0].targets);p[k]=previewOnly;
+    assert(!resolve(steps[0],p,{}).some(e=>e.who===k));
+    // Crossing ahead of the first resolve, or waiting through the second, is lethal.
+    const early=clone(steps[0].targets);early[k]=steps[1].targets[k];
+    assert(resolve(steps[0],early,{}).some(e=>e.who===k));
+    const late=clone(steps[1].targets);late[k]=steps[0].targets[k];
+    assert(resolve(steps[1],late,{}).some(e=>e.who===k));
+    // The next waypoint initially holds, then leaving before its repeated pulse hits is lethal.
+    assert.deepEqual(steps[1].targets[k],steps[2].targets[k]);
+    const rush=clone(steps[2].targets);rush[k]=steps[3].targets[k];
+    assert(resolve(steps[2],rush,{}).some(e=>e.who===k));
+   }
+  }
+ }
+ assert(count.true>0&&count.false>0);assert(checked>120000);
 });

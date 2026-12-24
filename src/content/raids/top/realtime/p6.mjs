@@ -35,6 +35,17 @@ const bands=(xs,w,show=false)=>xs.flatMap(x=>[rect([x,0],Math.PI/2,80,w,{show}),
 const crossAt=i=>i===0?bands([0],10,true):i<4&&i>0?bands([-(2.5+5*i),2.5+5*i],5):[];
 const outAt=i=>i===0?bands([-15,15],10,true):i>0&&i<7?bands([-(15-7.5-5*(i-1)),15-7.5-5*(i-1)],5):[];
 export const arrowHazards=(crossFirst,i)=>[...crossAt(i-(crossFirst?0:1)),...outAt(i-(crossFirst?1:0))];
+// TOPStates.cs reports a six-second Cosmo Arrow cast, then first impact
+// two seconds later and subsequent impacts every two seconds. Tuufless's
+// P6 diagram shows both initial telegraphs in sequence BEFORE first damage.
+// https://github.com/awgil/ffxiv_bossmod/blob/master/BossMod.Ultimate/Endwalker/Ultimate/TOP/TOPStates.cs
+// https://ffxiv.tuufless.com/elemental/top/06_alpha_omega/#cosmo-arrow--cosmo-dive
+// https://thaliak.com/ultimates/top/ (15:17 cast end, 15:19 first impact).
+// The precise reveal timestamp was not established; 4s is a training approximation.
+// A prop is visual only: the second set remains non-damaging until pulse 2.
+export const arrowCastSeconds=6, arrowInitialDelay=2, arrowPreviewReveal=4;
+export const arrowWarning=(crossFirst,t)=>t>=arrowPreviewReveal&&t<arrowCastSeconds+arrowInitialDelay
+ ?(crossFirst?outAt(0):crossAt(0)).map(h=>({...h,color:'#ffcb7650'})):[];
 const coord=(a,x,y=x)=>{const q=polar(a,1);return [q[0]<0?-x:x,q[1]<0?-y:y]};
 function arrowPoint(k,i,inFirst,second){
  const isTH=second?TH.includes(k):k==='MT'; const a=second?clock[k]:k==='MT'?0:225;
@@ -58,8 +69,9 @@ function arrowSection(second,firstIn,random){
   for(let i=0;i<n;i++){
    const targets=byRole(k=>arrowPoint(k,i,firstIn,second));
    const bIndex=second?(i===(firstIn?5:4)?0:i===(firstIn?6:5)?1:-1):-1;
-   ss.push(step('宇宙天箭 '+(i+1)+(bIndex>=0?' ＋ 波動砲 '+(bIndex+1):''),i===0?6:2,targets,{
-    cue:i===0?'觀察先出現的十字／外圈提示。':bIndex>=0?'八方向各自維持射線間隔。':'跟著地火判定移動，不要搶跑。',
+   ss.push(step('宇宙天箭 '+(i+1)+(bIndex>=0?' ＋ 波動砲 '+(bIndex+1):''),i===0?arrowCastSeconds+arrowInitialDelay:2,targets,{
+    cue:i===0?'先辨認紅色預兆，金色是第二組預兆，尚未判定。讀條結束後仍要等首擊。':i===1?(firstIn?'首擊已判定，向內穿入剛炸過的十字。':'首擊已判定，向外穿入剛炸過的外圈。'):i===2?'留在目前安全區，等重複地火判定後再移動。':bIndex>=0?'八方向各自維持射線間隔。':'跟著地火判定移動，不要搶跑。',
+    propsAt:i===0?(_mem,_s,t)=>arrowWarning(firstIn,t):undefined,
     hazards:arrowHazards(firstIn,i),custom:bIndex<0?undefined:beamCheck(beams[bIndex])
    }));
  }

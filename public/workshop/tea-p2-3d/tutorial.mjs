@@ -1,4 +1,5 @@
 import {mountLinaMentor,watchLinaOutcome} from '../shared/lina-mentor.mjs';
+import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
 // Optional continuous coaching UI. All movement, clock, collision, RNG and resolution
 // remain the existing P2 engine. Pauses use its ordinary Pause button, not a new timer.
 const $=id=>document.getElementById(id);
@@ -70,7 +71,7 @@ export function createTutorial(bridge){
     if(s.waitingStart){clear();return;}
     if(s.seed!==lastSeed||s.playerRole!==lastRole||s.stageIdx!==lastStage||s.stageElapsed+.001<lastTime||s.stageSnapshot!==lastSnapshot)seen.clear();lastSeed=s.seed;lastRole=s.playerRole;lastStage=s.stageIdx;lastTime=s.stageElapsed;lastSnapshot=s.stageSnapshot;
     if(blocked){if(s.paused)return;blocked=false;card.hidden=true;}
-    const id=cueId(s,roles),key=`${s.stageIdx}:${id}`;if(seen.has(key)||s.paused)return;seen.add(key);active=build(s,id,roles);heading.textContent=`第 ${s.stageIdx+1}/13 段｜${active.title}`;status.textContent=active.self;where.textContent=`去哪：${active.move} 建議位置：${active.where}${$('p2-3d-canvas')?'（青色標記，V 俯視可查看）':'（青色標記）'}${active.waypoint?'。先沿障礙外側繞往 '+bridge.coach().compass(active.waypoint.x,active.waypoint.y)+'，勿直穿隊友或危險區':''}`;why.textContent=`原因：${active.reason}`;card.dataset.edge='top';card.dataset.side='left';card.style.removeProperty('--coach-cap');delete card.dataset.guideX;delete card.dataset.guideY;main.scrollTop=0;card.hidden=false;requestAnimationFrame(updateScroll);blocked=true;$('pauseBtn').click();if(!s.paused){blocked=false;card.hidden=true;return;}
+    const id=cueId(s,roles),key=`${s.stageIdx}:${id}`;if(seen.has(key)||s.paused)return;seen.add(key);active=build(s,id,roles);heading.textContent=friendlyInstruction(`第 ${s.stageIdx+1}/13 段｜${active.title}`);status.textContent=friendlyInstruction(active.self);where.textContent=friendlyInstruction(`去哪：${active.move} 建議位置：${active.where}${$('p2-3d-canvas')?'（青色標記，V 俯視可查看）':'（青色標記）'}${active.waypoint?'。先沿障礙外側繞往 '+bridge.coach().compass(active.waypoint.x,active.waypoint.y)+'，勿直穿隊友或危險區':''}`);why.textContent=friendlyInstruction(`原因：${active.reason}`);card.dataset.edge='top';card.dataset.side='left';card.style.removeProperty('--coach-cap');delete card.dataset.guideX;delete card.dataset.guideY;main.scrollTop=0;card.hidden=false;requestAnimationFrame(updateScroll);blocked=true;$('pauseBtn').click();if(!s.paused){blocked=false;card.hidden=true;return;}
   }
   // Retry must re-arm even when no simulated time has elapsed at the first pause.
   document.addEventListener('click',e=>{if(e.target.closest('#retryStageBtn,#modalRetryStageBtn,#modalRestartBtn,#startBtn,#tea-retry'))clear();});

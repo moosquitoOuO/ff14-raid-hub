@@ -1,4 +1,5 @@
 import {mountLinaMentor,watchLinaOutcome} from '../shared/lina-mentor.mjs';
+import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
 // Coaching observes the canonical clock and pauses before role decisions.
 // It must never issue a movement or skill on behalf of the trainee.
 const $=id=>document.getElementById(id);
@@ -31,7 +32,7 @@ export function createTutorial(bridge,box){
     if(s.state!=='running')return;
     const row=decisions(role).find(d=>s.t+.00001>=d.at&&!seen.has(d.at));if(!row){card.hidden=true;return;}
     seen.add(row.at);active={...row,point:bridge.route(row.goal)};
-    title.textContent=row.title;move.textContent=row.move;why.textContent=row.why;copy.scrollTop=0;card.hidden=false;card.dataset.edge='top';bridge.pause();
+    title.textContent=friendlyInstruction(row.title);move.textContent=friendlyInstruction(row.move);why.textContent=friendlyInstruction(row.why);copy.scrollTop=0;card.hidden=false;card.dataset.edge='top';bridge.pause();
   }
   go.addEventListener('click',()=>{if(bridge.read().state.state==='paused'){card.hidden=true;bridge.pause()}});
   const guide=()=>active&&bridge.read().mode==='tutorial'&&bridge.read().runSerial===serial?active.point:null;

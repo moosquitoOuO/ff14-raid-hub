@@ -1,4 +1,5 @@
 import {mountLinaMentor,watchLinaOutcome} from '../shared/lina-mentor.mjs';
+import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
 import {createTrial,roles} from '../../sims/uwu/p2-ifrit/engine.js';
 import {bindRightOrbit} from '../shared/right-orbit.mjs';
 import {Arena3D,drawFallback} from './arena.mjs';
@@ -30,7 +31,7 @@ export function mountUWU({phase,coach=()=>null}){
  const state=()=>trial?.data();
  function clearMotion(){pressed.clear();pointer=null;target=null}
  function refreshLesson(){if(!trial||modeRun!=='teach'||state().status!=='running')return;const s=trial.snapshot();let next=coach(s);if(next&&typeof next.id==='string'&&typeof next.title==='string'&&typeof next.text==='string'){lesson=next;if(!seen.has(next.id)){seen.add(next.id);paused=true;clearMotion();prevFrame=null;}}else lesson=null;}
- function showLesson(){const c=$('lessonCard');c.hidden=!lesson||!paused||state()?.status!=='running';if(!c.hidden){$('lessonTitle').textContent=lesson.title;$('coachText').textContent=lesson.text;$('lessonMarkerNote').hidden=!lesson.marker;}}
+ function showLesson(){const c=$('lessonCard');c.hidden=!lesson||!paused||state()?.status!=='running';if(!c.hidden){$('lessonTitle').textContent=friendlyInstruction(lesson.title);$('coachText').textContent=friendlyInstruction(lesson.text);$('lessonMarkerNote').hidden=!lesson.marker;}}
  function initAudio(){if(!$('sound').checked)return;try{if(!audio)audio=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}}
  function sound(){if($('sound').checked){ping(audio);birdEnd=performance.now()+900}}
  function newTrial(run,seed){clearMotion();orbit?.release();seen=new Set();lesson=null;paused=false;prevFrame=null;face=-Math.PI/2;failedUI=false;birdEnd=0;lastSnapshot=null;loadedSeed=seed>>>0;seedField.value=String(loadedSeed);modeRun=mode.value;mode.disabled=false;trial=createTrial(phase,{role:role.value,chapter:chapter.value,seed:loadedSeed,audio:sound});renderer?.reset();$('stageIntro').textContent=phase.chapters.find(c=>c.id===chapter.value)?.description||'';if(run){initAudio();trial.start();refreshLesson();focus()}paint(true)}

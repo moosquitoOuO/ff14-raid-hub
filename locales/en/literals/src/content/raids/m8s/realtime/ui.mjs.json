@@ -1,0 +1,12 @@
+{
+  "translations": {
+    "你是本次一仇引導坦，詠唱結束前按 Q 挑釁，避免兩個死刑集中。": "You are the assigned main-enmity bait tank. Provoke with Q before the cast finishes so both busters don't hit the same target.",
+    "這次保留 MT 一仇，不要挑釁，避免兩個死刑集中。": "Keep MT at highest enmity this time. Do not Provoke, so both busters don't hit the same target.",
+    "狂暴不能靠走位躲避；本練習不判定輸出過關。": "Enrage cannot be dodged. This practice does not evaluate a DPS clear.",
+    "找不到可用的相鄰島；先確認鎖島結果。": "No adjacent island route is available; check the platform lock result.",
+    "傳送冷卻中，等冷卻結束才走向標記的門。": "Portal cooldown is active. Wait until it ends before walking into the marked portal.",
+    "走到標記的傳送門，不能直接跨越島間空隙。": "Walk into the marked portal. You cannot cross the gaps between islands directly.",
+    "留在自己的島上處理判定，別誤踩傳送門。": "Stay on your assigned island to resolve the mechanic; don't accidentally step into a portal.",
+    "中央是即死區，沿外圈繞行，不要直接穿過場心。": "The center is lethal. Go around the outer ring instead of crossing the middle."
+  }
+}

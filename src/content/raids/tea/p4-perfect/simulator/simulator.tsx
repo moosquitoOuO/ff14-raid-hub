@@ -734,7 +734,7 @@ export default function TeaP4Simulator() {
 
   const restartSim = useCallback(
     (mod: ModuleId, slot: SlotId, role: string, pChoice: string, startNow: boolean = false) => {
-      const nextSim = createInitialSim(mod, slot, role, pChoice);
+      const nextSim = createInitialSim(mod, slot, role, pChoice);/*TEA2D_START*/(window as any).__TEA2D__?.reset();/*TEA2D_END*/
       simRef.current = nextSim;
       setPaused(false);
       keysRef.current.clear();
@@ -798,7 +798,7 @@ export default function TeaP4Simulator() {
     window.focus();
   }, []);
 
-  const jumpToMyPrisonCage = useCallback(() => {
+  const jumpToMyPrisonCage = useCallback(() => {/*TEA2D_START*/if((window as any).__TEA2D__?.enabled)return;/*TEA2D_END*/
     const sim = simRef.current;
     if (sim.moduleId !== "prison" || sim.outcome !== "playing" || !showHintsRef.current) return;
     const player = sim.actors.find((a) => a.isPlayer);
@@ -853,13 +853,13 @@ export default function TeaP4Simulator() {
     restartSim(moduleId, playerSlot, roleChoice, val, startedRef.current);
   };
 
-  const triggerJump = useCallback(() => {
+  const triggerJump = useCallback(() => {/*TEA2D_START*/if((window as any).__TEA2D__?.paused)return;/*TEA2D_END*/
     if (jumpTimerRef.current <= 0) {
       jumpTimerRef.current = 0.65;
     }
   }, []);
 
-  const triggerSprint = useCallback(() => {
+  const triggerSprint = useCallback(() => {/*TEA2D_START*/if((window as any).__TEA2D__?.paused)return;/*TEA2D_END*/
     if (sprintCdRef.current <= 0) {
       sprintTimerRef.current = 10.0;
       sprintCdRef.current = 30.0;
@@ -867,7 +867,7 @@ export default function TeaP4Simulator() {
     }
   }, []);
 
-  const toggleAutoAttack = useCallback(() => {
+  const toggleAutoAttack = useCallback(() => {/*TEA2D_START*/if((window as any).__TEA2D__?.paused)return;/*TEA2D_END*/
     setAutoAttack((prev) => {
       const next = !prev;
       autoAttackRef.current = next;
@@ -884,7 +884,7 @@ export default function TeaP4Simulator() {
       KeyD: "right", ArrowRight: "right",
     };
 
-    const onKeyDown = (e: globalThis.KeyboardEvent) => {
+    const onKeyDown = (e: globalThis.KeyboardEvent) => {/*TEA2D_START*/if((window as any).__TEA2D__?.paused)return;/*TEA2D_END*/
       // Native settings and readout buttons own their keyboard interaction.
       // This engine listens in capture, before the shared bubble-phase guard.
       // Keep gameplay shortcuts on the arena; never turn select arrows or
@@ -961,7 +961,7 @@ export default function TeaP4Simulator() {
     return clampToArena(cx, cy, 12);
   };
 
-  const handlePointerDown = (e: PointerEvent<HTMLCanvasElement>) => {
+  const handlePointerDown = (e: PointerEvent<HTMLCanvasElement>) => {/*TEA2D_START*/if((window as any).__TEA2D__?.paused)return;/*TEA2D_END*/
     // Never let a previously focused button keep keyboard focus (Space would re-click it)
     const ae = document.activeElement as HTMLElement | null;
     if (ae && ae !== document.body && typeof ae.blur === "function") ae.blur();
@@ -971,7 +971,7 @@ export default function TeaP4Simulator() {
     pointerTargetRef.current = pointerToArena(e);
   };
 
-  const handlePointerMove = (e: PointerEvent<HTMLCanvasElement>) => {
+  const handlePointerMove = (e: PointerEvent<HTMLCanvasElement>) => {/*TEA2D_START*/if((window as any).__TEA2D__?.paused)return;/*TEA2D_END*/
     if (!pointerDownRef.current) return;
     pointerTargetRef.current = pointerToArena(e);
   };
@@ -1182,7 +1182,25 @@ export default function TeaP4Simulator() {
       return { x: -242, y: 0 };
     };
 
-    const stepSimulation = (dt: number) => {
+/*TEA2D_START*/(window as any).__TEA2D_BRIDGE__={
+ read:()=>({state:simRef.current,demo:demoRef.current,started:startedRef.current}),
+       coach:()=>{
+        const s=simRef.current,p=s.actors.find(a=>a.isPlayer)!;
+        const light=p.betaRole==="bigLight"||p.betaRole==="smallLight";
+        const north=light||p.betaRole==="smallDarkNear";
+        const bait=north?{x:0,y:-235}:p.betaRole==="bigDark"?{x:240,y:0}:p.betaRole==="smallDarkFar"?{x:0,y:240}:{x:-240,y:0};
+        const c=s.betaJumpCenters[s.betaDonutClone]??getBetaDonutCenter(s.betaDonutClone);
+        const [a,b]=EXA_ROUTE[s.exaPattern];
+        return {fw:getFwStandTarget(p,s.actors),stack:{x:0,y:s.fwNorth.includes(p.slot)?-165:165},
+          spread:getGuidanceSpreadTarget(p.slot),alpha:getAlphaSafeTarget(p,s),beta:getBetaStartTarget(p,s),bait,
+          betaStack:{x:0,y:light?-145:145},donut:moveToward(c.x,c.y,0,0,26),
+          exaFrom:EXA_TILES[a],exaTo:EXA_TILES[b],prison:s.cages[(p.prisonOrder??8)-1]??{x:0,y:-95}}
+      },
+
+ arena:()=>canvasRef.current,
+ clear:()=>{keysRef.current.clear();pointerTargetRef.current=null;pointerDownRef.current=false;},
+ };
+ /*TEA2D_END*/    const stepSimulation = (dt: number) => {
       const sim = simRef.current;
       const player = sim.actors.find((a) => a.isPlayer);
       if (!player) return;
@@ -1190,7 +1208,7 @@ export default function TeaP4Simulator() {
       const prevPx = player.x;
       const prevPy = player.y;
 
-      if (startedRef.current && !sim.running && sim.outcome === "playing") return;
+      if (startedRef.current && !sim.running && sim.outcome === "playing") return;/*TEA2D_START*/if(startedRef.current&&sim.running&&sim.outcome==="playing"&&(window as any).__TEA2D__?.before())return;/*TEA2D_END*/
       if (jumpTimerRef.current > 0) {
         jumpTimerRef.current = Math.max(0, jumpTimerRef.current - dt);
       }
@@ -3687,7 +3705,7 @@ export default function TeaP4Simulator() {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  const currentMeta = MODULE_META.find((m) => m.id === moduleId) || MODULE_META[0];
+/*TEA2D_START*/  (window as any).__TEA2D_RESET__=()=>restartSim(moduleId,playerSlot,roleChoice,prisonChoice,false);/*TEA2D_END*/  const currentMeta = MODULE_META.find((m) => m.id === moduleId) || MODULE_META[0];
   const nextModule = ((): { id: ModuleId; short: string } | null => {
     const idx = MODULE_META.findIndex((m) => m.id === moduleId);
     const n = idx >= 0 ? MODULE_META[idx + 1] : undefined;

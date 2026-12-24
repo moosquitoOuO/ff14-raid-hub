@@ -567,7 +567,7 @@ function floor(){ctx.fillStyle="#1d1812";ctx.fillRect(0,0,720,720);circle([0,0],
  for(let i=0;i<16;i++){let a=i*Math.PI/8,d=[Math.sin(a),Math.cos(a)];line(mul(d,1.01),mul(d,1.05),"#a18550",7);}
  for(const [p,t,c] of [[[0,-1.12],"A","#f28672"],[[1.12,0],"B","#f5d276"],[[0,1.12],"C","#83bff4"],[[-1.12,0],"D","#bd91e1"]])text(ROT(p,-g.deg),t,c,16);
 }
-function draw(){
+function draw(){/*TEA2D_START*//*TEA2D_END*/
  floor();
  if(g.split){for(const p of g.cols){circle(p,.09,"#2d6583","#8bdbf5",3);circle(p,.045,"#a6e6fa",null);}text(C[0],"相對北","#d3edff",14);}
  if(g.t>=33){for(const d of g.dolls){if(d.fed)continue;if(g.steamUntil>g.t)circle(d.p,.235,"#ff924944","#ffb879");circle(d.p,.047,"#7b3d30","#ffaf89");text(d.p,"怪","#ffe7c4",12);}}
@@ -575,7 +575,7 @@ function draw(){
  g.flash=g.flash.filter(w=>w.until>g.t);for(const w of g.flash)cone(w,"#ff6e3e44","#fa9563");
  for(const o of g.orbs)if(!o.gone){if(mode!=="challenge")line(o.p,add(o.p,mul(o.d,1.2)),"#66e4ff",2,[7,8]);circle(o.p,.045,"#76d9f5","#eaffff",3);}
  for(const b of [g.body,...(g.split?[g.hand]:[])]){circle(b.p,b===g.body?.095:.08,"#954f44","#f9ad91",2);line(b.p,add(b.p,mul(b.face,.12)),"#ffd1a5",3);text(b.p,b===g.body?"本體":g.palm==="open"?"手・掌":"手","#ffedcf",13);}
- if(mode!=="challenge"&&g.state==="running"){let p=route(selected,g.t);circle(p,.083,"#e6c27822","#e6c278",2);}
+ /*TEA2D_START*/const mark=window.__TEA2D__?.target();if(mark)circle(mark,.055,"#56edf522","#56edf5",4);/*TEA2D_END*/if(mode!=="challenge"&&g.state==="running"){let p=route(selected,g.t);circle(p,.083,"#e6c27822","#e6c278",2);}
  for(const r of roles.filter(r=>r!==selected).concat(selected)){let a=g.actors[r],human=r===selected,col=r.startsWith("D")?"#dd7e78":r.startsWith("H")?"#8ace9c":"#7aaee4";
  if(human)circle(a.p,.052,null,"#6be8ff",3);
  circle(a.p,.035,a.hp>0?col:"#444","#f5eee3",1.5);line(add(a.p,mul(a.face,.045)),add(a.p,mul(a.face,.075)),human?"#ffe34d":"#e5dfce",human?4:2);text(add(a.p,[0,-.068]),r,human?"#89f7ff":"#fff5e3",13);}
@@ -606,26 +606,26 @@ function update(){
  $("result").hidden=!["passed","failed"].includes(g.state);$("result").className="result "+(g.state==="passed"?"pass":"fail");$("result").textContent=g.state==="passed"?"✓ 本體擊殺，完成演練":"失誤："+g.mistakes.join("；");
  const log=$("log");if(log.dataset.last!==g.log.map(l=>l.t+":"+l.text).join("|")){log.dataset.last=g.log.map(l=>l.t+":"+l.text).join("|");log.replaceChildren(...g.log.map(l=>{let d=document.createElement("div");d.className="logline"+(l.bad?" bad":"");d.textContent=l.t.toFixed(1)+"s　"+l.text;return d;}));}
 }
-function reset(start=false){g=make();g.state=start?"running":"ready";keys.clear();pointer=null;last=performance.now();document.querySelectorAll("#roles button").forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===selected)));update();draw();if(start)cv.focus();}
-function pause(){if(g.state==="running"){g.state="paused";keys.clear();pointer=null;}else if(g.state==="paused"){g.state="running";cv.focus();}update();}
-function skill(k){if(mode!=="demo")action(g,selected,k);}
+function reset(start=false){/*TEA2D_START*/window.__TEA2D__?.reset();/*TEA2D_END*/g=make();g.state=start?"running":"ready";keys.clear();pointer=null;last=performance.now();document.querySelectorAll("#roles button").forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===selected)));update();draw();if(start)cv.focus();}
+function pause(){/*TEA2D_START*/if(window.__TEA2D__?.paused)return;/*TEA2D_END*/if(g.state==="running"){g.state="paused";keys.clear();pointer=null;}else if(g.state==="paused"){g.state="running";cv.focus();}update();}
+function skill(k){/*TEA2D_START*/if(window.__TEA2D__?.paused)return;/*TEA2D_END*/if(mode!=="demo")action(g,selected,k);}
 $("start").onclick=()=>g.state==="paused"?pause():reset(true);$("reset").onclick=()=>reset(true);$("pause").onclick=pause;
 $("skill").onclick=()=>skill("q");$("mit").onclick=()=>skill("e");$("burst").onclick=()=>skill("x");
 roles.forEach(r=>{let b=document.createElement("button");b.textContent=r;b.className="pill";b.onclick=()=>{selected=r;reset();};$("roles").append(b);});
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));reset();});
 $("pattern").onchange=()=>reset();
 const keyMap={arrowup:"w",arrowleft:"a",arrowdown:"s",arrowright:"d"};
-window.addEventListener("keydown",e=>{if(e.target instanceof HTMLSelectElement||e.ctrlKey||e.altKey||e.metaKey)return;let k=keyMap[e.key.toLowerCase()]||e.key.toLowerCase();if("wasd".includes(k)&&k.length===1){e.preventDefault();keys.add(k);pointer=null;}else if(!e.repeat&&["q","e","x","p","r"].includes(k)){e.preventDefault();if(k==="p")pause();else if(k==="r")reset(true);else skill(k);}});
+window.addEventListener("keydown",e=>{/*TEA2D_START*/if(window.__TEA2D__?.paused)return;/*TEA2D_END*/if(e.target instanceof HTMLSelectElement||e.ctrlKey||e.altKey||e.metaKey)return;let k=keyMap[e.key.toLowerCase()]||e.key.toLowerCase();if("wasd".includes(k)&&k.length===1){e.preventDefault();keys.add(k);pointer=null;}else if(!e.repeat&&["q","e","x","p","r"].includes(k)){e.preventDefault();if(k==="p")pause();else if(k==="r")reset(true);else skill(k);}});
 window.addEventListener("keyup",e=>keys.delete(keyMap[e.key.toLowerCase()]||e.key.toLowerCase()));
 window.addEventListener("blur",()=>{keys.clear();pointer=null;});
-document.querySelectorAll("[data-move]").forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.move);pointer=null;};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.move);});
+document.querySelectorAll("[data-move]").forEach(b=>{b.onpointerdown=e=>{/*TEA2D_START*/if(window.__TEA2D__?.paused)return;/*TEA2D_END*/b.setPointerCapture(e.pointerId);keys.add(b.dataset.move);pointer=null;};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.move);});
 function ptr(e){let rect=cv.getBoundingClientRect();pointer=clamp(ROT([((e.clientX-rect.left)/rect.width*720-CN)/S,((e.clientY-rect.top)/rect.height*720-CN)/S],-g.deg));}
-cv.onpointerdown=e=>{if(g.state==="running"){cv.setPointerCapture(e.pointerId);cv.focus();ptr(e);}};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))ptr(e);};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>{pointer=null;};
-function frame(now){let dt=Math.min(.1,(now-last)/1000);last=now;if(g.state==="running"){let v=[Number(keys.has("d"))-Number(keys.has("a")),Number(keys.has("s"))-Number(keys.has("w"))];let input=Math.hypot(...v)>0?add(g.actors[selected].p,mul(ROT(unit(v),-g.deg),.2)):pointer;while(dt>.00001){let step=Math.min(dt,.02);tick(g,step,input);dt-=step;} }draw();update();requestAnimationFrame(frame);}
+cv.onpointerdown=e=>{/*TEA2D_START*/if(window.__TEA2D__?.paused)return;/*TEA2D_END*/if(g.state==="running"){cv.setPointerCapture(e.pointerId);cv.focus();ptr(e);}};cv.onpointermove=e=>{/*TEA2D_START*/if(window.__TEA2D__?.paused)return;/*TEA2D_END*/if(cv.hasPointerCapture(e.pointerId))ptr(e);};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>{pointer=null;};
+function frame(now){let dt=Math.min(.1,(now-last)/1000);last=now;if(g.state==="running"){let v=[Number(keys.has("d"))-Number(keys.has("a")),Number(keys.has("s"))-Number(keys.has("w"))];let input=Math.hypot(...v)>0?add(g.actors[selected].p,mul(ROT(unit(v),-g.deg),.2)):pointer;while(dt>.00001){/*TEA2D_START*/if(window.__TEA2D__?.before())break;/*TEA2D_END*/let step=Math.min(dt,.02);tick(g,step,input);/*TEA2D_START*/if(window.__TEA2D__?.before())break;/*TEA2D_END*/dt-=step;} }/*TEA2D_START*/window.__TEA2D__?.outcome();/*TEA2D_END*/draw();update();requestAnimationFrame(frame);}
 const themeKey="ff14-raid-portal-theme";function theme(t){if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}
 try{theme(localStorage.getItem(parent===window?"p1-tea-theme":themeKey));}catch{}theme(new URLSearchParams(location.search).get("theme"));
 $("theme").onclick=()=>{let t=document.documentElement.dataset.theme==="dark"?"light":"dark";theme(t);try{localStorage.setItem("p1-tea-theme",t)}catch{}};window.addEventListener("storage",e=>{if(e.key===themeKey)theme(e.newValue);});
-reset();requestAnimationFrame(frame);
+/*TEA2D_START*/window.__TEA2D_BRIDGE__={read:()=>({role:selected,state:g,mode}),route:t=>route(selected,t),clear:()=>{keys.clear();pointer=null;last=performance.now()},mode:on=>{document.querySelector('[data-mode="'+(on?"challenge":"guide")+'"]').click();},arena:cv};/*TEA2D_END*/reset();requestAnimationFrame(frame);
 // Read-only telemetry for browser verification; no stage jump or bypass.
 window.__TEA_P1_STATE__=()=>({t:g.t,state:g.state,deg:g.deg,actors:structuredClone(g.actors),mistakes:[...g.mistakes],hp:g.hp,orbs:structuredClone(g.orbs),body:structuredClone(g.body),hand:structuredClone(g.hand)});
 </script>
@@ -809,4 +809,4 @@ window.__TEA_P1_STATE__=()=>({t:g.t,state:g.state,deg:g.deg,actors:structuredClo
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script><!-- TEA-NATIVE:END -->
-</body></html>
+<!--TEA2D_START--><script type="module" src="../../../workshop/shared/tea-p1-2d.mjs"></script><!--TEA2D_END--></body></html>

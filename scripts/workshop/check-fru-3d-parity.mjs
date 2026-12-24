@@ -10,6 +10,7 @@ const source=fs.readFileSync(new URL('../../src/content/raids/fru/realtime/ui.mj
 const code=source.slice(source.indexOf('const $='),source.indexOf('function circle('));
 const reference=new Function('roles','dist','resolve','actorSlide','carrySlides','slideActive','getPhases','document','location','Option','localStorage','addEventListener',
  code+`
+ const coach={enabled:false,paused:false,reset(){}};let lastCoachIndex=-1,lastCoachTime=-Infinity;function maybeCoach(){}
  setPhases(q.get('phase'));$('checkpoint').value=q.get('checkpoint');start();
  return {tick,keys,action,face,read:()=>({phase,index,t,elapsed,state,pos,fails,hero,mem,flash,mistakes,deviations,myDeviations,frozen,slide})};
  `);

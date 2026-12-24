@@ -1520,7 +1520,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     };
   }
 
-  function restoreStageSnapshot() {
+  function restoreStageSnapshot() {/*TEA2D_START*/window.__TEA2D__?.reset();/*TEA2D_END*/
     if (!state.stageSnapshot) {
       buildStateForStage(state.stageIdx);
       state.runRetries++;
@@ -3181,7 +3181,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
   }
 
   let steppingForTest=false;
-  function renderAll() {
+  function renderAll() {/*TEA2D_START*/window.__TEA2D__?.outcome();/*TEA2D_END*/
     if(steppingForTest) return;
     renderPartyAndSelf();
     renderArena();
@@ -3346,7 +3346,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
 
   function tickBody(now) {
     const rawDt = Math.max(0,Math.min(0.05, (now - lastTs) / 1000));
-    lastTs = now;
+    lastTs = now;/*TEA2D_START*/if(window.__TEA2D__?.before()){renderAll();return;}/*TEA2D_END*/
 
     if (state.running && !state.ended && !state.waitingStart) {
       if (state.paused) {
@@ -3688,14 +3688,14 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     me.ty = clamped.y;
     renderArena();
   }
-  el.arenaSvg.addEventListener("pointerdown", (e) => {
+  el.arenaSvg.addEventListener("pointerdown", (e) => {/*TEA2D_START*/if(window.__TEA2D__?.paused)return;/*TEA2D_END*/
     if (e.button !== 0 && e.pointerType === "mouse") return;
     if (!state.running || state.ended || state.waitingStart) return;
     isPointerDragging = true;
     try { el.arenaSvg.setPointerCapture(e.pointerId); } catch (_) {}
     movePlayerToClientPoint(e.clientX, e.clientY);
   });
-  el.arenaSvg.addEventListener("pointermove", (e) => {
+  el.arenaSvg.addEventListener("pointermove", (e) => {/*TEA2D_START*/if(window.__TEA2D__?.paused)return;/*TEA2D_END*/
     if (!isPointerDragging) return;
     movePlayerToClientPoint(e.clientX, e.clientY);
   });
@@ -3728,7 +3728,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     el.startChallengeBtn.addEventListener("click", beginChallenge);
   }
 
-  window.addEventListener("keydown", (e) => {
+  window.addEventListener("keydown", (e) => {/*TEA2D_START*/if(window.__TEA2D__?.paused)return;/*TEA2D_END*/
     if (document.activeElement?.tagName === "INPUT" || document.activeElement?.tagName === "SELECT") return;
     if (state.waitingStart && !state.ended && (e.code === "Enter" || e.code === "Space")) {
       if (document.activeElement && document.activeElement.tagName === "SELECT") return;
@@ -3769,7 +3769,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
   }
   el.actionShieldBtn.addEventListener("click", () => hitPlasmaShield(state.playerRole,true));
 
-  el.actionMitBtn.addEventListener("click", () => {
+  el.actionMitBtn.addEventListener("click", () => {/*TEA2D_START*/if(window.__TEA2D__?.paused)return;/*TEA2D_END*/
     if (state.stageIdx !== 5 || state.playerRole !== "ST") return;
     state.stMitigated = true;
     addLog("ST 已開啟全減傷與疾跑，可安全踩除地雷！", "ok");
@@ -3777,7 +3777,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     renderPartyAndSelf();
   });
 
-  el.actionTankMitBtn.addEventListener("click", () => {
+  el.actionTankMitBtn.addEventListener("click", () => {/*TEA2D_START*/if(window.__TEA2D__?.paused)return;/*TEA2D_END*/
     if (state.stageIdx !== 11 || state.punchResolved || (state.playerRole !== "MT" && state.playerRole !== "ST")) return;
     state.tankMitigated = true;
     addLog(`${state.playerRole} 已開啟減傷分攤「雙重火箭拳擊」死刑！`, "ok");
@@ -3880,7 +3880,7 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     }
   }
 
-  function startFresh(seedOverride, autoStartOverride = false) {
+  function startFresh(seedOverride, autoStartOverride = false) {/*TEA2D_START*/window.__TEA2D__?.reset();/*TEA2D_END*/
     hideModal();
     initScenario(seedOverride);
     state.waitingStart = !autoStartOverride && !state.demoMode;
@@ -3999,7 +3999,8 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
     },
   };
 
-  document.querySelector(".left-panel").append(...document.querySelector(".right-panel").children);
+/*TEA2D_START*/window.__TEA2D_BRIDGE__={read:()=>({state,roles:ROLES}),    coach: () => ({targets:getCanonicalTargets(state.stageIdx),partner:getCurrentStagePartner(state.playerRole,state.stageIdx),active:isPlayerActivePasser(state.playerRole,state.stageIdx),edge:getChakramEdgePos(state.playerRole),earth:EARTH_BAITS[state.playerRole],mine:MINE_BAITS[state.playerRole],queueSlots:STAGE11_SLOTS,queueTolerance:FINAL_QUEUE_ROW_TOLERANCE,stageTitle:STAGES[state.stageIdx].title,compass:compassLabel,steer:goal=>safetySteer(state.playerRole,goal),escape:()=>escapeTornado(state.players[state.playerRole]),mineApproach:m=>mineApproach(state.players[state.playerRole],m)}),
+clear:()=>{state.keys={};isPointerDragging=false;const me=state.players[state.playerRole];me.tx=me.x;me.ty=me.y;lastTs=performance.now()},arena:el.arenaSvg};/*TEA2D_END*/  document.querySelector(".left-panel").append(...document.querySelector(".right-panel").children);
   document.getElementById("settingsMobile").addEventListener("click",e=>{const open=document.querySelector(".sim-topbar").classList.toggle("mobile-open");e.currentTarget.setAttribute("aria-expanded",String(open));});
   drawStaticFloor();
   syncModeControls();
@@ -4299,5 +4300,5 @@ body[data-tea-native="ready"] .tea-face-controls button {min-height:36px;font-si
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script><!-- TEA-NATIVE:END -->
-</body>
+<!--TEA2D_START--><script type="module" src="../../../workshop/shared/tea-p2-2d.mjs"></script><!--TEA2D_END--></body>
 </html>

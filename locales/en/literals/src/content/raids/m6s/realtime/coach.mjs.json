@@ -1,0 +1,31 @@
+{
+  "translations": {
+    "松鼠由 MT 引導，與 ST 的羊保持距離。": "MT baits the squirrel; keep it away from ST's sheep.",
+    "羊由 ST 引導，與 MT 的松鼠保持距離。": "ST baits the sheep; keep it away from MT's squirrel.",
+    "F 攻擊，E 切換敵人，空白鍵眩暈馬。": "F to attack, E to switch target, Space to stun the horse.",
+    "你被馬束縛，等待隊友擊倒牠。": "The horse has bound you. Wait for your teammates to defeat it.",
+    "你被馬點名：先到東南側，讓馬遠離你開始追擊。": "The horse has marked you: start on the southeast side so it begins chasing from far away.",
+    "這是你的羽魟首擊；若需換目標按 E，再按 F 建立連線。": "This ray is yours to hit first. Switch target with E if necessary, then press F to establish the tether.",
+    "水圈即將落在你的腳下，往北側正確位置放圈，生成後立即離開。": "The water puddle is about to drop at your feet. Place it at the assigned north-side spot and move away as soon as it spawns.",
+    "你有羽魟連線，噴水會讓周圍玩家易傷，與隊友保持距離。": "You have the ray tether. Its water attacks apply vulnerability to nearby players, so keep away from your teammates.",
+    "未被指定的羽魟先別攻擊，首擊會決定連線對象。": "Do not hit unassigned rays first; the first hit determines their tether target.",
+    "你是下一位眩暈者；等前一次眩暈結束、靠近馬再按空白鍵。": "You are the next stunner. Wait until the previous stun ends, then approach and press Space.",
+    "你是下一位眩暈者；馬開始追擊後靠近牠按空白鍵。": "You are the next stunner. After the horse begins chasing, approach and press Space.",
+    "依 MMW 順序接暈；輪到你以前不要搶暈。": "Follow the MMW stun order. Don't stun before your turn.",
+    "F 攻擊目前目標，需要轉火時按 E；不要踩水圈。": "Press F to attack your current target, E to switch if needed. Avoid puddles.",
+    "飛行已開始，現在不能調整方向；等落地再走位。": "Flight has started; you cannot change direction now. Wait to land.",
+    "到達標記後，看箭頭": "At the marker, face ",
+    "向；點地板調整面向。飛行開始就不能轉向。": " as shown by the arrow; click the floor to adjust facing. You cannot turn once flight begins.",
+    "目前沒有可通行的直達路徑；避免踏入熔岩。": "No direct traversable route is available right now. Avoid the lava.",
+    "輪到你時按畫面上的技能按鈕；留意距離與時機。": "Use the indicated skill when it is your turn, watching range and timing.",
+    "先跟著隊伍打羊，再按分工轉火。": "Start by attacking the sheep with the party, then switch targets according to your assignment.",
+    "貓的圓形攻擊即將結算，遠離落點並及時擊倒牠；只躲不打會狂暴。": "Get away from the cat's imminent circular attack and defeat it in time. It enrages if you only dodge.",
+    "跟青色標記沿可通行的路，避免橫穿熔岩；直接走向終點可能會踩進熔岩。": "Follow the cyan marker along dry ground. A direct path through lava may cause damage.",
+    "你負責西魚首擊。": "You are assigned the first hit on the west ray.",
+    "你負責東魚首擊。": "You are assigned the first hit on the east ray.",
+    "不要搶魚首擊，跟著隊伍轉火。": "Do not steal the first hit on the ray; switch targets with the team.",
+    "把羊拉到東側；其他隊友集火馬。": "Pull the sheep east while teammates focus the horse.",
+    "馬是集火主目標，依序接暈。": "Focus the horse and stun in order.",
+    "魚和馬同時在場；依分工引導並集火。": "Rays and the horse are active together; bait and focus targets according to your assignment."
+  }
+}
