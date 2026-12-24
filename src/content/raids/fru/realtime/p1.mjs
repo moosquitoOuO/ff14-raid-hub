@@ -180,7 +180,12 @@ function halo(p){
  // Narrow then widened EW line; save room to move close to NS line after.
  const first=formations(4.6,6.0),wide=formations(6.7,11.1),third=formations(6.7,5.4),pre=formations(3.15,5.4);
  const moveKB=pos=>byRole(k=>[pos[k][0]+(pos[k][0]<0?-15:15),pos[k][1]]);
- const post=moveKB(pre);
+ // Knockback puts both parties near the rim. Move inward along the safe
+ // gap while circles are still pending (the whole route clears the small
+ // AoEs), then finish the inward regroup once Brightfire resolves.
+ // The observed circles-to-Sinsmoke interval is 4s; prey can move for only
+ // the first ~1s before Floating Fetters. Keep the route reachable at 6.4y/s.
+ const gap=formations(12.8,5.4),inner=formations(7.2,5.4);
  const status=roleStatus(p.prey,'死爆印／獵物');
  const props=[...haloProps,tag(cloneWest,'雷',color('雷'),1.25),tag(cloneNorth,'火',color('火'),1.25)];
  const meta={hideBoss:true,props,links:preyLink,status,cue:'光輪召喚屬性：'+p.halo};
@@ -193,10 +198,10 @@ function halo(p){
   mem.p1HaloLand=land;
   return bad;
  },effects:pos=>{const q=moveKB(pos);for(const k of roles)pos[k]=q[k];}}));
- steps.push(step('光炎・八光輪大小圓',2.1,post,{...meta,props:haloProps,hazards:hAz}));
- steps.push(step('罪炎・兩組四人分攤',4,post,{...meta,props:[],links:preyLink,
+ steps.push(step('光炎・八光輪大小圓',2.1,gap,{...meta,props:haloProps,hazards:hAz,cue:'擊退後沿小光輪間隙往內調整，等大小光輪判定。'}));
+ steps.push(step('罪炎・兩組四人分攤',4,inner,{...meta,props:[],links:preyLink,cue:'光輪已炸完，回場中偏安全側：北組與南組各自集中，點名者拘束前到位。',
   lockAt:Object.fromEntries(p.prey.map(k=>[k,1.1])),custom:(pos,mem)=>stackHits(pos,mem,p.prey,4,6,'光輪召喚'),
-  advice:pos=>[...stackAdvice(pos,[n,s].map(g=>p.prey.find(k=>g.includes(k))),[n,s],6,'日野光輪請依指定交換分組'), ...n.filter(k=>pos[k][1]>0).map(k=>issue(k,'日野北組請在北半')), ...s.filter(k=>pos[k][1]<0).map(k=>issue(k,'日野南組請在南半'))]}));
+  advice:pos=>[...stackAdvice(pos,[n,s].map(g=>p.prey.find(k=>g.includes(k))),[n,s],6,'日野光輪請依指定交換分組'), ...n.filter(k=>pos[k][1]>0).map(k=>issue(k,'日野北組請在北半')), ...s.filter(k=>pos[k][1]<0).map(k=>issue(k,'日野南組請在南半')), ...roles.filter(k=>mag(pos[k])>11).map(k=>issue(k,'日野光輪炸完後請回場中分攤'))]}));
  return steps;
 }
 function fall(p){
