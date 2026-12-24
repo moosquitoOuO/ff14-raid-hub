@@ -4,7 +4,7 @@ import http from 'node:http';
 import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 const root=path.resolve('dist');
-const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json'};
+const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.webp':'image/webp'};
 const server=http.createServer((req,res)=>{let name=new URL(req.url,'http://localhost').pathname.replace(/^\/ff14-raid-hub(?=\/)/,'');if(name.endsWith('/'))name+='index.html';const file=path.resolve(root,'.'+name);if(!file.startsWith(root+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'});res.end(fs.readFileSync(file));});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
@@ -29,13 +29,13 @@ const waitClock=(p,t,min)=>p.waitForFunction((type,x)=>{let tm=type==='P1'?windo
 async function geometry(p,route,card,button,canvas,context){
  const v=await p.evaluate(({card,button,canvas})=>{
   const c=document.querySelector(card),a=document.querySelector(canvas),b=document.querySelector(button),r=c.getBoundingClientRect(),g=a.getBoundingClientRect(),k=b.getBoundingClientRect(),cs=getComputedStyle(c);
-  const body=c.querySelector('.p1-coach-copy,.p2-tutorial-copy,#coachText,p');const bodyText=body?.querySelector('p')||body;
+  const body=c.querySelector('.p1-coach-copy,.p2-tutorial-copy,#coachText,p');const bodyText=body?.querySelector('p')||body;const m=c.querySelector('.lina-mentor'),mrect=m.getBoundingClientRect(),bodyrect=body.getBoundingClientRect();
   const bg=c.matches('.p4-coach-card')?getComputedStyle(c.parentElement).backgroundColor:cs.backgroundColor;
   const title=c.querySelector('h2,#coachTitle,#lessonTitle,strong:not(.p2-tutorial-badge)');let box=body?.getBoundingClientRect().toJSON();
-  return {r:r.toJSON(),g:g.toJSON(),k:k.toJSON(),overflow:body?body.scrollHeight-body.clientHeight:null,bodySize:bodyText?parseFloat(getComputedStyle(bodyText).fontSize):0,titleSize:title?parseFloat(getComputedStyle(title).fontSize):0,bg,display:cs.display,cardOverflow:c.scrollHeight-c.clientHeight,scrollWidth:document.documentElement.scrollWidth,innerWidth,text:c.innerText,box};
+  return {portraitNonOverlap:c.classList.contains('lina-mentor-wide')?mrect.right<=bodyrect.left+1:mrect.bottom<=bodyrect.top+1, r:r.toJSON(),g:g.toJSON(),k:k.toJSON(),overflow:body?body.scrollHeight-body.clientHeight:null,bodySize:bodyText?parseFloat(getComputedStyle(bodyText).fontSize):0,titleSize:title?parseFloat(getComputedStyle(title).fontSize):0,bg,display:cs.display,cardOverflow:c.scrollHeight-c.clientHeight,scrollWidth:document.documentElement.scrollWidth,innerWidth,text:c.innerText,box};
  },{card,button,canvas});
  assert.ok(Math.abs(v.r.left-v.g.left)<=3&&Math.abs(v.r.top-v.g.top)<=3&&Math.abs(v.r.right-v.g.right)<=3&&Math.abs(v.r.bottom-v.g.bottom)<=3,route+' overlay bounds '+JSON.stringify(v));
- assert.equal(v.bg,'rgba(0, 0, 0, 0.74)');assert.ok(v.bodySize>=16);assert.ok(v.k.height>=44);
+ assert.ok(v.portraitNonOverlap,route+' portrait overlaps actual instructions');assert.equal(v.bg,'rgba(0, 0, 0, 0.74)');assert.ok(v.bodySize>=16);assert.ok(v.k.height>=44);
  assert.ok(v.k.top>=v.r.top-1&&v.k.bottom<=v.r.bottom+1,route+' button outside arena');
  assert.ok(v.scrollWidth<=v.innerWidth,route+' page horizontal overflow');
  assert.ok(v.text.trim().length>10);
@@ -48,10 +48,11 @@ for(const [route,card,mode,teach,start,button,full,type,canvas] of cases.filter(
  for(const [locale,width,height,theme] of [['',1440,900,'dark'],['en/',390,844,'light'],['en/',320,844,'light']].filter(([,w])=>!process.env.OVERLAY_WIDTH||w===Number(process.env.OVERLAY_WIDTH))){
   const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewport({width,height,isMobile:width<700,hasTouch:width<700,deviceScaleFactor:1});
   let p=page;await page.goto(base+'/ff14-raid-hub/'+locale+'/#/workshop/'+route);p=await(await page.waitForSelector('iframe.workshop-game-frame')).contentFrame();await p.waitForSelector(canvas);if(width>700){await page.click('.workshop-game-toolbar button');await page.waitForFunction(()=>!!document.fullscreenElement,{timeout:10000});}await p.waitForSelector(mode);
+  await p.waitForFunction(sel=>{const c=document.querySelector(sel);return !!c?.querySelector('.lina-mentor-portrait')},{timeout:20000},card);
   await p.evaluate(t=>document.documentElement.dataset.theme=t,theme);
   await p.select(mode,teach);
   
-  await p.click(start);await visible(p,card);const before=await snap(p,type);assert.equal(before.paused,true);assert.ok(before.rendered>0,route+' no WebGL triangles');
+  await p.click(start);await visible(p,card);await p.waitForFunction(sel=>{const i=document.querySelector(sel+' .lina-mentor-portrait');return i?.complete&&i.naturalWidth>0},{timeout:10000},card);const mentor=await p.evaluate(({card,locale})=>{const c=document.querySelector(card),i=c.querySelector('.lina-mentor-portrait'),m=c.querySelector('.lina-mentor'),line=m.querySelector('.lina-mentor-line'),intro=line.querySelector('.lina-mentor-intro'),b=i.getBoundingClientRect(),r=c.getBoundingClientRect();return {name:line.querySelector('b').textContent,intro:intro.textContent,w:b.width,h:b.height,inBounds:b.left>=r.left-1&&b.right<=r.right+1&&b.top>=r.top-1&&b.bottom<=r.bottom+1,asset:new URL(i.src).pathname,events:getComputedStyle(m).pointerEvents}}, {card,locale});assert.equal(mentor.name,locale?'Lina':'霜璃娜');assert.ok(mentor.intro.trim().length>=4);assert.ok(mentor.inBounds&&mentor.h>=28&&mentor.w>=24);assert.match(mentor.asset,/\/shared\/lina-(mentor|think|careful|encourage)\.webp$/);assert.equal(mentor.events,'none');const before=await snap(p,type);assert.equal(before.paused,true);assert.ok(before.rendered>0,route+' no WebGL triangles');
   await new Promise(r=>setTimeout(r,200));
   const visibleArena=await page.evaluate(sel=>{
     const f=document.querySelector('iframe.workshop-game-frame'),fr=f.getBoundingClientRect(),c=f.contentDocument.querySelector(sel),r=c.getBoundingClientRect(),header=document.querySelector('.site-header');
@@ -84,7 +85,7 @@ for(const [route,card,mode,teach,start,button,full,type,canvas] of cases.filter(
     await p.focus(button);await page.keyboard.press('Enter');await hidden(p,card);
   }
   await p.select(mode,'challenge');await p.focus(start);await page.keyboard.press('Enter');
-  await waitClock(p,type,.10);assert.ok(await p.$eval(card,x=>x.hidden));
+  await waitClock(p,type,.10);assert.ok(await p.$eval(card,x=>x.hidden));assert.equal(await p.$eval(card,x=>x.querySelector('.lina-mentor-portrait').getBoundingClientRect().height),0);assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.lina-mentor-outcome')].every(x=>x.hidden||!x.getBoundingClientRect().height)));
   if(type==='P2'&&width===320){
     const cv=await p.$(canvas);
     await cv.scrollIntoView();

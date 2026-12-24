@@ -1,3 +1,4 @@
+import {mountLinaMentor,watchLinaOutcome} from '../shared/lina-mentor.mjs';
 // Coaching observes the canonical clock and pauses before role decisions.
 // It must never issue a movement or skill on behalf of the trainee.
 const $=id=>document.getElementById(id);
@@ -7,7 +8,8 @@ export function createTutorial(bridge,box){
   const title=document.createElement('h2');title.id='p1-coach-title';
   const copy=document.createElement('div');copy.tabIndex=0;copy.className='p1-coach-copy';copy.setAttribute('aria-label','走位與原因');
   const move=document.createElement('p'),why=document.createElement('p');copy.append(move,why);
-  const go=document.createElement('button');go.type='button';go.textContent='繼續演練';go.id='p1-tutorial-continue';card.append(badge,title,copy,go);box.append(card);
+  const go=document.createElement('button');go.type='button';go.textContent='繼續演練';go.id='p1-tutorial-continue';card.append(badge,title,copy,go);box.append(card);mountLinaMentor(card);
+  watchLinaOutcome(()=>$('tea-time'),()=>{const {state:s,mode}=bridge.read();return mode!=='tutorial'||s.state==='ready'?null:s.state==='failed'||s.mistakes.length?'fail':s.state==='passed'?'pass':null;});
   card.addEventListener('keydown',e=>e.stopPropagation());card.addEventListener('click',e=>e.stopPropagation());
   let serial=-1,active=null,seen=new Set();
   const bait=r=>['D3','D4','H2'].includes(r);

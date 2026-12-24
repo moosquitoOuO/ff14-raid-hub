@@ -110,3 +110,89 @@
   .p4-coach .p4-coach-card > strong{font-size:18px!important;line-height:1.14!important}
   .p4-coach .p4-coach-card > p{line-height:1.17!important;margin:0!important}
 }
+
+/* Lina is a decorative instructor, present only inside the existing paused
+ * card. Keep the original arena bounds and button/input semantics intact.
+ * The compact header shares the old pause-status row instead of pushing
+ * the actual instruction off the smallest phone arena. */
+.lina-mentor-card > .lina-mentor {
+  display:flex;align-items:center;justify-content:center;gap:.4rem;
+  flex:none;width:100%;min-width:0;max-width:100%;
+  pointer-events:none;line-height:1.13;
+}
+.lina-mentor-portrait {
+  display:block;flex:none;width:36px;height:40px;object-fit:contain;
+  filter:drop-shadow(0 1px 4px #0007);
+  pointer-events:none;
+}
+.lina-mentor-caption{min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}
+.lina-mentor-line{display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap;font-size:14px;line-height:1.18;color:#f7eddc}
+.lina-mentor-line b{font-size:14px;color:#bcebe4;font-weight:800;white-space:nowrap}
+.lina-mentor-intro{font-size:14px;color:#fff7e8}
+.lina-mentor-pause{font-size:12px!important;line-height:1.15!important;color:#ffe0a5!important;font-weight:700;margin:0!important}
+.arena-box :is(#p1-tutorial,#p2-tutorial-card,#coach,#lessonCard).lina-mentor-card.lina-mentor-wide,
+.p4-coach .p4-coach-card.lina-mentor-wide {padding-left:min(29%,205px)!important}
+.lina-mentor-card.lina-mentor-wide > .lina-mentor{
+  position:absolute;left:0!important;right:auto!important;top:50%;transform:translateY(-50%);
+  width:min(28%,195px)!important;max-width:none!important;
+  flex-direction:column;gap:.5rem;padding:.5rem;box-sizing:border-box;
+  text-align:center;
+}
+.lina-mentor-card.lina-mentor-wide .lina-mentor-portrait{width:100%;height:auto;max-height:clamp(120px,40cqw,250px);object-fit:contain}
+.lina-mentor-card.lina-mentor-wide .lina-mentor-caption{align-items:center;text-align:center}
+.lina-mentor-card.lina-mentor-wide .lina-mentor-line{justify-content:center;line-height:1.25;font-size:16px}
+.lina-mentor-card.lina-mentor-wide .lina-mentor-line b,.lina-mentor-card.lina-mentor-wide .lina-mentor-intro{font-size:16px}
+.lina-mentor-card.lina-mentor-wide .lina-mentor-pause{font-size:13px!important}
+@media(max-width:360px){
+  .lina-mentor-card > .lina-mentor{gap:.3rem}
+  .lina-mentor-portrait{width:29px;height:32px}
+  .lina-mentor-line,.lina-mentor-line b,.lina-mentor-intro{font-size:13px}
+  .lina-mentor-pause{font-size:11px!important}
+}
+/* The side portrait reserves some content width, so size desktop instruction
+ * type against the remaining space without dropping it to phone-only size. */
+.arena-box :is(#p1-tutorial,#p2-tutorial-card).lina-mentor-wide p,
+.arena-box :is(#coach,#lessonCard).lina-mentor-wide > #coachText,
+.p4-coach .p4-coach-card.lina-mentor-wide > p,
+#fru-root #lessonCard.lina-mentor-wide #coachText{
+  font-size:clamp(18px,4cqw,22px)!important;
+}
+.arena-box :is(#p1-tutorial,#p2-tutorial-card).lina-mentor-wide > h2,
+.arena-box :is(#coach,#lessonCard).lina-mentor-wide > strong,
+.p4-coach .p4-coach-card.lina-mentor-wide > strong{
+  font-size:clamp(21px,4.6cqw,29px)!important;
+}
+.lina-mentor-card.lina-mentor-wide .lina-mentor-caption{
+  border:1px solid #82b5af65;border-radius:.6rem;
+  background:#20312db3;padding:.35rem .5rem;
+}
+
+/* Non-blocking result feedback uses the existing status/modal space rather
+ * than a second modal or a forced pause. The actual result/reason remains. */
+.lina-mentor-outcome[hidden]{display:none!important}
+.lina-mentor-outcome{
+  display:flex;align-items:center;gap:.45rem;margin:.45rem 0;
+  padding:.3rem .45rem;border:1px solid #8cbeb35c;border-radius:.6rem;
+  background:#263e3b35;color:inherit;font:inherit;font-size:14px;line-height:1.25;
+  min-width:0;pointer-events:none;
+}
+.lina-mentor-outcome[data-outcome=fail]{background:#a95e4e18;border-color:#bc7f6e64}
+.lina-mentor-outcome .lina-mentor-portrait{width:54px;height:60px}
+.lina-mentor-outcome > div{display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left;overflow-wrap:anywhere}
+.lina-mentor-outcome b{color:inherit;font-weight:800}
+@media(max-width:420px){.lina-mentor-outcome .lina-mentor-portrait{width:40px;height:45px}}
+/* Changing the mode suppresses a prior result immediately, independently of
+ * the status observer's next read. */
+body:has(#mode option:checked:not([value=teach],[value=teaching])) .lina-mentor-outcome,
+body:has(#tea-mode option:checked:not([value=tutorial])) .lina-mentor-outcome{display:none!important}
+@media(max-width:360px){
+  .arena-box :is(#p1-tutorial,#p2-tutorial-card,#coach,#lessonCard).lina-mentor-card,
+  .p4-coach .p4-coach-card.lina-mentor-card{
+    padding:4px!important;gap:2px!important;
+  }
+  .arena-box :is(#p1-tutorial,#p2-tutorial-card).lina-mentor-card p,
+  .arena-box :is(#coach,#lessonCard).lina-mentor-card > #coachText,
+  .p4-coach .p4-coach-card.lina-mentor-card > p,
+  #fru-root #lessonCard.lina-mentor-card #coachText{line-height:1.2!important;margin:0!important}
+}
+@media(max-width:360px){.arena-box #p2-tutorial-card.lina-mentor-card p{line-height:1.17!important}}
