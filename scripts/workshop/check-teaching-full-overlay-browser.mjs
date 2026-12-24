@@ -14,16 +14,18 @@ const cases=[
  ['tea-p2-3d','#p2-tutorial-card','#tea-mode','tutorial','#tea-start','#p2-tutorial-continue','#p2-fullscreen','P2','#p2-3d-canvas'],
  ['tea-p3-3d','#coach','#mode','teaching','#start','#continue','#full','P3','#arena3d'],
  ['tea-p4-3d','.p4-coach-card','#tea-mode','tutorial','#tea-start','.p4-coach-card button','#p4-fullscreen','P4','#p4-3d-canvas'],
- ...['uwu-p2-3d','uwu-p3-3d','uwu-p4-3d','uwu-p5-3d'].map(x=>[x,'#lessonCard','#mode','teach','#start','#continue','#fullscreen','UWU','#arena3d'])];
+ ...['uwu-p2-3d','uwu-p3-3d','uwu-p4-3d','uwu-p5-3d'].map(x=>[x,'#lessonCard','#mode','teach','#start','#continue','#fullscreen','UWU','#arena3d']),
+ ...['fru-p1-3d','fru-p2-3d','fru-p25-3d','fru-p3-3d','fru-p4-3d','fru-p5-3d'].map(x=>[x,'#lessonCard','#mode','teach','#start','#continue','#fullscreen','FRU','#arena3d'])];
 const snap=(p,type)=>p.evaluate(t=>{if(t==='P1'){let v=window.__P1_VIEW__.read(),s=v.state;return {time:s.t,players:s.actors,paused:s.state==='paused',rendered:window.__P1_3D__.snapshot().triangles}}
 if(t==='P2'){let s=window.__TEA_SIM__.getState();return {time:s.stageElapsed,players:s.players,paused:s.paused,rendered:window.__P2_3D__.snapshot().triangles}}
 if(t==='P3'){let s=window.__TEA_P3_3D__.snapshot();return {time:s.total,players:s.actors,paused:s.paused,rendered:s.camera?.triangles}}
 if(t==='P4'){let s=window.__P4_VIEW__.read().state;return {time:s.simTime,players:s.actors,paused:!!window.__P4_3D__.snapshot().coach,rendered:window.__P4_3D__.snapshot().renderCalls}}
+if(t==='FRU'){let s=window.__FRU_3D__.snapshot();return {time:s.elapsed,players:s.pos,paused:s.paused,rendered:s.view?.triangles}}
 let s=window.__UWU_3D__.snapshot();return {time:s.time,players:s.player,paused:s.paused,rendered:s.view?.triangles}},type);
 const visible=(p,sel)=>p.waitForFunction(s=>{const x=document.querySelector(s);return x&&!x.hidden&&x.getBoundingClientRect().height>0},{timeout:40000,polling:100},sel);
 const hidden=(p,sel)=>p.waitForFunction(s=>document.querySelector(s)?.hidden,{timeout:15000,polling:50},sel);
 const out=process.env.SCREENSHOTS;let passes=0;
-const waitClock=(p,t,min)=>p.waitForFunction((type,x)=>{let tm=type==='P1'?window.__P1_VIEW__.read().state.t:type==='P2'?window.__TEA_SIM__.getState().stageElapsed:type==='P3'?window.__TEA_P3_3D__.snapshot().total:type==='P4'?window.__P4_VIEW__.read().state.simTime:window.__UWU_3D__.snapshot().time;return tm>x},{timeout:15000,polling:100},t,min);
+const waitClock=(p,t,min)=>p.waitForFunction((type,x)=>{let tm=type==='P1'?window.__P1_VIEW__.read().state.t:type==='P2'?window.__TEA_SIM__.getState().stageElapsed:type==='P3'?window.__TEA_P3_3D__.snapshot().total:type==='P4'?window.__P4_VIEW__.read().state.simTime:type==='FRU'?window.__FRU_3D__.snapshot().elapsed:window.__UWU_3D__.snapshot().time;return tm>x},{timeout:15000,polling:100},t,min);
 async function geometry(p,route,card,button,canvas,context){
  const v=await p.evaluate(({card,button,canvas})=>{
   const c=document.querySelector(card),a=document.querySelector(canvas),b=document.querySelector(button),r=c.getBoundingClientRect(),g=a.getBoundingClientRect(),k=b.getBoundingClientRect(),cs=getComputedStyle(c);

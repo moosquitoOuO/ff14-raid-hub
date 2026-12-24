@@ -23,11 +23,13 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port+prefix;
 const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH||"/usr/bin/chromium",headless:true,args:["--no-sandbox","--disable-webgl","--disable-dev-shm-usage"]});
-const ids=["tea-p1-3d","tea1211-3d","tea-p2-3d","tea-p3-3d","tea-p4-3d","uwu-p2-3d","uwu-p3-3d","uwu-p4-3d","uwu-p5-3d"];
+const ids=["tea-p1-3d","tea1211-3d","tea-p2-3d","tea-p3-3d","tea-p4-3d","uwu-p2-3d","uwu-p3-3d","uwu-p4-3d","uwu-p5-3d","fru-p1-3d","fru-p2-3d","fru-p25-3d","fru-p3-3d","fru-p4-3d","fru-p5-3d"];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let count=0;
+const selected = process.env.WORKSHOP_TOOL_FILTER?.split(",") ?? ids;
+assert(selected.length && selected.every(id=>ids.includes(id)), "Unknown workshop tool filter");
 try{
- for(const locale of ["tc","en"]) for(const id of ids) for(const initial of ["dark","light"]){
+ for(const locale of ["tc","en"]) for(const id of selected) for(const initial of ["dark","light"]){
   const url=base+(locale==="en"?"en/":""),desired=initial==="dark"?"light":"dark";
   const page=await browser.newPage();await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
   const errors=[];page.on("pageerror",e=>errors.push(e.message));

@@ -1,0 +1,9 @@
+{
+  "translations": {
+    "走出場地外緣": "Left arena bounds",
+    "機制位移落在場外": "Forced movement landed outside arena",
+    "凍結・無法移動": "Frozen · Cannot move",
+    "點名": "Marked"
+  },
+  "keep": {}
+}

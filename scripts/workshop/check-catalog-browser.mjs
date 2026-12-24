@@ -21,12 +21,13 @@ const executablePath=process.env.CHROME_PATH||["/usr/bin/google-chrome","/usr/bi
 const sections=[
  {id:"tea",title:{tc:"絕亞歷山大",en:"The Epic of Alexander"},ids:["tea-p1-3d","tea1211-3d","tea-p2-3d","tea-p3-3d","tea-p4-3d"],phases:["p1","p15","p2","p3","p4"]},
  {id:"uwu",title:{tc:"絕 究極武器破壞作戰",en:"The Weapon's Refrain (Ultimate)"},ids:["uwu-p2-3d","uwu-p3-3d","uwu-p4-3d","uwu-p5-3d"],phases:["p2","p3","p4a","p4b"]},
+ {id:"fru",title:{tc:"絕 光暗未來殲滅戰",en:"Futures Rewritten (Ultimate)"},ids:["fru-p1-3d","fru-p2-3d","fru-p25-3d","fru-p3-3d","fru-p4-3d","fru-p5-3d"],phases:["p1","p2","p25","p3","p4","p5"]},
 ];
 const tools=sections.flatMap(s=>s.ids.map((id,i)=>({id,guide:`/raid/${s.id}/${s.phases[i]}/guide`})));
 const ids=tools.map(t=>t.id);
 const screenshots=process.env.WORKSHOP_SCREENSHOT_DIR;
-const selected = process.env.WORKSHOP_TOOL_FILTER ? ids.indexOf(process.env.WORKSHOP_TOOL_FILTER) : -1;
-if(process.env.WORKSHOP_TOOL_FILTER && selected<0) throw Error("Unknown workshop tool filter");
+const selected = new Set(process.env.WORKSHOP_TOOL_FILTER?.split(",") ?? ids);
+if([...selected].some(id=>!ids.includes(id))) throw Error("Unknown workshop tool filter");
 if(screenshots) mkdirSync(screenshots,{recursive:true});
 const browser=await puppeteer.launch({executablePath,headless:true,args:["--no-sandbox","--disable-dev-shm-usage","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 let count=0,nav=0;
@@ -71,7 +72,7 @@ for(const width of process.env.WORKSHOP_WIDTHS?process.env.WORKSHOP_WIDTHS.split
  if(screenshots&&[390,1440].includes(width))await page.screenshot({path:join(screenshots,`catalog-${locale}-${width}-${theme}.png`),fullPage:true});
  // Check every actual route at one mobile and one desktop size, both locales/themes.
  if(process.env.WORKSHOP_CATALOG_ONLY!=="1"&&[390,1440].includes(width))for(let i=0;i<ids.length;i++){
-  if(selected>=0&&i!==selected)continue;
+  if(!selected.has(ids[i]))continue;
   const id=ids[i], sel=`[data-workshop-tool="${id}"]`;
   await page.waitForSelector(sel,{visible:true});
   await page.click(sel);
@@ -87,6 +88,19 @@ for(const width of process.env.WORKSHOP_WIDTHS?process.env.WORKSHOP_WIDTHS.split
    await new Promise(r=>setTimeout(r,120));
    assert.equal(await frame.evaluate(()=>window.__UWU_3D__.snapshot().time),ready.time,"UWU clock started autonomously");
   }
+  if(id.startsWith("fru-")){
+   await frame.waitForFunction(()=>window.__FRU_3D__?.snapshot()?.view?.webgl===true,{timeout:30000});
+   const ready=await frame.evaluate(()=>window.__FRU_3D__.snapshot());
+   assert.equal(ready.phase,id.slice(4,-3));
+   assert.equal(ready.variant,"hino");
+   assert.equal(ready.state,"ready","FRU starts only on explicit user action");
+   assert.equal(ready.mode,"challenge","FRU defaults to challenge");
+   assert.equal(ready.elapsed,0);
+   assert.equal(ready.lesson,null);
+   await new Promise(r=>setTimeout(r,120));
+   assert.equal(await frame.evaluate(()=>window.__FRU_3D__.snapshot().elapsed),ready.elapsed,"FRU clock started autonomously");
+  }
+  assert(await frame.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), id+" iframe horizontal overflow");
   const actual=new URL(frame.url());
   assert.equal(actual.pathname,new URL(url+"workshop/"+id+"/index.html").pathname);
   assert.equal(actual.searchParams.get("theme"),theme);
@@ -100,11 +114,12 @@ for(const width of process.env.WORKSHOP_WIDTHS?process.env.WORKSHOP_WIDTHS.split
   await frame.waitForFunction(t=>document.documentElement.dataset.theme===t,{},theme);
   if(width===1440&&theme==="dark"&&id!=="tea1211-3d"){
    const btn=".workshop-game-toolbar button";
-   const drawBefore=id.startsWith("uwu-")?await frame.evaluate(()=>window.__UWU_3D__.snapshot().view.drawBuffer):null;
+   const viewKind=id.startsWith("fru-")?"__FRU_3D__":id.startsWith("uwu-")?"__UWU_3D__":null;
+   const drawBefore=viewKind?await frame.evaluate(key=>window[key].snapshot().view.drawBuffer,viewKind):null;
    await page.click(btn);
    await page.waitForFunction(()=>document.fullscreenElement?.classList.contains("workshop-game-shell")&&document.querySelector(".workshop-game-toolbar button").getAttribute("aria-pressed")==="true");
    await page.waitForFunction(()=>{const f=document.fullscreenElement.querySelector("iframe"),b=document.fullscreenElement.querySelector(".workshop-game-toolbar");return f.clientWidth>=innerWidth-2&&f.clientHeight>=innerHeight-b.offsetHeight-3;});
-   if(drawBefore) await frame.waitForFunction(s=>{const now=window.__UWU_3D__.snapshot().view.drawBuffer;return now[0]>s[0]&&now[1]>s[1];},{timeout:10000},drawBefore);
+   if(drawBefore) await frame.waitForFunction((key,s)=>{const now=window[key].snapshot().view.drawBuffer;return now[0]>s[0]&&now[1]>s[1];},{timeout:10000},viewKind,drawBefore);
    await page.click(btn);
    await page.waitForFunction(()=>document.fullscreenElement===null);
    assert.equal(await el.evaluate(e=>e.src),old);

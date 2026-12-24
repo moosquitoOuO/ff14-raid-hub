@@ -1,0 +1,31 @@
+{
+  "translations": {
+    "原地向北／西／南／東轉向": "Face north / west / south / east without moving",
+    "使用當前機制指定技能": "Use the assigned action for the current mechanic",
+    "預設全程挑戰（無提示）。全程教學會在需要判斷時暫停，說明日野走位與原因；按「繼續演練」後須自己操作。可選職能、練習段及種子，重現同一組隨機機制；手機可用觸控按鍵。沿用圖文攻略與 2D 練習的機制判定，不模擬完整職業輸出及傷害。": "Full Challenge (no hints) is the default. Full Tutorial pauses at decisions to explain Hino positioning and why it works. Select Continue Practice, then perform the movement and actions yourself. Select a role, checkpoint and seed to replay the same mechanic variation. Touch controls are available on mobile. Uses the illustrated guides and 2D practice's mechanic checks; does not simulate full job rotations or damage.",
+    "沿用繁中服日野打法，練習六個階段的實時走位、隨機機制及自動暫停教學。": "Practice all six phases using the TC Hino strategy, with real-time movement, randomized mechanics and an auto-pausing tutorial.",
+    "絕伊甸 P1 絕命戰士 3D 模擬器": "FRU P1: Fatebreaker 3D Simulator",
+    "日野・Lily Doll": "Hino · Lily Doll",
+    "練習暴風破、樂園絕技、光輪召喚、罪壤斷及燃燒擊三塔，包含優先序、換位和實際分攤。": "Practice Cyclonic Break, Utopian Sky, Turn of the Heavens, Fall of Faith, and Burnt Strike's three towers, including priority, swaps and actual stack checks.",
+    "查看 P1 絕命戰士・日野圖文攻略": "Read the P1 Fatebreaker Hino illustrated guide",
+    "絕伊甸 P2 濕婆・米特隆 3D 模擬器": "FRU P2: Usurper of Frost 3D Simulator",
+    "練習鑽石星塵的冰柱、擊退及冰滑，接續鏡中奇遇與光之失控的分工。": "Practice Diamond Dust icicles, knockback and Thin Ice slides, followed by Mirror, Mirror and Light Rampant assignments.",
+    "查看 P2 濕婆・米特隆・日野圖文攻略": "Read the P2 Usurper of Frost Hino illustrated guide",
+    "絕伊甸 P2.5 冰塊階段 3D 模擬器": "FRU P2.5: Intermission 3D Simulator",
+    "日野・光暗水晶固定分工": "Hino · Fixed light/dark crystal assignments",
+    "練習嚴冬射線、光晶及暗晶的固定引導與近遠程分工，包含地板留存及近戰 LB3。": "Practice Hiemal Ray and fixed light/dark crystal baits for melee and ranged groups, including lingering puddles and the illustrative melee LB3.",
+    "查看 P2.5 冰塊階段・日野圖文攻略": "Read the P2.5 Intermission Hino illustrated guide",
+    "絕伊甸 P3 暗之巫女 3D 模擬器": "FRU P3: Oracle of Darkness 3D Simulator",
+    "日野・跡部王國改／啟示基準": "Hino · Modified Atobe Kingdom / Apocalypse-relative",
+    "練習時間壓縮・絕的沙漏與回返、啟示基準、三輪水花及暗夜舞蹈的擊退。": "Practice Ultimate Relativity hourglasses and Return, Apocalypse-relative positioning, three Water stacks, and Darkest Dance knockback.",
+    "查看 P3 暗之巫女・日野圖文攻略": "Read the P3 Oracle of Darkness Hino illustrated guide",
+    "絕伊甸 P4 雙王 3D 模擬器": "FRU P4: Double Bosses 3D Simulator",
+    "日野・ぬけまる／扇前／1:7／赤爆": "Hino · Nukemaru / cone-first / 1:7 / red-ice sprint",
+    "練習光與暗的龍詩、扇前調整、1:7 分攤及時間結晶的龍頭與 Y 字站位。": "Practice Darklit Dragonsong, cone-first adjustment, 1:7 stacks, Crystallize Time dragon heads and Y formation.",
+    "查看 P4 雙王・日野圖文攻略": "Read the P4 Double Bosses Hino illustrated guide",
+    "絕伊甸 P5 潘朵拉・米特隆 3D 模擬器": "FRU P5: Pandora 3D Simulator",
+    "日野・ぬけまる": "Hino · Nukemaru",
+    "練習光塵之劍、死亡輪迴、覆樂園、星靈之劍，以及潘朵拉魔盒與失樂園收尾。": "Practice Fulgent Blade, Akh Morn, Paradise Regained, Polarizing Strikes, Pandora's Box and Paradise Lost.",
+    "查看 P5 潘朵拉・米特隆・日野圖文攻略": "Read the P5 Pandora Hino illustrated guide"
+  }
+}
