@@ -169,6 +169,23 @@ function shape(o,color){
  c.restore();
 }
 function label(str,x,y,color='#eaf5ff',size=1.05){c.fillStyle=color;c.font='bold '+size+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y);}
+// The direction tell is a rotating ring, not a font glyph or a future AoE.
+function hourglassSpin(c,p,x,y){
+ const q=p.rotationCue;if(!q)return;
+ const d=q.spin,r=1.88,color=d>0?'#ffe367':'#78c6ff';
+ c.save();c.translate(x,y);c.rotate(q.angle);c.lineCap='round';c.lineJoin='round';
+ for(let i=0;i<3;i++){
+  const start=i*Math.PI*2/3,end=start+d*1.12;
+  c.beginPath();c.arc(0,0,r,start,end,d<0);c.strokeStyle='#172031';c.lineWidth=.57;c.stroke();c.strokeStyle=color;c.lineWidth=.32;c.stroke();
+  const px=r*Math.cos(end),py=r*Math.sin(end),tx=-d*Math.sin(end),ty=d*Math.cos(end);
+  c.beginPath();c.moveTo(px+tx*.52,py+ty*.52);c.lineTo(px-tx*.38-ty*.46,py-ty*.38+tx*.46);c.lineTo(px-tx*.38+ty*.46,py-ty*.38-tx*.46);c.closePath();
+  c.fillStyle=color;c.strokeStyle='#172031';c.lineWidth=.16;c.stroke();c.fill();
+ }
+ c.restore();
+}
+function hourglassPulse(c,h,t){
+ c.save();c.globalAlpha=1-Math.max(0,t-.12)/.53;shape(h,'#ff9657d0');c.restore();
+}
 function draw(){
  c.setTransform(1,0,0,1,0,0);c.fillStyle='#131d31';c.fillRect(0,0,600,600);project();
  const s=phase.steps[index];const f=Math.min(1,t/s.sec);
@@ -178,7 +195,7 @@ function draw(){
  for(let x=0;x<10;x++)for(let y=0;y<10;y++){c.fillStyle=(x+y)%2?'#283958':'#34486a';c.fillRect(x*5-25,y*5-25,5,5);}
  c.strokeStyle='#9ac8eb22';c.lineWidth=.08;for(let r=5;r<21;r+=5){circle(0,0,r);c.stroke();}
  c.strokeStyle='#97c7eb35';c.lineWidth=.06;for(let n=-25;n<=25;n+=5){c.beginPath();c.moveTo(n,-25);c.lineTo(n,25);c.moveTo(-25,n);c.lineTo(25,n);c.stroke();}
- if(t<.32&&flash.length) for(const h of flash)shape(h,h.positive?'#6cb4ff90':'#ff4b6b75');
+ for(const h of flash){if(h.relativityBeam&&t<.65)hourglassPulse(c,h,t);else if(t<.32)shape(h,h.positive?'#6cb4ff90':'#ff4b6b75');}
  const hints=$('hints').checked;
  for(const h of s.persistentAt?.(mem,s,t)||[])shape(h,h.color||'#cf633f80');
  if(state!=='done'){
@@ -191,6 +208,7 @@ function draw(){
      if(!hints&&Number.isFinite(p.visibilityRadius)&&dist([x,y],pos[hero])>p.visibilityRadius)continue;
      shape({...p,x,y},p.color||(p.kind==='spotlight'?'#ffe87595':p.kind==='fire'?'#ff8e47e0':p.active?'#dcff73':'#77d2a7'));
      if(p.label)label(p.label,x,y,'#10333b');
+     hourglassSpin(c,p,x,y);
      if(p.kind==='frog')label('蛙',x,y+1.4,'#c3f4db',.7);
    }
  }

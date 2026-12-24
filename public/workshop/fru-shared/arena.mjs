@@ -105,17 +105,35 @@ export function visibleFrame(f){
  // Teaching location comes exclusively from lesson.target (which may
  // intentionally be absent during freeze/slide or before a reveal). Never
  // show the canonical AI target as an independent route answer.
- return {radius:r,square:square(s),props,hazards,persistent,flash:t<.32?flash:[],boss,links,hint:null};
+ return {radius:r,square:square(s),props,hazards,persistent,flash:flash.filter(h=>t<(h.relativityBeam ? .65 : .32)),boss,links,hint:null};
+}
+// The direction tell is a rotating ring, not a font glyph or a future AoE.
+function hourglassSpin(c,p,x,y){
+ const q=p.rotationCue;if(!q)return;
+ const d=q.spin,r=1.88,color=d>0?'#ffe367':'#78c6ff';
+ c.save();c.translate(x,y);c.rotate(q.angle);c.lineCap='round';c.lineJoin='round';
+ for(let i=0;i<3;i++){
+  const start=i*Math.PI*2/3,end=start+d*1.12;
+  c.beginPath();c.arc(0,0,r,start,end,d<0);c.strokeStyle='#172031';c.lineWidth=.57;c.stroke();c.strokeStyle=color;c.lineWidth=.32;c.stroke();
+  const px=r*Math.cos(end),py=r*Math.sin(end),tx=-d*Math.sin(end),ty=d*Math.cos(end);
+  c.beginPath();c.moveTo(px+tx*.52,py+ty*.52);c.lineTo(px-tx*.38-ty*.46,py-ty*.38+tx*.46);c.lineTo(px-tx*.38+ty*.46,py-ty*.38-tx*.46);c.closePath();
+  c.fillStyle=color;c.strokeStyle='#172031';c.lineWidth=.16;c.stroke();c.fill();
+ }
+ c.restore();
+}
+function hourglassPulse(c,h,t){
+ c.save();c.globalAlpha=1-Math.max(0,t-.12)/.53;shape(c,h,'#ff9657d0');c.restore();
 }
 function cues(c,f,v,flat=false){
  const {step:s,pos,mem,hero,lesson,target}=f;
  c.save();boundsPath(c,s);c.clip();
- for(const h of v.flash)shape(c,h,h.positive?'#6cb4ff90':'#f25f507a');
+ for(const h of v.flash){if(h.relativityBeam)hourglassPulse(c,h,f.t);else shape(c,h,h.positive?'#6cb4ff90':'#f25f507a');}
  for(const h of v.persistent)shape(c,h,h.color||'#cf633f80');
  for(const h of v.hazards)shape(c,h,h._repeat?'#b88be050':'#ef76505c');
  for(const p of v.props){
   shape(c,p,p.color||(p.kind==='spotlight'?'#ffe87595':p.kind==='fire'?'#ff8e47e0':p.active?'#dcff73':'#77d2a7'));
   if(p.label&&(!p.model||flat))label(c,p.label,p.x,p.y,'#edf6fb',.86);
+  hourglassSpin(c,p,p.x,p.y);
   if(p.kind==='frog')label(c,'蛙',p.x,p.y+1.4,'#c3f4db',.7);
  }
  if(v.boss){
@@ -308,7 +326,7 @@ export class Arena3D{
   // visible, hint mode toggles, or a new decision starts: never retain reveals
   // until a later scheduled repaint. Dynamic ground paint otherwise runs at
   // ~30 Hz to avoid expensive texture copies at unstable browser frame rates.
-  const signature=JSON.stringify([phase.id,s.name,state,!!f.hints,f.propHints??null,f.lesson?.target,f.lesson?.facing,t<.32,v.props.map(p=>[p.kind,p.label,p.color,p.model])]);
+  const signature=JSON.stringify([phase.id,s.name,state,!!f.hints,f.propHints??null,f.lesson?.target,f.lesson?.facing,v.flash.length,v.props.map(p=>[p.kind,p.label,p.color,p.model,!!p.rotationCue])]);
   if(this.lastFrame!==s||signature!==this.lastSignature||now-this.lastPaint>=32||t<(this.lastT??0)){
    this.lastSignature=signature;this.lastFrame=s;this.lastPaint=now;norm(this.overlay.c,c=>cues(c,f,v));this.overlay.t.needsUpdate=true;
   }this.lastT=t;this.visible=v;
@@ -336,7 +354,7 @@ export class Arena3D{
   return {webgl:true,overhead:this.overhead,orbit:this.orbit,pitch:this.pitch,distance:this.distance,drawBuffer:[this.canvas.width,this.canvas.height],
    renderCalls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,models:[...this.models].map(([kind,pool])=>[kind,pool.length,pool.filter(o=>o.g.visible).length]),
    geometryCount:this.renderer.info.memory.geometries,textureCount:this.renderer.info.memory.textures,
-   positions:Object.fromEntries(CARD.map(k=>[k,[this.actors[k].g.position.x,this.actors[k].g.position.z]])),boss:this.visible?.boss?.p??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model}))??[]};
+   positions:Object.fromEntries(CARD.map(k=>[k,[this.actors[k].g.position.x,this.actors[k].g.position.z]])),boss:this.visible?.boss?.p??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model,rotationCue:p.rotationCue??null}))??[]};
  }
  destroy(){
   this.resize.disconnect();release(this.scene);this.renderer.dispose();this.canvas.remove();this.box.classList.remove('webgl');
@@ -358,6 +376,6 @@ export class Arena2D{
  point(e){const b=this.canvas.getBoundingClientRect(),s=Math.min(b.width,b.height)/GRID;if(!s)return null;return [(e.clientX-b.left-b.width/2)/s,(e.clientY-b.top-b.height/2)/s]}
  project(x,y){const b=this.canvas.getBoundingClientRect(),s=Math.min(b.width,b.height)/GRID;return {x:b.left+b.width/2+x*s,y:b.top+b.height/2+y*s}}
  render(f){if(!f?.phase||!f?.step||!valid(f?.pos?.[f.hero]))return;this.visible=visibleFrame(f);this.positions=Object.fromEntries(CARD.map(k=>[k,[...f.pos[k]]]));norm(this.canvas,c=>{c.fillStyle=lightMode()?'#6a6259':'#131a25';c.fillRect(-this.canvas.width,-this.canvas.height,2*this.canvas.width,2*this.canvas.height);floor(c,f);cues(c,f,this.visible,true)})}
- snapshot(){return {webgl:false,overhead:true,drawBuffer:[this.canvas.width,this.canvas.height],positions:this.positions??{},boss:this.visible?.boss?.p??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model}))??[]}}
+ snapshot(){return {webgl:false,overhead:true,drawBuffer:[this.canvas.width,this.canvas.height],positions:this.positions??{},boss:this.visible?.boss?.p??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model,rotationCue:p.rotationCue??null}))??[]}}
  destroy(){this.resize.disconnect();this.canvas.remove()}
 }
