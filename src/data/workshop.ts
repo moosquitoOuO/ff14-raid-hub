@@ -37,6 +37,19 @@ const uwuCommonControls: readonly WorkshopControl[] = [
 ];
 const uwuControlNote = "選擇挑戰或教學模式，可透過種子重現機制。手機可使用畫面上的觸控操作。";
 
+// FRU uses the canonical Hino movement engine; only declared mechanic actions
+// are available (no simulated job rotation, Sprint or generic mitigation).
+const fruCommonControls: readonly WorkshopControl[] = [
+  { keys: ["WASD", "方向鍵"], action: "依鏡頭走位；按住右鍵 W／S 前後、A／D 側移；V 俯視固定北向" },
+  { label: "左鍵點擊場地", action: "移動至指定位置" },
+  { label: "左鍵拖曳・右鍵按住", action: "左鍵只轉鏡頭；右鍵鎖定並轉角色面向，鬆開解鎖；滾輪縮放" },
+  { keys: ["V"], action: "切換第三人稱／戰術俯視" },
+  { keys: ["I", "J", "K", "L"], action: "原地向北／西／南／東轉向" },
+  { keys: ["Q"], action: "使用當前機制指定技能" },
+  { keys: ["P", "R"], action: "暫停或繼續／重試" },
+];
+const fruControlNote = "預設全程挑戰（無提示）。全程教學會在需要判斷時暫停，說明日野走位與原因；按「繼續演練」後須自己操作。可選職能、練習段及種子，重現同一組隨機機制；手機可用觸控按鍵。沿用圖文攻略與 2D 練習的機制判定，不模擬完整職業輸出及傷害。";
+
 // Workshop groups are independent of the raid registry. Each tool preserves a
 // stable direct route, so grouping the catalog never breaks existing bookmarks.
 export const workshopSections: readonly WorkshopSection[] = [
@@ -220,6 +233,92 @@ export const workshopSections: readonly WorkshopSection[] = [
           { keys: ["1", "2", "3"], action: "攻擊或破石牢／防護／職能技能或坦克 LB" },
         ],
         controlNote: uwuControlNote,
+      },
+    ],
+  },
+  {
+    id: "fru",
+    title: "絕 光暗未來殲滅戰",
+    englishTitle: "FUTURES REWRITTEN",
+    description: "沿用繁中服日野打法，練習六個階段的實時走位、隨機機制及自動暫停教學。",
+    tools: [
+      {
+        id: "fru-p1-3d",
+        name: "絕伊甸 P1 絕命戰士 3D 模擬器",
+        phase: "P1",
+        strategy: "日野・Lily Doll",
+        version: "v0.1",
+        description: "練習暴風破、樂園絕技、光輪召喚、罪壤斷及燃燒擊三塔，包含優先序、換位和實際分攤。",
+        asset: "workshop/fru-p1-3d/index.html",
+        guidePath: "/raid/fru/p1/guide",
+        guideLabel: "查看 P1 絕命戰士・日野圖文攻略",
+        controls: fruCommonControls,
+        controlNote: fruControlNote,
+      },
+      {
+        id: "fru-p2-3d",
+        name: "絕伊甸 P2 濕婆・米特隆 3D 模擬器",
+        phase: "P2",
+        strategy: "日野・Lily Doll",
+        version: "v0.1",
+        description: "練習鑽石星塵的冰柱、擊退及冰滑，接續鏡中奇遇與光之失控的分工。",
+        asset: "workshop/fru-p2-3d/index.html",
+        guidePath: "/raid/fru/p2/guide",
+        guideLabel: "查看 P2 濕婆・米特隆・日野圖文攻略",
+        controls: fruCommonControls,
+        controlNote: fruControlNote,
+      },
+      {
+        id: "fru-p25-3d",
+        name: "絕伊甸 P2.5 冰塊階段 3D 模擬器",
+        phase: "P2.5",
+        strategy: "日野・光暗水晶固定分工",
+        version: "v0.1",
+        description: "練習嚴冬射線、光晶及暗晶的固定引導與近遠程分工，包含地板留存及近戰 LB3。",
+        asset: "workshop/fru-p25-3d/index.html",
+        guidePath: "/raid/fru/p25/guide",
+        guideLabel: "查看 P2.5 冰塊階段・日野圖文攻略",
+        controls: fruCommonControls,
+        controlNote: fruControlNote,
+      },
+      {
+        id: "fru-p3-3d",
+        name: "絕伊甸 P3 暗之巫女 3D 模擬器",
+        phase: "P3",
+        strategy: "日野・跡部王國改／啟示基準",
+        version: "v0.1",
+        description: "練習時間壓縮・絕的沙漏與回返、啟示基準、三輪水花及暗夜舞蹈的擊退。",
+        asset: "workshop/fru-p3-3d/index.html",
+        guidePath: "/raid/fru/p3/guide",
+        guideLabel: "查看 P3 暗之巫女・日野圖文攻略",
+        controls: fruCommonControls,
+        controlNote: fruControlNote,
+      },
+      {
+        id: "fru-p4-3d",
+        name: "絕伊甸 P4 雙王 3D 模擬器",
+        phase: "P4",
+        strategy: "日野・ぬけまる／扇前／1:7／赤爆",
+        version: "v0.1",
+        description: "練習光與暗的龍詩、扇前調整、1:7 分攤及時間結晶的龍頭與 Y 字站位。",
+        asset: "workshop/fru-p4-3d/index.html",
+        guidePath: "/raid/fru/p4/guide",
+        guideLabel: "查看 P4 雙王・日野圖文攻略",
+        controls: fruCommonControls,
+        controlNote: fruControlNote,
+      },
+      {
+        id: "fru-p5-3d",
+        name: "絕伊甸 P5 潘朵拉・米特隆 3D 模擬器",
+        phase: "P5",
+        strategy: "日野・ぬけまる",
+        version: "v0.1",
+        description: "練習光塵之劍、死亡輪迴、覆樂園、星靈之劍，以及潘朵拉魔盒與失樂園收尾。",
+        asset: "workshop/fru-p5-3d/index.html",
+        guidePath: "/raid/fru/p5/guide",
+        guideLabel: "查看 P5 潘朵拉・米特隆・日野圖文攻略",
+        controls: fruCommonControls,
+        controlNote: fruControlNote,
       },
     ],
   },

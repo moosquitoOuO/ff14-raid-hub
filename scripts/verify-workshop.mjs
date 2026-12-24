@@ -18,9 +18,16 @@ const tools = [
   {id:"uwu-p3-3d", phase:"P3", guide:"#/raid/uwu/p3/guide"},
   {id:"uwu-p4-3d", phase:"P4A", guide:"#/raid/uwu/p4a/guide"},
   {id:"uwu-p5-3d", phase:"P4B", guide:"#/raid/uwu/p4b/guide"},
+  {id:"fru-p1-3d", phase:"P1", guide:"#/raid/fru/p1/guide"},
+  {id:"fru-p2-3d", phase:"P2", guide:"#/raid/fru/p2/guide"},
+  {id:"fru-p25-3d", phase:"P2.5", guide:"#/raid/fru/p25/guide"},
+  {id:"fru-p3-3d", phase:"P3", guide:"#/raid/fru/p3/guide"},
+  {id:"fru-p4-3d", phase:"P4", guide:"#/raid/fru/p4/guide"},
+  {id:"fru-p5-3d", phase:"P5", guide:"#/raid/fru/p5/guide"},
 ];
-const filteredTools = process.env.WORKSHOP_TOOL_FILTER ? tools.filter(tool => tool.id === process.env.WORKSHOP_TOOL_FILTER) : tools;
-assert(filteredTools.length > 0, "Unknown workshop test tool filter");
+const wanted = process.env.WORKSHOP_TOOL_FILTER?.split(",");
+const filteredTools = wanted ? tools.filter(tool => wanted.includes(tool.id)) : tools;
+assert(filteredTools.length > 0 && (!wanted || filteredTools.length === new Set(wanted).size), "Unknown workshop test tool filter");
 const widths = process.env.WORKSHOP_WIDTHS ? process.env.WORKSHOP_WIDTHS.split(",").map(Number) : [1440, 760, 390, 320];
 if (screenshotDir) mkdirSync(screenshotDir, { recursive: true });
 
@@ -80,14 +87,15 @@ try {
       assert.equal(await page.$eval(".header-nav a[href='#/workshop']", el => el.getAttribute("aria-current")), "page");
       assert.equal(await page.$(".raid-category,.raid-card,.raid-carousel"), null);
       assert.equal(await page.$eval('[data-workshop-section="tea"] h2', el => el.textContent), "絕亞歷山大");
-      assert.deepEqual(await page.$$eval(".workshop-section", sections => sections.map(s=>s.dataset.workshopSection)), ["tea","uwu"]);
+      assert.deepEqual(await page.$$eval(".workshop-section", sections => sections.map(s=>s.dataset.workshopSection)), ["tea","uwu","fru"]);
       assert.equal(await page.$eval('[data-workshop-section="uwu"] h2', el => el.textContent), "絕 究極武器破壞作戰");
-      for(const raid of ["tea","uwu"]){
+      assert.equal(await page.$eval('[data-workshop-section="fru"] h2', el => el.textContent), "絕 光暗未來殲滅戰");
+      for(const raid of ["tea","uwu","fru"]){
         assert.deepEqual(await page.$$eval(`[data-workshop-section="${raid}"] [data-workshop-tool]`, cards=>cards.map(card=>card.dataset.workshopTool)),tools.filter(t=>t.id.startsWith(raid)).map(t=>t.id));
       }
       await fits(label + " catalog");
       const columns = await page.$$eval(".workshop-list", els=>els.map(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length));
-      assert.deepEqual(columns, Array(2).fill(width > 1000 ? 3 : width > 620 ? 2 : 1), "workshop cards must remain compact and responsive");
+      assert.deepEqual(columns, Array(3).fill(width > 1000 ? 3 : width > 620 ? 2 : 1), "workshop cards must remain compact and responsive");
       if (screenshotDir && [1440,390].includes(width)) await page.screenshot({ path: join(screenshotDir, `workshop-${width}-${theme}.png`), fullPage: true });
       for (const tool of filteredTools) {
         const card = `[data-workshop-tool="${tool.id}"]`;
@@ -132,6 +140,18 @@ try {
           assert.equal(ready.mode,"challenge");
           await new Promise(r=>setTimeout(r,120));
           assert.equal(await frame.evaluate(()=>window.__UWU_3D__.snapshot().time),ready.time);
+        }
+        if (tool.id.startsWith("fru-")) {
+          await frame.waitForFunction(() => window.__FRU_3D__?.snapshot()?.view?.webgl === true,{timeout:30000});
+          const ready=await frame.evaluate(() => window.__FRU_3D__.snapshot());
+          assert.equal(ready.phase, tool.id.slice(4,-3));
+          assert.equal(ready.variant, "hino");
+          assert.equal(ready.state, "ready");
+          assert.equal(ready.mode, "challenge");
+          assert.equal(ready.elapsed, 0);
+          assert.equal(ready.lesson, null);
+          await new Promise(r=>setTimeout(r,120));
+          assert.equal(await frame.evaluate(()=>window.__FRU_3D__.snapshot().elapsed),ready.elapsed);
         }
         const embeddedSource = await frameElement.evaluate(el => el.getAttribute("src"));
         await toggleTheme(theme === "dark" ? "light" : "dark");

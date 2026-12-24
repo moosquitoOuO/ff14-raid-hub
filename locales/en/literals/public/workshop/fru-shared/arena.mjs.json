@@ -1,0 +1,16 @@
+{
+  "translations": {
+    "蛙": "Frog"
+  },
+  "keep": {
+    "米特隆|暗之巫女|(?:\\bMitron\\b|\\bOracle\\b)": "Runtime classifier intentionally matches both localized labels; retain bilingual regex.",
+    "冰柱|Icicle": "Runtime classifier intentionally matches both localized labels; retain bilingual regex.",
+    "晶|碎片|Crystal|Ice veil|Fragment of Fate": "Runtime classifier intentionally matches both localized labels; retain bilingual regex.",
+    "鏡|mirror": "Runtime classifier intentionally matches both localized labels; retain bilingual regex.",
+    "分身|舉刀|低刀|clone|Sword raised|Sword lowered": "Runtime classifier intentionally matches both localized labels; retain bilingual regex.",
+    "沙漏|hourglass|↻|↺": "Runtime classifier intentionally matches both localized labels; retain bilingual regex.",
+    "龍頭(?!爆炸)|dragon head(?!.*explosion)": "Runtime classifier intentionally matches both localized labels; retain bilingual regex.",
+    "塔|tower": "Runtime classifier intentionally matches both localized labels; retain bilingual regex.",
+    "光球|大球|小球|\\borb\\b": "Runtime classifier intentionally matches both localized labels; retain bilingual regex."
+  }
+}
