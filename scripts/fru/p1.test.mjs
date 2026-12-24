@@ -210,3 +210,35 @@ test('fire pairs are four clustered player bearings; third cast still contains e
    assert.deepEqual(check(c,c.targets,mem),[]);
  }
 });
+test('halo 4/4 returns inward after circles, all 8 patterns × 28 prey pairs, preserving real alternatives and fetters timing',()=>{
+ const coverage=new Set();
+ for(let seed=0;seed<4096;seed++){
+  const p=p1Patterns(rng(seed)),key=[p.halo,p.redWest,p.redNorth,...PRIO.filter(k=>p.prey.includes(k))].join(':');
+  if(coverage.has(key))continue;coverage.add(key);
+  const steps=stepsOf(phaseFor(seed)),kb=steps.find(s=>s.name==='火燃爆・東西擊退 15 碼'),circles=steps.find(s=>s.name==='光炎・八光輪大小圓'),stack=steps.find(s=>s.name==='罪炎・兩組四人分攤');
+  const land=copy(kb.targets);kb.effects(land,{},kb);
+  assert.equal(circles.sec,2.1);assert.equal(stack.sec,4);
+  for(const k of roles){
+   assert.ok(Math.abs(land[k][0])>18-0.4);
+   assert.equal(Math.sign(circles.targets[k][0]),Math.sign(land[k][0]));
+   assert.ok(Math.abs(circles.targets[k][0])<14);
+   assert.ok(Math.hypot(...stack.targets[k])<10);
+   // Entire authored safe-gap adjustment fits prior to the circle snapshot.
+   for(let t=0;t<=1;t+=.05){
+    const pt=land[k].map((v,j)=>v+(circles.targets[k][j]-v)*t);
+    assert.ok(!circles.hazards.some(h=>hit(h,pt)),seed+' '+k+' '+pt);
+   }
+   if(p.prey.includes(k))assert.ok(Math.hypot(...stack.targets[k].map((v,j)=>v-circles.targets[k][j]))<6.4*stack.lockAt[k]);
+  }
+  assert.deepEqual(check(circles,circles.targets,{}),[]);
+  assert.deepEqual(check(stack,stack.targets,{}),[]);
+  assert.deepEqual(stack.advice(stack.targets,{}),[]);
+  // The outer-gap alternative remains mechanically valid, but not the selected strategy.
+  assert.deepEqual(check(stack,land,{}),[]);
+  assert.ok(stack.advice(land,{}).some(e=>e.msg.includes('回場中')));
+  assert.ok(check(stack,roleMap([0,0]),{}).some(e=>e.msg.includes('重疊')));
+  const [n,s]=haloGroups(p.prey),wrong=copy(stack.targets),runner=n.find(k=>!p.prey.includes(k));
+  wrong[runner]=wrong[s[0]];assert.ok(check(stack,wrong,{}).some(e=>e.msg.includes('分攤')));
+ }
+ assert.equal(coverage.size,224);
+});

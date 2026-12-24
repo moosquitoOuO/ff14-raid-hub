@@ -911,7 +911,11 @@
     "已暫停": "Paused",
     "練習完畢": "Practice complete",
     "距判定 ": "Time to snapshot ",
-    " 秒": " s"
+    " 秒": " s",
+    "擊退後沿小光輪間隙往內調整，等大小光輪判定。": "After knockback, adjust inward along the small-halo gap; wait for all circles to resolve.",
+    "光輪已炸完，回場中偏安全側：北組與南組各自集中，點名者拘束前到位。": "Halos resolved. Regroup inward on the safe side in separate north and south groups. Marked players must arrive before fetters.",
+    "日野光輪炸完後請回場中分攤": "Hino: regroup inward for stacks after the halos resolve",
+    "光輪炸完，回中 4／4": "Halos resolve: inward 4/4 stacks"
   },
   "keep": {}
 }
