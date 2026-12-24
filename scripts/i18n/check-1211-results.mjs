@@ -2,15 +2,27 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {root} from "./paths.mjs";
 const simulator="sims/tea/p15-1211/tea-1211-simulator.html";
 const tc=fs.readFileSync(path.join(root,"dist",simulator),"utf8"),en=fs.readFileSync(path.join(root,"dist/en",simulator),"utf8");
+// The reviewed 2D teaching recompile changes minified names but leaves these
+// two source sections byte-for-byte identical to the pre-teaching validated model
+// (2d82dbb). Keep an explicit source guard as well as the compiled fixture.
+const source=fs.readFileSync(path.join(root,"src/content/raids/tea/p15-1211/simulator/sim_app.tsx"),"utf8");
+for(const [start,end,expected] of [
+ ["// ===== 機制資料","// ===== 早八健康步道｜統一風格","1f308bf4e94742d66a3d5cbe69c193b6782e30ee04cab14fb183f899744ed95c"],
+ ["const LINE_OF:","const PATTERN_NAMES","a758ca5b4df1c81737585c3ae807f1c1011ecae6f6905575feb941e32e3418fd"]
+]){
+ const i=source.indexOf(start),j=source.indexOf(end,i);assert.ok(i>=0&&j>i,"Validated 1211 source boundary changed");
+ assert.equal(createHash("sha256").update(source.slice(i,j)).digest("hex"),expected,"Validated 1211 source changed; review mechanics/result fixtures");
+}
 // Exercise the actual compiled result function, not a reimplementation of the counters.
 // If the standalone bundle is recompiled and minified identifiers change, this test
 // intentionally fails rather than silently accepting unmatched display-message logic.
 function summary(s){
- const i=s.indexOf("function Hm("),j=s.indexOf("var Qm=",i);assert.ok(i>=0&&j>i,"Update fixture for recompiled validated 1211 bundle");
- return vm.runInNewContext(s.slice(i,j)+";Hm",{Wm:()=>""});
+ const i=s.indexOf("function nt("),j=s.indexOf("let rt=",i);assert.ok(i>=0&&j>i,"Update fixture for recompiled validated 1211 bundle");
+ return vm.runInNewContext(s.slice(i,j)+";nt",{et:()=>""});
 }
 const tcFn=summary(tc),enFn=summary(en);
 for(const fail of [
