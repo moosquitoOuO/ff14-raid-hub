@@ -454,7 +454,21 @@
     "本次完成第 ": "Completed stages ",
     "練習完成": "Practice complete",
     "示範完成": "Demonstration complete",
-    "全程通關": "Full clear"
+    "全程通關": "Full clear",
+    "光子砲剛結束，ST 先把巡航驅逐者拉到 C 點朝場外，等「迴旋碎踢」讀條鎖定再繞到背後。請完成第一次傳毒並避開正面擊退。": "Photon has resolved; ST pulls Cruise Chaser to C facing out, then goes behind it after Spin Crusher locks. Finish first Nisi pass and avoid the frontal knockback.",
+    "迴旋碎踢（準備）": "Spin Crusher (Preparing)",
+    "迴旋碎踢鎖定時，飛機須在 C 點並朝場外！": "Cruise Chaser must be at C facing out when Spin Crusher locks!",
+    "迴旋碎踢已鎖定面向，ST 可繞到飛機背後！": "Spin Crusher facing is locked. ST can circle behind Cruise Chaser!",
+    " 攻擊電漿護盾。": " hit Plasma Shield.",
+    "大火炎放射燒到 D 點冰塊！": "Flarethrower hit the D ice block!",
+    "大火炎放射命中隊友：": "Flarethrower hit party members: ",
+    "雙重火箭拳擊": "Double Rocket Punch",
+    "超級跳躍": "Super Jump",
+    "雙重火箭拳擊尚未結算。": "Double Rocket Punch has not resolved yet.",
+    "超級跳躍波及隊友：": "Super Jump hit nearby party members: ",
+    "超級跳躍判定最遠玩家：": "Super Jump resolved on the farthest player: ",
+    "超級跳躍（讀條）": "Super Jump (Casting)",
+    "雙重火箭拳擊判定通過。": "Double Rocket Punch resolved successfully."
   },
   "keep": {}
 }
