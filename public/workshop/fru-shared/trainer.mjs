@@ -1,3 +1,4 @@
+import {mountLinaMentor,watchLinaOutcome} from '../shared/lina-mentor.mjs';
 import {createEngine,DT,getPhases,roles} from './engine.generated.mjs';
 import {Arena3D,Arena2D} from './arena.mjs';
 import {lessonFor} from './coach.mjs';
@@ -49,6 +50,7 @@ export function mountFRU({phaseId}){
  <div class="card"><h2>${L.actions}</h2><button id="action" type="button" hidden>Q</button><p id="facing"></p>
  <div class="face-controls" aria-label="${L.roleFace}"></div></div><div class="card"><h2>${L.status}</h2><div class="party" id="partyStatus"></div></div>
  <div class="card"><h2>${L.event}</h2><ol id="log"></ol></div><div class="card notes"><h2>${L.notes}</h2><p>${L.intro}</p><p id="brief"></p></div></aside></main>`;
+ mountLinaMentor($('lessonCard'));
  const role=$('role'),chapter=$('checkpoint'),mode=$('mode'),seedField=$('seed'),box=$('arenaBox'),mount=$('renderMount');
  role.replaceChildren(...roles.map(r=>opt(r,r)));role.value=roles.includes(q.get('role'))?q.get('role'):'MT';
  mode.value=q.get('mode')==='teach'?'teach':'challenge';seedField.value=q.get('seed')?.slice(0,24)||randomSeed();
@@ -114,6 +116,7 @@ export function mountFRU({phaseId}){
    if(d.deviations)result.textContent+=' · '+L.deviations+' '+d.deviations+' · '+L.yourErrors+' '+d.myDeviations;
   }
  }
+ watchLinaOutcome(()=>$('result'),()=>{const result=$('result');return modeRun!=='teach'||broken||result.hidden?null:result.dataset.result==='fail'?'fail':result.dataset.result==='pass'?'pass':null;});
  function syncUI(d){
   const running=d.state==='running',active=running||d.state==='paused';
   // Changing role, checkpoint, seed or mode intentionally returns to Ready.

@@ -1,3 +1,4 @@
+import {mountLinaMentor,watchLinaOutcome} from '../shared/lina-mentor.mjs';
 // Teaching only pauses before a decision; it never edits player positions,
 // random assignments, timer values, AI paths or hit tests.
 export function installTeaching(bridge,box){
@@ -7,7 +8,8 @@ export function installTeaching(bridge,box){
   const card=document.createElement('section');card.className='p4-coach-card';card.hidden=true;card.setAttribute('role','dialog');card.setAttribute('aria-label','走位教學');
   const badge=document.createElement('span');badge.className='p4-coach-eyebrow';badge.textContent='教學 · 時間暫停';
   const title=document.createElement('strong'),why=document.createElement('p'),button=document.createElement('button');button.type='button';button.textContent='繼續演練';
-  card.append(badge,title,why,button);layer.append(pin,card);box.append(layer);
+  card.append(badge,title,why,button);layer.append(pin,card);box.append(layer);mountLinaMentor(card);
+  watchLinaOutcome(()=>document.getElementById('tea-time'),()=>{const {state:s,demo}=bridge.read();return !enabled||demo?null:s.outcome==='fail'?'fail':s.outcome==='clear'?'pass':null;});
   const close=()=>{current=null;card.hidden=true;pin.hidden=true;};
   button.addEventListener('click',()=>{close();bridge.resume();box.querySelector('#p4-3d-canvas,canvas')?.focus({preventScroll:true});});
   const info=(id,t,point,head,body)=>({id,t,point,head,body});

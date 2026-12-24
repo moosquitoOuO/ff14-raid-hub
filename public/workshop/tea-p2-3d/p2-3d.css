@@ -79,3 +79,10 @@ html[data-p2-fullscreen=true] body[data-tea-shell=p2] .tea-shell-heading h1{font
   .arena-box #p2-tutorial-card .p2-tutorial-controls{flex-wrap:nowrap;gap:3px}
   .arena-box #p2-tutorial-card .p2-tutorial-controls button{padding:.3rem .35rem!important}
 }
+
+@media(min-width:361px) and (max-width:420px){
+  body[data-tea-shell=p2][data-tea-native=ready] .arena-box.p2-webgl,
+  html[data-p2-fullscreen=true] body[data-tea-shell=p2][data-tea-native=ready] .arena-box.p2-webgl{
+    aspect-ratio:4/5!important;
+  }
+}
