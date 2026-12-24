@@ -2,7 +2,7 @@ import {create2DCoach} from '../../workshop/shared/mentor-2d.mjs';
 import {lessonBody,pointOK,direction} from '../m5s/coach.mjs';
 import {m6Guide} from './coach.mjs';
 import {safeNpcTarget,markLavaExposure,lavaExposureEvents} from './lava-walk.mjs';
-import {roles,dist,resolve} from './rules.mjs';
+import {roles,dist,resolve,visibleRoleStatus} from './rules.mjs';
 import {getPhases} from './phases.mjs';
 
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
@@ -52,7 +52,7 @@ function ss(){
  const step=phase.steps[index];
  choose.hidden=stun.hidden=!step.zoo;ability.hidden=!step.action;ability.textContent=step.action||'';ability.disabled=step.actor!==hero&&!step.anyAction;
  $('mechanic').textContent=step.name;
- $('status').textContent=(mem[hero]?'身上：'+mem[hero]+'色　':'')+(step.status?.[hero]||'')+(step.cue?'　'+step.cue:'');
+ $('status').textContent=(mem[hero]?'身上：'+mem[hero]+'色　':'')+visibleRoleStatus(step,hero,$('hints').checked)+(step.cue?'　'+step.cue:'');
  $('start').disabled=state==='running';
  $('pause').disabled=!['running','paused'].includes(state);
  $('pause').textContent=state==='paused'?'繼續':'暫停';
@@ -69,6 +69,7 @@ $('start').onclick=$('restart').onclick=start;$('pause').onclick=toggle;
 $('role').onchange=$('checkpoint').onchange=reset;$('phase').onchange=changePhase;
 $('random').onclick=()=>{$('seed').value=String(Math.floor(Math.random()*9999999));setPhases(phase.id);};
 $('seed').onchange=()=>setPhases(phase.id);
+$('hints').onchange=ss;
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.('input,select'))return;
  if(movement[e.code]){e.preventDefault();keys.add(e.code);}

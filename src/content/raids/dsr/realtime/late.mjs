@@ -70,7 +70,14 @@ function wroth(r,initial){
  const eyeGroups=[[0,0],eye2,eye3].map(([x,y])=>[[-3,-3],[3,0],[-2,3]].map(([dx,dy])=>[x+dx,y+dy]));
  const cross=(x,y)=>[rect([x,0],0,6,42,{message:'十字火縱向爆炸'}),rect([0,y],0,42,6,{message:'十字火橫向爆炸'})];
  const crossSet=i=>eyeGroups[i].flatMap(p=>cross(...p));
- const props=[...dragons,prop([lane*11,-18],'聖龍','#a7deff',1.6),...eyeGroups.flatMap((g,i)=>g.map(p=>prop(p,String(i+1),'#e1ac77',.85)))];
+ const dragonProps=[...dragons,prop([lane*11,-18],'聖龍','#a7deff',1.6)];
+ const eyeProps=eyeGroups.map((g,i)=>g.map(p=>prop(p,String(i+1),'#e1ac77',.85)));
+ const props=[...dragonProps,...eyeProps.flat()];
+ // The training step starts with Hraesvelgr already visible. Preserve the observed
+ // relative order: center eyes, second group +2s, third group +3s later. Visual only.
+ // Sources: https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons/#wroth-flames
+ // https://github.com/awgil/ffxiv_bossmod/blob/master/BossMod.Ultimate/Endwalker/Ultimate/DSW2/DSW2States.cs#L573-L596
+ const visibleEyes=t=>[...dragonProps,...eyeProps.slice(0,t>=5?3:t>=2?2:1).flat()];
  const dive=rect([lane*11,0],0,22,42,{message:'聖龍俯衝'});
  const positions=[[x,y],[x-wall*6.8,y],[x-wall*13.6,y],[-wall*.5,y-side*4.1]];
  const compact=q=>Object.fromEntries(roles.map((k,i)=>[k,[q[0]+(i%4-1.5)*.18,q[1]+Math.floor(i/4)*.2]]));
@@ -78,7 +85,7 @@ function wroth(r,initial){
  // Capture the actual bait target position at each completed hit (not prescribed bot coordinates).
  const record=(pos,mem)=>{mem.wrothPuddles??=[];mem.wrothPuddles.push([...pos[stackAnchor]]);};
  const puddleTick=(pos,mem,t)=>{const puddles=mem.wrothPuddles||[];const active=t>=1.3?puddles:puddles.slice(0,-1);return roles.filter(k=>active.some(p=>dist(pos[k],p)<=6)).map(k=>fail(k,'停留或穿過先前死亡輪迴地火'));};
- const steps=positions.map((p,i)=>motionStep('十字火・第 '+(i+1)+' 次分攤',i===0?16.2:i===1?1.7:1.6,compact(p),{...(i===0?{initial}:{}),props,status:label,marks:[stackAnchor],cue:`${i===0?'聖龍與三組眼：等第一擊':'跟團避開火圈與十字線'}；${purple.map(k=>k+label[k]).join(' ')} ${white.map(k=>k+label[k]).join(' ')} ${none.map(k=>k+label[k]).join(' ')}`,hazards:[...(i===0?[dive]:[]),...(i===2?crossSet(0):i===3?crossSet(1):[])],checks:[{kind:'stack',roles,r:6,target:stackAnchor,message:'死亡輪迴需全隊分攤'}],custom:(pos,mem)=>i===0?[]:puddleHits(pos,mem),tickCheck:i===0?undefined:puddleTick,effects:(pos,mem)=>{if(i===0)mem.wrothPuddles=[];record(pos,mem);}}));
+ const steps=positions.map((p,i)=>motionStep('十字火・第 '+(i+1)+' 次分攤',i===0?16.2:i===1?1.7:1.6,compact(p),{...(i===0?{initial,props:visibleEyes(0),propsAt:(_mem,_step,t)=>visibleEyes(t)}:{props}),status:label,marks:[stackAnchor],cue:`${i===0?'聖龍與三組眼：等第一擊':'跟團避開火圈與十字線'}；${purple.map(k=>k+label[k]).join(' ')} ${white.map(k=>k+label[k]).join(' ')} ${none.map(k=>k+label[k]).join(' ')}`,hazards:[...(i===0?[dive]:[]),...(i===2?crossSet(0):i===3?crossSet(1):[])],checks:[{kind:'stack',roles,r:6,target:stackAnchor,message:'死亡輪迴需全隊分攤'}],custom:(pos,mem)=>i===0?[]:puddleHits(pos,mem),tickCheck:i===0?undefined:puddleTick,effects:(pos,mem)=>{if(i===0)mem.wrothPuddles=[];record(pos,mem);}}));
  // Third cross resolves after the last bait; move toward middle before final debuff split.
  steps.push(motionStep('十字火・第三組十字',3.5,compact(C),{props,status:label,cue:'第四次分攤後，躲第三組十字爆，再看燃燒之翼／尾',hazards:crossSet(2),checks:[{kind:'stack',roles,r:6,target:stackAnchor}],custom:puddleHits,tickCheck:puddleTick}));
  const tail=!!rand(r,[0,1]);

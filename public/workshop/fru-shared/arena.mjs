@@ -85,7 +85,7 @@ export function visibleFrame(f){
  const props=[],hazards=[],persistent=s.persistentAt?.(mem,s,t)||[];
  const active=state!=='done',progress=Math.min(1,t/s.sec);
  if(active){
-  for(const h of [...(s.hazards||[]),...(s.hazardsAt?.(pos,mem,s,t)||[])])if(hints||s.showHazards||h.show)hazards.push(h);
+  for(const h of [...(s.hazards||[]),...(s.hazardsAt?.(pos,mem,s,t)||[])])if((hints&&(!h.teachPauseOnly||state==='paused'))||s.showHazards||h.show)hazards.push(h);
   if(s.repeat&&mem.cone&&(hints||s.showReplay))hazards.push({...mem.cone,_repeat:true});
   for(const p of s.propsAt?.(mem,s,t,pos)||s.props||[]){
    const turn=p.viaFraction??.75;
@@ -124,6 +124,10 @@ function hourglassSpin(c,p,x,y){
 function hourglassPulse(c,h,t){
  c.save();c.globalAlpha=1-Math.max(0,t-.12)/.53;shape(c,h,'#ff9657d0');c.restore();
 }
+function bossWings(c,p,x,y){
+ if(p.wingGlow!==-1&&p.wingGlow!==1)return;
+ for(const side of [-1,1]){c.save();c.translate(x,y);c.scale(side,1);c.beginPath();c.moveTo(.4,0);c.quadraticCurveTo(1.3,-1.9,4.4,-2.0);c.lineTo(3.4,-.85);c.lineTo(4.05,-.28);c.lineTo(3.0,.02);c.lineTo(3.35,.65);c.quadraticCurveTo(1.4,.95,.4,0);c.closePath();c.fillStyle=side===p.wingGlow?'#fff1af':'#59667a';c.strokeStyle=side===p.wingGlow?'#fffce3':'#9aa6b9';c.lineWidth=.13;c.fill();c.stroke();c.restore();}
+}
 function cues(c,f,v,flat=false){
  const {step:s,pos,mem,hero,lesson,target}=f;
  c.save();boundsPath(c,s);c.clip();
@@ -133,6 +137,7 @@ function cues(c,f,v,flat=false){
  for(const p of v.props){
   shape(c,p,p.color||(p.kind==='spotlight'?'#ffe87595':p.kind==='fire'?'#ff8e47e0':p.active?'#dcff73':'#77d2a7'));
   if(p.label&&(!p.model||flat))label(c,p.label,p.x,p.y,'#edf6fb',.86);
+  if(flat)bossWings(c,p,p.x,p.y);
   hourglassSpin(c,p,p.x,p.y);
   if(p.kind==='frog')label(c,'蛙',p.x,p.y+1.4,'#c3f4db',.7);
  }
@@ -211,7 +216,7 @@ const colorOf=p=>{
  return '#98b6e0';
 };
 function model(parent,kind){
- const g=new THREE.Group();parent.add(g);const material=mat('#b3cafa');
+ const g=new THREE.Group();parent.add(g);const material=mat('#b3cafa');const wings=[];
  // Models fit inside the corresponding approximate canonical prop footprint.
  // Towers, mirrors, crystals, clones and hourglasses have distinct silhouettes,
  // but do not add gameplay zones or directional hints.
@@ -219,6 +224,11 @@ function model(parent,kind){
   mesh(g,new THREE.CylinderGeometry(.48,.75,1.7,8),material,0,.85,0);
   mesh(g,new THREE.BoxGeometry(.49,.4,1.65),material,0,1.45,0);
   mesh(g,new THREE.OctahedronGeometry(.46),material,0,2.02,0);
+  if(kind==='boss')for(const side of [-1,1]){
+   const feather=new THREE.Shape();feather.moveTo(.22,0);feather.quadraticCurveTo(.75,1.35,2.75,1.45);feather.lineTo(2.1,.68);feather.lineTo(2.5,.30);feather.lineTo(1.75,.18);feather.lineTo(1.95,-.2);feather.quadraticCurveTo(.78,-.35,.22,0);feather.closePath();
+   const wm=new THREE.MeshBasicMaterial({color:'#59667a',side:THREE.DoubleSide});const o=mesh(g,new THREE.ShapeGeometry(feather),wm,0,1.32,0);o.scale.x=side;o.rotation.x=-.85;o.visible=false;wings.push({side,o,wm});
+  }
+
  }else if(kind==='crystal'||kind==='head'){
   const o=mesh(g,new THREE.OctahedronGeometry(.82),material,0,1.0,0);o.scale.y=1.6;
  }else if(kind==='pillar'){
@@ -237,7 +247,7 @@ function model(parent,kind){
   mesh(g,new THREE.SphereGeometry(.59,16,10),material,0,.85,0);
  }
  const plate=tag(g);plate.sprite.position.y=kind==='boss'||kind==='clone'?2.8:kind==='pillar'?2.6:kind==='tower'?1.08:2.3;
- return {g,material,plate};
+ return {g,material,plate,wings};
 }
 function release(scene){
  const geometries=new Set(),materials=new Set(),textures=new Set();
@@ -299,7 +309,7 @@ export class Arena3D{
    let pool=this.models.get(p.model);if(!pool){pool=[];this.models.set(p.model,pool)}
    if(!pool[n])pool.push(model(this.scene,p.model));const o=pool[n];o.g.visible=true;
    o.g.position.set(p.x,.09,p.y);o.g.scale.setScalar(clamp(p.r??1,.45,2.15)*(p.model==='boss'?.8:1));
-   o.material.color.set(colorOf(p));updateTag(o.plate,p.label,colorOf(p),false,.98 / o.g.scale.x);
+   o.material.color.set(colorOf(p));for(const w of o.wings){w.o.visible=p.wingGlow===-1||p.wingGlow===1;w.wm.color.set(w.side===p.wingGlow?'#fff1af':'#59667a');}updateTag(o.plate,p.label,colorOf(p),false,.98 / o.g.scale.x);
    if(p.model==='mirror')o.g.rotation.y=Math.atan2(-p.x,-p.y);else o.g.rotation.y=0;
   }
   for(const [kind,pool] of this.models)for(let i=next.get(kind)??0;i<pool.length;i++)pool[i].g.visible=false;
@@ -326,7 +336,7 @@ export class Arena3D{
   // visible, hint mode toggles, or a new decision starts: never retain reveals
   // until a later scheduled repaint. Dynamic ground paint otherwise runs at
   // ~30 Hz to avoid expensive texture copies at unstable browser frame rates.
-  const signature=JSON.stringify([phase.id,s.name,state,!!f.hints,f.propHints??null,f.lesson?.target,f.lesson?.facing,v.flash.length,v.props.map(p=>[p.kind,p.label,p.color,p.model,!!p.rotationCue])]);
+  const signature=JSON.stringify([phase.id,s.name,state,!!f.hints,f.propHints??null,f.lesson?.target,f.lesson?.facing,v.flash.length,v.props.map(p=>[p.kind,p.label,p.color,p.model,!!p.rotationCue,p.wingGlow])]);
   if(this.lastFrame!==s||signature!==this.lastSignature||now-this.lastPaint>=32||t<(this.lastT??0)){
    this.lastSignature=signature;this.lastFrame=s;this.lastPaint=now;norm(this.overlay.c,c=>cues(c,f,v));this.overlay.t.needsUpdate=true;
   }this.lastT=t;this.visible=v;
@@ -354,7 +364,7 @@ export class Arena3D{
   return {webgl:true,overhead:this.overhead,orbit:this.orbit,pitch:this.pitch,distance:this.distance,drawBuffer:[this.canvas.width,this.canvas.height],
    renderCalls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,models:[...this.models].map(([kind,pool])=>[kind,pool.length,pool.filter(o=>o.g.visible).length]),
    geometryCount:this.renderer.info.memory.geometries,textureCount:this.renderer.info.memory.textures,
-   positions:Object.fromEntries(CARD.map(k=>[k,[this.actors[k].g.position.x,this.actors[k].g.position.z]])),boss:this.visible?.boss?.p??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model,rotationCue:p.rotationCue??null}))??[]};
+   positions:Object.fromEntries(CARD.map(k=>[k,[this.actors[k].g.position.x,this.actors[k].g.position.z]])),boss:this.visible?.boss?.p??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model,rotationCue:p.rotationCue??null,wingGlow:p.wingGlow??null}))??[]};
  }
  destroy(){
   this.resize.disconnect();release(this.scene);this.renderer.dispose();this.canvas.remove();this.box.classList.remove('webgl');
@@ -376,6 +386,6 @@ export class Arena2D{
  point(e){const b=this.canvas.getBoundingClientRect(),s=Math.min(b.width,b.height)/GRID;if(!s)return null;return [(e.clientX-b.left-b.width/2)/s,(e.clientY-b.top-b.height/2)/s]}
  project(x,y){const b=this.canvas.getBoundingClientRect(),s=Math.min(b.width,b.height)/GRID;return {x:b.left+b.width/2+x*s,y:b.top+b.height/2+y*s}}
  render(f){if(!f?.phase||!f?.step||!valid(f?.pos?.[f.hero]))return;this.visible=visibleFrame(f);this.positions=Object.fromEntries(CARD.map(k=>[k,[...f.pos[k]]]));norm(this.canvas,c=>{c.fillStyle=lightMode()?'#6a6259':'#131a25';c.fillRect(-this.canvas.width,-this.canvas.height,2*this.canvas.width,2*this.canvas.height);floor(c,f);cues(c,f,this.visible,true)})}
- snapshot(){return {webgl:false,overhead:true,drawBuffer:[this.canvas.width,this.canvas.height],positions:this.positions??{},boss:this.visible?.boss?.p??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model,rotationCue:p.rotationCue??null}))??[]}}
+ snapshot(){return {webgl:false,overhead:true,drawBuffer:[this.canvas.width,this.canvas.height],positions:this.positions??{},boss:this.visible?.boss?.p??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model,rotationCue:p.rotationCue??null,wingGlow:p.wingGlow??null}))??[]}}
  destroy(){this.resize.disconnect();this.canvas.remove()}
 }

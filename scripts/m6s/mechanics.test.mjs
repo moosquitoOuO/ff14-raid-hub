@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {getPhases} from '../../src/content/raids/m6s/realtime/phases.mjs';
-import {obj,roles,resolve,dist} from '../../src/content/raids/m6s/realtime/rules.mjs';
+import {obj,roles,resolve,dist,visibleRoleStatus} from '../../src/content/raids/m6s/realtime/rules.mjs';
 import {tbs,drawingDeck,wings} from '../../src/content/raids/m6s/realtime/canvas.mjs';
 
 test('same seed produces the same five phases; every checkpoint references a valid step',()=>{
@@ -237,4 +237,18 @@ test('all checkpoints retain expected permanent tank colors, but continuous erro
      if(initial)assert.equal(resolve(s,structuredClone(s.targets),memory,{},{}).filter(f=>f.msg.includes('同色')).length,2);
    }
  }
+});
+
+
+test('M6S P4 fire strategy destinations only appear with explicit hints, while real status and cue stay available',()=>{
+ const first=getPhases('246824')[3].steps[0];
+ assert.equal(first.cue,'火＋箭');
+ assert.equal(first.strategyStatus,true);
+ assert.deepEqual(first.marks,['H1','H2']);
+ for(const role of roles){
+   assert.equal(visibleRoleStatus(first,role), '');
+   assert.match(visibleRoleStatus(first,role,true),/^MMW：/);
+   assert.equal(visibleRoleStatus(first,role,true),first.status[role]);
+ }
+ assert.equal(visibleRoleStatus({status:{D1:'24 秒'}},'D1'), '24 秒');
 });

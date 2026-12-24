@@ -168,7 +168,7 @@ function draw(){
  if(state!=='done'){
    for(const h of s.hazards||[])if(hints||s.showHazards||h.show)shape(h,'#e8605550');
    if(s.repeat&&mem.cone&&(hints||s.showReplay))shape(mem.cone,'#d76eff45');
-   for(const p of s.propsAt?.(mem,s)||s.props||[]){
+   for(const p of s.propsAt?.(mem,s,t)||s.props||[]){
      const turn=p.viaFraction??.75;
      const [from,to,u]=p.via?(f<turn?[[p.x,p.y],p.via,f/turn]:[p.via,p.to,(f-turn)/(1-turn)]):[[p.x,p.y],p.to,f];
      const x=to?from[0]+(to[0]-from[0])*u:from[0],y=to?from[1]+(to[1]-from[1])*u:from[1];
