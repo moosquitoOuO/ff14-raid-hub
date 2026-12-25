@@ -341,7 +341,7 @@ Boss casts Irresistible Grace during Exaflares: huge AoE on random player. After
 
 ![Figure 34 | Seven outer cages appear](34_prison_cages_appear.png)
 ![Figure 35 | Players enter as cages fall](35_prison_entry_in_progress.png)
-![Figure 36 | Seven locked cages with one player each; D2 outside center](36_prison_all_locked.png)
+![Figure 36 | Seven locked cages with one player each; D2 near center, inside the arena](36_prison_all_locked.png)
 
 ### 5-1 Cage Positions
 
@@ -362,7 +362,7 @@ No cage at A north or center.
 ### 5-2 Entry and Priority
 
 Enter from lowest to highest DPS so strongest damage dealer remains free. Yellow circular telegraph appears before cage falls; enter assigned position early, do not double up or leave any empty.
-Sample order, adjust by actual damage: H1 → H2 → ST → MT → D3 → D4 → D1; D2 stays outside. A short time remains for DoTs; normal DPS with no P4 deaths should clear before enrage.
+Sample order, adjust by actual damage: H1 → H2 → ST → MT → D3 → D4 → D1; D2 stays near the center of the arena, outside all cages (the simulator suggests just north of center). A short time remains for DoTs; normal DPS with no P4 deaths should clear before enrage.
 
 ---
 
@@ -393,4 +393,4 @@ Sample order, adjust by actual damage: H1 → H2 → ST → MT → D3 → D4 →
 | Exaflares | First/second telegraphs | Third to first, straight |
 | Irresistible Grace | Purple triangle marker | All eight center stack |
 | Third tankbuster | Capital Punishment → Punishment | MT invulns full sequence |
-| Temporal Prison | Cages fall clockwise | Lowest DPS first, one per cage, highest DPS outside |
+| Temporal Prison | Cages fall clockwise | Lowest DPS first, one per cage, highest DPS stays near center, inside the arena and outside the cages |

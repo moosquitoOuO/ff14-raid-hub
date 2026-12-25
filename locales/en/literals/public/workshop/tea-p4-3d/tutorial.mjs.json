@@ -8,7 +8,6 @@
     "讀條結束的瞬間必須有主動移動或跳躍。站位已就緒時連跳可避免離開安全區，不要只靠強制移動。": "You must be voluntarily moving or jumping when the cast resolves. Jump in place to stay inside the safe spot; do not rely on forced movement.",
     "讀條結束時不能移動、連跳或開啟自動攻擊。按 E / Esc 收刀並放開移動鍵；不要用右鍵轉角色面向，即使原地平A也會失敗。": "Do not move, jump or auto-attack at cast completion. Press E/Esc to sheathe and release movement keys; do not turn your character using right mouse. Auto-attacks fail the check even if you stand still.",
     "終審判決：依光暗身分就位": "The Final Word: Position for Light or Dark",
-    "大光去 A 北貼邊、大暗去 C 正中央。小光離大光夠遠才不會碰親；小暗站大暗北側，避免被推到死亡牆。青色圓環是練習站位。": "Light Beacon goes to the north edge at A; Dark Beacon to C. Light players stay far enough from the Light Beacon to avoid contact; Dark players stand north of their Beacon to avoid being pushed into the wall. The cyan ring marks the practice position.",
     "第一次動靜劍結算後：補到強移位置": "After the First Sword: Finish Positioning for Forced March",
     "距強制移動還有約三秒；先完成親斥站位。強制移動啟動後會鎖定角色，不可依賴點擊吸附。": "About three seconds remain until Forced March. Finish positioning for attraction or repulsion. Forced March locks movement; clicking does not snap you into place.",
     "制導：4／4 分攤": "Optical Sight: 4/4 Stacks",
@@ -16,11 +15,9 @@
     "以實際兩個點名為圓心，每組四人；同組雙點名時依本站分工交換一人。站進青圈，避免兩圈重疊。": "Each of the two actual marked players needs four people in their stack. If both marks are assigned to one group, swap one player using this site's assignments. Enter the cyan ring and keep the two stacks separate.",
     "H1 固定場中，TH 北、DPS 南，依職能分開，避免個人範圍重疊。": "H1 stays center, tanks/healers north, DPS south. Spread by role to avoid overlapping individual AoEs.",
     "未來觀測 α：前往安全區": "Fate Projection α: Go to the Safe Area",
-    "依金光分身判斷安全區：大圈單獨去金光分身前，其餘去對角五邊形，面朝場中左側電點名微散、右側集團罪與三名無點名集合。": "Identify the glowing clone: Defamation goes alone in front of it. The others go to the opposite pentagon. Facing center, Aggravated Assault players spread slightly to the left; Shared Sentence and the three unmarked players group to the right.",
     "罪罰：保持各自位置": "Sentences: Hold Your Positions",
     "大範圍必須與隊友隔離；集團罪需要四人，切勿把電點名包括進分攤。": "Keep Defamation isolated from the party. Shared Sentence requires four players; do not include Aggravated Assault targets.",
     "未來觀測 β：依光暗與連線定位": "Fate Projection β: Position by Light/Dark and Tethers",
-    "大光 A、大暗 B、小光與近線小暗偏 NE、遠線小暗 SE、無線小暗在大暗西側。初始方向決定四秒強移的落點。": "Light Beacon A; Dark Beacon B; Light and the short-tether Dark toward NE; long-tether Dark SE; untethered Dark west of the Dark Beacon. Initial direction determines the four-second Forced March destination.",
     "強移後立即修位：五人分攤或誘導跳": "After Forced March: Five-person Stack or Jump Bait",
     "大光、三名小光與近線小暗在 A 集合；大暗 B、遠線小暗 C、無線小暗 D 分別貼外周。近線要靠攏，遠線要拉遠；三個分身跳向最遠的人。": "Light Beacon, three Light players and short-tether Dark stack at A; Dark Beacon B, long-tether Dark C and untethered Dark D hug the edge. Short tether close, long tether far; the three clones jump to their furthest targets.",
     "大綠球：光暗分攤": "Large Green Orbs: Light/Dark Stacks",
@@ -35,10 +32,13 @@
     "剛爆炸過的區域安全。不要對角或繞路，等第二、三波都炸完才能離開。": "The just-resolved area is safe. Do not move diagonally or detour; stay until the second and third waves resolve.",
     "第三波炸完：回中央分攤株連": "After Wave 3: Return Center for Irresistible Grace",
     "八人分攤，走位驗收只判定是否進入集合範圍，不模擬傷害或減傷。": "Eight-person stack. Movement practice checks whether you enter the stack area; it does not simulate damage or mitigation.",
-    "時間牢獄：第八人留在場外": "Temporal Prison: Eighth Player Remains Outside",
     "時間牢獄：依順位進入你的牢籠": "Temporal Prison: Enter Your Assigned Jail",
-    "其餘七人各進一籠；你留在場外避免搶進任何牢籠。此練習不判定狂暴前輸出。": "The other seven players fill one jail each. Remain outside and do not steal a jail. This drill does not check DPS before enrage.",
-    "從 NE 開始順時針生成，約每五秒一座；每座必須剛好一人，鎖定後不可移動。只進青圈所示自己的牢籠。": "Jails appear clockwise from NE, about five seconds apart. Exactly one player must occupy each; movement is locked once sealed. Enter only your own jail indicated by the cyan ring."
+    "先看自己的光暗狀態：大光去北方 A 貼邊，大暗去南方 C 場標中心，小光、小暗都先去 C 上方。小光離北邊大光遠一點才不會被拉到碰死；小暗靠近大暗才不會被推到死亡牆。青圈是你這輪的指定站位。": "Read your Light/Dark status first: Light Beacon goes to the north edge at A; Dark Beacon goes to the centre of the south C marker. Both Light and Dark players start just north of C. Lights need distance from the Light Beacon so they are not pulled into it; Darks stay near their Beacon so they are not pushed into the wall. The cyan circle marks your assigned position this run.",
+    "先找北邊兩個分身哪一個亮金光，再回想自己影子的罪罰特效。大圈獨自去金光分身前的小安全區，不貼場邊；其他七人去斜對角五邊形，面向場中央時，加重罪（電點名）站左側互相分散，集團罪（分攤）和三名無點名一起站右側。青圈是你這輪的位置。": "Find the golden northern clone and recall your shadow's sentence. The large circle goes alone into the small safe pocket in front of that clone, not on the wall. The other seven go to the diagonal pentagon: facing centre, Aggravated Assault players spread on the left, Shared Sentence and the three unmarked players stack on the right. The cyan ring marks your position this run.",
+    "先認光暗身分（小暗還要認綠色近線、藍白遠線或無線）。大光去 A 貼邊，大暗去 B；小光和近線小暗去大暗左上 2 點附近，遠線小暗去大暗左下 3 點附近，無線小暗去大暗正左。這樣四秒強制移動才會把你送往要解線或誘導的位置。": "Read your Light/Dark identity (Dark players also check green near tether, blue-white far tether, or no tether). Light Beacon goes to the edge at A, Dark Beacon to B; Lights and near Dark go northwest of the Dark Beacon near 2, far Dark southwest near 3, untethered Dark directly west of it. This positioning determines where the four-second forced movement carries you for tether resolution or baiting.",
+    "牢籠從東北開始，順時針約每五秒落下一座。依自己的順位數籠，看到自己的黃色圓形預兆後就站進去，等牢籠落下鎖定。每座正好一人，鎖定後不能移動。青圈指出你的籠子。": "Jails drop clockwise from northeast, about one every five seconds. Count to your own priority, step into its yellow telegraph and wait for the jail to lock. One player per jail; after locking, movement is disabled. The cyan circle marks your jail.",
+    "時間牢獄：第八人留在中央偏北": "Temporal Prison: Eighth Player Stays Just North of Center",
+    "你是第八順位，不用進牢籠。在場內中央偏北繼續輸出，別踏出場邊，也別搶前七人的牢籠。此練習不判定狂暴前輸出。": "You are eighth in the priority and do not enter a jail. Keep attacking just north of the centre, inside the arena. Do not leave the arena or steal any of the seven jails; this drill does not check DPS before enrage."
   },
   "keep": {}
 }

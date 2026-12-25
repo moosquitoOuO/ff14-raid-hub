@@ -81,7 +81,18 @@ export default function coach(s){
     const road=[5,6,7,8].map(k=>heading(diagonal+k,83));
     const stack=heading(diagonal,38);
     const baitPoint=i=>role==='D4'?add(road[i],heading(diagonal+i+5,2)):road[i];
-    if(t<5.6)return show('draw','覺醒：找第四柱側斜角',role==='MT'?'按 3 接回仇恨，帶王到第四柱側的斜角。第四柱若在正點，先到鄰近斜角避開正點十字。':role===firstHot?'首位熱風補要到隊伍的正對面遠離人群。':'雙遠隔到隊伍對側偏順時針 45° 起跑，其餘跟隨 MT；這輪正點十字會衝過，別把隊伍留在正點。',role==='MT'?tank:role===firstHot?hot:baitIndex>=0?baitPoint(0):group,role===firstHot?7:5);
+    if(t<5.6){
+      // The first Searing Wind is actually shown at 4.1s. Do not reveal the
+      // selected healer by reading the seed early. Both healers can prepare
+      // from centre; the next distinct cue is triggered by the visible unit.
+      if(HEALERS.includes(role)){
+        const heatMark=s.units.find(u=>u.id==='heat-H1'||u.id==='heat-H2');
+        if(!heatMark)return show('draw-healer-wait','覺醒：找第四柱側斜角','兩位補師先在場中央接團傷、補血，等熱風真的出現再分流。先不用猜誰會中。',[0,0],5);
+        const marked=heatMark.id==='heat-'+role;
+        return show('draw-healer-reveal','熱風補：依實際點名分流',marked?'你中了熱風，現在往隊伍正對面走，和隊友拉開距離，別穿過大團。':'另一位補師中了熱風；你到 MT 所在的斜角跟大隊補血，不要跟著熱風補跑。',marked?hot:group,marked?7:5);
+      }
+      return show('draw','覺醒：找第四柱側斜角',role==='MT'?'按 3 接回仇恨，帶王到第四柱側的斜角。第四柱若在正點，先到鄰近斜角避開正點十字。':'雙遠隔到隊伍對側偏順時針 45° 起跑，其餘跟隨 MT；這輪正點十字會衝過，別把隊伍留在正點。',role==='MT'?tank:baitIndex>=0?baitPoint(0):group,5);
+    }
     if(t<15.35){
       if(baitIndex>=0){
         const i=[5.61,8.26,10.91,13.56].findLastIndex(a=>t>=a)+1;

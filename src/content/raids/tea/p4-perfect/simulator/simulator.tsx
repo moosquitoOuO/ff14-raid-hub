@@ -314,7 +314,7 @@ const MODULE_META: { id: ModuleId; label: string; short: string; tip: string }[]
     id: "prison",
     label: "5. 時間牢獄",
     short: "時間牢獄",
-    tip: "Boss 讀條時間牢獄，7 個金色牢籠全部在外圈，從 A、B 之間（右上 1:30）開始順時針每 45° 一座：1:30→3:00(B)→4:30→6:00(C)→7:30→9:00(D)→10:30，A 點（北）與場中沒有牢籠！每個牢籠出現後約 3.5 秒鎖定，牢籠約每 5 秒依次降下，每籠必須剛好 1 人（0 人或 2 人以上即團滅），預設順位 H1→H2→ST→MT→D3→D4→D1→D2，第 8 人留場外輸出。",
+    tip: "Boss 讀條時間牢獄，7 個金色牢籠全部在外圈，從 A、B 之間（右上 1:30）開始順時針每 45° 一座：1:30→3:00(B)→4:30→6:00(C)→7:30→9:00(D)→10:30，A 點（北）與場中沒有牢籠！每個牢籠出現後約 3.5 秒鎖定，牢籠約每 5 秒依次降下，每籠必須剛好 1 人（0 人或 2 人以上即團滅），預設順位 H1→H2→ST→MT→D3→D4→D1→D2，第 8 人留在場中央偏北（牢籠外、仍在場內）輸出。",
   },
 ];
 
@@ -829,7 +829,7 @@ export default function TeaP4Simulator() {
     sim.logs = [
       {
         t: Number(jumpT.toFixed(1)),
-        text: ord <= 7 ? "已跳轉至第 " + ord + " 牢籠出現前 2 秒，準備進籠！" : "已跳轉至最後牢籠階段，保持在場外輸出！",
+        text: ord <= 7 ? "已跳轉至第 " + ord + " 牢籠出現前 2 秒，準備進籠！" : "已跳轉至最後牢籠階段，留在場中央偏北輸出，不要出場！",
         tone: "info",
       },
       ...sim.logs,
@@ -3643,7 +3643,7 @@ export default function TeaP4Simulator() {
           } else if (sim.moduleId === "prison") {
             playerRoleText =
               player.prisonOrder === 8
-                ? "第 8 順位（留在場外輸出）"
+                ? "第 8 順位（場內中央偏北輸出）"
                 : "第 " + player.prisonOrder + " 順位（進第 " + player.prisonOrder + " 牢籠）";
           }
         }
@@ -3974,7 +3974,7 @@ export default function TeaP4Simulator() {
                   <option value="5">指定：第 5 籠（7:30）</option>
                   <option value="6">指定：第 6 籠（9:00 D）</option>
                   <option value="7">指定：第 7 籠（外圈 10:30）</option>
-                  <option value="8">指定：第 8 人（留場外）</option>
+                  <option value="8">指定：第 8 人（場內中央偏北）</option>
                 </select>
               </label>
             )}
@@ -4281,7 +4281,7 @@ export default function TeaP4Simulator() {
                 data-testid="prison-note"
                 style={{ ...cardStyle, fontSize: 13, lineHeight: 1.6, color: theme.text.warning, fontWeight: 600 }}
               >
-                攻略影片核對：實戰共 7 座時間牢獄，全部位於外圈，從 A、B 之間（右上 1:30）開始順時針每 45° 一座（1:30→3:00→4:30→6:00→7:30→9:00→10:30），A 點與場中沒有牢籠；7 人入籠，第 8 人留在場外收尾輸出。
+                攻略影片核對：實戰共 7 座時間牢獄，全部位於外圈，從 A、B 之間（右上 1:30）開始順時針每 45° 一座（1:30→3:00→4:30→6:00→7:30→9:00→10:30），A 點與場中沒有牢籠；7 人入籠，第 8 人留在場中央偏北（牢籠外、仍在場內）收尾輸出。
               </div>
             )}
 

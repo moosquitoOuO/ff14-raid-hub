@@ -1,5 +1,12 @@
 [
   {
+    "id": "raid-coaching-clarity-review-20261225",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "全站教學逐階段復核，補充實際點名、角色優先順序、場地標記及走位原因；絕亞、絕究極、絕龍詩、絕歐、絕伊甸與零式 M5–M8 的教學提示更加具體。修正絕亞 P4 第八人的場內站位描述，以及絕究極火神熱風教學先觀察真實點名再分流；保留既有機制引擎。",
+    "en": "Review raid teaching for clearer visible cues, role assignments, arena references and reasons for movement across TEA, UWU, DSR, TOP, FRU and M5–M8. Correct the TEA P4 eighth player's in-arena positioning description and wait for the visible Ifrit Searing Wind assignment before splitting healers. Encounter engines are unchanged."
+  },
+  {
     "id": "tea-p3-specific-live-coaching",
     "date": "2026-12-25",
     "category": "fix",
