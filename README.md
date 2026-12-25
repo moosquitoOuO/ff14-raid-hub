@@ -1,78 +1,83 @@
-# 早八健康步道｜FF14 高難度副本攻略與模擬器整合站
+# Early Eight Trail | FFXIV Raid Guides & Simulators
 
-固定團「早八健康步道」的高難度副本入口。
+A Final Fantasy XIV high-end duty guide and practice hub built for the **早八健康步道** static. The site brings together Traditional Chinese and English illustrated strategies, interactive positioning practice and browser-based 3D trainers.
 
-## 絕亞歷山大（TEA）
+**Live site:** [繁體中文](https://moosquitoouo.github.io/ff14-raid-hub/) · [English](https://moosquitoouo.github.io/ff14-raid-hub/en/)
 
-- P1 活水・小怪無視：圖文攻略與跑位練習
-- P1.5 骰子 1211：圖文攻略與既有模擬器
-- P2 sep 改・D 找 TH：圖文攻略與互動模擬器
-- P3 ぬけまる式・斷絕 3、4 固定：圖文攻略與跑位練習
-- P4 魚子醬：圖文攻略與模擬器
+## What you can practice
 
-P1／P3 是單人位置與分工練習，不重現伺服器判定時間或八人完整互動。
+| Duty | Strategy and coverage |
+| --- | --- |
+| The Epic of Alexander (TEA) | P1 Living Liquid (ignore adds); P1.5 1211 Limit Cut; P2 SEP variant (DPS seek tanks/healers); P3 Nukemaru (Wormhole, fixed Limit Cut 3/4); P4 Caviar. Five stages with illustrated guides and positional practice. |
+| The Weapon's Refrain (UWU) | New Minto: reverse-Z Ifrit, Titan triple-gaol suicide, ignore the cross in Ultimate Predation, 3111 Annihilation and tank LB for Suppression. Garuda has guide coverage; Ifrit onward has real-time solo practice. |
+| Dragonsong's Reprise (DSR) | TUUF (Elemental), with the Traditional Chinese party finder reference variants: fixed fire/ice 2, 332 / 116 / 116. Eight stages of illustrated guides and real-time positional practice. |
+| Futures Rewritten (FRU) | Hino strategy: Lily Doll P1–P3 and Nukemaru P4–P5, including the P2.5 crystal stage and the strategy variants listed in the source notes. See [FRU sources and scope](src/content/raids/fru/README.md). |
+| The Omega Protocol (TOP) | Moogle strategy, six stages of illustrated guides and real-time checkpoints. See [TOP sources and scope](src/content/raids/top/README.md). |
+| AAC Cruiserweight (Savage), M5S–M8S | MMW illustrated guides and role-based positioning practice. |
 
-## 絕究極神兵（UWU）
+The Workshop contains browser-based 3D practice for TEA, UWU (Ifrit onward) and FRU. Simulators focus on positioning, roles and the selected strategy; they are training approximations, not pixel-perfect replicas of the FFXIV server, live damage, or every possible party interaction. P1/P3 TEA solo practice does not reproduce exact server timings or all eight players' interactions.
 
-依新 Minto：火神逆 Z、泰坦三連石牢自殺、追擊十字無視、爆擊 3111、亂擊坦 LB。風神只有圖文攻略；火神、泰坦與神兵前後段有即時單人模擬器。開始後全段自動推進：可用 WASD／方向鍵或觸控走位，招式依倒數與實際位置判定，不需要按下一步。
+The site is a static-party resource. Guides are AI-assisted and can contain errors; use the original strategy and your party's agreement as the source of truth. Neither the site nor its editors accepts responsibility for outcomes resulting from use.
 
-## 絕龍詩戰爭（DSR）
+## Development
 
-TUUF Elemental 原版與繁中 PF 固定冰火 2／332-116-116 參考變體，八階段圖文攻略與即時走位練習。
-
-## 絕 光暗未來殲滅戰（FRU，絕伊甸）
-
-繁中服日野主流：P1–P3 Lily Doll、P4–P5 ぬけまる，採啟示基準、扇前調整、1:7、赤爆走。含冰塊階段（P2.5），六階段圖解、可實際走位的八人模擬及分段練習。使用 `npm run check:fru` 驗證，詳情見 [FRU 來源與範圍](src/content/raids/fru/README.md)。
-
-## 絕 歐米茄驗證戰（TOP，絕歐）
-
-採莫古力攻略組全套（不同繁中固定團招募與實際通關影片佐證；非最新野團招募的統計結論）。六階段圖文、即時走位與分段練習；不混用其他巨集。詳見 [TOP 來源與範圍](src/content/raids/top/README.md)。
-
-線上版：https://moosquitoOuO.github.io/ff14-raid-hub/
-
-## 本機開發
+Use Node.js 20 or a supported newer version.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-正式建置：
+Build the Traditional Chinese site, or both production locales; preview the built output locally:
 
 ```bash
 npm run build
+npm run build:all
 npm run preview
 ```
 
-同步攻略或模擬器之後、部署之前，跑一次入口網站檢查：
+Before syncing guide or simulator changes, run:
 
 ```bash
 npm run check
+npm run check:changelog
 ```
 
-`npm run check` 會做四件事：用內建樣本確認偵測器能抓到破圖、壞連結與內部版本字樣；檢查入口網站實際使用的攻略 Markdown 圖片與內部連結（含 `/ff14-raid-hub/` 與相對路徑、標題錨點）；用 `src/lib/markdown.ts` 的公開過濾結果確認沒有洩漏 `> **版本**：...`、標題版本後綴或作者內部備註；最後跑 `npm run build`（含 TypeScript）。任一項失敗會以非零結束碼離開。這支指令只檢查入口網站與建置結果，作者原稿維持原樣。
+`npm run check` validates the public guide Markdown, relative and site-base image/link destinations, heading anchors, filtered author-only metadata and the TypeScript production build. It does not rewrite original author material. Additional raid-specific scripts are listed in `package.json`.
 
-推到 `main` 後，GitHub Actions 會先跑 `npm run check`，通過後再部署到 GitHub Pages。
+GitHub Actions runs portal, encounter and strict bilingual build checks before deploying to GitHub Pages from `main`. Every player-facing release needs a new bilingual changelog entry. See [the changelog maintenance workflow](docs/CHANGELOG.md).
 
-## 內容原則
+## Content and verification
 
-入口網站負責整合與導覽。校訂機制時要分清實戰規則、隊伍打法與單機簡化，並按 [絕亞打法與驗收](./docs/TEA_QA.md) 和 [絕神兵打法與驗收](./docs/UWU_QA.md) 留下驗證結果。
+- Distinguish original encounter rules, party-specific strategies and training-only simplifications.
+- Preserve verified positional rules and source materials; see [TEA strategy and QA](docs/TEA_QA.md) and [UWU strategy and QA](docs/UWU_QA.md).
+- For FRU and TOP, the source/scope documents linked above distinguish the selected strategy from assumptions. The Moogle strategy is supported by static recruitment and clear footage; it is not a statistical claim about the latest Party Finder population.
+- See [adding content](ADDING_NEW_CONTENT.md) and the [unified visual and control style](UNIFIED_STYLE_TEMPLATE.md).
 
-新增階段或副本請看 [ADDING_NEW_CONTENT.md](./ADDING_NEW_CONTENT.md)。攻略與模擬器的外觀與操作慣例請遵循 [UNIFIED_STYLE_TEMPLATE.md](./UNIFIED_STYLE_TEMPLATE.md)。
+## Player feedback
 
-## 製作團隊
+Use **Report a problem** in the footer, on guide pages or on simulator toolbars. Simulator feedback opens in another tab without interrupting practice. No login is required; submissions remain private and are not posted to GitHub. The form retains the originating duty, stage and page.
 
-- 固定團：早八健康步道
-- 編輯：霜璃娜
+- **Guide:** compare the specified strategy and original encounter; distinguish errors, strategy differences and insufficient evidence.
+- **Simulator:** reproduce behavior and resolution before checking timing, geometry, positions or party movement.
+- **Website:** loading, performance, buttons, layout or device issues are reviewed by the site maintainer.
 
-## 玩家回報
+Feedback service source and migrations are in `services/feedback/`. There is no public database read endpoint; the service validates originating routes and prevents duplicate submissions on retry. The existing GitHub Issues forms remain a separate channel.
 
-頁尾、攻略頁及模擬器工具列都有「回報問題」。模擬器回報在新分頁開啟，不中斷練習。玩家直接在攻略站送出，不需要帳號；內容不會發佈到 GitHub，也不會公開。入口會保留所屬副本、階段和來源頁面。
+Tests: `node --test services/feedback/worker.test.mjs` (Node 24) and `npm run check:browser` (browser test in lieu of writing production feedback).
 
-- 攻略：核對指定打法及實戰機制，區分錯誤、打法分歧與證據不足。
-- 模擬器：先重現玩法與判定，再核對時序、範圍、位置或隊友行為。
-- 網站：載入、卡頓、按鈕、排版或裝置操作問題交由站主查看，不自動修改。
+## Credits
 
-接收服務來源與資料庫遷移在 `services/feedback/`；資料庫不提供公開讀取介面，管理端從授權的 Sites 資料庫工具巡查。伺服器建立的頁面網址只來自已知副本和階段；同一份回報重試不會重複入庫。既有 GitHub Issues 表單保留給原有回報管道，但站內表單不會導向它。
+- Static: 早八健康步道 (Early Eight Trail)
+- Editors: 霜璃娜 (Lina), 愛莉
+- Guide review and simulator testing: Jack傑哥
 
-測試：`node --test services/feedback/worker.test.mjs`（Node 24）、`npm run check:browser`（瀏覽器測試代替正式回報寫入）。
+## 繁體中文簡介
+
+固定團「早八健康步道」的 FF14 高難度副本攻略及模擬器整合站。目前收錄絕亞歷山大、絕究極神兵新 Minto、絕龍詩戰爭 TUUF、絕伊甸日野（P1–P3 Lily Doll、P4–P5 ぬけまる，啟示基準、扇前調整、1:7、赤爆走）、絕歐莫古力、零式 M5S–M8S MMW。提供繁中與英文圖文攻略、2D 即時走位、璃娜的工作坊 3D 練習及教學模式。
+
+攻略由 AI 協助編輯，僅供固定團練習與參考，可能含有錯誤；本站及編輯者不對參考本站所造成的後果負責。模擬器不完全重現實際伺服器。玩家可在站內免登入私人回報問題，首頁也可查閱歷次更新紀錄。
+
+開發與部署請參考上方說明，新增內容遵循 [統一風格規範](UNIFIED_STYLE_TEMPLATE.md) 及 [更新紀錄維護流程](docs/CHANGELOG.md)。
+
+**線上版：** [繁體中文](https://moosquitoouo.github.io/ff14-raid-hub/) · [English](https://moosquitoouo.github.io/ff14-raid-hub/en/)

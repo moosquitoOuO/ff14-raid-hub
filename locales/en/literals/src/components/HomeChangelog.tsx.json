@@ -1,0 +1,12 @@
+{
+  "translations": {
+    "新增": "Added",
+    "修正": "Fixed",
+    "介面": "Interface",
+    "維護": "Maintenance",
+    "更新紀錄": "Changelog",
+    "依版本紀錄日期排列": "Ordered by version date",
+    "收合更新紀錄": "Show fewer updates",
+    "查看完整更新紀錄": "View full changelog"
+  }
+}

@@ -93,3 +93,7 @@ editors: [
 ```
 
 改這裡就會同步到頁首、首頁製作團隊與頁尾。
+
+## 更新紀錄
+
+新增或修改玩家可見的內容時，請在同一次改動中更新 [首頁雙語更新紀錄](docs/CHANGELOG.md)，並執行 `npm run check:changelog`。

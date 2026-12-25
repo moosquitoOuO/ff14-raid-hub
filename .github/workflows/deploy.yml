@@ -20,12 +20,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+
+      - name: Check changelog history and new release entry
+        env:
+          CHANGELOG_BASE: ${{ github.event.before }}
+        run: |
+          npm run check:changelog
+          if [ -n "$CHANGELOG_BASE" ] && [ "$CHANGELOG_BASE" != "0000000000000000000000000000000000000000" ]; then
+            node scripts/changelog/check.mjs --base "$CHANGELOG_BASE"
+          fi
 
       - name: Install and check
         run: npm ci && npm run check && npm run check:uwu && npm run check:m5s && npm run check:m678s && npm run check:tea && npm run check:top

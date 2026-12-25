@@ -1,0 +1,529 @@
+[
+  {
+    "id": "site-changelog",
+    "date": "2026-12-24",
+    "category": "feature",
+    "tc": "首頁新增可展開的更新紀錄，整理從建站至今的功能與修正，往後同步維護。",
+    "en": "Add an expandable homepage changelog covering updates and fixes since the site began; maintain it with future releases."
+  },
+  {
+    "id": "60a3ecb",
+    "date": "2026-12-24",
+    "category": "fix",
+    "tc": "絕亞 P3 時停後亞歷山大回到場中，修正坦克單獨引導及三連扇形判定。",
+    "en": "TEA P3: Alexander Prime returns to center after Temporal Stasis; correct the tank bait and triple cleave.",
+    "source": "60a3ecbf67593470517b60ff33e6c9ada8179603"
+  },
+  {
+    "id": "1448e8b",
+    "date": "2026-12-24",
+    "category": "fix",
+    "tc": "修正絕龍詩 P6 火焰順序、絕伊甸 P4 翼側提示與 M6S 不應提前公開的答案。",
+    "en": "Match DSR P6 flame sequencing, FRU P4 wing cues and M6S information visibility to the encounter.",
+    "source": "1448e8b5a5aef3a0b8db9bf6df949cd33ad095f7"
+  },
+  {
+    "id": "f1de9b8",
+    "date": "2026-12-24",
+    "category": "fix",
+    "tc": "絕亞 P2 實戰模式只顯示飛輪本體，不再提前顯示預測線。",
+    "en": "TEA P2 challenge mode shows chakrams without advance trajectory guides.",
+    "source": "f1de9b867cc28b6d9638bfeb4537aec3b774bd13"
+  },
+  {
+    "id": "38595eb",
+    "date": "2026-12-24",
+    "category": "fix",
+    "tc": "修正工坊回報入口、M5S 方向箭頭與絕亞 P4 鍵盤焦點。",
+    "en": "Fix Workshop feedback context, M5S directional arrows and TEA P4 keyboard focus.",
+    "source": "38595ebec7a450e349cb96f95643d68b46c738e1"
+  },
+  {
+    "id": "4cf418d",
+    "date": "2026-12-23",
+    "category": "fix",
+    "tc": "絕伊甸 P1 火雷圈結束後，兩組四人分攤改為回場中安全側。",
+    "en": "FRU P1: regroup inward on safe sides for four-player stacks after the fire/lightning circles.",
+    "source": "4cf418d6c0e80ac43492a90fa36617864e105ff1"
+  },
+  {
+    "id": "61fa6d5",
+    "date": "2026-12-23",
+    "category": "interface",
+    "tc": "精簡右上副本攻略下拉選單，移除外框及陰影。",
+    "en": "Simplify the raid navigation dropdown by removing its frame and shadow.",
+    "source": "61fa6d59485ec3ef9d371e0bc141f379b9ee0808"
+  },
+  {
+    "id": "355d1c8",
+    "date": "2026-12-23",
+    "category": "maintenance",
+    "tc": "更新 1211 自動驗證資料，不改動走位判定。",
+    "en": "Refresh 1211 CI validation fixtures without changing movement rules.",
+    "source": "355d1c8635d96aec514d96176523fb24fba37d9d"
+  },
+  {
+    "id": "7d4b02c",
+    "date": "2026-12-23",
+    "category": "feature",
+    "tc": "為 47 個 2D 模擬器加入教學模式及清楚的機制說明，修正絕歐 P6 預兆時序。",
+    "en": "Add teaching mode and clearer mechanic explanations to 47 2D simulators; refine TOP P6 warning timing.",
+    "source": "7d4b02cbdc58a22300c57dd990dbf13975d7b4cf"
+  },
+  {
+    "id": "8a3e67c",
+    "date": "2026-12-23",
+    "category": "feature",
+    "tc": "工坊教學加入霜璃娜 Q 版角色的五種表情與親切提示。",
+    "en": "Add five chibi Lina expressions and approachable instructions to Workshop tutorials.",
+    "source": "8a3e67cf711865617095ec9878a7717cb2de516f"
+  },
+  {
+    "id": "378af39",
+    "date": "2026-12-23",
+    "category": "fix",
+    "tc": "修正絕伊甸 P3 沙漏旋轉提示與工坊英文名稱 Lina。",
+    "en": "Fix FRU P3 hourglass rotation cues and the Workshop name Lina.",
+    "source": "378af3903078052e0e4737d73d2bbbd512c6f3df"
+  },
+  {
+    "id": "cdeed35",
+    "date": "2026-12-23",
+    "category": "feature",
+    "tc": "工坊新增絕伊甸日野打法全六階段 3D 教學練習。",
+    "en": "Add six FRU Hino 3D teaching stages to the Workshop.",
+    "source": "cdeed359fe3e2662709d715e49dfbfc58bda8ed8"
+  },
+  {
+    "id": "21ff176",
+    "date": "2026-12-23",
+    "category": "fix",
+    "tc": "修正絕亞 P2 雙王移動、坦克拉位與技能判定。",
+    "en": "Correct TEA P2 boss movement, tank positioning and attack resolution.",
+    "source": "21ff176d7f08368fba964ee8ab1954a85a98253e"
+  },
+  {
+    "id": "1c3c173",
+    "date": "2026-12-23",
+    "category": "interface",
+    "tc": "教學提示以半透明遮罩覆蓋練習場地，並調整字體與響應式排版。",
+    "en": "Use a translucent arena-wide tutorial overlay with responsive lettering and layout.",
+    "source": "1c3c1738842ef6815f27af564cc4a321d037d177"
+  },
+  {
+    "id": "4d58d45",
+    "date": "2026-12-23",
+    "category": "feature",
+    "tc": "工坊新增絕究極神兵火神及其後階段的 3D 練習。",
+    "en": "Add UWU 3D practice from Ifrit onward to the Workshop.",
+    "source": "4d58d45ca5d742b63507002da5f337241d9743bc"
+  },
+  {
+    "id": "66aee3e",
+    "date": "2026-12-23",
+    "category": "feature",
+    "tc": "工坊擴充絕亞歷山大全五階段 3D 練習。",
+    "en": "Expand the Workshop to all five TEA 3D practice stages.",
+    "source": "66aee3e1a058957bcf70199b60b3dc5430f35d49"
+  },
+  {
+    "id": "2a7f3f0",
+    "date": "2026-12-23",
+    "category": "interface",
+    "tc": "整合絕本與零式攻略下拉選單，修正巡查發現的使用問題。",
+    "en": "Combine Ultimate and Savage navigation into a dropdown and address audit findings.",
+    "source": "2a7f3f0429ad61292ad3bf8a51db06c6c3d6fd69"
+  },
+  {
+    "id": "ea58ecb",
+    "date": "2026-12-23",
+    "category": "feature",
+    "tc": "新增絕歐米茄莫古力打法攻略與模擬器，推出網站英文版。",
+    "en": "Add TOP Moogle guides and simulators, and release the English edition.",
+    "source": "ea58ecbe88f68908ed19dc9bb0bd7a42c2a797b5"
+  },
+  {
+    "id": "62e380f",
+    "date": "2026-12-22",
+    "category": "fix",
+    "tc": "修正絕亞 P2 3D 練習在小視窗的全螢幕操作。",
+    "en": "Fix fullscreen operation for TEA P2 3D practice on smaller windows.",
+    "source": "62e380f0087840636914db8c9b3f0ecb40acb498"
+  },
+  {
+    "id": "fc804ec",
+    "date": "2026-12-22",
+    "category": "interface",
+    "tc": "新增首頁社群分享縮圖及搜尋摘要。",
+    "en": "Add a homepage social sharing image and search metadata.",
+    "source": "fc804ecbe2408be442f1371444ee5a4d2731e4f1"
+  },
+  {
+    "id": "e5eb895",
+    "date": "2026-12-22",
+    "category": "fix",
+    "tc": "修正絕亞 P2 3D 移動方向隨視角及角色面向變化。",
+    "en": "Fix camera-relative movement and character facing in TEA P2 3D.",
+    "source": "e5eb895e6a142f2f83a970a10bbf41e869a12f20"
+  },
+  {
+    "id": "c285e70",
+    "date": "2026-12-22",
+    "category": "interface",
+    "tc": "統一 3D 模擬器的 FF14 式鏡頭控制及教學提示。",
+    "en": "Unify FF14-style camera controls and teaching overlays in 3D practice.",
+    "source": "c285e70416597b48690890de7b599e2dd96cd124"
+  },
+  {
+    "id": "388b78a",
+    "date": "2026-12-22",
+    "category": "feature",
+    "tc": "新增絕亞 P2 全程 3D 模擬器及教學模式。",
+    "en": "Add full TEA P2 3D practice and teaching mode.",
+    "source": "388b78a2d130bf997f11844d5671b7030f393c83"
+  },
+  {
+    "id": "8f160b6",
+    "date": "2026-12-22",
+    "category": "interface",
+    "tc": "首頁副本卡片改為自動滑動輪播，保留相鄰卡片的視覺提示。",
+    "en": "Add automatically sliding homepage duty carousels with adjacent-card previews.",
+    "source": "8f160b6901a190afb9d2acdbcac9854d764c0448"
+  },
+  {
+    "id": "91a2807",
+    "date": "2026-12-22",
+    "category": "feature",
+    "tc": "開設獨立工作坊，加入瀏覽器內的 1211 3D 模擬器。",
+    "en": "Open the independent Workshop with browser-based 1211 3D practice.",
+    "source": "91a28072e18831234de6a1db84340ce32f0b844c"
+  },
+  {
+    "id": "3518379",
+    "date": "2026-12-22",
+    "category": "fix",
+    "tc": "修正絕伊甸 P5 練習的機制判定。",
+    "en": "Correct FRU P5 practice mechanic resolution.",
+    "source": "3518379e563095653d2c1cab74940789bb08779f"
+  },
+  {
+    "id": "08eb3be",
+    "date": "2026-12-22",
+    "category": "maintenance",
+    "tc": "修正絕亞 P4 驗證程式在 Node 20 的相容性問題。",
+    "en": "Fix Node 20 compatibility in TEA P4 verification.",
+    "source": "08eb3befabf35d6ec873a18030e4e8a75c52d475"
+  },
+  {
+    "id": "b1a852c",
+    "date": "2026-12-22",
+    "category": "fix",
+    "tc": "重整絕亞各階段走位模擬與機制判定。",
+    "en": "Rebuild TEA positional practice and mechanic resolution across stages.",
+    "source": "b1a852c79cfcce67c520812479e9840124f46b95"
+  },
+  {
+    "id": "84e96f4",
+    "date": "2026-12-22",
+    "category": "interface",
+    "tc": "更新首頁主視覺、固團合照與副本入口的電影感排版。",
+    "en": "Refresh the cinematic homepage, party pictures and duty entrances.",
+    "source": "84e96f42c07946b0688bfc887829ab6bc1d02bed"
+  },
+  {
+    "id": "237dfc3",
+    "date": "2026-12-22",
+    "category": "feature",
+    "tc": "新增絕伊甸日野打法圖文攻略與即時走位練習。",
+    "en": "Add FRU Hino illustrated guides and real-time movement practice.",
+    "source": "237dfc3d1db8b6bcc75fb5b8aea82765603ffeb6"
+  },
+  {
+    "id": "4ede6dc",
+    "date": "2026-12-22",
+    "category": "interface",
+    "tc": "統一絕亞五階段模擬器的介面風格。",
+    "en": "Unify the interface across all five TEA simulator stages.",
+    "source": "4ede6dcbcd7c74cc49fb1be11f353ddc165659ec"
+  },
+  {
+    "id": "2ed4766",
+    "date": "2026-12-22",
+    "category": "feature",
+    "tc": "新增絕龍詩戰爭 TUUF 圖文攻略與即時走位模擬。",
+    "en": "Add DSR TUUF illustrated guides and real-time positional practice.",
+    "source": "2ed4766af3764d30655e68ec3484985412699ba8"
+  },
+  {
+    "id": "a89812b",
+    "date": "2026-12-21",
+    "category": "interface",
+    "tc": "採用早八羅盤團徽及網站圖示。",
+    "en": "Adopt the Morning Compass emblem and site icon.",
+    "source": "a89812b68e0c64d8c3886da3e591d3e3cc557ee5"
+  },
+  {
+    "id": "64e0745",
+    "date": "2026-12-21",
+    "category": "fix",
+    "tc": "重新檢查絕亞機制，統一即時模擬的操作體驗。",
+    "en": "Reaudit TEA mechanics and unify real-time simulator interaction.",
+    "source": "64e074537a52dcbd706826a81f8361fccd5b9449"
+  },
+  {
+    "id": "af6711b",
+    "date": "2026-12-21",
+    "category": "interface",
+    "tc": "專屬副本分類頁改為直向列表，精簡首頁橫幅。",
+    "en": "Switch duty category pages to stacked lists and simplify homepage banners.",
+    "source": "af6711b41fd50b3165008078df63a3278c9abe97"
+  },
+  {
+    "id": "509e5eb",
+    "date": "2026-12-21",
+    "category": "feature",
+    "tc": "新增固團相簿及自動合照輪播，採用米黃淺色模式與行動裝置控制。",
+    "en": "Add the party gallery and ambient photo carousel, a warm light theme and mobile controls.",
+    "source": "509e5ebfd42180f2f50081f9e19fbc674e3d07f3"
+  },
+  {
+    "id": "ceea5c6",
+    "date": "2026-12-21",
+    "category": "interface",
+    "tc": "更新副本系列瀏覽方式、繁中服術語及網站免責說明。",
+    "en": "Refresh series browsing, Traditional Chinese terminology and the site disclaimer.",
+    "source": "ceea5c6ccc9d7ccbc5691b11995d1535569e6254"
+  },
+  {
+    "id": "07c84a5",
+    "date": "2026-12-21",
+    "category": "feature",
+    "tc": "新增 M6S 至 M8S MMW 圖文攻略與職能走位練習。",
+    "en": "Add M6S–M8S MMW illustrated guides and role-based movement practice.",
+    "source": "07c84a5372f7ee7edd05e4b6a3a958e9050a54c6"
+  },
+  {
+    "id": "74c8c70",
+    "date": "2026-12-21",
+    "category": "feature",
+    "tc": "新增 M5S MMW 走位練習，網站分開絕本與零式分類。",
+    "en": "Add M5S MMW movement practice and separate Ultimate and Savage categories.",
+    "source": "74c8c70e134cec6a82c4d6b7bd474b8ad6aa63d5"
+  },
+  {
+    "id": "52be497",
+    "date": "2026-12-21",
+    "category": "fix",
+    "tc": "修正攻略圖片縮放、手機目錄及返回段落功能。",
+    "en": "Fix guide image zoom, mobile contents and section return.",
+    "source": "52be497612987a792ea2526b8f74baedfe822cf9"
+  },
+  {
+    "id": "7d39236",
+    "date": "2026-12-21",
+    "category": "interface",
+    "tc": "新增副本專屬導航與前後階段切換。",
+    "en": "Add raid-aware navigation and previous/next phase controls.",
+    "source": "7d39236118a036c9e8ebff6c31561d89e99aa301"
+  },
+  {
+    "id": "9e0141e",
+    "date": "2026-12-21",
+    "category": "fix",
+    "tc": "土神擊飛後立即開始引導與三連石牢跑位。",
+    "en": "Begin Titan bait and three-gaol positioning immediately after knockback.",
+    "source": "9e0141ea0e882d391854e2b22279a5eb600c68ed"
+  },
+  {
+    "id": "d0b45bd",
+    "date": "2026-12-21",
+    "category": "fix",
+    "tc": "修正新 Minto 土神落石引導及三連石牢的位置。",
+    "en": "Correct New Minto Titan boulder baits and triple-gaol placement.",
+    "source": "d0b45bd18c324a413e9ed2b8fa186bbd67f20c67"
+  },
+  {
+    "id": "33fbb92",
+    "date": "2026-12-21",
+    "category": "feature",
+    "tc": "新增站內免登入私人回報入口。",
+    "en": "Allow private, no-login feedback directly within the site.",
+    "source": "33fbb92d80e03b346c1e2651ffed869f6e633bd7"
+  },
+  {
+    "id": "1340911",
+    "date": "2026-12-21",
+    "category": "feature",
+    "tc": "新增攻略、模擬器及網站問題回報表單。",
+    "en": "Add feedback forms for guides, simulators and site issues.",
+    "source": "1340911d2df5d79a29925378842728af7a033fa7"
+  },
+  {
+    "id": "8a6f57d",
+    "date": "2026-12-21",
+    "category": "fix",
+    "tc": "重整土神隊友跑位及落石、地裂判定。",
+    "en": "Rework Titan party movement, boulders and Landslide geometry.",
+    "source": "8a6f57d4241879c21625fdc37d11b7217576d65f"
+  },
+  {
+    "id": "83b8d2a",
+    "date": "2026-12-21",
+    "category": "fix",
+    "tc": "修正火神轉場開口及火柱練習的判定與時序。",
+    "en": "Fix Ifrit transition openings and refine nail eruption practice.",
+    "source": "83b8d2a4b045316b3179d2ade1cdf888dfae63ed"
+  },
+  {
+    "id": "7a68f2d",
+    "date": "2026-12-21",
+    "category": "feature",
+    "tc": "絕究極神兵練習改為連續即時走位，而非小測驗。",
+    "en": "Replace UWU quizzes with continuous real-time encounter practice.",
+    "source": "7a68f2d2f70bd901ac4f17f6325cc89bc6703574"
+  },
+  {
+    "id": "4748f5b",
+    "date": "2026-12-21",
+    "category": "feature",
+    "tc": "新增絕究極神兵新 Minto 攻略與職能練習。",
+    "en": "Add New Minto UWU guides and role practice.",
+    "source": "4748f5b1b7704bfb9f69e5743fd812cd672306a7"
+  },
+  {
+    "id": "fec945a",
+    "date": "2026-12-21",
+    "category": "feature",
+    "tc": "擴充絕亞繁中服打法的攻略及機制練習。",
+    "en": "Expand TEA Traditional Chinese strategy guides and positional drills.",
+    "source": "fec945a3c6fa5ed0c5270a1931e4fdf327b256aa"
+  },
+  {
+    "id": "3cbf5a5",
+    "date": "2026-12-20",
+    "category": "fix",
+    "tc": "修正攻略左側目錄的目前段落高亮。",
+    "en": "Fix current-section highlighting in the guide sidebar.",
+    "source": "3cbf5a561693b5126fe0a8dec48fc0ba9122b05c"
+  },
+  {
+    "id": "c180cc1",
+    "date": "2026-12-20",
+    "category": "fix",
+    "tc": "1211 模擬器的爆炸提示不再顯示編號。",
+    "en": "Remove explosion numbering from 1211 practice cues.",
+    "source": "c180cc154052bbf9bf07161b200b9d1e3fed7fa3"
+  },
+  {
+    "id": "564df24",
+    "date": "2026-12-20",
+    "category": "fix",
+    "tc": "移除 1211 練習中可能提前暴露答案的提示。",
+    "en": "Remove spoiler cues from 1211 practice.",
+    "source": "564df24a06d996cdec8758bdbe9bccc5ddd44a02"
+  },
+  {
+    "id": "ee1a298",
+    "date": "2026-12-20",
+    "category": "fix",
+    "tc": "修正絕亞 P2 飛輪練習。",
+    "en": "Correct TEA P2 chakram practice.",
+    "source": "ee1a298057e5c90d05a9e86084e3eff640134c1f"
+  },
+  {
+    "id": "cfa7f5b",
+    "date": "2026-12-19",
+    "category": "fix",
+    "tc": "同步 1211 與絕亞 P2 模擬器的修正版。",
+    "en": "Sync updated 1211 and TEA P2 simulators.",
+    "source": "cfa7f5bfb82f4c73031427710dc965d9c3f27da5"
+  },
+  {
+    "id": "c121982",
+    "date": "2026-12-19",
+    "category": "feature",
+    "tc": "更新絕亞 P2 模擬器與 P4 精簡攻略。",
+    "en": "Update the TEA P2 simulator and concise P4 guide.",
+    "source": "c1219827cdcdab11781dd7ebc7a51267bc66ab9e"
+  },
+  {
+    "id": "226cf48",
+    "date": "2026-12-19",
+    "category": "fix",
+    "tc": "同步絕亞 1211、P2 與 P4 的修正版。",
+    "en": "Sync updated TEA 1211, P2 and P4 practice files.",
+    "source": "226cf48f86f8bd4bce3d2c2d0db3430f688710fc"
+  },
+  {
+    "id": "8b809e5",
+    "date": "2026-12-19",
+    "category": "maintenance",
+    "tc": "加入網站內容及發布前自動檢查。",
+    "en": "Add automated pre-release portal checks.",
+    "source": "8b809e5defa2dbbf68685a307d835e0f8ab1d2fc"
+  },
+  {
+    "id": "db7513b",
+    "date": "2026-12-19",
+    "category": "fix",
+    "tc": "修正全站主題同步、模擬器鍵盤焦點及攻略錨點。",
+    "en": "Fix site theme synchronization, simulator keyboard focus and guide anchors.",
+    "source": "db7513b9197f50105f601633560e7b38ad226f87"
+  },
+  {
+    "id": "6decdae",
+    "date": "2026-12-19",
+    "category": "fix",
+    "tc": "改善絕亞 1211、P2 與 P4 的介面與練習細節。",
+    "en": "Polish TEA 1211, P2 and P4 interfaces and practice details.",
+    "source": "6decdaeb9b93ba3729bcb623794253c144c4edf6"
+  },
+  {
+    "id": "d370833",
+    "date": "2026-12-19",
+    "category": "fix",
+    "tc": "同步絕亞 1211、P2 與 P4 的攻略與模擬器校正版。",
+    "en": "Sync reviewed TEA 1211, P2 and P4 guides and simulators.",
+    "source": "d370833fcb438f478339d76f369240988bf1dc12"
+  },
+  {
+    "id": "ec144d3",
+    "date": "2026-12-19",
+    "category": "feature",
+    "tc": "加入絕亞 P2 與 P4 精簡圖文攻略。",
+    "en": "Add concise illustrated TEA P2 and P4 guides.",
+    "source": "ec144d3fb832abcbba907cb42bda7285f75f5c92"
+  },
+  {
+    "id": "5b4359d",
+    "date": "2026-12-19",
+    "category": "interface",
+    "tc": "整理公開頁面，只保留玩家需要的攻略與練習資訊。",
+    "en": "Streamline public pages around player-facing guide and practice information.",
+    "source": "5b4359d8631ca2385fd5d15b209db7fb4bd055a7"
+  },
+  {
+    "id": "4b68cf8",
+    "date": "2026-12-19",
+    "category": "interface",
+    "tc": "整合絕亞統一介面的模擬器與攻略。",
+    "en": "Integrate unified-style TEA guides and simulators.",
+    "source": "4b68cf843a1b7d6da6279f69692b5b10dd24b8e1"
+  },
+  {
+    "id": "b4b36fd",
+    "date": "2026-12-19",
+    "category": "feature",
+    "tc": "攻略站初版：絕亞 1211、P2、P4 的圖文攻略及模擬器。",
+    "en": "Launch the first raid hub with TEA 1211, P2 and P4 guides and simulators.",
+    "source": "b4b36fd7531afadb19b4b2e988f306247311da10"
+  },
+  {
+    "id": "c1668a4",
+    "date": "2026-12-19",
+    "category": "maintenance",
+    "tc": "建立攻略站專案，開始網站版本紀錄。",
+    "en": "Create the raid hub project and begin its version history.",
+    "source": "c1668a4530d62af2ba2ef10b789aa199ffc5a122"
+  }
+]
