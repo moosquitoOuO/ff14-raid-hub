@@ -1,4 +1,4 @@
-import {mountLinaMentor,watchLinaOutcome} from '../shared/lina-mentor.mjs';
+import {mountLinaMentor,showLinaLesson,watchLinaOutcome} from '../shared/lina-mentor.mjs';
 import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
 // Teaching only pauses before a decision; it never edits player positions,
 // random assignments, timer values, AI paths or hit tests.
@@ -50,7 +50,7 @@ export function installTeaching(bridge,box){
       const {state:s,transition}=bridge.read();if(transition)return false;
       const p=s.actors.find(a=>a.isPlayer),c=bridge.coach();
       const item=stageLessons(s,c,p).find(x=>s.simTime>=x.t&&!seen.has(x.id));if(!item)return false;
-      seen.add(item.id);current=item;title.textContent=friendlyInstruction(item.head);why.textContent=friendlyInstruction(item.body);card.hidden=false;if(item.point){pin.hidden=false;}return true;
+      seen.add(item.id);current=item;title.textContent=friendlyInstruction(item.head);why.textContent=friendlyInstruction(item.body);card.hidden=false;showLinaLesson(card,item.id);if(item.point){pin.hidden=false;}return true;
     },
     place(x,y,visible=true){
       if(!current?.point){pin.hidden=true;return;}

@@ -1,3 +1,4 @@
+import {reachLessonAction} from '../workshop/lesson-action-helper.mjs';
 import {existsSync,statSync,createReadStream} from 'node:fs';
 import {createServer} from 'node:http';
 import path from 'node:path';
@@ -35,7 +36,7 @@ try{
     await frame.$eval('#start',e=>e.click());
     await wait(250);assert.ok(await frame.$eval('#mentor2d-card',e=>e.hidden));
     await frame.select('#mentor2d-mode','teach');await frame.$eval('#start',e=>e.click());
-    await frame.waitForSelector('#mentor2d-card:not([hidden])',{timeout:5000});await wait(150);
+    await frame.waitForSelector('#mentor2d-card:not([hidden])',{timeout:5000});await reachLessonAction(frame,'#mentor2d-card');await wait(150);
     const read=()=>frame.evaluate(()=>({elapsed:document.documentElement.dataset.elapsed,step:document.documentElement.dataset.step,x:document.documentElement.dataset.x,y:document.documentElement.dataset.y}));
     const before=await read();await wait(250);assert.deepEqual(await read(),before,'pause freezes game');
     const overlay=await frame.evaluate(()=>{const c=document.querySelector('#mentor2d-card'),a=document.querySelector('#arena'),r=c.getBoundingClientRect(),ar=a.getBoundingClientRect(),b=document.querySelector('#mentor2d-continue').getBoundingClientRect();return {cover:[r.width-ar.width,r.height-ar.height,r.x-ar.x,r.y-ar.y],text:c.textContent,button:b.height,visible:b.top<r.bottom&&b.bottom<=r.bottom+1,scroll:c.scrollHeight-c.clientHeight};});

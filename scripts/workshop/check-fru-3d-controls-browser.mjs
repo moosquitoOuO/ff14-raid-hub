@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer-core';
 import {createServer} from 'node:http';
@@ -34,7 +35,7 @@ try{
    const north=await snap(f);await p.keyboard.down('w');await f.waitForFunction(s=>window.__FRU_3D__.snapshot().pos.ST[1]<s[1]-.3,{timeout:5000},north.pos.ST);await p.keyboard.up('w');assert(Math.abs((await snap(f)).pos.ST[0]-north.pos.ST[0])<.02,'overhead must move north');
    const clickStart=await snap(f),goal=[clickStart.pos.ST[0]+1,clickStart.pos.ST[1]+.8],project=await f.evaluate(([x,y])=>window.__FRU_3D__.project(x,y),goal),iframe=await p.$('iframe.workshop-game-frame'),ib=await iframe.boundingBox();await p.mouse.click(ib.x+project.x,ib.y+project.y);await f.waitForFunction(g=>{const a=window.__FRU_3D__.snapshot().pos.ST;return Math.hypot(a[0]-g[0],a[1]-g[1])<.15},{timeout:5000},goal);
    await f.select('#mode','teach');await f.waitForFunction(()=>window.__FRU_3D__.snapshot().state==='ready');await f.click('#start');await f.waitForFunction(()=>!document.querySelector('#lessonCard').hidden);const paused=await snap(f);assert.equal(paused.elapsed,0);assert.equal(paused.paused,true);await pause(300);assert.equal((await snap(f)).elapsed,paused.elapsed);assert.deepEqual((await snap(f)).pos,paused.pos);
-   await f.click('#continue');await f.waitForFunction(()=>window.__FRU_3D__.snapshot().elapsed>.1);await f.select('#mode','challenge');await f.click('#start');await f.waitForFunction(()=>window.__FRU_3D__.snapshot().elapsed>.12);const challenged=await snap(f);assert.equal(challenged.mode,'challenge');assert.equal(challenged.lesson,null);assert(await f.$eval('#lessonCard',x=>x.hidden));
+   await reachLessonAction(f,'#lessonCard');await f.click('#continue');await f.waitForFunction(()=>window.__FRU_3D__.snapshot().elapsed>.1);await f.select('#mode','challenge');await f.click('#start');await f.waitForFunction(()=>window.__FRU_3D__.snapshot().elapsed>.12);const challenged=await snap(f);assert.equal(challenged.mode,'challenge');assert.equal(challenged.lesson,null);assert(await f.$eval('#lessonCard',x=>x.hidden));
    assert.deepEqual(errors,[]);console.log(locale||'TC','real input passed',JSON.stringify({orbit:lhs.view.orbit,d,facing:a,webgl:moved.view.webgl,locked:r.view.mouseOrbit.locked}));
   }finally{await p.close();}
  }

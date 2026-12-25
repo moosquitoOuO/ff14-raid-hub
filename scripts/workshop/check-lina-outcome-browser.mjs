@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 // Exercise actual workshop gameplay with deliberate wrong movement. The
 // mentor has no game-state test hook; it must follow canonical failure state.
 import assert from 'node:assert/strict';
@@ -47,7 +48,7 @@ try{
      if(await canonicalFail(frame,type)){observed=true;break;}
      if(visible){
        const src=await frame.$eval(card,x=>x.querySelector('.lina-mentor-portrait').src);
-       poses.add(src.split('/').at(-1));await page.keyboard.up('w');await frame.click(button);
+       poses.add(src.split('/').at(-1));await page.keyboard.up('w');await reachLessonAction(frame,card);await frame.click(button);
        await sleep(100);await page.keyboard.down('w');
      }
      await sleep(120);

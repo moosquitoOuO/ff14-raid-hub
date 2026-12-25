@@ -1,4 +1,4 @@
-import {mountLinaMentor,watchLinaOutcome} from '../shared/lina-mentor.mjs';
+import {mountLinaMentor,showLinaLesson,resetLinaLesson,watchLinaOutcome} from '../shared/lina-mentor.mjs';
 import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
 // Optional continuous coaching UI. All movement, clock, collision, RNG and resolution
 // remain the existing P2 engine. Pauses use its ordinary Pause button, not a new timer.
@@ -36,7 +36,7 @@ export function createTutorial(bridge){
   let enabled=false, seen=new Set(),lastStage=-1,lastTime=-1,lastSeed=null,lastRole=null,lastSnapshot=null,active=null,blocked=false;
   watchLinaOutcome(()=>$('modalReasons'),()=>{const {state:s}=bridge.read();return !enabled||!s.ended||s.demoMode?null:s.players[s.playerRole]?.alive===false?'fail':'pass';});
   function clear(){seen.clear();active=null;blocked=false;card.hidden=true;lastStage=-1;lastTime=-1;lastSnapshot=null;}
-  function setEnabled(on){if(!on&&enabled&&blocked&&bridge.read().state.paused&&!bridge.read().state.ended)$('pauseBtn').click();enabled=!!on;clear();if(on){const {state}=bridge.read();if(!state.waitingStart&&(state.stageIdx!==0||state.stageElapsed>0||state.ended)){const seed=$('seedInput');seed.dispatchEvent(new Event('change',{bubbles:true}));}}}
+  function setEnabled(on){if(!on)resetLinaLesson(card);if(!on&&enabled&&blocked&&bridge.read().state.paused&&!bridge.read().state.ended)$('pauseBtn').click();enabled=!!on;clear();if(on){const {state}=bridge.read();if(!state.waitingStart&&(state.stageIdx!==0||state.stageElapsed>0||state.ended)){const seed=$('seedInput');seed.dispatchEvent(new Event('change',{bubbles:true}));}}}
   function resumeCoach(){if(!enabled)return;const {state}=bridge.read();if(state.paused&&!state.ended)$('pauseBtn').click();blocked=false;card.hidden=true;$('p2-3d-canvas')?.focus({preventScroll:true});}
   resume.addEventListener('click',resumeCoach);exit.addEventListener('click',()=>{setEnabled(false);const mode=$('tea-mode');if(mode){mode.value='challenge';mode.dispatchEvent(new Event('change',{bubbles:true}));}$('p2-3d-canvas')?.focus({preventScroll:true});});
   function cueId(s,roles){const r=s.playerRole,n=s.stageIdx;
@@ -71,7 +71,7 @@ export function createTutorial(bridge){
     if(s.waitingStart){clear();return;}
     if(s.seed!==lastSeed||s.playerRole!==lastRole||s.stageIdx!==lastStage||s.stageElapsed+.001<lastTime||s.stageSnapshot!==lastSnapshot)seen.clear();lastSeed=s.seed;lastRole=s.playerRole;lastStage=s.stageIdx;lastTime=s.stageElapsed;lastSnapshot=s.stageSnapshot;
     if(blocked){if(s.paused)return;blocked=false;card.hidden=true;}
-    const id=cueId(s,roles),key=`${s.stageIdx}:${id}`;if(seen.has(key)||s.paused)return;seen.add(key);active=build(s,id,roles);heading.textContent=friendlyInstruction(`第 ${s.stageIdx+1}/13 段｜${active.title}`);status.textContent=friendlyInstruction(active.self);where.textContent=friendlyInstruction(`去哪：${active.move} 建議位置：${active.where}${$('p2-3d-canvas')?'（青色標記，V 俯視可查看）':'（青色標記）'}${active.waypoint?'。先沿障礙外側繞往 '+bridge.coach().compass(active.waypoint.x,active.waypoint.y)+'，勿直穿隊友或危險區':''}`);why.textContent=friendlyInstruction(`原因：${active.reason}`);card.dataset.edge='top';card.dataset.side='left';card.style.removeProperty('--coach-cap');delete card.dataset.guideX;delete card.dataset.guideY;main.scrollTop=0;card.hidden=false;requestAnimationFrame(updateScroll);blocked=true;$('pauseBtn').click();if(!s.paused){blocked=false;card.hidden=true;return;}
+    const id=cueId(s,roles),key=`${s.stageIdx}:${id}`;if(seen.has(key)||s.paused)return;seen.add(key);active=build(s,id,roles);heading.textContent=friendlyInstruction(`第 ${s.stageIdx+1}/13 段｜${active.title}`);status.textContent=friendlyInstruction(active.self);where.textContent=friendlyInstruction(`去哪：${active.move} 建議位置：${active.where}${$('p2-3d-canvas')?'（青色標記，V 俯視可查看）':'（青色標記）'}${active.waypoint?'。先沿障礙外側繞往 '+bridge.coach().compass(active.waypoint.x,active.waypoint.y)+'，勿直穿隊友或危險區':''}`);why.textContent=friendlyInstruction(`原因：${active.reason}`);card.dataset.edge='top';card.dataset.side='left';card.style.removeProperty('--coach-cap');delete card.dataset.guideX;delete card.dataset.guideY;main.scrollTop=0;card.hidden=false;requestAnimationFrame(updateScroll);blocked=true;$('pauseBtn').click();if(!s.paused){blocked=false;card.hidden=true;return;}showLinaLesson(card,key);
   }
   // Retry must re-arm even when no simulated time has elapsed at the first pause.
   document.addEventListener('click',e=>{if(e.target.closest('#retryStageBtn,#modalRetryStageBtn,#modalRestartBtn,#startBtn,#tea-retry'))clear();});

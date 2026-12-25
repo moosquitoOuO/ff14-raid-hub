@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 import puppeteer from 'puppeteer-core';
 import assert from 'node:assert/strict';
 const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
@@ -19,7 +20,7 @@ try{
    await page.click('#p4-fullscreen');await page.waitForFunction(()=>!document.fullscreenElement);
    console.log('fullscreen resized arena and actual draw buffer',full.bounds.width,full.view.drawBuffer);
  }
- await page.select('#tea-mode','tutorial');await page.click('#tea-start');await page.waitForFunction(()=>window.__P4_3D__.snapshot().coach==='fw-position',{timeout:30000});let lesson=await snap();await new Promise(r=>setTimeout(r,350));assert.equal((await snap()).state.state.simTime,lesson.state.state.simTime);assert.ok(await page.$eval('.p4-coach-card',x=>!x.hidden));await page.click('.p4-coach-card button');await page.waitForFunction(()=>window.__P4_VIEW__.read().state.running);console.log('teaching auto-paused at',lesson.state.state.simTime);
+ await page.select('#tea-mode','tutorial');await page.click('#tea-start');await page.waitForFunction(()=>window.__P4_3D__.snapshot().coach==='fw-position',{timeout:30000});let lesson=await snap();await new Promise(r=>setTimeout(r,350));assert.equal((await snap()).state.state.simTime,lesson.state.state.simTime);assert.ok(await page.$eval('.p4-coach-card',x=>!x.hidden));await reachLessonAction(page,'.p4-coach-card');await page.click('.p4-coach-card button');await page.waitForFunction(()=>window.__P4_VIEW__.read().state.running);console.log('teaching auto-paused at',lesson.state.state.simTime);
  await page.select('#tea-mode','practice');await page.waitForFunction(()=>!window.__P4_VIEW__.read().full);await page.waitForFunction(()=>!document.querySelector('#tea-checkpoint').closest('label').hidden);await page.select('#tea-checkpoint','exatrines');await page.waitForFunction(()=>window.__P4_VIEW__.read().state.moduleId==='exatrines');
  await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true});await new Promise(r=>setTimeout(r,400));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log('mobile width okay');
  assert.deepEqual(errs,[]);console.log('PASS live UI and movement');

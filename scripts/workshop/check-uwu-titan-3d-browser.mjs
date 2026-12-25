@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 // Run against an integrated (synced) preview:
 // PREVIEW_URL=http://127.0.0.1:4173 CHROME_PATH=/usr/bin/chromium node scripts/workshop/check-uwu-titan-3d-browser.mjs
 import puppeteer from 'puppeteer-core';
@@ -58,7 +59,7 @@ try{
     assert.deepEqual(freeze.player,state.player);
     assert.deepEqual(freeze.lesson,state.lesson);
    }
-   await pg.click('#continue');
+   await reachLessonAction(pg,'#lessonCard');await pg.click('#continue');
    if(id==='fan1')await pg.keyboard.press('3');
    const target=await pg.evaluate(({x,y})=>window.__UWU_3D__.project(x,y),marker);
    assert.ok(target&&Number.isFinite(target.x)&&Number.isFinite(target.y),'marker projectable');

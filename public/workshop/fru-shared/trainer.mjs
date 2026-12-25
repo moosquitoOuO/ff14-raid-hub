@@ -1,4 +1,4 @@
-import {mountLinaMentor,watchLinaOutcome} from '../shared/lina-mentor.mjs';
+import {mountLinaMentor,showLinaLesson,resetLinaLesson,lessonCanResume,watchLinaOutcome} from '../shared/lina-mentor.mjs';
 import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
 import {createEngine,DT,getPhases,roles} from './engine.generated.mjs';
 import {Arena3D,Arena2D} from './arena.mjs';
@@ -79,7 +79,7 @@ export function mountFRU({phaseId}){
   if(p.checkpoints.some(c=>String(c.index)===String(want)))chapter.value=String(want);
  }
  function initialize(run,seed,keepChapter=true){
-  resetInput();loadedSeed=String(seed).slice(0,24)||'1';seedField.value=loadedSeed;
+  $('lessonCard').hidden=true;resetLinaLesson($('lessonCard'));resetInput();loadedSeed=String(seed).slice(0,24)||'1';seedField.value=loadedSeed;
   const desired=keepChapter?chapter.value:0;setChapters(loadedSeed,desired);
   modeRun=mode.value;coachPaused=false;lesson=null;lastLessonTime=-Infinity;lastLessonIndex=-1;seen=new Set();broken=false;partySig='';
   engine=createEngine({seed:loadedSeed,phaseId,role:role.value,checkpoint:Number(chapter.value)});
@@ -98,7 +98,7 @@ export function mountFRU({phaseId}){
    seen.add(next.key??d.index);coachPaused=true;engine.pause();resetInput();
   }
  }
- function resume(){if(current()?.state!=='paused')return;coachPaused=false;resetInput();engine.resume();focus();paint(true);}
+ function resume(){if(!lessonCanResume($('lessonCard'))||current()?.state!=='paused')return;coachPaused=false;resetInput();engine.resume();focus();paint(true);}
  function togglePause(){const s=current()?.state;if(s==='paused'){resume();return}if(s==='running'){coachPaused=false;engine.pause();resetInput();paint(true)}}
  function start(){initialize(true,seedField.value.trim()||'1');}
  function fire(){
@@ -134,8 +134,8 @@ export function mountFRU({phaseId}){
   const sig=JSON.stringify([d.hero,...values]);
   if(sig!==partySig){partySig=sig;$('partyStatus').replaceChildren(...roles.map((k,i)=>{const chip=document.createElement('span');chip.className=k===d.hero?'me':'';const b=document.createElement('b');b.textContent=k+(k===d.hero?' · '+L.you:'');chip.append(b,document.createTextNode(' '+String(values[i])));return chip;}));}
   $('viewLabel').textContent=webgl?(renderer.overhead?L.top:L.view3d):L.view2d;$('top').disabled=$('zoomIn').disabled=$('zoomOut').disabled=$('reset').disabled=!webgl;
-  $('readyOverlay').hidden=d.state!=='ready';$('lessonCard').hidden=!(coachPaused&&d.state==='paused'&&lesson);
-  if(!$('lessonCard').hidden){$('lessonTitle').textContent=friendlyInstruction(lesson.title);const body=[lesson.body,lesson.why].filter(Boolean).join('\n');$('coachText').textContent=friendlyInstruction(body);}
+  $('readyOverlay').hidden=d.state!=='ready';const lessonWasHidden=$('lessonCard').hidden;$('lessonCard').hidden=!(coachPaused&&d.state==='paused'&&lesson);
+  if(!$('lessonCard').hidden){$('lessonTitle').textContent=friendlyInstruction(lesson.title);const body=[lesson.body,lesson.why].filter(Boolean).join('\n');$('coachText').textContent=friendlyInstruction(body);if(lessonWasHidden)showLinaLesson($('lessonCard'),lesson.key??lesson.id);}
   Object.assign(document.documentElement.dataset,{running:String(running),elapsed:d.elapsed.toFixed(3),phase:d.phase.id,variant:'hino',step:String(d.index),x:d.pos[d.hero][0].toFixed(3),y:d.pos[d.hero][1].toFixed(3)});
  }
  function paint(force=false){

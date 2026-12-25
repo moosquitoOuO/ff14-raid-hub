@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 // Exercise the production routes in both languages, including native WebGL and the
 // real SVG fallback. Checkpoint/test hooks only position the test at the mechanic;
 // live keyboard and mouse input and the unchanged engine resolve the actual checks.
@@ -65,12 +66,12 @@ for(const fallback of [false,true]){
    await teach.select(tc?'#mentor2d-mode':'#tea-mode',tc?'teach':'tutorial');await teach.click('#tea-start');
    const card=tc?'#mentor2d-card':'#p2-tutorial-card',resume=tc?'#mentor2d-continue':'#p2-tutorial-continue';
    await teach.waitForFunction(sel=>!document.querySelector(sel).hidden,{},card);
-   await teach.click(resume);
+   await reachLessonAction(teach,card);await teach.click(resume);
    await teach.evaluate(()=>window.__TEA_SIM__.testHooks.jumpToStage(1));
    await teach.waitForFunction(sel=>!document.querySelector(sel).hidden&&window.__TEA_SIM__.getState().stageIdx===1,{},card);
    if(real3d)await teach.waitForFunction(()=>window.__P2_3D__.snapshot().visibleChakrams.length===2&&window.__P2_3D__.snapshot().coachMarker);
    x=await teach.evaluate(inspect);assertBodies(x,real3d);if(tc)assert.equal(x.coach2d,true);if(fallback)assert.notEqual(x.coachFallback,'none');
-   await teach.click(resume);if(real3d)await teach.waitForFunction(()=>window.__P2_3D__.snapshot().coachMarker===null);if(fallback)await teach.waitForFunction(()=>getComputedStyle(document.querySelector('#p2-fallback-coach-marker')).display==='none');if(tc)assert.equal((await teach.evaluate(inspect)).coach2d,false);
+   await reachLessonAction(teach,card);await teach.click(resume);if(real3d)await teach.waitForFunction(()=>window.__P2_3D__.snapshot().coachMarker===null);if(fallback)await teach.waitForFunction(()=>getComputedStyle(document.querySelector('#p2-fallback-coach-marker')).display==='none');if(tc)assert.equal((await teach.evaluate(inspect)).coach2d,false);
    assert.equal((await teach.evaluate(inspect)).bodies.length,2);assert.deepEqual(errors,[]);
    console.log(locale, kind, fallback?'fallback':'native', 'normal body-only, live W, four-axis positive+negative×3, paused teaching marker and resume verified');count++;await pg.close();
   }

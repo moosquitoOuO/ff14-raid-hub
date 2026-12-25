@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -52,7 +53,7 @@ for(const [route,card,mode,teach,start,button,full,type,canvas] of cases.filter(
   await p.evaluate(t=>document.documentElement.dataset.theme=t,theme);
   await p.select(mode,teach);
   
-  await p.click(start);await visible(p,card);await p.waitForFunction(sel=>{const i=document.querySelector(sel+' .lina-mentor-portrait');return i?.complete&&i.naturalWidth>0},{timeout:10000},card);const mentor=await p.evaluate(({card,locale})=>{const c=document.querySelector(card),i=c.querySelector('.lina-mentor-portrait'),m=c.querySelector('.lina-mentor'),line=m.querySelector('.lina-mentor-line'),intro=line.querySelector('.lina-mentor-intro'),b=i.getBoundingClientRect(),r=c.getBoundingClientRect();return {name:line.querySelector('b').textContent,intro:intro?.textContent??'',w:b.width,h:b.height,inBounds:b.left>=r.left-1&&b.right<=r.right+1&&b.top>=r.top-1&&b.bottom<=r.bottom+1,asset:new URL(i.src).pathname,events:getComputedStyle(m).pointerEvents}}, {card,locale});assert.equal(mentor.name,locale?'Lina':'霜璃娜');assert.equal(mentor.intro,'');assert.ok(mentor.inBounds&&mentor.h>=28&&mentor.w>=24);assert.match(mentor.asset,/\/shared\/lina-(mentor|think|careful|encourage)\.webp$/);assert.equal(mentor.events,'none');const before=await snap(p,type);assert.equal(before.paused,true);assert.ok(before.rendered>0,route+' no WebGL triangles');
+  await p.click(start);await visible(p,card);await reachLessonAction(p,card);await p.waitForFunction(sel=>{const i=document.querySelector(sel+' .lina-mentor-portrait');return i?.complete&&i.naturalWidth>0},{timeout:10000},card);const mentor=await p.evaluate(({card,locale})=>{const c=document.querySelector(card),i=c.querySelector('.lina-mentor-portrait'),m=c.querySelector('.lina-mentor'),line=m.querySelector('.lina-mentor-line'),intro=line.querySelector('.lina-mentor-intro'),b=i.getBoundingClientRect(),r=c.getBoundingClientRect();return {name:line.querySelector('b').textContent,intro:intro?.textContent??'',w:b.width,h:b.height,inBounds:b.left>=r.left-1&&b.right<=r.right+1&&b.top>=r.top-1&&b.bottom<=r.bottom+1,asset:new URL(i.src).pathname,events:getComputedStyle(m).pointerEvents}}, {card,locale});assert.equal(mentor.name,locale?'Lina':'霜璃娜');assert.equal(mentor.intro,'');assert.ok(mentor.inBounds&&mentor.h>=28&&mentor.w>=24);assert.match(mentor.asset,/\/shared\/lina-(mentor|think|careful|encourage)\.webp$/);assert.equal(mentor.events,'none');const before=await snap(p,type);assert.equal(before.paused,true);assert.ok(before.rendered>0,route+' no WebGL triangles');
   await new Promise(r=>setTimeout(r,200));
   const visibleArena=await page.evaluate(sel=>{
     const f=document.querySelector('iframe.workshop-game-frame'),fr=f.getBoundingClientRect(),c=f.contentDocument.querySelector(sel),r=c.getBoundingClientRect(),header=document.querySelector('.site-header');
@@ -70,7 +71,7 @@ for(const [route,card,mode,teach,start,button,full,type,canvas] of cases.filter(
   if(type==='P2'&&width<700){
     const beforeLater=await page.evaluate(()=>{const f=document.querySelector('iframe'),r=f.contentDocument.querySelector('.arena-box').getBoundingClientRect();return {outer:scrollY,inner:f.contentWindow.scrollY,arenaTop:f.getBoundingClientRect().top+r.top};});
     await p.evaluate(()=>window.__TEA_SIM__.testHooks.jumpToStage(4));
-    await visible(p,card);
+    await visible(p,card);await reachLessonAction(p,card);
     await new Promise(r=>setTimeout(r,200));
     const later=await page.evaluate(sel=>{
       const f=document.querySelector('iframe.workshop-game-frame'),fr=f.getBoundingClientRect(),c=f.contentDocument.querySelector(sel),r=c.getBoundingClientRect(),header=document.querySelector('.site-header');

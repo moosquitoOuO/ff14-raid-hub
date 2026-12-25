@@ -1,5 +1,12 @@
 [
   {
+    "id": "lina-lesson-pages",
+    "date": "2026-12-25",
+    "category": "feature",
+    "tc": "璃娜教學加入分頁解說：先看機制提示，再理解原理，最後確認目前角色的走位。翻頁期間時間保持暫停，並保留原有判定與教學提示。",
+    "en": "Lina's tutorials add step-by-step explanations: read the mechanic, understand why the strategy works, then confirm the current role's positioning. Paging keeps the simulation paused and preserves the existing decisions and hints."
+  },
+  {
     "id": "editorial-photo-gallery",
     "date": "2026-12-25",
     "category": "interface",

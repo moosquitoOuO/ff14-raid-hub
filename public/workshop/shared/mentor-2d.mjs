@@ -1,6 +1,6 @@
 // Presentation and decision gating only. The host is responsible for freezing
 // and resuming its authoritative simulation, and reporting actual outcomes.
-import {mountLinaMentor} from './lina-mentor.mjs';
+import {mountLinaMentor,showLinaLesson} from './lina-mentor.mjs';
 import {mentorName,mentorOutcome,friendlyInstruction} from './lina-mentor-tone.mjs';
 const asset=(name)=>new URL(name,import.meta.url).href;
 const labels={mode:'模式',challenge:'挑戰（原版）',teach:'教學',resume:'繼續演練',lesson:'走位教學',pause:'時間已暫停'};
@@ -44,7 +44,7 @@ export function create2DCoach({arena,controls,onResume=()=>{},onMode=()=>{},resu
  function show(lesson){
   if(getComputedStyle(host).position==='static'){previousPosition=host.style.position;host.style.position='relative';setPosition=true;}
   title.textContent=friendlyInstruction(String(lesson.title??labels.lesson));copy.textContent=friendlyInstruction(String(lesson.body??''));
-  paused=true;card.hidden=false;fit();resume.focus({preventScroll:true});
+  paused=true;card.hidden=false;fit();resume.focus({preventScroll:true});showLinaLesson(card,lesson.key);
  }
  function hide(){
   paused=false;card.hidden=true;
