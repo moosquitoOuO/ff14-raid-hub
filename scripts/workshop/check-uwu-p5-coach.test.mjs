@@ -33,7 +33,7 @@ function run(role,chapter,seed){
   const p=trial.data().player,dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy),v=Math.min(1,d/(29*.02));
   function pulse(act,at,within=.1){at+=stage[1];if(Math.abs(t-at)<within&&!last[act+at]){trial.action(act);last[act+at]=true;}}
   if(stage[0]==='sup'){pulse('guard',5.7);pulse('guard',11.6);pulse('utility',4.15);pulse('utility',9.1);pulse('utility',27.8);pulse('hit',16.1);pulse('hit',17.1);pulse('hit',18.1);}
-  if(stage[0]==='ann'){pulse('guard',23.4);pulse('guard',28.55);pulse('guard',40.15);pulse('utility',29.5);pulse('sprint',13.55);}
+  if(stage[0]==='ann'){pulse('guard',23.4);pulse('guard',28.55);pulse('guard',40.15);pulse('utility',29.5);pulse('sprint',role==='D3'?9.1:13.55);}
   if(stage[0]==='boom'){pulse('utility',2.55);pulse('guard',5.8);pulse('guard',12.5);}
   if(stage[0]==='final'){pulse('guard',11);pulse('guard',26);pulse('guard',41);pulse('hit',49);pulse('hit',51);pulse('hit',53);}
   trial.advance(.02,d>0?{x:dx/d*v,y:dy/d*v}:{x:0,y:0});

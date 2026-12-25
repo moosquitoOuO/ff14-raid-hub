@@ -214,6 +214,12 @@ function render(ctx,g,d,p,touch,target) {
  for(const r of [26,52,78,94]){ctx.moveTo(r,0);ctx.arc(0,0,r,0,Math.PI*2);}
  for(let i=0;i<16;i++){const a=i*Math.PI/8;ctx.moveTo(0,0);ctx.lineTo(Math.sin(a)*radius,Math.cos(a)*radius);}
  ctx.stroke();
+ const waymarks=[...d.units.values()].filter(u=>u.waymark);
+ for(const m of waymarks){
+   ctx.save();ctx.fillStyle=m.color;ctx.globalAlpha=.35;ctx.strokeStyle=m.color;ctx.lineWidth=.9;
+   ctx.beginPath();if(/^[1-4]$/.test(m.label))ctx.rect(m.x-4,m.y-4,8,8);else ctx.arc(m.x,m.y,4,0,Math.PI*2);
+   ctx.fill();ctx.globalAlpha=1;ctx.stroke();text(ctx,m.label,m.x,m.y,p.ink,5);ctx.restore();
+ }
  for(const z of d.activeZones) {
    paintShape(ctx,z.shape,z.color||p.accent,.35);
    if(z.label && Number.isFinite(z.shape.x)&&Number.isFinite(z.shape.y)) text(ctx,z.label,z.shape.x,z.shape.y,p.ink,4.5);
@@ -223,6 +229,13 @@ function render(ctx,g,d,p,touch,target) {
    paintShape(ctx,danger.shape,danger.tone==="charge" ? p.danger : p.tell,.23+f*.37);
  }
  for(const f of d.flashes)paintShape(ctx,f.shape,f.hit?p.hit:p.danger,Math.max(0, .48-(d.time-f.time)));
+ // The tether is an existing encounter entity, not a suggested movement or
+ // future hazard. Draw to the assigned role's current location only.
+ for(const u of d.units.values())if(u.tetherTo){
+   const target=u.tetherTo===d.role?d.player:d.units.get('bot-'+u.tetherTo);
+   if(target){ctx.save();ctx.strokeStyle=u.color||'#78dc78';ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(u.x,u.y);ctx.lineTo(target.x,target.y);ctx.stroke();ctx.restore();}
+ }
+
  for(const [id,u] of d.units){
    if(u.visible===false||!Number.isFinite(u.x)||!Number.isFinite(u.y))continue;
    if(u.sprite==="boulder"){
@@ -247,7 +260,7 @@ function render(ctx,g,d,p,touch,target) {
  ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.strokeStyle=p.edge;ctx.lineWidth=1;ctx.stroke();
  for(let i=0;i<4;i++){
    const a=i*Math.PI/2,sx=Math.sin(a),sy=-Math.cos(a);
-   text(ctx,["A 北","B 東","C 南","D 西"][i],sx*(radius+7),sy*(radius+7),p.faint,4.8);
+   text(ctx,(waymarks.length?["N","E","S","W"]:["A 北","B 東","C 南","D 西"])[i],sx*(radius+7),sy*(radius+7),p.faint,4.8);
  }
  if(touch&&touch.kind==="drag"){
    ctx.setTransform(dpr,0,0,dpr,0,0);

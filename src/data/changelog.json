@@ -1,5 +1,12 @@
 [
   {
+    "id": "uwu-p4b-d3-annihilation-route-20261225",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "修正絕神兵 P4B（二運爆擊）開場重量與分攤順序：由 A 西側往東再回西，D3 第三輪重量鎖定後退開獨接中高壓，解線後從東外圈大繞回北 2。同步 2D、3D、隊友跑位與圖文教學；正常模式僅在中高壓出現後顯示實際綠線。",
+    "en": "Correct UWU P4B Annihilation opening: start west of A, move east then west for the stack; as D3, retreat when the third Weight locks, take Mesohigh alone, then loop around the eastern edge back to north 2. Align 2D/3D, AI, guide and coaching; the real-time green tether appears only when Mesohigh is active."
+  },
+  {
     "id": "privacy-friendly-visit-analytics",
     "date": "2026-12-25",
     "category": "feature",

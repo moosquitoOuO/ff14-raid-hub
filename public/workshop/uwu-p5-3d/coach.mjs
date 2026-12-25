@@ -3,7 +3,8 @@
 // A lesson ID belongs to a single decision window. Dynamic orb markers reflect current unit coordinates.
 const ROLES = ['MT','ST','H1','H2','D1','D2','D3','D4'];
 const group1 = new Set(['MT','ST','D1']);
-const WEST=[-28,-46], EAST=[27,-46], CENTER=[0,0], NORTH=[0,-82], SOUTH=[0,68], GREEN1=[43,-32];
+const WEST=[-28,-46], EAST=[27,-46], CENTER=[0,0], NORTH=[0,-90], SOUTH=[0,68], GREEN1=[25,-37], GREEN2=[31,-40], GREEN1_AFTER=[0,-58], D3_ISOLATE=[-10,3];
+const WEST_WAIT=[-58,-36], D3_ARC1=[63,17], D3_ARC2=[64,-67];
 const A=[-14,-56], AN=[-14,-83], TWO=[26,-58], THREE=[60,-39], BETWEEN=[43,-48.5];
 const lesson=(id,title,text,pos,r=7)=>({id,title,text,...(pos?{marker:{x:pos[0],y:pos[1],r}}:{})});
 const orb=(s,id)=>{const u=s.units.find(x=>x.id===id);return u?[u.x,u.y]:null};
@@ -17,19 +18,24 @@ export default function coach(s){
  const [phase,t]=chapterAt(s), r=s.role, seed=s.seed>>>0;
  const hot=r===((seed>>>2)&1?'H1':'H2'),side=((seed>>>1)&1)===0?1:-1;
  if(phase==='ann'){
-  if(t<1.9)return lesson('ann-start','二運：貼王集合','先跟大隊貼王東側；重量落在腳下，過早分流會讓地板散開。',EAST);
-  if(t<4.1)return lesson('ann-west','第一輪重量','落點已鎖，向王前西側走，準備火球分攤。',WEST);
-  if(t<5.8)return lesson('ann-stack','火球分攤','留在西側與隊友集合，人數不足會失敗。',WEST);
-  if(t<7.9)return lesson('ann-east','第二輪重量與外環','換到東側、維持在王的判定圈附近，避開風神外圈。',EAST);
-  if(t<13.4){
-   if(r==='D3')return lesson('ann-d3','第一條中高壓','獨自拉線往南；與隊友保持距離，不得把爆炸帶進綠球組。',[0,-9]);
-   if(group1.has(r))return lesson('ann-green1','綠球①：三人接','MT、ST、D1 同時接球，另外五人不碰；3111 為後續紫球爭取時間。',GREEN1);
-   return lesson('ann-wait-west','等待羽雨','先留王西側避第三輪重量，等羽雨叫聲才向北 2。',WEST);
+  if(t<1.9)return lesson('ann-start','二運：貼王集合','先站在 A 點西邊、王的判定圈附近。重量落在腳下，先跟大家站一起，才不會把地板鋪滿。',WEST);
+  if(t<4.25)return lesson('ann-east','第一輪重量','你看腳下的重量圈！落點鎖在西邊了，現在全隊一起往東走，別急著分開。',EAST);
+  if(t<6.15||(t<6.16&&!s.activeDangers.some(h=>Math.abs(h.start-6.15)<.0001)))return lesson('ann-west','第二輪重量與火球分攤','東邊又被重量點到了，跟大家回西側、貼著王的判定圈走。火球分攤會在這時結算，八個人都要一起接，風神外圈也別踩到。',WEST);
+  if(t<7.9||(t<7.91&&!s.units.some(u=>u.id==='line1'))){
+   if(r==='D3')return lesson('ann-d3-retreat','D3：第三輪重量後退','分攤接住了，第三輪重量鎖在原地！你是 D3，從左邊往場中偏南退開，準備獨自接風神的中高壓。',D3_ISOLATE);
+   if(group1.has(r))return lesson('ann-green-prepare','第三輪重量後：綠球組','分攤接住了，第三輪重量鎖在原地！與 MT、ST、D1 一起往東南側散開，先等綠球出現。',GREEN1);
+   return lesson('ann-west-turn','第三輪重量後：西側集合','分攤接住了！你不是第一顆綠球的接球者。離開西側原落點、往王前西側稍外集合。',WEST_WAIT);
   }
-  if(t<15.9&&hot)return lesson('ann-hot-bait','灼熱：先離開羽雨','你中了熱風，按 Shift 疾跑，往東南外側繞開已鎖定的羽雨，勿穿大隊。',[66,38]);
+  if(t<13.4){
+   if(r==='D3'&&t>=9.05&&!s.units.some(u=>u.id==='line1'))return t<11.4?lesson('ann-d3-return','D3：繞東側回團','第一條線處理好了！按 Shift 疾跑，先往東外側大繞一圈，避開第一、二顆綠球及熱風補。',D3_ARC1):lesson('ann-d3-outer','D3：沿東外側往北','沿東側外圈繼續向北，別抄捷徑穿過王前的綠球。',D3_ARC2);
+   if(r==='D3')return lesson('ann-d3','第一條中高壓','火球分攤後才離隊。你是 D3，去場中偏南獨自拉線；不要讓綠球組或隊友被中高壓打到。',D3_ISOLATE);
+   if(group1.has(r))return s.units.some(u=>u.id==='green1')?lesson('ann-green1','綠球①：三人接','火球分攤已經結算！MT、ST、D1 往王的東南側一起接綠球，其他人別碰；3111 為紫球爭取時間。',GREEN1):lesson('ann-green1-done','綠球①已結算','第一顆綠球已爆，先移到王身旁，等羽雨叫聲後再依分工走。',GREEN1_AFTER);
+   return lesson('ann-wait-west','等待羽雨','往王前西側稍外集合，避開仍未結算的第三輪重量，聽到羽雨叫聲才去北 2；熱風補例外。',WEST_WAIT);
+  }
+  if(t<15.9&&hot)return lesson('ann-hot-bait','灼熱：先離開羽雨','你中了熱風，按 Shift 疾跑往場地南端去，別穿過北團。羽雨已鎖，現在離開原地。',SOUTH);
   if(t<18.3){
    if(hot)return lesson('ann-hot-south','熱風補留南','移到南側，持續與北團分離；熱風消失前不得合流。',SOUTH);
-   if(r==='MT')return lesson('ann-green2','綠球②：主坦單接','向北東球移動路徑，按 2 減傷再實際接觸球；不要帶球到隊友旁。',[20,-67]);
+   if(r==='MT'&&(t<14.4||s.units.some(u=>u.id==='green2')))return lesson('ann-green2','綠球②：主坦單接','等其他隊友離開綠球爆炸範圍，按 2 減傷在王東南側接球，接完才往北 2。',orb(s,'green2')||GREEN2);
    return lesson('ann-feather-north','羽雨鎖定：前往北 2','聽到叫聲就離開舊位置往北，不碰 MT 的綠球。',NORTH);
   }
   if(t<23.1)return hot?lesson('ann-hot-axis','火土連擊：南組','辨認火神直衝、泰坦可見第一段及不可見追加；到火神那側南方，等兩段過去。',[side*31,71]):lesson('ann-north-axis','火土連擊：北組','依火土的隨機邊站北方安全區，先避兩段沖拳與追加十字，不要立即折返。',[-side*28,-77]);

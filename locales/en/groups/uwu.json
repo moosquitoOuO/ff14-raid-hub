@@ -619,7 +619,21 @@
     "方向鍵": "Arrow keys",
     "連續移動。滑鼠點擊目的地或按住拖曳；觸控在場內按住拖曳。留意預兆和時間，攻擊自動結算。": "Continuous movement. Click destination or hold and drag; touch hold and drag in arena. Read telegraphs and timing; attacks resolve automatically.",
     "角色操作": "Player actions",
-    "單人演算；隊友由系統代跑。時間及判定範圍為訓練用示意，不是遊戲伺服器數值。": "Solo simulation; AI runs teammates. Timings and hitboxes are illustrative practice values, not game server values."
+    "單人演算；隊友由系統代跑。時間及判定範圍為訓練用示意，不是遊戲伺服器數值。": "Solo simulation; AI runs teammates. Timings and hitboxes are illustrative practice values, not game server values.",
+    "爆擊：全員先集合在 A 西側，引第一輪重量。": "Annihilation: party stacks west of A to bait the first Weight.",
+    "第一輪重量：往東離開原落點。": "First Weight: move east out of snapshot.",
+    "第二輪重量、風神外環：往西換邊，留在王的判定圈附近。": "Second Weight / Garuda donut: swap west, stay near Ultima's hitbox.",
+    "火球分攤已結算，第三輪重量鎖在原地。": "Flaming Crush resolved; the third Weight position is locked.",
+    "第一條中高壓與綠①出現。": "First Mesohigh and green orb ① appear.",
+    "第一條中高壓已結算。": "First Mesohigh resolved.",
+    "D3 解線後由東外圈回 2": "D3 returns to 2 via the east outer edge",
+    "爆擊之究極幻想": "Ultimate Annihilation",
+    "第一輪重量出現。": "First Weight of the Land appears.",
+    "第二輪重量、風神外環。": "Second Weight of the Land and Garuda donut.",
+    "低氣壓": "Thermal Low",
+    "低氣壓已解除": "Thermal Low removed",
+    "綠球爆炸波及非分工者 ": "Green orb explosion hit an unassigned player ",
+    " 中灼熱。": " has Searing Wind."
   },
   "keep": {}
 }

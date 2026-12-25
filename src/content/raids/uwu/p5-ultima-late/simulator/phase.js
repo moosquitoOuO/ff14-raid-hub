@@ -3,7 +3,12 @@ const roles=['MT','ST','H1','H2','D1','D2','D3','D4'];
 const C=(x,y,r)=>({kind:'circle',x,y,r}), R=(x,y,inner,r=180)=>({kind:'ring',x,y,inner,r});
 const L=(x1,y1,x2,y2,width)=>({kind:'line',x1,y1,x2,y2,width});
 const in3=new Set(['MT','ST','D1']);
-const N=[0,-82], MID=[0,0], W=[-28,-46], E=[27,-46], S=[0,68], G=[43,-32];
+const N=[0,-90], MID=[0,0], W=[-28,-46], E=[27,-46], S=[0,68], G=[25,-37], G2=[31,-40], GREEN1_AFTER=[0,-58], D3_ISOLATE=[-10,3];
+const WEST_WAIT=[-58,-36], D3_ARC1=[63,17], D3_ARC2=[64,-67];
+// North-up marker screenshot from the original New Minto lesson: A/B/C/D
+// are inside the arena, 1 at centre, 2 north edge, 3 northeast. Normalized
+// positions are visual estimates, not exported exact marker coordinates.
+const ANN_MARKS=[['A',0,-36,'#e67575'],['B',36,0,'#e7d363'],['C',0,36,'#6eb3e8'],['D',-36,0,'#bba1dc'],['1',0,0,'#e67575'],['2',0,-92,'#e7d363'],['3',65,-63,'#6eb3e8']];
 const A=[-14,-56], AN=[-14,-83], M2=[26,-58], M3=[60,-39];
 const mix=([ax,ay],[bx,by],f)=>[ax+(bx-ax)*f,ay+(by-ay)*f];
 const color=r=>r.startsWith('H')?'#68dcad':r.startsWith('D')?'#ff9c92':'#88b9fb';
@@ -18,7 +23,7 @@ export default {
   const orb3Route=(seed>>>10)%3;
   const jailRole=roles[2+((seed>>>4)%6)], jailed=role===jailRole;
   const order=[['g','f','t'],['f','g','t'],['t','f','g']][(seed>>>8)%3];
-  const spawn=chapter==='ann'||chapter==='all'?E:chapter==='sup'?(role==='MT'?[18,26]:role==='ST'?[-29,-28]:MID):chapter==='boom'?[0,0]:order[0]==='g'?AN:M2;
+  const spawn=chapter==='ann'||chapter==='all'?W:chapter==='sup'?(role==='MT'?[18,26]:role==='ST'?[-29,-28]:MID):chapter==='boom'?[0,0]:order[0]==='g'?AN:M2;
   const p={...Object.fromEntries(roles.map((r,i)=>[r,{x:spawn[0]+Math.cos(i)*4,y:spawn[1]+Math.sin(i)*4,goal:spawn}]))};
   for(const r of roles)if(r!==role)api.unit('bot-'+r,{x:p[r].x,y:p[r].y,label:r,color:color(r),radius:2.4});
   const bots=(w,pos,targets=roles)=>{for(const r of targets)if(r!==role)p[r].goal=typeof pos==='function'?pos(r):pos};
@@ -48,23 +53,28 @@ export default {
   const sections=chapter==='all'?['ann','sup','boom','final']:[chapter];
   for(const section of sections){
    if(section==='ann'){
-    at(0,w=>{mode='ann';unit(w,'boss',0,-53,'神兵');bots(w,E);for(const [id,x,y] of [['A',0,-74],['2',0,-84],['C',0,84]])unit(w,'mark'+id,x,y,id,'#b6d1ff',3);w.cue('爆擊：先跟團貼王，引第一輪地板。');});
-    cue(1.9,'第一輪重量：往西離開原落點。');
+    // New Minto TC D3 firsthand route: W → E → W, stack before splitting
+    // for the final Weight bait and branches. Bait
+    // locks and subsequent damage are separate (training-clock approximation).
+    at(0,w=>{mode='ann';unit(w,'boss',0,-53,'神兵');unit(w,'garuda',0,86,'風神','#82e7db');bots(w,W);for(const [id,x,y,color] of ANN_MARKS)w.unit('ann-waymark-'+id,{x,y,label:id,color,radius:3,waymark:true,visible:false});if(role==='D3')w.buff('低氣壓',45);w.cue('爆擊之究極幻想');});
+    cue(1.9,'第一輪重量出現。');
     snap('a1',1.9,1.65,15,'第一輪重量');
-    at(1.9,w=>bots(w,W));
-    cue(4.1,'火球分攤：仍在王前西側，別急著取線。');
-    rule(5.4,'火球分攤沒跟上隊伍',w=>partyCount(w.player.x,w.player.y,20)>=4);
-    at(5.8,w=>{bots(w,E);w.cue('第二輪重量、風神外環：換到另一側，留在王的判定圈附近。')});
-    snap('a2',5.8,1.8,14,'第二輪重量',W);
-    hazard(5.3,7.75,R(0,-47,50),'第一個風神甜甜圈');
-    at(7.9,w=>{bots(w,r=>r==='D3'?[0,-9]:in3.has(r)?G:W);setLine(w,'line1',-15,-2,'中高壓');orb(w,1,G[0],G[1],G[0],G[1],w.t+5.3);w.cue('第一條線與綠①已出。D3 往南拉；MT、ST、D1 接綠。其餘人先往王前西。');});
-    hazard(8.0,10.35,C(...E,14),'第三輪重量');
-    rule(11.5,'D3 沒帶開第一條中高壓',w=>role!=='D3'||(near(w,[0,-9],21)&&partyCount(w.player.x,w.player.y,17)===0));
-    at(11.5,w=>remove(w,'line1'));
-    rule(13.15,'要等羽雨才由王西去北 2',w=>role==='D3'||in3.has(role)||near(w,W,24));
-    feather('a-feather',13.4,1.6,r=>r===hotRole?S:r==='MT'?[18,-67]:N);
-    at(13.4,w=>w.note(hot?'你中灼熱：散到南側，先不要回團。':hotRole+' 中灼熱，與南側保持距離。'));
-    at(14.4,w=>orb(w,2,37,-61,18,-67,w.t+4.9));
+    at(1.9,w=>bots(w,E));
+    at(4.25,w=>{bots(w,W);w.cue('第二輪重量、風神外環。')});
+    snap('a2',4.25,1.9,14,'第二輪重量');
+    hazard(4.95,6.15,R(0,-47,50),'第一個風神甜甜圈');
+    rule(5.95,'火球分攤沒跟上隊伍',w=>partyCount(w.player.x,w.player.y,20)===7);
+    snap('a3',6.15,3.8,14,'第三輪重量');
+    at(6.15,w=>{bots(w,r=>r==='D3'?D3_ISOLATE:in3.has(r)?G:WEST_WAIT);w.cue('火球分攤已結算，第三輪重量鎖在原地。');});
+    at(7.9,w=>{w.unit('line1',{x:0,y:86,tetherTo:'D3',visible:false,color:'#78dc78'});orb(w,1,G[0],G[1],G[0],G[1],w.t+5.3);w.cue('第一條中高壓與綠①出現。');});
+    // The first Mesohigh impact precedes the third Weight impact (cactbot).
+    rule(9.05,'D3 沒帶開第一條中高壓',w=>role==='D3'?(near(w,D3_ISOLATE,21)&&partyCount(w.player.x,w.player.y,17)===0):w.distance(p.D3.x,p.D3.y)>17);
+    at(9.05,w=>{remove(w,'line1');bots(w,D3_ARC1,['D3']);if(role==='D3'){guarded(w,32,15,'中高壓');w.buff('低氣壓',0);w.note('低氣壓已解除');w.cue('第一條中高壓已結算。');}});
+    at(11.4,w=>bots(w,D3_ARC2,['D3']));
+    rule(13.15,'要等羽雨才由王西去北 2',w=>role==='D3'||in3.has(role)||near(w,WEST_WAIT,24));
+    feather('a-feather',13.4,1.6,r=>r===hotRole?S:r==='MT'?G2:N);
+    at(9.95,w=>{if(hot)w.buff('熱風',24.55);w.note(hotRole+' 中灼熱。');});
+    at(14.4,w=>orb(w,2,G[0],G[1],G2[0],G2[1],w.t+4.9));
     at(18.1,w=>{if(!hot&&w.player.y<-42)w.heal(23);});
     const safeNorth=[-side*28,-77], safeSouth=[side*31,71], innerNorth=[-side*27,-48], innerSouth=[side*29,47];
     at(18.3,w=>{unit(w,'ifrit',side*65,54,'火神','#fa785f');unit(w,'titan',-side*58,54,'泰坦','#ebbc68');bots(w,r=>r===hotRole?safeSouth:safeNorth);w.cue('火神直衝、泰坦第一段：讀地上的線。熱風補朝火神那一側躲。');});
@@ -84,7 +94,7 @@ export default {
     at(31.4,w=>{w.cue('魔導全體傷後先等羽雨。熱風還在，南補不要往北。');guarded(w,hot?55:30,hot?25:13,'魔導全體傷害');});
     feather('a-feather2',32.35,1.4,r=>r===hotRole?[side*24,60]:[-side*31,-61]);
     rule(34.2,'灼熱未消就回團',w=>!hot||w.player.y>=26);
-    at(34.5,w=>{remove(w,'ifrit','titan');bots(w,MID);unit(w,'boss',0,0,'神兵');w.heal(22);w.cue('熱風消失。回到王內圈，先躲間場外環。');});
+    at(34.5,w=>{if(hot)w.buff('熱風',0);remove(w,'ifrit','titan','garuda');bots(w,MID);unit(w,'boss',0,0,'神兵');w.heal(22);w.cue('熱風消失。回到王內圈，先躲間場外環。');});
     hazard(35.1,38.0,R(0,0,57),'間場風神甜甜圈');
     at(38.4,w=>{bots(w,r=>r==='ST'?[49,0]:[4,2]);w.cue('二仇誘導雷射：ST 離團開個人減傷。');});
     at(41.15,w=>{if(role==='ST'){if(partyCount(w.player.x,w.player.y,24))w.fail('二仇雷射炸到隊友');else guarded(w,104,34,'二仇誘導雷射')}else if(Math.hypot(w.player.x-p.ST.x,w.player.y-p.ST.y)<24)w.hurt(100,'誤站二仇雷射');});
@@ -93,7 +103,7 @@ export default {
    }
    if(section==='sup'){
     const positions=r=>r==='MT'?[17,26]:r==='ST'?[-28,-25]:[0,0];
-    at(0,w=>{mode='sup';flags.lb3=0;flags.lbEnd=0;flags.jailHP=0;flags.rockOpen=false;flags.stUlt=0;
+    at(0,w=>{mode='sup';for(const [id] of ANN_MARKS)remove(w,'ann-waymark-'+id);flags.lb3=0;flags.lbEnd=0;flags.jailHP=0;flags.rockOpen=false;flags.stUlt=0;
      unit(w,'boss',61,-61,'神兵');unit(w,'garuda',-57,-57,'風神');unit(w,'titan',-53,53,'泰坦');unit(w,'ifrit',56,56,'火神');bots(w,positions);w.cue('亂擊：MT 偏南、ST 偏西北，其餘靠中央 ★。');});
     rule(3.5,'沒有就位：風槍需要雙坦擋在團隊前',w=>near(w,positions(role),T?22:19));
     at(4.0,w=>{flags.lbWindow=1;flags.sl1=[w.player.x,w.player.y];w.cue('第一輪地火預兆：MT 現在開第一個坦 LB3（3）。');});
@@ -202,7 +212,7 @@ export default {
    for(let i=0;i<roles.length;i++){
     const r=roles[i];if(r===role)continue;const bot=p[r],x=bot.goal[0]+Math.cos(i)*4,y=bot.goal[1]+Math.sin(i)*4;
     if(mode==='sup'&&r===jailRole&&flags.jailHP>0)continue;
-    const d=Math.hypot(x-bot.x,y-bot.y), step=Math.min(1,dt*30/Math.max(.001,d));bot.x+=(x-bot.x)*step;bot.y+=(y-bot.y)*step;
+    const d=Math.hypot(x-bot.x,y-bot.y), step=Math.min(1,dt*(mode==='ann'&&r==='D3'&&w.t>=9.05&&w.t<18.3?43:30)/Math.max(.001,d));bot.x+=(x-bot.x)*step;bot.y+=(y-bot.y)*step;
     w.unit('bot-'+r,{x:bot.x,y:bot.y,label:r,color:color(r),radius:2.4});
    }
    if(mode==='sup'&&flags.rockOpen){
@@ -224,11 +234,14 @@ export default {
      w.unit('green'+o.i,{x:o.x,y:o.y,label:'綠'+o.i,color:'#69f497',radius:4.1});
      const playerNear=w.distance(o.x,o.y)<8.7, mine=o.i===1?in3.has(role):role==='MT';
      if(playerNear&&!mine){w.fail('碰到不是自己負責的綠球 '+o.i);return;}
-     const botHits=partyCount(o.x,o.y,13);
+     // The first two orb explosion areas are much larger than their
+     // contact triggers (north-up New Minto source frames, approximate).
+     const blast=o.i<=2?42:13, botHits=partyCount(o.x,o.y,blast);
      const enough=o.i===1?botHits===(mine?2:3):botHits===(mine?0:1);
-     const botMayHit=!mine&&w.t>o.deadline-2.15&&(o.i===1?enough:true);
+     const botMayHit=!mine&&w.t>o.deadline-2.15&&(o.i<=2?enough:true);
      if((mine&&playerNear&&enough)||botMayHit){
-      o.done=true;remove(w,'green'+o.i);if(mine){
+      if(!mine&&o.i<=2&&w.distance(o.x,o.y)<=blast){w.fail('綠球爆炸波及非分工者 '+o.i);return;}
+      o.done=true;remove(w,'green'+o.i);if(o.i===1)bots(w,GREEN1_AFTER,[...in3]);if(o.i===2)bots(w,N,['MT']);if(mine){
        guarded(w,o.i===1?30:38,14,'綠球 '+o.i);
        if(o.i===4)w.cue('綠④已接，MT 往北回；兩組仍要保持距離。');
       }
