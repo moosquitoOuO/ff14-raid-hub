@@ -2,6 +2,7 @@ import { useLayoutEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { raidCategories } from "../data/raidCategories";
 import { PartyHero } from "../components/PartyHero";
+import { HomeChangelog } from "../components/HomeChangelog";
 import { RaidCrest } from "../components/RaidCrest";
 import { RaidCarousel } from "../components/RaidCarousel";
 import { WorkshopGlyph } from "../components/WorkshopGlyph";
@@ -71,6 +72,7 @@ export function HomePage() {
           <span className="home-workshop-link">進入工作坊</span>
         </Link>
       )}
+      {!category && <HomeChangelog />}
     </main>
   );
 }

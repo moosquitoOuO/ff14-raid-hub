@@ -2181,3 +2181,87 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
 /* Native iframe focus should leave room for the sticky portal navigation.
    The trainer additionally reveals a newly paused arena only if clipped. */
 html:has(.workshop-game-shell) { scroll-padding-top: 80px; }
+
+/* Compact release history, independent of the raid/carousel layout. */
+.home-changelog {
+  margin: 32px 0 8px;
+  padding: 18px 4px 4px;
+  border-top: 1px solid var(--home-line);
+}
+.home-changelog-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.home-changelog-head .section-kicker {
+  color: var(--home-muted);
+  font-size: .65rem;
+  letter-spacing: .11em;
+  margin-bottom: 3px;
+}
+.home-changelog-head .section-title { font-size: 1.15rem; margin: 0; }
+.home-changelog-subtitle { color: var(--home-muted); font-size: .73rem; }
+.home-changelog-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.home-changelog-list li {
+  display: grid;
+  grid-template-columns: 94px 85px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--home-line);
+  line-height: 1.55;
+  font-size: .85rem;
+}
+.home-changelog-list time {
+  color: var(--home-muted);
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.home-changelog-category {
+  color: var(--brass-bright);
+  font-weight: 650;
+  font-size: .76rem;
+}
+.home-changelog-note { min-width: 0; overflow-wrap: anywhere; }
+.home-changelog-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  padding: 12px 2px;
+  color: var(--brass-bright);
+  cursor: pointer;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 650;
+  text-align: left;
+}
+.home-changelog-toggle:hover { text-decoration: underline; }
+.home-changelog-toggle:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: 3px; }
+.home-changelog-chevron {
+  width: 8px;
+  height: 8px;
+  border-bottom: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .15s ease;
+}
+.home-changelog-toggle[aria-expanded="true"] .home-changelog-chevron { transform: rotate(225deg); }
+@media (max-width: 600px) {
+  .home-changelog { margin-top: 24px; padding-inline: 0; }
+  .home-changelog-head { align-items: flex-start; flex-wrap: wrap; gap: 4px 12px; }
+  .home-changelog-list li { grid-template-columns: auto 1fr; gap: 3px 12px; }
+  .home-changelog-note { grid-column: 1 / -1; }
+  .home-changelog-toggle { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-changelog-chevron { transition: none; }
+}

@@ -10,6 +10,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check.mjs",
+    "check:changelog": "node --test scripts/changelog/check.test.mjs && node scripts/changelog/check.mjs",
+    "check:changelog:browser": "node scripts/changelog/check-browser.mjs",
     "check:browser": "node scripts/verify-portal.mjs",
     "check:uwu": "node --test scripts/uwu/*.test.mjs",
     "check:m5s": "node --test scripts/m5s/*.test.mjs",
