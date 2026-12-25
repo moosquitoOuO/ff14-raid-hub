@@ -242,7 +242,7 @@ body:has(#tea-mode option:checked:not([value=tutorial])) .lina-mentor-outcome{di
 .lina-lesson-notice[hidden]{display:none!important}
 .lina-lesson-notice{flex:none;font-size:clamp(12px,2.6cqw,14px);line-height:1.2;color:#bcebe4;overflow-wrap:anywhere;pointer-events:none}
 
-/* Guide diagrams exist only on the paused Why page. Keep the preview within
+/* Guide diagrams exist only on dedicated paused illustration pages. Keep the preview within
  * the scrollable explanation; enlarge within the same arena when requested. */
 .lina-lesson-diagrams{display:flex;flex-direction:column;gap:.35rem;margin:.55rem 0 0;min-width:0;white-space:normal;text-align:left}
 .lina-diagram-label{font-size:16px;color:#ffe0a5}

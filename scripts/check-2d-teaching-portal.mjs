@@ -159,7 +159,7 @@ try{
    await f.select(mode,'teach');
    const start=route.raid==='tea'?'#tea-start':'#start';
    await f.waitForSelector(start,{visible:true});assert.ok(!(await f.$eval(start,b=>b.disabled)),tag+' cannot start');
-   await f.click(start);await visibleCard(f,card);const explanationPages=await reachLessonAction(f,card);if(process.env.TEACH2D_REQUIRE_PAGES==='1')assert.equal(explanationPages,2,tag+' missing enriched explanation');
+   await f.click(start);await visibleCard(f,card);const explanationPages=await reachLessonAction(f,card);if(process.env.TEACH2D_REQUIRE_PAGES==='1'){assert(explanationPages>=2,tag+' missing enriched explanation');assert.equal(explanationPages+1,Number(await f.$eval(card,c=>c.dataset.lessonTotal)),tag+' incorrect total');}
    const geom=await geometry(page,f,locale,tag);
    if(process.env.TEACH2D_FIRST_ONLY==='1'){assert.deepEqual(errors,[]);passes++;console.log('PASS',tag,JSON.stringify({asset:actual.pathname,board:[geom.width,geom.height],title:geom.title,body:geom.body}));continue;}
    const paused=await snapshotReady(f);

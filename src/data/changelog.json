@@ -1,5 +1,12 @@
 [
   {
+    "id": "lina-short-dialogue-pages",
+    "date": "2026-12-25",
+    "category": "feature",
+    "tc": "教學不再固定三頁，依前後文將繁中對話拆成短句及完整的小步驟。每張攻略圖獨立大圖頁；頁數動態顯示，所有翻頁、回看與放大期間保留暫停，最後才恢復演練。",
+    "en": "Use a dynamic teaching page count: Traditional Chinese dialogue is broken into small, complete ideas and each guide image has its own full-size page. Pause is preserved throughout navigation and zoom; only the final action resumes practice."
+  },
+  {
     "id": "lina-easy-dialogue-large-figures",
     "date": "2026-12-25",
     "category": "interface",
