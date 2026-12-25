@@ -62,7 +62,7 @@ Use **Report a problem** in the footer, on guide pages or on simulator toolbars.
 - **Simulator:** reproduce behavior and resolution before checking timing, geometry, positions or party movement.
 - **Website:** loading, performance, buttons, layout or device issues are reviewed by the site maintainer.
 
-Feedback service source and migrations are in `services/feedback/`. There is no public database read endpoint; the service validates originating routes and prevents duplicate submissions on retry. The existing GitHub Issues forms remain a separate channel.
+Feedback service source and migrations are in `services/feedback/`. There is no public database read endpoint; the service validates originating routes and prevents duplicate submissions on retry. The existing GitHub Issues forms remain a separate channel. Lina’s Wishing Well in the Workshop accepts private suggestions with an in-game character name; only verified static-member requests are considered, at the maintainer’s discretion. See [wish review and privacy](docs/WORKSHOP_WISHES.md).
 
 Tests: `node --test services/feedback/worker.test.mjs` (Node 24) and `npm run check:browser` (browser test in lieu of writing production feedback).
 
@@ -76,7 +76,7 @@ Tests: `node --test services/feedback/worker.test.mjs` (Node 24) and `npm run ch
 
 固定團「早八健康步道」的 FF14 高難度副本攻略及模擬器整合站。目前收錄絕亞歷山大、絕究極神兵新 Minto、絕龍詩戰爭 TUUF、絕伊甸日野（P1–P3 Lily Doll、P4–P5 ぬけまる，啟示基準、扇前調整、1:7、赤爆走）、絕歐莫古力、零式 M5S–M8S MMW。提供繁中與英文圖文攻略、2D 即時走位、璃娜的工作坊 3D 練習及教學模式。
 
-攻略由 AI 協助編輯，僅供固定團練習與參考，可能含有錯誤；本站及編輯者不對參考本站所造成的後果負責。模擬器不完全重現實際伺服器。玩家可在站內免登入私人回報問題，首頁也可查閱歷次更新紀錄。
+攻略由 AI 協助編輯，僅供固定團練習與參考，可能含有錯誤；本站及編輯者不對參考本站所造成的後果負責。模擬器不完全重現實際伺服器。玩家可在站內免登入私人回報問題，首頁也可查閱歷次更新紀錄。璃娜工作坊的許願池接受附遊戲角色名稱的私人提案，只考慮經站主核對的固團成員願望。
 
 開發與部署請參考上方說明，新增內容遵循 [統一風格規範](UNIFIED_STYLE_TEMPLATE.md) 及 [更新紀錄維護流程](docs/CHANGELOG.md)。
 

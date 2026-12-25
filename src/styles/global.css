@@ -2265,3 +2265,79 @@ html:has(.workshop-game-shell) { scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) {
   .home-changelog-chevron { transition: none; }
 }
+
+/* The Workshop wishing well stays visible without crowding the raid lists. */
+.workshop-wish {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(16px, 3vw, 36px);
+  align-items: center;
+  padding: clamp(16px, 3vw, 28px);
+  margin: 0 0 30px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 13% 40%, var(--callout-tip), transparent 64%), var(--bg-card);
+}
+.workshop-wish-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.workshop-wish-portrait {
+  flex: 0 0 auto;
+  width: clamp(82px, 12vw, 156px);
+  height: auto;
+  object-fit: contain;
+}
+.workshop-wish-copy, .workshop-wish-content { min-width: 0; }
+.workshop-wish-copy .section-title { margin: 0; overflow-wrap: anywhere; }
+.workshop-wish-copy p:not(.section-kicker) { margin: 9px 0 12px; color: var(--text-muted); line-height: 1.55; }
+.workshop-wish-badge {
+  display: inline-block;
+  color: var(--brass);
+  font-size: .78rem;
+  font-weight: 650;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+.workshop-wish-notice { font-size: .82rem; color: var(--text-muted); margin: 0 0 14px; line-height: 1.55; }
+.workshop-wish fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 7px; }
+.workshop-wish label { font-size: .9rem; font-weight: 650; }
+.workshop-wish textarea, .workshop-wish input {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  padding: 9px 12px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+.workshop-wish textarea { resize: vertical; }
+.workshop-wish .ghost-btn { justify-self: start; min-height: 44px; }
+.workshop-wish-counter { text-align: end; margin: 0; color: var(--text-muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.workshop-wish-success { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-elevated); }
+.workshop-wish-success h3 { margin: 0 0 6px; color: var(--ok); }
+.workshop-wish-success p { margin: 0 0 8px; }
+.workshop-wish-receipt { color: var(--text-muted); overflow-wrap: anywhere; font-size: .83rem; }
+.workshop-wish .feedback-error { margin: 9px 0 0; overflow-wrap: anywhere; }
+@media(max-width: 760px) {
+  .workshop-wish { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 24px; }
+  .workshop-wish-intro { gap: 10px; }
+  .workshop-wish-portrait { width: min(22vw, 100px); }
+  .workshop-wish-copy p:not(.section-kicker) { margin: 4px 0 7px; }
+  .workshop-wish .ghost-btn { width: 100%; }
+}
+.workshop-wish:not(.is-expanded) { grid-template-columns: minmax(0, 1fr); padding-block: 12px; }
+.workshop-wish:not(.is-expanded) .workshop-wish-portrait { width: clamp(72px, 9vw, 102px); }
+.workshop-wish-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.workshop-wish-toggle { cursor: pointer; }
+.workshop-wish-content[hidden] { display: none; }
+@media(max-width: 760px) {
+  .workshop-wish:not(.is-expanded) .workshop-wish-portrait { width: min(22vw, 92px); }
+  .workshop-wish .workshop-wish-toggle { width: auto; }
+}

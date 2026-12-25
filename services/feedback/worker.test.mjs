@@ -134,3 +134,44 @@ test("the atomic cap still allows receipt replays", async () => {
   assert.equal((await send(valid())).status, 429);
   assert.equal((await send(payload)).status, 200);
 });
+
+test("Workshop wishes use an isolated stable marker and existing private transport", async () => {
+  const { workshopWishPayload, WISH_TITLE } = await import("../../src/lib/workshopWish.ts");
+  const { db, send } = setup();
+  const fields = workshopWishPayload("  璃娜  ", "  練習走位\n再試一次！  ", "");
+  assert.deepEqual(fields, {
+    kind: "website", raid: "", phase: "", view: "", seed: "",
+    title: WISH_TITLE, body: JSON.stringify({ character: "璃娜", wish: "練習走位\n再試一次！" }), website: "",
+  });
+  const data = { id: crypto.randomUUID(), ...fields };
+  for (const expected of [201, 200]) {
+    const response = await send(data);
+    assert.equal(response.status, expected);
+    assert.deepEqual(await response.json(), { ok: true, id: data.id });
+  }
+  const rows = db.prepare("SELECT kind,raid,phase,view,page,title,body,seed FROM feedback").all();
+  assert.equal(rows.length, 1);
+  assert.deepEqual({ ...rows[0] }, {
+    kind: "website", raid: "", phase: "", view: "", page: "", seed: "",
+    title: WISH_TITLE, body: fields.body,
+  });
+  assert.equal((await send({ ...data, body: JSON.stringify({ character: "璃娜", wish: "不同願望" }) })).status, 409);
+  const unrelated = valid();
+  assert.equal((await send(unrelated)).status, 201);
+  assert.equal(db.prepare("SELECT count(*) AS n FROM feedback WHERE kind='sim'").get().n, 1);
+  assert.equal((await send(undefined, { method: "GET" })).status, 405);
+  assert.equal((await send({ ...data, id: crypto.randomUUID(), website: "bot" })).status, 400);
+});
+
+test("Workshop wish payload requires both fields, validates bounds and preserves normalised Unicode", async () => {
+  const { workshopWishPayload, NAME_LIMIT, WISH_LIMIT } = await import("../../src/lib/workshopWish.ts");
+  for (const pair of [
+    ["", "question"], ["  ", "question"], ["name", " "], ["a".repeat(NAME_LIMIT+1), "question"],
+    ["name", "a".repeat(WISH_LIMIT+1)], ["a\nb", "question"], ["name\u202e", "question"],
+    ["name", "wish\u0000"], ["name", "\ud800"],
+  ]) assert.equal(workshopWishPayload(...pair, ""), null);
+  const payload = workshopWishPayload("  Cafe\u0301  ", "line 1\r\nline 2 ✨", "");
+  assert.deepEqual(JSON.parse(payload.body), {character:"Café",wish:"line 1\nline 2 ✨"});
+  const maximal = workshopWishPayload("名".repeat(NAME_LIMIT), "\\".repeat(WISH_LIMIT), "");
+  assert.ok(maximal.body.length <= 4000);
+});
