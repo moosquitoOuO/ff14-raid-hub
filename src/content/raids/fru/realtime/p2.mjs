@@ -322,7 +322,10 @@ function crystals(){
  const rayShape=(mem,n,t)=>activeRayPools(mem,n,t).map(pool=>circle(pool.p,4,{color:'#ceeaf58a'}));
  const marksAt=mem=>(mem.crystalBaits||lp.map(([k,q])=>({k,p:q}))).map(({p})=>circle(p,7,{show:true}));
  const status=byRole(k=>cardinal[k]!=null?'光晶近戰：誘導圓與線':'暗晶遠程：外引扇，順時攻光晶');
- const steps=[step('寒波・10y 擊退前靠內',5,byRole(k=>polar(cardinal[k]??inter[k],cardinal[k]!=null?8.7:1)),{initial:all([0,5]),cue:'靠內站，中央向外擊退 10y',custom:(pos)=>roles.filter(k=>Math.hypot(...pos[k])+10>20||Math.hypot(...pos[k])<.01).map(k=>fail(k,'寒波擊退會出界')),effects:pos=>{for(const k of roles){let r=Math.hypot(...pos[k]);if(r>0)pos[k]=pos[k].map(v=>v*(r+10)/r)}}}),
+ // BossMod models radial 10y knockback from arena center. The exact-center direction
+ // has not been verified in-game. Retain the existing near-zero practice guard,
+ // but report it as model ambiguity rather than an out-of-arena collision.
+ const steps=[step('寒波・10y 擊退前靠內',5,byRole(k=>polar(cardinal[k]??inter[k],cardinal[k]!=null?8.7:1)),{initial:all([0,5]),nameLive:'寒波',cueTeachOnly:true,cueLive:'中央向外擊退 10y',cue:'靠內站，中央向外擊退 10y',custom:(pos)=>roles.flatMap(k=>{const r=Math.hypot(...pos[k]);return r+10>20?[fail(k,'寒波擊退會出界')]:r<.01?[fail(k,'寒波：過於接近正中心，模擬器無法可靠判定擊退方向')]:[]}),effects:pos=>{for(const k of roles){let r=Math.hypot(...pos[k]);if(r>0)pos[k]=pos[k].map(v=>v*(r+10)/r)}}}),
  step('八冰晶・分工',4,initial,{props,status,cue:'近戰到光水晶附近，遠程在暗水晶外側；切勿攻擊暗晶'})];
  for(let n=0;n<3;n++){
    const targets=base(n);
@@ -354,7 +357,7 @@ export default function build(random){
  const open=byClock(7);
  return [
  {id:'p2',title:'P2・濕婆・米特隆',brief:'日野／Lily Doll：冰柱、月環鋼鐵、雙劍冰滑、鏡中奇遇、光之失控。數值取自公開遇敵資料，練習時間有放寬。',sections:[
- ['四劍斬・開場',step('四劍斬・連續兩次物理死刑',7,open,{initial:open,cue:'當前一仇承受；第一下物理耐性下降可驅散或換坦，常用無敵。此段不計HP。',action:{roles:['MT'],label:'無敵（示意）',require:false,key:'Q'}})],
+ ['四劍斬・開場',step('四劍斬・連續兩次物理死刑',7,open,{initial:open,cueTeachOnly:true,cueLive:'當前一仇承受',cue:'當前一仇承受；第一下物理耐性下降可驅散或換坦，常用無敵。此段不計HP。',action:{roles:['MT'],label:'無敵（示意）',require:false,key:'Q'}})],
  dd(p),mirrors(p),light(p),
  ['絕對零度・轉階',step('絕對零度・20% 以下轉階',7,all([0,0]),{initial:byClock(10),cue:'DPS檢查不在位置模擬中；轉場寒波前靠內。'})]]},
  {id:'p25',title:'P2.5・冰晶階段',brief:'日野固定光晶／暗晶分工；移動快照練習，非實際 DPS；嚴冬射線採連線快照和地板留存，未模擬可轉交連線與完整戰鬥時間。',sections:[crystals()]}

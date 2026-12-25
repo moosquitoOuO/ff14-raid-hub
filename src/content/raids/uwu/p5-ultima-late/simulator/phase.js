@@ -39,7 +39,7 @@ export default {
    hazard(t,t+lead,w=>C(...(flags[key]||[w.player.x,w.player.y]),r),label,params);
   };
   const feather=(key,t,lead,move,label='羽雨',params={})=>{
-   at(t,w=>{w.sound();w.cue('羽雨叫聲：落點已鎖，立刻移位。');if(move)bots(w,move)});
+   at(t,w=>{w.sound();w.cue('羽雨叫聲：落點已鎖，立刻移位。','羽雨叫聲');if(move)bots(w,move)});
    snap(key,t,lead,10,label,null,params);
   };
   const setLine=(w,id,x,y,target)=>unit(w,id,x,y,target,'#c6a1ff',4);
@@ -74,7 +74,7 @@ export default {
     at(14.4,w=>orb(w,2,G[0],G[1],G2[0],G2[1],w.t+4.9));
     at(18.1,w=>{if(!hot&&w.player.y<-42)w.heal(23);});
     const safeNorth=[-side*28,-77], safeSouth=[side*31,71], innerNorth=[-side*27,-48], innerSouth=[side*29,47];
-    at(18.3,w=>{unit(w,'ifrit',side*65,54,'火神','#fa785f');unit(w,'titan',-side*58,54,'泰坦','#ebbc68');bots(w,r=>r===hotRole?safeSouth:safeNorth);w.cue('火神直衝、泰坦第一段：讀地上的線。熱風補朝火神那一側躲。');});
+    at(18.3,w=>{unit(w,'ifrit',side*65,54,'火神','#fa785f');unit(w,'titan',-side*58,54,'泰坦','#ebbc68');bots(w,r=>r===hotRole?safeSouth:safeNorth);w.cue('火神直衝、泰坦第一段：讀地上的線。熱風補朝火神那一側躲。','火神、泰坦現身。');});
     hazard(18.3,21.0,L(side*65,54,side*65,-90,19),'火神第一下直衝');
     hazard(18.6,21.4,L(-side*58,54,side*24,-100,23),'第一段沖拳');
     hazard(18.6,21.4,L(-side*58,54,-side*57,-95,17),'第一段外側沖拳');
@@ -82,18 +82,18 @@ export default {
     hazard(21.4,23.0,L(-side*58,54,-side*65,-95,15),'不可見的第二段沖拳',{hidden:true});
     hazard(21.1,23.3,L(-95,0,95,0,17),'火神追加十字');
     hazard(21.1,23.3,L(0,-95,0,95,15),'火神追加十字');
-    at(23.1,w=>{orb(w,3,side*52,-35,-side*[24,18,38][orb3Route],[-56,-39,-61][orb3Route],w.t+5.4);bots(w,r=>r===hotRole?innerSouth:innerNorth);w.cue('綠③已在移動。MT 看軌跡攔；風神甜甜圈將結算，兩組都往各自那一側內收。');});
+    at(23.1,w=>{orb(w,3,side*52,-35,-side*[24,18,38][orb3Route],[-56,-39,-61][orb3Route],w.t+5.4);bots(w,r=>r===hotRole?innerSouth:innerNorth);w.cue('綠③已在移動。MT 看軌跡攔；風神甜甜圈將結算，兩組都往各自那一側內收。','綠③出現。');});
     hazard(23.35,26.35,R(0,0,67),'第二個風神甜甜圈');
-    at(26.65,w=>{orb(w,4,-side*46,-42,-side*26,-62,w.t+5.0);setLine(w,'line2',side*26,47,'中高壓');w.cue('綠④、第二條中高壓：只有熱風補留南拿線，先準備盾。');});
+    at(26.65,w=>{orb(w,4,-side*46,-42,-side*26,-62,w.t+5.0);setLine(w,'line2',side*26,47,'中高壓');w.cue('綠④、第二條中高壓：只有熱風補留南拿線，先準備盾。','綠④、第二條中高壓。');});
     rule(29.6,'熱風補未在南側獨接第二線',w=>!hot||(w.player.y>33&&partyCount(w.player.x,w.player.y,26)===0));
     at(29.6,w=>{remove(w,'line2');if(hot)guarded(w,51,18,'中高壓');});
     at(31.0,w=>{if(role==='MT'&&Math.hypot(w.player.x-p[hotRole==='H1'?'H2':'H1'].x,w.player.y-p[hotRole==='H1'?'H2':'H1'].y)<44)w.heal(26);});
-    at(31.4,w=>{w.cue('魔導全體傷後先等羽雨。熱風還在，南補不要往北。');guarded(w,hot?55:30,hot?25:13,'魔導全體傷害');});
+    at(31.4,w=>{w.cue('魔導全體傷後先等羽雨。熱風還在，南補不要往北。','魔導全體傷害。');guarded(w,hot?55:30,hot?25:13,'魔導全體傷害');});
     feather('a-feather2',32.35,1.4,r=>r===hotRole?[side*24,60]:[-side*31,-61]);
     rule(34.2,'灼熱未消就回團',w=>!hot||w.player.y>=26);
-    at(34.5,w=>{if(hot)w.buff('熱風',0);remove(w,'ifrit','titan','garuda');bots(w,MID);unit(w,'boss',0,0,'神兵');w.heal(22);w.cue('熱風消失。回到王內圈，先躲間場外環。');});
+    at(34.5,w=>{if(hot)w.buff('熱風',0);remove(w,'ifrit','titan','garuda');bots(w,MID);unit(w,'boss',0,0,'神兵');w.heal(22);w.cue('熱風消失。回到王內圈，先躲間場外環。','熱風消失。');});
     hazard(35.1,38.0,R(0,0,57),'間場風神甜甜圈');
-    at(38.4,w=>{bots(w,r=>r==='ST'?[49,0]:[4,2]);w.cue('二仇誘導雷射：ST 離團開個人減傷。');});
+    at(38.4,w=>{bots(w,r=>r==='ST'?[49,0]:[4,2]);w.cue('二仇誘導雷射：ST 離團開個人減傷。','誘導射線');});
     at(41.15,w=>{if(role==='ST'){if(partyCount(w.player.x,w.player.y,24))w.fail('二仇雷射炸到隊友');else guarded(w,104,34,'二仇誘導雷射')}else if(Math.hypot(w.player.x-p.ST.x,w.player.y-p.ST.y)<24)w.hurt(100,'誤站二仇雷射');});
     at(41.8,w=>{w.heal(26);bots(w,MID)});
     offset+=45;
@@ -101,19 +101,19 @@ export default {
    if(section==='sup'){
     const positions=r=>r==='MT'?[17,26]:r==='ST'?[-28,-25]:[0,0];
     at(0,w=>{mode='sup';flags.lb3=0;flags.lbEnd=0;flags.jailHP=0;flags.rockOpen=false;flags.stUlt=0;
-     unit(w,'boss',61,-61,'神兵');unit(w,'garuda',-57,-57,'風神');unit(w,'titan',-53,53,'泰坦');unit(w,'ifrit',56,56,'火神');bots(w,positions);w.cue('亂擊：MT 偏南、ST 偏西北，其餘靠中央 ★。');});
+     unit(w,'boss',61,-61,'神兵');unit(w,'garuda',-57,-57,'風神');unit(w,'titan',-53,53,'泰坦');unit(w,'ifrit',56,56,'火神');bots(w,positions);w.cue('亂擊：MT 偏南、ST 偏西北，其餘靠中央 ★。','亂擊之究極幻想');});
     rule(3.5,'沒有就位：風槍需要雙坦擋在團隊前',w=>near(w,positions(role),T?22:19));
-    at(4.0,w=>{flags.lbWindow=1;flags.sl1=[w.player.x,w.player.y];w.cue('第一輪地火預兆：MT 現在開第一個坦 LB3（3）。');});
+    at(4.0,w=>{flags.lbWindow=1;flags.sl1=[w.player.x,w.player.y];w.cue('第一輪地火預兆：MT 現在開第一個坦 LB3（3）。','第一輪地火預兆。');});
     hazard(4.0,6.0,w=>C(...(flags.sl1||[w.player.x,w.player.y]),19),'第一輪地火',{damage:0,onHit:w=>guarded(w,74,19,'第一輪地火')});
     rule(5.9,'第一次坦 LB3 沒有覆蓋第一輪地火',w=>role!=='MT'||flags.lb3===1);
     at(6.9,w=>{w.cue(jailRole+' 被石牢關住，還未可攻擊。');flags.jailHP=3;const j=jailed?w.player:p[jailRole];flags.rock=[j.x,j.y];if(jailed)w.player.locked=true;unit(w,'rock',j.x,j.y,'石牢','#d8ab74',5);});
-    at(8.9,w=>{flags.lbWindow=2;w.cue('第一次 LB 增益即將結束：MT 接第二個坦 LB3（3）。');});
+    at(8.9,w=>{flags.lbWindow=2;w.cue('第一次 LB 增益即將結束：MT 接第二個坦 LB3（3）。','');});
     rule(11.1,'第二個坦 LB3 沒有接上',w=>role!=='MT'||flags.lb3===2);
     for(const [t,label] of [[8,'第二輪地火'],[11.8,'風槍與地火'],[13.4,'羽雨前傷害']])at(t,w=>{
      const lb=role==='MT'?flags.lbEnd>w.t:true;w.hurt(lb?(w.has('guard')||w.has('shield')?10:17):75,label);
     });
     feather('sfirst',13.9,1.8,()=>[-2,-36],'羽雨',jailed?{damage:0,onHit:w=>{w.hurt(17,'被關期間以團坦 LB 承受羽雨');}}:{});
-    at(15.1,w=>{flags.rockOpen=true;flags.rockOpened=w.t;w.cue('石牢可被打（1）：未被關的隊友沿 A 走向 D 內側，路過時轉火。');});
+    at(15.1,w=>{flags.rockOpen=true;flags.rockOpened=w.t;w.cue('石牢可被打（1）：未被關的隊友沿 A 走向 D 內側，路過時轉火。','石牢可被攻擊。');});
     at(16.3,w=>bots(w,[-36,0]));
     hazard(14.5,17.75,L(61,-61,-65,69,14),'東北神兵直線雷射');
     rule(18.9,'石牢沒有及時打破',w=>flags.jailHP===0);
@@ -131,7 +131,7 @@ export default {
     at(24.05,w=>remove(w,'supLine'));
     feather('slast',24.6,1.55,r=>r==='ST'?[-61,-38]:[-65,0]);
     at(26.16,w=>bots(w,MID));
-    at(27.6,w=>{w.heal(28);unit(w,'boss',0,0,'神兵');remove(w,'ifrit','titan','garuda');flags.ultimaWindow=true;w.cue('究極開始讀條：ST 在前半開坦 LB3（3）；其餘靠中。');});
+    at(27.6,w=>{w.heal(28);unit(w,'boss',0,0,'神兵');remove(w,'ifrit','titan','garuda');flags.ultimaWindow=true;w.cue('究極開始讀條：ST 在前半開坦 LB3（3）；其餘靠中。','究極開始讀條。');});
     at(29.7,w=>flags.ultimaWindow=false);
     rule(31.25,'究極：ST 沒有在讀條前半提供坦 LB3，或有人離隊太遠',w=>(role!=='ST'||flags.stUlt)&&(near(w,MID,47)));
     at(31.3,w=>w.heal(65));
@@ -160,7 +160,7 @@ export default {
      for(const j of [0,1])w.unit('purple'+name+j,{x:x+axis[0]*(j?separation:-separation),y:y+axis[1]*(j?separation:-separation),label:'紫球',color:'#df9bff',radius:4.2,...(j===0?{tetherUnit:'purple'+name+1}:{})});
     }
     bots(w,r=>centers[r==='MT'?'AB':r==='ST'?'BC':'CD']);w.cue('紫球出現。');});
-    at(22.9,w=>{w.heal(52);bots(w,M2);w.cue('紫球結束，跟團準備下一隻蠻神。');});
+    at(22.9,w=>{w.heal(52);bots(w,M2);w.cue('紫球結束，跟團準備下一隻蠻神。','紫球已消失。');});
     offset+=26;
    }
    if(section==='final'){
@@ -217,7 +217,7 @@ export default {
      }
      at(t+12.6,w=>{remove(w,'primal','ifritEast','ifritSouth');});
     });
-    at(46.3,w=>{unit(w,'boss',0,-58,'神兵','#ffd0a2',8);bots(w,[0,-39]);flags.enrage=true;w.cue('神兵回到北方。進攻擊距離按 1 輸出，在後半狂暴前收掉。');});
+    at(46.3,w=>{unit(w,'boss',0,-58,'神兵','#ffd0a2',8);bots(w,[0,-39]);flags.enrage=true;w.cue('神兵回到北方。進攻擊距離按 1 輸出，在後半狂暴前收掉。','神兵回到北方。');});
     rule(56,'狂暴：未在時間內輸出',w=>flags.dps>=(healer?2:3));
     offset+=57;
    }
@@ -282,7 +282,7 @@ export default {
       if(!mine&&o.i<=2&&w.distance(o.x,o.y)<=blast){w.fail('綠球爆炸波及非分工者 '+o.i);return;}
       o.done=true;remove(w,'green'+o.i);if(o.i===1)bots(w,GREEN1_AFTER,[...in3]);if(o.i===2)bots(w,N,['MT']);if(mine){
        guarded(w,o.i===1?30:38,14,'綠球 '+o.i);
-       if(o.i===4)w.cue('綠④已接，MT 往北回；兩組仍要保持距離。');
+       if(o.i===4)w.cue('綠④已接，MT 往北回；兩組仍要保持距離。','綠④已結算。');
       }
      }else if(w.t>o.deadline){w.fail('綠球 '+o.i+' 未按 3111 攔住，或隊友太近');return;}
     }
@@ -314,7 +314,7 @@ export default {
     if(playerContact)guarded(w,T?43:25,T?18:11,'紫球 '+pair.name);
     if(pair.name==='AB'){
      flags.purpleAB=true;
-     api.at(w.t+.85,q=>{flags.purpleHealReady=true;if(role==='MT'){q.heal(48);q.note('AB 已拆完，補血後移往 AD。');}bots(q,[ -39,-40 ],['MT']);});
+     api.at(w.t+.85,q=>{flags.purpleHealReady=true;if(role==='MT'){q.heal(48);q.note('AB 已拆完，補血後移往 AD。','生命回復。');}bots(q,[ -39,-40 ],['MT']);});
     }
    }
 

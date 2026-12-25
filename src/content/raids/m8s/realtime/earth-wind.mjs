@@ -28,7 +28,7 @@ export function p1EarthWind(random){
  const groups=wind.map(g=>support?[g[1],g[0]]:[...g]);
  const headings=wind.map((_,i)=>(diagonals?0:-P/4)+i*P/2);
  return {...base,name:'風之魔技',cue:'月環・'+heading,marks:groups.map(g=>g.at(-1)),
-   status:Object.fromEntries(groups.flatMap(g=>[[g[0],'跟同色搭檔分攤'],[g[1],'25° 分攤引導'] ])),
+   statusTeachOnly:true,status:Object.fromEntries(groups.flatMap(g=>[[g[0],'跟同色搭檔分攤'],[g[1],'25° 分攤引導'] ])),
    targets:main(groups,(i,j)=>at(headings[i]+(j-.5)*.075,6.2+j*.35)),
    checks:[{kind:'roleCones',p:[0,0],groups:groups.map(g=>[g,P*25/180])},
      {kind:'fixedAngles',groups,headings,message:'風之魔技：到各自同色標點的安全扇區'}],

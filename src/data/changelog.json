@@ -1,5 +1,40 @@
 [
   {
+    "id": "uwu-hud-observed-cues-20261225",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "絕神兵四個模擬器的挑戰模式場上訊息改為已出現的敵人、讀條、判定及狀態；走位解法、職能分工與技能時機保留於教學模式。同步繁中與英文，不改機制判定。",
+    "en": "UWU challenge HUDs across all four simulators now show observed enemies, casts, resolutions and statuses. Movement solutions, assignments and timing advice remain in teaching mode. Align TC and EN without changing mechanics."
+  },
+  {
+    "id": "fru-mmw-challenge-status-cues-20261225",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "修正絕伊甸及 M7／M8 的指定 2D HUD：挑戰模式保留當前讀條與點名，指定走法、坦克引導、配對及未出現的地火提示只在教學或開啟提示時顯示。",
+    "en": "Correct selected FRU and M7/M8 2D HUD text: challenge preserves current casts and markers, while strategy instructions, tank assignments, pair instructions and advance exaflare advice appear only with teaching or hints enabled."
+  },
+  {
+    "id": "workshop-touch-fullscreen-active-layout",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "修正觸控裝置全螢幕遊玩：絕亞 1211／P2 的橫向短畫面，以及絕伊甸／絕究極共享的手機介面，在開始後優先顯示場地、移動、鏡頭與角色技能；設定與完整紀錄仍可往下捲動。未更改機制或桌面操作。",
+    "en": "Fix active touch fullscreen layouts: keep the arena, movement, camera and relevant role actions within reach in short landscape TEA 1211/P2 and mobile FRU/UWU trainers. Setup and detailed logs remain scrollable below. Mechanics and desktop controls are unchanged."
+  },
+  {
+    "id": "top-dsr-challenge-hud-cue-gating",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "絕歐 2D 正常挑戰不再顯示莫古力走位解法文字；P1 保留實際號碼與持線狀態，P2 保留可攻擊王提示，P5 保留連線及世界、潛能量等狀態但不直接指出 Delta 內外組。絕龍詩 P7 讀條前指定拉王方向改為教學／提示文字；場上訊號及判定不變。",
+    "en": "TOP 2D challenge no longer displays Moogle movement instructions. P1 retains numbers and actual tether ownership; P2 retains the attackable boss cue; P5 retains tether, World and Dynamis statuses without naming the Delta inner/outer strategy group. DSR P7 pre-cast boss positioning instructions are shown only in teaching or with hints. Arena cues and encounter checks are unchanged."
+  },
+  {
+    "id": "fru-p25-knockback-center-message-20261225",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "修正絕伊甸 P2.5 寒波正中心提示：接近正中心時改為說明擊退方向無法可靠判定，不再誤稱出界；日野圖文與教學補充靠內並朝所屬冰晶方向預站。保留既有判定及位移，正中心實戰擊退方向仍待核實。",
+    "en": "Clarify FRU P2.5 Swelling Frost near-center feedback as unresolved knockback direction instead of an out-of-arena collision; update Hino guide and coaching to pre-position inward toward the assigned crystal. Existing outcomes and movement are unchanged; exact-center in-game direction is still unverified."
+  },
+  {
     "id": "fru-p4-spawn-and-p5-facing-20261225",
     "date": "2026-12-25",
     "category": "fix",

@@ -220,7 +220,7 @@ function relativitySteps(random){
       }}:{}),
     });
   });
-  steps.unshift(step('融合／地獄審判',4,center,{initial:center,cue:'融合團傷後暗之巫女將全隊血量降至1；補滿、上盾及減傷準備時間壓縮。此為壓縮開場，練習不計血量。'}));
+  steps.unshift(step('融合／地獄審判',4,center,{initial:center,cueTeachOnly:true,cueLive:'融合／地獄審判',cue:'融合團傷後暗之巫女將全隊血量降至1；補滿、上盾及減傷準備時間壓縮。此為壓縮開場，練習不計血量。'}));
   const shellTarget=shuffle(roles,random)[0],wrap=groupAt(roles,[0,0],.45);
   steps.push(step('破盾一擊',3.8,wrap,{cue:'回返與光束結束後集合，暗之巫女跳向隨機玩家全隊分攤。',checks:[stack(roles,6,shellTarget,'破盾一擊八人分攤不足')]}),
     step('脈衝星震波',5,wrap,{cue:'團傷，治療與團隊減傷需事先安排；血量不在走位練習計算。'}),

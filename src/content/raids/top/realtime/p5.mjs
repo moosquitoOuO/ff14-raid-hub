@@ -304,4 +304,6 @@ export function actualDynamisStatus(mem,k,step) {
  const count=Number.isFinite(current)?current:Number(planned.slice(dynamisLabel.length));
  return [...labels,dynamisLabel+count].join('｜');
 }
-export default function(random){const d=deltaRun(random),s=sigmaRun(random,d.after),o=omegaRun(random,s.after);for(const step of [...d.steps,...s.steps,...o])step.statusAt=actualDynamisStatus;return [{id:'p5',title:'P5｜潛能量運動會',brief:'莫古力一、二、三運；四次遠近世界傳遞。訓練用站位、時間與部分範圍近似；並非全戰鬥演算。Delta 斷線距離、易傷等待時間及甲蟲接線容差為訓練近似；沒有 HP／減傷循環。標記採合法可重現分配。',sections:[['一運 Delta',...d.steps],['二運 Sigma',...s.steps],['三運 Omega',...o]]}];}
+export default function(random){const d=deltaRun(random),s=sigmaRun(random,d.after),o=omegaRun(random,s.after);for(const step of [...d.steps,...s.steps,...o]){step.statusAt=actualDynamisStatus;}
+ // Delta inner/outer is a strategy assignment, not a separate debuff. Preserve all other role/status cues.
+ for(const step of d.steps)step.challengeStatusAt=(mem,k,s)=>actualDynamisStatus(mem,k,s).split(/[｜|]/).filter(label=>!['外組','內組'].includes(label.trim())).join('｜');return [{id:'p5',title:'P5｜潛能量運動會',brief:'莫古力一、二、三運；四次遠近世界傳遞。訓練用站位、時間與部分範圍近似；並非全戰鬥演算。Delta 斷線距離、易傷等待時間及甲蟲接線容差為訓練近似；沒有 HP／減傷循環。標記採合法可重現分配。',sections:[['一運 Delta',...d.steps],['二運 Sigma',...s.steps],['三運 Omega',...o]]}];}

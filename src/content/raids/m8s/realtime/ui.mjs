@@ -50,7 +50,8 @@ function reset(){
 function ss(){
  const step=phase.steps[index];
  $('mechanic').textContent=step.name;
- $('status').textContent=(step.status?.[hero]||'')+(step.cue?'　'+step.cue:'');
+ const status=step.statusTeachOnly&&!coach.enabled&&!$('hints').checked?undefined:step.status;
+ $('status').textContent=(status?.[hero]||'')+(step.cue?'　'+step.cue:'');
  $('start').disabled=state==='running';
  $('provoke').hidden=!step.lockSigil||hero!=='ST';
  $('provoke').disabled=state!=='running'||!!mem.sigilProvoke;
@@ -330,4 +331,5 @@ const coach=create2DCoach({arena:canvas,controls:document.querySelector('.contro
  state='running';keys.clear();clicks.clear();ss();canvas.focus({preventScroll:true});
 },onMode:()=>reset(),result:()=>$('result'),outcome:()=>lessonOutcome});
 
+$('hints').addEventListener('change',ss);
 setPhases(q.get('phase'));requestAnimationFrame(frame);

@@ -49,10 +49,11 @@ function reset(){
 }
 let partyStatusSignature='';
 function renderStatus(step){
- const values=roles.map(k=>Number.isFinite(step.lockAt?.[k])&&t>=step.lockAt[k]?'凍結・無法移動':step.statusAt?.(mem,k,step,t)??step.status?.[k]??(step.marks?.includes(k)?'點名':'—'));
+ const assistance=coach.enabled||$('hints').checked;
+ const values=roles.map(k=>Number.isFinite(step.lockAt?.[k])&&t>=step.lockAt[k]?'凍結・無法移動':(!assistance?step.challengeStatus?.[k]:undefined)??step.statusAt?.(mem,k,step,t)??step.status?.[k]??(step.marks?.includes(k)?'點名':'—'));
  const sign=JSON.stringify([hero,...values]);
  if(sign!==partyStatusSignature){partyStatusSignature=sign;$('partyStatus').replaceChildren(...roles.map((k,i)=>{const chip=document.createElement('span');chip.className='actor'+(k===hero?' is-you':'');const b=document.createElement('b');b.textContent=k+(k===hero?' · 你':'');chip.append(b,document.createTextNode(String(values[i])));return chip;}));}
- $('status').textContent=(values[roles.indexOf(hero)]==='—'?'':String(values[roles.indexOf(hero)]))+(step.cue?'　'+step.cue:'');
+ $('status').textContent=(values[roles.indexOf(hero)]==='—'?'':String(values[roles.indexOf(hero)]))+(step.cue&&(!step.cueTeachOnly||assistance)?'　'+step.cue:'');
 }
 function ss(){
  if(state==='ready'){coach.reset();lastCoachIndex=-1;lastCoachTime=-Infinity;}

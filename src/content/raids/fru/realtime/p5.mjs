@@ -126,7 +126,7 @@ function exa(r,n){
  const getHeading=(pos,mem)=>mem[lockKey]??angle(pos.MT);
  const statuses=Object.fromEntries(roles.map(k=>[k,k==='MT'?'地火內角，死亡輪迴讀條鎖王頭':k==='ST'?'維持二仇':'光／暗波動均不可吃']));
  const priorities=groups.map(()=>roles.map(k=>({k,v:r()})).sort((a,b)=>a.v-b.v).map(x=>x.k));
- const steps=[step(prefix+'・全體傷害',6,all([0,4]),{initial:all([0,4]),cue:'物理全體傷害，準備辨識六條地火（減傷與血量不在此模擬）'})];
+ const steps=[step(prefix+'・全體傷害',6,all([0,4]),{initial:all([0,4]),cueTeachOnly:true,cueLive:'物理全體傷害',cue:'物理全體傷害，準備辨識六條地火（減傷與血量不在此模擬）'})];
  steps.push(step(prefix+'・六線現形',4.1,all(pat.anchor),{props:exaProps(pat,-1),cue:'先辨識三個相交形狀，在皇冠側集合；等第一對線亮起再依方向預備。'}));
  for(let i=0;i<7;i++){
   const sec=i===0?7:2,hs=exaHazards(pat,i);

@@ -1,5 +1,8 @@
 {
   "translations": {
+    "物理全體傷害": "Physical raidwide",
+    "中央向外擊退 10y": "Radial knockback 10y",
+    "當前一仇承受": "Current main enmity takes hit",
     "暴風破：第一輪記錄方向 → 第二輪閃扇＋屬性": "Cyclonic Break: bait round one → dodge cones + element in round two",
     "第一輪・八方引導": "Round 1 · bait at clocks",
     "A / 北": "A / North",
@@ -459,9 +462,11 @@
     "嚴冬射線持續地板內移動／停留": "Moved/stayed in Hiemal Ray persistent puddle",
     "光晶近戰：誘導圓與線": "Light crystal melee: bait circle and tether",
     "暗晶遠程：外引扇，順時攻光晶": "Dark crystal ranged: bait outward, attack clockwise light crystal",
+    "寒波": "Swelling Frost",
     "寒波・10y 擊退前靠內": "Swelling Frost · move inward before 10y knockback",
     "靠內站，中央向外擊退 10y": "Stand close; radial knockback 10y",
     "寒波擊退會出界": "Swelling Frost knocks out of arena",
+    "寒波：過於接近正中心，模擬器無法可靠判定擊退方向": "Swelling Frost: too close to the exact center; simulator cannot reliably determine knockback direction",
     "八冰晶・分工": "Eight crystals · role split",
     "近戰到光水晶附近，遠程在暗水晶外側；切勿攻擊暗晶": "Melee near light crystals, ranged outside dark crystals; never attack dark crystals",
     "嚴冬風暴・第 ": "Hiemal Storm · circle bait #",

@@ -46,13 +46,14 @@ function reset(){
 }
 let partyStatusSignature='';
 function renderStatus(step){
+ const assistance=coach.enabled||$('hints').checked;
  const values=roles.map(k=>{
-   const status=step.statusAt?.(mem,k,step,t,pos)??step.status?.[k]??(step.marks?.includes(k)?'點名':'—');
+   const status=(!assistance?(step.challengeStatusAt?.(mem,k,step,t,pos)??step.challengeStatus?.[k]):undefined)??step.statusAt?.(mem,k,step,t,pos)??step.status?.[k]??(step.marks?.includes(k)?'點名':'—');
    return Number.isFinite(step.lockAt?.[k])&&t>=step.lockAt[k]?(status==='—'?'':status+' · ')+'凍結・無法移動':status;
  });
  const sign=JSON.stringify([hero,...values]);
  if(sign!==partyStatusSignature){partyStatusSignature=sign;$('partyStatus').replaceChildren(...roles.map((k,i)=>{const chip=document.createElement('span');chip.className='actor'+(k===hero?' is-you':'');const b=document.createElement('b');b.textContent=k+(k===hero?' · 你':'');chip.append(b,document.createTextNode(String(values[i])));return chip;}));}
- $('status').textContent=(values[roles.indexOf(hero)]==='—'?'':String(values[roles.indexOf(hero)]))+(step.cue?'　'+step.cue:'')+(step.slideDistance&&(!step.slideRoles||step.slideRoles.includes(hero))?'　強制滑行：首次移動決定方向':'');
+ $('status').textContent=(values[roles.indexOf(hero)]==='—'?'':String(values[roles.indexOf(hero)]))+(assistance&&step.cue?'　'+step.cue:'')+(step.slideDistance&&(!step.slideRoles||step.slideRoles.includes(hero))?'　強制滑行：首次移動決定方向':'');
 }
 function ss(){
  if(state==='ready'){coach.reset();lastCoachIndex=-1;lastCoachTime=-Infinity;}

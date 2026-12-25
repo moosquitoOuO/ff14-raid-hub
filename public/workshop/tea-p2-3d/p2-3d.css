@@ -86,3 +86,20 @@ html[data-p2-fullscreen=true] body[data-tea-shell=p2] .tea-shell-heading h1{font
     aspect-ratio:4/5!important;
   }
 }
+
+/* Reorder only active short touch fullscreen: a square live board on the left
+ * and the existing movement/camera/skill controls on the right, no scroll-to-
+ * settings while moving. Setup and full readout remain below the play surface. */
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready]{display:flex!important;flex-direction:column!important;padding:4px!important;gap:4px!important}
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .sim-main{order:-1;display:flex!important;flex-direction:column!important;gap:4px!important}
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .center-stage{order:-1;display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:minmax(0,calc(100dvh - 8px)) minmax(0,1fr)!important;grid-template-rows:auto auto auto 1fr;gap:5px!important;align-items:start!important;min-height:100dvh!important}
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .arena-wrap{display:contents!important}
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .arena-box.p2-webgl{grid-column:1;grid-row:1 / span 4;width:100%!important;max-width:none!important;aspect-ratio:1/1!important;margin:0!important}
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-touch{grid-column:2;grid-row:1;display:grid!important;max-width:none!important;grid-template-columns:repeat(4,minmax(44px,1fr));gap:4px!important}
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .p2-camera{grid-column:2;grid-row:2;gap:4px;align-content:start}
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .p2-camera button{min-width:44px;min-height:44px}
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .p2-camera>span{display:none}
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-touch-skills{grid-column:2;grid-row:3;display:flex!important;flex-wrap:wrap;gap:4px}
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-touch-skills button{min-height:44px;min-width:44px}
+
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-mobile-current{grid-column:2;grid-row:4;display:block!important;margin:0!important;align-self:start;color:var(--tea-accent)}
