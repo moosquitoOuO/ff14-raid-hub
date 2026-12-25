@@ -1,5 +1,12 @@
 [
   {
+    "id": "lina-live-coaching-tc",
+    "date": "2026-12-25",
+    "category": "feature",
+    "tc": "繁中 459 組教學以真人帶團語氣重寫，先指認機制訊號，再講解判斷原因。絕亞 P2 水／雷弱及 P3 已顯示的骰號可依實際狀態給予提示；英文原有教學暫時保留。",
+    "en": "Refresh the Traditional Chinese coaching dialogue for all 459 lessons, with context-aware cues for visible TEA P2 vulnerabilities and P3 dice. The existing English explanations remain available."
+  },
+  {
     "id": "lina-guided-diagrams",
     "date": "2026-12-25",
     "category": "feature",

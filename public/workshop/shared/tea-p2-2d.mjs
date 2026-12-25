@@ -1,4 +1,5 @@
 import {create2DCoach} from './mentor-2d.mjs';
+import {teaP2VoiceContext} from './lina-lesson-pages.mjs';
 import {p2Lessons,integrateMode,selectLegacy} from './tea-readonly-2d.mjs';
 function install(){
  if(!window.__TEA2D_BRIDGE__||!document.querySelector(".tea-controls")){requestAnimationFrame(install);return}
@@ -12,7 +13,7 @@ function install(){
   if(!coach.enabled)return false;if(coach.paused)return true;
   const {state:s,roles}=b.read();if(s.mode!=='challenge'||s.demoMode||s.ended||s.waitingStart||!s.running||s.paused)return false;
   const id=cueId(s,roles),key=s.stageIdx+":"+id;if(lastKey===key)return false;lastKey=key;const item=build(s,id,roles);marker(item.waypoint||item.goal);
-  if(coach.consider({key:item.key,title:item.title,body:item.self+'\n'+item.move+'\n'+item.reason,target:null})){b.clear();return true}return false;
+  if(coach.consider({key:item.key,title:item.title,body:item.self+'\n'+item.move+'\n'+item.reason,target:null,voiceContext:teaP2VoiceContext(s)})){b.clear();return true}return false;
  }};
  document.addEventListener('click',e=>{if(coach.paused&&e.target.closest('#actionShieldBtn,#pauseBtn,#tea-pause')){e.stopImmediatePropagation();e.preventDefault()}},true);
 }
