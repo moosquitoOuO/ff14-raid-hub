@@ -25,6 +25,7 @@ const AWAKE_COLOR="#84b5ff";
 const NAIL_ERUPTION={radius:23,preview:1.95};
 
 export default {
+ staticWaymarks:true,
  title:"火神・伊弗利特｜新 Minto 逆 Z",
  description:"走位、地火、拆柱與衝鋒都在場上按時間結算。可使用數字鍵作戰：1 攻擊最近的火柱，2 防護，3 職能技能；D4 走到覺醒光上自動拾取。單人版以隊友機器人示範分工；場地尺度／秒數為練習用。",
  chapters,

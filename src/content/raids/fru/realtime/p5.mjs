@@ -245,7 +245,7 @@ function paradise(r,n){
  // After tower 2 and second wing, its occupants may leave. Tower 3 still
  // requires at least two eligible players; the specified DPS pair is Hino advice.
  return [
-  step('覆樂園 '+n+'・讀條',n===1?8.2:12.4,all([0,3]),{initial:all([0,3]),cueTeachOnly:true,cue:'準備等第一座塔出現；先回中，不憑猜測定北。'}),
+  step('覆樂園 '+n+'・讀條',n===1?8.2:12.4,all([0,3]),{initial:all([0,3]),bossHeading:-Math.PI/2,cueTeachOnly:true,cue:'準備等第一座塔出現；先回中，不憑猜測定北。'}),
   step('覆樂園 '+n+'・第一塔辨位',2.3,pre,{props:[seqProps[0]],cueTeachOnly:true,cue:'以第一座塔當6點，MT往對面，雙補進第一塔；其他人先集合',headingAt:heading1}),
   step('光與暗的孤翼・'+stName+'／第一塔',7.2,q,{
    props:seqProps,propsAt:(mem,s,t)=>seqProps.slice(0,t>=s.sec*2/3?3:2),wingCueAt:firstWings,nameLive:'光與暗的孤翼',cueTeachOnly:true,cue:label+'翼先亮；ST 在詠唱中挑釁（Q），MT 引第一刀；雙補在第一塔未被劈到的一半。',

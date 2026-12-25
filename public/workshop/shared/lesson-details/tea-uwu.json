@@ -3467,23 +3467,23 @@
     },
     "tc": {
       "observe": "乙太波動先把玩家往外推，之後會出四組每組兩顆、互相靠近的紫球。辨認你分配到的是哪一組。",
-      "why": "兩顆紫球相撞會讓整團失敗。MT 按 AB、AD 的順序處理兩組；ST 負責 BC；其餘人一起去 CD。前後接球間留治療時間，別讓隊友滿身傷害再撞下一顆。"
+      "why": "兩顆紫球相撞會讓整團失敗；玩家碰其中任一顆會使這對球一同消失並造成一次分攤傷害。MT 按 AB、AD 的順序處理兩組；ST 負責 BC；其餘人一起去 CD。AB 結算後留治療時間再接 AD。"
     },
     "en": {
       "observe": "Aetheric Boom knocks players back, then four pairs of purple orbs move toward each other.",
-      "why": "Orb collisions wipe the raid. MT handles AB then AD, ST takes BC, and the party CD, leaving time for healing between contacts."
+      "why": "Orb-pair convergence wipes the raid. Touch either orb to remove both and resolve one shared damage event. MT handles AB then AD, ST takes BC, and the party CD. Heal between AB and AD."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/; https://thaliak.com/ultimates/uwu/; https://www.icy-veins.com/ffxiv/the-weapons-refrain-ultimate-guides-ultima; https://2aka-ff14.hatenablog.com/entry/2024/05/12/164607",
     "diagrams": [
       {
         "path": "guides/uwu/p5-ultima-late/boom.svg",
         "tc": {
           "alt": "乙太波動紫球四角分工：MT AB→AD、ST BC、大隊 CD",
-          "caption": "對照四組球的相對場標與撞球順序。每組兩顆球要由玩家先碰掉，勿讓它們互撞。這是分工圖，不是本輪紫球即時位置。"
+          "caption": "對照四組球的相對場標與撞球順序。每組觸碰任一顆即清掉整對；勿等它們互撞。這是分工圖，不是本輪紫球即時位置。"
         },
         "en": {
           "alt": "Aetheric Boom purple orb groups: MT AB→AD, ST BC, party CD",
-          "caption": "Read the assigned corners and collision order. Players touch both orbs per group before they meet each other. This is an assignment schematic, not the live orb positions."
+          "caption": "Read the assigned sectors and collision order. Touch either orb to resolve the pair before they converge. This is an assignment schematic, not the live orb positions."
         }
       }
     ]
@@ -3501,14 +3501,14 @@
       ]
     },
     "tc": {
-      "observe": "看你指定那區的紫球：兩顆都拆完了嗎？確認這次接球傷害已經打完，才準備家長會。",
+      "observe": "看你指定那區的紫球是否已經成對消失，確認這一組接球傷害結算，再一起準備家長會。",
       "why": "自己的工作完成就回去集合。還剩在其他區的球，讓原分工的隊伍去接，不要順手跑去撞，否則自己會多吃不必要的傷害。"
     },
     "en": {
-      "observe": "The assigned purple orbs have been intercepted and their checks are complete.",
+      "observe": "Verify each assigned pair disappeared and its one shared damage event resolved before regrouping for Primal Roulette.",
       "why": "Regroup for Primal Roulette. Avoid any remaining orbs belonging to other groups so you do not take unnecessary damage."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/; https://thaliak.com/ultimates/uwu/"
   },
   {
     "raid": "uwu",

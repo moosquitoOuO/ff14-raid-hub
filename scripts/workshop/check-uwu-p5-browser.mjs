@@ -54,9 +54,9 @@ try{
   const id=s.lesson?.id;
   if(id!==prev){lessonTransitions.push(id);prev=id;}
   if(s.time>=4.001&&s.time<4.8){assert.equal(id,'boom-kb');assert.equal(s.lesson.marker,undefined);}
-  const hit=s.logs.filter(x=>x.type==='damage'&&/BC・[12] · /.test(x.text));
+  const hit=s.logs.filter(x=>x.type==='damage'&&/BC · /.test(x.text));
   if(id==='boom-done'){
-   assert.equal(new Set(hit.map(x=>x.text.match(/BC・[12]/)[0])).size,2);
+   assert.equal(hit.length,1);
    assert.equal(s.units.some(u=>u.id.startsWith('purpleBC')),false);
    if(s.paused)completed++;
   }
@@ -72,7 +72,7 @@ try{
  const boom=await read();
  assert.equal(boom.status,'cleared',boom.resolution);
  assert.equal(completed,1);
- assert.deepEqual(lessonTransitions.filter(Boolean),['boom-lb1','boom-kb','boom-purpleBC0','boom-purpleBC1','boom-done']);
- console.log('PASS trusted ST Boom: knockback waiting, two real orb collisions, one completion pause only after both, cleared');
+ assert.deepEqual(lessonTransitions.filter(Boolean),['boom-lb1','boom-kb','boom-BC','boom-done']);
+ console.log('PASS trusted ST Boom: knockback waiting, one real pair collision, both entities removed, one completion pause only after both, cleared');
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}

@@ -1,4 +1,4 @@
-import {roles,TH,DPS,polar,rotate,shuffle,byRole,place,circle,donut,rect,cone,near,spread,stack,prop,dist} from './helpers.mjs';
+import {roles,TH,DPS,groups,polar,rotate,shuffle,byRole,place,circle,donut,rect,cone,near,spread,stack,prop,dist} from './helpers.mjs';
 import {hit} from './rules.mjs';
 const err=(who,msg)=>({who,msg});
 const C=[0,0], crystal=[0,-18.5], frag=prop(crystal,'未來碎片','#a9f1ff',1.15);
@@ -376,13 +376,23 @@ function crystallize(random){
  return [ctStart,waterStep,iceStep,iceWind,holyStep,airStep,...waveSteps,spreadStep,wings1,wings2,step('時間結晶結束',4,finalGather,{props:[frag,boss(C)],cue:'雙王回到場中，整理血量與仇恨，準備第二次 1:7。'})];
 }
 export default function(random){
- const snapshot=place([[roles,[0,4]]]), dodge=place([[roles,[0,-4]]]);
+ // The previous phase determines the actual side: the Usurper respawns
+ // farther from the P3 Oracle's death position. This standalone exercise
+ // samples both outcomes rather than carrying a mocked P3 kill coordinate.
+ // Generate existing random assignments first to preserve their seed mapping.
+ const dragonsong=darklit(random), ct=crystallize(random);
+ const spawnSide=random()<.5?-1:1, mark=7.071;
+ // Hino's two spawn-side intercardinal markers are both viable; the
+ // practice NPCs use west/east light parties as an example, not a lock.
+ const snapshot=place([[groups[0],[-mark,spawnSide*mark]],[groups[1],[mark,spawnSide*mark]]]);
+ const dodge=place([[roles.filter(k=>k!=='MT'),C],[['MT'],[0,-spawnSide*8]]]);
+ const spawnBoss=[0,spawnSide*10];
  return [{id:'p4',title:'P4 · 濕婆・米特隆＆暗之巫女',brief:'日野 扇前／1:7／赤冰爆走・Y字防擊退。保護北側碎片，線與扇分離，時間結晶先看紅藍、時計及波源；Q 模擬技能。時間窗略放寬，非完整傷害模擬。',sections:[
  ['天光輪迴與光暗龍詩',
- step('聖光護甲・天光輪迴記錄',4,snapshot,{initial:snapshot,props:[frag,boss([0,9])],cue:'羽翼展開記錄腳下位置；集中放置避免波及碎片。',custom(p,mem){mem.p4Rhai=copy(p);return roles.flatMap(k=>clear(k,p,circle(p[k],4),mem));}}),
- step('天光輪迴・避開固定圈',4,dodge,{props:[frag,boss([0,9])],cue:'羽翼展開後離開剛才站位，連續攻擊留在原處。',hazardsAt(p,mem){return Object.values(mem.p4Rhai||snapshot).map(q=>circle(q,4,{show:true,message:'踩到已記錄的天光輪迴'}));}}),
- ...darklit(random),...akh(1)],
- ['時間結晶・赤冰爆走／Y字',...crystallize(random)],
+ step('聖光護甲・天光輪迴記錄',4,snapshot,{initial:place([[roles,C]]),props:[frag,boss(spawnBoss)],nameLive:'聖光護甲',cueTeachOnly:true,cue:'看米特隆出現在 A 或 C 側：北側去 4／1、南側去 3／2；分兩團放置天光輪迴，不靠近真北碎片。',custom(p,mem){mem.p4Rhai=copy(p);return roles.flatMap(k=>clear(k,p,circle(p[k],4),mem));}}),
+ step('天光輪迴・避開固定圈',4,dodge,{props:[frag,{...boss(spawnBoss),to:C}],nameLive:'天光輪迴',cueTeachOnly:true,cue:'羽翼展開後離開記錄點，MT 向王出生側的對面引導，其餘人往場中；連續攻擊留在原處。',hazardsAt(p,mem){return Object.values(mem.p4Rhai||snapshot).map(q=>circle(q,4,{show:true,message:'踩到已記錄的天光輪迴'}));}}),
+ ...dragonsong,...akh(1)],
+ ['時間結晶・赤冰爆走／Y字',...ct],
  ['第二次死亡輪迴與均衡', {...akh(2)[0],initial:place([[roles,C]])},...akh(2).slice(1)]
  ]}];
 }

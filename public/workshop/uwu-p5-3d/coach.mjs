@@ -5,7 +5,7 @@ const ROLES = ['MT','ST','H1','H2','D1','D2','D3','D4'];
 const group1 = new Set(['MT','ST','D1']);
 const WEST=[-28,-46], EAST=[27,-46], CENTER=[0,0], NORTH=[0,-90], SOUTH=[0,68], GREEN1=[25,-37], GREEN2=[31,-40], GREEN1_AFTER=[0,-58], D3_ISOLATE=[-10,3];
 const WEST_WAIT=[-58,-36], D3_ARC1=[63,17], D3_ARC2=[64,-67];
-const A=[-14,-56], AN=[-14,-83], TWO=[26,-58], THREE=[60,-39], BETWEEN=[43,-48.5];
+const A=[0,-36], AN=[0,-53], TWO=[0,-92], THREE=[65,-63], BETWEEN=[32.5,-77.5];
 const lesson=(id,title,text,pos,r=7)=>({id,title,text,...(pos?{marker:{x:pos[0],y:pos[1],r}}:{})});
 const orb=(s,id)=>{const u=s.units.find(x=>x.id===id);return u?[u.x,u.y]:null};
 const orbs=(s,prefix)=>s.units.filter(x=>x.id.startsWith(prefix));
@@ -66,10 +66,12 @@ export default function coach(s){
   if(t<15.1)return jail&&s.player.locked?lesson('sup-jail','石牢拘束','你被關，等隊友破牢；無法移動時不要嘗試硬走。'):lesson('sup-feather','羽雨叫聲：先往 A','沿 ★→A→D 內側前進，先脫離鎖定地板，再路過石牢。',[-2,-36]);
   if(t<19){
    if(jail&&s.player.locked)return lesson('sup-await','石牢已可攻擊','你仍被困，等待 AI 隊友破牢。解除拘束後立即往 D 內側集合。');
-   return lesson('sup-rock','沿路破石牢','石牢可打，往 D 內側路過時按 1 攻擊；隊友也會打，但仍須親自轉火。',[-19,-20]);
+   if(t<18.2)return lesson('sup-rock','沿路破石牢','石牢可打，往 D 內側路過時按 1 攻擊；隊友也會打，但仍須親自轉火。',[-19,-20]);
+   return lesson('sup-bait-d','D 點引導沖拳','在 D 集合引第一拍沖拳，等可見預兆才往西躲。',[-36,0]);
   }
-  if(t<24.6)return r==='ST'?lesson('sup-line','副坦 AD 拉線','等土神兩段沖拳，ST 在 AD 獨接中高壓並減傷，避開分攤隊伍。',[-52,-47]):lesson('sup-stack','D 內側分攤','等兩段沖拳後與大隊在 D 內側分攤，別追 ST 到 AD。',[-41,-22]);
-  if(t<26.3)return lesson('sup-return-feather','最後羽雨','叫聲後避開鎖定地板往中央回，別急著站到雷射路徑。',[12,-19]);
+  if(t<21.4)return lesson('sup-dodge-west','第一拍：向西閃','看可見地裂，往 D 的西側移動，第一拍命中才回原位。',[-61,0]);
+  if(t<24.6)return r==='ST'?lesson('sup-line','副坦 AD 拉線','第一拍結算後回到打過的區域，ST 去 AD 獨接中高壓並減傷，避開分攤隊伍。',[-38,-38]):lesson('sup-stack','D 內側分攤','第一拍結算後回到 D 躲不可見追加，再與大隊分攤。',[-36,0]);
+  if(t<26.16)return lesson('sup-return-feather','最後羽雨','叫聲後向西離開羽雨，接著回中央。',r==='ST'?[-61,-38]:[-65,0]);
   if(t<27.6)return lesson('sup-return','回中補滿','回中央補血與上盾，等神兵究極讀條。',CENTER);
   return r==='ST'?lesson('sup-ultima','究極：副坦 LB3','讀條前半繼續後按 3 開坦 LB3；過晚會失敗。',CENTER):lesson('sup-ultima-party','究極：集合','靠中央吃團減、盾與群補；別離隊太遠。',CENTER);
  }
@@ -79,28 +81,23 @@ export default function coach(s){
   if(t<4)return r==='ST'?lesson('boom-lb1','乙太波動：副坦 LB1','先去 BC 內側；擊退前按 3 開坦 LB1。',pos):lesson('boom-start','乙太波動：準備擊退','先往自己分組的內側靠近中央，勿站死牆附近。',pos);
   const waiting=()=>lesson('boom-kb','擊退結算','擊退後等待紫球出現，按 2 減傷再往指定分區。');
   if(t<4.8)return waiting();
-  // Unit absence alone is ambiguous: the 4.8s spawn event can be
-  // pending even when the rounded snapshot clock reads 4.800.
-  // The engine records damage for each actual player collision. Its sector
-  // token (e.g. BC・1) is identical in TC and official EN display strings.
-  const collectedSector=name=>[1,2].every(n=>s.logs.some(log=>
-   log.type==='damage'&&log.time>=s.time-t+4.8&&
-   log.text.includes(name+'・'+n+' · ')));
+  // Absence alone is ambiguous before spawn. A real sector's damage record
+  // is authoritative in TC and EN (the sector token is invariant).
+  const collectedSector=name=>s.logs.find(log=>log.type==='damage'&&log.time>=s.time-t+4.8&&log.text.includes(name+' · '));
   let units=orbs(s,'purple'+assigned), sector=assigned;
   if(!units.length&&r==='MT'){
    if(!collectedSector('AB'))return waiting();
    units=orbs(s,'purpleAD');sector='AD';
   }
   if(units.length){
-   if(r==='MT'&&sector==='AD'&&t<12)return lesson('boom-ad-wait','MT：AB 後先補血','AB 兩顆已拆。留在安全位置等補血，再開減傷去 AD，避免提早連吃四球。');
-   const u=units[0], p=[u.x,u.y], id='boom-'+u.id;
-   if(sector==='AD')return lesson(id,'MT：接完 AB 再 AD','AB 已拆兩顆，接補血與減傷後往 AD 撞剩下兩顆；兩球匯合會滅團。',p);
-   if(r==='MT')return lesson(id,'MT：AB 紫球','先撞完 AB 的兩顆球，再走 AD；記得按 2 減傷及補血。',p);
-   if(r==='ST')return lesson(id,'ST：BC 紫球','親自撞掉 BC 兩顆；上個減傷，避免碰其他分組。',p);
-   return lesson(id,'大隊：CD 紫球','跟隊伍實際撞掉 CD 兩顆，避免錯組；球互撞就是滅團。',p);
+   if(r==='MT'&&sector==='AD'&&s.time<collectedSector('AB').time+.85)return lesson('boom-ad-wait','MT：AB 後先補血','AB 已處理。等補血，再開減傷去 AD。');
+   units.sort((a,b)=>Math.hypot(a.x-s.player.x,a.y-s.player.y)-Math.hypot(b.x-s.player.x,b.y-s.player.y));
+   const u=units[0], p=[u.x,u.y], id='boom-'+sector;
+   if(sector==='AD')return lesson(id,'MT：接完 AB 再 AD','AB 已處理，補血減傷後觸碰 AD 任一顆，整對消失。',p);
+   if(r==='MT')return lesson(id,'MT：AB 紫球','觸碰 AB 任一顆即可解除整對；減傷，補滿後再去 AD。',p);
+   if(r==='ST')return lesson(id,'ST：BC 紫球','獨自觸碰 BC 任一顆，整對消失；個人減傷。',p);
+   return lesson(id,'大隊：CD 紫球','與五位隊友集合分攤，觸碰 CD 任一顆即可解除整對。',p);
   }
-  // Require both collision records for every assigned sector; absent
-  // units cannot imply the player successfully collected them.
   const sectors=r==='MT'?['AB','AD']:[assigned];
   if(!sectors.every(collectedSector))return waiting();
   return lesson('boom-done','紫球完成','與隊友集合準備三蠻神，不再觸碰其他分組的紫球。',TWO);
@@ -109,13 +106,10 @@ export default function coach(s){
   const order=[['g','f','t'],['f','g','t'],['t','f','g']][(seed>>>8)%3];
   if(t>=46.3)return lesson('final-dps','狂暴前輸出','神兵回北，移至攻擊距離內，反覆按 1；狂暴前未打足會失敗。',[0,-39]);
   const i=Math.min(2,Math.max(0,Math.floor((t-1)/15))),local=t-(1+15*i),what=order[i], id='final-'+i+'-', start=order[0]==='g'?THREE:TWO;
-  if(local>=10.8){
-   const pos=what==='g'?TWO:what==='f'?THREE:BETWEEN;
-   return lesson(id+'stack','乙太炸彈分攤','無論炸彈標記誰，全隊都要一起分攤；按 2 減傷，補師可按 3 團體回復。',pos);
-  }
+  if(!s.units.some(u=>u.id==='primal')&&!(what==='t'&&local>=3&&local<3.7&&s.activeDangers.length))return lesson('final-wait-'+i,'家長會','確認蠻神出現後才移動。');
   if(what==='g'){
    if(local<4.8)return lesson(id+'wheel','風神：A 北','在 A 北等貼身鋼鐵判定，不要提前進圈。',AN);
-   if(local<7.4)return lesson(id+'donut','風神：進 A','鋼鐵已判定，進 A 躲緊接的不可見外圈。',A);
+   if(local<10.0)return lesson(id+'donut','風神：進 A','鋼鐵已判定，進 A 躲緊接的不可見外圈。',A);
    return lesson(id+'feather','羽雨：往 2','聽到羽雨叫聲，跟大隊前往 2 準備分攤。',TWO);
   }
   if(what==='f'){

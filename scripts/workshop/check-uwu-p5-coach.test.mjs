@@ -22,7 +22,7 @@ function run(role,chapter,seed){
    const local=snap.time-stage[1];
    const sectors=role==='MT'?['AB','AD']:role==='ST'?['BC']:['CD'];
    const hits=snap.logs.filter(log=>log.type==='damage'&&log.time>=stage[1]+4.8);
-   const allHit=sectors.every(name=>[1,2].every(j=>hits.some(log=>log.text.includes(name+'・'+j+' · '))));
+   const allHit=sectors.every(name=>hits.some(log=>log.text.includes(name+' · ')));
    assert.equal(lesson.id==='boom-done',allHit,
       `${role} ${chapter} ${seed} ${local} ${lesson.id}`);
    if(local>=4.001&&local<4.8)assert.equal(lesson.id,'boom-kb');

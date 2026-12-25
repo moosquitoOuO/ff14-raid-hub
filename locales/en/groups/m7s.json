@@ -231,7 +231,21 @@
     "雷擊：八人各有半徑 6 米點名": "Electrogenetic Force: all eight get 6y spreads",
     "顯示團傷節奏與狂暴時間；只練走位，不模擬治療、減傷或輸出檢定。": "Shows raidwide timing and enrage. Positioning only; no healing, mitigation or DPS checks.",
     "颶風狂暴前：全隊集火擊殺四花芽": "Before Hurricane Force enrage: party focuses four adds",
-    "（提示節奏，不計傷害）": " (timing cue, damage not calculated)"
+    "（提示節奏，不計傷害）": " (timing cue, damage not calculated)",
+    "種彈炸裂前：先到安全區等待點名": "Before Strange Seeds: wait in the safe zone for the markers",
+    "種彈炸裂：第 1 輪奇數放花": "Strange Seeds: wave 1 odd flower placement",
+    "種彈炸裂：等待下一輪點名": "Strange Seeds: wait for the next markers",
+    "閃過第 4 輪花線：回安全區": "Dodge no. 4 flower lines: return to a safe zone",
+    "等待第五輪兩人分攤點名": "Wait for wave 5 pair-stack markers",
+    "第五輪分攤後：牆線尚未消失": "After wave 5 stacks: keep tethers until release",
+    "你是這輪分攤點名，與固定搭檔分攤；冰花將留在你實際站的位置。": "You have this wave’s stack marker. Stack with your fixed partner; the flower will remain at your actual position.",
+    "你未被點名，仍要與被點名的固定搭檔一起分攤。": "You are not marked. Still stack with your marked fixed partner.",
+    "種彈炸裂：第 2 輪偶數放花": "Strange Seeds: wave 2 even flower placement",
+    "種彈炸裂：第 3 輪奇數放花": "Strange Seeds: wave 3 odd flower placement",
+    "種彈炸裂：第 4 輪偶數放花": "Strange Seeds: wave 4 even flower placement",
+    "閃過第 1 輪花線，同時準備下一點名": "Dodge no. 1 flower lines while preparing next markers",
+    "閃過第 2 輪花線，同時準備下一點名": "Dodge no. 2 flower lines while preparing next markers",
+    "閃過第 3 輪花線，同時準備下一點名": "Dodge no. 3 flower lines while preparing next markers"
   },
   "keep": {}
 }

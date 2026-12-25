@@ -633,7 +633,25 @@
     "低氣壓": "Thermal Low",
     "低氣壓已解除": "Thermal Low removed",
     "綠球爆炸波及非分工者 ": "Green orb explosion hit an unassigned player ",
-    " 中灼熱。": " has Searing Wind."
+    " 中灼熱。": " has Searing Wind.",
+    "乙太炸彈": "Viscous Aetheroplasm",
+    "乙太炸彈：": "Viscous Aetheroplasm: ",
+    "乙太炸彈 ": "Viscous Aetheroplasm ",
+    "出現": " appears",
+    "風神全體傷": "Garuda raidwide",
+    "火神全體傷": "Ifrit raidwide",
+    "泰坦全體傷": "Titan raidwide",
+    "確認蠻神出現後才移動。": "Wait for the primal to appear before moving.",
+    "救牢；D 向西閃→回 D": "Break gaol; dodge west of D, then return",
+    "乙太波動已結算。": "Aetheric Boom resolves.",
+    "紫球出現。": "Purple orbs appear.",
+    " 紫球未處理；兩球已匯合": " purple pair unresolved; the orbs converged",
+    "必須完成 AB 並補血後才接 AD": "Resolve AB and receive healing before AD",
+    "紫球分攤組未集合：": "Purple stack group not gathered: ",
+    "紫球爆炸波及非分工者：": "Purple explosion hit an unassigned player: ",
+    "觸碰一顆，解除整對": "Touch either orb; resolve pair",
+    "紫球": "Aetheroplasm",
+    "乙太波動": "Aetheric Boom"
   },
   "keep": {}
 }

@@ -148,7 +148,7 @@ test('preview tethers can be recovered, then lock to the wall and tick again on 
  const tooLong={tethers:[{role:'D3',expected:'D3',at:[0,-25]}],tethersPreview:true};
  assert.ok(resolve({tetherFix:true,tetherLimit:5.5},pos,tooLong).some(f=>f.who==='D3'));
 });
-test('P2 weapon cue precedes first flare; wall jump overlaps a cloud packet; next bloom follows previous beam by 0.3s',()=>{
+test('P2 weapon cue precedes first flare; wall jump overlaps cloud packet; actual source bloom and fifth-stack timing',()=>{
  const [,p2]=getPhases('overlaps');
  const tell=p2.steps.findIndex(s=>s.name.includes('先記住武器'));
  const firstFlare=p2.steps.findIndex(s=>s.flare);
@@ -160,10 +160,19 @@ test('P2 weapon cue precedes first flare; wall jump overlaps a cloud packet; nex
  assert.ok(p2.steps[jump].hazards.every(h=>h.r===8));
  for(const [i,s] of p2.steps.entries()){
    if(!s.name.includes('同時準備下一點名'))continue;
-   assert.equal(s.sec,4.7);
-   assert.equal(p2.steps[i+1].sec,.3);
+   assert.ok(s.sec>=4.60&&s.sec<=4.66);
+   assert.ok(p2.steps[i+1].sec>=.33&&p2.steps[i+1].sec<=.39);
    assert.ok(s.bloomBlast&&p2.steps[i+1].bloom);
  }
+ const fourth=p2.steps.find(s=>s.name.includes('第 4 輪花線：回安全區'));
+ const wait=p2.steps.find(s=>s.name.includes('等待第五輪'));
+ const stack=p2.steps.find(s=>s.name.includes('種彈重擊：第五輪'));
+ const release=p2.steps.find(s=>s.name.includes('第五輪分攤後'));
+ const last=p2.steps.find(s=>s.name.includes('離開最後一組花線'));
+ assert.deepEqual(fourth.timeline,[308.997,313.647]);assert.equal(fourth.marks,undefined);assert.deepEqual(wait.timeline,[313.647,313.853]);assert.equal(wait.marks,undefined);assert.ok(wait.skipCoach);
+ assert.deepEqual(stack.timeline,[313.853,318.842]);assert.equal(stack.sec,4.989);assert.equal(stack.marks.length,4);assert.equal(stack.tetherRelease,undefined);
+ assert.deepEqual(release.timeline,[318.842,320.310]);assert.equal(release.sec,1.468);assert.ok(release.tetherRelease&&release.tetherThreat);
+ assert.deepEqual(last.timeline,[320.310,323.532]);assert.equal(last.sec,3.222);assert.ok(last.bloomBlast&&!last.tetherThreat);
 });
 test('P1 ranged bait partners use the same available diagonal corners and flowers spawn before that first bait',async()=>{
  const {startP1Adds,moveP1Adds}=await import('../../src/content/raids/m7s/realtime/rules.mjs');

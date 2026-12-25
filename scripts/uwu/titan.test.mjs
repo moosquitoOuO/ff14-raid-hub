@@ -216,7 +216,7 @@ const between=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 for(const seed of [0,1,8,9,16,17,24,25]){
  const t=T("MT","gaol",seed),m=seed&1?-1:1,p=(x,y)=>rot([x,y],seed);
  till(t,0);
- assert.equal(t.snapshot().units.filter(u=>/^waymark/.test(u.id)).length,3);
+ assert.deepEqual(t.snapshot().units.filter(u=>u.waymark).map(u=>[u.label,u.x,u.y]),[["A",0,-36],["B",36,0],["C",0,36],["D",-36,0],["1",0,0],["2",0,-92],["3",65,-63]]);
  assert.equal(t.snapshot().units.filter(u=>/^rock[0-9]/.test(u.id)).length,0);
  go(t,2.37,p(m*3,-18));
  const field=t.snapshot().activeDangers.filter(d=>d.label==="擊退落進落石");
