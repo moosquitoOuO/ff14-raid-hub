@@ -69,10 +69,11 @@ try{
     await frame.click(p4?'#tea-start':'#start');
     await frame.waitForFunction(c=>document.querySelector(c)?.dataset.lessonPage==='1',{timeout:15000},card);
     const frozen=await snap();
-    for(let step=1;step<=3;step++){
-     const check=await frame.$eval(card,c=>{const r=c.getBoundingClientRect(),b=c.closest('.arena-box,.p4-canvas-wrap').getBoundingClientRect();return [c.dataset.lessonPage,r.width>0&&r.height>0&&r.top>=b.top-2&&r.bottom<=b.bottom+2&&r.left>=b.left-2&&r.right<=b.right+2]});
+    const total=Number(await frame.$eval(card,c=>c.dataset.lessonTotal));
+    for(let step=1;step<=total;step++){
+     const check=await frame.$eval(card,c=>{const r=c.getBoundingClientRect(),b=c.closest('.arena-box,.p4-canvas-wrap').getBoundingClientRect();return [c.dataset.lessonIndex,r.width>0&&r.height>0&&r.top>=b.top-2&&r.bottom<=b.bottom+2&&r.left>=b.left-2&&r.right<=b.right+2]});
      assert.deepEqual(check,[String(step),true]);assert.deepEqual(await snap(),frozen,'teaching time/position changed while fullscreen');
-     if(step<3)await frame.click(card+' .lina-lesson-next');
+     if(step<total)await frame.click(card+' .lina-lesson-next');
     }
     await frame.click(resume);await frame.waitForFunction(c=>document.querySelector(c).hidden,{timeout:15000},card);teachVerified=true;
    }

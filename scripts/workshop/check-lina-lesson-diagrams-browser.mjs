@@ -1,3 +1,4 @@
+import {reachLessonKind,reachLessonAction} from './lesson-action-helper.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -47,12 +48,12 @@ try{
    assert.equal(await p.$eval(card,c=>c.querySelector('.lina-mentor').dataset.pose),'listen');
    await p.waitForFunction(c=>{const i=document.querySelector(c+' .lina-mentor-portrait');return i?.complete&&i.naturalWidth>0;},{},card);
    const before=await snapshot(p,raid);assert(before.paused);if(raid==='tea')assert(before.native>0,'actual WebGL');
-   await p.click(card+' .lina-lesson-next');
+   assert(await reachLessonKind(p,card,'diagram'));
    assert.equal(await p.$eval(card,c=>c.dataset.lessonPage),'2');
    assert.equal(await p.$eval(card,c=>c.querySelector('.lina-mentor').dataset.pose),raid==='dsr'?'divide':'explain');
    await p.waitForFunction(c=>{const i=document.querySelector(c+' .lina-mentor-portrait');return i?.complete&&i.naturalWidth>0;},{},card);
    await p.waitForFunction(c=>{const im=document.querySelector(c+' .lina-diagram-preview img');return im?.complete&&im.naturalWidth>0;},{},card);
-   if(raid==='dsr')await p.waitForSelector(card+' .lina-diagram-failure',{visible:true});
+   assert.equal(await p.$$(card+' .lina-diagram-figure').then(x=>x.length),1);
    const data=await p.$eval(card,c=>({url:c.querySelector('.lina-diagram-image').src,copy:c.querySelector('.lina-diagram-note').textContent,caption:c.querySelector('.lina-diagram-caption').textContent}));
    assert.equal(data.url,base+locale+diagramPaths[raid]);assert(locale?data.copy.includes('schematic'):data.copy.includes('並非本次'));assert(locale?data.caption==='Fixture explanation':data.caption==='測試圖例說明');
    const selector=card+' .lina-diagram-preview',view=card+' .lina-diagram-viewer';
@@ -75,7 +76,8 @@ try{
    assert(await p.$eval(selector,b=>document.activeElement===b));assert.equal((await snapshot(p,raid)).time,before.time);
    await p.click(selector);await p.click(view+' button');await p.waitForSelector(view,{hidden:true});
    await p.click(card+' .lina-lesson-prev');assert.equal(await p.$$(card+' .lina-diagram-image').then(a=>a.length),0);
-   await p.click(card+' .lina-lesson-next');await p.click(card+' .lina-lesson-next');assert.equal(await p.$eval(card,c=>c.dataset.lessonPage),'3');
+   assert(await reachLessonKind(p,card,'diagram'));if(raid==='dsr'){await p.click(card+' .lina-lesson-next');await p.waitForSelector(card+' .lina-diagram-failure',{visible:true});}
+   await reachLessonAction(p,card);assert.equal(await p.$eval(card,c=>c.dataset.lessonPage),'3');
    assert.equal(await p.$eval(card,c=>c.querySelector('.lina-mentor').dataset.pose),'notice');
    await p.waitForFunction(c=>{const i=document.querySelector(c+' .lina-mentor-portrait');return i?.complete&&i.naturalWidth>0;},{},card);
    assert.equal(await p.$$(card+' .lina-diagram-image').then(a=>a.length),0);
@@ -88,7 +90,7 @@ try{
    await p.click(card+' .lina-lesson-next');
    if(await p.$(retry)){await p.click(retry);await p.waitForFunction(c=>document.querySelector(c)?.dataset.lessonPage==='1',{},card);assert.equal(await p.$$(card+' .lina-diagram-image').then(a=>a.length),0);assert.equal(await p.$eval(card,c=>c.querySelector('.lina-mentor').dataset.pose),'listen');}
    requests.length=0;await p.reload({waitUntil:'domcontentloaded'});await p.waitForSelector(mode);assert(await p.$eval(card,c=>c.hidden));assert.equal(requests.length,0);assert.equal(await p.$$(card+' .lina-diagram-image').then(a=>a.length),0);
-   if(process.env.DIAGRAM_SCREEN){await p.select(mode,teaching);await p.click(start);await p.waitForFunction(c=>document.querySelector(c)?.dataset.lessonPage==='1',{},card);await p.click(card+' .lina-lesson-next');await p.screenshot({path:'/tmp/diagram-'+raid+'-'+(locale?'en':'tc')+'-preview.png'});await p.click(selector);await p.screenshot({path:'/tmp/diagram-'+raid+'-'+(locale?'en':'tc')+'-zoom.png'});}
+   if(process.env.DIAGRAM_SCREEN){await p.select(mode,teaching);await p.click(start);await p.waitForFunction(c=>document.querySelector(c)?.dataset.lessonPage==='1',{},card);await reachLessonKind(p,card,'diagram');await p.screenshot({path:'/tmp/diagram-'+raid+'-'+(locale?'en':'tc')+'-preview.png'});await p.click(selector);await p.screenshot({path:'/tmp/diagram-'+raid+'-'+(locale?'en':'tc')+'-zoom.png'});}
    assert.deepEqual(errors,[]);console.log('PASS',raid,locale||'tc',width,geo);await p.close();
   }
  }

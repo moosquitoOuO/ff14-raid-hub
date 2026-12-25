@@ -1,3 +1,4 @@
+import {reachLessonKind,reachLessonAction} from './lesson-action-helper.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import http from 'node:http';import path from 'node:path';
 import puppeteer from 'puppeteer-core';
@@ -14,7 +15,15 @@ const hosts=[
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const read=p=>p.evaluate(()=>window.__TEA_SIM__.getState());
 const body=(p,card)=>p.$eval(card,c=>c.querySelector('.lina-lesson-body')?.textContent||'');
-const action=async(p,card)=>{await p.click(card+' .lina-lesson-next');await p.click(card+' .lina-lesson-next');};
+const action=reachLessonAction;
+async function observation(p,card){
+ let text='';
+ while(await p.$eval(card,c=>c.dataset.lessonKind==='observe')){
+  text+=await body(p,card);await p.click(card+' .lina-lesson-next');
+ }
+ while(await p.$eval(card,c=>Number(c.dataset.lessonIndex)>1))await p.click(card+' .lina-lesson-prev');
+ return text;
+}
 const specific=/你看你身上！(?:有(?:水弱|雷弱)標識欸|水弱和雷弱標識都在)/;
 try{
  for(const [route,card,mode,value,start,resume,native] of hosts){
@@ -25,7 +34,7 @@ try{
    else await p.waitForFunction(()=>window.__TEA2D__);
    await p.select(mode,value);await p.$eval('#tea-seed',e=>{e.value='123';e.dispatchEvent(new Event('change',{bubbles:true}));});await p.click(start);await p.waitForFunction(c=>document.querySelector(c)?.dataset.lessonPage==='1',{},card);
    const state=await read(p);assert.equal(state.seed,123,'actual seed');assert.equal(state.playerRole,role,'actual selected role');
-   assert(!specific.test(await body(p,card)),'opening false status');await action(p,card);await p.click(resume);
+   assert(!specific.test(await observation(p,card)),'opening false status');await action(p,card);await p.click(resume);
   }
   async function jump(stage){
    await p.evaluate(i=>window.__TEA_SIM__.testHooks.jumpToStage(i),stage);
@@ -35,14 +44,14 @@ try{
   await enter('H1');let s=await jump(9);
   const roles=[Object.keys(s.players).find(r=>s.players[r].waterVuln),Object.keys(s.players).find(r=>s.players[r].lightVuln),'MT'];assert(roles[0]&&roles[1]);const observed=new Set();
   for(const role of roles){
-   await enter(role);s=await jump(9);const own=s.players[s.playerRole],text=await body(p,card);
-   if(own.waterVuln){assert.match(text,/有水弱標識欸，這次不能再吃水分攤/);observed.add('water');}else if(own.lightVuln){assert.match(text,/有雷弱標識欸，這次不能再吃雷分攤/);observed.add('lightning');}else{assert(!specific.test(text));observed.add('none');}
+   await enter(role);s=await jump(9);const own=s.players[s.playerRole],first=await body(p,card),text=await observation(p,card);
+   if(own.waterVuln){assert.match(first,/有水弱標識欸，這次不能再吃水分攤/);assert.match(text,/有水弱標識欸，這次不能再吃水分攤/);observed.add('water');}else if(own.lightVuln){assert.match(first,/有雷弱標識欸，這次不能再吃雷分攤/);assert.match(text,/有雷弱標識欸，這次不能再吃雷分攤/);observed.add('lightning');}else{assert(!specific.test(text));observed.add('none');}
    const els=await p.$eval('#partyList',e=>e.querySelector('.is-player')?.textContent||'');if(own.waterVuln)assert(els.includes('水弱'));if(own.lightVuln)assert(els.includes('雷弱'));
-   const t=s.stageElapsed;await p.click(card+' .lina-lesson-next');assert(!specific.test(await body(p,card)));await p.click(card+' .lina-lesson-prev');assert.equal(await body(p,card),text);
+   const t=s.stageElapsed;await reachLessonKind(p,card,'why');assert(!specific.test(await body(p,card)));while(await p.$eval(card,c=>Number(c.dataset.lessonIndex)>1))await p.click(card+' .lina-lesson-prev');assert.equal(await observation(p,card),text);
    await wait(150);assert.equal((await read(p)).stageElapsed,t);
    await action(p,card);await p.click(resume);
    // Actual second split snapshot may differ from the third; validate again.
-   const second=await jump(6),ownSecond=second.players[second.playerRole],copySecond=await body(p,card);
+   const second=await jump(6),ownSecond=second.players[second.playerRole],copySecond=await observation(p,card);
    if(ownSecond.waterVuln)assert.match(copySecond,/有水弱標識欸，這次不能再吃水分攤/);else if(ownSecond.lightVuln)assert.match(copySecond,/有雷弱標識欸，這次不能再吃雷分攤/);else assert(!specific.test(copySecond));
    await action(p,card);await p.click(resume);
    // Actual mode reset re-arms the previous opening decision and clears its
@@ -67,12 +76,12 @@ try{
   for(let tries=0;tries<10;tries++){
    await p.waitForFunction(c=>!document.querySelector(c).hidden&&document.querySelector(c)?.dataset.lessonReady==='true',{},card);
    const g=await snap(),now=native?g.t:g.time;
-   const copy=await body(p,card),hasPage=await p.$eval(card,c=>c.dataset.lessonPage==='1');
+   const hasPage=await p.$eval(card,c=>c.dataset.lessonPage==='1'),copy=hasPage?await observation(p,card):await body(p,card);
    if(now<8.4){assert.doesNotMatch(copy,/看頭上！你是/);preDice++;}
    if(now>=8.4&&now<20&&hasPage){
     const num=g.actors[g.role].n;assert.match(copy,new RegExp('看頭上！你是 '+num+' 號'));assert.equal(num,4);
     const display=await p.$eval(native?'#status':'#selection',e=>e.textContent);assert(display.includes('4'),'dice must be visible');
-    const t=g.total;await p.click(card+' .lina-lesson-next');assert.doesNotMatch(await body(p,card),/看頭上！你是/);await p.click(card+' .lina-lesson-prev');assert.equal(await body(p,card),copy);assert.equal((await snap()).total,t);got=true;break;
+    const t=g.total;await reachLessonKind(p,card,'why');assert.doesNotMatch(await body(p,card),/看頭上！你是/);while(await p.$eval(card,c=>Number(c.dataset.lessonIndex)>1))await p.click(card+' .lina-lesson-prev');assert.equal(await observation(p,card),copy);assert.equal((await snap()).total,t);got=true;break;
    }
    if(hasPage)await action(p,card);await p.click(resume);
    await p.waitForFunction(c=>document.querySelector(c).hidden,{},card);

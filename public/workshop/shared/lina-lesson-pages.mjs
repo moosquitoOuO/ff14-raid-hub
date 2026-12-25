@@ -90,6 +90,47 @@ export function spokenObservation(title,voice,observe,locale){
  const intro=role?role+'，現在我們來看'+mechanic+'。':'現在來看「'+name+'」這一步。';
  return intro+(body?'\n'+body:'');
 }
+// Separate complete spoken ideas only. Keep punctuation, whitespace, roles,
+// numbers and conditional clauses verbatim; a long indivisible sentence is
+// preferable to changing its meaning. English wording remains intact.
+export function splitLessonSpeech(text,locale){
+ if(!text)return [];
+ if(locale!=='tc')return [text];
+ const chunks=[];let start=0,depth=0;
+ for(let i=0;i<text.length;i++){
+  const ch=text[i];if('「『（【《〈('.includes(ch)){depth++;continue;}
+  if('」』）】》〉)'.includes(ch)){depth=Math.max(0,depth-1);continue;}
+  if(depth||!/[。！？]/.test(ch))continue;
+  // Retain short calls like "你看你身上！" with their following observation.
+  if(ch==='！'&&i-start<14)continue;
+  while(i+1<text.length&&/\s/.test(text[i+1]))i++;
+  chunks.push(text.slice(start,i+1));start=i+1;
+ }
+ if(start<text.length)chunks.push(text.slice(start));
+ return chunks.filter(Boolean);
+}
+export function buildLessonSequence(record,locale,title,voiceLine,base=import.meta.url){
+ const diagrams=lessonDiagrams(record,locale);
+ const mapped=diagrams.length>0,whyPose=mapped?(diagrams.length===2?'divide':'explain'):'think';
+ const authored=[voiceLine,record[locale].observe].filter(Boolean).join('\n\n');
+ const spoken=spokenObservation(title,voiceLine,record[locale].observe,locale);
+ // spokenObservation generates the intro as exactly one new line prepended
+ // to the original authored/live cue. This identity check distinguishes that
+ // generated intro from an authored sentence which happens to say "now".
+ // Always bind it to the first meaningful cue, even with a longer title.
+ const intro=locale==='tc'&&authored&&spoken!==authored&&spoken.endsWith('\n'+authored)?spoken.slice(0,-authored.length):'';
+ const observation=splitLessonSpeech(intro?authored:spoken,locale);
+ if(intro&&observation.length)observation[0]=intro+observation[0];
+
+ return [
+  ...observation.map(text=>({kind:'observe',text,pose:mapped?'listen':'guide'})),
+  ...splitLessonSpeech(record[locale].why,locale).map(text=>({kind:'why',text,pose:whyPose})),
+  ...diagrams.map(diagram=>({kind:'diagram',diagram,pose:whyPose})),
+  // Keep the exact original action together: it can contain atomic live
+  // destination/role instructions and its Continue handler belongs to the trainer.
+  {kind:'action',pose:mapped?'notice':'careful'}
+ ];
+}
 function currentRoute(){
  const phase=document.querySelector('select#phase')?.value||new URLSearchParams(location.search).get('phase')||'';
  return lessonRoute(location.pathname,phase);
@@ -146,7 +187,7 @@ export function mountLessonPages(card,pose){
  }
  function createDiagramImage(d){const image=buildNode('img','lina-diagram-image');image.alt=d.alt;image.draggable=false;image.decoding='async';return image;}
  function openDiagram(d,trigger){
-  if(card.hidden||page!==1||!viewer.hidden)return;
+  if(card.hidden||sequence[page]?.kind!=='diagram'||!viewer.hidden)return;
   zoomTrigger=trigger;priorScroll=card.scrollTop;card.scrollTop=0;
   // The viewer is an in-arena modal, not a separate trainer or document.
   priorInert=[...card.children].filter(n=>n!==viewer).map(n=>[n,n.inert]);
@@ -158,12 +199,10 @@ export function mountLessonPages(card,pose){
   image.src=d.url;closeViewer.focus({preventScroll:true});closeViewer.scrollIntoView({block:'nearest',inline:'nearest'});
  }
  closeViewer.addEventListener('click',()=>closeDiagram());
- function appendDiagrams(locale){
-  const rows=lessonDiagrams(record,locale);if(!rows.length)return;
+ function appendDiagram(d){
   const section=buildNode('section','lina-lesson-diagrams');section.setAttribute('aria-label',labels.diagram);
   section.append(buildNode('strong','lina-diagram-label',labels.diagram),buildNode('div','lina-diagram-note',labels.schematic));
-  for(const d of rows){
-   const figure=buildNode('figure','lina-diagram-figure'),preview=button('lina-diagram-preview','');
+  const figure=buildNode('figure','lina-diagram-figure'),preview=button('lina-diagram-preview','');
    const image=createDiagramImage(d);
    preview.setAttribute('aria-label',labels.enlarge+': '+d.alt);
    preview.append(image,buildNode('span','lina-diagram-preview-label',labels.enlarge));
@@ -173,13 +212,12 @@ export function mountLessonPages(card,pose){
    image.addEventListener('error',()=>{if(image.isConnected)preview.replaceWith(buildNode('div','lina-diagram-failure',labels.diagramFailed));updateScrollHint();},{once:true});
    preview.addEventListener('click',()=>openDiagram(d,preview));
    image.src=d.url;
-  }
   detailBody.append(section);
  }
  function fallback(reason){notice.hidden=false;notice.textContent=labels[reason];card.dataset.lessonStatus=reason;}
  function clearFallback(){notice.hidden=true;notice.textContent='';delete card.dataset.lessonStatus;}
- let page=0,record=null,open=false,pending=false,requestId=0,previousDisabled=false,voiceLine='';
- const blocked=()=>!card.hidden&&(pending||!!record&&page<2||!viewer.hidden);
+ let page=0,sequence=[],record=null,open=false,pending=false,requestId=0,previousDisabled=false,voiceLine='';
+ const blocked=()=>!card.hidden&&(pending||!!record&&sequence[page]?.kind!=='action'||!viewer.hidden);
  function setPending(value){
   if(value===pending)return;pending=value;
   if(value){previousDisabled=!!resume?.disabled;if(resume)resume.disabled=true;card.dataset.lessonLoading='true';detail.hidden=false;nav.hidden=true;detailTitle.textContent=labels.loading;detailBody.textContent='';detailBody.hidden=true;card.setAttribute('aria-busy','true');card.setAttribute('aria-labelledby',detailTitle.id);card.removeAttribute('aria-describedby');}
@@ -187,26 +225,25 @@ export function mountLessonPages(card,pose){
  }
  function render(focus=false){
   closeDiagram(false);
-  if(!record){delete card.dataset.lessonPage;delete card.dataset.lessonId;delete card.dataset.lessonIllustrated;updateScrollHint();detail.hidden=nav.hidden=true;detailBody.replaceChildren();restoreAria();return;}
-  const locale=document.documentElement.lang.toLowerCase().startsWith('en')?'en':'tc',action=page===2;
-  card.dataset.lessonPage=String(page+1);card.dataset.lessonId=record.id;
+  if(!record){delete card.dataset.lessonPage;delete card.dataset.lessonIndex;delete card.dataset.lessonTotal;delete card.dataset.lessonKind;delete card.dataset.lessonId;delete card.dataset.lessonIllustrated;updateScrollHint();detail.hidden=nav.hidden=true;detailBody.replaceChildren();restoreAria();return;}
+  // Existing CSS uses 1/2/3 as semantic stage selectors, not ordinal pages.
+  // lessonIndex/lessonTotal are the actual navigation counters.
+  const step=sequence[page],action=step.kind==='action',illustrated=step.kind==='diagram';
+  card.dataset.lessonPage=action?'3':step.kind==='observe'?'1':'2';card.dataset.lessonIndex=String(page+1);card.dataset.lessonTotal=String(sequence.length);card.dataset.lessonKind=step.kind;card.dataset.lessonId=record.id;
   detail.hidden=action;nav.hidden=false;prev.hidden=page===0;next.hidden=action;
-  detailTitle.textContent=(title?.textContent?title.textContent+' · ':'')+(page===0?labels.observe:labels.why);
+  detailTitle.textContent=(title?.textContent?title.textContent+' · ':'')+(step.kind==='observe'?labels.observe:illustrated?labels.diagram:labels.why);
   if(action)restoreAria();else{card.setAttribute('aria-labelledby',detailTitle.id);card.setAttribute('aria-describedby',detailBody.id);}
-  const spoken=page===0?spokenObservation(title?.textContent,voiceLine,record[locale].observe,locale):record[locale].why;
-  detailBody.replaceChildren(buildNode('div','lina-lesson-speech',spoken));
-  if(page===1)appendDiagrams(locale);
-  counter.textContent=(page+1)+'/3';counter.setAttribute('aria-label',action?labels.action:detailTitle.textContent);
+  detailBody.replaceChildren();
+  if(illustrated)appendDiagram(step.diagram);
+  else if(!action)detailBody.append(buildNode('div','lina-lesson-speech',step.text));
+  counter.textContent=(page+1)+'/'+sequence.length;counter.setAttribute('aria-label',action?labels.action:detailTitle.textContent);
   detailBody.scrollTop=0;card.scrollTop=0;
-  const mappedDiagrams=lessonDiagrams(record,locale);
-  // Only an actual matched Why step needs the illustration-first layout.
-  card.toggleAttribute('data-lesson-illustrated',page===1&&mappedDiagrams.length>0);
-  requestAnimationFrame(updateScrollHint);
-  pose((mappedDiagrams.length?['listen',mappedDiagrams.length===2?'divide':'explain','notice']:['guide','think','careful'])[page]);
+  card.toggleAttribute('data-lesson-illustrated',illustrated);
+  requestAnimationFrame(updateScrollHint);pose(step.pose);
   if(focus)(action?resume:next)?.focus({preventScroll:true});
  }
  function reset(){
-  open=false;record=null;voiceLine='';page=0;requestId++;setPending(false);clearFallback();delete card.dataset.lessonReady;render();
+  open=false;record=null;sequence=[];voiceLine='';page=0;requestId++;setPending(false);clearFallback();delete card.dataset.lessonReady;render();
  }
  function show(identity='',voiceContext=null){
   if(card.hidden)return;
@@ -223,7 +260,7 @@ export function mountLessonPages(card,pose){
    setPending(false);const primaryBody=card.querySelector('#mentor2d-copy');
    const firstLine=route.raid==='tea'&&route.phase==='p15'?primaryBody?.textContent.split('\n')[0]:'';
    record=selectLesson(rows,route,locale,[title?.textContent,identity,firstLine,visibleText]);
-   page=0;render(!!record);if(!record){fallback(available?'unmatched':'unavailable');resume?.focus({preventScroll:true});}card.dataset.lessonReady='true';
+   sequence=record?buildLessonSequence(record,locale,title?.textContent,voiceLine):[];page=0;render(!!record);if(!record){fallback(available?'unmatched':'unavailable');resume?.focus({preventScroll:true});}card.dataset.lessonReady='true';
   });
  }
  cards.set(card,{show,reset,blocked});
@@ -232,7 +269,7 @@ export function mountLessonPages(card,pose){
  document.querySelector('select#phase')?.addEventListener('change',()=>{const route=currentRoute();if(route)fetchFamily(route.family);});
  new MutationObserver(()=>{if(card.hidden)reset();}).observe(card,{attributes:true,attributeFilter:['hidden']});
  prev.addEventListener('click',e=>{e.stopPropagation();if(record&&page>0&&viewer.hidden){page--;render(true);}});
- next.addEventListener('click',e=>{e.stopPropagation();if(record&&page<2&&viewer.hidden){page++;render(true);}});
+ next.addEventListener('click',e=>{e.stopPropagation();if(record&&page<sequence.length-1&&viewer.hidden){page++;render(true);}});
  // Existing sidebar and keyboard pause toggles may also resume an engine.
  // While this specific mentor decision is loading/paged, reserve resume for
  // its original final action; retry, exit, role changes and camera stay live.
