@@ -1,5 +1,12 @@
 [
   {
+    "id": "editorial-photo-gallery",
+    "date": "2026-12-25",
+    "category": "interface",
+    "tc": "固定團相簿改為刊物式照片編排，保留原始比例及原尺寸檢視；回報頁改為簡潔表單，兩者同步米黃淺色及深色主題。",
+    "en": "Refresh the static photo album with editorial photo spreads, uncropped images and full-size viewing; streamline the feedback form and match both pages to the warm paper and dark themes."
+  },
+  {
     "id": "editorial-raid-hub",
     "date": "2026-12-24",
     "category": "interface",

@@ -14,7 +14,7 @@ export function App() {
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const simMode = /\/sim\/?$/.test(location.pathname);
-  const editorial = location.pathname === "/" || /^(?:\/category(?:\/|$)|\/raid(?:\/|$)|\/workshop\/?$)/.test(location.pathname);
+  const editorial = location.pathname === "/" || location.pathname === "/gallery" || location.pathname === "/feedback" || /^(?:\/category(?:\/|$)|\/raid(?:\/|$)|\/workshop\/?$)/.test(location.pathname);
 
   return (
     <div className={`app-shell${simMode ? " sim-mode" : location.pathname === "/" ? " cinematic-shell editorial-shell" : editorial ? " editorial-shell" : ""}`}>
