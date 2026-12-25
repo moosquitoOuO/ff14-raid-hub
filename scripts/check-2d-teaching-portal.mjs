@@ -116,7 +116,7 @@ async function geometry(page,f,locale,tag){
  assert.ok(s.font>=16,tag+' tiny instructions');
  assert.ok(s.explicitName===(locale==='en'?'Lina':'霜璃娜'),tag+' localized mentor name '+s.explicitName);
  assert.equal(s.mentorIntro,'',tag+' generic motivational filler');
- assert.match(s.asset,/\/shared\/lina-(mentor|think|careful|encourage)\.webp$/);
+ assert.match(s.asset,/\/shared\/lina-(mentor|think|careful|encourage|listen|explain|divide|notice)\.webp$/);
  assert.ok(s.title.length&&s.body.length>3,tag+' empty guidance');
  assert.ok(s.scrollWidth<=s.innerWidth+2,tag+' iframe horizontal overflow');
  const overlaps=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2;

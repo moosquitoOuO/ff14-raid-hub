@@ -1,5 +1,12 @@
 [
   {
+    "id": "simulator-editorial-practice-desk",
+    "date": "2026-12-25",
+    "category": "interface",
+    "tc": "全站 2D 與 3D 模擬器的內部設定、狀態欄、按鍵及外層導覽統一刊物風格，新增一致的深色與米黃淺色排版；保留原有走位、演算、判定與全螢幕配置。",
+    "en": "Unify the internal controls, HUD, buttons and surrounding navigation of all 2D and 3D simulators with the editorial dark and warm-paper light palette, preserving movement, mechanics and fullscreen behavior."
+  },
+  {
     "id": "lina-live-coaching-tc",
     "date": "2026-12-25",
     "category": "feature",

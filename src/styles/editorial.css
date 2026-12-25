@@ -1,7 +1,7 @@
 /* Editorial homepage (A), warm paper (B), and practical reading desk (C).
-   All declarations are route-scoped: simulator and native trainer layouts keep
-   the existing tokens, dimensions, focus handling and controls. */
-.editorial-shell {
+   All declarations are route-scoped. The simulator portal chrome shares the
+   desk palette, but not the generic editorial page/heading geometry. */
+:is(.editorial-shell,.sim-editorial-shell) {
   --desk-bg: #181b1e;
   --desk-panel: #24292e;
   --desk-paper: #292d30;
@@ -36,7 +36,7 @@
   --home-muted:var(--desk-muted);
   --home-line:var(--desk-rule);
 }
-html[data-theme="light"] .editorial-shell {
+html[data-theme="light"] :is(.editorial-shell,.sim-editorial-shell) {
   --desk-bg:#f1eadd;
   --desk-panel:#f8f1e5;
   --desk-paper:#e8ddc8;
@@ -581,4 +581,128 @@ html[data-theme="light"] .editorial-shell .feedback-page .feedback-form button[t
 .editorial-shell .feedback-page .feedback-success:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
 @media(max-width:820px) {
   .editorial-shell .feedback-page { width:calc(100% - 30px); padding-block:20px 44px; }
+}
+
+/* Simulator portal chrome: the play surface stays in its independently sized
+   iframe. Share the reading desk's colors and restrained controls without
+   inheriting its document max-width, header heights or page spacing. */
+.sim-editorial-shell .site-header {
+  background:var(--header-bg); border-color:var(--desk-rule); box-shadow:none;
+}
+.sim-editorial-shell .site-header .brand-title { letter-spacing:.035em; }
+.sim-editorial-shell .site-footer {
+  background:transparent; border-color:var(--desk-rule);
+}
+.sim-editorial-shell .muted { color:var(--desk-muted); }
+.sim-editorial-shell .ghost-btn {
+  background:transparent; border:1px solid var(--desk-rule); border-radius:3px;
+  color:var(--desk-ink); box-shadow:none;
+}
+.sim-editorial-shell .ghost-btn:hover {
+  background:var(--desk-hover); border-color:var(--line-strong); color:var(--desk-accent);
+}
+
+/* The 2D host stays a viewport-height flex column with a full-width frame. */
+.sim-editorial-shell .sim-shell {
+  color:var(--desk-ink); background:var(--desk-bg);
+}
+.sim-editorial-shell .sim-toolbar {
+  flex:none; background:var(--desk-panel); border-bottom-color:var(--desk-rule);
+  padding-block:6px;
+}
+.sim-editorial-shell .sim-toolbar-group { min-width:0; }
+.sim-editorial-shell .sim-toolbar-group label { color:var(--desk-muted); }
+.sim-editorial-shell .sim-toolbar-group select {
+  color:var(--desk-ink); background:var(--desk-bg); border:1px solid var(--desk-rule);
+  border-radius:3px;
+}
+.sim-editorial-shell .sim-phase-title {
+  color:var(--desk-ink); font-weight:700; letter-spacing:.015em;
+}
+.sim-editorial-shell .sim-toolbar .sim-desktop-back,
+.sim-editorial-shell .sim-disclaimer summary { color:var(--desk-muted); border-color:transparent; }
+.sim-editorial-shell .sim-disclaimer summary:hover,
+.sim-editorial-shell .sim-desktop-back:hover { color:var(--desk-accent); }
+.sim-editorial-shell .sim-disclaimer > p {
+  background:var(--desk-panel); color:var(--desk-ink);
+  border-color:var(--line-strong); border-radius:3px; box-shadow:0 8px 24px #0003;
+}
+.sim-editorial-shell .sim-toolbar .tab-row a {
+  display:inline-flex; align-items:center; justify-content:center; color:var(--desk-muted);
+  background:transparent; border:0; border-bottom:2px solid transparent;
+  border-radius:0; padding-block:6px;
+}
+.sim-editorial-shell .sim-toolbar .tab-row a.active {
+  border-bottom-color:var(--desk-accent); color:var(--desk-accent);
+}
+.sim-editorial-shell .sim-toolbar .tab-row a:hover { background:var(--desk-hover); color:var(--desk-ink); }
+.sim-editorial-shell :is(.sim-toolbar-group:last-child,.workshop-game-toolbar .card-actions) > button.ghost-btn {
+  color:#211e19; background:#d3b982; border-color:#d3b982;
+}
+html[data-theme="light"] .sim-editorial-shell :is(.sim-toolbar-group:last-child,.workshop-game-toolbar .card-actions) > button.ghost-btn {
+  color:#fffaf0; background:var(--desk-accent); border-color:var(--desk-accent);
+}
+.sim-editorial-shell :is(.sim-toolbar-group:last-child,.workshop-game-toolbar .card-actions) > button.ghost-btn:hover { filter:brightness(1.1); }
+.sim-editorial-shell .phase-navigation--simulator {
+  flex:none; background:var(--desk-bg); border-color:var(--desk-rule);
+}
+.sim-editorial-shell .phase-navigation--simulator .phase-page-link {
+  color:var(--desk-ink); background:transparent; border-color:transparent;
+  border-radius:3px; padding-block:4px;
+}
+.sim-editorial-shell .phase-navigation--simulator .phase-page-link:hover {
+  color:var(--desk-accent); background:var(--desk-hover);
+}
+.sim-editorial-shell .phase-navigation--simulator .phase-page-direction { color:var(--desk-muted); }
+.sim-editorial-shell .phase-navigation--simulator .phase-page-link--next {
+  justify-content:flex-end; text-align:right;
+}
+.sim-editorial-shell .sim-focus-hint {
+  background:var(--desk-panel); border-color:var(--line-strong);
+  color:var(--desk-ink); border-radius:3px;
+}
+
+/* 3D workshop parent: compact editorial title and toolbar, then a clear ruled
+   controls index. The pre-existing trainer width/height/fullscreen rules and
+   iframe focus/scroll handling remain untouched. */
+.sim-editorial-shell .workshop-trainer .back-link { color:var(--desk-muted); }
+.sim-editorial-shell .workshop-trainer .workshop-tool-heading {
+  padding:0 0 12px; margin-bottom:12px; background:transparent;
+  border:0; border-bottom:1px solid var(--desk-rule); border-radius:0; box-shadow:none;
+}
+.sim-editorial-shell .workshop-tool-heading > div { min-width:0; }
+.sim-editorial-shell .workshop-tool-heading .eyebrow {
+  border:0; border-radius:0; background:transparent; color:var(--desk-accent);
+  padding:0; font-size:.74rem; letter-spacing:.04em;
+}
+.sim-editorial-shell .workshop-tool-heading h1 {
+  margin:4px 0; line-height:1.28; color:var(--desk-ink);
+  font-size:clamp(1.4rem,3vw,2rem); letter-spacing:.015em;
+}
+.sim-editorial-shell .workshop-tool-heading .workshop-strategy {
+  margin:4px 0 6px; color:var(--desk-accent);
+}
+.sim-editorial-shell .workshop-tool-heading .lede { color:var(--desk-muted); line-height:1.6; }
+.sim-editorial-shell .workshop-game-shell {
+  background:var(--desk-panel); border-color:var(--desk-rule); border-radius:3px; box-shadow:none;
+}
+.sim-editorial-shell .workshop-game-shell:fullscreen { border:0; border-radius:0; }
+.sim-editorial-shell .workshop-game-toolbar { background:var(--desk-panel); border-color:var(--desk-rule); }
+.sim-editorial-shell .workshop-instructions {
+  background:transparent; border:0; border-block-start:1px solid var(--desk-rule);
+  border-radius:0; padding:18px 0; box-shadow:none;
+}
+.sim-editorial-shell .workshop-instructions dl > div {
+  border:0; border-block-start:1px solid var(--desk-rule); border-radius:0;
+  padding:9px 0; min-width:0;
+}
+.sim-editorial-shell .workshop-instructions dd { overflow-wrap:anywhere; }
+.sim-editorial-shell .workshop-instructions kbd { border-radius:2px; }
+@media (max-width:680px) {
+  .sim-editorial-shell .phase-navigation--simulator .phase-page-link--next {
+    align-items:flex-end; justify-content:center;
+  }
+}
+@media (max-width:420px) {
+  .sim-editorial-shell .sim-toolbar .tab-row a { padding-inline:5px; }
 }
