@@ -1,5 +1,12 @@
 [
   {
+    "id": "lina-workshop-wishing-well",
+    "date": "2026-12-24",
+    "category": "feature",
+    "tc": "璃娜工作坊新增固團專屬許願池，使用 Q 版璃娜與私人提案表單，供站主核對及審閱願望。",
+    "en": "Add Lina's Wishing Well to the Workshop: a private request form with chibi Lina, for the site maintainer to review static members' wishes."
+  },
+  {
     "id": "site-changelog",
     "date": "2026-12-24",
     "category": "feature",

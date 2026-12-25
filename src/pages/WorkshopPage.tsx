@@ -1,6 +1,7 @@
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { WorkshopGlyph } from "../components/WorkshopGlyph";
+import { WorkshopWish } from "../components/WorkshopWish";
 import { workshopSections, workshopTools, type WorkshopTool } from "../data/workshop";
 import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 import { assetUrl } from "../lib/assetUrl";
@@ -22,6 +23,8 @@ export function WorkshopPage() {
         </div>
         <div className="workshop-intro-mark"><WorkshopGlyph /></div>
       </section>
+
+      <WorkshopWish />
 
       {workshopSections.map(section => (
         <section className="workshop-section" key={section.id} aria-labelledby={`workshop-section-${section.id}`} data-workshop-section={section.id}>

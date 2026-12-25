@@ -1,0 +1,25 @@
+{
+  "translations": {
+    "請填寫有效的遊戲角色名稱和願望，並確認字數。": "Enter a valid in-game character name and wish within the length limits.",
+    "目前許願太多了，請稍後重試。你填寫的內容仍在。": "The wishing well is busy. Please try again later; your text is still here.",
+    "暫時無法送出願望。你填寫的內容仍在，請稍後重試。": "Could not send your wish. Your text is still here; please try again later.",
+    "尚未確認願望是否送出，你填寫的內容仍在，可以重試。": "Delivery could not be confirmed. Your text is still here; you can try again.",
+    "璃娜的許願池": "Lina's Wishing Well",
+    "想練習哪個機制？有什麼小工具想加入工作坊？把你的想法告訴璃娜吧。": "Which mechanic would you like to practise? What tool should we add to the Workshop? Tell Lina your ideas.",
+    "早八健康步道 · 固團專屬": "Early Eight Trail · Static members only",
+    "角色名稱與願望僅供站主私下核對及審閱，不會公開。只會考慮固團成員的願望；填寫角色名稱不代表已驗證身分，也不保證實現。請勿填寫真實姓名、帳號或其他個人資料。": "Your character name and wish are private to the site maintainer. Only wishes from static members will be considered; a character name does not verify membership or guarantee fulfilment. Please do not enter your real name, account details or other personal information.",
+    "願望已送出": "Wish submitted",
+    "將由站主核對固團身分並審閱。": "The site maintainer will check static membership and review your wish.",
+    "願望編號：": "Wish reference: ",
+    "再許一個願望": "Make another wish",
+    "遊戲角色名稱（必填）": "In-game character name (required)",
+    "你在固團使用的角色名稱": "Your character name in the static",
+    "你的願望（必填）": "Your wish (required)",
+    "例如：希望能練習某個階段的特殊分工……": "Example: I would like to practise a specific phase or role assignment…",
+    "此欄留空": "Leave this field blank",
+    "正在送出願望…": "Sending your wish…",
+    "許下願望": "Make a wish",
+    "收起許願池": "Close the wishing well",
+    "打開許願池": "Open the wishing well"
+  }
+}
