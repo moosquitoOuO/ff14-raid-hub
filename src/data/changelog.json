@@ -1,5 +1,12 @@
 [
   {
+    "id": "tea-p3-centered-fullscreen",
+    "date": "2026-12-24",
+    "category": "interface",
+    "tc": "絕亞 P3 3D 全螢幕改採 P2 的置中排版，限制資訊欄寬度並保留狹窄視窗的直向排列。",
+    "en": "Center the TEA P3 3D trainer in fullscreen like P2, with a bounded sidebar and a stacked layout on narrow windows."
+  },
+  {
     "id": "lina-workshop-wishing-well",
     "date": "2026-12-24",
     "category": "feature",
