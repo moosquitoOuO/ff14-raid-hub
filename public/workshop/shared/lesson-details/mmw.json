@@ -35,11 +35,11 @@
     },
     "tc": {
       "observe": "看看身上的翅膀標記，有倒數喔！倒數到 0 時，你會朝角色臉朝的方向飛出 34 米。起飛後就不能轉彎了。",
-      "why": "先找安全角，再到它的對角站好，面向安全角等起飛。注意，畫上的翼彈會固定向右飛；它和你飛的方向是兩件不同的事。"
+      "why": "先找安全角，再到它的對角站好，面向安全角等起飛。注意，畫上的翼彈會固定向右飛；它和你飛的方向是兩件不同的事。起飛從實際對角數字標點內起步，不要站到場邊。"
     },
     "en": {
       "observe": "Your Wingmark launches you 34y along your facing when its timer expires; you cannot steer in flight.",
-      "why": "After finding the safe corner, start opposite and face it before expiry. Your facing-based flight is separate from the painted bomb’s fixed travel direction."
+      "why": "After finding the safe corner, start opposite and face it before expiry. Your facing-based flight is separate from the painted bomb’s fixed travel direction. Launch from within the actual opposite numbered waymark, not from the arena edge."
     },
     "source": "https://xivstrat.cn/07/m6s/p5",
     "diagrams": [
@@ -70,11 +70,11 @@
     },
     "tc": {
       "observe": "看看身上的翅膀標記，有倒數喔！倒數到 0 時，你會朝角色臉朝的方向飛出 34 米。起飛後就不能轉彎了。",
-      "why": "先找安全角，再到它的對角站好，面向安全角等起飛。注意，畫上的翼彈會固定向右飛；它和你飛的方向是兩件不同的事。"
+      "why": "先找安全角，再到它的對角站好，面向安全角等起飛。注意，畫上的翼彈會固定向右飛；它和你飛的方向是兩件不同的事。起飛從實際對角數字標點內起步，不要站到場邊。"
     },
     "en": {
       "observe": "Your Wingmark launches you 34y along your facing when its timer expires; you cannot steer in flight.",
-      "why": "After finding the safe corner, start opposite and face it before expiry. Your facing-based flight is separate from the painted bomb’s fixed travel direction."
+      "why": "After finding the safe corner, start opposite and face it before expiry. Your facing-based flight is separate from the painted bomb’s fixed travel direction. Launch from within the actual opposite numbered waymark, not from the arena edge."
     },
     "source": "https://xivstrat.cn/07/m6s/p1",
     "diagrams": [
@@ -2238,11 +2238,11 @@
     },
     "tc": {
       "observe": "每輪選一位坦補和一位輸出放花。注意，前一朵花的米字線和下一輪放花時間很接近。",
-      "why": "先看是奇數輪還是偶數輪，再找當輪分配的安全點。沒點名就先留開；被點的要一邊躲舊線一邊去放新花，別等舊線完全打完才開始跑。"
+      "why": "先看是奇數輪還是偶數輪，再找當輪分配的安全點。沒點名就先留開；被點的要一邊躲舊線一邊去放新花，別等舊線完全打完才開始跑。坦補偶數輪去靠王的標點：真北朝上時 B 在東北，D 在西南；不是場邊的八方向標。"
     },
     "en": {
       "observe": "Each round marks one tank/healer and one DPS. Previous flower lines and the next placement resolve close together.",
-      "why": "Odd/even assignments separate areas. Unmarked players stay clear, and marked players move to a spot safe from old lines while placing the new flower."
+      "why": "Odd/even assignments separate areas. Unmarked players stay clear, and marked players move to a spot safe from old lines while placing the new flower. On even rounds, the marked tank/healer uses the boss-side waymark: B is northeast and D southwest when true north is up; these are the only two waymarks in this arena."
     },
     "source": "https://xivstrat.cn/07/m7s/p2",
     "diagrams": [
@@ -2408,11 +2408,11 @@
     },
     "tc": {
       "observe": "雙持時兩次放花分別挑整組坦補或輸出。花會打米字線，還會和王的鋼鐵（中心圓）或月環（外圈）重疊。",
-      "why": "被點整組先按指定位置散開放花。接著看看哪裡既沒有花線、也沒被王的招打到，再去那裡。只躲開一種，還會中另一種。"
+      "why": "被點整組先按指定位置散開放花。接著看看哪裡既沒有花線、也沒被王的招打到，再去那裡。只躲開一種，還會中另一種。兩輪都以場地 A 為北：MT／D3 到 1，ST／D4 到 2，H1／D1 到 4，H2／D2 到 3。只有當輪被點者放花，另一人先退出圈。"
     },
     "en": {
       "observe": "In the dual-weapon sequence each full role group places flowers; star lines overlap radial attacks.",
-      "why": "Place flowers separately, then find the intersection of all safe areas rather than dodging only flowers or only the weapon."
+      "why": "Place flowers separately, then find the intersection of all safe areas rather than dodging only flowers or only the weapon. Both rounds use field north (A): MT/D3 go to 1, ST/D4 to 2, H1/D1 to 4, H2/D2 to 3. Only the marked member of each pair places a flower; the other leaves its radius."
     },
     "source": "https://xivstrat.cn/07/m7s/p3"
   },

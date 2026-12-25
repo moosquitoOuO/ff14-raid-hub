@@ -290,4 +290,18 @@ function omegaRun(random,prior){
  steps.push(...last.steps,endpoints('三運・確認全員三層潛能量',5,clock,{status:status(k=>'潛能量高漲 3'),cue:'全員必須剛好三層；進入最後階段。',custom(pos,mem){const actual=mem.p5Stacks||last.after;return roles.filter(k=>actual[k]!==3).map(k=>bug(k,'潛能量不等於 3'));}}));
  return steps;
 }
-export default function(random){const d=deltaRun(random),s=sigmaRun(random,d.after),o=omegaRun(random,s.after);return [{id:'p5',title:'P5｜潛能量運動會',brief:'莫古力一、二、三運；四次遠近世界傳遞。訓練用站位、時間與部分範圍近似；並非全戰鬥演算。Delta 斷線距離、易傷等待時間及甲蟲接線容差為訓練近似；沒有 HP／減傷循環。標記採合法可重現分配。',sections:[['一運 Delta',...d.steps],['二運 Sigma',...s.steps],['三運 Omega',...o]]}];}
+// World stack labels must report the actual resolved hits, not the scripted route.
+// New checkpoints have no preceding world history; their generated legal starting
+// distribution remains the fallback. Keep planned strategy markers for repeat practice.
+const dynamisLabel='潛能量高漲 ';
+export function actualDynamisStatus(mem,k,step) {
+ const raw=step.status?.[k]||'';
+ const parts=raw.split(/[｜|]/).map(x=>x.trim()).filter(Boolean);
+ const planned=parts.filter(x=>x.startsWith(dynamisLabel)).at(-1);
+ const current=mem.p5Stacks?.[k];
+ if(!Number.isFinite(current)&&!planned)return raw||'—';
+ const labels=parts.filter(x=>!x.startsWith(dynamisLabel));
+ const count=Number.isFinite(current)?current:Number(planned.slice(dynamisLabel.length));
+ return [...labels,dynamisLabel+count].join('｜');
+}
+export default function(random){const d=deltaRun(random),s=sigmaRun(random,d.after),o=omegaRun(random,s.after);for(const step of [...d.steps,...s.steps,...o])step.statusAt=actualDynamisStatus;return [{id:'p5',title:'P5｜潛能量運動會',brief:'莫古力一、二、三運；四次遠近世界傳遞。訓練用站位、時間與部分範圍近似；並非全戰鬥演算。Delta 斷線距離、易傷等待時間及甲蟲接線容差為訓練近似；沒有 HP／減傷循環。標記採合法可重現分配。',sections:[['一運 Delta',...d.steps],['二運 Sigma',...s.steps],['三運 Omega',...o]]}];}

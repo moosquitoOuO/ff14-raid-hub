@@ -210,3 +210,12 @@ export function tick(g,dt,input={}){
   if(g.t>=stages[g.current]){if(g.phase==='full'&&g.phaseIndex<3){g.phaseIndex++;setup(g)}else{g.done=true;g.passed=!g.failed;note(g,g.passed?'練習完成':'練習完成，有失誤',!g.passed)}}
 }
 export function duration(g){return stages[g.current]}
+
+// Visual-only wheel positions. The two native outer-edge cues overhead are
+// visible at the existing lock event, then move on the unchanged collision
+// schedule. Prediction lanes are teaching/demo overlays, not game cues.
+export function sawVisuals(g){
+  if(!g.special?.saws)return [];
+  const f=Math.min(1,Math.max(0,(g.t-g.special.start)/(g.special.end-g.special.start)));
+  return g.special.saws.map(s=>({p:add(s.a,unit(s.a,s.b),dist(s.a,s.b)*f),prediction:g.mode==='challenge'?null:s}));
+}

@@ -52,7 +52,7 @@ function wings(r,n,sec){
  else if(tail)hazards.push(rect(C,0,50,16,{message:'Hot Tail 中線'}));
  else hazards.push(rect([0,20],0,50,21,{message:'Hot Wing 外側'}),rect([0,-20],0,50,21,{message:'Hot Wing 外側'}));
  const cue=`聖龍${head}、${ns>0?'北':'南'}翼亮${n===1?`；邪龍在${dive>0?'東':'西'}側俯衝`:`；邪龍 ${tail?'Hot Tail':'Hot Wing'}`}`;
- return motionStep('神聖之翼 '+n,sec,targets,{props:[...dragons,prop([dive*11,-18],'俯衝','#a759a4',1.2)],cue,hazards,custom:(pos)=>{
+ return motionStep('神聖之翼 '+n,sec,targets,{props:n===1?[dragons[1],prop([dive*11,-18],'邪龍','#a759a4',1.2)]:dragons,cue,hazards,custom:(pos)=>{
  const sorted=roles.slice().sort((a,b)=>(far?-1:1)*(dist(pos[a],dragon[1])-dist(pos[b],dragon[1])));const b=sorted.slice(0,2);
  const axis=n===1?1:0,side=n===1?ns:(far?-1:1),mt=side*pos.MT[axis],st=side*pos.ST[axis];
  const assignment=[...(mt<13?[fail('MT','TUUF MT 要靠場外側')]:[]),...(Math.abs(st)>10?[fail('ST','TUUF ST 要靠場中央')]:[]),...(mt-st<7?T.map(k=>fail(k,'TUUF MT 外側／ST 中央分配反了')):[])];
@@ -70,7 +70,7 @@ function wroth(r,initial){
  const eyeGroups=[[0,0],eye2,eye3].map(([x,y])=>[[-3,-3],[3,0],[-2,3]].map(([dx,dy])=>[x+dx,y+dy]));
  const cross=(x,y)=>[rect([x,0],0,6,42,{message:'十字火縱向爆炸'}),rect([0,y],0,42,6,{message:'十字火橫向爆炸'})];
  const crossSet=i=>eyeGroups[i].flatMap(p=>cross(...p));
- const dragonProps=[...dragons,prop([lane*11,-18],'聖龍','#a7deff',1.6)];
+ const dragonProps=[dragons[0],prop([lane*11,-18],'聖龍','#a7deff',1.6)];
  const eyeProps=eyeGroups.map((g,i)=>g.map(p=>prop(p,String(i+1),'#e1ac77',.85)));
  const props=[...dragonProps,...eyeProps.flat()];
  // The training step starts with Hraesvelgr already visible. Preserve the observed

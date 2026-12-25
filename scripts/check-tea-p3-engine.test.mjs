@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {makeGame,tick,skill,dist,C,target,lcFacing} from '../src/content/raids/tea/p3-inception/simulator/engine.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {makeGame,tick,skill,dist,C,target,lcFacing,sawVisuals} from '../src/content/raids/tea/p3-inception/simulator/engine.mjs';
 const run=(g,until=Infinity,input=()=>({}))=>{let count=0;while(!g.done&&g.t<until&&count++<25000)tick(g,1/60,input(g));return g};
 test('Every role, representative party assignment and every selected dice role clears each module and full run',()=>{for(let pattern=0;pattern<8;pattern++)for(let role=0;role<8;role++)for(const phase of ['stasis','inception','wormhole','finish','full'])for(const number of phase==='wormhole'?[1,2,3,4,5,6,7,8]:[1+role]){const g=run(makeGame({phase,role,pattern,number,mode:'demo'}));assert.equal(g.passed,true,phase+' '+pattern+' '+role+' '+number+': '+g.logs.filter(l=>l.bad).map(l=>l.text));}});
 test('actual snapshots: stasis lock freezes the user; failure if not spread',()=>{const g=makeGame({phase:'stasis',mode:'guided'});run(g,5.1);assert.equal(g.locked,true);const p=g.actors[0].p;tick(g,1,{vector:[1,0]});assert.deepEqual(g.actors[0].p,p);run(g,12.5);assert.ok(g.failed)});
@@ -49,4 +49,21 @@ test('Temporal Stasis: manual unsafe bait and party clipping both fail; rear-sid
  a=drive(4,[55,64]);assert.equal(a.passed,true);
  a=drive(4,[50,12],27);assert.equal(a.passed,false);assert.ok(a.actors[4].issues.includes('坦重擊／槍擊波及'));
  a=drive(4,[59,32]);assert.equal(a.passed,false);assert.ok(a.logs.some(l=>l.text==='神罰熱線'));assert.ok(a.hazards.some(h=>h.kind==='circle'));
+});
+
+test('Wormhole challenge displays outer-edge/moving wheel bodies only; tutorial retains optional path',()=>{
+ for(const pattern of [0,1,2,3]){
+  const g=makeGame({phase:'wormhole',pattern,mode:'demo'});
+  run(g,16.0);assert.deepEqual(sawVisuals(g),[]);
+  run(g,16.2);assert.deepEqual(sawVisuals(g).map(w=>w.p),[[50,6],[94,50]]);
+  for(const mode of ['challenge','guided','demo']){
+   g.mode=mode;assert.ok(sawVisuals(g).every(w=>!!w.prediction===(mode!=='challenge')));
+  }
+  g.mode='demo';run(g,18.5);const wheels=sawVisuals(g);
+  assert.equal(wheels.length,2);assert.ok(wheels[0].p[1]>6&&wheels[1].p[0]<94);
+  g.mode='challenge';assert.ok(sawVisuals(g).every(w=>w.prediction===null));
+  assert.deepEqual(sawVisuals(g).map(w=>w.p),wheels.map(w=>w.p));
+  g.mode='demo';run(g,20.3);assert.deepEqual(sawVisuals(g),[]);
+  run(g);assert.equal(g.passed,true);
+ }
 });

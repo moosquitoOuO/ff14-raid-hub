@@ -137,7 +137,7 @@ function wallWeapons(r){
 function withFlowers(r){
  const [one,arm,two,,,tower]=wallWeapons(r);
  const supports=['MT','ST','H1','H2'], damage=['D3','D4','D1','D2'], firstSupport=r()<.5;
- const corners=[[-13,-13],[13,-13],[-13,13],[13,13]];
+ const corners=[[-10,-10],[10,-10],[-10,10],[10,10]];
  const assign=Object.fromEntries([...supports,...damage].map((k,i)=>[k,corners[i%4]]));
  const sequence=(weapon,active,prior,second)=>{
    const flowers=active.map(k=>assign[k]);

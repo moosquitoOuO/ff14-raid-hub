@@ -8,7 +8,8 @@ const canvas=$('arena'), c=canvas.getContext('2d'), floorSize=512;
 const project=()=>{c.setTransform(floorSize/44,0,0,floorSize/44,300,300);};
 const opt=(v,label)=>new Option(label,v);
 const seed=q.get('seed')?.slice(0,24)||String(Math.floor(Math.random()*999999));
-$('variant').value=q.get('variant')==='tw-pf'?'tw-pf':'elemental';
+// The owner's Taiwan PF variant is the default; explicit original Elemental links remain available.
+$('variant').value=q.get('variant')==='elemental'?'elemental':'tw-pf';
 $('seed').value=seed;
 $('role').replaceChildren(...roles.map(k=>opt(k,k)));$('role').value=roles.includes(q.get('role'))?q.get('role'):'MT';
 const themeKey='ff14-raid-portal-theme';
