@@ -1,3 +1,4 @@
+import {drawWaymarks} from '../m5s/waymarks.mjs';
 import {create2DCoach} from '../../workshop/shared/mentor-2d.mjs';
 import {lessonBody,pointOK} from '../m5s/coach.mjs';
 import {tickOrbContacts,tickWolves} from './adds.mjs';
@@ -238,6 +239,7 @@ function draw(){
  for(const [a,b,near] of s.links||[]){c.beginPath();c.moveTo(...pos[a]);c.lineTo(...pos[b]);c.strokeStyle=near?'#e8aaff':'#ffa466';c.lineWidth=.15;c.stroke();}
  for(const [a,b] of s.tethers||[]){c.beginPath();c.moveTo(...pos[a]);c.lineTo(...b);c.strokeStyle=b[0]<0?'#96ecff':'#f5b46a';c.lineWidth=.14;c.stroke();}
  if(s.raidwide&&state==='running'&&f>.55)shape({kind:'circle',x:0,y:0,r:s.arenaRadius||40},s.enrage?'#bd507e66':'#ef674338');
+ drawWaymarks(c,'m8s',phase.id);
  if(t<.32&&flash.length) for(const h of flash)shape(h,h.positive?'#6cb4ff90':'#ff4b6b75');
  const hints=$('hints').checked;
  if(state!=='done'){
@@ -267,13 +269,6 @@ function draw(){
    if(s.marks?.includes(k)||s.breakTarget===k)label('◆',x,y-2.35,'#ffcb58',1.15);
  }
  c.restore();
- // Keep the MMW field letters/numbers at the border, not over the fight tell or player.
- if(!phase.island)for(const [mark,x,y,color] of [
-   ['A 北',0,-21.75,'#ffadab'],['1',-21,-21,'#ffadab'],
-   ['B 東',21.75,0,'#ffdc79'],['2',21,-21,'#ffdc79'],
-   ['C 南',0,21.75,'#9fc9ff'],['3',21,21,'#9fc9ff'],
-   ['D 西',-21.75,0,'#dda9ff'],['4',-21,21,'#dda9ff'],
- ]) label(mark,x,y,color,.81);
 }
 let prev=performance.now(),acc=0,hud=-1;
 function frame(now){

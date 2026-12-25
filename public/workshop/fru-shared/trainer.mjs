@@ -125,13 +125,13 @@ export function mountFRU({phaseId}){
   role.disabled=chapter.disabled=mode.disabled=seedField.disabled=false;
   $('start').disabled=active;$('retry').disabled=d.state==='ready';$('pause').disabled=!active;
   $('status').textContent=L[d.state]??d.state;$('clock').textContent=d.state==='ready'?'0.0 / '+d.step.sec.toFixed(1)+' '+L.seconds:Math.min(d.t,d.step.sec).toFixed(1)+' / '+d.step.sec.toFixed(1)+' '+L.seconds;
-  $('progress').value=Math.min(1,d.t/d.step.sec);$('mechanic').textContent=d.step.name;
+  $('progress').value=Math.min(1,d.t/d.step.sec);$('mechanic').textContent=modeRun==='teach'?d.step.name:(d.step.nameLive??d.step.name);
   $('cue').textContent=d.state==='ready'?L.readyCue:(modeRun==='teach'?[d.step.cue,d.step.slideDistance&&(!d.step.slideRoles||d.step.slideRoles.includes(d.hero))?L.ice:null].filter(Boolean).join(' · '):L.liveCue);
   const a=d.step.action,enabled=a?.roles?.includes(d.hero);
   $('action').hidden=!enabled;$('action').disabled=!running||Number.isFinite(d.mem.action[d.hero]);if(enabled)$('action').textContent='Q '+(a.label||L.skill);
   $('facing').textContent=L.facing+'：'+directions[((Math.round((d.mem.facing[d.hero]??0)/(Math.PI/4))%8)+8)%8];
   root.querySelectorAll('[data-face]').forEach(b=>b.disabled=!running);
-  const values=engine.status();
+  const values=engine.status().map((v,i)=>modeRun==='teach'&&d.step.teachStatus?.[roles[i]]?[v==='—'?'':v,d.step.teachStatus[roles[i]]].filter(Boolean).join(' · '):v);
   const sig=JSON.stringify([d.hero,...values]);
   if(sig!==partySig){partySig=sig;$('partyStatus').replaceChildren(...roles.map((k,i)=>{const chip=document.createElement('span');chip.className=k===d.hero?'me':'';const b=document.createElement('b');b.textContent=k+(k===d.hero?' · '+L.you:'');chip.append(b,document.createTextNode(' '+String(values[i])));return chip;}));}
   $('viewLabel').textContent=webgl?(renderer.overhead?L.top:L.view3d):L.view2d;$('top').disabled=$('zoomIn').disabled=$('zoomOut').disabled=$('reset').disabled=!webgl;

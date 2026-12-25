@@ -4,7 +4,7 @@
 import * as THREE from '../tea1211-3d/three.module.min.js';
 
 const TAU=Math.PI*2, HALF=25, GRID=2*HALF, CARD=['MT','ST','H1','H2','D1','D2','D3','D4'];
-const MARKS=[['A',0,-13],['B',13,0],['C',0,13],['D',-13,0],['1',9.192,-9.192],['2',9.192,9.192],['3',-9.192,9.192],['4',-9.192,-9.192]];
+import {HINO_WAYMARKS} from '../../sims/fru/phases.mjs';
 const MARK_COLORS=['#ffadab','#ffd477','#9fc9ff','#dda9ff','#ffadab','#ffd477','#9fc9ff','#dda9ff'];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const vec=(p,h=0)=>new THREE.Vector3(p[0],h,p[1]), valid=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
@@ -51,7 +51,7 @@ function floor(c,{phase,step}){
  // any fake safe points. The r boundary is the actual collision boundary.
  circle(c,0,0,2.5,null,pal[2]+'55',.08);
  c.restore();boundsPath(c,step);c.strokeStyle=pal[2];c.lineWidth=.15;c.stroke();
- for(const [i,[txt,x,y]] of (phase.waymarks||MARKS).entries()){
+ for(const [i,[txt,x,y]] of (phase.waymarks||HINO_WAYMARKS).entries()){
   const color=MARK_COLORS[i%MARK_COLORS.length];circle(c,x,y,.92,'#15212abb',color,.17);label(c,txt,x,y,color,.98);
  }
  label(c,'北',0,-Math.min(23.3,r+2.0),'#dae7f3',1.02);
@@ -97,7 +97,7 @@ export function visibleFrame(f){
  }
  const base=s.bossAt?.(mem,s,t)||s.boss||[0,0],motion=Math.min(1,progress*1.65);
  const bp=s.bossTo?base.map((v,i)=>v+(s.bossTo[i]-v)*motion):base;
- const boss=!s.hideBoss&&(s.bossAt||s.boss||!['p4','p25'].includes(phase.id))?{p:bp,r:s.bossRadius??5,label:s.bossLabel||'王',facing:s.headingAt?.(pos,mem,s,t)??s.bossHeading}:null;
+ const boss=!s.hideBoss&&(s.bossAt||s.boss||!['p4','p25'].includes(phase.id))?{p:bp,r:s.bossRadius??5,label:s.bossLabel||'王',facing:s.headingAt?.(pos,mem,s,t)??s.bossHeading,wingCue:active?s.wingCueAt?.(t):null}:null;
  const links=(s.linksAt?.(mem,s,t,pos)||s.links||[]).flatMap(([a,b,color])=>{
   const from=typeof a==='string'?pos[a]:a,to=typeof b==='string'?pos[b]:b;
   return valid(from)&&valid(to)?[{from,to,color:color||'#eeeeaa'}]:[];
@@ -125,8 +125,8 @@ function hourglassPulse(c,h,t){
  c.save();c.globalAlpha=1-Math.max(0,t-.12)/.53;shape(c,h,'#ff9657d0');c.restore();
 }
 function bossWings(c,p,x,y){
- if(p.wingGlow!==-1&&p.wingGlow!==1)return;
- for(const side of [-1,1]){c.save();c.translate(x,y);c.scale(side,1);c.beginPath();c.moveTo(.4,0);c.quadraticCurveTo(1.3,-1.9,4.4,-2.0);c.lineTo(3.4,-.85);c.lineTo(4.05,-.28);c.lineTo(3.0,.02);c.lineTo(3.35,.65);c.quadraticCurveTo(1.4,.95,.4,0);c.closePath();c.fillStyle=side===p.wingGlow?'#fff1af':'#59667a';c.strokeStyle=side===p.wingGlow?'#fffce3':'#9aa6b9';c.lineWidth=.13;c.fill();c.stroke();c.restore();}
+ if(!p.wingCue&&p.wingGlow!==-1&&p.wingGlow!==1)return;
+ for(const side of [-1,1]){c.save();c.translate(x,y);if(p.wingCue)c.rotate((p.facing??0)+Math.PI/2);c.scale(side,1);c.beginPath();c.moveTo(.4,0);c.quadraticCurveTo(1.3,-1.9,4.4,-2.0);c.lineTo(3.4,-.85);c.lineTo(4.05,-.28);c.lineTo(3.0,.02);c.lineTo(3.35,.65);c.quadraticCurveTo(1.4,.95,.4,0);c.closePath();const glow=p.wingCue?(side<0?p.wingCue.light:p.wingCue.dark):side===p.wingGlow;c.fillStyle=glow?(p.wingCue&&side>0?'#d286e5':'#fff1af'):'#59667a';c.strokeStyle=glow?(p.wingCue&&side>0?'#f2c4ff':'#fffce3'):'#9aa6b9';c.lineWidth=.13;c.fill();c.stroke();c.restore();}
 }
 function cues(c,f,v,flat=false){
  const {step:s,pos,mem,hero,lesson,target}=f;
@@ -144,6 +144,7 @@ function cues(c,f,v,flat=false){
  if(v.boss){
   const {p,r,label:title,facing}=v.boss;
   circle(c,...p,r,null,'#d7b8f0',.18);
+  if(flat&&v.boss.wingCue)bossWings(c,v.boss,p[0],p[1]);
   if(flat){circle(c,...p,1.25,'#9579d6','#efe4fa',.1);label(c,title,p[0],p[1], '#fff',1.05)}
   if(Number.isFinite(facing))arrow(c,p,facing,r+.48,'#f7df98',.22);
  }
@@ -208,7 +209,12 @@ function centralBoss(parent){
  mesh(body,new THREE.OctahedronGeometry(.76),mat('#caafd5'),0,2.84,0);
  const fin=mesh(body,new THREE.ConeGeometry(.23,.83,6),basic('#f7df98'),1.57,.68,0);fin.rotation.z=-Math.PI/2;
  const plate=tag(g);plate.sprite.position.y=3.75;
- return {g,body,fin,plate}
+ const wings=[];const wingGroup=new THREE.Group();body.add(wingGroup);wingGroup.rotation.y=-Math.PI/2;
+ for(const side of [-1,1]){
+  const feather=new THREE.Shape();feather.moveTo(.4,0);feather.quadraticCurveTo(1.3,1.9,4.4,2);feather.lineTo(3.4,.85);feather.lineTo(4.05,.28);feather.lineTo(3,.02);feather.lineTo(3.35,-.65);feather.quadraticCurveTo(1.4,-.95,.4,0);feather.closePath();
+  const wm=new THREE.MeshBasicMaterial({color:'#59667a',side:THREE.DoubleSide});const o=mesh(wingGroup,new THREE.ShapeGeometry(feather),wm,0,1.6,0);o.scale.x=side;o.rotation.x=-.85;o.visible=false;wings.push({side,o,wm});
+ }
+ return {g,body,fin,plate,wings}
 }
 const colorOf=p=>{
  const c=p.color;
@@ -336,7 +342,7 @@ export class Arena3D{
   // visible, hint mode toggles, or a new decision starts: never retain reveals
   // until a later scheduled repaint. Dynamic ground paint otherwise runs at
   // ~30 Hz to avoid expensive texture copies at unstable browser frame rates.
-  const signature=JSON.stringify([phase.id,s.name,state,!!f.hints,f.propHints??null,f.lesson?.target,f.lesson?.facing,v.flash.length,v.props.map(p=>[p.kind,p.label,p.color,p.model,!!p.rotationCue,p.wingGlow])]);
+  const signature=JSON.stringify([phase.id,s.name,state,!!f.hints,f.propHints??null,f.lesson?.target,f.lesson?.facing,v.flash.length,v.boss?.wingCue,v.props.map(p=>[p.kind,p.label,p.color,p.model,!!p.rotationCue,p.wingGlow])]);
   if(this.lastFrame!==s||signature!==this.lastSignature||now-this.lastPaint>=32||t<(this.lastT??0)){
    this.lastSignature=signature;this.lastFrame=s;this.lastPaint=now;norm(this.overlay.c,c=>cues(c,f,v));this.overlay.t.needsUpdate=true;
   }this.lastT=t;this.visible=v;
@@ -351,6 +357,7 @@ export class Arena3D{
   this.boss.g.visible=!!v.boss;if(v.boss){
    this.boss.g.position.copy(vec(v.boss.p));this.boss.fin.visible=Number.isFinite(v.boss.facing);
    this.boss.body.rotation.y=-(v.boss.facing??0);
+   for(const w of this.boss.wings){w.o.visible=!!v.boss.wingCue;w.wm.color.set(v.boss.wingCue?.[w.side<0?'light':'dark']?(w.side<0?'#fff1af':'#d286e5'):'#59667a');}
    updateTag(this.boss.plate,v.boss.label,'#cdb7ed',false,1.18);
   }
   this.updateModels(v.props);this.updateTethers(v.links);
@@ -364,7 +371,7 @@ export class Arena3D{
   return {webgl:true,overhead:this.overhead,orbit:this.orbit,pitch:this.pitch,distance:this.distance,drawBuffer:[this.canvas.width,this.canvas.height],
    renderCalls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,models:[...this.models].map(([kind,pool])=>[kind,pool.length,pool.filter(o=>o.g.visible).length]),
    geometryCount:this.renderer.info.memory.geometries,textureCount:this.renderer.info.memory.textures,
-   positions:Object.fromEntries(CARD.map(k=>[k,[this.actors[k].g.position.x,this.actors[k].g.position.z]])),boss:this.visible?.boss?.p??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model,rotationCue:p.rotationCue??null,wingGlow:p.wingGlow??null}))??[]};
+   positions:Object.fromEntries(CARD.map(k=>[k,[this.actors[k].g.position.x,this.actors[k].g.position.z]])),boss:this.visible?.boss?.p??null,bossWingCue:this.visible?.boss?.wingCue??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model,rotationCue:p.rotationCue??null,wingGlow:p.wingGlow??null}))??[]};
  }
  destroy(){
   this.resize.disconnect();release(this.scene);this.renderer.dispose();this.canvas.remove();this.box.classList.remove('webgl');
@@ -386,6 +393,6 @@ export class Arena2D{
  point(e){const b=this.canvas.getBoundingClientRect(),s=Math.min(b.width,b.height)/GRID;if(!s)return null;return [(e.clientX-b.left-b.width/2)/s,(e.clientY-b.top-b.height/2)/s]}
  project(x,y){const b=this.canvas.getBoundingClientRect(),s=Math.min(b.width,b.height)/GRID;return {x:b.left+b.width/2+x*s,y:b.top+b.height/2+y*s}}
  render(f){if(!f?.phase||!f?.step||!valid(f?.pos?.[f.hero]))return;this.visible=visibleFrame(f);this.positions=Object.fromEntries(CARD.map(k=>[k,[...f.pos[k]]]));norm(this.canvas,c=>{c.fillStyle=lightMode()?'#6a6259':'#131a25';c.fillRect(-this.canvas.width,-this.canvas.height,2*this.canvas.width,2*this.canvas.height);floor(c,f);cues(c,f,this.visible,true)})}
- snapshot(){return {webgl:false,overhead:true,drawBuffer:[this.canvas.width,this.canvas.height],positions:this.positions??{},boss:this.visible?.boss?.p??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model,rotationCue:p.rotationCue??null,wingGlow:p.wingGlow??null}))??[]}}
+ snapshot(){return {webgl:false,overhead:true,drawBuffer:[this.canvas.width,this.canvas.height],positions:this.positions??{},boss:this.visible?.boss?.p??null,bossWingCue:this.visible?.boss?.wingCue??null,visibleProps:this.visible?.props.map(p=>({label:p.label,x:p.x,y:p.y,kind:p.kind,model:p.model,rotationCue:p.rotationCue??null,wingGlow:p.wingGlow??null}))??[]}}
  destroy(){this.resize.disconnect();this.canvas.remove()}
 }

@@ -1,5 +1,12 @@
 [
   {
+    "id": "raid-fidelity-waymarks-cues-review-20261225",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "依指定攻略重新核對場標與實際訊號：修正絕亞 P3 飛輪預測線、絕龍詩 P4 紅藍連線及 P6 重複龍體，預設繁中固定冰火與 332／116／116；絕伊甸六階段統一日野內圈場標，P5 光暗翼與第三塔按時機顯示；絕歐 P5 顯示實際潛能量；零式 M5–M8 使用 MMW 原始預設場標並修正 M7 P2 方向與 P3 花位置。仍有未取得同打法完整實戰來源的項目，持續驗證。",
+    "en": "Recheck strategy waymarks and native cues: hide TEA P3 predictive chakram paths; correct DSR P4 tethers and P6 duplicate dragons, default to the Taiwan PF fixed Wyrmsbreath and 332/116/116 variants; use Hino inner-ring waymarks for FRU and reveal P5 wing/tower cues in sequence; display actual TOP P5 Dynamis stacks; use original MMW waymarks for M5–M8, correct M7 P2 orientation and P3 flower position. Remaining same-strategy POV and full-clear verification is ongoing."
+  },
+  {
     "id": "uwu-p4b-d3-annihilation-route-20261225",
     "date": "2026-12-25",
     "category": "fix",

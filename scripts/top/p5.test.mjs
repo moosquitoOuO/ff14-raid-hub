@@ -118,3 +118,26 @@ test('Delta rendered telegraph follows actual moved arm sample and rotates ident
   assert.equal(visible.length,6);assert.deepEqual(visible.map(({x,y,w,h,a})=>({x,y,w,h,a})),h.map(({x,y,w,h,a})=>({x,y,w,h,a})));
  }
 });
+
+test('P5 HUD uses actual world hits after mistakes and a single dynamis count, with legal checkpoint fallback',()=>{
+ const [, ...delta]=p5(rng('p5-actual-hud'))[0].sections[0];
+ const first=delta.find(s=>s.name==='一傳・世界起爆'),second=delta.find(s=>s.name==='一傳・第一次傳遞'),third=delta.find(s=>s.name==='一傳・第二次傳遞');
+ const p=structuredClone(first.targets),m={};
+ resolve(first,p,m);first.effects(p,m);
+ // Deliberately place an already-hit far-world origin on the near origin.
+ const [near,far]=m['一傳last'];p[far]=[...p[near]];
+ assert.ok(resolve(second,p,m).some(e=>e.msg.includes('重複命中')));
+ second.effects(p,m);
+ assert.ok(m.p5Stacks[far]>=2);
+ assert.equal(third.statusAt(m,far,third).split('潛能量高漲 ').length,2);
+ assert.ok(third.statusAt(m,far,third).endsWith('潛能量高漲 '+m.p5Stacks[far]));
+ const phase=p5(rng('p5-actual-hud'))[0];
+ const sigma=phase.sections[1].find(s=>s?.name==='二傳・第一次傳遞');
+ for(const k of roles){
+  assert.equal(sigma.statusAt({},k,sigma).split('潛能量高漲 ').length,2);
+  assert.ok(sigma.statusAt(m,k,sigma).endsWith('潛能量高漲 '+(m.p5Stacks[k]||0)));
+ }
+ const final=phase.sections[2].at(-1);
+ assert.ok(final.statusAt(m,far,final).endsWith('潛能量高漲 '+m.p5Stacks[far]));
+ assert.equal(final.statusAt({},far,final),'潛能量高漲 3');
+});

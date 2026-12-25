@@ -1,3 +1,4 @@
+import {drawWaymarks,m7PhysicalPoint} from '../m5s/waymarks.mjs';
 import {create2DCoach} from '../../workshop/shared/mentor-2d.mjs';
 import {lessonBody,pointOK} from '../m5s/coach.mjs';
 import {roles,dist,resolve,updatePreviewTethers,tetherDistance,tetherTick,tickP1Adds,liveTargets,tickP3Adds,stepMotion} from './rules.mjs';
@@ -5,7 +6,7 @@ import {getPhases} from './phases.mjs';
 import {space} from './extra.mjs';
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 const canvas=$('arena'), c=canvas.getContext('2d'), floorSize=512;
-const project=()=>{const k=floorSize/(phase?.id==='p2'?50:40);c.setTransform(k,0,0,k,300,300);};
+const project=()=>{const k=floorSize/(phase?.id==='p2'?50:40);c.setTransform(phase?.id==='p2'?-k:k,0,0,k,300,300);};
 const opt=(v,label)=>new Option(label,v);
 const seed=q.get('seed')?.slice(0,24)||String(Math.floor(Math.random()*999999));
 $('seed').value=seed;
@@ -88,7 +89,7 @@ for(const b of document.querySelectorAll('button[data-key]')){
 const motion=(p,v,len)=>stepMotion(p,v,len,space(phase.id));
 function tick(){
  const s=phase.steps[index];elapsed+=DT;t+=DT;
- let v=[0,0];for(const k of new Set([...keys,...clicks.values()])) {const a=movement[k];v=[v[0]+a[0],v[1]+a[1]];}
+ let v=[0,0];for(const k of new Set([...keys,...clicks.values()])) {const a=m7PhysicalPoint(phase.id,movement[k]);v=[v[0]+a[0],v[1]+a[1]];}
  v=v.map(x=>Math.sign(x)*6.4*DT);
  if((frozen[hero]??0)<=elapsed)motion(pos[hero],v,6.4*DT);
  const targets=liveTargets(s,mem);
@@ -135,13 +136,14 @@ function shape(o,color){
  else {circle(0,0,o.r??2);c.fill();}
  c.restore();
 }
-function label(str,x,y,color='#eaf5ff',size=1.05){c.fillStyle=color;c.font='bold '+size+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y);}
+function label(str,x,y,color='#eaf5ff',size=1.05){c.fillStyle=color;c.font='bold '+size+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.save();c.translate(x,y);if(phase?.id==='p2')c.scale(-1,1);c.fillText(str,0,0);c.restore();}
 function draw(){
  c.setTransform(1,0,0,1,0,0);c.fillStyle='#131d31';c.fillRect(0,0,600,600);project();
  const s=phase.steps[index];const f=Math.min(1,t/s.sec);
  c.save();c.beginPath();const [hx,hy]=space(phase.id);c.rect(-hx,-hy,hx*2,hy*2);c.clip();
  for(let x=0;x<8;x++)for(let y=0;y<10;y++){c.fillStyle=(x+y)%2?'#283958':'#34486a';c.fillRect(x*5-20,y*5-25,5,5);}
  c.strokeStyle='#97c7eb35';c.lineWidth=.06;for(let n=-20;n<=20;n+=5){c.beginPath();c.moveTo(n,-20);c.lineTo(n,20);c.moveTo(-20,n);c.lineTo(20,n);c.stroke();}
+ drawWaymarks(c,'m7s',phase.id);
  if(t<.32&&flash.length) for(const h of flash)shape(h,h.positive?'#6cb4ff90':'#ff4b6b75');
  const hints=$('hints').checked;
  if(state!=='done'){
@@ -183,13 +185,6 @@ function draw(){
  }
  if(elapsed<raidBlink){c.fillStyle='#f7725e4f';c.fillRect(-hx,-hy,hx*2,hy*2);}
  c.restore();
- // Keep the MMW field letters/numbers at the border, not over the fight tell or player.
- for(const [mark,x,y,color] of [
-   ['A 北',0,-21.75,'#ffadab'],['1',-21,-21,'#ffadab'],
-   ['B 東',21.75,0,'#ffdc79'],['2',21,-21,'#ffdc79'],
-   ['C 南',0,21.75,'#9fc9ff'],['3',21,21,'#9fc9ff'],
-   ['D 西',-21.75,0,'#dda9ff'],['4',-21,21,'#dda9ff'],
- ]) label(mark,x*(phase.id==='p2'?.64:1),y*(phase.id==='p2'?1.18:1),color,.81);
 }
 let prev=performance.now(),acc=0,hud=-1;
 function frame(now){
@@ -199,7 +194,7 @@ function frame(now){
  if(hud!==Math.floor(now/70)){
    hud=Math.floor(now/70);const s=phase.steps[index];$('progress').value=Math.min(1,t/s.sec);
    $('count').textContent=state==='ready'?'尚未開始':state==='paused'?'已暫停':state==='done'?'練習完畢':(s.enrage?'距狂暴 ':'距判定 ')+Math.max(0,s.sec+(s.enrageCarry||0)-t).toFixed(1)+' 秒';
-   Object.assign(document.documentElement.dataset,{running:String(state==='running'),elapsed:elapsed.toFixed(3),phase:phase.id,step:String(index),x:pos[hero][0].toFixed(3),y:pos[hero][1].toFixed(3)});
+   Object.assign(document.documentElement.dataset,{running:String(state==='running'),elapsed:elapsed.toFixed(3),phase:phase.id,step:String(index),x:m7PhysicalPoint(phase.id,pos[hero])[0].toFixed(3),y:pos[hero][1].toFixed(3)});
  }
  draw();requestAnimationFrame(frame);
 }
@@ -217,7 +212,7 @@ function beforeCoachTick(){
  if(t!==0&&elapsed-lastCoachAt<.1)return false;
  lastCoachAt=elapsed;
  const s=phase.steps[index],lesson=coaching(s);
- const show=coach.consider({key:phase.id+':'+index+':'+(lesson.key||''),title:s.name,body:lessonBody({step:s,hero,at:pos[hero],target:lesson.target,status:lesson.status??s.status?.[hero],extra:lesson.extra||[],held:lesson.held,route:lesson.route}),target:lesson.target});
+ const show=coach.consider({key:phase.id+':'+index+':'+(lesson.key||''),title:s.name,body:lessonBody({step:s,hero,at:m7PhysicalPoint(phase.id,pos[hero]),target:m7PhysicalPoint(phase.id,lesson.target),status:lesson.status??s.status?.[hero],extra:lesson.extra||[],held:lesson.held,route:lesson.route}),target:lesson.target});
  if(show){state='paused';keys.clear();clicks.clear();ss();return true;}
  return false;
 }

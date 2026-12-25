@@ -209,7 +209,7 @@ function tetherCheck(pos,tank,expected,light,mem){
  for(const k of roles.filter(k=>k!==who))if(dist(pos[k],pos[who])<=4)err.push(fail(k,'死刑線圓形 AoE 波及隊友'));
  return err;
 }
-const towerProp=(p,i)=>prop(p,'塔 '+i,'#ddbd5288',3);
+const towerProp=(p,i)=>prop(p,'塔','#ddbd5288',3);
 function paradise(r,n){
  // World tower points are fixed 120° apart; random first -> relative south.
  const rot=randomPick(r,[0,120,240]), light=r()<.5, secondWest=r()<.5;
@@ -233,6 +233,11 @@ function paradise(r,n){
  const status1={MT:'12點引第一翼（物理易傷）',ST:light?'4點・最遠線，先換坦':'8點偏中央・最近線，先換坦',H1:'第一塔',H2:'第一塔',D1:'安區待機',D2:'安區待機',D3:'安區待機',D4:'安區待機'};
  const status2={MT:light?'第二翼・最近線':'第二翼・最遠線',ST:'引第二翼（物理易傷）',H1:'踩完往北',H2:'踩完往北',D1:'去剛被第一刀掃過的塔',D2:'去剛被第一刀掃過的塔',D3:'留待機側塔',D4:'留待機側塔'};
  const seqProps=sequence.map((p,i)=>towerProp(p,i+1));
+ // Source: https://tuufless.github.io/xivjp/ultimates/fru/05_pandora/
+ // https://naurffxiv.com/ultimate/fru/guide/p5 — tower 2 + first wing,
+ // tower 3 + opposite wing about 2/3 into the Wings cast. Trainer time is approximate.
+ const firstWings=t=>({light:light||t>=7.2*2/3,dark:!light||t>=7.2*2/3});
+ const secondWings=()=>({light:!light,dark:light});
  const heading1=(pos)=>angle(pos.MT),heading2=(pos)=>angle(pos.ST);
  const tetherPreview=(pos,light,tank)=>roles.filter(k=>k!==tank).sort((a,b)=>(light?-1:1)*(norm(pos[a])-norm(pos[b])))[0];
  const link1='p5Tether'+n+'a', link2='p5Tether'+n+'b';
@@ -240,11 +245,11 @@ function paradise(r,n){
  // After tower 2 and second wing, its occupants may leave. Tower 3 still
  // requires at least two eligible players; the specified DPS pair is Hino advice.
  return [
-  step('覆樂園 '+n+'・讀條',n===1?8.2:12.4,all([0,3]),{initial:all([0,3]),cue:'準備等第一座塔出現；先回中，不憑猜測定北。'}),
-  step('覆樂園 '+n+'・第一塔辨位',2.3,pre,{props:[seqProps[0]],cue:'以第一座塔當6點，MT往對面，雙補進第一塔；其他人先集合',headingAt:heading1}),
+  step('覆樂園 '+n+'・讀條',n===1?8.2:12.4,all([0,3]),{initial:all([0,3]),cueTeachOnly:true,cue:'準備等第一座塔出現；先回中，不憑猜測定北。'}),
+  step('覆樂園 '+n+'・第一塔辨位',2.3,pre,{props:[seqProps[0]],cueTeachOnly:true,cue:'以第一座塔當6點，MT往對面，雙補進第一塔；其他人先集合',headingAt:heading1}),
   step('光與暗的孤翼・'+stName+'／第一塔',7.2,q,{
-   props:seqProps,cue:label+'翼先亮；ST 在詠唱中挑釁（Q），MT 引第一刀；雙補在第一塔未被劈到的一半。',
-   status:status1,headingAt:heading1,action:{roles:['ST'],label:'挑釁換坦',key:'Q',require:true,window:6.9},
+   props:seqProps,propsAt:(mem,s,t)=>seqProps.slice(0,t>=s.sec*2/3?3:2),wingCueAt:firstWings,nameLive:'光與暗的孤翼',cueTeachOnly:true,cue:label+'翼先亮；ST 在詠唱中挑釁（Q），MT 引第一刀；雙補在第一塔未被劈到的一半。',
+   teachStatus:status1,headingAt:heading1,action:{roles:['ST'],label:'挑釁換坦',key:'Q',require:true,window:6.9},
    hazardsAt:(pos)=>[cleave(pos,'MT',light)],
    tickCheck:(pos,mem)=>{mem[link1]=tetherPreview(pos,light,'MT');return[];},
    linksAt:(mem)=>[[C,mem[link1]||'ST',light?'#eed28a':'#d286e5']],
@@ -252,20 +257,20 @@ function paradise(r,n){
    advice:pos=>towerAdvice(s,H,pos)
   }),
   step('光與暗的孤翼・'+other+'翼／第二塔',3.7,t2,{
-   props:seqProps.slice(1),status:status2,statusAt:(mem,k)=>mem[towerKey]?.includes(k)?'踩塔易傷・不可再踩：'+(status2[k]||'離塔'):status2[k],headingAt:heading2,
-   cue:'第一刀與第一塔已結算；D12穿到剛被掃過的塔，D34留；MT 接第二條線，ST 引第二刀。第二塔同時爆。',
+   props:seqProps.slice(1),wingCueAt:secondWings,nameLive:'光與暗的孤翼',teachStatus:status2,statusAt:(mem,k)=>mem[towerKey]?.includes(k)?'踩塔易傷・不可再踩':undefined,headingAt:heading2,
+   cueTeachOnly:true,cue:'第一刀與第一塔已結算；D12穿到剛被掃過的塔，D34留；MT 接第二條線，ST 引第二刀。第二塔同時爆。',
    hazardsAt:(pos)=>[cleave(pos,'ST',!light)],tickCheck:(pos,mem)=>{mem[link2]=tetherPreview(pos,!light,'ST');return[];},
    linksAt:(mem)=>[[C,mem[link2]||'MT',!light?'#eed28a':'#d286e5']],
    custom:(pos,mem)=>[...towerCheck(p2,pos,mem,towerKey),...tetherCheck(pos,'ST','MT',!light,mem)],
    advice:pos=>towerAdvice(p2,towerRoles(p2),pos)
   }),
-  step('覆樂園・第三塔',3.4,final,{props:[seqProps[2]],status:Object.fromEntries(towerRoles(p3).map(k=>[k,'第三塔不能提前離開'])),
+  step('覆樂園・第三塔',3.4,final,{props:[seqProps[2]],teachStatus:Object.fromEntries(towerRoles(p3).map(k=>[k,'第三塔不能提前離開'])),
    statusAt:(mem,k)=>mem[towerKey]?.includes(k)?'踩塔易傷・不可再踩':undefined,
-   cue:'第二塔處理完的人讓開；第三塔尚未爆，兩人留下。已踩塔的人不可再踩。',headingAt:heading2,
+   cueTeachOnly:true,cue:'第二塔處理完的人讓開；第三塔尚未爆，兩人留下。已踩塔的人不可再踩。',headingAt:heading2,
    custom:(pos,mem)=>towerCheck(p3,pos,mem,towerKey,true),
    advice:pos=>towerAdvice(p3,towerRoles(p3),pos)
   }),
-  step('覆樂園・MT接回仇恨',4,all(rr([0,-7])),{cue:'MT挑釁接回（Q），全隊準備星靈之劍；本段忽略實際仇恨與減傷數值。',
+  step('覆樂園・MT接回仇恨',4,all(rr([0,-7])),{cueTeachOnly:true,cue:'MT挑釁接回（Q），全隊準備星靈之劍；本段忽略實際仇恨與減傷數值。',
    action:{roles:['MT'],label:'挑釁接王',key:'Q',require:true,window:4},headingAt:heading1})
  ];
 }

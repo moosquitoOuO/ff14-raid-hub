@@ -2,7 +2,7 @@ import {integrateMode,selectLegacy} from '../../../workshop/shared/tea-readonly-
 import {create2DCoach} from '../../../workshop/shared/mentor-2d.mjs';
 import {teaP3VoiceContext} from '../../../workshop/shared/lina-lesson-pages.mjs';
 import {createCoach} from '../../../workshop/tea-p3-3d/coach.mjs';
-import {makeGame,tick,skill,duration,target,labels,roles,dist,C,lcFacing} from './engine.mjs';
+import {makeGame,tick,skill,duration,target,labels,roles,dist,C,lcFacing,sawVisuals} from './engine.mjs';
 const $=id=>document.getElementById(id),cv=$('arena'),ctx=cv.getContext('2d');
 const opts=(id,arr)=>{$(id).innerHTML=arr.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('')};
 opts('drill',Object.entries(labels).sort(([a],[b])=>a==='full'?-1:b==='full'?1:0));opts('actor',roles.map((r,i)=>[i,r]));opts('number',roles.map((_,i)=>[i+1,i+1+' 號']));opts('pattern',Array.from({length:8},(_,i)=>[i,['A · 左／西北','B · 右／東北','C · 左／西北（圈互換）','D · 右／東北（圈互換）'][i%4]+(i>=4?' · 配對乙':' · 配對甲')]));
@@ -35,7 +35,7 @@ function shape(s,fill='rgba(244,86,76,.34)',stroke='#ff8c77'){
 }
 function draw(){floor();ctx.save();ctx.beginPath();ctx.arc(400,400,352,0,Math.PI*2);ctx.clip();
  if(g.raidwide&&g.t<g.raidwide.end)circle(C,44,'rgba(255,100,80,.13)','#ff9f80');if(g.current==='wormhole'&&g.padTurn<3)for(const p of g.pads)circle(p,[7,5.5,4][g.padTurn],'rgba(103,64,167,.46)','#d3a7ff');
- if(g.special){for(const s of g.special.saws){shape(s,'rgba(245,120,65,.13)','#e99159');if(g.t>=g.special.start){const f=Math.min(1,(g.t-g.special.start)/(g.special.end-g.special.start));circle([s.a[0]+(s.b[0]-s.a[0])*f,s.a[1]+(s.b[1]-s.a[1])*f],4.2,'#72413a','#ffb883')}}}
+ for(const wheel of sawVisuals(g)){if(wheel.prediction)shape(wheel.prediction,'rgba(245,120,65,.13)','#e99159');circle(wheel.p,4.2,'#72413a','#ffb883')}
  if(g.ray&&g.t<g.ray.end)shape(g.ray.shape,'rgba(244,86,76,.20)','#ff8c77');
  for(const h of g.hazards)shape(h);
  for(const l of g.links)path([l.a.p,l.b.p],null,l.color,.4);

@@ -1,3 +1,4 @@
+import {drawWaymarks} from '../m5s/waymarks.mjs';
 import {create2DCoach} from '../../workshop/shared/mentor-2d.mjs';
 import {lessonBody,pointOK,direction} from '../m5s/coach.mjs';
 import {m6Guide} from './coach.mjs';
@@ -194,6 +195,7 @@ function draw(){
    for(const ps of s.terrain.water){c.beginPath();ps.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=s.terrain.lava?'#a63c4a':'#4586a6';c.fill();}
    for(const bridge of s.terrain.bridges)shape(bridge,s.terrain.lava?'#a63c4a':'#8e7357');
  }
+ drawWaymarks(c,'m6s',phase.id);
  const hints=$('hints').checked;
  if(state!=='done'){
    for(const h of s.persistent?.(mem)||[])shape(h,'#5bb9ce73');
@@ -224,13 +226,6 @@ function draw(){
    if(s.marks?.includes(k))label('◆',x,y-2.35,'#ffcb58',1.15);
  }
  c.restore();
- // Keep the MMW field letters/numbers at the border, not over the fight tell or player.
- for(const [mark,x,y,color] of [
-   ['A 北',0,-21.75,'#ffadab'],['1',-21,-21,'#ffadab'],
-   ['B 東',21.75,0,'#ffdc79'],['2',21,-21,'#ffdc79'],
-   ['C 南',0,21.75,'#9fc9ff'],['3',21,21,'#9fc9ff'],
-   ['D 西',-21.75,0,'#dda9ff'],['4',-21,21,'#dda9ff'],
- ]) label(mark,x,y,color,.81);
 }
 let prev=performance.now(),acc=0,hud=-1;
 function frame(now){

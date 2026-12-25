@@ -160,6 +160,7 @@ function faceFor(phase,step,index,target,pos,mem,hero){
 }
 function decisionKey(phase,step,index,t,target,mem,hero){
  const base=phase.id+':'+index;
+ if(phase.id==='p5'&&step.wingCueAt){const w=step.wingCueAt(t);return base+':'+(w.light&&w.dark?'both':'one');}
  // Only discrete, visible/canonical timing decisions, not analog movement.
  // The opposite clone recipient receives their delayed signal at 1.25 s.
  if(phase.id==='p1'&&index===6)return base+':'+(target&&Math.hypot(...target)<13?'in':'out');
@@ -173,7 +174,7 @@ export function lessonFor({phase,step,index=0,t=0,pos,mem={},hero,slide={},froze
  // planning caches to these copies, never to the authoritative run.
  const copy=dynamicSnapshot(mem,pos);
  const target=markerFor(phase,step,index,t,pos,mem,hero,copy);
- const mark=step.statusAt?.(copy.mem,hero,step,t,copy.pos)??step.status?.[hero]??(step.marks?.includes(hero)?'點名':'');
+ const mark=[step.statusAt?.(copy.mem,hero,step,t,copy.pos)??step.status?.[hero]??(step.marks?.includes(hero)?'點名':''),step.teachStatus?.[hero]].filter(Boolean).join(' · ');
  const m=movementInstruction(target,{phase,step,index,t,pos,hero,mem,slide,frozen,elapsed,copy});
  const warning=!m.locked&&m.target&&badWaypoint(step,m.target,hero,t,copy);
  const lines=[m.text];
@@ -194,7 +195,7 @@ export function lessonFor({phase,step,index=0,t=0,pos,mem={},hero,slide={},froze
  }
  return {
   title:hero+' · '+step.name,body:lines.join('\n'),
-  why:explanation(phase,step,index,hero),
+  why:phase.id==='p5'&&step.wingCueAt&&step.wingCueAt(t).light&&step.wingCueAt(t).dark?'第三塔與另一翼現在已出現；保持記住第一翼的顏色，等第一刀與第一塔判定後再調整。':explanation(phase,step,index,hero),
   target:m.target,facing,action,pause:true,
   key:decisionKey(phase,step,index,t,target,mem,hero)
  };

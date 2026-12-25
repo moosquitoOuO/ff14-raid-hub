@@ -1,7 +1,7 @@
 import {create2DCoach} from '../../workshop/shared/mentor-2d.mjs';
 import {lessonFor} from '../../workshop/fru-shared/coach.mjs';
 import {roles,dist,resolve,actorSlide,carrySlides,slideActive} from './rules.mjs';
-import {getPhases} from './phases.mjs';
+import {getPhases,HINO_WAYMARKS} from './phases.mjs';
 
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 const canvas=$('arena'), c=canvas.getContext('2d'), floorSize=512;
@@ -54,7 +54,7 @@ function renderStatus(step){
 function ss(){
  if(state==='ready'){coach.reset();lastCoachIndex=-1;lastCoachTime=-Infinity;}
  const step=phase.steps[index];
- $('mechanic').textContent=step.name;
+ $('mechanic').textContent=coach.enabled||$('hints').checked?step.name:(step.nameLive??step.name);
  renderStatus(step);
  $('start').disabled=state==='running'||coach.paused;$('readyOverlay').hidden=state!=='ready';
  const a=step.action,enabled=step.action?.roles?.includes(hero);
@@ -177,8 +177,8 @@ function label(str,x,y,color='#eaf5ff',size=1.05){c.fillStyle=color;c.font='bold
 // Abstract boss-attached feather silhouette. Both wings exist; only the
 // dangerous world-side wing is illuminated. No floor coverage is drawn.
 function bossWings(c,p,x,y){
- if(p.wingGlow!==-1&&p.wingGlow!==1)return;
- for(const side of [-1,1]){c.save();c.translate(x,y);c.scale(side,1);c.beginPath();c.moveTo(.4,0);c.quadraticCurveTo(1.3,-1.9,4.4,-2.0);c.lineTo(3.4,-.85);c.lineTo(4.05,-.28);c.lineTo(3.0,.02);c.lineTo(3.35,.65);c.quadraticCurveTo(1.4,.95,.4,0);c.closePath();c.fillStyle=side===p.wingGlow?'#fff1af':'#59667a';c.strokeStyle=side===p.wingGlow?'#fffce3':'#9aa6b9';c.lineWidth=.13;c.fill();c.stroke();c.restore();}
+ if(!p.wingCue&&p.wingGlow!==-1&&p.wingGlow!==1)return;
+ for(const side of [-1,1]){c.save();c.translate(x,y);if(p.wingCue)c.rotate((p.facing??0)+Math.PI/2);c.scale(side,1);c.beginPath();c.moveTo(.4,0);c.quadraticCurveTo(1.3,-1.9,4.4,-2.0);c.lineTo(3.4,-.85);c.lineTo(4.05,-.28);c.lineTo(3.0,.02);c.lineTo(3.35,.65);c.quadraticCurveTo(1.4,.95,.4,0);c.closePath();const glow=p.wingCue?(side<0?p.wingCue.light:p.wingCue.dark):side===p.wingGlow;c.fillStyle=glow?(p.wingCue&&side>0?'#d286e5':'#fff1af'):'#59667a';c.strokeStyle=glow?(p.wingCue&&side>0?'#f2c4ff':'#fffce3'):'#9aa6b9';c.lineWidth=.13;c.fill();c.stroke();c.restore();}
 }
 function hourglassSpin(c,p,x,y){
  const q=p.rotationCue;if(!q)return;
@@ -225,6 +225,7 @@ function draw(){
  const base=s.bossAt?.(mem,s,t)||s.boss||[0,0], bossMotion=Math.min(1,f*1.65);
  const [bx,by]=s.bossTo?base.map((v,i)=>v+(s.bossTo[i]-v)*bossMotion):base;if(!s.hideBoss&&(s.bossAt||s.boss||!['p4','p25'].includes(phase.id))){circle(bx,by,s.bossRadius??5);c.strokeStyle='#d0bcff';c.lineWidth=.13;c.stroke();circle(bx,by,1.25);c.fillStyle='#9b79da';c.fill();label(s.bossLabel||'王',bx,by);
    const a=s.headingAt?.(pos,mem,s,t)??s.bossHeading;
+   if(s.wingCueAt&&state!=='done')bossWings(c,{wingCue:s.wingCueAt(t),facing:a},bx,by);
    if(Number.isFinite(a)){const R=(s.bossRadius??5)+.45, tip=[bx+Math.cos(a)*R,by+Math.sin(a)*R];c.strokeStyle='#f3d795';c.lineWidth=.22;c.beginPath();c.moveTo(bx+Math.cos(a)*.8,by+Math.sin(a)*.8);c.lineTo(...tip);c.moveTo(tip[0]-Math.cos(a-.55)*1.1,tip[1]-Math.sin(a-.55)*1.1);c.lineTo(...tip);c.lineTo(tip[0]-Math.cos(a+.55)*1.1,tip[1]-Math.sin(a+.55)*1.1);c.stroke();}
  }
  // A visible tether is information, not a target solution.
@@ -254,7 +255,7 @@ function draw(){
  }
  c.restore();
  const markColors=['#ffadab','#ffdc79','#9fc9ff','#dda9ff','#ffadab','#ffdc79','#9fc9ff','#dda9ff'];
- const marks=phase.waymarks||[['A',0,-13],['B',13,0],['C',0,13],['D',-13,0],['1',9.192,-9.192],['2',9.192,9.192],['3',-9.192,9.192],['4',-9.192,-9.192]];
+ const marks=phase.waymarks||HINO_WAYMARKS;
  for(let i=0;i<marks.length;i++){const [txt,x,y]=marks[i];c.strokeStyle=markColors[i];c.lineWidth=.13;circle(x,y,.86);c.stroke();label(txt,x,y,markColors[i],.8);}
  label('北',0,-23.3,'#d4e4fc',.9);
 
