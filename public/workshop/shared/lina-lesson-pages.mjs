@@ -131,6 +131,30 @@ export function buildLessonSequence(record,locale,title,voiceLine,base=import.me
   {kind:'action',pose:mapped?'notice':'careful'}
  ];
 }
+// Each attempt retains only the static lesson explanations actually read to
+// their final action. Distinct host decisions are still paused by the host,
+// which owns the live instruction/target. A new live status is a fresh cue,
+// even if it shares the same source-backed explanation.
+export function createLessonHistory(){
+ const read=new Set(),live=new Set();
+ const key=(record,locale)=>JSON.stringify([record.raid,record.phase,record.id,locale]);
+ const voiceKey=(record,locale,line,context)=>JSON.stringify([key(record,locale),line,context?.kind,context?.stage,context?.number]);
+ return {
+  sequence(record,locale,title,line,context){
+   if(!read.has(key(record,locale)))return buildLessonSequence(record,locale,title,line);
+   const fresh=line&&!live.has(voiceKey(record,locale,line,context));
+   return [
+    ...(fresh?splitLessonSpeech(line,locale).map(text=>({kind:'observe',text,pose:'notice'})):[]),
+    {kind:'action',pose:lessonDiagrams(record,locale).length?'notice':'careful'}
+   ];
+  },
+  complete(record,locale,line,context){
+   read.add(key(record,locale));
+   if(line)live.add(voiceKey(record,locale,line,context));
+  },
+  reset(){read.clear();live.clear();}
+ };
+}
 function currentRoute(){
  const phase=document.querySelector('select#phase')?.value||new URLSearchParams(location.search).get('phase')||'';
  return lessonRoute(location.pathname,phase);
@@ -216,7 +240,8 @@ export function mountLessonPages(card,pose){
  }
  function fallback(reason){notice.hidden=false;notice.textContent=labels[reason];card.dataset.lessonStatus=reason;}
  function clearFallback(){notice.hidden=true;notice.textContent='';delete card.dataset.lessonStatus;}
- let page=0,sequence=[],record=null,open=false,pending=false,requestId=0,previousDisabled=false,voiceLine='';
+ const history=createLessonHistory();
+ let page=0,sequence=[],record=null,open=false,pending=false,requestId=0,previousDisabled=false,voiceLine='',activeLocale='',activeVoiceContext=null;
  const blocked=()=>!card.hidden&&(pending||!!record&&sequence[page]?.kind!=='action'||!viewer.hidden);
  function setPending(value){
   if(value===pending)return;pending=value;
@@ -230,7 +255,8 @@ export function mountLessonPages(card,pose){
   // lessonIndex/lessonTotal are the actual navigation counters.
   const step=sequence[page],action=step.kind==='action',illustrated=step.kind==='diagram';
   card.dataset.lessonPage=action?'3':step.kind==='observe'?'1':'2';card.dataset.lessonIndex=String(page+1);card.dataset.lessonTotal=String(sequence.length);card.dataset.lessonKind=step.kind;card.dataset.lessonId=record.id;
-  detail.hidden=action;nav.hidden=false;prev.hidden=page===0;next.hidden=action;
+  detail.hidden=action;nav.hidden=sequence.length===1;prev.hidden=page===0;next.hidden=action;
+  if(action)history.complete(record,activeLocale,voiceLine,activeVoiceContext);
   detailTitle.textContent=(title?.textContent?title.textContent+' · ':'')+(step.kind==='observe'?labels.observe:illustrated?labels.diagram:labels.why);
   if(action)restoreAria();else{card.setAttribute('aria-labelledby',detailTitle.id);card.setAttribute('aria-describedby',detailBody.id);}
   detailBody.replaceChildren();
@@ -243,7 +269,7 @@ export function mountLessonPages(card,pose){
   if(focus)(action?resume:next)?.focus({preventScroll:true});
  }
  function reset(){
-  open=false;record=null;sequence=[];voiceLine='';page=0;requestId++;setPending(false);clearFallback();delete card.dataset.lessonReady;render();
+  open=false;record=null;sequence=[];voiceLine='';activeLocale='';activeVoiceContext=null;page=0;requestId++;setPending(false);clearFallback();delete card.dataset.lessonReady;render();
  }
  function show(identity='',voiceContext=null){
   if(card.hidden)return;
@@ -251,7 +277,7 @@ export function mountLessonPages(card,pose){
   // Always reset the presentation here, even before the hidden observer runs.
   reset();open=true;const route=currentRoute();if(!route){fallback('unmatched');card.dataset.lessonReady='true';return;}
   const request=++requestId,locale=document.documentElement.lang.toLowerCase().startsWith('en')?'en':'tc';
-  voiceLine=liveLessonLine(route,locale,voiceContext);
+  activeLocale=locale;activeVoiceContext=voiceContext;voiceLine=liveLessonLine(route,locale,voiceContext);
   const visibleText=original.map(node=>node.textContent).join('\n');
   // While the local source lookup is outstanding, no Continue is available.
   // On timeout/failure/missing match the untouched original lesson is restored.
@@ -260,10 +286,10 @@ export function mountLessonPages(card,pose){
    setPending(false);const primaryBody=card.querySelector('#mentor2d-copy');
    const firstLine=route.raid==='tea'&&route.phase==='p15'?primaryBody?.textContent.split('\n')[0]:'';
    record=selectLesson(rows,route,locale,[title?.textContent,identity,firstLine,visibleText]);
-   sequence=record?buildLessonSequence(record,locale,title?.textContent,voiceLine):[];page=0;render(!!record);if(!record){fallback(available?'unmatched':'unavailable');resume?.focus({preventScroll:true});}card.dataset.lessonReady='true';
+   sequence=record?history.sequence(record,locale,title?.textContent,voiceLine,voiceContext):[];page=0;render(!!record);if(!record){fallback(available?'unmatched':'unavailable');resume?.focus({preventScroll:true});}card.dataset.lessonReady='true';
   });
  }
- cards.set(card,{show,reset,blocked});
+ cards.set(card,{show,resetAttempt(){history.reset();reset();},blocked});
  const route=currentRoute()||lessonRoute(location.pathname,'p1');if(route)fetchFamily(route.family);
  // Runtime phase selectors may be populated after mounting.
  document.querySelector('select#phase')?.addEventListener('change',()=>{const route=currentRoute();if(route)fetchFamily(route.family);});
@@ -308,5 +334,5 @@ export function mountLessonPages(card,pose){
  for(const node of [detail,nav,viewer])for(const name of ['keydown','keyup','pointerdown','pointerup','pointermove','mousedown','mouseup','mousemove','click','contextmenu','touchstart','touchmove','touchend','wheel'])node.addEventListener(name,e=>e.stopPropagation());
 }
 export function showLinaLesson(card,identity,voiceContext){cards.get(card)?.show(identity,voiceContext);}
-export function resetLinaLesson(card){cards.get(card)?.reset();}
+export function resetLinaLesson(card){cards.get(card)?.resetAttempt();}
 export function lessonCanResume(card){return !cards.get(card)?.blocked();}

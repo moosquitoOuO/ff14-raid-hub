@@ -1,4 +1,4 @@
-import {mountLinaMentor,showLinaLesson,watchLinaOutcome} from '../shared/lina-mentor.mjs';
+import {mountLinaMentor,showLinaLesson,resetLinaLesson,watchLinaOutcome} from '../shared/lina-mentor.mjs';
 import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
 // Coaching observes the canonical clock and pauses before role decisions.
 // It must never issue a movement or skill on behalf of the trainee.
@@ -27,7 +27,7 @@ export function createTutorial(bridge,box){
     ];
   }
   function beforeTick(){
-    const {state:s,role,mode,runSerial}=bridge.read();if(runSerial!==serial){serial=runSerial;seen.clear();active=null;card.hidden=true;}
+    const {state:s,role,mode,runSerial}=bridge.read();if(runSerial!==serial){serial=runSerial;seen.clear();active=null;card.hidden=true;resetLinaLesson(card);}
     if(mode!=='tutorial'||s.state==='ready'||s.state==='passed'||s.state==='failed'){card.hidden=true;active=null;return;}
     if(s.state!=='running')return;
     const row=decisions(role).find(d=>s.t+.00001>=d.at&&!seen.has(d.at));if(!row){card.hidden=true;return;}

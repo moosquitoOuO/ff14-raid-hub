@@ -1,5 +1,12 @@
 [
   {
+    "id": "lina-repeat-aware-lessons",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "同次演練中，已看完的機制原理解說及攻略圖不再整段重播；新一輪走位與實際新訊號仍會提示，重新練習時完整教學恢復。",
+    "en": "Avoid replaying completed explanations and illustrations during the same attempt, while retaining new positioning decisions and newly revealed live cues. Restarting restores full lessons."
+  },
+  {
     "id": "lina-short-dialogue-pages",
     "date": "2026-12-25",
     "category": "feature",
