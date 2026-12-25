@@ -60,7 +60,7 @@ export default {
   };
   const heat=(w,r,on)=>{
    if(on)activeHeat.add(r);else{activeHeat.delete(r);w.remove("heat-"+r);}
-   if(r===role&&on)w.note("你被點「熱風」：離開人群。");
+   if(r===role&&on)w.note("你被點「熱風」：離開人群。","你被點「熱風」。");
   };
   api.onTick((w,dt)=>{
    for(const [r,target] of botTargets){
@@ -105,9 +105,9 @@ export default {
     const sorted=valid.sort((a,b)=>dist(pos(w,b),boss)-dist(pos(w,a),boss));
     centers=sorted.slice(0,2).map(r=>pos(w,r).slice());
     if(sorted.slice(0,2).some((r)=>!targets.includes(r))&&w.t-lastBaitWarning>2.3){
-     lastBaitWarning=w.t;w.note("地火點了非預期的遠距玩家；注意誰離王最遠。");
+     lastBaitWarning=w.t;w.note("地火點了非預期的遠距玩家；注意誰離王最遠。","地火已鎖定。");
     }
-    if(nailRound) w.cue("地火 "+(round+1)+"／4：圈已鎖定，沿原方向往前，不回頭。"+(round===3?" 最後一圈在身後，從自己這側往內撤。":""));
+    if(nailRound) w.cue("地火 "+(round+1)+"／4：圈已鎖定，沿原方向往前，不回頭。"+(round===3?" 最後一圈在身後，從自己這側往內撤。":""),"地火 "+(round+1)+"／4");
    });
    api.danger({start:s,end:s+preview,shape:()=>circ(centers[0]||spots[0],radius),label:"地火"});
    api.danger({start:s,end:s+preview,shape:()=>circ(centers[1]||spots[1],radius),label:"地火"});
@@ -123,7 +123,7 @@ export default {
    api.at(s,w=>{
     setBoss(w,[0,0]);spread(w,behind,[tankRole]);aim(tankRole,far);
     windowName=tankRole==="ST"?"tank1":"tank2";actualAggro=tankRole==="ST"&&role==="ST"&&selected!=="tail"?"":tankRole;
-    w.cue((tankRole==="ST"?"第一次":"第二次")+"三連焚燬：由 "+tankRole+" 把正面朝離團一側，減傷後接三發。");
+    w.cue((tankRole==="ST"?"第一次":"第二次")+"三連焚燬：由 "+tankRole+" 把正面朝離團一側，減傷後接三發。","焚燬");
    });
    const cone=()=>({kind:"cone",x:0,y:0,angle:northAngle,spread:1.28,r:58});
    for(let j=0;j<3;j++){
@@ -139,8 +139,8 @@ export default {
    api.at(s+6.2,w=>{
     if(tankRole==="ST"){
      actualAggro=role==="MT"?"":"MT";windowName="taunt";
-     w.cue("第三下已判定：由 MT 接回仇恨，ST 留二仇。");
-    }else{windowName="";w.cue("三連死刑結束，留意遠隔地火。");}
+     w.cue("第三下已判定：由 MT 接回仇恨，ST 留二仇。","三連焚燬結算。");
+    }else{windowName="";w.cue("三連死刑結束，留意遠隔地火。","三連焚燬結算。");}
     healBot(w);
    });
    if(tankRole==="ST"&&role==="MT")api.check(s+9,"MT 沒有接回仇恨",()=>actualAggro==="MT");
@@ -171,7 +171,7 @@ export default {
      if(windowName==="tank1"&&role==="ST"||windowName==="taunt"&&role==="MT"||windowName==="tank2"&&role==="MT"){
       actualAggro=role;w.note(role+" 建立仇恨。");
      }else if(windowName==="awakeDraw"&&role==="MT"){
-      actualAggro=role;w.note("已重新鎖定火神；帶向斜角。");
+      actualAggro=role;w.note("已重新鎖定火神；帶向斜角。","已重新鎖定火神。");
      }
     }
    }
@@ -197,17 +197,17 @@ export default {
    api.at(o,w=>{
     place(w,"entry",origin,"火神",IDOL,8);
     spread(w,heading(entrySafe,76));
-    w.cue("火神從正點出現。看地面：兩個缺口之中，衝線終點是假安地；另一個才安全。");
+    w.cue("火神從正點出現。看地面：兩個缺口之中，衝線終點是假安地；另一個才安全。","火神現身。");
    });
    api.danger({start:o+.8,end:o+5.3,shape:fireField,label:"入場炎柱"});
    api.danger({start:o+1.1,end:o+4.3,shape:axis(entry,52),label:"入場火神直衝",tone:"charge"});
    api.at(o+4.31,w=>{
     place(w,"entry",arrival,"火神",IDOL,8);
-    w.cue("衝鋒已過，但炎柱還沒炸。留在側邊缺口，別急著回中。");
+    w.cue("衝鋒已過，但炎柱還沒炸。留在側邊缺口，別急著回中。","直衝結算。");
    });
    api.at(o+5.65,w=>{
     w.remove("entry");setBoss(w,[0,0]);spread(w,heading(entry+4,12));
-    w.cue("炎柱已炸，回王附近。團傷後接擊退，可用防護模擬防擊退。");
+    w.cue("炎柱已炸，回王附近。團傷後接擊退，可用防護模擬防擊退。","炎柱已結算。");
    });
    api.at(o+8.1,w=>{w.hurt(w.has("shield")?8:22,"火神團傷"); if(!hitGuard(w))w.knockback(0,0,23);healBot(w);});
    tankRound(o+9, "ST",entry);
@@ -232,7 +232,7 @@ export default {
    api.at(o,w=>{
     setBoss(w,tetherBoss);spread(w,boss,BAIT.concat(nailHot));aim(nailHot,bail);heat(w,nailHot,true);
     nails.forEach((p,i)=>place(w,"nail"+i,p,nailsNames[i]+" 0/2",IDOL,7));windowName="growNails";
-    w.cue("D3／D4 沿自己的外側一路往前跑：前兩圈覆蓋近柱，後兩圈覆蓋遠柱。不折返；圈鎖定就繼續跑。");
+    w.cue("D3／D4 沿自己的外側一路往前跑：前兩圈覆蓋近柱，後兩圈覆蓋遠柱。不折返；圈鎖定就繼續跑。","炎獄之楔出現。");
     tracks.forEach((track,k)=>{
      const first=track[0];
      aim(BAIT[k],heading(first.angle,first.radius));
@@ -243,7 +243,7 @@ export default {
     const fallback=tracks.map(track=>heading(track[i].angle,track[i].radius));
     snapshotErupt(o+nailCasts[i],{round:i,targets:BAIT,spots:fallback,nailRound:true,...NAIL_ERUPTION});
    }
-   api.at(o+6.4,w=>w.note("炎獄之鎖：ST 連 "+chained+"。近距離較安全，不要因此搶到遠隔地火。"));
+   api.at(o+6.4,w=>w.note("炎獄之鎖：ST 連 "+chained+"。近距離較安全，不要因此搶到遠隔地火。","炎獄之鎖：ST 連 "+chained+"。"));
    for(const s of [8.9,13.5]) api.at(o+s,w=>{
     if(role==="ST"||chained===role){
      const other=role==="ST"?chained:"ST";
@@ -255,20 +255,20 @@ export default {
    api.at(o+17.2,w=>{
     windowName="killNails";nailTracks.clear();heat(w,nailHot,false);
     DPS.forEach((r,i)=>aim(r,nails[i]));spread(w,boss,DPS);
-    w.cue("拆柱：柱已養成，等前一支爆完並回好血，再依 D1 → D2 → D3 → D4 攻擊。");
-    if(DPS.includes(role))w.note("你負責 "+nailsNames[DPS.indexOf(role)]+" 柱，靠近它按 1。");
+    w.cue("拆柱：柱已養成，等前一支爆完並回好血，再依 D1 → D2 → D3 → D4 攻擊。","炎獄之楔");
+    if(DPS.includes(role))w.note("你負責 "+nailsNames[DPS.indexOf(role)]+" 柱，靠近它按 1。","");
    });
    // Scripted teammate windows, but actual grown/kill state is required.
    for(let i=0;i<4;i++){
     const from=o+20+i*4.2;
     if(DPS[i]!==role)api.at(from,w=>{
-     if(dead===i){popNail(w,i);if(HEALERS.includes(role))w.note("團傷後按 3 治療。");}
+     if(dead===i){popNail(w,i);if(HEALERS.includes(role))w.note("團傷後按 3 治療。","");}
     });
-    else api.at(from-1.4,w=>w.cue("你是 "+role+"，等前柱爆完後，靠近並攻擊 "+nailsNames[i]+"。"));
+    else api.at(from-1.4,w=>w.cue("你是 "+role+"，等前柱爆完後，靠近並攻擊 "+nailsNames[i]+"。",""));
     api.check(from+2.7,"漏拆 "+nailsNames[i]+" 柱",()=>dead>=i+1);
     api.at(from+3.2,w=>{healBot(w);if(i<3&&DPS[i]!==role)aim(DPS[i],boss);});
    }
-   api.at(o+36,w=>{windowName="";w.cue("四柱覺醒完成，火神升空；準備地獄火焰。");w.remove("boss");healBot(w);});
+   api.at(o+36,w=>{windowName="";w.cue("四柱覺醒完成，火神升空；準備地獄火焰。","火神升空。");w.remove("boss");healBot(w);});
    return 39;
   },
   awake:(o)=>{
@@ -276,7 +276,7 @@ export default {
    const split2=[heading(diagonal+6,81),heading(diagonal+2,82)];
    const stackPoint=heading(diagonal,38);
    api.at(o,w=>{
-    windowName="awakeDraw";w.cue("地獄火焰：先接團傷，MT 將王帶到 ④ 一側的斜角。若 ④ 是正點，先用旁邊的斜角。");
+    windowName="awakeDraw";w.cue("地獄火焰：先接團傷，MT 將王帶到 ④ 一側的斜角。若 ④ 是正點，先用旁邊的斜角。","地獄火焰");
     setBoss(w,[0,0],true);spread(w,group,["MT",firstHot,...BAIT]);aim("MT",tankEnd);aim(firstHot,hotFar);
     aim("D3",baitRoad[0]);aim("D4",add(baitRoad[0],heading(diagonal+5,2)));
    });
@@ -287,7 +287,7 @@ export default {
      setBoss(w,player(w),true);
     }else setBoss(w,tankEnd,true);
     heat(w,firstHot,true);
-    w.cue(firstHot+" 熱風：在隊伍對側分開。D3／D4 由對側順時針偏 45° 起，沿外圈帶四輪。");
+    w.cue(firstHot+" 熱風：在隊伍對側分開。D3／D4 由對側順時針偏 45° 起，沿外圈帶四輪。",firstHot+" 熱風。");
    });
    for(let i=0;i<4;i++){
     const s=o+5.6+i*2.65,p=baitRoad[i];
@@ -299,7 +299,7 @@ export default {
    api.at(o+15.35,w=>{
     heat(w,secondHot,true);aim(firstHot,split2[0]);aim(secondHot,split2[1]);
     spread(w,stackPoint,[firstHot,secondHot]);
-    w.cue(secondHot+" 也被點熱風。補師在不同空位，其他六人到隊內分攤。");
+    w.cue(secondHot+" 也被點熱風。補師在不同空位，其他六人到隊內分攤。",secondHot+" 熱風。");
    });
    api.zone({start:o+16.45,end:o+19.8,shape:circ(stackPoint,17),color:"rgba(255,211,98,.3)",label:"六人分攤"});
    api.check(o+19.8,"六人火球沒有正確分攤",w=>{
@@ -308,10 +308,10 @@ export default {
    });
    heatPulses(o+5.7,5,2.2); heatPulses(o+17.9,2,2.0);
    api.at(o+20.2,w=>{
-    heat(w,firstHot,false);w.note(firstHot+" 先解除熱風，才可回隊。後熱風補師往隊伍正對面。");
+    heat(w,firstHot,false);w.note(firstHot+" 先解除熱風，才可回隊。後熱風補師往隊伍正對面。",firstHot+" 熱風已解除。");
     const startP=heading(start,73);
     spread(w,startP,[secondHot]);aim(secondHot,heading(start+4,73));
-    w.cue("留意 ④ 柱原方向。隊伍往 ④ 起跑，後熱風補師在正對面。");
+    w.cue("留意 ④ 柱原方向。隊伍往 ④ 起跑，後熱風補師在正對面。","");
    });
    return 26;
   },
@@ -327,7 +327,7 @@ export default {
      const id="clone"+i;cloneMarks.push(id);place(w,id,heading(lane,92),i===blueIndex?"藍火 "+nailsNames[i]:nailsNames[i],i===blueIndex?BLUE:FIRE,7);
     });
     spread(w,startP,[secondHot]);aim(secondHot,otherP);
-    w.cue("四連衝：四隻依拆柱順序衝。藍火會留一個轉向 45° 的十字；熱風補師仍在大團正對面。");
+    w.cue("四連衝：四隻依拆柱順序衝。藍火會留一個轉向 45° 的十字；熱風補師仍在大團正對面。","火神分身出現。");
    });
    const limits=[firstMove,secondMove,third,last];
    limits.forEach((end,i)=>{
@@ -336,7 +336,7 @@ export default {
      const clear=heading(lanes[i]+4,95);
      place(w,cloneMarks[i],clear,i===blueIndex?"藍火":nailsNames[i],i===blueIndex?BLUE:FIRE,5);
      if(i!==blueIndex)w.remove(cloneMarks[i]);
-     if(i===0){spread(w,heading(start+1,73),[secondHot]);aim(secondHot,heading(start+5,73));w.cue("第一衝已過；沿外側順時針。第二道衝線若還沒判定，不要提前踏入。");}
+     if(i===0){spread(w,heading(start+1,73),[secondHot]);aim(secondHot,heading(start+5,73));w.cue("第一衝已過；沿外側順時針。第二道衝線若還沒判定，不要提前踏入。","第一道直衝已結算。");}
      if(i===1&&distRoute===2){spread(w,heading(start+2,73),[secondHot]);aim(secondHot,heading(start+6,73));}
     });
    });
@@ -344,10 +344,10 @@ export default {
    for(const lane of [lanes[blueIndex]+1,lanes[blueIndex]-1]){
     api.danger({start:cross-1.6,end:cross,shape:axis(lane,25),label:"藍火追加十字",hidden:true});
    }
-   api.at(last+.15,w=>w.cue("四隻衝完，還有藍火追加十字；不要急著回中。"));
+   api.at(last+.15,w=>w.cue("四隻衝完，還有藍火追加十字；不要急著回中。","四道直衝已結算。"));
    api.at(cross+.04,w=>{
     heat(w,secondHot,false);cloneMarks.forEach(id=>w.remove(id));
-    spread(w,[0,0]);w.cue("追加十字結束，熱風也解除了。回王身邊。");
+    spread(w,[0,0]);w.cue("追加十字結束，熱風也解除了。回王身邊。","熱風已解除。");
    });
    return 21.4;
   },
@@ -358,7 +358,7 @@ export default {
    tankRound(o,"MT",tankHeading);
    api.at(o+6.55,w=>{
     spread(w,stackPoint,BAIT);aim("D3",baits[0]);aim("D4",add(baits[0],[1,1]));
-    w.cue("D3／D4 帶尾段四輪地火。其他人靠王，各組等安全再集合。");
+    w.cue("D3／D4 帶尾段四輪地火。其他人靠王，各組等安全再集合。","地火");
    });
    for(let i=0;i<4;i++){
     const p=baits[i], s=o+9+i*2.6;
@@ -369,11 +369,11 @@ export default {
    api.check(o+20.95,"尾段火球少人分攤",w=>closeTo(stackPoint,17,w)||"地火結束後全員回來分攤。");
    api.at(o+21.17,w=>{
     wakeTarget=boss.slice();w.remove("boss");place(w,"light",wakeTarget,"覺醒光","#fef5a9",4);
-    windowName="titan";spread(w,retreat);w.cue("土神要落在中央，這是距離衰減。全員先退外側；D4 等落地後才拾光。");
+    windowName="titan";spread(w,retreat);w.cue("土神要落在中央，這是距離衰減。全員先退外側；D4 等落地後才拾光。","距離衰減標記出現。");
    });
    api.danger({start:o+23.4,end:o+25.65,shape:circ([0,0],67),label:"土神落地距離衰減"});
    api.at(o+25.72,w=>{
-    windowName="pickup";w.cue(role==="D4"?"土神已落地，走到覺醒光上拾取。":"土神落地已結算，把覺醒光留給 D4。");
+    windowName="pickup";w.cue(role==="D4"?"土神已落地，走到覺醒光上拾取。":"土神落地已結算，把覺醒光留給 D4。","土神落地已結算。");
     if(role!=="D4")aim("D4",wakeTarget);
    });
    api.check(o+30.8,"D4 尚未拾取覺醒光",()=>picked);

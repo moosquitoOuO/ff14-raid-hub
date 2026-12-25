@@ -338,3 +338,20 @@ test('Final House of Light uses provisional observed 60-degree total cone, not a
  const crowded=copy(s.targets);crowded.D4=[10*Math.sin(25*Math.PI/180),-10*Math.cos(25*Math.PI/180)];
  assert.ok(check(s,crowded,{}).some(e=>e.msg.includes('扇形')));
 });
+
+test('P2.5 Swelling Frost distinguishes near-zero direction ambiguity from actual out-of-arena knockback',()=>{
+ const step=build(rng(1225))[1].sections[0][1];
+ const center='寒波：過於接近正中心，模擬器無法可靠判定擊退方向';
+ const out='寒波擊退會出界';
+ for(const [start,message,landing] of [
+   [[0,0],center,0], [[0,-.005],center,10.005],
+   [[.01,0],null,10.01], [[0,1],null,11],
+   [[10,0],null,20], [[10.1,0],out,20.1]
+ ]){
+   const pos=copy(step.targets);pos.MT=start;
+   const errors=check(step,pos,{}).filter(e=>e.who==='MT');
+   assert.deepEqual(errors.map(e=>e.msg),message?[message]:[]);
+   step.effects(pos,{});
+   assert.ok(Math.abs(Math.hypot(...pos.MT)-landing)<1e-8);
+ }
+});

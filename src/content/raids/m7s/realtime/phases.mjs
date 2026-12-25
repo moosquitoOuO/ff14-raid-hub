@@ -21,7 +21,7 @@ function makeWeapon(r,tank,boss=[0,0]){
  const group=map(roles.map((_,i)=>[boss[0]+(i-3.5)*.6,boss[1]-rad]));
  const t=[boss[0],boss[1]+rad];group[tank]=t;
  const snap={...group,[tank]:[boss[0],boss[1]+rad+(far?3.5:-3.5)]};
- return init([step('石製武器：先躲鋼鐵／月環',5,group,{clear:true,boss,cue:steel?'棍棒':'長刀',status:Object.fromEntries(roles.map(k=>[k,(far?'遠側揮打':'近側揮打')+'；'+tank+' 引導'])) ,hazards:[radial(boss,steel)]}),
+ return init([step('石製武器：先躲鋼鐵／月環',5,group,{clear:true,boss,cue:steel?'棍棒':'長刀',status:Object.fromEntries(roles.map(k=>[k,(far?'遠側揮打':'近側揮打')+'；'+tank+' 引導'])),statusLive:Object.fromEntries(roles.map(k=>[k,far?'遠側揮打':'近側揮打'])) ,hazards:[radial(boss,steel)]}),
  step('近／遠側揮打：坦克拉開判定距離',1.1,snap,{boss,cue:far?'遠側':'近側',buster:{boss,far,tank}})]);
 }
 function pulpSteps(target,gather,clear=false){

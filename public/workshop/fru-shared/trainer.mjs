@@ -1,3 +1,4 @@
+import {bindTouchFullscreenPlay} from '../shared/touch-fullscreen-play.mjs';
 import {bindCenteredFullscreen} from '../shared/centered-fullscreen.mjs';
 import {mountLinaMentor,showLinaLesson,resetLinaLesson,lessonCanResume,watchLinaOutcome} from '../shared/lina-mentor.mjs';
 import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
@@ -200,6 +201,7 @@ export function mountFRU({phaseId}){
  $('start').onclick=$('overlayStart').onclick=start;$('retry').onclick=()=>initialize(true,loadedSeed);$('new').onclick=()=>initialize(true,randomSeed());$('continue').onclick=resume;$('pause').onclick=togglePause;
  $('action').onclick=()=>{fire();focus();};role.onchange=chapter.onchange=mode.onchange=()=>initialize(false,loadedSeed);seedField.onchange=()=>initialize(false,seedField.value.trim()||'1');
  $('top').onclick=()=>{if(webgl)renderer.overhead=!renderer.overhead;focus();paint(true);};$('zoomIn').onclick=()=>{renderer.zoom(-4);focus();};$('zoomOut').onclick=()=>{renderer.zoom(4);focus();};$('reset').onclick=()=>{renderer.reset();focus();paint(true);};
+ bindTouchFullscreenPlay({active:()=>$('readyOverlay').hidden,watch:$('readyOverlay'),attributes:['hidden']});
  const layout=bindCenteredFullscreen({layout:root.querySelector('main'),board:$('arenaBox'),topControls:root.querySelector('.controls'),extras:[...root.querySelectorAll('.arena-col > .camera,.arena-col > .touch,.arena-col > small')],onChange:full=>{$('fullscreen').textContent=full?L.closeFull:L.full;renderer?.fit();paint(true)}});
  const resize=layout.schedule;
  $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(layout.full()&&parent!==window)await parent.document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}resize();focus()};

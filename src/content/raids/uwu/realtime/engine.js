@@ -42,12 +42,12 @@ const direction = (d) => {
 
 export function createTrial(phase, {role,chapter,seed,audio=()=>{}}) {
   const scheduled=[], dangers=[], zones=[], ticks=[], actions=[], units=new Map(), buffs=new Map(), cooldowns=new Map(), logs=[], flashes=[];
-  let time=0, cursor=0, duration=0, running=false, phaseStatus="ready", currentCue="", resolution="", radius=100, lastThreat="", publishing=false, config;
+  let time=0, cursor=0, duration=0, running=false, phaseStatus="ready", currentCue="", teachingCue="", resolution="", radius=100, lastThreat="", publishing=false, config;
   const player = {x:0,y:0,hp:100,locked:false};
   const put = (id, unit) => units.set(id, {...units.get(id),...unit});
-  const append = (info,type="notice") => {
-    if (!info) return;
-    logs.push({time,text:String(info),type});
+  const append = (info,type="notice",instruction=info) => {
+    if (!info && !instruction) return;
+    logs.push({time,text:String(info||""),type,...(instruction!==info?{teachingText:String(instruction||"")}:{})});
     if (logs.length > 25) logs.shift();
   };
   const signal = (outcome,message) => {
@@ -72,8 +72,10 @@ export function createTrial(phase, {role,chapter,seed,audio=()=>{}}) {
       if (player.hp<=0) signal("failed",label);
     },
     fail:(message)=>signal("failed",message||"機制未通過"),
-    note:append,
-    cue:(message)=>{currentCue=String(message||"")},
+    // Actual encounter signals are independently authored for challenge mode.
+    // The more explicit instruction is available only to the teaching HUD.
+    note:(message,observed=message)=>append(observed,"notice",message),
+    cue:(message,observed=message)=>{currentCue=String(observed||"");teachingCue=String(message||"")},
     sound:()=>audio(),
     distance:(x,y)=>Math.hypot(player.x-x,player.y-y),
     knockback:(x,y,d)=>{
@@ -167,10 +169,10 @@ export function createTrial(phase, {role,chapter,seed,audio=()=>{}}) {
   };
   const activeDangers=()=>dangers.filter(d=>!d.hidden && d.start<=time+EPS && d.end>time+EPS && (!d.active||d.active(world))).map(d=>({shape:shapeAt(d.shape,world),label:d.label,start:d.start,end:d.end,tone:d.tone})).filter(d=>d.shape);
   const activeZones=()=>zones.filter(z=>(z.start??0)<=time+EPS&&(z.end??Infinity)>time+EPS&&(!z.active||z.active(world))).map(z=>({...z,shape:shapeAt(z.shape,world)})).filter(z=>z.shape);
-  const data=()=>({time,duration,status:phaseStatus,seed,role,chapter,player,radius,cue:currentCue,resolution,lastThreat,units,logs,flashes,cooldowns,buffs,actions:config.actions,activeDangers:activeDangers(),activeZones:activeZones()});
+  const data=()=>({time,duration,status:phaseStatus,seed,role,chapter,player,radius,cue:currentCue,teachingCue,resolution,lastThreat,units,logs,flashes,cooldowns,buffs,actions:config.actions,activeDangers:activeDangers(),activeZones:activeZones()});
   const snapshot=()=>{
     const d=data();
-    return {time:round(time),duration,status:phaseStatus,seed,role,chapter,radius,cue:currentCue,resolution,lastThreat,
+    return {time:round(time),duration,status:phaseStatus,seed,role,chapter,radius,cue:currentCue,teachingCue,resolution,lastThreat,
       player:{...player},units:[...units].map(([id,u])=>({id,...u})),logs:logs.map(x=>({...x})),
       activeDangers:d.activeDangers.map(x=>({...x,shape:copyShape(x.shape)})),activeZones:d.activeZones.map(x=>({...x,shape:copyShape(x.shape)}))};
   };
@@ -368,10 +370,11 @@ export async function mount(phase) {
    const pct=round(d.time/d.duration)*100+"%";
    if($("progress").style.width!==pct)$("progress").style.width=pct;
    changeText($("hp"),Math.ceil(d.player.hp)+"%");
-   changeText($("cue"),d.cue || (d.status==="ready"?"選擇職能與段落，按開始後所有機制會自動結算。":"讀場上的預兆與角色狀態。"));
+   changeText($("cue"),(coach.enabled?d.teachingCue:d.cue) || (d.status==="ready"?"選擇職能與段落，按開始後所有機制會自動結算。":"讀場上的預兆與角色狀態。"));
    $("bird").hidden=stamp>logPulse;
    changeText($("buff"),[...d.buffs].filter(([,end])=>end>d.time).map(([name,end])=>(name==="sprint"?"疾跑":name)+" "+(end-d.time).toFixed(1)+"s").join(" · "));
-   const last=d.logs.at(-1), log=last?last.text:"";
+   $("stageIntro").hidden=d.status==="running"&&!coach.enabled;
+   const last=d.logs.filter(x=>coach.enabled?(x.teachingText??x.text):x.text).at(-1), log=last?(coach.enabled?(last.teachingText??last.text):last.text):"";
    if(previousLog!==log){changeText($("event"),log);previousLog=log;}
    syncControls(d);coach.updateOutcome();
    if(d.status!==statusBefore){statusBefore=d.status;if(d.status!=="running"){pressed.clear();pointer=null;destination=null;}}

@@ -215,7 +215,7 @@ function p7(r,variant){
  let sections=[],face=rand(r,[0,180]);
  const provoke=(s,k)=>{s.action={roles:[k],label:'挑釁換坦',key:'Q',require:true,window:s.sec};s.status={...(s.status||{}),[k]:'換坦：身為下一位主仇恨，讀條前按 Q 挑釁'};};
  const castSetup=(name,sec,start,k,heading,reason,swap=true)=>{const axis=rotate([0,-1],heading),label=['北','東','南','西'][Math.round(((heading%360)+360)%360/90)%4];
- const setup=motionStep(name,sec,start,{initial:start,props:[prop(axis.map(v=>v*4),label+' 面向','#bed6fa',1)],cue:`讀條前：${k} 保持王朝正${label}，${reason}`,status:{[k]:'保持面向直到讀條開始'},custom:(pos)=>{const [x,y]=rotate(pos[k],-heading),depth=-y;return depth<4.2||depth>16||Math.abs(x)>depth*Math.tan(Math.PI/15)?[fail(k,'讀條開始前須保持王正'+label+'面向')]:[];}});
+ const setup=motionStep(name,sec,start,{initial:start,props:[prop(axis.map(v=>v*4),label+' 面向','#bed6fa',1)],cueTeachOnly:true,cue:`讀條前：${k} 保持王朝正${label}，${reason}`,challengeStatus:{[k]:'—'},status:{[k]:'保持面向直到讀條開始'},custom:(pos)=>{const [x,y]=rotate(pos[k],-heading),depth=-y;return depth<4.2||depth>16||Math.abs(x)>depth*Math.tan(Math.PI/15)?[fail(k,'讀條開始前須保持王正'+label+'面向')]:[];}});
  if(swap){provoke(setup,k);setup.status[k]='保持正'+label+'面向；讀條前按 Q 換坦';}return setup;};
  const headingFrom=q=>(Math.round((Math.atan2(q[1],q[0])*180/Math.PI+90)/90)*90+360)%360;
 
@@ -227,7 +227,7 @@ function p7(r,variant){
   // convention so all subsequent telegraphs and bots remain consistent.
   const total=n===1?11.2:8.8,castToHit=6.9;
   const prepTargets={...team(rotate([0,8],face)),[active]:[0,8.5*faceSide]};
-  const prep=motionStep('地火前・面向準備 '+n,total-castToHit,prepTargets,{initial:n===1?team([0,9]):sections.at(-1).at(-1).targets,props:[prop([0,4*faceSide],dir+' 面向','#bed6fa',1)],cue:`讀條前：${active} 使王朝正${dir}，之後再跟隊躲地火`,status:{[active]:'主仇恨：先站正'+dir+'，王依你的位置轉向'},custom:(pos)=>{const [x,y]=pos[active],depth=y*faceSide;return depth<5.5||depth>16||Math.abs(x)>depth*Math.tan(Math.PI/15)?[fail(active,'讀條開始前須從王正'+dir+'方向引導面向')]:[];}});
+  const prep=motionStep('地火前・面向準備 '+n,total-castToHit,prepTargets,{initial:n===1?team([0,9]):sections.at(-1).at(-1).targets,props:[prop([0,4*faceSide],dir+' 面向','#bed6fa',1)],cueTeachOnly:true,cue:`讀條前：${active} 使王朝正${dir}，之後再跟隊躲地火`,challengeStatus:{[active]:'—'},status:{[active]:'主仇恨：先站正'+dir+'，王依你的位置轉向'},custom:(pos)=>{const [x,y]=pos[active],depth=y*faceSide;return depth<5.5||depth>16||Math.abs(x)>depth*Math.tan(Math.PI/15)?[fail(active,'讀條開始前須從王正'+dir+'方向引導面向')]:[];}});
   if(n>1){provoke(prep,active);prep.status[active]='先站正'+dir+'拉王；讀條前按 Q 換坦';}
   const e=exa(r,face,castToHit);
   e.unshift(prep);

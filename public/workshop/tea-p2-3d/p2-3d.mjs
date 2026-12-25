@@ -1,3 +1,4 @@
+import {bindTouchFullscreenPlay} from '../shared/touch-fullscreen-play.mjs';
 // Presentation adapter. The original verified P2 source continues to own all mechanics,
 // timing, RNG, state transitions, NPC routing, controls and hit tests. Floor telegraphs
 // are drawn directly from its live SVG layers, not re-created from a second ruleset.
@@ -87,6 +88,7 @@ function initialise(){const tutorial=createTutorial(bridge);let arena;try{arena=
   const cv=arena.renderer.domElement,controls=document.createElement('div'),badge=document.createElement('div');controls.className='p2-camera';badge.className='p2-view-label';box.append(badge);box.after(controls);
   const btn=(name,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>{fn();cv.focus({preventScroll:true})});controls.append(b);return b;};const toggle=btn('V 戰術俯視',()=>arena.overhead=!arena.overhead);btn('−',()=>arena.zoom(3));btn('+',()=>arena.zoom(-3));btn('↶',()=>arena.drag(32,0));btn('↷',()=>arena.drag(-32,0));btn('鏡頭復位',()=>arena.reset());const note=document.createElement('span');note.textContent='WASD 依鏡頭走位（右鍵 W 前進、A/D 側移；V 俯視北向）｜左鍵點擊走位、拖曳只轉鏡頭｜右鍵鎖定並轉角色面向・鬆開解鎖｜觸控走位・滾輪縮放';controls.append(note);
   bindFullscreenLayout();
+  bindTouchFullscreenPlay({active:()=>['running','paused'].includes(document.body.dataset.teaRun),watch:document.body,attributes:['data-tea-run'],landscapeOnly:true});
   const hint=$('arenaControlHint');if(hint)hint.textContent='P 暫停・R 重試｜3D 場地與 2D 判定共用同一套腳本';
   window.addEventListener('keydown',e=>{if(e.code==='KeyV'&&!e.repeat&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();arena.overhead=!arena.overhead}});let active=null;
   const alignFacing=()=>{if(!arena.overhead)bridge.face(Math.atan2(-Math.cos(arena.orbit),-Math.sin(arena.orbit)))};

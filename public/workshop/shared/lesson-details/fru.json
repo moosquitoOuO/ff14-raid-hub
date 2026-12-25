@@ -1391,11 +1391,11 @@
     },
     "tc": {
       "observe": "寒波會把大家從場地中央往外推，接著凍住角色。",
-      "why": "先站靠內一點，把外圈的空間留給擊退落地。若一開始貼著場邊，可能直接被推下場，凍住後也無法修正。"
+      "why": "先站靠內並朝自己的冰晶分工方向稍微偏移，留給擊退落地空間；不要貼場邊。避免精確站正中心，實戰該點的擊退方向尚未核實。"
     },
     "en": {
       "observe": "Swelling Frost pushes outward from center and freezes players.",
-      "why": "Start inward to leave landing room and avoid being knocked off."
+      "why": "Start inward, slightly offset toward your assigned crystal direction, to leave landing room. Avoid the exact center: its in-game knockback direction is unverified."
     },
     "source": "src/content/raids/fru/guide/p25.md — 開場"
   },

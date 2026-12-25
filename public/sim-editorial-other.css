@@ -155,3 +155,44 @@ html[data-full=true] :is(#uwu-root,#fru-root) > .controls { margin:0 0 .4rem; pa
     min-height:44px;
   }
 }
+
+/* The FRU/UWU touch play area brings the original controls into one visible
+ * surface. No duplicate action handlers, hidden substitutes or engine changes. */
+html[data-touch-fullscreen-play=true] body:has(:is(#fru-root,#uwu-root)){padding:4px!important}
+html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root){display:flex;flex-direction:column;gap:4px}
+html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) main{order:-1;display:grid!important;gap:4px!important;align-items:start!important}
+html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) :is(.arena-col,aside){display:contents!important}
+html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .stage-head{font-size:inherit!important;padding:0!important;min-height:20px}
+html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) :is(.camera,.touch){margin:0!important;gap:4px!important;justify-content:center!important}
+html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) :is(.camera,.touch,.face-controls,#actions,#action) button,
+html[data-touch-fullscreen-play=true] #fru-root #action{min-width:44px;min-height:44px;padding:4px 6px!important}
+html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .card:has(:is(#actions,#action)){padding:4px!important;margin:0!important}
+html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .card:has(:is(#actions,#action)) h2{margin:0 0 2px}
+html[data-touch-fullscreen-play=true] #fru-root #facing{margin:1px 0!important}
+html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .arena-box{max-width:none!important;margin:0 auto!important}
+html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .touch button{touch-action:none}
+@media(orientation:landscape) and (max-height:519px){
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) main{grid-template-columns:minmax(0,calc(100dvh - 44px)) minmax(0,1fr)!important;grid-template-rows:22px 5px 13px min-content min-content auto;column-gap:8px!important}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .stage-head{grid-column:1;grid-row:1}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) progress{grid-column:1;grid-row:2;margin:0;height:5px}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .arena-box{grid-column:1;grid-row:3 / span 4;width:100%!important;aspect-ratio:1/1!important}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .touch{grid-column:2;grid-row:1 / span 3}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .camera{grid-column:2;grid-row:4}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .card:has(:is(#actions,#action)){grid-column:2;grid-row:5}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) :is(aside>.card:not(:has(#actions,#action)),#fallbackNote,#controlNote){grid-column:1/-1}
+}
+@media(orientation:portrait) and (max-width:700px){
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) main{grid-template-columns:minmax(0,1fr)!important}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .arena-box{width:min(100%,43dvh)!important;aspect-ratio:1/1!important;grid-row:3}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .stage-head{grid-row:1}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) progress{grid-row:2;height:5px;margin:0}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .touch{grid-row:4}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .camera{grid-row:5}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .card:has(:is(#actions,#action)){grid-row:6}
+}
+/* Fit all six existing camera buttons in one landscape row, including English
+ * labels, so a phase-specific FRU action can appear without displacing facing. */
+@media(orientation:landscape) and (max-height:519px){
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .camera{display:grid!important;grid-template-columns:repeat(6,minmax(44px,1fr));align-items:stretch}
+ html[data-touch-fullscreen-play=true] :is(#fru-root,#uwu-root) .camera button{font-size:.82em!important;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+}

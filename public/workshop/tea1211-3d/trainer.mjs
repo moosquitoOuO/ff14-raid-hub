@@ -1,3 +1,4 @@
+import {bindTouchFullscreenPlay} from '../shared/touch-fullscreen-play.mjs';
 import { Arena3D } from './scene.mjs';
 import {bindRightOrbit} from '../shared/right-orbit.mjs';
 import { makeGame, step, note, END_T, TELE, hitT, cueFor } from './rules.mjs';
@@ -142,6 +143,7 @@ if(arena){
   for(const b of document.querySelectorAll('[data-skill]')) b.addEventListener('click',()=>useSkill(b.dataset.skill));
   $('role').value='0';$('pattern').value='0';
   reset(false);
+  bindTouchFullscreenPlay({active:()=>$('splash').hidden,watch:$('splash'),attributes:['hidden'],landscapeOnly:true});
   // Browser smoke tests may inspect a read-only snapshot without touching runtime state.
   if(TEST)window.__tea1211={snapshot:()=>({t:g.t,pattern:g.pattern,mode,role,running,started,over:g.over,result:g.result,actors:g.actors.map(a=>({n:a.n,x:a.x,y:a.y,face:a.face,mistakes:[...a.mistakes],armUntil:a.armUntil,armCd:a.armCd,sprintUntil:a.sprintUntil,sprintCd:a.sprintCd,dead:a.dead})),booms:g.booms.filter(b=>b.done).length,cones:g.lcs.filter(l=>l.doneC).length,dashes:g.lcs.filter(l=>l.doneD).length,view:arena.overhead?'overhead':'third-person',orbit:arena.orbit,mouseOrbit:mouseOrbit.snapshot(),camera:arena.perspective.position.toArray(),renderCalls:arena.renderer.info.render.calls,triangles:arena.renderer.info.render.triangles})};
   requestAnimationFrame(tick);

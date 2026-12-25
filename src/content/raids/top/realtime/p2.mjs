@@ -9,7 +9,7 @@ const bossProps=[prop([-8,0],'Ω-M','#b6a3db',2),prop([8,0],'Ω-F','#a3c9de',2)]
 function firewall(rng){
  const flip=rng()<.5?-1:1, m=[-8*flip,0], f=[8*flip,0], props=[prop(m,'Ω-M','#b6a3db',2),prop(f,'Ω-F','#a3c9de',2)];
  const p={...sides(mGroup.filter(k=>k!=='MT'),fGroup.filter(k=>k!=='ST'),[-11*flip,4],[11*flip,4],1.1),MT:[-8*flip,-5],ST:[8*flip,-5]};
- return ['防禦程式／太陽射線', {name:'防禦程式：分組與雙坦死刑',sec:8,initial:base,targets:p,props,status:byRole(k=>mGroup.includes(k)?'Ω-M組（範例）':'Ω-F組（範例）'),cue:'確認自己能攻擊的王；坦克彼此分開。模擬固定分組。',
+ return ['防禦程式／太陽射線', {name:'防禦程式：分組與雙坦死刑',sec:8,initial:base,targets:p,props,status:byRole(k=>mGroup.includes(k)?'Ω-M組（範例）':'Ω-F組（範例）'),challengeStatus:byRole(k=>mGroup.includes(k)?'Ω-M':'Ω-F'),cue:'確認自己能攻擊的王；坦克彼此分開。模擬固定分組。',
  custom(pos,mem){const errors=[];for(const [group,b] of [[mGroup,m],[fGroup,f]]){const tank=group[0],other=b===m?f:m;for(const k of group)if(dist(pos[k],b)>dist(pos[k],other))errors.push(err(k,'與指定王分區相反'));mem.resolvedShapes.push(circle(pos[tank],5));for(const k of roles)if(k!==tank&&dist(pos[k],pos[tank])<=5)errors.push(err(k,'被太陽射線波及'));}return errors;}}];
 }
 const SYMBOL=['○','×','△','□'];

@@ -2341,3 +2341,10 @@ html:has(.workshop-game-shell) { scroll-padding-top: 80px; }
   .workshop-wish:not(.is-expanded) .workshop-wish-portrait { width: min(22vw, 92px); }
   .workshop-wish .workshop-wish-toggle { width: auto; }
 }
+
+/* Landscape phone fullscreen reserves a single toolbar row for the affected
+ * trainers. Long localized control hints must not steal scarce arena height. */
+@media(pointer:coarse) and (orientation:landscape) and (max-height:519px){
+  .workshop-game-shell[data-touch-workshop="true"]:fullscreen .workshop-game-toolbar{justify-content:flex-end}
+  .workshop-game-shell[data-touch-workshop="true"]:fullscreen .workshop-game-toolbar .muted{display:none}
+}

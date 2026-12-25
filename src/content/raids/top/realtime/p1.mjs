@@ -70,9 +70,10 @@ function loop(rng){
   const nextProps=(schedule[i+1]||[]).map(q=>prop(q.position,'下輪塔','#6abbfb55',3));
   const tickCheck=(p,m)=>transferLoopTethers(p,m,orig);
   const lines=m=>(m.loopOwners||orig).map(k=>[[0,0],k,'#fc6267']);
-  const actualStatus=(m,k)=>statusNow[k]+((m.loopOwners||orig).includes(k)?' · 持線':'')+(m.loopCleared?.has(k)?' · 塔狀態已解除':'');
+  const nativeStatus=(m,k)=>status[k]+((m.loopOwners||orig).includes(k)?' · 持線':'')+(m.loopCleared?.has(k)?' · 塔狀態已解除':'');
+  const actualStatus=(m,k)=>nativeStatus(m,k).replace(status[k],statusNow[k]);
   const verifyOwners=(p,m)=>bs.filter(k=>!m.loopOwners?.includes(k)).map(k=>err(k,'未從王與原持線者之間接到指定線'));
-  steps.push({name:'循環程式 '+(i+1)+'：接線',sec:i===0?8:6.5,initial:i===0?initial:undefined,targets:grab,status:statusNow,statusAt:actualStatus,props,cue:'先確認紅線；穿過實際連線接取，看到持線後再離開。不可穿越王中心搶另一條線。',
+  steps.push({name:'循環程式 '+(i+1)+'：接線',sec:i===0?8:6.5,initial:i===0?initial:undefined,targets:grab,status:statusNow,statusAt:actualStatus,challengeStatusAt:nativeStatus,props,cue:'先確認紅線；穿過實際連線接取，看到持線後再離開。不可穿越王中心搶另一條線。',
     linksAt:lines,tickCheck,
     targetAt(k,t,p,m){
      const owners=m.loopOwners||orig, isOwner=owners.includes(k), ownIndex=owners.indexOf(k), intended=bs.indexOf(k);
@@ -90,7 +91,7 @@ function loop(rng){
      return avoidTethers(k,p,m,targets[k]);
     },
     advice:verifyOwners});
-  steps.push({name:'清除記憶污染S／衝擊波 '+(i+1),sec:4.7,targets,status:statusNow,statusAt:actualStatus,props,cue:'確認持線才拉到無塔方位；塔與線爆炸即將同時判定。',
+  steps.push({name:'清除記憶污染S／衝擊波 '+(i+1),sec:4.7,targets,status:statusNow,statusAt:actualStatus,challengeStatusAt:nativeStatus,props,cue:'確認持線才拉到無塔方位；塔與線爆炸即將同時判定。',
     linksAt:lines,tickCheck,propsAt:(m,s,t)=>t>=s.sec-1.5?[...props,...nextProps]:props,
     targetAt(k,t,p,m){if((m.loopOwners||orig).includes(k)&&bs.includes(k))return t<.9?at(empty[bs.indexOf(k)],1.2):targets[k];return avoidTethers(k,p,m,targets[k]);},
     custom(p,m){const errors=verifyOwners(p,m);for(let j=0;j<2;j++){const occ=roles.filter(k=>!m.loopCleared?.has(k)&&dist(p[k],tp[j])<=3);if(occ.length!==1||occ[0]!==ts[j]){for(const k of new Set([ts[j],...occ]))errors.push(err(k,'塔必須由本輪未解除狀態者單人踩入'));}const holder=m.loopOwners?.[j];if(holder){m.resolvedShapes.push(circle(p[holder],15));for(const k of roles)if(k!==holder&&dist(p[k],p[holder])<=15)errors.push(err(k,'被接線爆炸波及'));}else errors.push(err(bs[j],'線未接成功'));}return errors;},
