@@ -4,7 +4,6 @@
     "藍線必須拉遠；飛機側稍靠近，引導最近三人扇形，正義號側在外側。": "Separate Restraining Order partners. Move slightly inward on the Cruise Chaser side to bait its three nearest cones; stay outside on the Brute Justice side.",
     "加重罰不能吃額外傷害，到正義號外側，避開上下噴火及飛機扇形。": "Aggravated Assault cannot take extra damage. Stand on Brute Justice’s outer flank, avoiding north/south Flarethrowers and Cruise Chaser cones.",
     "無標到左側機體旁；坦補在北、DPS 在南，引導扇形而不掃到加重罰。": "Unmarked players flank the left robot: tanks/healers north, DPS south. Bait cones without clipping Aggravated Assault.",
-    "時間恢復後回本體集合，主坦在前方避免神罰熱線與三連槍波及隊友。": "When time resumes, regroup at Alexander Prime. MT stands in front so Chastening Heat and Divine Spears do not clip the party.",
     "綠球沿連線追蹤你，跑去對岸再接球，避免提早爆炸或殘圈重疊。": "The tethered Plasma Sphere follows you. Move to the opposite side before intercepting it; avoid early detonation or overlapping pools.",
     "在真心一側放審判結晶，四顆沿路排列且不可重疊，讓真心依次擦過。": "Place Judgment Crystals on the True Heart side. Arrange four without overlap along its route so True Heart touches each one.",
     "結晶放下就遠離，集合本體側，讓真心擦中四顆結晶取得金心。": "Leave after the crystals drop; regroup on Alexander Prime’s side. True Heart must pass all four crystals and turn golden.",
@@ -43,7 +42,10 @@
     "確認面向": "Check facing",
     "奇數號請向場外，飛機出現在身後並朝外引導扇形；錯方向會誤掃隊友。": "Odd numbers face outward. Cruise Chaser appears behind you and aims its cone outward. The wrong facing clips teammates.",
     "偶數號請面向飛機，或確認防擊退仍生效；衝鋒會從前一位奇數的飛機位置而來。": "Even numbers face Cruise Chaser or verify knockback immunity remains active. The charge comes from the preceding odd player’s Cruise Chaser location.",
-    "下一個站位": "Next position"
+    "下一個站位": "Next position",
+    "三連槍結束，回中央集合補盾，準備時空潛行。": "After the three Divine Spears, regroup in the center for shields and Inception Formation.",
+    "本體在場中重現，MT 獨自到 A 北側接神罰熱線與三連槍，讓本體朝北。": "Alexander Prime returns to center. MT goes alone to the north (A) side for Chastening Heat and Divine Spears, facing the boss north.",
+    "本體在場中重現，副坦與補師、DPS 到本體南側集合，遠離 MT 的神罰熱線與三連槍。": "Alexander Prime returns to center. ST, healers and DPS gather on its south side, away from MT’s Chastening Heat and Divine Spears."
   },
   "keep": {}
 }

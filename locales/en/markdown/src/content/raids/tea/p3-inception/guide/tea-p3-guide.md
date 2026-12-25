@@ -8,7 +8,7 @@
 
 | Mechanic | Which way is up? | Read first |
 |---|---|---|
-| Temporal Stasis | Alexander Prime's side in this step is up; identify the two machines left/right | No marker, green tether, blue tether or Aggravated Assault |
+| Temporal Stasis | Map north (A) is up; identify the two machines left/right | No marker, green tether, blue tether or Aggravated Assault |
 | Inception opening | **Initial Alexander Prime position** is 12 o'clock | Green orb tether or crystal |
 | Inception second part | **The golden True Heart's final direction** is 12 o'clock | Shared Sentence, blue tether, Aggravated Assault |
 | Inception final baits | Return to **map north (A)** | H1/H2, blue-tether DPS, farthest tank for Super Jump |
@@ -27,7 +27,7 @@
 | Aggravated Assault | Outside Brute Justice, away from the two cones | Same | Taking another cone is likely lethal; do not stand outside Cruise Chaser instead |
 
 ```text
-                Alexander Prime side is up (TH upper/DPS lower)
+                Map north (A) is up (TH upper/DPS lower)
  BJ left example:      TH no mark        TH green
       TH blue       [Brute Justice]    [Cruise Chaser]   DPS blue (close)
   Two assaults (outer)    D no mark         D green
@@ -35,7 +35,7 @@
  No mark left, green right, TH blue left, DPS blue right remain unchanged.
 ```
 
-**Why cones clip teammates:** Cruise Chaser targets its three nearest players. If that side's blue tether player stands too far away, the third cone may turn toward the other side. Brute Justice's cones are baited by the upper/lower players, with Aggravated Assault players outside. After stasis ends, Alexander Prime hits first enmity with Chastening Heat and three Divine Spears. Non-tanks must stay out of the front. Tanks agree on mitigation, invulnerability and swaps rather than copying an arbitrary MT/ST plan. [Japanese gameplay illustrations](https://neko14.com/?p=7895)
+**Why cones clip teammates:** Cruise Chaser targets its three nearest players. If that side's blue tether player stands too far away, the third cone may turn toward the other side. Brute Justice's cones are baited by the upper/lower players, with Aggravated Assault players outside. After stasis ends, **Alexander Prime returns to the arena center**. The simulator uses MT alone on the **north (A) side** for Chastening Heat (small AoE on first enmity) and three frontal Divine Spears; the other seven gather south of the boss, then regroup centrally for shields after the third spear. Invulnerability, mitigation and auto-attack damage are not fully simulated. Parties may agree to use ST or face south instead; aim the cleaves away from teammates. No exact waymark placement is mandatory. [MT gameplay positioning notes](https://jp.finalfantasyxiv.com/lodestone/character/30466627/blog/4821002) · [Invulnerability assignment variant](https://jp.finalfantasyxiv.com/lodestone/character/45291769/blog/5594803) [Japanese gameplay illustrations](https://neko14.com/?p=7895)
 
 ## 3. Inception: green orbs, four crystals, golden True Heart, three cones and Super Jump
 

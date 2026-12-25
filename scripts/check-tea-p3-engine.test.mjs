@@ -23,3 +23,30 @@ test('Wormhole even facing CC prevents knockback without Arm; odd inward facing 
  let g=makeGame({phase:'wormhole',number:1,mode:'guided'});run(g,22,x=>{const a=x.actors[0],f=lcFacing(x,a);if(a.armAt!=null&&x.t>=a.armAt&&a.armCd===0)skill(x,'arm');return {point:target(a),face:f===null?null:f+Math.PI}});assert.ok(g.actors[0].issues.includes('奇數號須面向場外引導扇形'));
 });
 test('Wormhole ray has five actual damage snapshots beginning at 24.0, anchored to log timeline',()=>{const g=makeGame({phase:'wormhole',mode:'demo'}),hits=g.events.filter(e=>e.name==='末世宣言連續判定');assert.equal(hits.length,5);assert.ok(Math.abs(hits[0].t-24)<1e-9);run(g);assert.equal(g.logs.filter(l=>l.text==='末世宣言連續判定').length,5);assert.equal(g.passed,true)});
+
+test('Temporal Stasis: Prime returns to center with MT facing it north and seven on the south side',()=>{
+ for(let pattern=0;pattern<8;pattern++){
+  const g=makeGame({phase:'stasis',pattern,seed:pattern*31,mode:'demo'});
+  assert.deepEqual(g.bosses.find(b=>b.name==='本體').p,C);
+  run(g,13.1);assert.equal(g.locked,false);assert.equal(g.bosses.length,1);assert.deepEqual(g.bosses[0].p,C);
+  run(g,14.1);assert.deepEqual(g.bosses[0].p,C);
+  run(g,20);assert.deepEqual(g.actors[0].p,[50,32]);assert.ok(g.actors.slice(1).every(a=>a.p[1]>50));
+  assert.ok(Math.abs(g.bosses[0].face+Math.PI/2)<1e-6);
+  run(g,26.6);const heat=g.hazards.find(h=>h.kind==='circle');assert.deepEqual(heat.p,g.actors[0].p);assert.equal(heat.r,11);assert.equal(g.failed,false);
+  run(g,29.7);const spear=g.hazards.find(h=>h.kind==='cone');assert.deepEqual(spear.a,C);assert.deepEqual(spear.b,g.actors[0].p);assert.equal(spear.half,45);assert.ok(Math.abs(spear.len-53.24)<1e-8);assert.equal(g.failed,false);
+  run(g);assert.equal(g.passed,true);assert.ok(g.actors.every(a=>dist(a.p,C)<6));
+  assert.deepEqual(g.events.filter(e=>e.name.startsWith('三連槍')||e.name==='神罰熱線').map(e=>e.t),[26.5,29.6,31.7,33.8]);
+ }
+});
+test('Temporal Stasis: manual unsafe bait and party clipping both fail; rear-side positions pass',()=>{
+ const drive=(role,dest,start=13)=>{
+  const g=makeGame({phase:'stasis',mode:'challenge',role,pattern:1,seed:33});
+  run(g,Infinity,x=>({point:x.t>=start?dest:target(x.actors[role])}));return g
+ };
+ let a=drive(0,[50,62]);assert.equal(a.passed,false);assert.ok(a.logs.some(l=>l.bad&&l.text.includes('坦重擊／槍擊波及')));
+ a=drive(4,[51,32]);assert.equal(a.passed,false);assert.ok(a.actors[4].issues.includes('坦重擊／槍擊波及'));
+ a=drive(4,[50,29],27);assert.equal(a.passed,false);assert.ok(a.actors[4].issues.includes('坦重擊／槍擊波及'));assert.ok(a.logs.some(l=>l.text==='三連槍 1'));assert.ok(a.hazards.some(h=>h.kind==='cone'));
+ a=drive(4,[55,64]);assert.equal(a.passed,true);
+ a=drive(4,[50,12],27);assert.equal(a.passed,false);assert.ok(a.actors[4].issues.includes('坦重擊／槍擊波及'));
+ a=drive(4,[59,32]);assert.equal(a.passed,false);assert.ok(a.logs.some(l=>l.text==='神罰熱線'));assert.ok(a.hazards.some(h=>h.kind==='circle'));
+});
