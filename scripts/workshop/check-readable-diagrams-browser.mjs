@@ -64,7 +64,7 @@ try{
      await frame.click(card+' .lina-lesson-next');
     }
     if(c.name==='fru-full'&&j===0)assert.match(observe,/^D1，現在我們來看暴風破的第一輪扇形。/);
-    if(c.name==='tea-wormhole'&&await frame.$eval(card,e=>e.dataset.lessonId==='tea-p3-wormhole'))assert.match(observe,/看頭上！你是 4 號欸/);
+    if(c.name==='tea-wormhole'&&await frame.$eval(card,e=>e.dataset.lessonId==='tea-p3-wormhole')){if(paused.time<8.4)assert.doesNotMatch(observe,/看頭上！你是/);else assert.match(observe,/看頭上！你是 4 號欸/);}
     if(found)break;
    }
    await frame.click(resume);await frame.waitForFunction(sel=>document.querySelector(sel).hidden,{},card);
