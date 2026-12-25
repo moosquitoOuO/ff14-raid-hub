@@ -26,7 +26,7 @@ export function literalPaths(){
   const realtime=raids.map(raid=>"src/content/raids/"+raid+"/realtime");
   const tea=["src/content/raids/tea/p1-living-liquid/simulator/index.html","src/content/raids/tea/p15-1211/simulator/tea-1211-simulator.html","src/content/raids/tea/p2-sep/simulator/index.html","src/content/raids/tea/p4-perfect/simulator/ff14-tea-p4-simulator.html",...walk(path.join(root,"src/content/raids/tea/p3-inception/simulator")).map(f=>path.relative(root,f))];
   const uwu=walk(path.join(root,"src/content/raids/uwu")).map(f=>path.relative(root,f)).filter(p=>p.includes("/simulator/"));
-  const files=["src/styles/global.css","src/content/raids/tea/simulator-shell.css","index.html","src/main.tsx","src/App.tsx",...tea,...uwu,...guideImagePaths(),...[...dirs,...realtime].flatMap(d=>walk(path.join(root,d)).map(f=>path.relative(root,f).replaceAll("\\","/")))];
+  const files=["src/styles/global.css","src/styles/editorial.css","src/content/raids/tea/simulator-shell.css","index.html","src/main.tsx","src/App.tsx",...tea,...uwu,...guideImagePaths(),...[...dirs,...realtime].flatMap(d=>walk(path.join(root,d)).map(f=>path.relative(root,f).replaceAll("\\","/")))];
   return [...new Set(files)].filter(p=>fs.existsSync(path.join(root,p))&&/\.(?:html|svg|mjs|js|jsx|ts|tsx|css)$/.test(p)&&!p.endsWith(".test.mjs")&&p!=="src/lib/markdown.ts"&&!p.includes("/vendor/")&&!p.includes("three.core.min")&&!p.includes("three.module.min"));
 }
 export function rasterPaths(){return guideImagePaths().filter(p=>/\.(?:png|jpe?g|webp)$/i.test(p));}

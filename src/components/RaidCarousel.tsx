@@ -123,10 +123,8 @@ export function RaidCarousel({ category, raids }: RaidCardProps) {
             {slides.length > 1 && (
               <>
                 <button className="carousel-edge carousel-edge--prev" type="button" onClick={() => move(-1)} aria-label="上一個項目">
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </button>
                 <button className="carousel-edge carousel-edge--next" type="button" onClick={() => move(1)} aria-label="下一個項目">
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </button>
               </>
             )}
@@ -138,6 +136,7 @@ export function RaidCarousel({ category, raids }: RaidCardProps) {
                 aria-label={`顯示 ${item.code}：${item.name}`} aria-current={position === selected ? "true" : undefined}
                 onClick={() => move(1, position)}><span aria-hidden="true"/></button>)}
             </div>}
+            {slides.length > 1 && <span className="carousel-next-caption">{slides[(selected + 1) % slides.length].code}<span aria-hidden="true"> · </span>{slides[(selected + 1) % slides.length].name}</span>}
           </div>
         </>
       ) : <p className="muted">目前尚未收錄此分類的副本。</p>}

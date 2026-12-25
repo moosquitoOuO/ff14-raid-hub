@@ -25,7 +25,6 @@ export function HomeChangelog() {
     <section className="home-changelog" aria-labelledby="home-changelog-title">
       <div className="home-changelog-head">
         <div>
-          <p className="section-kicker">CHANGELOG</p>
           <h2 id="home-changelog-title" className="section-title">更新紀錄</h2>
         </div>
         <span className="home-changelog-subtitle">依版本紀錄日期排列</span>

@@ -69,11 +69,11 @@ export function PartyHero({ children }: { children: ReactNode }) {
                 loading="eager" decoding="async" onLoad={() => markReady(photo.id)} />
             </div>
           ))}
-        <div className="party-photo-caption" aria-hidden="true">
-          <span>OUR ADVENTURES</span>
-          <strong>冒險留影</strong>
-        </div>
-        <div className="party-progress" aria-hidden="true">{galleryPhotos.map((photo, index) => <span key={photo.id} data-active={index === current} />)}</div>
+
+      </div>
+      <div className="party-editorial-caption" aria-hidden="true">
+        <div className="party-photo-caption"><strong>冒險留影</strong><span>{String(current + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span></div>
+        <div className="party-progress">{galleryPhotos.map((photo, index) => <span key={photo.id} data-active={index === current} />)}</div>
       </div>
     </section>
   );

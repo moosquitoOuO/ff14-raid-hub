@@ -17,11 +17,10 @@ export function WorkshopPage() {
       <Link className="back-link" to="/">返回首頁</Link>
       <section className="hero-panel workshop-intro">
         <div className="workshop-intro-copy">
-          <span className="eyebrow">LINA'S WORKSHOP</span>
           <h1>璃娜的工作坊</h1>
           <p className="lede">獨立於絕本和零式的練習工具與小實驗，直接在瀏覽器體驗。</p>
         </div>
-        <div className="workshop-intro-mark"><WorkshopGlyph /></div>
+        <img className="editorial-workshop-portrait" src={assetUrl("workshop/shared/lina-encourage.webp")} alt="" width="480" height="536" />
       </section>
 
       <WorkshopWish />
@@ -30,7 +29,6 @@ export function WorkshopPage() {
         <section className="workshop-section" key={section.id} aria-labelledby={`workshop-section-${section.id}`} data-workshop-section={section.id}>
           <div className="section-head workshop-section-heading">
             <div>
-              <p className="section-kicker">{section.englishTitle}</p>
               <h2 id={`workshop-section-${section.id}`} className="section-title">{section.title}</h2>
               <p className="workshop-section-description">{section.description}</p>
             </div>

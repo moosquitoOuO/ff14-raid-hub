@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
+import type { Root, Element, RootContent, Text } from "hast";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkGfm from "remark-gfm";
@@ -37,11 +38,47 @@ import {
 } from "../lib/markdown";
 import { Lightbox, type LightboxImage } from "./Lightbox";
 
+// Present an immediately following short paragraph next to its standalone
+// diagram. Preserve DOM reading order, headings, text and all original assets;
+// complex or multi-image blocks, tables and code remain full-width.
+function pairDiagramWithProse() {
+  const isElement = (node: RootContent): node is Element => node.type === "element";
+  const paragraph = (node: RootContent | undefined): node is Element => !!node && isElement(node) && node.tagName === "p";
+  const substantive = (node: Element) => node.children.filter(child => child.type !== "text" || child.value.trim().length > 0);
+  const textLength = (node: RootContent | Element["children"][number]): number =>
+    node.type === "text" ? node.value.length : node.type === "element" ? node.children.reduce((total, child) => total + textLength(child), 0) : 0;
+  const hasImage = (node: Element["children"][number]): boolean =>
+    node.type === "element" && (node.tagName === "img" || node.children.some(hasImage));
+  return (tree: Root) => {
+    const result: RootContent[] = [];
+    for (let i = 0; i < tree.children.length; i++) {
+      const current = tree.children[i];
+      let next = i + 1;
+      while (tree.children[next]?.type === "text" && !(tree.children[next] as {value: string}).value.trim()) next++;
+      const prose = tree.children[next];
+      if (paragraph(current) && paragraph(prose)) {
+        const nodes = substantive(current);
+        if (nodes.length === 1 && nodes[0].type === "element" && nodes[0].tagName === "img" &&
+            !prose.children.some(hasImage) && textLength(prose) >= 12 && textLength(prose) <= 480) {
+          result.push({ type: "element", tagName: "div", properties: { className: ["guide-diagram-pair"] }, children: [current, ...tree.children.slice(i + 1, next).filter((child): child is Text => child.type === "text"), prose] });
+          i = next;
+          continue;
+        }
+      }
+      result.push(current);
+    }
+    tree.children = result;
+  };
+}
+
 type GuideReaderProps = {
   markdown: string;
   imageBase: string;
   feedbackHref?: string;
   onSectionChange?: (id: string) => void;
+  phaseIndex?: ReactNode;
+  before?: ReactNode;
+  after?: ReactNode;
 };
 
 const CALLOUT_LABELS: Record<string, string> = {
@@ -96,7 +133,7 @@ function stripCalloutMarker(node: ReactNode, state = { stripped: false }): React
   return node;
 }
 
-export function GuideReader({ markdown, imageBase, feedbackHref, onSectionChange }: GuideReaderProps) {
+export function GuideReader({ markdown, imageBase, feedbackHref, onSectionChange, phaseIndex, before, after }: GuideReaderProps) {
   const visibleMarkdown = useMemo(() => playerFacingMarkdown(markdown), [markdown]);
   const toc = useMemo(() => extractToc(visibleMarkdown), [visibleMarkdown]);
   // Stable source heading IDs are metadata, never displayed as literal Markdown HTML.
@@ -357,13 +394,14 @@ export function GuideReader({ markdown, imageBase, feedbackHref, onSectionChange
 
   return (
     <div className="guide-layout">
-      {toc.length > 0 && (
+      {(toc.length > 0 || phaseIndex) && (
         <button ref={tocToggleRef} type="button" className="ghost-btn toc-toggle"
           aria-controls="guide-toc" aria-expanded={tocOpen} onClick={() => setTocOpen((open) => !open)}>
           {tocOpen ? "收合目錄" : "目錄"}
         </button>
       )}
       <nav ref={tocRef} id="guide-toc" className={`toc${tocOpen ? " open" : ""}`} aria-label="目錄導覽">
+        {phaseIndex && <div className="guide-phase-index">{phaseIndex}</div>}
         <div className="toc-heading">
           <h2>目錄導覽</h2>
           {feedbackHref && <Link className="toc-feedback" to={feedbackHref}>回報這節</Link>}
@@ -386,14 +424,19 @@ export function GuideReader({ markdown, imageBase, feedbackHref, onSectionChange
         ))}
         </div>
       </nav>
+      <div className="guide-main">
+      {before}
       <article className="guide-body" ref={articleRef}>
         <ReactMarkdown
+          rehypePlugins={[pairDiagramWithProse]}
           remarkPlugins={[remarkGfm, remarkCjkFriendly, remarkHtmlIdAnchors, headingIdPlugin]}
           components={markdownComponents}
         >
           {renderedMarkdown}
         </ReactMarkdown>
       </article>
+      {after}
+      </div>
       <Lightbox image={lightbox} onClose={() => setLightbox(null)} />
     </div>
   );
