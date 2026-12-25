@@ -53,7 +53,6 @@
     "三個固定範圍組合依隨機順序出現，本站收錄六種排列。看 C 側「左／中／右」三處和 B 點旁的「右上」，這裡的「中」不是整個場地中央。先看三波預告，依圖案站到第三波的格子起手；3 穿 1 直線穿不走斜角。圖案 A（左→右→中）：中→左；A 鏡像（右→左→中）：中→右；圖案 B（123）：右→右上；B 鏡像（321）：右上→右。三波結束後立刻回中央集合吃株連。": "Three fixed area combinations in random order, six orders represented. Watch C-side left/middle/right and upper-right near B; middle is not center. Read three telegraphs, start third wave, cross straight to first without diagonal movement. Pattern A (L→R→M): M→L; mirrored (R→L→M): M→R; B (123): lower-right→upper-right; mirrored B (321): upper-right→lower-right. Return center after third wave for Irresistible Grace.",
     "5. 時間牢獄": "5. Temporal Prison",
     "時間牢獄": "Temporal Prison",
-    "Boss 讀條時間牢獄，7 個金色牢籠全部在外圈，從 A、B 之間（右上 1:30）開始順時針每 45° 一座：1:30→3:00(B)→4:30→6:00(C)→7:30→9:00(D)→10:30，A 點（北）與場中沒有牢籠！每個牢籠出現後約 3.5 秒鎖定，牢籠約每 5 秒依次降下，每籠必須剛好 1 人（0 人或 2 人以上即團滅），預設順位 H1→H2→ST→MT→D3→D4→D1→D2，第 8 人留場外輸出。": "Boss casts Temporal Prison. Seven golden cages all on outer ring clockwise every 45° from 1:30: 1:30→3:00 (B)→4:30→6:00 (C)→7:30→9:00 (D)→10:30. No cage at A north or center. Cages lock about 3.5s after appearing, one about every 5s. Exactly one player per cage; zero or more than one wipes. Default H1→H2→ST→MT→D3→D4→D1→D2; eighth outside to DPS.",
     "戰鬥開始！使用 WASD / 方向鍵或滑鼠點擊拖曳移動。": "Fight started! Move with WASD/arrow keys, or click and drag the arena.",
     "大光（站 A 貼邊）": "Big Light (A edge)",
     "小光（站 C 點偏北（靠近大暗，遠離 A 點大光））": "Small Light (North of C, close to Big Dark, far from Big Light at A)",
@@ -73,7 +72,6 @@
     "靜止中": "Still",
     "已跳轉至第 ": "Jumped to cage #",
     " 牢籠出現前 2 秒，準備進籠！": ", 2 seconds before it appears. Prepare to enter!",
-    "已跳轉至最後牢籠階段，保持在場外輸出！": "Jumped to final cage phase. Remain outside to deal damage!",
     "團滅": "Wipe",
     "團滅：": "Wipe: ",
     "通關": "Clear",
@@ -329,7 +327,6 @@
     "｜月環：": " | Donut: ",
     " 點": " Mark",
     " / 2 輪・": " / 2 Rounds · ",
-    "第 8 順位（留在場外輸出）": "Priority 8 (Outside for DPS)",
     " 順位（進第 ": " priority (enter cage #",
     " 牢籠）": ")",
     "按「再練一次 (R)」重新挑戰，依場上視覺判定。": "Select Retry (R) to challenge again; use visible mechanic indicators.",
@@ -352,7 +349,6 @@
     "指定：第 5 籠（7:30）": "Force: Cage 5 (7:30)",
     "指定：第 6 籠（9:00 D）": "Force: Cage 6 (9:00 D)",
     "指定：第 7 籠（外圈 10:30）": "Force: Cage 7 (10:30 Outer Ring)",
-    "指定：第 8 人（留場外）": "Force: Eighth Player (Outside)",
     "地火圖案：": "Exaflare Pattern: ",
     "點名分配：": "Assignment: ",
     "隨機點名": "Random Assignment",
@@ -397,7 +393,6 @@
     "判定狀態：": "Check Status: ",
     "階段進度": "Phase Progress",
     "待機": "Waiting",
-    "攻略影片核對：實戰共 7 座時間牢獄，全部位於外圈，從 A、B 之間（右上 1:30）開始順時針每 45° 一座（1:30→3:00→4:30→6:00→7:30→9:00→10:30），A 點與場中沒有牢籠；7 人入籠，第 8 人留在場外收尾輸出。": "Video cross-check: seven Temporal Prison cages on outer ring, clockwise every 45° from between A and B (1:30→3:00→4:30→6:00→7:30→9:00→10:30). No cage at A or center; seven enter cages, eighth remains free for damage.",
     "你的職能（": "Your Role (",
     "）與當前點名": ") and Current Assignment",
     "順位": "[Pp]riority",
@@ -489,7 +484,12 @@
     "全程教學（暫停提示）": "Full Tutorial (pausing guidance)",
     "全程自動示範": "Full Run Demonstration",
     "第一次死刑：雙 T 分攤、ST 換坦（演出）": "First Tankbuster: Both Tanks Share, ST Swaps (visual cue)",
-    "第二次死刑：ST 無敵單吃、MT 換坦（演出）": "Second Tankbuster: ST Invulnerability, MT Swaps (visual cue)"
+    "第二次死刑：ST 無敵單吃、MT 換坦（演出）": "Second Tankbuster: ST Invulnerability, MT Swaps (visual cue)",
+    "Boss 讀條時間牢獄，7 個金色牢籠全部在外圈，從 A、B 之間（右上 1:30）開始順時針每 45° 一座：1:30→3:00(B)→4:30→6:00(C)→7:30→9:00(D)→10:30，A 點（北）與場中沒有牢籠！每個牢籠出現後約 3.5 秒鎖定，牢籠約每 5 秒依次降下，每籠必須剛好 1 人（0 人或 2 人以上即團滅），預設順位 H1→H2→ST→MT→D3→D4→D1→D2，第 8 人留在場中央偏北（牢籠外、仍在場內）輸出。": "Boss casts Temporal Prison. Seven golden cages all on outer ring clockwise every 45° from 1:30: 1:30→3:00 (B)→4:30→6:00 (C)→7:30→9:00 (D)→10:30. No cage at A north or center. Cages lock about 3.5s after appearing, one about every 5s. Exactly one player per cage; zero or more than one wipes. Default H1→H2→ST→MT→D3→D4→D1→D2; eighth stays in the arena just north of center, outside the cages, to DPS.",
+    "已跳轉至最後牢籠階段，留在場中央偏北輸出，不要出場！": "Jumped to final cage phase. Stay just north of the arena center to deal damage; do not leave the arena!",
+    "第 8 順位（場內中央偏北輸出）": "Priority 8 (North of Center, Inside Arena)",
+    "指定：第 8 人（場內中央偏北）": "Force: Eighth Player (North of Center)",
+    "攻略影片核對：實戰共 7 座時間牢獄，全部位於外圈，從 A、B 之間（右上 1:30）開始順時針每 45° 一座（1:30→3:00→4:30→6:00→7:30→9:00→10:30），A 點與場中沒有牢籠；7 人入籠，第 8 人留在場中央偏北（牢籠外、仍在場內）收尾輸出。": "Video cross-check: seven Temporal Prison cages on outer ring, clockwise every 45° from between A and B (1:30→3:00→4:30→6:00→7:30→9:00→10:30). No cage at A or center; seven enter cages, eighth stays north of center inside the arena, outside the cages, to finish damage."
   },
   "keep": {}
 }

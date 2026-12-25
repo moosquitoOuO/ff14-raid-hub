@@ -146,9 +146,14 @@ const generated=await bundle.generate({format:'iife',minify:true,comments:false}
 const js=generated.output.find(x=>x.type==='chunk').code.replace(/<\/script/gi,'<\\/script');
 await bundle.close();
 const original=readFileSync(htmlSource,'utf8').replace(/<!--TEA2D_START-->[\s\S]*?<!--TEA2D_END-->/g,'');
-let html=original.replace(/<script>\n[\s\S]*?\n<\/script>/,()=>'<script>\n'+js+'\n</script>');
+// The 2D document lives under sims/tea/p4-perfect, whereas the workshop
+// document lives under workshop/tea-p4-3d. Rebase its editorial stylesheet
+// explicitly and preserve the native cascade order: P4-specific, then editorial.
+const editorial2d='<link rel="stylesheet" href="../../../workshop/tea-shared/editorial.css">';
+if(original.split(editorial2d).length!==2)throw Error('P4 editorial stylesheet anchor changed');
+let html=original.replace(editorial2d+'\n','').replace(/<script>\n[\s\S]*?\n<\/script>/,()=>'<script>\n'+js+'\n</script>');
 const hash=createHash('sha256').update(input).digest('hex');
-html=html.replace('<title>','<!-- P4 Workshop generated from canonical TSX SHA256 '+hash+' -->\n<title>').replace('FF14 絕亞歷山大 P4（完美亞歷山大）互動模擬器 — 子言/魚子醬攻略','FF14 絕亞歷山大 P4 3D 模擬器 — 魚子醬打法').replace('</head>','<link rel="stylesheet" href="./p4-3d.css">\n</head>');
+html=html.replace('<title>','<!-- P4 Workshop generated from canonical TSX SHA256 '+hash+' -->\n<title>').replace('FF14 絕亞歷山大 P4（完美亞歷山大）互動模擬器 — 子言/魚子醬攻略','FF14 絕亞歷山大 P4 3D 模擬器 — 魚子醬打法').replace('</head>','<link rel="stylesheet" href="./p4-3d.css">\n<link rel="stylesheet" href="../tea-shared/editorial.css">\n</head>');
 // Default to full challenge. Existing shell owns all role, phase and speed controls;
 // substitute only the workshop modes and checkpoint visibility.
 function shell(a,b){if(html.split(a).length!==2)throw Error('P4 shell anchor changed: '+a);html=html.replace(a,b);}

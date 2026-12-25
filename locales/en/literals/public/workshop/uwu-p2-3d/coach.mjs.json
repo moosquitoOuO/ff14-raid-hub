@@ -93,7 +93,11 @@
     "覺醒光已拾取": "Light collected",
     "D4 已完成拾取，等轉場。": "D4 has collected the light; wait for the transition.",
     "覺醒光留給 D4": "Save the light for D4",
-    "其他人留在外側，不能踩掉 D4 的覺醒光。": "Everyone else stays outside; do not collect D4's light."
+    "其他人留在外側，不能踩掉 D4 的覺醒光。": "Everyone else stays outside; do not collect D4's light.",
+    "兩位補師先在場中央接團傷、補血，等熱風真的出現再分流。先不用猜誰會中。": "Both healers wait near centre, heal the raidwide, and split only when Searing Wind actually appears. Do not guess which healer will receive it.",
+    "熱風補：依實際點名分流": "Searing Wind: Split on the actual marker",
+    "你中了熱風，現在往隊伍正對面走，和隊友拉開距離，別穿過大團。": "You have Searing Wind. Move directly opposite the party and keep away from teammates; do not run through the group.",
+    "另一位補師中了熱風；你到 MT 所在的斜角跟大隊補血，不要跟著熱風補跑。": "The other healer has Searing Wind. Move to MT and the party at the intercardinal position to heal; do not follow the Searing Wind healer."
   },
   "keep": {}
 }

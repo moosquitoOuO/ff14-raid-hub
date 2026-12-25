@@ -213,11 +213,11 @@
     },
     "tc": {
       "observe": "先看頭上有沒有 1～8 的號碼，這就是骰號。它決定飛機（巡航驅逐者）第幾個攻擊你，跟地板爆炸次數是兩回事。",
-      "why": "八個人先等第一次爆炸打完，再從約定的那一端起跑。全部從同一點出發才不會跑散；先別看到自己的號碼就急著去站最後的位置。"
+      "why": "等首炸真的炸完，我們從起手兩個爆點中選北側（西北、正北或東北），若正好是東西兩點，就選東。大家才會沿同一條順時針路線；先別看到自己的號碼就急著去最後的位置。"
     },
     "en": {
       "observe": "The numbers 1–8 determine Cruise Chaser's attack order, not the floor explosion count.",
-      "why": "Waiting together for the first blast and choosing the agreed side prevents the party from splitting."
+      "why": "After the first blast finishes, everyone chooses its northern endpoint (NW, N, or NE); if it lies on the east-west axis, choose east. This keeps the party on the same clockwise route. Do not rush to your final dice position as soon as your number appears."
     },
     "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI",
     "diagrams": [
@@ -1674,11 +1674,11 @@
     },
     "tc": {
       "observe": "看牢籠先從東北那邊出現，再沿順時針一個個生成。一共有七座，並不是每人都有一座。",
-      "why": "按約定次序一人分到一座牢，別先搶掉上一位要進的牢。七個人占好七座後，第八個人留在外面。"
+      "why": "依約定的輸出順位，一人一牢，低輸出者先進。從東北向順時針數到自己的順位，看到黃色圓形預兆就進入，等落下鎖定。前七人各占一籠，第八人留在場內中央偏北繼續輸出（不是走出競技場）。"
     },
     "en": {
       "observe": "Temporal Prisons appear sequentially clockwise from northeast, seven in total.",
-      "why": "Each accepts one player. Enter in the agreed order, leaving the eighth player outside so no jail is stolen."
+      "why": "Enter one jail per player in the agreed damage priority, lower-DPS players first. Count clockwise from northeast to your order and enter when you see its yellow telegraph, then wait for it to lock. The first seven fill the jails; the eighth keeps attacking inside the arena just north of centre (not outside the arena)."
     },
     "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)",
     "diagrams": [
@@ -1701,7 +1701,7 @@
         },
         "en": {
           "alt": "Completed Temporal Prison example: one player in each of seven cages, eighth player central",
-          "caption": "The successful pattern is one player per cage, with the eighth outside at center. The pictured last player is illustrative; follow the current assigned order."
+          "caption": "The successful pattern is one player per cage, with the eighth near center inside the arena, outside the cages. The pictured last player is illustrative; follow the current assigned order."
         }
       }
     ]
@@ -1832,11 +1832,11 @@
       ]
     },
     "tc": {
-      "observe": "每次地火會找離王最遠的兩個人。火柱要每根被地火打到兩次，才算養成。",
+      "observe": "先找四柱排出的梯形，把寬邊當下方，短邊當上方：左下①、右下②、左上③、右上④（柱號是擊殺順序，不是場標）。D3 從①往③，D4 從②往④。每次地火找離王最遠的兩人。",
       "why": "D3、D4 是兩個指定的輸出職：讓地火圈中心落在這次該養的柱上，等落點鎖定再往前離開舊圈。其他人別比他們離王更遠，王才不會把地火給錯人。"
     },
     "en": {
-      "observe": "Violent Eruption targets the two farthest players. Each Infernal Nail needs two Eruption hits.",
+      "observe": "Find the nail trapezoid, with the wide side below and narrow side above: lower left 1, lower right 2, upper left 3, upper right 4 (kill order, not waymarks). D3 travels 1 to 3, D4 travels 2 to 4. Eruptions target the two farthest players.",
       "why": "D3/D4 cover the nails while progressing away from previous circles; others must not steal the farthest bait positions."
     },
     "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719",
@@ -1945,11 +1945,11 @@
     },
     "tc": {
       "observe": "看四根火柱，每根都有吃夠地火嗎？養成以後，才照約定的逆 Z 編號順序一根根擊破。",
-      "why": "每根柱子被打掉都會傷害整隊。如果四根一起爆，補師很難救。按順序逐根拆柱，看團血安全再打下一根，也能正確讓火神覺醒。"
+      "why": "每根柱子打掉都打全團；所以先確認養好四柱，再由 D1 拆①、D2 拆②、D3 拆③、D4 拆④。前一根炸完、團血安全才打下一根。四根給火神四層覺醒；第四柱是稍後四連衝的起跑參照。"
     },
     "en": {
       "observe": "After all four nails receive enough Eruptions, destroy them in the agreed reverse-Z order.",
-      "why": "Every nail's death damages the party. Staggering the kills and healing between them enables awakening without overlapping raid damage."
+      "why": "Destroying each nail damages the party. Confirm the four are properly fed, then D1 kills 1, D2 kills 2, D3 kills 3, and D4 kills 4. Wait for each explosion and heal before the next. Four nails awaken Ifrit, and the fourth determines the later dash starting direction."
     },
     "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719",
     "diagrams": [
@@ -2049,11 +2049,11 @@
     },
     "tc": {
       "observe": "四隻火神會照逆 Z 拆柱順序衝出。看看哪一隻有藍光，那就是覺醒的火神。",
-      "why": "那隻衝完還會多打一次斜向十字。比較藍火的位置和起點：如果同是正點或同是斜角，就總共轉 90°；如果一個正點、一個斜角，就轉 45°。"
+      "why": "從④柱方向內側起跑，還有熱風的補師去正對面。藍火和④柱同為正點或同為斜角，就要總共走90°；一個正點一個斜角，就走45°。兩種都順時針，第一衝過後走45°，需要90°的人等第二衝過才再走45°，不要切場中央。藍火最後還有一次追加十字。"
     },
     "en": {
       "observe": "The four Ifrits charge in reverse-Z nail order; the actual Awoken one glows blue.",
-      "why": "That Ifrit leaves a diagonal cross-shaped afterburn. Compare its direction type with the start to decide whether to rotate 45° or 90° total."
+      "why": "Start inside the fourth nail direction, with the remaining Searing Wind healer opposite. If the blue Ifrit and nail 4 are both cardinal or both intercardinal, rotate 90° total; if one is cardinal and the other intercardinal, rotate 45°. Both rotate clockwise: move 45° after dash one; if 90° is needed, move another 45° after dash two. Do not cut through centre. The blue Ifrit also has a final cross."
     },
     "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719",
     "diagrams": [
@@ -2751,11 +2751,11 @@
       ]
     },
     "tc": {
-      "observe": "一運會有兩輪蠻神攻擊，先找風神和泰坦的位置，看它們相對在哪兩個方向。",
+      "observe": "王消失後，先找靠中央的風神。看她斜對角象限的兩個正點，選沒有泰坦的那一個，從那裡向外跑。接著看第一波地裂的可見紅線和火神直衝。",
       "why": "第一輪全部避開。第二輪的十字無視打法，是只有火神追加十字這招按約定使用減傷來承受。地裂和月環還是要閃，不能覺得有盾就全部硬吃。"
     },
     "en": {
-      "observe": "Ultimate Predation combines two sets of primal attacks; identify Garuda and Titan's relative positions first.",
+      "observe": "After Ultima disappears, find Garuda near centre. Look at the two cardinal directions in her diagonal-opposite quadrant; choose the one without Titan and run outward there. Then read the first visible Landslide lanes and Ifrit charge.",
       "why": "Dodge all of the first set. For the agreed cross strategy, mitigate only Ifrit's second-set afterburn, never the overlapping Landslide or donut."
     },
     "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/",
@@ -2951,11 +2951,11 @@
       ]
     },
     "tc": {
-      "observe": "「3111」是在說四顆綠球爆炸要分別打到 3、1、1、1 個人。這不是普通大家一起分掉傷害的分攤。",
+      "observe": "「3111」表示四顆綠球分別由3、1、1、1人接：第①球只讓 MT、ST、D1 一起接；②③④只由 MT 接。其餘人別碰球的爆炸範圍。這不是一般整隊分攤。",
       "why": "每多打一人會增加神兵的乙太值，但讓對應的紫球起始距離更遠。第一顆三人接對應後來 AD 的紫球，所以 MT 有時間按序先處理 AB，再跑去 AD。"
     },
     "en": {
-      "observe": "3111 means the four green orb explosions hit 3, 1, 1, and 1 players respectively; the damage is not a shared stack.",
+      "observe": "3111 means four green orbs are taken by 3, 1, 1, and 1 players: MT/ST/D1 share orb 1; MT alone takes 2, 3, and 4. Everyone else avoids the explosion area. This is not an ordinary party stack.",
       "why": "Each extra player hit adds Ultima Aether but spaces the corresponding purple pair farther apart. Orb one corresponds to AD, giving MT time to clear AB before AD."
     },
     "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",

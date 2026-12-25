@@ -28,6 +28,12 @@
     " 秒內": " seconds before resolution",
     "依當次讀條時機": "At the appropriate cast timing",
     "使用 Q：": " use Q: ",
-    "避開攻擊範圍及之前留下的地面判定。": "Avoid attack areas and any lingering floor hazards."
+    "避開攻擊範圍及之前留下的地面判定。": "Avoid attack areas and any lingering floor hazards.",
+    "練習提示點靠近 ": "The training marker is near ",
+    " 標。": " waymark.",
+    "練習提示點在 ": "The training marker is on the ",
+    " 標朝場中央的一側。": " waymark’s center-facing side.",
+    " 標朝場邊的一側。": " waymark’s outer-facing side.",
+    "你已在青色提示點附近，不用為了跟提示而移動；等實際攻擊判定。": "You are already near the cyan marker. Wait for the actual attack resolution instead of moving just to follow the hint."
   }
 }

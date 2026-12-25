@@ -322,7 +322,7 @@
     },
     "tc": {
       "observe": "先看塔出現在哪幾座島。第二輪可能是四、二、二座，或全部在南島。兩輪都先等雷圈鎖位置，翅膀則朝角色面向飛。",
-      "why": "先想好自己要去的島和臉朝哪邊，雷圈位置固定後才能去踩塔。每座塔剛好一人；兩個人一起踩，另一座就會空掉。"
+      "why": "先想好自己要去的島和臉朝哪邊，雷圈位置固定後才能去踩塔。每座塔剛好一人；兩個人一起踩，另一座就會空掉。第一輪南島面向場心 MT／D1 左、ST／D2 右，雙坦內側、雙輸出外側；H1／D3 東北、H2／D4 西北。第二輪四塔在西北就順時針轉島，在東北則逆時針；若八塔全在南，兩遠程組交叉飛向南島半邊，四近橫飛。"
     },
     "en": {
       "observe": "Both tower sets require baiting lightning first; second towers may be 4/2/2 or all south, with flight along facing.",
@@ -396,7 +396,7 @@
     },
     "tc": {
       "observe": "你看地火從北往南炸，留著兩條缺口，到南半場會往中間拐。四拍要兩人分攤，八拍則每個人分開。",
-      "why": "跟著本輪缺口走，找自己分配的東／西列與南／北層。八拍時和其他人留距離，別還沿著原來的直線走，缺口已經彎了。"
+      "why": "跟著本輪缺口走，找自己分配的東／西列與南／北層。八拍時和其他人留距離，別還沿著原來的直線走，缺口已經彎了。MT／D1、H1／D3 用西邊缺口；ST／D2、H2／D4 用東邊缺口。四拍搭檔就是這四對；八拍各列由北到南是 D3／D4、H1／H2、D1／D2、MT／ST。"
     },
     "en": {
       "observe": "Puddles travel north to south and the gaps bend inward. Quarter Beats are pair stacks; Eighth Beats are spreads.",
@@ -501,7 +501,7 @@
     },
     "tc": {
       "observe": "看到 A 面了嗎？王會各挑一位坦克、補師和輸出，朝他們打扇形。",
-      "why": "找和自己同職能的隊友，依分工站在指定方向。這樣同組的扇形集中在同一區，就不會掃到另一組。"
+      "why": "找和自己同職能的隊友，依分工站在指定方向。這樣同組的扇形集中在同一區，就不會掃到另一組。共同站位：MT 西北、ST 西南，H1 北、H2 南，D3／D4 東北、D1／D2 東南。坦和輸出靠近王的目標圈內側。"
     },
     "en": {
       "observe": "Side A targets one tank, one healer and one DPS with cones.",
@@ -536,7 +536,7 @@
     },
     "tc": {
       "observe": "B 面是朝兩位補師打直線分攤。分攤就是要幾個人站一起，分掉同一道傷害。",
-      "why": "找自己的補師，北、南各四人。兩條分攤線要分開，別跑錯組，否則可能兩道都吃到或有人分不到。"
+      "why": "找自己的補師，北、南各四人。兩條分攤線要分開，別跑錯組，否則可能兩道都吃到或有人分不到。北組 MT、H1、D3、D4，南組 ST、H2、D1、D2。"
     },
     "en": {
       "observe": "Side B sends line stacks toward both healers.",
@@ -573,7 +573,7 @@
     },
     "tc": {
       "observe": "先看你燈的倒數是 24 還是 32 秒。外燈找最初亮成危險色的兩角；內燈短秒找最初危險且沒燈的格，長秒找最初危險且有燈的格。",
-      "why": "棋盤每四秒換色，外燈每八秒循環，內燈每十六秒循環。兩次結算都是棋盤和最初顏色相反的時候；只有長秒內燈最後回最初格。每盞燈同一時間只給一人踩。"
+      "why": "棋盤每四秒換色，外燈每八秒循環，內燈每十六秒循環。兩次結算都是棋盤和最初顏色相反的時候；只有長秒內燈最後回最初格。每盞燈同一時間只給一人踩。MT、D1 找西側內燈；ST、D2 找東側內燈；H1、D3 找西側外燈；H2、D4 找東側外燈。初始 1／3 危險，就西北／東南；初始 2／4 危險，就西南／東北。"
     },
     "en": {
       "observe": "Read the 24/32s timers. Outer spotlights end at the two corners initially dangerous; inner short timers use the initially dangerous unlit tile, and long timers use the initially dangerous lit tile.",
@@ -649,7 +649,7 @@
     },
     "tc": {
       "observe": "這裡每拍會輪流打鋼鐵（中心圓）和月環（外圍圈），同時鎖一人打新扇形，還會再打一次上一拍的扇形。",
-      "why": "如果你剛吃過新扇形，下拍就留在自己半場、挪到相鄰位置，別沿舊扇形那條線跑。最後一發只會重播上一拍，不會再點新人。"
+      "why": "如果你剛吃過新扇形，下拍就留在自己半場、挪到相鄰位置，別沿舊扇形那條線跑。最後一發只會重播上一拍，不會再點新人。從北開始順時針：MT、ST、H2、D4、D2、D1、D3、H1。坦補留北半、輸出留南半，收放時沿自己的方向。"
     },
     "en": {
       "observe": "Each beat alternates point-blank and donut while adding a targeted cone and replaying the previous cone.",
@@ -686,7 +686,7 @@
     },
     "tc": {
       "observe": "看你身上的音頻炸彈是 α 還是 β、還剩幾秒。蛙由西到東依序砍半場，指哪邊就打哪邊。",
-      "why": "找倒數一樣、顏色相反的搭檔，躲刀時只小幅跨線，兩人不要走散。同色、太多人重疊或只有自己一人，都不能正確解除炸彈。"
+      "why": "找倒數一樣、顏色相反的搭檔，躲刀時只小幅跨線，兩人不要走散。同色、太多人重疊或只有自己一人，都不能正確解除炸彈。8／13／18／23 秒從北到南排四列；同秒的 α 和 β 共用一列。"
     },
     "en": {
       "observe": "Read remaining Alpha/Beta bomb timers and frog pointing directions; frogs resolve west to east.",
@@ -725,7 +725,7 @@
     },
     "tc": {
       "observe": "只看南北那對蛙轉彎：往外分開，安全寬區在 A／C；向內合攏，安全寬區在 B／D。",
-      "why": "另一對蛙剛好補上相反的形狀，所以看這一對就夠了。四拍找青蛙這段的專用搭檔；八拍各自在安全區散開。前面的地火搭檔不算。"
+      "why": "另一對蛙剛好補上相反的形狀，所以看這一對就夠了。四拍找青蛙這段的專用搭檔；八拍各自在安全區散開。前面的地火搭檔不算。A／C：A 西 MT＋D3、A 東 ST＋D4；C 西 H1＋D1、C 東 H2＋D2。B／D：D 北 MT＋D3、D 南 H1＋D1；B 北 ST＋D4、B 南 H2＋D2。八拍 A／C：A 側 D3／D4 靠北、坦靠內，C 側 D1／D2 靠內、雙補靠南。B／D：D 側 D3／H1 靠西、MT／D1 靠內，B 側 D4／H2 靠東、ST／D2 靠內。"
     },
     "en": {
       "observe": "Watch the north-south frogs turn: outward gives A/C safe sectors; inward gives B/D safe sectors.",
@@ -760,7 +760,7 @@
     },
     "tc": {
       "observe": "先看倒數。短秒找外燈，長秒靠內蛙引導。內蛙會朝離它最近的人打扇形，扇形和燈一起判定。",
-      "why": "同色兩人，一個去踩燈、另一個靠近蛙讓它朝自己打。下一輪交換任務。吃過扇形會有易傷（再被打會更痛），所以別連接兩次。"
+      "why": "同色兩人，一個去踩燈、另一個靠近蛙讓它朝自己打。下一輪交換任務。吃過扇形會有易傷（再被打會更痛），所以別連接兩次。紅西北 MT／D3、黃東北 ST／D4、藍東南 H2／D2、紫西南 H1／D1。短秒往同色區外側燈；長秒到同色區內蛙附近且把扇形帶向側邊。"
     },
     "en": {
       "observe": "Short timers take outer spotlights while long timers bait inner frogs, which target the nearest player. Both resolve together.",
@@ -1146,7 +1146,7 @@
     },
     "tc": {
       "observe": "數王開幾槍！兩槍表示每組四人（四四），四槍表示每組兩人（二二）。落地後，把場心視為北方。",
-      "why": "先分開各組的角度與內外距離，每組才能在自己的位置一起承受傷害，避免兩組分攤互炸。每次要重新數槍。"
+      "why": "先分開各組的角度與內外距離，每組才能在自己的位置一起承受傷害，避免兩組分攤互炸。每次要重新數槍。四四組是 MT／H1／D1／D3 和 ST／H2／D2／D4；二二搭檔是 MT／D1、ST／D2、H1／D3、H2／D4。"
     },
     "en": {
       "observe": "Two shots mean four-player stacks; four shots mean pairs. At landing, use centre as your north.",
@@ -1181,7 +1181,7 @@
     },
     "tc": {
       "observe": "數王開幾槍！兩槍表示每組四人（四四），四槍表示每組兩人（二二）。落地後，把場心視為北方。",
-      "why": "先分開各組的角度與內外距離，每組才能在自己的位置一起承受傷害，避免兩組分攤互炸。每次要重新數槍。"
+      "why": "先分開各組的角度與內外距離，每組才能在自己的位置一起承受傷害，避免兩組分攤互炸。每次要重新數槍。四四組是 MT／H1／D1／D3 和 ST／H2／D2／D4；二二搭檔是 MT／D1、ST／D2、H1／D3、H2／D4。"
     },
     "en": {
       "observe": "Two shots mean four-player stacks; four shots mean pairs. At landing, use centre as your north.",
@@ -1572,7 +1572,7 @@
     },
     "tc": {
       "observe": "腳下溪水有個特性：站進水會增加火抗（火比較不痛），卻降低雷抗（雷更痛）。場邊箭還會打橫線和直線。",
-      "why": "先避開箭線。遇火按 MMW 兩組去水裡分攤，利用火抗；遇雷到陸地或橋上各自分散，避免水使傷害變大。"
+      "why": "先避開箭線。遇火按 MMW 兩組去水裡分攤，利用火抗；遇雷到陸地或橋上各自分散，避免水使傷害變大。火：MT／H1／D1／D2 在西南外側水域；ST／H2／D3／D4 在中央內側水域。雷：D3 左上、D4 右上；D1／MT／ST 中排由左到右；H1／D2／H2 下排由左到右。在自己的區域找箭線之間的空位。"
     },
     "en": {
       "observe": "Water increases fire resistance but lowers lightning resistance; arrows form crossing charge lanes.",
@@ -1620,7 +1620,7 @@
     },
     "tc": {
       "observe": "看雷雲往哪座島走。這裡有四輪點名，每輪一位坦補和一位輸出，另外兩批雷也會陸續落下。",
-      "why": "把雲去的島當北，兩個點名的人分去左島和右島，其他六人去對面橋。百雷會打遍整座島，所以兩個點名不能擠在同島。"
+      "why": "把雲去的島當北，兩個點名的人分去左島和右島，其他六人去對面橋。百雷會打遍整座島，所以兩個點名不能擠在同島。坦補點名去左下島，輸出點名去右下島；未點名的六人去對側橋。這些方向都以雷雲落腳島為北，隨每輪雲移動改變。"
     },
     "en": {
       "observe": "The cloud strikes its island; each of four rounds marks one tank/healer and one DPS, with two lightning puddle waves.",
@@ -1659,7 +1659,7 @@
     },
     "tc": {
       "observe": "水橋已變成熔岩。王會按距離選人：最遠兩位引連續分攤，最近四人各引一個扇形。",
-      "why": "兩個遠程搭檔待同組，沿自己島離開舊圈；四個近戰位留在南島，把扇形分開。不要比指定引導的人更近或更遠，不然王會挑錯人。"
+      "why": "兩個遠程搭檔待同組，沿自己島離開舊圈；四個近戰位留在南島，把扇形分開。不要比指定引導的人更近或更遠，不然王會挑錯人。MT、ST、D1、D2 留南島；H1／D3 去東北，H2／D4 去西北。兩組補師靠內、D3／D4 靠外，確保遠程 DPS 引導分攤。"
     },
     "en": {
       "observe": "Bridges and streams become lava. The farthest two bait repeated stacks, while four closest players bait separate cones.",
@@ -3471,7 +3471,7 @@
     },
     "tc": {
       "observe": "看跟你連線的人是誰，線是近線還是遠線。每位坦補配一位輸出，整段詛咒都要讓兩人距離符合線的要求。",
-      "why": "Alice 分工讓補師留南島，近線搭檔在同島靠近，遠線搭檔分開。這樣不用一直穿過紅門，也比較不會因為傳送而把線的距離弄錯。"
+      "why": "Alice 分工讓補師留南島，近線搭檔在同島靠近，遠線搭檔分開。這樣不用一直穿過紅門，也比較不會因為傳送而把線的距離弄錯。以原本南島為基準：近線坦和他的輸出往東北，遠線坦往西南、他的輸出留東南。兩個補師都留南島；近補的輸出去南島，遠補的輸出去東北。"
     },
     "en": {
       "observe": "Each tank/healer pairs with one DPS through a near or far tether, which must maintain distance throughout the curse.",

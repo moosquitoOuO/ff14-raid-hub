@@ -12,12 +12,12 @@
       ]
     },
     "tc": {
-      "observe": "你看，八個人都在王的周圍。王會朝每個人現在站的方向打出一片像扇子一樣的攻擊。",
-      "why": "先想像時鐘，把八個人平均分開。兩人站同一方向，扇形就會疊在一起。後面打的還是這八個方向，只是會重播或轉動，不是重新瞄準你。"
+      "observe": "先從八方站好：MT 北、ST 南，H1 西、H2 東，D3 西北、D4 東北、D1 西南、D2 東南。王會朝每人當下方向放扇形。",
+      "why": "先讓八道扇形各有自己的方向。後面會重播這些方向，再順時針轉動，不會重新瞄準你。"
     },
     "en": {
-      "observe": "The boss aims one cone at each player’s current direction.",
-      "why": "Evenly spread the initial baits: later cones replay and rotate these directions."
+      "observe": "MT N, ST S, H1 W, H2 E, D3 NW, D4 NE, D1 SW, D2 SE. Each player baits a cone.",
+      "why": "Spread evenly: later cones replay and rotate these original directions, not your current position."
     },
     "source": "src/content/raids/fru/guide/p1.md — §1",
     "diagrams": [
@@ -47,12 +47,12 @@
       ]
     },
     "tc": {
-      "observe": "看王手上的武器，是紅色的火，還是藍色的雷？上一輪打過的八個扇形會照原方向再打。",
-      "why": "先離開舊扇形。如果是火，和自己的搭檔兩人靠在一起分傷。如果是雷，每個人都有自己的傷害圈，要互相離遠。兩種不可以站成一樣。"
+      "observe": "看王手上的武器：紅火要兩人分傷，藍雷是每人一個圈。上一輪的扇形會原地再打。",
+      "why": "火：坦補逆時針半格，DPS 順時針半格（半格是兩個八方位之間）。搭檔 MT/D3、ST/D2、H1/D1、H2/D4。雷：全員順時針半格，ST、H1/H2、D3/D4 再往外，避免個人圈重疊。"
     },
     "en": {
-      "observe": "Read the red fire or blue lightning tell; the previous cones repeat.",
-      "why": "Fire requires pairs, lightning requires personal spreads. Leave the previous cones with the appropriate formation."
+      "observe": "Read red fire or blue lightning: the initial cones repeat.",
+      "why": "Fire: supports counterclockwise and DPS clockwise by half a clock spacing; MT/D3, ST/D2, H1/D1, H2/D4 pair. Lightning: all clockwise half a spacing; ST, H1/H2, D3/D4 move farther out to separate personal circles."
     },
     "source": "src/content/raids/fru/guide/p1.md — §1",
     "diagrams": [
@@ -145,20 +145,18 @@
     "id": "powder",
     "match": {
       "tc": [
-        "連鎖爆印銘刻",
-        "爆印・坦克死刑"
+        "連鎖爆印銘刻"
       ],
       "en": [
-        "Powder Mark Trail",
-        "Burn Mark · tankbuster"
+        "Powder Mark Trail"
       ]
     },
     "tc": {
-      "observe": "這裡先看兩個坦克。一仇（王現在最想打的人）會先吃坦克死刑，也就是很重的一擊，並獲得物理易傷。爆印之後會打持有者和離他最近的一人。",
+      "observe": "王對當前一仇放很痛的死刑，附物理易傷與延遲爆印。實戰要安排換坦或減傷；這個練習不計血量。",
       "why": "兩位坦克要成為彼此最近的人，但保持兩個傷害圈不相撞的距離。其他人離遠，才不會被爆印拉去一起吃傷害。實戰記得安排換坦和減傷。"
     },
     "en": {
-      "observe": "The initial buster applies physical vulnerability and a mark. The mark later hits its holder and closest teammate.",
+      "observe": "The current main target takes a tankbuster with physical vulnerability and a delayed Powder Mark. Arrange a swap or mitigation; HP is not simulated.",
       "why": "Keep tanks nearest to each other without overlapping their circles; others stay clear and arrange swaps and mitigation."
     },
     "source": "src/content/raids/fru/guide/p1.md — §1 連鎖爆印銘刻; §5"
@@ -246,12 +244,12 @@
       ]
     },
     "tc": {
-      "observe": "找到一組相對的安全缺口了嗎？再回想剛才王的屬性，是火還是雷。",
-      "why": "火要讓每組四人靠在一起，把傷害分給四人。雷是四個人各自有傷害圈，要排成 T 字。這樣狹窄的缺口裡，四個圈才不會互相重疊。"
+      "observe": "找到相對的安全缺口了嗎？MT/H1/D1/D3 去 A–4–D–3 那半側；ST/H2/D2/D4 去 1–B–2–C 那半側。再回想王離場前是火還是雷。",
+      "why": "火：每組四人集中。雷：坦最外、補師內側，從中心望向外，D1/D2 往順時針側、D3/D4 往逆時針側。四個圈不重疊，又不會離開狹長的安區。"
     },
     "en": {
-      "observe": "Use the previously read fire or lightning element in the two opposite safe gaps.",
-      "why": "Fire needs four-player stacks; lightning uses a T-shaped spread to separate circles within narrow gaps."
+      "observe": "Find the opposite safe gaps. MT/H1/D1/D3 use the A–4–D–3 half, ST/H2/D2/D4 the 1–B–2–C half. Recall the earlier fire or lightning tell.",
+      "why": "Fire: stack four per gap. Lightning: tank outside, healer inside, D1/D2 clockwise and D3/D4 counterclockwise as viewed from center. Separate personal circles without leaving the narrow safe gap."
     },
     "source": "src/content/raids/fru/guide/p1.md — §2",
     "diagrams": [
@@ -329,12 +327,12 @@
       ]
     },
     "tc": {
-      "observe": "這回窄直線改成從北到南了。先躲開它。再看下一個屬性是火還是雷。",
-      "why": "如果是火，等窄線打完才進入原本的線，準備被往外推。如果是雷，就繼續向外避開。別在看到屬性前就決定怎麼跑。"
+      "observe": "這回窄直線從北打到南。光輪召喚這段先選小光輪側；若是尾塔前的燃燒擊，先找塔側和讀條屬性。",
+      "why": "光輪召喚的下一擊固定是火燃爆，窄線打完才進原線。尾塔前則看火或雷：火同樣等窄線打完再靠中軸，雷繼續向外避加寬。"
     },
     "en": {
-      "observe": "This narrow line runs north-south.",
-      "why": "Dodge the initial hit, then read fire or lightning to decide whether to enter the lane for knockback or stay outward."
+      "observe": "A narrow north–south line appears. During Turn of the Heavens choose the small-halo side; before the final towers identify the tower side and cast element.",
+      "why": "Turn of the Heavens always follows with Blastburn: enter only after the narrow line resolves. Before final towers, fire means enter the old line; lightning means stay outside its enlarged area."
     },
     "source": "src/content/raids/fru/guide/p1.md — §3, §5",
     "diagrams": [
@@ -434,12 +432,12 @@
       ]
     },
     "tc": {
-      "observe": "看身上的死爆印點名。這次有兩個隊友被點，每個人需要四個人在圈裡一起分傷。",
-      "why": "日野先分坦克和補師在北、DPS（輸出）在南。如果兩個點名在同一組，就按攻略換人。回場中分成兩團，圈與圈留距離，別有人吃到兩次傷害。"
+      "observe": "看兩個死爆印點名。每人四人分攤。先確認分組：坦補北、DPS 南。",
+      "why": "若兩個點名都在坦補，低順位點名與 D1 換；都在 DPS，高順位點名與 MT 換。優先 H1→H2→MT→ST→D1→D2→D3→D4。光輪全炸完才回場中偏安全側，北南各四人。"
     },
     "en": {
-      "observe": "Each of two marked players needs a four-player stack.",
-      "why": "Hino splits tanks/healers north and DPS south, swapping if both marks are in one group. Regroup inward without overlapping stacks."
+      "observe": "Two marks require four people each. Start supports north, DPS south.",
+      "why": "Both marks on supports: lower-priority marked player swaps with D1. Both on DPS: higher-priority marked player swaps with MT. Priority H1, H2, MT, ST, D1–D4. Return inward on the safe side after all halos explode."
     },
     "source": "src/content/raids/fru/guide/p1.md — §3",
     "diagrams": [
@@ -475,12 +473,12 @@
       ]
     },
     "tc": {
-      "observe": "輪到你這邊的連線了嗎？火線會找最近的一人，打一個朝外的多人分攤扇。雷線會找最近的三人，各打一個扇形。",
-      "why": "第 1、3 條線在西邊吃，第 2、4 條在東邊吃。輪流承傷是為了讓魔法易傷有時間消失，避免下一擊更痛。同一側先後有線的兩人，等這一下結束才換位置。"
+      "observe": "看自己這側的線：火找最近一人打分攤扇，雷找最近三人各打扇形。這輪被線點名的人站王身位圈上。",
+      "why": "火：其餘三人朝場外一起站。雷：後一位有線者朝外，兩個無線者按 H→T→D 高順位北、低順位南。奇西偶東讓易傷消退；同側前一條判定完，兩位有線者才互換內外。"
     },
     "en": {
-      "observe": "Fire aims one shared outward cone at the nearest player; lightning aims three cones at the nearest three.",
-      "why": "Odd tethers west and even east alternate damage to avoid vulnerability. Swap same-side tether holders after resolution."
+      "observe": "Read your side’s tether: fire aims one shared cone at the nearest player; lightning aims three cones at the nearest three. Current tether target stays on the boss ring.",
+      "why": "Fire: three others stack outward. Lightning: other tethered player outward, higher-priority untethered north and lower south (H→T→D). Alternate west/east to clear vulnerability; swap tethered players only after impact."
     },
     "source": "src/content/raids/fru/guide/p1.md — §4",
     "diagrams": [
@@ -510,12 +508,12 @@
       ]
     },
     "tc": {
-      "observe": "先數線出現的順序。總共會有四條線，依次連到四個不同的人，火或雷的顏色都可能變。",
-      "why": "第 1、3 條去西，第 2、4 條去東。如果沒連到你，等四條都出現，再依優先序補兩側。這樣每一側都知道誰先吃、誰後吃，不會站錯批次。"
+      "observe": "先在王南方從西到東排 H1/H2/MT/ST/D1/D2/D3/D4。看線出現順序，記住火雷；判定前線會消失。",
+      "why": "第 1、3 條去西；第 2、4 條去東。無線等四線都出，依上述排序，前兩名西、後兩名東。每側兩位有線、兩位無線。"
     },
     "en": {
-      "observe": "Four tethers appear in sequence with variable colors and distinct targets.",
-      "why": "Assign odd tethers west and even east; untethered players fill both sides by priority once all four are known."
+      "observe": "Queue south of the boss, west to east: H1/H2/MT/ST/D1/D2/D3/D4. Remember each tether’s order and element; it disappears before impact.",
+      "why": "Odd tethers west, even east. Untethered players wait for all four tethers, then the first two in priority go west and last two east. Each side has two tethered and two untethered players."
     },
     "source": "src/content/raids/fru/guide/p1.md — §4",
     "diagrams": [
@@ -845,12 +843,12 @@
       ]
     },
     "tc": {
-      "observe": "看兩個補師。每人接下來會有四次四人分攤，每一次都會在落點留下有傷害的地板。也找找白琳站在哪一邊。",
-      "why": "每打完一下就按隊伍路線移動，不要在一點站完四下。比較白琳和剛才擊退方向的夾角，決定往哪邊繞。不能把下一個滑冰要經過的路，用有傷害的地板堵起來。"
+      "observe": "兩補各四次四人分攤，每一下都留下一個傷害地板。先看白琳相對於擊退後的小隊落點。",
+      "why": "如果白琳在一組順時針一格，只有近側組改逆時針走，另一組仍順時針。其餘情況兩組都順時針。每下落地才挪，別把新圈放在之後滑冰的路上。"
     },
     "en": {
-      "observe": "Each healer receives four stacks that leave dangerous ground; read Ryne’s position as well.",
-      "why": "Move between hits based on her angle relative to the knockback axis to preserve the ice-slide route."
+      "observe": "Each healer receives four four-person stacks that leave puddles. Locate the white Shiva relative to your group’s knockback landing point.",
+      "why": "If Shiva is one clock position clockwise from a group, that nearby group moves counterclockwise; the other still clockwise. Otherwise both move clockwise. Move after each hit and preserve the later ice-slide path."
     },
     "source": "src/content/raids/fru/guide/p2.md — §2",
     "diagrams": [
@@ -1184,12 +1182,12 @@
       ]
     },
     "tc": {
-      "observe": "先從排隊裡扣掉兩個放圈的人。數一下北邊和南邊的連線者，要把人數調成每側三個。",
-      "why": "依日野的六塔順序，讓原本有線相連的人站在分開的塔上。線太短會出問題，所以別隨便換塔。你若有放圈點名，不用踩這六塔。"
+      "observe": "扣掉放圈者。如果北列有四位有線者，ST 去南列最右；若南列有四位，D4 去北列最右。六人分兩列各三人。",
+      "why": "北列西到東 ①②③，南列西到東 ⑥⑤④。去塔：①西北、②南、③東北、④西南、⑤北、⑥東南。讓相連的人距離夠長；不要靠近已生成的線，也不要讓放圈者踩塔。"
     },
     "en": {
-      "observe": "Remove the two puddle players and balance three tethered players north and south.",
-      "why": "Hino’s tower order keeps linked players apart to prevent short tethers; puddle players do not soak these towers."
+      "observe": "Remove puddle players. If north has four tethered players ST moves to the far right of south; if south has four D4 moves to the far right of north.",
+      "why": "Number north west to east ①②③, south west to east ⑥⑤④. Towers: ① NW, ② S, ③ NE, ④ SW, ⑤ N, ⑥ SE. Keep tethers long; puddle players do not soak towers."
     },
     "source": "src/content/raids/fru/guide/p2.md — §4",
     "diagrams": [
@@ -1414,12 +1412,12 @@
       ]
     },
     "tc": {
-      "observe": "看場地。正北、東、南、西有四顆光晶。四個斜角是暗晶。場中還有一顆永久冰晶。",
-      "why": "近戰讓光晶的圓打在適當位置，遠程把暗晶的扇形朝外帶。只攻擊光晶。四顆暗晶必須活著，之後的命運條件才能成立。"
+      "observe": "正點四顆光晶：MT 北、ST 南、D1 西、D2 東。四個斜點暗晶外側：D3 西北、H2 東北、D4 東南、H1 西南。",
+      "why": "雙坦與近戰靠光晶引圓；雙補與遠程靠暗晶朝外引扇，只攻擊暗晶順時針那顆光晶。四暗晶必須活著，才能解鎖後面的通關條件。"
     },
     "en": {
-      "observe": "Four light crystals occupy cardinals, four dark crystals intercardinals, with the Ice Veil in center.",
-      "why": "Melee bait light-crystal circles and ranged aim dark-crystal cones outward; attack light crystals only. All dark crystals must survive for the later unlock."
+      "observe": "Light crystals: MT N, ST S, D1 W, D2 E. Outside dark crystals: D3 NW, H2 NE, D4 SE, H1 SW.",
+      "why": "Tanks/melee bait circles at light crystals; healers/ranged bait dark cones outward and attack the clockwise light crystal. All four dark crystals must survive for the clear condition."
     },
     "source": "src/content/raids/fru/guide/p25.md — §1",
     "diagrams": [
@@ -1585,12 +1583,12 @@
       ]
     },
     "tc": {
-      "observe": "先看你身上的「黑暗大火焰」倒數，短的叫早火、中的叫中火、長的叫晚火。再看自己的宏號（分配號碼）。你若是冰封（黑暗大暴雪），坦補冰封佔早火③，DPS 冰封佔晚火③。接著找沙漏連成的 Y 字，頂端那一個單獨黃線才是這輪的相對北。",
-      "why": "早火的人要先去外圍放自己的火圈。現在沒有到期火圈的人則回中分攤黑暗神聖。分開才能讓個人火圈不炸到分攤者。放完火還要繼續看「回返」記錄與沙漏分工。"
+      "observe": "看黑暗大火焰的短、中、長倒數與宏號；若是冰封，坦補冰是早火③，DPS 冰是晚火③。Y 字單獨黃線是相對北。",
+      "why": "早火①西北、②東北、③南；中火①西、②東；晚火①西南、②東南、③北。現在只有真的早火去對應沙漏遠側放火，其餘人含冰封者回中分攤神聖。"
     },
     "en": {
-      "observe": "Read Dark Fire III duration and your macro mark; relative north is the lone yellow tether at the top of the Y.",
-      "why": "Early Fire players drop personal circles outside; the rest gather for Unholy Darkness, then still need to handle Returns and hourglasses."
+      "observe": "Read short, middle, or long Dark Fire countdown and macro number. Support Blizzard replaces early ③, DPS Blizzard late ③. The lone yellow tether at Y top is relative north.",
+      "why": "Early ① NW, ② NE, ③ S; middle ① W, ② E; late ① SW, ② SE, ③ N. Actual early Fire goes outside its hourglass; everyone else including Blizzard stacks mid for Holy."
     },
     "source": "src/content/raids/fru/guide/p3.md — §2",
     "diagrams": [
@@ -2100,12 +2098,12 @@
       ]
     },
     "tc": {
-      "observe": "找到第一組白光所在的相對兩點。記住連起它們的方向，再看後續是順時針還是逆時針。第一波中央也會炸，不能先跑去中心。",
-      "why": "日野要看第一個白光起點的場標色區，選調整後那一組，不是用安區的顏色。組別確認後，去第一光（或對角光）的反旋轉方向找安全位置。"
+      "observe": "找第一組相對白光與旋轉方向。以第一個啟示為基準，不是看最後安全點顏色。",
+      "why": "D、4、A、1 色區是調整後坦補組；B、2、C、3 是 DPS 組。從各組第一光往反旋轉方向一格、兩格找安區。第一波中央也炸，不要先進中。"
     },
     "en": {
-      "observe": "Identify the initial opposite light axis and the following rotation; the first blast still covers center.",
-      "why": "Hino assigns groups by the first flash’s color, not the safe zone’s color, then uses the side opposite rotation."
+      "observe": "Read the first opposing flashes and their rotation. Use first Apocalypse, not the safe spot color, to choose the adjusted group side.",
+      "why": "D/4/A/1 belongs to adjusted support group; B/2/C/3 to DPS. Look one and two positions opposite the rotation from the assigned first flash. The center explodes on pulse one, so do not enter yet."
     },
     "source": "src/content/raids/fru/guide/p3.md — §4",
     "diagrams": [
@@ -2598,11 +2596,11 @@
     },
     "tc": {
       "observe": "這裡日野用兩次 1:7，也就是一名坦克自己吃一邊，另外七人分攤另一邊。每次都有連續四下，不是打一下一次就好。",
-      "why": "單吃的坦克要使用大減傷，加上補師的盾，不能靠無敵取代。四下都打完才交換分工，兩個大傷害圈不要互相重疊。"
+      "why": "第一次 MT 單吃，其他七人場中；第二次（時間結晶之後）ST 才單吃。單吃者要大減傷和盾，無敵不能取代。每次四下都打完才離開分組，兩圈不能重疊。"
     },
     "en": {
       "observe": "Hino uses two 1:7 sequences, each with four hits.",
-      "why": "The solo tank needs strong mitigation and shields, not invulnerability; hold groups until all hits end."
+      "why": "First sequence: MT solo, other seven mid. Second sequence (after Crystallize Time): ST solo. Strong mitigation and shields, not invulnerability. Hold groups for all four hits and keep stacks apart."
     },
     "source": "src/content/raids/fru/guide/p4.md — §2"
   },
@@ -2641,12 +2639,12 @@
       ]
     },
     "tc": {
-      "observe": "先看自己的狀態。你是紅冰、紅風，還是四種藍色中的一種？再找場上紫線沙漏在哪一組相對斜角。",
-      "why": "紅色狀態靠碰龍頭解除；藍色靠踩白床（解除用的白色地板）。同一種紅色依優先序分，藍色依宏號分工。不是固定職業一定在某個點。"
+      "observe": "看自己的狀態：紅冰、紅風或四種藍色。紫線出在相對斜角；靠北的是北紫線，靠南的是南紫線。",
+      "why": "紅冰在東西等龍頭，紅風在南方準備吹人；同類由西到東優先 H1→MT→ST→D1→D2→D3→D4→H2。藍暗炎去北紫線外側，其餘三藍去南紫線與同側紅風分攤。紅碰龍、藍踩白床。"
     },
     "en": {
-      "observe": "Read your red ice, red wind or one of four blue debuffs and identify the purple hourglass diagonal.",
-      "why": "Red cleanses by touching dragon heads; blue cleanses via white puddles. Assign by same-type priority and blue macro numbers, not fixed jobs."
+      "observe": "Read red Blizzard, red wind, or one of four blue debuffs. Find northern and southern purple-tethered diagonals.",
+      "why": "Red Blizzard waits east/west for heads; red wind prepares south. West-east priority H1, MT, ST, D1, D2, D3, D4, H2. Blue eruption goes outside north purple; other three blue join same-side red wind south purple. Red touches heads, blue uses white puddles."
     },
     "source": "src/content/raids/fru/guide/p4.md — §3",
     "diagrams": [
@@ -2886,12 +2884,12 @@
       ]
     },
     "tc": {
-      "observe": "看光浪已經推到哪裡。先有東西方向的長條光浪，接著還有南北方向的，兩組可能同時在跑。",
-      "why": "藍色狀態還在就去踩仍然有效的白床。紅色或已解除的人不要消耗掉別人的床。去白床的路上也要避開光浪，不可只看最後要站的點。"
+      "observe": "看光浪已推到哪裡。東西與南北浪可能同時跑。藍色看自己頭上的數字：真東 1、東南 2、西南 3、真西 4。",
+      "why": "藍色未解除者踩有效白床，1、4 號須在南北浪第二道結束前拿取。其餘務必在回返記錄前解除。紅色或已解除者不要浪費白床；走過去也要躲光浪。"
     },
     "en": {
-      "observe": "East/west and north/south wave sets sweep in sequence and can overlap in time.",
-      "why": "Uncleansed blues collect still-available puddles; reds and cleansed blues must not consume them. Avoid the full wave route, not just the endpoint."
+      "observe": "East-west and north-south waves can overlap. Blue players read their number: true E 1, SE 2, SW 3, true W 4.",
+      "why": "Uncleansed blue soaks an active white puddle; take 1 and 4 before the second N/S wave ends, others before Return records. Red/already cleansed players must not consume beds. Dodge waves along the whole route."
     },
     "source": "src/content/raids/fru/guide/p4.md — §4",
     "diagrams": [
@@ -2921,12 +2919,12 @@
       ]
     },
     "tc": {
-      "observe": "看第二波南北光浪來自場地的哪邊。那個方向就是這輪 Y 字的相對北。再確認八個人都解除即死狀態。",
-      "why": "大家要在回返記錄時排好 Y 字，讓接下來兩次重擊最先碰到坦克，並留出第二次擊退後可以落腳的空間。回返之後會暈住，不能臨時改點。"
+      "observe": "第二波南北光浪從哪裡來，那裡就是這次的相對北。先確認身上已沒有即死狀態。",
+      "why": "朝來源靠中排 Y 字：MT 相對左前、ST 右前，其餘六人兩坦中間稍靠前。這樣兩坦會先接重擊，第二次擊退後仍能留在場內；回返暈眩時不能補救。"
     },
     "en": {
-      "observe": "Use the north/south wave’s origin as relative north and ensure all eight fatal debuffs are cleansed.",
-      "why": "Record a Y that puts tanks first for both heavy hits and leaves room for the second knockback."
+      "observe": "The second N/S wave origin is relative north. Make sure everyone is cleansed.",
+      "why": "Form the Y close to center toward the origin: MT front-left, ST front-right, other six between them and slightly forward. Tanks take the heavy first hits and there is space for the second knockback. Return stuns you."
     },
     "source": "src/content/raids/fru/guide/p4.md — §4",
     "diagrams": [
@@ -3094,12 +3092,12 @@
       ]
     },
     "tc": {
-      "observe": "看地面六條交叉的線。每兩條是一對，總共有三對。最先亮的會在其中一端。先找像小三角排成皇冠的那一側。",
-      "why": "全隊先到皇冠側準備。等真的看到哪一對線先亮，再決定往哪邊走。地火方向會變，不可以只背固定 A 或 B 的位置。"
+      "observe": "先找六條交叉線中小三角排成皇冠的一側，全隊到那裡集合。等其中一端的線真正亮起，才定第一個躲避方向。",
+      "why": "第一對線爆炸的菱形外先等兩次波動落地，再走進已炸空的菱形。後續向先亮側閃，再進下一對已炸的菱形；看箭頭和實際爆炸，不背 A/B。"
     },
     "en": {
-      "observe": "Six intersecting lines form three pairs; one end pair glows first.",
-      "why": "Gather at the crown side and read the first glowing pair before deciding movement; avoid memorizing absolute marks."
+      "observe": "Find the crown of small triangles and gather there. Watch which end pair lights first.",
+      "why": "Wait outside the first diamond for both opening pulses to resolve, then enter the cleared diamond. Shift toward the first-lit side and enter the next cleared diamond. Read actual arrows and blasts, not a fixed waymark."
     },
     "source": "src/content/raids/fru/guide/p5.md — 光塵之劍 → 死亡輪迴",
     "diagrams": [
@@ -3354,23 +3352,19 @@
     "id": "tower-init",
     "match": {
       "tc": [
-        "覆樂園 1・讀條",
-        "覆樂園 2・讀條",
         "第一塔辨位"
       ],
       "en": [
-        "Paradise Regained 1 · cast",
-        "Paradise Regained 2 · cast",
         "first tower orientation"
       ]
     },
     "tc": {
       "observe": "先找第一座出現的塔。三座塔之間是 120 度，但第一座不會固定在場地南邊。",
-      "why": "把第一座塔當作這一輪時鐘的 6 點鐘方向，對面就是 12 點。這樣即使塔轉了方向，坦克、補師、DPS 的相對分工仍然相同。"
+      "why": "把第一座塔當作 6 點，對面當 12 點：MT 去 12 點引第一翼，H1/H2 等翼亮起後踩 6 點塔的安全側。其餘人先等翼的光暗再分工。"
     },
     "en": {
       "observe": "Three towers are spaced 120° apart; the first direction is variable.",
-      "why": "Set the first tower as relative six o’clock and its opposite as twelve to orient the tank, healer and DPS assignments."
+      "why": "Orient first tower as six o’clock, opposite as twelve. MT prepares to bait the first cleave at twelve; H1/H2 soak the safe half of six once wings glow. Others wait for the cue."
     },
     "source": "src/content/raids/fru/guide/p5.md — 覆樂園",
     "diagrams": [
@@ -3436,11 +3430,11 @@
     },
     "tc": {
       "observe": "看兩邊的四人直線。每側隨機一人決定線的方向，但真正被打中的人裡最靠王的那位，才會拿到同色耐性下降（再中同色會更危險）。",
-      "why": "最前面依次由坦、近戰、遠程、補師輪流擋，另外三人排在首位後面成一直線。擋完的人永久去對面吃相反顏色，才不會又吃到自己已有易傷的那種。"
+      "why": "面向王看左 MT 組、右 ST 組。第 1 輪 MT/ST、第 2 輪 D1/D2、第 3 輪 D3/D4、第 4 輪 H1/H2 去各自隊伍最前。每隊其餘三人排同一直線，首位擋完先躲殘留，再永久換對側吃相反顏色。"
     },
     "en": {
       "observe": "One player on each side determines the line direction; the actual nearest hit receives same-color vulnerability.",
-      "why": "Rotate tanks, melee, ranged and healers through first position. Previous soakers move to the opposite color; rear players line up behind."
+      "why": "Facing the boss, MT group left and ST group right. Front: round 1 MT/ST, 2 D1/D2, 3 D3/D4, 4 H1/H2. Other three align behind their front player. Front players dodge the aftershock then permanently switch to the opposite color group."
     },
     "source": "src/content/raids/fru/guide/p5.md — 星靈之劍",
     "diagrams": [
@@ -3526,5 +3520,64 @@
       "why": "Plan healing and mitigation, then orient by the actual line geometry rather than fixed marks."
     },
     "source": "src/content/raids/fru/guide/p5.md — 光塵之劍"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "powder-final",
+    "match": {
+      "tc": [
+        "爆印・坦克死刑"
+      ],
+      "en": [
+        "Burn Mark · tankbuster"
+      ]
+    },
+    "tc": {
+      "observe": "最後的爆印會在持有者和離他最近的一人腳下各炸一圈。",
+      "why": "兩坦去三塔對側，MT 真北、ST 真南；保持互為最近，但兩個圈不能碰到對方。其餘六人留在塔側，不靠坦克。"
+    },
+    "en": {
+      "observe": "The delayed marks explode around the holder and their closest partner.",
+      "why": "Tanks opposite the towers, MT true north and ST true south. Be each other’s closest players without overlapping the circles. Everyone else stays on the tower side."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §1 連鎖爆印銘刻; §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "tower-wait",
+    "match": {
+      "tc": [
+        "覆樂園 1・讀條",
+        "覆樂園 2・讀條"
+      ],
+      "en": [
+        "Paradise Regained 1 · cast",
+        "Paradise Regained 2 · cast"
+      ]
+    },
+    "tc": {
+      "observe": "先回場中看哪一座塔最先出現，現在不用猜相對北。",
+      "why": "第一座塔出現才把它當 6 點鐘方向。等看到位置再分工，否則會把所有人帶到錯邊。"
+    },
+    "en": {
+      "observe": "Return to center and wait for the first tower; do not guess relative north.",
+      "why": "Once the tower appears it becomes 6 o’clock. Wait for the visible position before assigning sides."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-wings-towers.svg",
+        "tc": {
+          "alt": "覆樂園光先與暗先、兩翼與三塔分工圖",
+          "caption": "第一塔定相對南（6 點）；光先與暗先坦克遠近不同。D1/D2 去第一翼已掃側、D3/D4 留待機側；實際第二第三塔可交換順序，不照抄塔序。"
+        },
+        "en": {
+          "alt": "Paradise Regained: light-first and dark-first wings, tank baits, and three tower assignments",
+          "caption": "Treat the first tower as relative south (6 o’clock). Near/far tank assignments differ for light-first and dark-first. D1/D2 use the swept side, D3/D4 the original waiting side; towers two and three may swap order."
+        }
+      }
+    ]
   }
 ]

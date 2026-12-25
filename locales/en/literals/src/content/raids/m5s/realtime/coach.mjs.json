@@ -23,6 +23,12 @@
     "你負責引導扇形，你的分組是 ": "Bait the cone. Your assigned group is ",
     "；避免掃到其他組。": "; keep it away from other groups.",
     "留在 ": "Stay in ",
-    " 的指定扇形分組，不要被其他扇形掃到。": "'s assigned cone group and stay clear of the other cones."
+    " 的指定扇形分組，不要被其他扇形掃到。": "'s assigned cone group and stay clear of the other cones.",
+    "青色提示點在你現在位置的": "The cyan marker is ",
+    "方，約 ": " of your current position, about ",
+    " 碼。": "y away.",
+    "沿可走的路線到提示點，不可抄近路。": "Use the traversable route toward the marker; do not shortcut.",
+    "先看沿途有沒有已出現的攻擊，再往該處移動；到位後確認分工。": "Watch for visible attacks along the way before moving there; confirm your assignment when you arrive.",
+    "只跟自己的組分攤，不要混入其他組。": "Stack with your own group only; keep clear of the others."
   }
 }

@@ -6,6 +6,19 @@ const valid=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
 const names=['MT','ST','H1','H2','D1','D2','D3','D4'];
 const direction=a=>directionNames[((Math.round(a/(Math.PI/4))%8)+8)%8];
 const at=p=>Math.hypot(...p)<2?'場中央附近':direction(Math.atan2(p[1],p[0]))+'側（距中心約 '+Math.hypot(...p).toFixed(1)+'y）';
+// The actual DSR P1 marks are offset 30° from the common layout.
+// Express the authored practice target relative to the nearest actual marker,
+// not a guessed native raid solution; oblique targets keep the compass cue.
+function markerReference(raid,phase,p){
+ const markers=raid==='dsr'&&phase.id==='p1'?[['A',-5,-8.5],['B',8.5,-5],['C',5,8.5],['D',-8.5,5],['1',5,-8.5],['2',8.5,5],['3',-5,8.5],['4',-8.5,-5]]:
+  phase.waymarks||[['A',0,-13],['B',13,0],['C',0,13],['D',-13,0],['1',9.192,-9.192],['2',9.192,9.192],['3',-9.192,9.192],['4',-9.192,-9.192]];
+ if(Math.hypot(...p)<3)return '';
+ const close=markers.map(([name,x,y])=>({name,x,y,d:Math.hypot(p[0]-x,p[1]-y)})).sort((a,b)=>a.d-b.d)[0];
+ if(close.d<2)return '練習提示點靠近 '+close.name+' 標。';
+ const alignment=(p[0]*close.x+p[1]*close.y)/(Math.hypot(...p)*Math.hypot(close.x,close.y));
+ if(alignment<Math.cos(Math.PI/12))return '';
+ return '練習提示點在 '+close.name+(Math.hypot(...p)<Math.hypot(close.x,close.y)?' 標朝場中央的一側。':' 標朝場邊的一側。');
+}
 function checkReason(check,role){
  const rs=check.roles||names,selected=rs.includes(role);
  if(check.kind==='near'&&selected)return '指定站位會在結算時判定，請留在目標範圍內。';
@@ -60,7 +73,10 @@ export function realtimeLesson({raid,phase,step,index=0,t=0,elapsed=0,pos,mem={}
   }else if(target)lines.push('朝提示點起滑 '+distance+'y；首次輸入鎖定方向，起步後放開按鍵。');
  }else if(target){
   if(step.targetAt)lines.push('跟隨'+at(target)+'的青色移動提示點。它會按實際時間／狀態更新；避開已出現的危險區域。');
+  else if(Math.hypot(target[0]-pos[hero][0],target[1]-pos[hero][1])<.4)lines.push('你已在青色提示點附近，不用為了跟提示而移動；等實際攻擊判定。');
   else lines.push('前往'+at(target)+'的青色提示點，留意實際範圍與判定時機。');
+  const reference=markerReference(raid,phase,target);
+  if(reference)lines.push(reference);
  }
  if(!target&&!locked&&!sliding&&!slideRequired)lines.push('先觀察場上標記與攻擊範圍，再按分工處理。');
  if(!sliding&&!locked&&Number.isFinite(step.facing?.[hero]))lines.push('面向'+direction(step.facing[hero])+'，用原地轉向按鍵調整。');

@@ -42,9 +42,7 @@
     "等待 MT 接手後回到南側隊伍。": "Wait until MT takes Liquid Hand, then regroup south.",
     "張掌後立即 Q 挑釁手，保持相對南。": "As soon as the palm opens, press Q to Provoke Liquid Hand. Stay relative south.",
     "手掌亮起": "Liquid Hand glows",
-    "兩隻需分開以引出張掌，集中輸出人形本體才能在第二次苦痛之手前擊殺。": "Separate the two bosses to force an open palm, then focus damage on Living Liquid to defeat it before the second Hand of Pain.",
     "分裂後 X 爆發，往相對南側本體背面集合。": "Use X to burst after the split, then regroup behind Living Liquid on relative south.",
-    "分裂後 X 爆發；依圖示去自己的水柱外側待命。": "Use X to burst after the split, then go to your assigned Liquid Rage and wait outside it.",
     "按 Q 接手，留中央；分裂後 X 爆發。": "Press Q to claim Liquid Hand and keep it near the centre. Burst with X after the split.",
     "三柱空缺是相對南，沿南側拉本體；分裂後 X 爆發。": "The missing Liquid Rage marks relative south; pull Living Liquid there and use X to burst after the split.",
     "瀑布 · 水柱及手分裂": "Cascade · Liquid Rages and Liquid Hand",
@@ -54,6 +52,8 @@
     "第一次扇形死刑": "First Fluid Swing",
     "繼續演練": "Continue Practice",
     "走位與原因": "Movement and Reason",
-    "教學暫停 · 倒數已凍結": "Tutorial Paused · Clock Frozen"
+    "教學暫停 · 倒數已凍結": "Tutorial Paused · Clock Frozen",
+    "分裂後按 X 對本體爆發。以三柱空缺為相對南，D3 去北柱西側、D4 去西柱外側、H2 去東柱外側，等第一輪扇形預兆出現。": "Press X to burst Living Liquid after the split. With the empty side as relative south, D3 baits from the west of the north Rage, D4 outside the west Rage, and H2 outside the east Rage. Wait for the first cone telegraph.",
+    "先拉開兩隻王，才能讓手張掌。這是小怪無視打法：只打人形本體，不打也不餵小怪（之後 H1 會單點引開一隻）。要在第二次苦痛之手前打倒本體。": "Separate the bosses to force an open palm. In the add-ignore strategy, attack only Living Liquid; do not damage or feed the dolls (H1 later pulls one away). Kill Living Liquid before the second Hand of Pain."
   }
 }
