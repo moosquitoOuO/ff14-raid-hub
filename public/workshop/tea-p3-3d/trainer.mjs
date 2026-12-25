@@ -20,9 +20,87 @@ function paused(){return !!lesson}function allowed(){return playing&&!paused()&&
 function use(k){if(allowed()){skill(g,k);render(true)}}
 for(const id of ['phase','role','mode','number','seed'])$(id).addEventListener('change',()=>reset());$('reroll').onclick=()=>{$('seed').value=random();reset()};$('start').onclick=start;$('retry').onclick=start;$('restart').onclick=start;$('continue').onclick=resume;$('arm').onclick=()=>use('arm');$('sprint').onclick=()=>use('sprint');$('lb').onclick=()=>use('lb');$('turnLeft').onclick=()=>use('left');$('turnRight').onclick=()=>use('right');
 function toggle(){if(arena){arena.overhead=!arena.overhead;render(true)}}$('toggleView').onclick=()=>{toggle();screen.focus({preventScroll:true})};$('zoomOut').onclick=()=>arena?.zoom(3);$('zoomIn').onclick=()=>arena?.zoom(-3);$('orbitLeft').onclick=()=>arena?.drag(34,0);$('orbitRight').onclick=()=>arena?.drag(-34,0);$('resetCam').onclick=()=>arena?.reset();
-$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();screen.focus({preventScroll:true})}catch{window.scrollTo({top:board.getBoundingClientRect().top+scrollY,behavior:'smooth'})}};
-function fitFull(){let outer=false;try{outer=!!(window.parent!==window&&window.parent.document.fullscreenElement?.contains(window.frameElement))}catch{}const full=outer||!!document.fullscreenElement;document.documentElement.dataset.full=String(full);if(full&&innerWidth>=880&&innerHeight>=520){const top=Math.max(0,board.getBoundingClientRect().top);const extra=[...document.querySelectorAll('.arena-col > .camera,.arena-col > .touch,.arena-col > small')].filter(x=>getComputedStyle(x).display!=='none').reduce((h,x)=>h+x.getBoundingClientRect().height+14,0);const size=Math.floor(Math.max(280,Math.min(innerWidth-Math.max(270,innerWidth*.26)-40,innerHeight-top-extra-20)));document.documentElement.style.setProperty('--board-side',size+'px')}else document.documentElement.style.removeProperty('--board-side');$('full').textContent=document.fullscreenElement?'退出全螢幕':'全螢幕'}
-window.addEventListener('resize',fitFull);document.addEventListener('fullscreenchange',fitFull);try{if(window.parent!==window)window.parent.document.addEventListener('fullscreenchange',fitFull)}catch{}
+// The inner fullscreen control can be below the board on short windows.
+// Remember its own entry scroll (not the portal toolbar's scroll).
+let ownFullScroll=null,ownFullAdjustment=0;
+$('full').onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else{ownFullScroll=scrollY;await document.documentElement.requestFullscreen()}
+    screen.focus({preventScroll:true});
+  }catch{
+    ownFullScroll=null;
+    window.scrollTo({top:board.getBoundingClientRect().top+scrollY,behavior:'smooth'});
+  }
+};
+// Match P2's bounded, centered two-column fullscreen group. The parent
+// toolbar fullscreens the iframe shell, not necessarily this document.
+const fullRoot=document.documentElement,fullMain=document.querySelector('main');
+let fullParent=null,fullFrame=0;
+try{if(window.parent!==window)fullParent=window.parent.document}catch{}
+function setFullVar(name,value){if(fullRoot.style.getPropertyValue(name)!==value)fullRoot.style.setProperty(name,value)}
+function fitFull(){
+  fullFrame=0;
+  let outer=false;
+  try{outer=!!fullParent?.fullscreenElement?.contains(window.frameElement)}catch{}
+  const full=outer||!!document.fullscreenElement;
+  if(fullRoot.dataset.full!==String(full))fullRoot.dataset.full=String(full);
+  if(full&&innerWidth>=880&&innerHeight>=520){
+    const bodyStyle=getComputedStyle(document.body);
+    const padding=(side)=>parseFloat(bodyStyle[side])||0;
+    const gap=parseFloat(getComputedStyle(fullMain).columnGap)||16;
+    const sidebar=Math.round(Math.min(600,Math.max(310,innerWidth*.28)));
+    // Use the document's natural top, not viewport-relative top after a
+    // player scrolls. Reserve every visible control row and the fallback note.
+    const top=board.getBoundingClientRect().top+scrollY;
+    const extra=[...document.querySelectorAll('.arena-col > .camera,.arena-col > .touch,.arena-col > small,#fallbackNote')]
+      .filter(el=>getComputedStyle(el).display!=='none')
+      .reduce((height,el)=>{const style=getComputedStyle(el);return height+el.getBoundingClientRect().height+(parseFloat(style.marginTop)||0)+(parseFloat(style.marginBottom)||0)},0);
+    const width=innerWidth-padding('paddingLeft')-padding('paddingRight')-sidebar-gap;
+    const height=innerHeight-top-extra-padding('paddingBottom')-8;
+    const size=Math.floor(Math.max(280,Math.min(width,height)));
+    setFullVar('--board-side',size+'px');
+    setFullVar('--sidebar-size',sidebar+'px');
+  }else{
+    fullRoot.style.removeProperty('--board-side');
+    fullRoot.style.removeProperty('--sidebar-size');
+  }
+  $('full').textContent=document.fullscreenElement?'退出全螢幕':'全螢幕';
+}
+function scheduleFull(){if(!fullFrame)fullFrame=requestAnimationFrame(fitFull)}
+function ownFullscreenChanged(){
+  scheduleFull();
+  // The portal toolbar is a parent fullscreen event, so do not move its frame.
+  // On our own fullscreen entry wait for the grid and resize to settle, then
+  // bring the actual arena into view once (the old scroll may put it offscreen).
+  if(ownFullScroll===null)return;
+  const token=++ownFullAdjustment,entered=!!document.fullscreenElement;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(token!==ownFullAdjustment||entered!==!!document.fullscreenElement)return;
+    if(!entered){
+      const previous=ownFullScroll;ownFullScroll=null;
+      window.scrollTo({top:previous,behavior:'instant'});
+      return;
+    }
+    const rect=board.getBoundingClientRect(),stacked=innerWidth<880||innerHeight<520;
+    if(rect.bottom<=0||rect.top>=innerHeight||(stacked&&(rect.top<0||rect.bottom>innerHeight))){
+      window.scrollTo({top:rect.top+scrollY,behavior:'instant'});
+    }
+  }));
+}
+const fullResize=new ResizeObserver(scheduleFull);
+for(const el of [fullMain,document.querySelector('.controls'),document.querySelector('.stage-head'),board,...document.querySelectorAll('.arena-col > .camera,.arena-col > .touch,.arena-col > small,#fallbackNote')])if(el)fullResize.observe(el);
+window.addEventListener('resize',scheduleFull);
+document.addEventListener('fullscreenchange',ownFullscreenChanged);
+fullParent?.addEventListener('fullscreenchange',scheduleFull);
+window.addEventListener('pagehide',()=>{
+  fullResize.disconnect();
+  if(fullFrame)cancelAnimationFrame(fullFrame);
+  window.removeEventListener('resize',scheduleFull);
+  document.removeEventListener('fullscreenchange',ownFullscreenChanged);
+  ownFullAdjustment++;
+  fullParent?.removeEventListener('fullscreenchange',scheduleFull);
+},{once:true});
 // Theme lifecycle is bound synchronously in index.html, before WebGL boot.
 const movement=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'];
 window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;const k=e.key.toLowerCase();if(movement.includes(k)||['j','l'].includes(k)){e.preventDefault();if(allowed()){keys.add(k);if(movement.includes(k))point=null}return}if(e.repeat)return;if(k==='v'){e.preventDefault();toggle()}else if(k==='r'){e.preventDefault();start()}else if(k==='q'||k==='e'||k==='f'){e.preventDefault();use({q:'arm',e:'sprint',f:'lb'}[k])}else if((k===' '||k==='enter')&&e.target===screen){e.preventDefault();if(lesson)resume();else if(!playing)start()}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',clear);document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
@@ -41,5 +119,5 @@ function frame(t){requestAnimationFrame(frame);if(!last)last=t;const dt=Math.min
   const x=+(keys.has('d')||keys.has('arrowright'))-+(keys.has('a')||keys.has('arrowleft')),y=+(keys.has('s')||keys.has('arrowdown'))-+(keys.has('w')||keys.has('arrowup'));const vector=arena?.movement(x,y)??[x,y],face=arena&&!arena.overhead&&mouseOrbit?.isHeld()?arena.facing():undefined;tick(g,1/60,{vector,point,face,turn:+keys.has('l')-+keys.has('j')});acc-=1/60;const h=coach.update(g);if(h)showLesson(h);}}
   frameCount++;if(t-lastDraw>=30){lastDraw=t;render()}}
 g=makeGame(cfg());watchLinaOutcome(()=>$('status'),()=>g.mode!=='guided'||!playing&&!g.done?null:g.failed?'fail':g.done&&g.passed?'pass':null);try{if(search.get('renderer')==='2d')throw Error('fallback requested');arena=new Arena3D(board,g);arena.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();mouseOrbit?.release();playing=false;arena.resize.disconnect();arena.canvas.remove();arena=null;board.classList.remove('webgl');$('fallbackNote').hidden=false;for(const id of ['toggleView','zoomOut','zoomIn','orbitLeft','orbitRight','resetCam'])$(id).disabled=true;bindInput();reset(false)},{once:true})}catch(e){arena=null;document.getElementById('arena3d')?.remove();board.classList.remove('webgl');$('fallbackNote').hidden=false;for(const id of ['toggleView','zoomOut','zoomIn','orbitLeft','orbitRight','resetCam'])$(id).disabled=true}
-bindInput();fitFull();reset();requestAnimationFrame(frame);
+bindInput();scheduleFull();reset();requestAnimationFrame(frame);
 window.__TEA_P3_3D__={snapshot:()=>({phase:g.current,config:{...cfg(),seed:seedValue()},role:g.role,t:g.t,total:g.total,playing,paused:paused(),done:g.done,passed:g.passed,failed:g.failed,locked:g.locked,bosses:g.bosses.map(b=>({p:[...b.p],face:b.face??null})),actors:g.actors.map(a=>({role:a.role,p:[...a.p],face:a.face,n:a.num,status:a.status,issues:[...a.issues],armCd:a.armCd,sprintCd:a.sprintCd})),logs:g.logs.map(l=>({...l})),lesson:lesson?{...lesson}:null,marker:marker(),camera:arena?.snapshot()??null,mouseOrbit:mouseOrbit?.snapshot()??null,frameCount}),project:p=>arena?arena.project(p):(()=>{const r=fallback.getBoundingClientRect();return [r.left+p[0]*r.width/100,r.top+p[1]*r.height/100]})()};
