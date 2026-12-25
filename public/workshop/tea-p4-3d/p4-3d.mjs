@@ -1,3 +1,4 @@
+import {bindCenteredFullscreen} from '../shared/centered-fullscreen.mjs';
 import * as THREE from '../tea1211-3d/three.module.min.js';
 import {bindRightOrbit} from '../shared/right-orbit.mjs';
 import {installTeaching} from './tutorial.mjs';
@@ -13,17 +14,10 @@ function initialise(bridge,board){
   const badge=document.createElement('div');badge.className='p4-view-badge';box.append(badge);
   let arena=null,mouseOrbit=null,overhead=false,orbit=0,pitch=.87,distance=28,active=null;
   function button(name,fn){const el=document.createElement('button');el.type='button';el.textContent=name;el.addEventListener('click',()=>{fn();(arena?.renderer.domElement??board).focus({preventScroll:true})});controls.append(el);return el;}
-  function fitFullscreen(){
-    let full=!!document.fullscreenElement;
-    try{full ||= !!window.parent.document.fullscreenElement}catch{}
-    document.body.dataset.p4Fullscreen=String(full);
-    const width=Math.max(280,innerWidth- (innerWidth>760?390:20));
-    document.body.style.setProperty('--p4-fullscreen-arena',Math.max(270,Math.min(width,innerHeight-155))+'px');
-    arena?.fit();
-  }
+  const layout=bindCenteredFullscreen({layout:document.querySelector('.p4-main'),board:box,topControls:document.querySelector('.tea-controls'),extras:[controls,...document.querySelectorAll('.p4-arena-card > .tea-touch,.p4-arena-card > .tea-touch-skills,.p4-arena-card > .p4-webgl-note')],flagRoot:document.body,flag:'p4Fullscreen',boardVar:'--p4-fullscreen-arena',sidebarVar:'--p4-fullscreen-sidebar',onChange:()=>arena?.fit()});
+  const fitFullscreen=layout.schedule;
   window.addEventListener('keydown',e=>{if(e.code==='KeyP'&&!e.repeat&&!coach.active()&&!['INPUT','SELECT','TEXTAREA','BUTTON'].includes(e.target.tagName)){e.preventDefault();const pause=document.querySelector('#tea-pause');if(pause&&!pause.disabled)pause.click();}});
-  window.addEventListener('resize',fitFullscreen);document.addEventListener('fullscreenchange',fitFullscreen);try{window.parent.document.addEventListener('fullscreenchange',fitFullscreen)}catch{}
-  const fsBtn=button('全螢幕',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{badge.textContent='此瀏覽器不支援內嵌全螢幕';}fitFullscreen();});fsBtn.id='p4-fullscreen';
+  const fsBtn=button('全螢幕',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(layout.full()&&parent!==window)await parent.document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{badge.textContent='此瀏覽器不支援內嵌全螢幕';}fitFullscreen();});fsBtn.id='p4-fullscreen';
   const seedLabel=document.createElement('label');seedLabel.textContent='隨機種子 ';
   const seed=document.createElement('input');seed.type='number';seed.min='1';seed.max='4294967295';seed.step='1';seed.value=String(bridge.read().seed);seedLabel.append(seed);controls.append(seedLabel);
   button('套用種子',()=>bridge.seed(Number(seed.value)));

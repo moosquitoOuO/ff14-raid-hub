@@ -5,3 +5,24 @@ html[data-full=true] .stage-head{font-size:1.15em}html[data-full=true] .coach{fo
 @media(min-width:880px) and (min-height:520px){html[data-full=true] header{display:none}html[data-full=true] .controls{justify-content:center;align-items:center;gap:.4rem;margin:0 0 .4rem}html[data-full=true] .controls label{flex-direction:row;align-items:center;gap:.25rem}html[data-full=true] .controls :is(button,select,input){min-height:38px;padding:.28rem .55rem}html[data-full=true] #seed{width:12ch}html[data-full=true] .arena-col>small{display:none}html[data-full=true] aside{max-height:var(--board-side,80vh);overflow:auto;overscroll-behavior:contain}}
 
 #uwu-root{min-width:0}#actions{display:flex;gap:.35rem;flex-wrap:wrap}#actions button{flex:1 1 88px}#clock{white-space:nowrap}#result[data-outcome=failed]{color:var(--bad)}#result[data-outcome=cleared]{color:var(--ok)}#seed{font-variant-numeric:tabular-nums;min-width:8rem}#status{font-weight:700}#cue,#event,#buff{overflow-wrap:anywhere}.arena-box:not(.webgl) #fallback{position:absolute;inset:0}#hpBar{accent-color:var(--ok)}#lessonMarkerNote{font-size:.75em;color:#8beaf1}#lessonCard{max-height:52%;overflow:auto;overscroll-behavior:contain}.controls label.check{flex-direction:row;align-items:center}input[type=checkbox]{min-height:auto}#controlNote{margin:.4rem 0}.touch button{min-width:50px}.screen-reader-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Fullscreen is a centered arena + bounded HUD, not an arena stranded on
+ * the left and an unlimited sidebar. FRU imports these shared rules too. */
+@media(min-width:880px) and (min-height:520px){
+ html[data-full=true] body{min-height:100dvh;font-size:clamp(16px,min(1.15vw,2.2vh),24px)}
+ html[data-full=true] header{display:none}
+ html[data-full=true] .controls{justify-content:center;align-items:center;gap:.4rem;margin:0 0 .4rem}
+ html[data-full=true] .controls label{flex-direction:row;align-items:center;gap:.25rem}
+ html[data-full=true] .controls :is(button,select,input){min-height:38px;padding:.28rem .55rem}
+ html[data-full=true] #seed{width:12ch}
+ html[data-full=true] :is(#uwu-root,#fru-root) main{grid-template-columns:minmax(0,var(--board-side,560px)) minmax(0,var(--sidebar-size,28vw));justify-content:center;align-items:start}
+ html[data-full=true] :is(#uwu-root,#fru-root) .arena-box{width:100%;max-width:none}
+ html[data-full=true] :is(#uwu-root,#fru-root) aside{min-width:0;max-height:var(--board-side,80dvh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ html[data-full=true] :is(#uwu-root,#fru-root) .camera{justify-content:center}
+ html[data-full=true] :is(#uwu-root,#fru-root) .arena-col>small:not(#fallbackNote){display:none}
+}
+@media(max-width:879px),(max-height:519px){
+ html[data-full=true] :is(#uwu-root,#fru-root) main{grid-template-columns:minmax(0,1fr)}
+ html[data-full=true] :is(#uwu-root,#fru-root) .arena-box{width:min(100%,640px,100dvh);max-width:none;margin-inline:auto}
+ html[data-full=true] :is(#uwu-root,#fru-root) aside{max-height:none;overflow:visible}
+}

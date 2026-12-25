@@ -2,7 +2,7 @@
 // movement, targets, decisions, mode, and the Continue handler.
 const families={tea:'tea-uwu',uwu:'tea-uwu',fru:'fru',dsr:'dsr-top',top:'dsr-top',m5s:'mmw',m6s:'mmw',m7s:'mmw',m8s:'mmw'};
 const loaders=new Map(),cards=new WeakMap();
-const labels={observe:'先看什麼',why:'為什麼這樣處理',action:'現在怎麼走',previous:'上一步',next:'下一步',pause:'時間已暫停',loading:'正在載入機制解說…',unavailable:'機制詳解暫時無法載入，以下仍是原有走位提示。',unmatched:'這個提示暫未配對到機制詳解，以下保留原有走位提示。'};
+const labels={observe:'先看什麼',why:'為什麼這樣處理',action:'現在怎麼走',previous:'上一步',next:'下一步',pause:'時間已暫停',loading:'正在載入機制解說…',unavailable:'機制詳解暫時無法載入，以下仍是原有走位提示。',unmatched:'這個提示暫未配對到機制詳解，以下保留原有走位提示。',diagram:'攻略圖例',schematic:'攻略示意圖，並非本次隨機點名或實際畫面。',enlarge:'放大圖例',closeDiagram:'返回機制解說',diagramFailed:'圖例暫時無法載入，文字解說仍可使用。',scrollDiagram:'放大圖例，可捲動查看'};
 export function lessonRoute(path,phase=''){
  const parts=path.split('/').filter(Boolean),i=parts.lastIndexOf('sims'),w=parts.lastIndexOf('workshop');
  let raid,id;
@@ -18,6 +18,27 @@ export function selectLesson(rows,route,locale,identity){
  const fields=(Array.isArray(identity)?identity:[identity]).map(normalize),candidates=rows.filter(row=>row?.raid===route.raid&&row?.phase===route.phase&&row[locale]?.observe&&row[locale]?.why&&row.source);
  for(const text of fields){const specific=candidates.find(row=>Array.isArray(row.match?.[locale])&&row.match[locale].some(s=>s&&text.includes(normalize(s))));if(specific)return specific;}
  return candidates.find(row=>Array.isArray(row.match?.[locale])&&row.match[locale].length===0)||null;
+}
+// Only canonical, bundled guide assets under the matched raid/phase. Resolve
+// against this module, so an English simulator uses its own translated guide.
+const guidePhaseDirs={tea:{p1:'p1-living-liquid',p15:'p15-1211',p2:'p2-sep',p3:'p3-inception',p4:'p4-perfect'},uwu:{p2:'p2-ifrit',p3:'p3-titan',p4a:'p4-ultima-early',p4b:'p5-ultima-late'}};
+export function lessonDiagramUrl(path,record,base=import.meta.url){
+ if(typeof path!=='string'||!/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\.(?:svg|png|webp|jpe?g)$/.test(path)||!families[record?.raid])return null;
+ const parts=path.split('/');
+ if(parts[0]!=='guides'||parts[1]!==record.raid)return null;
+ const phases=guidePhaseDirs[record.raid];
+ if(phases){if(parts[2]!==phases[record.phase]||!(parts.length===4||parts.length===5&&parts[3]==='images'))return null;}
+ else if(parts.length!==4||parts[2]!=='images')return null;
+ return new URL('../../'+path,base).href;
+}
+export function lessonDiagrams(record,locale,base=import.meta.url){
+ // A phase-wide text fallback is intentionally not a precise enough match
+ // for a diagram. Never display its solution or any foreign raid's image.
+ if(!record?.match?.[locale]?.some?.(s=>typeof s==='string'&&s.trim())||!Array.isArray(record.diagrams))return [];
+ return record.diagrams.slice(0,2).flatMap(d=>{
+  const url=lessonDiagramUrl(d?.path,record,base),copy=d?.[locale];
+  return url&&typeof copy?.alt==='string'&&copy.alt.trim()&&typeof copy?.caption==='string'&&copy.caption.trim()?[{url,alt:copy.alt,caption:copy.caption}]:[];
+ });
 }
 function currentRoute(){
  const phase=document.querySelector('select#phase')?.value||new URLSearchParams(location.search).get('phase')||'';
@@ -49,25 +70,77 @@ export function mountLessonPages(card,pose){
  const prev=button('lina-lesson-prev',labels.previous),next=button('lina-lesson-next',labels.next);
  const counter=buildNode('span','lina-lesson-count');counter.setAttribute('aria-live','polite');
  nav.append(prev,counter,next);const notice=buildNode('div','lina-lesson-notice');notice.hidden=true;notice.setAttribute('role','status');card.append(detail,nav,notice);
+ const viewer=buildNode('section','lina-diagram-viewer');viewer.hidden=true;
+ viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label',labels.diagram);
+ const viewerHeader=buildNode('div','lina-diagram-viewer-header');
+ const viewerTitle=buildNode('strong','lina-diagram-viewer-title',labels.diagram),closeViewer=button('lina-diagram-close',labels.closeDiagram);
+ viewerHeader.append(viewerTitle,closeViewer);
+ const viewerMedia=buildNode('div','lina-diagram-viewer-media');viewerMedia.tabIndex=0;viewerMedia.setAttribute('aria-label',labels.scrollDiagram);
+ const viewerCaption=buildNode('div','lina-diagram-viewer-caption');
+ viewer.append(viewerHeader,viewerMedia,viewerCaption);card.append(viewer);
+ let zoomTrigger=null,priorInert=[],priorScroll=0;
+ function closeDiagram(restoreFocus=true){
+  if(viewer.hidden)return;
+  viewer.hidden=true;delete card.dataset.lessonZoom;viewerMedia.replaceChildren();viewerCaption.textContent='';
+  for(const [child,wasInert] of priorInert)child.inert=wasInert;priorInert=[];
+  card.scrollTop=priorScroll;
+  if(restoreFocus&&!card.hidden)(zoomTrigger?.isConnected?zoomTrigger:next).focus({preventScroll:true});
+  zoomTrigger=null;
+ }
+ function createDiagramImage(d){const image=buildNode('img','lina-diagram-image');image.alt=d.alt;image.draggable=false;image.decoding='async';return image;}
+ function openDiagram(d,trigger){
+  if(card.hidden||page!==1||!viewer.hidden)return;
+  zoomTrigger=trigger;priorScroll=card.scrollTop;card.scrollTop=0;
+  // The viewer is an in-arena modal, not a separate trainer or document.
+  priorInert=[...card.children].filter(n=>n!==viewer).map(n=>[n,n.inert]);
+  for(const [child] of priorInert)child.inert=true;
+  viewerCaption.textContent=d.caption+' '+labels.schematic;
+  const image=createDiagramImage(d);viewerMedia.replaceChildren(image);
+  image.addEventListener('error',()=>{if(image.isConnected)viewerMedia.replaceChildren(buildNode('p','lina-diagram-failure',labels.diagramFailed));},{once:true});
+  viewer.hidden=false;card.dataset.lessonZoom='true';viewerMedia.scrollTop=viewerMedia.scrollLeft=0;
+  image.src=d.url;closeViewer.focus({preventScroll:true});closeViewer.scrollIntoView({block:'nearest',inline:'nearest'});
+ }
+ closeViewer.addEventListener('click',()=>closeDiagram());
+ function appendDiagrams(locale){
+  const rows=lessonDiagrams(record,locale);if(!rows.length)return;
+  const section=buildNode('section','lina-lesson-diagrams');section.setAttribute('aria-label',labels.diagram);
+  section.append(buildNode('strong','lina-diagram-label',labels.diagram),buildNode('div','lina-diagram-note',labels.schematic));
+  for(const d of rows){
+   const figure=buildNode('figure','lina-diagram-figure'),preview=button('lina-diagram-preview','');
+   const image=createDiagramImage(d);
+   preview.setAttribute('aria-label',labels.enlarge+': '+d.alt);
+   preview.append(image,buildNode('span','lina-diagram-preview-label',labels.enlarge));
+   const figcaption=buildNode('figcaption','lina-diagram-caption',d.caption);
+   figure.append(preview,figcaption);section.append(figure);
+   image.addEventListener('error',()=>{if(image.isConnected)preview.replaceWith(buildNode('div','lina-diagram-failure',labels.diagramFailed));},{once:true});
+   preview.addEventListener('click',()=>openDiagram(d,preview));
+   image.src=d.url;
+  }
+  detailBody.append(section);
+ }
  function fallback(reason){notice.hidden=false;notice.textContent=labels[reason];card.dataset.lessonStatus=reason;}
  function clearFallback(){notice.hidden=true;notice.textContent='';delete card.dataset.lessonStatus;}
  let page=0,record=null,open=false,pending=false,requestId=0,previousDisabled=false;
- const blocked=()=>!card.hidden&&(pending||!!record&&page<2);
+ const blocked=()=>!card.hidden&&(pending||!!record&&page<2||!viewer.hidden);
  function setPending(value){
   if(value===pending)return;pending=value;
   if(value){previousDisabled=!!resume?.disabled;if(resume)resume.disabled=true;card.dataset.lessonLoading='true';detail.hidden=false;nav.hidden=true;detailTitle.textContent=labels.loading;detailBody.textContent='';detailBody.hidden=true;card.setAttribute('aria-busy','true');card.setAttribute('aria-labelledby',detailTitle.id);card.removeAttribute('aria-describedby');}
   else{if(resume)resume.disabled=previousDisabled;delete card.dataset.lessonLoading;card.removeAttribute('aria-busy');detailBody.hidden=false;restoreAria();}
  }
  function render(focus=false){
-  if(!record){delete card.dataset.lessonPage;delete card.dataset.lessonId;detail.hidden=nav.hidden=true;restoreAria();return;}
+  closeDiagram(false);
+  if(!record){delete card.dataset.lessonPage;delete card.dataset.lessonId;detail.hidden=nav.hidden=true;detailBody.replaceChildren();restoreAria();return;}
   const locale=document.documentElement.lang.toLowerCase().startsWith('en')?'en':'tc',action=page===2;
   card.dataset.lessonPage=String(page+1);card.dataset.lessonId=record.id;
   detail.hidden=action;nav.hidden=false;prev.hidden=page===0;next.hidden=action;
   detailTitle.textContent=(title?.textContent?title.textContent+' · ':'')+(page===0?labels.observe:labels.why);
   if(action)restoreAria();else{card.setAttribute('aria-labelledby',detailTitle.id);card.setAttribute('aria-describedby',detailBody.id);}
   detailBody.textContent=page===0?record[locale].observe:record[locale].why;
+  if(page===1)appendDiagrams(locale);
   counter.textContent=(page+1)+'/3';counter.setAttribute('aria-label',action?labels.action:detailTitle.textContent);
-  detailBody.scrollTop=0;card.scrollTop=0;pose(['guide','think','careful'][page]);
+  detailBody.scrollTop=0;card.scrollTop=0;
+  const mappedDiagrams=lessonDiagrams(record,locale);
+  pose((mappedDiagrams.length?['listen',mappedDiagrams.length===2?'divide':'explain','notice']:['guide','think','careful'])[page]);
   if(focus)(action?resume:next)?.focus({preventScroll:true});
  }
  function reset(){
@@ -95,14 +168,32 @@ export function mountLessonPages(card,pose){
  // Runtime phase selectors may be populated after mounting.
  document.querySelector('select#phase')?.addEventListener('change',()=>{const route=currentRoute();if(route)fetchFamily(route.family);});
  new MutationObserver(()=>{if(card.hidden)reset();}).observe(card,{attributes:true,attributeFilter:['hidden']});
- prev.addEventListener('click',e=>{e.stopPropagation();if(record&&page>0){page--;render(true);}});
- next.addEventListener('click',e=>{e.stopPropagation();if(record&&page<2){page++;render(true);}});
+ prev.addEventListener('click',e=>{e.stopPropagation();if(record&&page>0&&viewer.hidden){page--;render(true);}});
+ next.addEventListener('click',e=>{e.stopPropagation();if(record&&page<2&&viewer.hidden){page++;render(true);}});
  // Existing sidebar and keyboard pause toggles may also resume an engine.
  // While this specific mentor decision is loading/paged, reserve resume for
  // its original final action; retry, exit, role changes and camera stay live.
  const pauseSelector='#pause,#pauseBtn,#tea-pause,[data-testid="btn-pause"],[data-testid="mobile-pause"]';
  function stopPause(e){if(blocked()&&e.target instanceof Element&&e.target.closest(pauseSelector)){e.preventDefault();e.stopImmediatePropagation();}}
  document.addEventListener('click',stopPause,true);
+ // Prevent gameplay input while the enlarged illustration is open. Keep
+ // standard button activation and native scrolling; Tab stays in the viewer.
+ function stopDiagramInput(e){
+  if(viewer.hidden||card.hidden)return;
+  const target=e.target instanceof Element?e.target:null,inside=target&&viewer.contains(target);
+  if(e.type==='keydown'||e.type==='keyup'){
+   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(e.type==='keydown')closeDiagram();return;}
+   if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();if(e.type==='keydown')(document.activeElement===closeViewer?viewerMedia:closeViewer).focus({preventScroll:true});return;}
+   if(inside&&((target===closeViewer&&['Enter',' '].includes(e.key))||(target===viewerMedia&&['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End','PageUp','PageDown',' '].includes(e.key)))){e.stopImmediatePropagation();return;}
+   e.preventDefault();e.stopImmediatePropagation();return;
+  }
+  if(!inside){e.preventDefault();e.stopImmediatePropagation();}
+ }
+ for(const name of ['pointerdown','pointerup','pointermove','mousedown','mouseup','mousemove','click','dblclick','contextmenu','touchstart','touchmove','touchend','wheel'])
+  document.addEventListener(name,stopDiagramInput,{capture:true,passive:false});
+ // Register this before the normal lesson guard: viewer button/scroll keys
+ // retain default behavior but never reach trainer handlers.
+ document.addEventListener('keydown',stopDiagramInput,true);document.addEventListener('keyup',stopDiagramInput,true);
  function stopPauseKey(e){
   if(!blocked()||!['KeyP','Space'].includes(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;
   const target=e.target instanceof Element?e.target:null;
@@ -114,7 +205,7 @@ export function mountLessonPages(card,pose){
  document.addEventListener('keydown',stopPauseKey,true);document.addEventListener('keyup',stopPauseKey,true);
  // Guard synthetic clicks/legacy focus on the original resume control too.
  resume?.addEventListener('click',e=>{if(blocked()){e.preventDefault();e.stopImmediatePropagation();}},true);
- for(const node of [detail,nav])for(const name of ['keydown','keyup','pointerdown','pointerup','click'])node.addEventListener(name,e=>e.stopPropagation());
+ for(const node of [detail,nav,viewer])for(const name of ['keydown','keyup','pointerdown','pointerup','pointermove','mousedown','mouseup','mousemove','click','contextmenu','touchstart','touchmove','touchend','wheel'])node.addEventListener(name,e=>e.stopPropagation());
 }
 export function showLinaLesson(card,identity){cards.get(card)?.show(identity);}
 export function resetLinaLesson(card){cards.get(card)?.reset();}

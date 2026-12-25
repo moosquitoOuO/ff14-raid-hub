@@ -35,3 +35,13 @@ html[data-full=true] #fru-root main{grid-template-columns:minmax(0,var(--board-s
  #fru-root #lessonCard #coachText{font-size:16px!important;line-height:1.22!important}
  #fru-root #lessonCard strong{font-size:19px!important;line-height:1.15!important}
 }
+/* The shared fullscreen rules are authoritative (including the stacked
+ * short-window layout); preserve FRU's ordinary mobile portrait arena. */
+@media(min-width:880px) and (min-height:520px){
+ html[data-full=true] #fru-root main{grid-template-columns:minmax(0,var(--board-side,560px)) minmax(0,var(--sidebar-size,28vw));justify-content:center}
+ html[data-full=true] #fru-root .controls label.chapter{flex:0 1 auto}
+}
+@media(max-width:879px),(max-height:519px){
+ html[data-full=true] #fru-root main{grid-template-columns:minmax(0,1fr)}
+ html[data-full=true] #fru-root .arena-box{width:min(100%,640px,100dvh);max-width:none;margin-inline:auto}
+}

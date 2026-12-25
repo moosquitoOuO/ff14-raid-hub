@@ -526,6 +526,16 @@ html[data-theme="light"] .editorial-raid .roadmap-item:hover .solid-btn,html[dat
   font-size:clamp(2rem,4vw,3.1rem); font-weight:750; line-height:1.2;
   letter-spacing:.035em; color:var(--desk-ink);
 }
+.editorial-shell .feedback-page h1 {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:clamp(10px,3vw,24px);
+}
+/* Decorative local portrait only; feedback form and submission code are unchanged. */
+.editorial-shell .feedback-page h1::after {
+  content:""; flex:0 0 auto; display:block; width:clamp(72px,22vw,112px);
+  aspect-ratio:480 / 536; background:url("/workshop/shared/lina-listen.webp") center / contain no-repeat;
+  pointer-events:none; user-select:none;
+}
 .editorial-shell .feedback-page .feedback-context {
   margin:0 0 16px; color:var(--desk-accent); line-height:1.6; overflow-wrap:anywhere;
 }

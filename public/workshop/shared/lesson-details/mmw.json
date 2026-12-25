@@ -41,7 +41,20 @@
       "observe": "Your Wingmark launches you 34y along your facing when its timer expires; you cannot steer in flight.",
       "why": "After finding the safe corner, start opposite and face it before expiry. Your facing-based flight is separate from the painted bomb’s fixed travel direction."
     },
-    "source": "https://xivstrat.cn/07/m6s/p5"
+    "source": "https://xivstrat.cn/07/m6s/p5",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/flight.svg",
+        "tc": {
+          "alt": "翅膀標記飛行方向：西北朝東南範例。",
+          "caption": "以安全角在東南為例，先站西北面朝東南；當次安全角要由雙手圖案的危險範圍交集重新判斷，不是固定飛東南。"
+        },
+        "en": {
+          "alt": "Wingmark flight example: face southeast from the northwest corner.",
+          "caption": "If southeast is safe, start northwest and face southeast. Find the current corner from both painted hazards rather than always flying southeast."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -63,7 +76,20 @@
       "observe": "Your Wingmark launches you 34y along your facing when its timer expires; you cannot steer in flight.",
       "why": "After finding the safe corner, start opposite and face it before expiry. Your facing-based flight is separate from the painted bomb’s fixed travel direction."
     },
-    "source": "https://xivstrat.cn/07/m6s/p1"
+    "source": "https://xivstrat.cn/07/m6s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/flight.svg",
+        "tc": {
+          "alt": "翅膀標記飛行方向：西北朝東南範例。",
+          "caption": "以安全角在東南為例，先站西北面朝東南；當次安全角要由雙手圖案的危險範圍交集重新判斷，不是固定飛東南。"
+        },
+        "en": {
+          "alt": "Wingmark flight example: face southeast from the northwest corner.",
+          "caption": "If southeast is safe, start northwest and face southeast. Find the current corner from both painted hazards rather than always flying southeast."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -107,7 +133,20 @@
       "observe": "The selected A/B side will resolve later. MT can pull south when the boss regains its positional hitbox.",
       "why": "Remember the selected side and follow the advancing puddles. Melee positions can stay south for the first beat, then follow the curved safe lane on the second."
     },
-    "source": "https://xivstrat.cn/07/m5s/p2"
+    "source": "https://xivstrat.cn/07/m5s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/beats.svg",
+        "tc": {
+          "alt": "舞浪全開兩條地火缺口及八人分層示意。",
+          "caption": "圖為拐彎後的站位分層例；地火開始缺口及後續移動方向由實際預兆決定。近戰第一拍可在南側處理。"
+        },
+        "en": {
+          "alt": "Two Ride the Waves gaps and eight role rows.",
+          "caption": "An example of the role rows after the lanes bend. Read the current gap and advancing fire; melee positions can handle the first beat in the south."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -155,7 +194,20 @@
       "observe": "After the second knockback, tethered players stretch tethers while untethered players take solo towers. A stretched tether still produces a cone.",
       "why": "Stretch toward the opposite wolf side and angle cones between towers; untethered players land at their assigned towers."
     },
-    "source": "https://xivstrat.cn/07/m8s1/p1"
+    "source": "https://xivstrat.cn/07/m8s1/p1",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p1-millennial.svg",
+        "tc": {
+          "alt": "千年風化第二次大勁風後四座單人塔及狼首連線對側。",
+          "caption": "圖只示範正點塔且坦補踩塔的分支；連線者按自己的狼首去對側，DPS 位置非固定點名。若斜點塔整組轉 45 度，DPS 踩塔時依自己組別換表。"
+        },
+        "en": {
+          "alt": "Millennial Decay after the second knockback: four solo towers and stretched wolf tethers.",
+          "caption": "Cardinal towers with T/H soaking are one example. Tethered players use the opposite side of their actual wolf, not the illustrated DPS numbers. Rotate for diagonal towers and use the DPS assignments if DPS soak."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -276,7 +328,20 @@
       "observe": "Both tower sets require baiting lightning first; second towers may be 4/2/2 or all south, with flight along facing.",
       "why": "Read the tower distribution before aiming your flight. Bait lightning away, then fill each assigned tower with exactly one player."
     },
-    "source": "https://xivstrat.cn/07/m6s/p4"
+    "source": "https://xivstrat.cn/07/m6s/p4",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/towers.svg",
+        "tc": {
+          "alt": "第一輪固定和第二輪三種塔位的 MMW 分工。",
+          "caption": "先引閃雷再踩塔；看實際塔位落在哪種分布，再找你的角色格。圖包含第一輪及三種第二輪示例，不是預告當次隨機塔。"
+        },
+        "en": {
+          "alt": "MMW assignments for the fixed first towers and three possible second-wave layouts.",
+          "caption": "Bait delayed lightning before soaking. Read the actual layout and find your role. The diagram covers alternatives, not the current seeded pattern."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -298,7 +363,20 @@
       "observe": "Nine cacti block one corner; healer heat spreads resolve before cactus hits and sinking sand.",
       "why": "Use the blocked corner as north, healers split left/right and six players take the opposite corner; stay outside active quicksand."
     },
-    "source": "https://xivstrat.cn/07/m6s/p2"
+    "source": "https://xivstrat.cn/07/m6s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/sand.svg",
+        "tc": {
+          "alt": "中央流沙西北封角的站位例。",
+          "caption": "以被仙人掌封住的角當 12 點：H1 左、H2 右，其他六人對角。圖示為西北封角，其他封角按實際方向旋轉。"
+        },
+        "en": {
+          "alt": "Central quicksand example with the northwest corner blocked.",
+          "caption": "Treat the blocked cactus corner as twelve o’clock: H1 left, H2 right, six opposite. Northwest is only the example; rotate according to the current blocked corner."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -324,7 +402,20 @@
       "observe": "Puddles travel north to south and the gaps bend inward. Quarter Beats are pair stacks; Eighth Beats are spreads.",
       "why": "Follow the current gap using your assigned lane and row, keeping sufficient spacing for spreads."
     },
-    "source": "https://xivstrat.cn/07/m5s/p2"
+    "source": "https://xivstrat.cn/07/m5s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/beats.svg",
+        "tc": {
+          "alt": "舞浪全開兩條地火缺口及八人分層示意。",
+          "caption": "圖為拐彎後的站位分層例；地火開始缺口及後續移動方向由實際預兆決定。近戰第一拍可在南側處理。"
+        },
+        "en": {
+          "alt": "Two Ride the Waves gaps and eight role rows.",
+          "caption": "An example of the role rows after the lanes bend. Read the current gap and advancing fire; melee positions can handle the first beat in the south."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -416,7 +507,20 @@
       "observe": "Side A targets one tank, one healer and one DPS with cones.",
       "why": "Keeping each role type in its designated direction prevents cones crossing into another role's group."
     },
-    "source": "https://xivstrat.cn/07/m5s/p1"
+    "source": "https://xivstrat.cn/07/m5s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/ab.svg",
+        "tc": {
+          "alt": "A／B 面共同站位：北側 MT、H1、D3、D4；南側 ST、H2、D1、D2。",
+          "caption": "示意最後一次反向半場刀結算後的共同站位。A 面依職能集中，B 面則以雙補為中心北南各四人。"
+        },
+        "en": {
+          "alt": "Shared Side A/B setup: MT, H1, D3 and D4 north; ST, H2, D1 and D2 south.",
+          "caption": "This shows the setup after the final reversed half-cleave. Side A groups by role; Side B forms a four-player stack around each healer."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -438,7 +542,20 @@
       "observe": "Side B sends line stacks toward both healers.",
       "why": "Four players per north/south group share one healer's line without overlapping the other group."
     },
-    "source": "https://xivstrat.cn/07/m5s/p1"
+    "source": "https://xivstrat.cn/07/m5s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/ab.svg",
+        "tc": {
+          "alt": "A／B 面共同站位：北側 MT、H1、D3、D4；南側 ST、H2、D1、D2。",
+          "caption": "示意最後一次反向半場刀結算後的共同站位。A 面依職能集中，B 面則以雙補為中心北南各四人。"
+        },
+        "en": {
+          "alt": "Shared Side A/B setup: MT, H1, D3 and D4 north; ST, H2, D1 and D2 south.",
+          "caption": "This shows the setup after the final reversed half-cleave. Side A groups by role; Side B forms a four-player stack around each healer."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -462,7 +579,20 @@
       "observe": "Read the 24/32s timers. Outer spotlights end at the two corners initially dangerous; inner short timers use the initially dangerous unlit tile, and long timers use the initially dangerous lit tile.",
       "why": "The floor reverses every four seconds, while the outer and inner lights cycle every eight and sixteen seconds. Both checks use the reversed floor, but the longer inner timer returns to the starting tile. Only one player resolves each spotlight at a time."
     },
-    "source": "https://xivstrat.cn/07/m5s/p1"
+    "source": "https://xivstrat.cn/07/m5s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/first-floor.svg",
+        "tc": {
+          "alt": "第一次地板的兩種外燈與內圈候選格。",
+          "caption": "左右分別是 1／3 型與 2／4 型；按當次初始亮格選圖。內圈長短秒仍需看燈的位置，並避開當下的鋼鐵／月環及危險格。"
+        },
+        "en": {
+          "alt": "First floor: the two outer spotlight patterns and candidate inner tiles.",
+          "caption": "Left shows pattern 1/3; right shows 2/4. Choose by the initial lit tiles, then read inner spotlight timing and avoid the current radial attack and dangerous floor."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -486,7 +616,20 @@
       "observe": "The cast determines the point-blank/donut order while the floor continues alternating.",
       "why": "Choose a tile safe for both the current radial attack and the floor pattern."
     },
-    "source": "https://xivstrat.cn/07/m5s/p1"
+    "source": "https://xivstrat.cn/07/m5s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/first-floor.svg",
+        "tc": {
+          "alt": "第一次地板的兩種外燈與內圈候選格。",
+          "caption": "左右分別是 1／3 型與 2／4 型；按當次初始亮格選圖。內圈長短秒仍需看燈的位置，並避開當下的鋼鐵／月環及危險格。"
+        },
+        "en": {
+          "alt": "First floor: the two outer spotlight patterns and candidate inner tiles.",
+          "caption": "Left shows pattern 1/3; right shows 2/4. Choose by the initial lit tiles, then read inner spotlight timing and avoid the current radial attack and dangerous floor."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -512,7 +655,20 @@
       "observe": "Each beat alternates point-blank and donut while adding a targeted cone and replaying the previous cone.",
       "why": "If you were just targeted, change to an adjacent position on your own half for the replay. The final beat is replay only."
     },
-    "source": "https://xivstrat.cn/07/m5s/p1"
+    "source": "https://xivstrat.cn/07/m5s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/fever.svg",
+        "tc": {
+          "alt": "夜狂熱八方角度。",
+          "caption": "圖示每位玩家的本位射線，不是本拍安全路線。被新扇形點名者下一拍先挪到同半場相鄰位置，避開重播扇形。"
+        },
+        "en": {
+          "alt": "Fever clock angles for all eight players.",
+          "caption": "The drawing shows assigned rays, not a live safe route. Players targeted by the new cone move to an adjacent spot on their own half for the replay."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -536,7 +692,20 @@
       "observe": "Read remaining Alpha/Beta bomb timers and frog pointing directions; frogs resolve west to east.",
       "why": "Pair opposite types with identical timers. Small sidesteps keep partners together without mixing other pairs."
     },
-    "source": "https://xivstrat.cn/07/m5s/p1"
+    "source": "https://xivstrat.cn/07/m5s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/bombs.svg",
+        "tc": {
+          "alt": "四列音頻炸彈依同秒 α／β 配對。",
+          "caption": "從北往南排 8、13、18、23 秒異色配對；依你當次倒數認列，兩人一起小幅移動避蛙刀。"
+        },
+        "en": {
+          "alt": "Four rows for matched alpha/beta bomb timers.",
+          "caption": "From north to south, pair opposite colours at 8, 13, 18 and 23 seconds. Use your actual timer to choose the row, and sidestep frog cleaves together."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -562,7 +731,20 @@
       "observe": "Watch the north-south frogs turn: outward gives A/C safe sectors; inward gives B/D safe sectors.",
       "why": "The other pair forms the complementary pattern. Use the frog-specific pairs for Quarter Beats and spread within assigned sectors for Eighth Beats, not the Ride the Waves partner map."
     },
-    "source": "https://xivstrat.cn/07/m5s/p2"
+    "source": "https://xivstrat.cn/07/m5s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/frog-beats.svg",
+        "tc": {
+          "alt": "青蛙舞者 A／C 或 B／D 安全區的專用配對。",
+          "caption": "圖中是青蛙的四拍配對，不是舞浪的那一組。先讀畫線留下 A／C 還是 B／D，再在相應區域處理四拍或八拍。"
+        },
+        "en": {
+          "alt": "Frog-specific pairs for A/C and B/D safe zones.",
+          "caption": "These are the frog Quarter Beats partners, not the Ride the Waves pairs. Read which zone survives, then handle the stack or spread within it."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -584,7 +766,20 @@
       "observe": "Short timers take outer spotlights while long timers bait inner frogs, which target the nearest player. Both resolve together.",
       "why": "Each colour pair separates baiter and spotlight soaks, then swaps jobs to avoid taking a second cone under vulnerability."
     },
-    "source": "https://xivstrat.cn/07/m5s/p2"
+    "source": "https://xivstrat.cn/07/m5s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/spotlights.svg",
+        "tc": {
+          "alt": "同色區的外燈及內蛙分工。",
+          "caption": "短秒找同色外燈、長秒引同色內蛙，下一輪交換工作；外燈按實際方向移動，圖中配對區固定。"
+        },
+        "en": {
+          "alt": "Colour-pair split between outer spotlight and inner frog.",
+          "caption": "Short timers take the matching outer light; long timers bait the matching inner frog, then swap. The lights move according to the real cue; the colour pairs stay assigned."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -608,7 +803,20 @@
       "observe": "Point-blank and donut alternate with new cones and previous-cone replays; the last beat is replay only.",
       "why": "Move radially on your assigned angle but leave the previous cone's line, using an adjacent spot after being targeted."
     },
-    "source": "https://xivstrat.cn/07/m5s/p2"
+    "source": "https://xivstrat.cn/07/m5s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/fever.svg",
+        "tc": {
+          "alt": "夜狂熱八方角度。",
+          "caption": "圖示每位玩家的本位射線，不是本拍安全路線。被新扇形點名者下一拍先挪到同半場相鄰位置，避開重播扇形。"
+        },
+        "en": {
+          "alt": "Fever clock angles for all eight players.",
+          "caption": "The drawing shows assigned rays, not a live safe route. Players targeted by the new cone move to an adjacent spot on their own half for the replay."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -659,7 +867,20 @@
       "observe": "Resolve repeated half-cleaves before Side A role cones or Side B healer line stacks.",
       "why": "The final cleave reverses. Group by role for Side A and by north/south four-person groups for Side B."
     },
-    "source": "https://xivstrat.cn/07/m5s/p2"
+    "source": "https://xivstrat.cn/07/m5s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/ab.svg",
+        "tc": {
+          "alt": "A／B 面共同站位：北側 MT、H1、D3、D4；南側 ST、H2、D1、D2。",
+          "caption": "示意最後一次反向半場刀結算後的共同站位。A 面依職能集中，B 面則以雙補為中心北南各四人。"
+        },
+        "en": {
+          "alt": "Shared Side A/B setup: MT, H1, D3 and D4 north; ST, H2, D1 and D2 south.",
+          "caption": "This shows the setup after the final reversed half-cleave. Side A groups by role; Side B forms a four-player stack around each healer."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -725,7 +946,20 @@
       "observe": "The frogs leave a northern or southern region, and the boss simultaneously cuts that into east or west.",
       "why": "Intersect all three safe areas to identify the surviving eighth."
     },
-    "source": "https://xivstrat.cn/07/m5s/p3"
+    "source": "https://xivstrat.cn/07/m5s/p3",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/eighth.svg",
+        "tc": {
+          "alt": "最後一組雙蛙及王同時掃擊，八分之一安全區例。",
+          "caption": "圖只示範雙蛙留北、王留東的一種組合；當次安全點必須取兩蛙與王仍安全的交集。"
+        },
+        "en": {
+          "alt": "One eighth-sector example for the final simultaneous frog and boss cleaves.",
+          "caption": "This example leaves north from the frogs and east from the boss. The actual safe sector is the intersection of the current three safe areas."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",
@@ -747,7 +981,20 @@
       "observe": "There are no spotlight timers, but tiles alternate alongside pair stacks, spreads, and radial attacks.",
       "why": "Keep your own two-tile lane; join your partner only for stacks to avoid crossing routes or overlapping spread circles."
     },
-    "source": "https://xivstrat.cn/07/m5s/p3"
+    "source": "https://xivstrat.cn/07/m5s/p3",
+    "diagrams": [
+      {
+        "path": "guides/m5s/images/final-floor.svg",
+        "tc": {
+          "alt": "最後熱舞場地相鄰雙格分配。",
+          "caption": "每人根據本位在左右兩格間換位；四拍才找圖示對應同側近戰搭檔，八拍留在個人區域。圖上格色不代表當次安全格。"
+        },
+        "en": {
+          "alt": "Assigned pairs of adjacent tiles for the final floor.",
+          "caption": "Use the two tiles assigned to your role. Join your same-side melee-position partner only for Quarter Beats; spread within your lane for Eighth Beats. Tile colours are illustrative."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -835,7 +1082,20 @@
       "observe": "Read the linked paintings. Normal bombs explode in place; winged bomb paintings fly 16y right before exploding. Account for the other painting as well.",
       "why": "Intersect the safe areas to identify one corner. The painted bomb travels right, independently of your own Wingmark flight."
     },
-    "source": "https://xivstrat.cn/07/m6s/p1"
+    "source": "https://xivstrat.cn/07/m6s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/flight.svg",
+        "tc": {
+          "alt": "翅膀標記飛行方向：西北朝東南範例。",
+          "caption": "以安全角在東南為例，先站西北面朝東南；當次安全角要由雙手圖案的危險範圍交集重新判斷，不是固定飛東南。"
+        },
+        "en": {
+          "alt": "Wingmark flight example: face southeast from the northwest corner.",
+          "caption": "If southeast is safe, start northwest and face southeast. Find the current corner from both painted hazards rather than always flying southeast."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -857,7 +1117,20 @@
       "observe": "Read the linked paintings. Normal bombs explode in place; winged bomb paintings fly 16y right before exploding. Account for the other painting as well.",
       "why": "Intersect the safe areas to identify one corner. The painted bomb travels right, independently of your own Wingmark flight."
     },
-    "source": "https://xivstrat.cn/07/m6s/p5"
+    "source": "https://xivstrat.cn/07/m6s/p5",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/flight.svg",
+        "tc": {
+          "alt": "翅膀標記飛行方向：西北朝東南範例。",
+          "caption": "以安全角在東南為例，先站西北面朝東南；當次安全角要由雙手圖案的危險範圍交集重新判斷，不是固定飛東南。"
+        },
+        "en": {
+          "alt": "Wingmark flight example: face southeast from the northwest corner.",
+          "caption": "If southeast is safe, start northwest and face southeast. Find the current corner from both painted hazards rather than always flying southeast."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -879,7 +1152,20 @@
       "observe": "Two shots mean four-player stacks; four shots mean pairs. At landing, use centre as your north.",
       "why": "Separate stack groups by angle or radial depth. Read the shot count anew every time."
     },
-    "source": "https://xivstrat.cn/07/m6s/p1"
+    "source": "https://xivstrat.cn/07/m6s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/flight-pairs.svg",
+        "tc": {
+          "alt": "翅膀落地後的二二十字站位。",
+          "caption": "圖只示範四槍的二二分攤，以落地方向面朝場心為上；兩槍改做四四，仍要讀當次槍數及落地角。"
+        },
+        "en": {
+          "alt": "Pair-stack cross formation after Wingmark flight.",
+          "caption": "This drawing is for four shots and pair stacks. Face the arena centre from the landing corner. Two shots use light-party stacks instead."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -901,7 +1187,20 @@
       "observe": "Two shots mean four-player stacks; four shots mean pairs. At landing, use centre as your north.",
       "why": "Separate stack groups by angle or radial depth. Read the shot count anew every time."
     },
-    "source": "https://xivstrat.cn/07/m6s/p5"
+    "source": "https://xivstrat.cn/07/m6s/p5",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/flight-pairs.svg",
+        "tc": {
+          "alt": "翅膀落地後的二二十字站位。",
+          "caption": "圖只示範四槍的二二分攤，以落地方向面朝場心為上；兩槍改做四四，仍要讀當次槍數及落地角。"
+        },
+        "en": {
+          "alt": "Pair-stack cross formation after Wingmark flight.",
+          "caption": "This drawing is for four shots and pair stacks. Face the arena centre from the landing corner. Two shots use light-party stacks instead."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -923,7 +1222,20 @@
       "observe": "Two non-tanks receive spreads and are then rooted. The next hit requires four-player stacks.",
       "why": "Targets stay put while the rest form two groups of four according to the boss's current facing."
     },
-    "source": "https://xivstrat.cn/07/m6s/p1"
+    "source": "https://xivstrat.cn/07/m6s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/sticky.svg",
+        "tc": {
+          "alt": "以王面向為北的黏黏慕斯怪初始站位。",
+          "caption": "圖是點名前分散，以當下王面向為北；兩位被點者先定點，其餘人再按攻略分組靠攏，不是把圖上位置當最終集合點。"
+        },
+        "en": {
+          "alt": "Sticky Mousse starting spreads relative to boss facing.",
+          "caption": "This shows pre-marker spreads with the boss facing as north. The two marked players hold their positions; everyone else forms groups around them."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -945,7 +1257,20 @@
       "observe": "Two non-tanks receive spreads and are then rooted. The next hit requires four-player stacks.",
       "why": "Targets stay put while the rest form two groups of four according to the boss's current facing."
     },
-    "source": "https://xivstrat.cn/07/m6s/p2"
+    "source": "https://xivstrat.cn/07/m6s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/sticky.svg",
+        "tc": {
+          "alt": "以王面向為北的黏黏慕斯怪初始站位。",
+          "caption": "圖是點名前分散，以當下王面向為北；兩位被點者先定點，其餘人再按攻略分組靠攏，不是把圖上位置當最終集合點。"
+        },
+        "en": {
+          "alt": "Sticky Mousse starting spreads relative to boss facing.",
+          "caption": "This shows pre-marker spreads with the boss facing as north. The two marked players hold their positions; everyone else forms groups around them."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -967,7 +1292,20 @@
       "observe": "Two non-tanks receive spreads and are then rooted. The next hit requires four-player stacks.",
       "why": "Targets stay put while the rest form two groups of four according to the boss's current facing."
     },
-    "source": "https://xivstrat.cn/07/m6s/p5"
+    "source": "https://xivstrat.cn/07/m6s/p5",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/sticky.svg",
+        "tc": {
+          "alt": "以王面向為北的黏黏慕斯怪初始站位。",
+          "caption": "圖是點名前分散，以當下王面向為北；兩位被點者先定點，其餘人再按攻略分組靠攏，不是把圖上位置當最終集合點。"
+        },
+        "en": {
+          "alt": "Sticky Mousse starting spreads relative to boss facing.",
+          "caption": "This shows pre-marker spreads with the boss facing as north. The two marked players hold their positions; everyone else forms groups around them."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -1039,7 +1377,20 @@
       "observe": "Normal bombs appear beneath players; winged bombs travel along facing at the spread snapshot. Quicksand activates later.",
       "why": "Normal players place inside and leave before sinking; winged players aim inward from outside so all bombs land in the sand."
     },
-    "source": "https://xivstrat.cn/07/m6s/p2"
+    "source": "https://xivstrat.cn/07/m6s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/bombs.svg",
+        "tc": {
+          "alt": "普通炸彈入沙及翅膀炸彈面朝流沙兩排。",
+          "caption": "以圖中流沙在上方為基準，普通組入沙，翅膀組在外朝沙；實際流沙若在南側，按相對方向旋轉並確認你當次的炸彈類型。"
+        },
+        "en": {
+          "alt": "Two bomb rows: normal bombs inside quicksand and winged bombs facing it.",
+          "caption": "The sand is at the top in this example. Normal carriers enter it, while winged carriers aim inward from outside. Rotate the layout if the sand is south and read your actual bomb type."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -1061,7 +1412,20 @@
       "observe": "Squirrels empower nearby sheep, while the cat jumps to random players.",
       "why": "MT separates squirrel from sheep; the group gathers at the sheep to cleave cat jumps, then switches assigned targets."
     },
-    "source": "https://xivstrat.cn/07/m6s/p3"
+    "source": "https://xivstrat.cn/07/m6s/p3",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/zoo.svg",
+        "tc": {
+          "alt": "動物園四個場標、魚水圈、馬點名補師與坦克分流示意。",
+          "caption": "這是跨四波的分流概覽，不是每波同時都有這些小怪：依當波出生位置、魚連線和馬的實際點名處理；雙坦保持羊與松鼠分開。"
+        },
+        "en": {
+          "alt": "Zoo overview: four waymarks, fish puddles, marked healer route and separated tank routes.",
+          "caption": "An overview spanning all four waves, not a claim that every add appears together. Read the current wave, fish tethers and actual healer marker; tanks keep the sheep and squirrel apart."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -1083,7 +1447,20 @@
       "observe": "Fish tether to their first attacker; they splash and apply vulnerability at that player's position, then leave a puddle at a later position.",
       "why": "Let H2/D3 tag the east/west fish first and bait north away from tank routes. The splash and persistent puddle are separate snapshots."
     },
-    "source": "https://xivstrat.cn/07/m6s/p3"
+    "source": "https://xivstrat.cn/07/m6s/p3",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/zoo.svg",
+        "tc": {
+          "alt": "動物園四個場標、魚水圈、馬點名補師與坦克分流示意。",
+          "caption": "這是跨四波的分流概覽，不是每波同時都有這些小怪：依當波出生位置、魚連線和馬的實際點名處理；雙坦保持羊與松鼠分開。"
+        },
+        "en": {
+          "alt": "Zoo overview: four waymarks, fish puddles, marked healer route and separated tank routes.",
+          "caption": "An overview spanning all four waves, not a claim that every add appears together. Read the current wave, fish tethers and actual healer marker; tanks keep the sheep and squirrel apart."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -1105,7 +1482,20 @@
       "observe": "The horse targets a healer who is rooted shortly afterwards, and resumes pursuit after each stun.",
       "why": "The marked healer gains distance toward southeast; MT, D1 and D2 stagger stuns to extend the team's damage window."
     },
-    "source": "https://xivstrat.cn/07/m6s/p3"
+    "source": "https://xivstrat.cn/07/m6s/p3",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/zoo.svg",
+        "tc": {
+          "alt": "動物園四個場標、魚水圈、馬點名補師與坦克分流示意。",
+          "caption": "這是跨四波的分流概覽，不是每波同時都有這些小怪：依當波出生位置、魚連線和馬的實際點名處理；雙坦保持羊與松鼠分開。"
+        },
+        "en": {
+          "alt": "Zoo overview: four waymarks, fish puddles, marked healer route and separated tank routes.",
+          "caption": "An overview spanning all four waves, not a claim that every add appears together. Read the current wave, fish tethers and actual healer marker; tanks keep the sheep and squirrel apart."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -1127,7 +1517,20 @@
       "observe": "Fish, horse, sheep and squirrels overlap. First-hit fish tethers and healer pursuit remain active.",
       "why": "D3/D4 claim fish promptly, tanks stagger horse stuns, and keep sheep apart from squirrels. The overlapping jobs cannot be handled one at a time."
     },
-    "source": "https://xivstrat.cn/07/m6s/p3"
+    "source": "https://xivstrat.cn/07/m6s/p3",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/zoo.svg",
+        "tc": {
+          "alt": "動物園四個場標、魚水圈、馬點名補師與坦克分流示意。",
+          "caption": "這是跨四波的分流概覽，不是每波同時都有這些小怪：依當波出生位置、魚連線和馬的實際點名處理；雙坦保持羊與松鼠分開。"
+        },
+        "en": {
+          "alt": "Zoo overview: four waymarks, fish puddles, marked healer route and separated tank routes.",
+          "caption": "An overview spanning all four waves, not a claim that every add appears together. Read the current wave, fish tethers and actual healer marker; tanks keep the sheep and squirrel apart."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -1223,7 +1626,20 @@
       "observe": "The cloud strikes its island; each of four rounds marks one tank/healer and one DPS, with two lightning puddle waves.",
       "why": "Use the cloud's destination as north. Marked roles take separate safe islands while six use the opposite bridge because the marked strikes propagate across the islands."
     },
-    "source": "https://xivstrat.cn/07/m6s/p4"
+    "source": "https://xivstrat.cn/07/m6s/p4",
+    "diagrams": [
+      {
+        "path": "guides/m6s/images/storm.svg",
+        "tc": {
+          "alt": "雷雲相對北方的兩島一橋分流。",
+          "caption": "圖以雷雲目標島為北：坦補點名左、輸出點名右，其餘六人去對面的橋。雲的實際位置變了，整套相對方位也跟著轉。"
+        },
+        "en": {
+          "alt": "Two islands and a bridge using the storm cloud as north.",
+          "caption": "The cloud destination is north: marked T/H left, marked DPS right, six on the opposite bridge. Rotate these relative positions with the actual cloud."
+        }
+      }
+    ]
   },
   {
     "raid": "m6s",
@@ -1295,7 +1711,20 @@
       "observe": "Club indicates point-blank and sword indicates donut. A separate nearest/farthest tankbuster follows.",
       "why": "Dodge the weapon first, then let the assigned tank bait the indicated distance while the party keeps away."
     },
-    "source": "https://xivstrat.cn/07/m7s/p1"
+    "source": "https://xivstrat.cn/07/m7s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/weapons.svg",
+        "tc": {
+          "alt": "棒槌離王、長刀進王的鋼鐵／月環對照。",
+          "caption": "只示範武器形狀與安全內外，不是死刑站位；先看王實際位置與武器，判完才依指定近／遠坦引導。"
+        },
+        "en": {
+          "alt": "Club out versus sword in: point-blank/donut comparison.",
+          "caption": "The drawing illustrates weapon shapes and safe in/out regions, not tankbuster assignments. Read the current boss location and weapon before the assigned near/far tank baits."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1319,7 +1748,20 @@
       "observe": "Club indicates point-blank and sword indicates donut. A separate nearest/farthest tankbuster follows.",
       "why": "Dodge the weapon first, then let the assigned tank bait the indicated distance while the party keeps away."
     },
-    "source": "https://xivstrat.cn/07/m7s/p3"
+    "source": "https://xivstrat.cn/07/m7s/p3",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/weapons.svg",
+        "tc": {
+          "alt": "棒槌離王、長刀進王的鋼鐵／月環對照。",
+          "caption": "只示範武器形狀與安全內外，不是死刑站位；先看王實際位置與武器，判完才依指定近／遠坦引導。"
+        },
+        "en": {
+          "alt": "Club out versus sword in: point-blank/donut comparison.",
+          "caption": "The drawing illustrates weapon shapes and safe in/out regions, not tankbuster assignments. Read the current boss location and weapon before the assigned near/far tank baits."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1343,7 +1785,20 @@
       "observe": "Read the spore positions and vine directions: both ends explode.",
       "why": "Find space outside both circles, keeping inner and outer groups separate for subsequent proximity selection."
     },
-    "source": "https://xivstrat.cn/07/m7s/p1"
+    "source": "https://xivstrat.cn/07/m7s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/seed-lanes.svg",
+        "tc": {
+          "alt": "第一次種彈孢子兩種內外安全對角。",
+          "caption": "先讀孢子與藤蔓兩端的爆炸，再選內外安全對角；圖沒有畫出每輪追蹤圈，冰花組／帶圈組仍須按當次距離點名。"
+        },
+        "en": {
+          "alt": "Two first Sinister Seeds layouts with opposite inner and outer gaps.",
+          "caption": "Read the spores and vine-end blasts before taking the inner or outer gaps. The drawing does not show all tracking circles; flower and bait groups still follow actual selection."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1397,7 +1852,20 @@
       "observe": "The boss selects flower targets by distance; the other group baits four snapshots beneath their feet. The third circle overlaps flower placement.",
       "why": "Keep proximity groups distinct until selection, then place flowers or bait circles in sequence. Avoid moving into previously baited circles."
     },
-    "source": "https://xivstrat.cn/07/m7s/p1"
+    "source": "https://xivstrat.cn/07/m7s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/seed-lanes.svg",
+        "tc": {
+          "alt": "第一次種彈孢子兩種內外安全對角。",
+          "caption": "先讀孢子與藤蔓兩端的爆炸，再選內外安全對角；圖沒有畫出每輪追蹤圈，冰花組／帶圈組仍須按當次距離點名。"
+        },
+        "en": {
+          "alt": "Two first Sinister Seeds layouts with opposite inner and outer gaps.",
+          "caption": "Read the spores and vine-end blasts before taking the inner or outer gaps. The drawing does not show all tracking circles; flower and bait groups still follow actual selection."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1427,7 +1895,20 @@
       "observe": "The boss selects flower targets by distance; the other group baits four snapshots beneath their feet. The third circle overlaps flower placement.",
       "why": "Keep proximity groups distinct until selection, then place flowers or bait circles in sequence. Avoid moving into previously baited circles."
     },
-    "source": "https://xivstrat.cn/07/m7s/p3"
+    "source": "https://xivstrat.cn/07/m7s/p3",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/seeds3.svg",
+        "tc": {
+          "alt": "第二輪種彈：近戰被點花時遠程沿牆；遠程被點花時近戰整組逆時針。",
+          "caption": "按你的當次冰花點名選分支：近戰點花時四個遠程各跑自己牆，遠程點花時近戰四人一起逆時針；等黃圈鎖定才移動，別穿過舊圈。"
+        },
+        "en": {
+          "alt": "Second Sinister Seeds: ranged run their walls for melee flowers; melee rotate together for ranged flowers.",
+          "caption": "Read the actual flower group. Melee flowers send each ranged-position player along their wall; ranged flowers send melee together counterclockwise. Move after snapshots and avoid prior circles."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1579,7 +2060,20 @@
       "observe": "The transition knockback pushes away from the boss toward the next platform to the north.",
       "why": "Preposition sufficiently north so that the knockback lands on the new platform."
     },
-    "source": "https://xivstrat.cn/07/m7s/p1"
+    "source": "https://xivstrat.cn/07/m7s/p1",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/transfer.svg",
+        "tc": {
+          "alt": "P1 北側預站，擊飛落到 P2 平台。",
+          "caption": "轉場前靠北站夠深，避免從場中被擊飛後落出新平台；圖為場地銜接示意，不是精確擊飛距離。"
+        },
+        "en": {
+          "alt": "Preposition north in P1 for the knockback onto the P2 platform.",
+          "caption": "Stand sufficiently north before the transition so the knockback lands on the new arena. This is a schematic connection, not an exact knockback distance."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1651,7 +2145,20 @@
       "observe": "During Demolition MT holds the boss-wall tether through highest enmity; the two other walls initially tether nearest players. Dotted tethers can be intercepted before lock.",
       "why": "D3/D4 claim short/long walls before lock; reclaim an intercepted tether while dotted. Longer locked tethers deal more damage, so stay near your assigned wall even during the proximity blast."
     },
-    "source": "https://xivstrat.cn/07/m7s/p2"
+    "source": "https://xivstrat.cn/07/m7s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/tethers.svg",
+        "tc": {
+          "alt": "以王牆為基準的 MT、D3 短邊、D4 長邊示例。",
+          "caption": "圖示三條線的牆面分工；王換牆時要依實際牆向重定義，點名核爆時 D3／D4 仍保持各自的牆線短。"
+        },
+        "en": {
+          "alt": "Boss-wall reference for MT, D3 short wall and D4 long wall.",
+          "caption": "The three wall duties are illustrated. Reorient to the actual boss wall, and keep D3/D4 tethers short while separating from the marked proximity blast."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1673,7 +2180,20 @@
       "observe": "A tank is marked for proximity damage centred on their actual position.",
       "why": "Separate marked tank and party as far as practical, while wall-tether players must still keep their tethers short."
     },
-    "source": "https://xivstrat.cn/07/m7s/p2"
+    "source": "https://xivstrat.cn/07/m7s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/tethers.svg",
+        "tc": {
+          "alt": "以王牆為基準的 MT、D3 短邊、D4 長邊示例。",
+          "caption": "圖示三條線的牆面分工；王換牆時要依實際牆向重定義，點名核爆時 D3／D4 仍保持各自的牆線短。"
+        },
+        "en": {
+          "alt": "Boss-wall reference for MT, D3 short wall and D4 long wall.",
+          "caption": "The three wall duties are illustrated. Reorient to the actual boss wall, and keep D3/D4 tethers short while separating from the marked proximity blast."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1724,7 +2244,20 @@
       "observe": "Each round marks one tank/healer and one DPS. Previous flower lines and the next placement resolve close together.",
       "why": "Odd/even assignments separate areas. Unmarked players stay clear, and marked players move to a spot safe from old lines while placing the new flower."
     },
-    "source": "https://xivstrat.cn/07/m7s/p2"
+    "source": "https://xivstrat.cn/07/m7s/p2",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/flower-rounds.svg",
+        "tc": {
+          "alt": "薩利式奇數／偶數冰花位置示意。",
+          "caption": "奇數是第 1、3 輪，偶數是第 2、4 輪。只按當次已點名與王牆決定落點，圖不是固定東西或第五輪二二圖。"
+        },
+        "en": {
+          "alt": "Sally-style odd/even flower-placement examples.",
+          "caption": "Odd means rounds 1 and 3; even means 2 and 4. Move only according to the actual marker and boss wall; these are not fixed east/west positions or the fifth-round pairs."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1770,7 +2303,20 @@
       "observe": "Four walls initially tether nearest players. Dotted tethers can be intercepted before the cast locks them; longer lines increase damage.",
       "why": "Assigned ranged-position players claim walls and keep tethers short until the third tracking circle and flower placement."
     },
-    "source": "https://xivstrat.cn/07/m7s/p3"
+    "source": "https://xivstrat.cn/07/m7s/p3",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/wall.svg",
+        "tc": {
+          "alt": "四面牆接線及兩兩放花的北西南東分工。",
+          "caption": "D3 北、H1 西、D4 南、H2 東接牆；兩兩放花時同邊搭檔才靠攏。圖中角色共列並非叫兩人同時接一條牆線。"
+        },
+        "en": {
+          "alt": "Four wall tethers and pair flower assignments by north, west, south and east.",
+          "caption": "D3 north, H1 west, D4 south and H2 east take the wall tethers. Their partners join for the pair flowers; shared labels do not mean two players take one tether."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1794,7 +2340,20 @@
       "observe": "After Pollen, four pairs place flowers at wall midpoints; those flowers emit star lines.",
       "why": "Consistent wall placements preserve interior gaps. Resolve the pair stacks before dodging the lines."
     },
-    "source": "https://xivstrat.cn/07/m7s/p3"
+    "source": "https://xivstrat.cn/07/m7s/p3",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/wall.svg",
+        "tc": {
+          "alt": "四面牆接線及兩兩放花的北西南東分工。",
+          "caption": "D3 北、H1 西、D4 南、H2 東接牆；兩兩放花時同邊搭檔才靠攏。圖中角色共列並非叫兩人同時接一條牆線。"
+        },
+        "en": {
+          "alt": "Four wall tethers and pair flower assignments by north, west, south and east.",
+          "caption": "D3 north, H1 west, D4 south and H2 east take the wall tethers. Their partners join for the pair flowers; shared labels do not mean two players take one tether."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1818,7 +2377,20 @@
       "observe": "This time living adds block petrification. Tanks must acquire enmity and actually pull them to markers 1/3.",
       "why": "Line-of-sight depends on actual add positions between boss and player, not merely standing at a marker or facing away."
     },
-    "source": "https://xivstrat.cn/07/m7s/p3"
+    "source": "https://xivstrat.cn/07/m7s/p3",
+    "diagrams": [
+      {
+        "path": "guides/m7s/images/petrify.svg",
+        "tc": {
+          "alt": "花芽需位於王與玩家視線之間的石化遮擋。",
+          "caption": "花芽真的位於王與你之間才會遮擋石化，單純背對王沒用；以當次實際花芽位置找背面，不照圖中的固定座標。"
+        },
+        "en": {
+          "alt": "Petrification line-of-sight: the add must stand between boss and player.",
+          "caption": "The add must actually lie between you and the boss. Facing away is not enough; find the rear of the add in its current position, not a fixed point from the drawing."
+        }
+      }
+    ]
   },
   {
     "raid": "m7s",
@@ -1888,7 +2460,20 @@
       "observe": "Fangs form a cross or X. Stonefang combines point-blank with eight cones; Windfang combines a donut with four paired cones.",
       "why": "Use offset clocks for earth and the unblocked cardinal/intercardinal marker with your colour partner for wind."
     },
-    "source": "https://xivstrat.cn/07/m8s1/p1"
+    "source": "https://xivstrat.cn/07/m8s1/p1",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p1-earth-wind.svg",
+        "tc": {
+          "alt": "土魔技八方及風魔技正斜點同色雙人分工。",
+          "caption": "土走錯開兩種光牙的八方；風依當次十字／X 光牙選斜／正點同色搭檔。三幅圖是不同判定，不是三個連續步驟。"
+        },
+        "en": {
+          "alt": "Stonefang offset spread and Windfang same-colour pair layouts for + or X fangs.",
+          "caption": "Earth uses offset spread spots. Wind selects cardinal or intercardinal pairs from the actual +/X fangs. The panels show alternatives, not three consecutive steps."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -1912,7 +2497,20 @@
       "observe": "Fangs form a cross or X. Stonefang combines point-blank with eight cones; Windfang combines a donut with four paired cones.",
       "why": "Use offset clocks for earth and the unblocked cardinal/intercardinal marker with your colour partner for wind."
     },
-    "source": "https://xivstrat.cn/07/m8s1/p3"
+    "source": "https://xivstrat.cn/07/m8s1/p3",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p1-earth-wind.svg",
+        "tc": {
+          "alt": "土魔技八方及風魔技正斜點同色雙人分工。",
+          "caption": "土走錯開兩種光牙的八方；風依當次十字／X 光牙選斜／正點同色搭檔。三幅圖是不同判定，不是三個連續步驟。"
+        },
+        "en": {
+          "alt": "Stonefang offset spread and Windfang same-colour pair layouts for + or X fangs.",
+          "caption": "Earth uses offset spread spots. Wind selects cardinal or intercardinal pairs from the actual +/X fangs. The panels show alternatives, not three consecutive steps."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -1940,7 +2538,20 @@
       "observe": "Three clones form a triangle. The centre circle resolves first and the boss's landing circle last, followed by a charge across the arena.",
       "why": "Wait between clones outside the circles, then use the charge endpoint as the new reference once the hazards resolve."
     },
-    "source": "https://xivstrat.cn/07/m8s1/p1"
+    "source": "https://xivstrat.cn/07/m8s1/p1",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p1-wolves.svg",
+        "tc": {
+          "alt": "群狼劍幻影與衝鋒終點 1–3–3–1 站位。",
+          "caption": "圖示南往北且掃擊的例；先避四圈及衝鋒線，結算後以終點做新北重排。若是旋擊或其他衝鋒方向，讀當次安全範圍，不將掃擊圖當通用外圈解。"
+        },
+        "en": {
+          "alt": "Wolves’ Reign clone circles and destination-relative 1–3–3–1 formation.",
+          "caption": "This is a south-to-north charge with a cone example. Avoid the four circles and line, then orient by the endpoint. For a spin or another direction, read the current hazard rather than copying this cone layout."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -1968,7 +2579,20 @@
       "observe": "Three clones form a triangle. The centre circle resolves first and the boss's landing circle last, followed by a charge across the arena.",
       "why": "Wait between clones outside the circles, then use the charge endpoint as the new reference once the hazards resolve."
     },
-    "source": "https://xivstrat.cn/07/m8s1/p3"
+    "source": "https://xivstrat.cn/07/m8s1/p3",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p1-wolves.svg",
+        "tc": {
+          "alt": "群狼劍幻影與衝鋒終點 1–3–3–1 站位。",
+          "caption": "圖示南往北且掃擊的例；先避四圈及衝鋒線，結算後以終點做新北重排。若是旋擊或其他衝鋒方向，讀當次安全範圍，不將掃擊圖當通用外圈解。"
+        },
+        "en": {
+          "alt": "Wolves’ Reign clone circles and destination-relative 1–3–3–1 formation.",
+          "caption": "This is a south-to-north charge with a cone example. Avoid the four circles and line, then orient by the endpoint. For a spin or another direction, read the current hazard rather than copying this cone layout."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -1990,7 +2614,20 @@
       "observe": "After charging, the boss uses two tank cones and two three-person stacks alongside a wide cone or point-blank.",
       "why": "Use the endpoint as north, separate both tanks and healer trios, and avoid the main attack; knockback immunity does not prevent damage."
     },
-    "source": "https://xivstrat.cn/07/m8s1/p1"
+    "source": "https://xivstrat.cn/07/m8s1/p1",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p1-wolves.svg",
+        "tc": {
+          "alt": "群狼劍幻影與衝鋒終點 1–3–3–1 站位。",
+          "caption": "圖示南往北且掃擊的例；先避四圈及衝鋒線，結算後以終點做新北重排。若是旋擊或其他衝鋒方向，讀當次安全範圍，不將掃擊圖當通用外圈解。"
+        },
+        "en": {
+          "alt": "Wolves’ Reign clone circles and destination-relative 1–3–3–1 formation.",
+          "caption": "This is a south-to-north charge with a cone example. Avoid the four circles and line, then orient by the endpoint. For a spin or another direction, read the current hazard rather than copying this cone layout."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2012,7 +2649,20 @@
       "observe": "After charging, the boss uses two tank cones and two three-person stacks alongside a wide cone or point-blank.",
       "why": "Use the endpoint as north, separate both tanks and healer trios, and avoid the main attack; knockback immunity does not prevent damage."
     },
-    "source": "https://xivstrat.cn/07/m8s1/p3"
+    "source": "https://xivstrat.cn/07/m8s1/p3",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p1-wolves.svg",
+        "tc": {
+          "alt": "群狼劍幻影與衝鋒終點 1–3–3–1 站位。",
+          "caption": "圖示南往北且掃擊的例；先避四圈及衝鋒線，結算後以終點做新北重排。若是旋擊或其他衝鋒方向，讀當次安全範圍，不將掃擊圖當通用外圈解。"
+        },
+        "en": {
+          "alt": "Wolves’ Reign clone circles and destination-relative 1–3–3–1 formation.",
+          "caption": "This is a south-to-north charge with a cone example. Avoid the four circles and line, then orient by the endpoint. For a spin or another direction, read the current hazard rather than copying this cone layout."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2177,7 +2827,20 @@
       "observe": "Each wolf tethers one tank, one healer and two DPS, who cannot damage that same elemental wolf.",
       "why": "Switch to the opposite wolf before centre collapses, then stay on the outer ring and keep wolf aggro assigned."
     },
-    "source": "https://xivstrat.cn/07/m8s1/p2"
+    "source": "https://xivstrat.cn/07/m8s1/p2",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p2.svg",
+        "tc": {
+          "alt": "風狼、土狼及外環換邊方向示意。",
+          "caption": "圖只標兩邊狼與中場危險；先按自己的實際連線去對側，中央坍塌後走外環，並非依初始職位固定換邊。"
+        },
+        "en": {
+          "alt": "Wind and stone wolves and the outer-ring swap layout.",
+          "caption": "The drawing shows the two wolves and dangerous centre. Switch away from your actual tethered wolf, and stay on the outer ring after the centre collapses. Initial roles do not fix the side."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2300,7 +2963,20 @@
       "observe": "Four clones appear in order, each glowing weapon side indicating its half-cleave. Read the safe intersections of the first two and last two separately.",
       "why": "Resolve the first spread/stack before cleaves, move only after cleave two resolves, then handle swapped roles after the fourth."
     },
-    "source": "https://xivstrat.cn/07/m8s1/p3"
+    "source": "https://xivstrat.cn/07/m8s1/p3",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p3.svg",
+        "tc": {
+          "alt": "幻狼召喚安全角在東南的四散四分攤示例。",
+          "caption": "東南只是前兩刀或後兩刀可能留下的一角；每次讀當下兩刀的交集，依點名組與內外角色處理四散、另一組四分攤。第二刀判完才過線。"
+        },
+        "en": {
+          "alt": "Beckon Moonlight example: four spreads and one four-player stack in the southeast quadrant.",
+          "caption": "Southeast is only one possible intersection of the pair of cleaves. Read each pair, allocate spread and stack roles, then cross only after the second cleave resolves."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2324,7 +3000,20 @@
       "observe": "Stone wolves attack in lines along their facing; the final four lines cover centre and diagonals.",
       "why": "Read wolf facing and gaps between beams. For the final four lines take a cardinal edge, then return to earth/wind positions."
     },
-    "source": "https://xivstrat.cn/07/m8s1/p3"
+    "source": "https://xivstrat.cn/07/m8s1/p3",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p3-weal.svg",
+        "tc": {
+          "alt": "最後四隻土狼地烈波的四正點外緣安全示意。",
+          "caption": "此圖專用最後一輪四條地烈波；較早的單條／多條土狼直線要讀實際朝向，不能照這圖預先站死。"
+        },
+        "en": {
+          "alt": "Outer cardinal edges safe from the final four Weal of Stone lines.",
+          "caption": "This drawing is for the final four line attacks. Earlier stone-wolf lines require reading their actual directions; do not use this as a permanent safe-spot map."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2346,7 +3035,20 @@
       "observe": "Quake III resolves as four-player stacks on each healer's island.",
       "why": "Keep four assigned players on each island. Staying near the inner edge supports healing and mitigation, not a tighter positional stack requirement."
     },
-    "source": "https://xivstrat.cn/07/m8s2/p1"
+    "source": "https://xivstrat.cn/07/m8s2/p1",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p4.svg",
+        "tc": {
+          "alt": "後半五島順序及西南 MT 組、東南 ST 組的基準。",
+          "caption": "圖提供以最初南島為基準的五島與分組，不是魔光點名落點。依當次點名排序、光牙半島刀或雙坦單吃再調整；圖不代表所有島可直接步行。"
+        },
+        "en": {
+          "alt": "Five-island reference: MT group southwest and ST group southeast.",
+          "caption": "This is the five-island group reference with the starting south platform, not the live blue-marker assignments. Apply actual marks, fang cleaves or tank solo duties; island travel still requires portals."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2368,7 +3070,20 @@
       "observe": "Quake III resolves as four-player stacks on each healer's island.",
       "why": "Keep four assigned players on each island. Staying near the inner edge supports healing and mitigation, not a tighter positional stack requirement."
     },
-    "source": "https://xivstrat.cn/07/m8s2/p2"
+    "source": "https://xivstrat.cn/07/m8s2/p2",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p4.svg",
+        "tc": {
+          "alt": "後半五島順序及西南 MT 組、東南 ST 組的基準。",
+          "caption": "圖提供以最初南島為基準的五島與分組，不是魔光點名落點。依當次點名排序、光牙半島刀或雙坦單吃再調整；圖不代表所有島可直接步行。"
+        },
+        "en": {
+          "alt": "Five-island reference: MT group southwest and ST group southeast.",
+          "caption": "This is the five-island group reference with the starting south platform, not the live blue-marker assignments. Apply actual marks, fang cleaves or tank solo duties; island travel still requires portals."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2390,7 +3105,20 @@
       "observe": "Five blue markers target all tank/healers or all DPS plus one from the other group; fangs also cleave each island.",
       "why": "Rank only marked players north to south to separate them onto distinct islands, then read the safe half for unmarked players."
     },
-    "source": "https://xivstrat.cn/07/m8s2/p1"
+    "source": "https://xivstrat.cn/07/m8s2/p1",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p4.svg",
+        "tc": {
+          "alt": "後半五島順序及西南 MT 組、東南 ST 組的基準。",
+          "caption": "圖提供以最初南島為基準的五島與分組，不是魔光點名落點。依當次點名排序、光牙半島刀或雙坦單吃再調整；圖不代表所有島可直接步行。"
+        },
+        "en": {
+          "alt": "Five-island reference: MT group southwest and ST group southeast.",
+          "caption": "This is the five-island group reference with the starting south platform, not the live blue-marker assignments. Apply actual marks, fang cleaves or tank solo duties; island travel still requires portals."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2412,7 +3140,20 @@
       "observe": "Five blue markers target all tank/healers or all DPS plus one from the other group; fangs also cleave each island.",
       "why": "Rank only marked players north to south to separate them onto distinct islands, then read the safe half for unmarked players."
     },
-    "source": "https://xivstrat.cn/07/m8s2/p2"
+    "source": "https://xivstrat.cn/07/m8s2/p2",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p4.svg",
+        "tc": {
+          "alt": "後半五島順序及西南 MT 組、東南 ST 組的基準。",
+          "caption": "圖提供以最初南島為基準的五島與分組，不是魔光點名落點。依當次點名排序、光牙半島刀或雙坦單吃再調整；圖不代表所有島可直接步行。"
+        },
+        "en": {
+          "alt": "Five-island reference: MT group southwest and ST group southeast.",
+          "caption": "This is the five-island group reference with the starting south platform, not the live blue-marker assignments. Apply actual marks, fang cleaves or tank solo duties; island travel still requires portals."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2456,7 +3197,20 @@
       "observe": "Each tank receives its own buster on a separate island.",
       "why": "Place each tank on a different island while the rest return south to avoid collateral damage."
     },
-    "source": "https://xivstrat.cn/07/m8s2/p1"
+    "source": "https://xivstrat.cn/07/m8s2/p1",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p4.svg",
+        "tc": {
+          "alt": "後半五島順序及西南 MT 組、東南 ST 組的基準。",
+          "caption": "圖提供以最初南島為基準的五島與分組，不是魔光點名落點。依當次點名排序、光牙半島刀或雙坦單吃再調整；圖不代表所有島可直接步行。"
+        },
+        "en": {
+          "alt": "Five-island reference: MT group southwest and ST group southeast.",
+          "caption": "This is the five-island group reference with the starting south platform, not the live blue-marker assignments. Apply actual marks, fang cleaves or tank solo duties; island travel still requires portals."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2478,7 +3232,20 @@
       "observe": "Each tank receives its own buster on a separate island.",
       "why": "Place each tank on a different island while the rest return south to avoid collateral damage."
     },
-    "source": "https://xivstrat.cn/07/m8s2/p2"
+    "source": "https://xivstrat.cn/07/m8s2/p2",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p4.svg",
+        "tc": {
+          "alt": "後半五島順序及西南 MT 組、東南 ST 組的基準。",
+          "caption": "圖提供以最初南島為基準的五島與分組，不是魔光點名落點。依當次點名排序、光牙半島刀或雙坦單吃再調整；圖不代表所有島可直接步行。"
+        },
+        "en": {
+          "alt": "Five-island reference: MT group southwest and ST group southeast.",
+          "caption": "This is the five-island group reference with the starting south platform, not the live blue-marker assignments. Apply actual marks, fang cleaves or tank solo duties; island travel still requires portals."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2592,7 +3359,20 @@
       "observe": "Mooncleaver locks the targeted platform when its cast begins and destroys it later.",
       "why": "Gather to bait the intended island, then evacuate after lock. Moving too early can cause destruction of a platform needed later."
     },
-    "source": "https://xivstrat.cn/07/m8s2/p4"
+    "source": "https://xivstrat.cn/07/m8s2/p4",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p7.svg",
+        "tc": {
+          "alt": "八連光彈 8–1–1–2–8 及五島撤離順序概覽。",
+          "caption": "圖是島嶼順序而非指定本輪鎖島；第一輪及末輪八人，第二輪 MT、第三輪 ST、第四輪雙坦，等鎖島訊號再傳去下一島。"
+        },
+        "en": {
+          "alt": "Howling Eight 8–1–1–2–8 and island evacuation overview.",
+          "caption": "The layout shows island order, not the current locked island. All eight take waves one and five; MT solos two, ST solos three, and both tanks take four. Read the lock cue before evacuating."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2638,7 +3418,20 @@
       "observe": "Each round has a tethered pair stack leaving an expanding puddle and a separate closest-player line stack. Vulnerability lasts longer than the interval between rounds.",
       "why": "Number islands from the first tether: tether order 1→2→3→4, simultaneous closest-line order 3→4→1→2. Rotating four islands prevents repeated hits under vulnerability. Place puddles outward and leave them after transfer."
     },
-    "source": "https://xivstrat.cn/07/m8s2/p2"
+    "source": "https://xivstrat.cn/07/m8s2/p2",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p5-rotation.svg",
+        "tc": {
+          "alt": "雙牙暴風擊 MT 首線示例：連線 1→2→3→4，直線 3→4→1→2。",
+          "caption": "圖為 MT 首線；ST 首線時左右鏡像。連線島向外放圈，另一指定島近戰向內搶最近引直線；看實際首線才決定島號。"
+        },
+        "en": {
+          "alt": "Twofold Tempest MT-first example: tether 1→2→3→4 and line 3→4→1→2.",
+          "caption": "The figure assumes MT receives the first tether; mirror it if ST does. The tether island stacks outward and the designated other island baits inward. Read the actual first tether before numbering islands."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2684,7 +3477,20 @@
       "observe": "Each tank/healer pairs with one DPS through a near or far tether, which must maintain distance throughout the curse.",
       "why": "Alice keeps healers south, near pairs together and far pairs separated, avoiding unnecessary red portal transfers."
     },
-    "source": "https://xivstrat.cn/07/m8s2/p3"
+    "source": "https://xivstrat.cn/07/m8s2/p3",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p6.svg",
+        "tc": {
+          "alt": "Alice 近遠線的起點與分流島示意。",
+          "caption": "雙補留南；近坦與伴隨的輸出去東北、遠坦去西南，其他輸出依自己的實際近遠線分工。西北和東南含起點標籤，不是全員最終位置。"
+        },
+        "en": {
+          "alt": "Alice: starting islands and near/far tether destinations.",
+          "caption": "Healers stay south, close tank and partner go northeast, distant tank southwest; DPS follow their actual tethers. Northwest/southeast include starting labels, not a final map of all eight players."
+        }
+      }
+    ]
   },
   {
     "raid": "m8s",
@@ -2728,7 +3534,20 @@
       "observe": "Each of five sets is eight hits centred on a locked platform, with a heavier eighth hit. MMW uses eight players, MT, ST, both tanks, eight players.",
       "why": "The allocation uses tank invulnerability and shared mitigation. The party gathers to lock each middle set before leaving, preserving later islands."
     },
-    "source": "https://xivstrat.cn/07/m8s2/p4"
+    "source": "https://xivstrat.cn/07/m8s2/p4",
+    "diagrams": [
+      {
+        "path": "guides/m8s/images/p7.svg",
+        "tc": {
+          "alt": "八連光彈 8–1–1–2–8 及五島撤離順序概覽。",
+          "caption": "圖是島嶼順序而非指定本輪鎖島；第一輪及末輪八人，第二輪 MT、第三輪 ST、第四輪雙坦，等鎖島訊號再傳去下一島。"
+        },
+        "en": {
+          "alt": "Howling Eight 8–1–1–2–8 and island evacuation overview.",
+          "caption": "The layout shows island order, not the current locked island. All eight take waves one and five; MT solos two, ST solos three, and both tanks take four. Read the lock cue before evacuating."
+        }
+      }
+    ]
   },
   {
     "raid": "m5s",

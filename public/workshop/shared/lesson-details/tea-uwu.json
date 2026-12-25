@@ -43,7 +43,20 @@
       "observe": "After Cascade, use the missing Liquid Rage as relative south; Liquid Hand separates from Living Liquid.",
       "why": "Separating them sets up the open-hand check. A shared relative south makes the strategy work regardless of the random orientation."
     },
-    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815"
+    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815",
+    "diagrams": [
+      {
+        "path": "guides/tea/p1-living-liquid/images/fig01_relative.svg",
+        "tc": {
+          "alt": "三水柱相對方位、手與本體，以及 D3、D4、H2 的水扇誘導位示意",
+          "caption": "先以三柱的空缺定相對南，再讀 D3、D4、H2 的分工及雙坦接手方向；整張圖要隨本輪三柱方位旋轉。"
+        },
+        "en": {
+          "alt": "Relative Liquid Rage locations, Liquid Hand and Living Liquid, and D3/D4/H2 cone bait positions",
+          "caption": "Find relative south at the empty side first, then read the D3, D4 and H2 assignments and tank movement. Rotate the whole diagram to the current Liquid Rage pattern."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -65,7 +78,20 @@
       "observe": "Look for the hand opening rather than closing; this strategy sets up the open hand.",
       "why": "The open palm requires the bosses close together for the distance check. Moving them apart too soon fails that check."
     },
-    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815"
+    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815",
+    "diagrams": [
+      {
+        "path": "guides/tea/p1-living-liquid/images/fig01_relative.svg",
+        "tc": {
+          "alt": "三水柱相對方位、手與本體，以及 D3、D4、H2 的水扇誘導位示意",
+          "caption": "先以三柱的空缺定相對南，再讀 D3、D4、H2 的分工及雙坦接手方向；整張圖要隨本輪三柱方位旋轉。"
+        },
+        "en": {
+          "alt": "Relative Liquid Rage locations, Liquid Hand and Living Liquid, and D3/D4/H2 cone bait positions",
+          "caption": "Find relative south at the empty side first, then read the D3, D4 and H2 assignments and tank movement. Rotate the whole diagram to the current Liquid Rage pattern."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -109,7 +135,20 @@
       "observe": "Liquid Rages use a telegraphed cone followed by an untelegraphed closest-player cone.",
       "why": "Avoiding the first while preserving each baiter's distance priority prevents the later cone from clipping allies or stacking water damage."
     },
-    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815"
+    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815",
+    "diagrams": [
+      {
+        "path": "guides/tea/p1-living-liquid/images/fig01_relative.svg",
+        "tc": {
+          "alt": "三水柱相對方位、手與本體，以及 D3、D4、H2 的水扇誘導位示意",
+          "caption": "先以三柱的空缺定相對南，再讀 D3、D4、H2 的分工及雙坦接手方向；整張圖要隨本輪三柱方位旋轉。"
+        },
+        "en": {
+          "alt": "Relative Liquid Rage locations, Liquid Hand and Living Liquid, and D3/D4/H2 cone bait positions",
+          "caption": "Find relative south at the empty side first, then read the D3, D4 and H2 assignments and tank movement. Rotate the whole diagram to the current Liquid Rage pattern."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -142,7 +181,20 @@
       "observe": "Embolus fixes its trajectory toward the boss's recorded position when it appears.",
       "why": "Bosses, players and high-health dolls must avoid contact. Moving around the outside avoids crossing the fixed trajectory."
     },
-    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815"
+    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815",
+    "diagrams": [
+      {
+        "path": "guides/tea/p1-living-liquid/images/fig02_orbs.svg",
+        "tc": {
+          "alt": "兩顆水球往先前王位、隊伍繞外圈、H1 拉離小怪的範例",
+          "caption": "藍虛線表示水球已鎖定往舊王位前進，金箭頭才是隊伍繞外圈路徑；這只示範一組球線，請依實際球與王的位置調整。"
+        },
+        "en": {
+          "alt": "Example of two Embolus orbs moving toward the previous boss position, party movement around the edge, and H1 moving a doll",
+          "caption": "The blue dashed lines show the orbs travelling toward the old boss position; the gold arrow shows the party route around the edge. This is one example: use the actual orb and boss positions."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -167,7 +219,20 @@
       "observe": "The numbers 1–8 determine Cruise Chaser's attack order, not the floor explosion count.",
       "why": "Waiting together for the first blast and choosing the agreed side prevents the party from splitting."
     },
-    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI",
+    "diagrams": [
+      {
+        "path": "guides/tea/p15-1211/images/01-starts.svg",
+        "tc": {
+          "alt": "四種首炸的對向外圈爆點與共同起點",
+          "caption": "每次先找兩顆對向首炸，選本站約定的一端；首炸過後才進爆區，不是看到地板就先跑。"
+        },
+        "en": {
+          "alt": "Four first explosion patterns with opposite outer blast locations and the common start",
+          "caption": "Identify the opposite first explosions and use the agreed side. Enter the resolved blast area only after the first pair resolves."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -223,7 +288,20 @@
       "observe": "Blast five occurs in the center and counts as a beat, not a signal to cross. Blast six releases the later pairs across line three.",
       "why": "This avoids number four's charge. Number six also needs the small adjustment after blast seven rather than remaining in the next explosion."
     },
-    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI",
+    "diagrams": [
+      {
+        "path": "guides/tea/p15-1211/images/04-six.svg",
+        "tc": {
+          "alt": "6 號等第 7 炸後順時針小跨第 4 線的近景",
+          "caption": "此圖專示範骰號 6：第 7 炸結算後才小跨，避開後方第 9 炸。其他骰號仍以當前角色的走位提示為準。"
+        },
+        "en": {
+          "alt": "Number 6 takes a small clockwise step across line 4 after the seventh explosion",
+          "caption": "This close-up is specifically for number 6: wait for explosion 7, then cross slightly to avoid explosion 9 behind you. Other numbers follow their own current positioning instructions."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -251,7 +329,20 @@
       "observe": "Opposite outer blasts are one beat; the fifth and tenth are central.",
       "why": "Follow the already-resolved outer sectors rather than racing toward an imminent blast. First identify the starting blast and arena lines."
     },
-    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI",
+    "diagrams": [
+      {
+        "path": "guides/tea/p15-1211/images/02-route.svg",
+        "tc": {
+          "alt": "北起範例的順時針線號、各組停靠線與中央爆炸",
+          "caption": "圖以北起為範例，起點本身不算第 1 線；其他三種起點按同一套相對線號旋轉，中央第 5、10 炸仍算拍數。"
+        },
+        "en": {
+          "alt": "North-start example of the clockwise line numbers, pair stops and central explosions",
+          "caption": "This example starts north. The start itself is not line 1; rotate the same relative line sequence for other starts. Central explosions 5 and 10 still count."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -273,7 +364,20 @@
       "observe": "Cruise Chaser attacks in number order and applies knockback.",
       "why": "Time knockback immunity to cover your own hit. Odd numbers face out and need immunity; even numbers facing Cruise Chaser can resist the frontal knockback and use immunity as insurance."
     },
-    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI",
+    "diagrams": [
+      {
+        "path": "guides/tea/p15-1211/images/03-pair.svg",
+        "tc": {
+          "alt": "奇數向外引扇、偶數面向飛機接直線的同組前後站位",
+          "caption": "同組奇偶必須前後錯開：奇數向外送扇並準備防擊退，偶數面向飛機承接後續直線。這是相對於所在線的示意。"
+        },
+        "en": {
+          "alt": "A pair stands front/back: odd number baits a cone outward; even number faces Cruise Chaser for the next line",
+          "caption": "Odd/even partners separate front/back: odd faces outward and prepares knockback immunity; even faces Cruise Chaser for the following line. The diagram is relative to the pair’s assigned line."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -300,7 +404,20 @@
       "observe": "On an odd number, Cruise Chaser appears behind that character and aims the cone in the character's facing direction.",
       "why": "An outside position and outward facing send the cone away from the group. Time knockback immunity to cover the actual hit."
     },
-    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI",
+    "diagrams": [
+      {
+        "path": "guides/tea/p15-1211/images/03-pair.svg",
+        "tc": {
+          "alt": "奇數向外引扇、偶數面向飛機接直線的同組前後站位",
+          "caption": "同組奇偶必須前後錯開：奇數向外送扇並準備防擊退，偶數面向飛機承接後續直線。這是相對於所在線的示意。"
+        },
+        "en": {
+          "alt": "A pair stands front/back: odd number baits a cone outward; even number faces Cruise Chaser for the next line",
+          "caption": "Odd/even partners separate front/back: odd faces outward and prepares knockback immunity; even faces Cruise Chaser for the following line. The diagram is relative to the pair’s assigned line."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -326,7 +443,20 @@
       "observe": "For an even number, Cruise Chaser charges from the previous odd number's placement toward the even player.",
       "why": "Staying near the designated bulb rather than too deep keeps the charge away from the party's rotating route. Leave only after it resolves."
     },
-    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI",
+    "diagrams": [
+      {
+        "path": "guides/tea/p15-1211/images/03-pair.svg",
+        "tc": {
+          "alt": "奇數向外引扇、偶數面向飛機接直線的同組前後站位",
+          "caption": "同組奇偶必須前後錯開：奇數向外送扇並準備防擊退，偶數面向飛機承接後續直線。這是相對於所在線的示意。"
+        },
+        "en": {
+          "alt": "A pair stands front/back: odd number baits a cone outward; even number faces Cruise Chaser for the next line",
+          "caption": "Odd/even partners separate front/back: odd faces outward and prepares knockback immunity; even faces Cruise Chaser for the following line. The diagram is relative to the pair’s assigned line."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -349,7 +479,20 @@
       "observe": "Judgment Nisi assigns four colours; do not assume your colour before it appears.",
       "why": "Separation prevents accidental Nisi transfers, leaving deliberate exchanges for later."
     },
-    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline",
+    "diagrams": [
+      {
+        "path": "guides/tea/p2-sep/images/fig01_opening.png",
+        "tc": {
+          "alt": "開場場標、八方職能站位及四色毒對照圖",
+          "caption": "開場依固定職能認自己的八方點，彼此保持距離；右側毒色對照只供識別狀態，不表示本輪一定是相同的點名。"
+        },
+        "en": {
+          "alt": "Opening waymarks, eight clock positions by role, and the four Nisi colours",
+          "caption": "Read your fixed opening clock position and keep space from teammates. The colour key helps identify Nisi; it does not predict this run’s assignments."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -375,7 +518,20 @@
       "observe": "Read the actual chakram bodies to identify their line; Optical Sight later targets player locations.",
       "why": "Bait outside the chakram path, then move inward once the ground attacks are fixed so future stack locations stay clear."
     },
-    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline",
+    "diagrams": [
+      {
+        "path": "guides/tea/p2-sep/images/fig02_chakram-tc.svg",
+        "tc": {
+          "alt": "飛輪四種對衝軸向、躲避弧線與制導後退內圈",
+          "caption": "依場外兩顆飛輪本體判斷四種對衝軸向；圖上的紅帶及安全扇區只是教學畫法，實戰沒有預測線。鎖定後退回自己安全扇區的內圈。"
+        },
+        "en": {
+          "alt": "Four opposing Chakram axes, curved dodges and the inward retreat after Optical Sight lock-in",
+          "caption": "Identify which of the four opposing axes the actual two Chakrams form. Red bands and safe sectors are explanatory only, not in-game telegraphs. Retreat into your own safe sector after lock-in."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -401,7 +557,20 @@
       "observe": "Cruise Chaser tracks its tank until Spin Crusher locks. The first Nisi exchange uses fixed partners.",
       "why": "Keep the frontal cone away from the group and contact only the assigned partner to avoid knockback and mixed Nisi."
     },
-    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline",
+    "diagrams": [
+      {
+        "path": "guides/tea/p2-sep/images/fig03_pass1-tc.svg",
+        "tc": {
+          "alt": "四組固定第一傳毒搭檔、飛機正面危險區與 ST 繞背",
+          "caption": "辨認固定四組搭檔及 ST 的繞背方向；本輪先看自己是否帶毒，別把示例毒色當成固定點名。"
+        },
+        "en": {
+          "alt": "Four fixed first-pass Nisi pairs and ST moving behind Cruise Chaser’s frontal cone",
+          "caption": "Find your fixed partner and ST’s route behind Cruise Chaser. Read actual Nisi ownership first; any example colours are not fixed assignments."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -427,7 +596,20 @@
       "observe": "Compressed Water and Compressed Lightning have visible targets and different player-count requirements.",
       "why": "Water needs sufficient participants while Lightning requires exactly two; keep incompatible Nisi carriers apart."
     },
-    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline",
+    "diagrams": [
+      {
+        "path": "guides/tea/p2-sep/images/fig04_wt1-tc.svg",
+        "tc": {
+          "alt": "D 點第一輪水分攤與場中偏右二人雷分攤",
+          "caption": "第一輪水分攤去 D，雷與無點名補師在場中偏右湊兩人；圖中角色為示例，這輪水補與雷 D 必須看實際 buff。"
+        },
+        "en": {
+          "alt": "First water stack at D and exactly two lightning players just right of center",
+          "caption": "Water goes to D; the lightning DPS and unmarked healer form a pair right of center. The pictured players are examples: use actual debuffs for the current water healer and lightning DPS."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -452,7 +634,20 @@
       "observe": "Brute Justice selects the two farthest players for successive attacks; Enumeration and the Ice marker appear later.",
       "why": "Fix missile and mine locations in order so ST has an approach. Wait for actual Enumeration targets before making groups of three, and reserve ice for the tornado."
     },
-    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline",
+    "diagrams": [
+      {
+        "path": "guides/tea/p2-sep/images/fig05_missiles-tc.svg",
+        "tc": {
+          "alt": "D3/D4 分別引黃圈、地雷後補位計數及坦克寒冰放點的三段圖",
+          "caption": "依時間讀三格：先引黃圈，再引地雷，二次鎖定後才向北補計數。H1 上、H2 下不變；D3/D4 按實際計數搭配決定是否交換。"
+        },
+        "en": {
+          "alt": "Three panels of D3/D4 baits for circles and mines, Enumeration fills, and tank ice placement",
+          "caption": "Read the three panels in order: circles, mines, then move north for Enumeration only after the second lock. H1 stays upper and H2 lower; D3/D4 swap or stay based on actual Enumeration targets."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -477,7 +672,20 @@
       "observe": "The mines remain after deployment while Nisi timers continue running.",
       "why": "ST clears them with mitigation before they become hazards for others; the assigned exchange keeps Nisi alive until Gavel."
     },
-    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline",
+    "diagrams": [
+      {
+        "path": "guides/tea/p2-sep/images/fig06_pass2_mines-tc.svg",
+        "tc": {
+          "alt": "第二傳毒的四組搭配與 ST 清除兩顆東南地雷",
+          "caption": "ST 專責清兩雷後找 D2；其餘組按前一拍計數的上／下組確認搭檔，避開圖上的橙區及其他毒色。"
+        },
+        "en": {
+          "alt": "Second-pass Nisi pairings and ST clearing both southeast mines",
+          "caption": "ST clears both mines before finding D2. Other players use their actual upper/lower Enumeration group to find their partner, avoiding orange areas and other Nisi colours."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -502,7 +710,20 @@
       "observe": "The second Water/Lightning set uses the current marks and earlier resistance-down debuffs.",
       "why": "Do not simply reuse the first groups. Check vulnerabilities and new marks to avoid lethal repeated elemental damage."
     },
-    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline",
+    "diagrams": [
+      {
+        "path": "guides/tea/p2-sep/images/fig07_wt2_verdict-tc.svg",
+        "tc": {
+          "alt": "場中雙補二雷和 B 點 D1、D3、D4 三水",
+          "caption": "此拍場中雙補只吃兩人雷，B 點三位 DPS 小三角分水；兩坦與 D2 不加入，用分區保護前一輪弱點。"
+        },
+        "en": {
+          "alt": "Both healers share lightning mid; D1, D3 and D4 share water at B",
+          "caption": "The two healers share lightning mid while the three DPS spread slightly within the B water stack. Tanks and D2 keep out; this separation respects earlier vulnerability debuffs."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -526,7 +747,20 @@
       "observe": "Brute Justice's Flamethrower targets the closest player, while Plasma Shield is vulnerable from the front.",
       "why": "Have MT aim fire toward the B tornado, preserving the D ice for Propeller Wind, while assigned players break the shield from Cruise Chaser's front."
     },
-    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline",
+    "diagrams": [
+      {
+        "path": "guides/tea/p2-sep/images/fig08_flame_shield-tc.svg",
+        "tc": {
+          "alt": "MT 引正義號東向噴火消除 B 水龍捲、其他角色在西側破盾",
+          "caption": "看 MT（最近者）的東向扇形與西側轉火區；D1 不搶最近，D 點冰塊必須保留，護盾只從飛機正面處理。"
+        },
+        "en": {
+          "alt": "MT baits Brute Justice’s east-facing Flarethrower to remove the B tornado; western party breaks the shield",
+          "caption": "Follow MT as the closest target and the west-side shield group. D1 must not steal the bait; preserve the D ice and attack Plasma Shield from Cruise Chaser’s front."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -600,7 +834,20 @@
       "observe": "Gavel checks that each player's Nisi matches their Judgment, and Propeller Wind can be blocked by ice.",
       "why": "Let carriers establish positions before matching partners approach. This reduces accidental Nisi contacts and keeps the party in cover until the check."
     },
-    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline",
+    "diagrams": [
+      {
+        "path": "guides/tea/p2-sep/images/fig10_final_endgame-tc.svg",
+        "tc": {
+          "alt": "終審冰塊北側按顏色配對與後續雙坦、跳躍分工雙欄圖",
+          "caption": "先看左半終審配對：沿冰塊北面按藍橙綠紫由南往北，依自己的實際疫苗與毒色找同色；右半是終審之後，現在還不用跑。"
+        },
+        "en": {
+          "alt": "Gavel colour pairs north of the ice, plus the follow-up shared tankbuster and jump baits",
+          "caption": "Use the left Gavel panel now: blue, orange, green and purple from south to north; read your actual vaccine and Nisi. The right panel is a later mechanic; do not move there yet."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -624,7 +871,20 @@
       "observe": "Double Rocket Punch and Super Jump have different targets: the tank pair and the farthest player.",
       "why": "Separate the shared tankbuster from the jump bait so the landing AoE stays away from the party."
     },
-    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline",
+    "diagrams": [
+      {
+        "path": "guides/tea/p2-sep/images/fig10_final_endgame-tc.svg",
+        "tc": {
+          "alt": "終審配對及收尾雙坦分攤、D3 超級跳躍和末世宣言示意",
+          "caption": "這一步看右半：終審通過後雙坦在 D 點偏下分攤，D3 在東南單獨引跳，等落地後再避末世宣言；左半是前一步，不要混用。"
+        },
+        "en": {
+          "alt": "Gavel pairings and follow-up shared tankbuster, D3 Super Jump and Apocalyptic Ray baits",
+          "caption": "Focus on the right panel now: after Gavel, both tanks share slightly south of D; D3 alone baits southeast, then dodges Apocalyptic Ray after the jump. The left panel is the earlier Gavel."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -646,7 +906,20 @@
       "observe": "Brute Justice locks Apocalyptic Ray toward the farthest player.",
       "why": "Once direction is fixed, the baiter can step aside while the group stays clear of the frontal cone."
     },
-    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline",
+    "diagrams": [
+      {
+        "path": "guides/tea/p2-sep/images/fig10_final_endgame-tc.svg",
+        "tc": {
+          "alt": "終審配對及收尾雙坦分攤、D3 超級跳躍和末世宣言示意",
+          "caption": "這一步看右半：終審通過後雙坦在 D 點偏下分攤，D3 在東南單獨引跳，等落地後再避末世宣言；左半是前一步，不要混用。"
+        },
+        "en": {
+          "alt": "Gavel pairings and follow-up shared tankbuster, D3 Super Jump and Apocalyptic Ray baits",
+          "caption": "Focus on the right panel now: after Gavel, both tanks share slightly south of D; D3 alone baits southeast, then dodges Apocalyptic Ray after the jump. The left panel is the earlier Gavel."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -751,7 +1024,20 @@
       "observe": "Plasma Spheres pursue tethered players; Judgment Crystals are arranged in two rows of two along True Heart’s straight path.",
       "why": "Intercept spheres across the arena. Keep crystals from overlapping but do not leave too wide a gap, so True Heart touches all four and turns golden, granting the ability needed for later Fate Calibration."
     },
-    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p3-inception/images/inception.svg",
+        "tc": {
+          "alt": "時空潛行四顆綠球跨對岸、四顆審判結晶留中縫並讓真心擦中示意",
+          "caption": "依開始時本體定相對北：綠球組跨對岸並交換高低，結晶組兩排兩列留窄縫。這是相對方位的共通規則；實際點名決定你是綠球組還是結晶組。"
+        },
+        "en": {
+          "alt": "Inception green orbs cross to opposite sides; four Judgment Crystals leave a narrow center path for True Heart",
+          "caption": "Use Alexander Prime’s initial side as relative north. Orb players cross and reverse heights; crystal players place a 2×2 with a narrow gap. This is the shared orientation rule: actual markers decide whether you have an orb or a crystal."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -832,7 +1118,20 @@
       "observe": "Wormhole reveals numbers before chakrams lock from player positions.",
       "why": "Stacking first makes the chakram paths predictable; splitting by the assigned number groups afterward avoids misdirected lines."
     },
-    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p3-inception/images/wormhole.svg",
+        "tc": {
+          "alt": "次元斷絕 34 固定：中心飛輪十字、1/2 北側、3/4 南側、5/7 與 6/8 起手等候",
+          "caption": "全員先在中央引十字飛輪，讀骰號再分邊。3 西南、4 東南永不互換；3、4 要等飛輪通過再到紅點，5–8 也不是一開始就去自己的最終紅點。"
+        },
+        "en": {
+          "alt": "Wormhole Formation (3/4 fixed): crossed Chakrams in center, 1/2 north, 3/4 south, 5/7 and 6/8 wait near north",
+          "caption": "Bait the crossed Chakrams in center, then split by assigned number. 3 stays southwest and 4 southeast; both wait for Chakrams to pass before taking red dots. Numbers 5–8 likewise do not go straight to their final red dots."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -856,7 +1155,20 @@
       "observe": "Wormhole combines numbered attacks, Repentance circles, and other robot attacks.",
       "why": "With fixed south 3/4, Repentance is handled by 5/6, then 7/8, then 1/2. Entering early can consume another pair's check."
     },
-    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p3-inception/images/wormhole.svg",
+        "tc": {
+          "alt": "斷絕起手方位與左右懺悔三踩次序",
+          "caption": "用右方第三條複習懺悔順序：西 5→7→1、東 6→8→2，3/4 不踩。這是起手位置與次序圖，不是所有人後續固定停留的位置；依圈實際出現及判定時間行動。"
+        },
+        "en": {
+          "alt": "Wormhole opening positions and the three-soak order for west/east Repentance circles",
+          "caption": "Use the third note to review Repentance: west 5→7→1, east 6→8→2; 3/4 do not soak. These are opening positions and the order, not everyone’s later fixed spots. Follow the actual circles and their timing."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -1008,7 +1320,31 @@
       "observe": "Beta combines Light/Dark, close/far tethers, and clone previews.",
       "why": "Initial positions determine the march outcome. Satisfying tether distances and separating farthest-player jump baits preserves the stack location."
     },
-    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p4-perfect/18_beta_start_positions.png",
+        "tc": {
+          "alt": "β 強制移動前光暗與連線站位示例",
+          "caption": "先從圖認大光 A、大暗 B 與小光群的相對位置；此例角色不是固定點名，近遠線與自身光暗要看觀測。"
+        },
+        "en": {
+          "alt": "Fate Calibration Beta example of starting positions before forced movement",
+          "caption": "Read the relative Light beacon at A, Dark beacon at B and Light follower group. Roles shown are examples; use your observed near/far tether and Light/Dark status."
+        }
+      },
+      {
+        "path": "guides/tea/p4-perfect/19_beta_after_forced_move.png",
+        "tc": {
+          "alt": "β 強制移動後 A 五人與 B、C、D 各一人的示例",
+          "caption": "與前圖對照：強移把人送到不同方位，之後才按實際觀測修位，引跳的人別待入分攤團。"
+        },
+        "en": {
+          "alt": "Fate Calibration Beta example after forced movement: five at A and one each at B, C and D",
+          "caption": "Compare with the previous panel. Forced movement separates players before adjustments based on the actual observation. The jump bait should stay out of the stack group."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -1034,7 +1370,31 @@
       "observe": "Light and Dark determine Forced March: Light followers move toward their parent and die on contact; Dark followers move away and die if too far from theirs.",
       "why": "Set Light followers far enough away and Dark followers close enough. Prioritize Ordained Motion or Stillness over positioning, because losing a parent wipes that group. Finish the setup after the first sword resolves."
     },
-    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p4-perfect/03_final_word_forced_move_start.png",
+        "tc": {
+          "alt": "終審判決強制移動開始示例",
+          "caption": "先看光暗如何牽引或推離：示例是其中一組大光、大暗及小光、小暗分配；先辨認自己本輪 buff，再套同一判定原理。"
+        },
+        "en": {
+          "alt": "Example of Final Word forced movement starting",
+          "caption": "Read how Light pulls and Dark pushes. The pictured Light/Dark beacons and followers are one assignment; identify your actual debuff before applying the rule."
+        }
+      },
+      {
+        "path": "guides/tea/p4-perfect/04_final_word_forced_move_end.png",
+        "tc": {
+          "alt": "終審判決光暗強制移動結束示例",
+          "caption": "與上一張對照強移結果；成功要避免小光碰親、小暗被推太遠，不是照抄圖中隨機職能。"
+        },
+        "en": {
+          "alt": "Example of positions after Final Word forced movement",
+          "caption": "Compare this outcome with the previous panel. Light followers must not touch their beacon, and Dark followers must not move too far away. Do not copy the example’s random roles."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -1057,7 +1417,31 @@
       "observe": "Read the actual Optical Sight stack or spread markers.",
       "why": "Two four-player groups handle the stacks; individual spread markers must remain separated to avoid overlapping damage."
     },
-    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p4-perfect/06_final_word_guidance_spread.png",
+        "tc": {
+          "alt": "終審判決後制導八人分散示例，H1 場中",
+          "caption": "若看到八人個人範圍才用分散例：H1 場中，坦補偏北、DPS 偏南；不要把這張當成四人分攤的站位。"
+        },
+        "en": {
+          "alt": "Optical Sight eight-player spread after Final Word, with H1 central",
+          "caption": "Use this spread example only for eight individual AoEs: H1 stays center, tanks/healers generally north and DPS south. This is not the four-player stack formation."
+        }
+      },
+      {
+        "path": "guides/tea/p4-perfect/07_final_word_guidance_stack_4_4.png",
+        "tc": {
+          "alt": "終審判決後制導 4/4 分攤例，TH 北、DPS 南",
+          "caption": "若看到分攤點名就換四四分組：TH 在 A 側、DPS 在 C 側，兩組別重疊。"
+        },
+        "en": {
+          "alt": "Optical Sight 4/4 stacks after Final Word, TH north and DPS south",
+          "caption": "For stack markers, use the 4/4 groups instead: TH on A side and DPS on C side. Keep both stacks separate."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -1083,7 +1467,31 @@
       "observe": "During the projection, remember your clone’s sentence effect and both sword casts, then identify which of the two northern clones has glowing golden wings.",
       "why": "Defamation goes alone in front of the glowing clone; the other seven use the opposite pentagonal safe area, separating aggravated lightning from the four-person Shared Sentence. Read both swords independently."
     },
-    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p4-perfect/11_alpha_11h_safe_SE_pentagon.png",
+        "tc": {
+          "alt": "α 左北 11 點金翅分身與東南五邊形七人安全區例",
+          "caption": "分身在 11 點亮金翅時，獨自離隊的大圈前往金翅分身，其他七人在東南五邊形依罪罰狀態找位。此圖只示範 11 點，並非本輪固定方向。"
+        },
+        "en": {
+          "alt": "Fate Calibration Alpha example: 11-o’clock glowing wings and southeast pentagon for the seven others",
+          "caption": "If the 11-o’clock clone has glowing wings, the isolated large AoE goes toward that clone and the other seven resolve their debuffs in the southeast pentagon. This is the 11-o’clock example, not a predicted direction."
+        }
+      },
+      {
+        "path": "guides/tea/p4-perfect/14_alpha_1h_safe_SW_pentagon.png",
+        "tc": {
+          "alt": "α 右北 1 點金翅及西南五邊形的鏡像範例",
+          "caption": "若是 1 點金翅則左右鏡像，七人改站西南；依實際觀測所得罪罰與動靜劍決定自己當前處理。"
+        },
+        "en": {
+          "alt": "Fate Calibration Alpha mirror example: 1-o’clock glowing wings and southwest pentagon",
+          "caption": "If the 1-o’clock clone glows, mirror horizontally: the seven move southwest. Use the observed debuff effects and movement/stillness casts for your own current assignment."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -1107,7 +1515,31 @@
       "observe": "Orb size signals the next Light/Dark stack or eight-person spread.",
       "why": "Separate the two stack groups; if spread is shown, do not rush to the donut and overlap individual attacks."
     },
-    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p4-perfect/16_beta_two_big_green_orbs_4_4.png",
+        "tc": {
+          "alt": "β 分身兩顆大綠球，表示下一步四四分攤",
+          "caption": "看到 A 點分身兩顆大綠球時才按光暗四四分攤；圖示光暗角色只是其中一組分配。"
+        },
+        "en": {
+          "alt": "Fate Calibration Beta clone with two large green orbs signalling 4/4 stacks",
+          "caption": "Two large green orbs on the A clone mean four-player stacks by Light and Dark. The pictured roles are one example, not a fixed assignment."
+        }
+      },
+      {
+        "path": "guides/tea/p4-perfect/17_beta_many_small_green_orbs_spread.png",
+        "tc": {
+          "alt": "β 分身多顆小綠球，表示下一步八人分散",
+          "caption": "看到多顆小綠球則改八人分散，不能因下一拍有月環就提早集合；先以本輪觀測判斷。"
+        },
+        "en": {
+          "alt": "Fate Calibration Beta clone with many small green orbs signalling eight-player spreads",
+          "caption": "Many small green orbs mean individual spreads. Do not stack early for the later donut; read the current observed cue."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -1130,7 +1562,31 @@
       "observe": "The point-blank and donut attack centers depend on prior clone jumps.",
       "why": "Only the donut's interior is safe, while the other point-blank circles must be avoided. Read the correct clone rather than fixed markers."
     },
-    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p4-perfect/22_beta_donut_at_C.png",
+        "tc": {
+          "alt": "β 月環在 C、B/D 鋼鐵圓的示例",
+          "caption": "C 月環是第一個可能例：辨認月環分身內部的安全區，別把鋼鐵圈邊當安全。"
+        },
+        "en": {
+          "alt": "Beta example with a donut at C and point-blank circles at B and D",
+          "caption": "C is one possible donut example: recognize its inner safe area, not the edges of the other point-blank circles."
+        }
+      },
+      {
+        "path": "guides/tea/p4-perfect/23_beta_donut_at_B.png",
+        "tc": {
+          "alt": "β 月環在 B、C/D 鋼鐵的另一個示例",
+          "caption": "第二個可能例在 B，所以不能只背 C；圖示兩例為比較，實戰以分身實際跳位及觀測為準。"
+        },
+        "en": {
+          "alt": "Beta alternative example with a donut at B and point-blank circles at C and D",
+          "caption": "The other possible example is B: do not memorize C alone. Compare the two, then use the actual clone jumps and observation in this pull."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -1154,7 +1610,20 @@
       "observe": "Three sets of fixed circle locations are shown in random order.",
       "why": "Move into the first resolved set and remain there through the other two. Early crossing or detouring into another wave is unsafe."
     },
-    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p4-perfect/25_exatrines_watch_points.svg",
+        "tc": {
+          "alt": "地火 C 側三個觀察點和 B 側右上觀察點",
+          "caption": "用圖辨認四個觀察點，找第一波炸完的跡地再過去。這是辨位圖，不是本輪排序、預測線或實際判定框。"
+        },
+        "en": {
+          "alt": "Exatrines: three watch points on the C side and the upper-right point near B",
+          "caption": "Use these landmarks to recognize the first resolved blast and move into its footprint. This is a location reference, not a prediction of the current order or exact hitboxes."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -1176,7 +1645,20 @@
       "observe": "After all three Almighty Judgment waves resolve, Irresistible Grace requires the party to stack.",
       "why": "Return to center only once the final wave has exploded so all eight can share Irresistible Grace without crossing a live ground AoE."
     },
-    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p4-perfect/32_exatrines_zhulian_stack.png",
+        "tc": {
+          "alt": "地火後株連中央八人分攤",
+          "caption": "先確認地火最後一波已結算才進中央集合；圖上是下一個八人分攤的成功站位，不是提早回中的許可。"
+        },
+        "en": {
+          "alt": "Irresistible Grace eight-player stack at center after Exatrines",
+          "caption": "Confirm the last Exatrines have resolved before regrouping centrally. This is the successful eight-player stack formation, not permission to enter center early."
+        }
+      }
+    ]
   },
   {
     "raid": "tea",
@@ -1198,7 +1680,31 @@
       "observe": "Temporal Prisons appear sequentially clockwise from northeast, seven in total.",
       "why": "Each accepts one player. Enter in the agreed order, leaving the eighth player outside so no jail is stolen."
     },
-    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)",
+    "diagrams": [
+      {
+        "path": "guides/tea/p4-perfect/34_prison_cages_appear.png",
+        "tc": {
+          "alt": "時間牢獄七座牢籠由外圈陸續出現",
+          "caption": "看外圈各牢的相對位置，東北先出、順時針生成；圖示全隊上一拍站位，進籠按既定順位，不搶還沒輪到自己的牢。"
+        },
+        "en": {
+          "alt": "Seven Temporal Prison cages appear around the outer arena",
+          "caption": "Identify relative cage positions as they appear clockwise from northeast. Follow the assigned order; do not steal a cage before your turn."
+        }
+      },
+      {
+        "path": "guides/tea/p4-perfect/36_prison_all_locked.png",
+        "tc": {
+          "alt": "時間牢獄七人各入一籠、一人留中央的完成示例",
+          "caption": "成功示例為一牢一人，第八人留中央；圖中的留中央者只是示例，請看本站本輪既定順位。"
+        },
+        "en": {
+          "alt": "Completed Temporal Prison example: one player in each of seven cages, eighth player central",
+          "caption": "The successful pattern is one player per cage, with the eighth outside at center. The pictured last player is illustrative; follow the current assigned order."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1220,7 +1726,20 @@
       "observe": "Two gaps lack Radiant Plumes; one lies directly at Ifrit's charge destination.",
       "why": "The charge resolves before the plumes. The side gap avoids both, whereas the apparent gap at the endpoint is still hit by the charge."
     },
-    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p2-ifrit/images/00-entry.svg",
+        "tc": {
+          "alt": "火神入場北向南直衝、南假缺口、西真缺口例",
+          "caption": "圖只示範北往南且西邊是真缺口：正對衝鋒的南缺口是假；下一輪側邊真缺口可能左右相反，看實際炎柱。"
+        },
+        "en": {
+          "alt": "Ifrit entry example with north-to-south charge, false south gap and true west gap",
+          "caption": "In this example, Ifrit charges north to south and west is the true gap. South is false because the charge crosses it. The true side gap can flip next pull: read actual Plumes."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1320,7 +1839,20 @@
       "observe": "Violent Eruption targets the two farthest players. Each Infernal Nail needs two Eruption hits.",
       "why": "D3/D4 cover the nails while progressing away from previous circles; others must not steal the farthest bait positions."
     },
-    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p2-ifrit/images/01-nails.svg",
+        "tc": {
+          "alt": "火柱逆 Z：D3 左側 1 到 3、D4 右側 2 到 4 的四次落點",
+          "caption": "照圖分工走出四個不同落點，兩個近柱、兩個遠柱；方向以實際火柱長短邊為準，其他人不要搶最遠。"
+        },
+        "en": {
+          "alt": "Reverse-Z Infernal Nails: D3 left 1→3, D4 right 2→4, four separate Eruption snapshots",
+          "caption": "Follow the four distinct bait points, two near and two far. Orient to the actual long and short nail sides, and avoid stealing the farthest bait."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1345,7 +1877,20 @@
       "observe": "Searing Wind repeatedly damages and knocks back players near the marked healer, not just when applied.",
       "why": "Separating the marked healers from the party and each other lets the remaining six stack safely."
     },
-    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p2-ifrit/images/02-hot-winds.svg",
+        "tc": {
+          "alt": "覺醒後斜角隊伍與兩位熱風補師分離的相對角落站位例",
+          "caption": "圖中正點十字是危險範圍示意，六人隊伍在斜角，兩名熱風補離隊。角落是相對第四柱的範例，不是固定場標，也要看熱風是否仍在。"
+        },
+        "en": {
+          "alt": "Woken Ifrit intercardinal party and separated Searing Wind healers at relative corners",
+          "caption": "The cardinal cross is illustrative danger. Keep the six-player group intercardinal, both Searing Wind healers separate. Rotate using the fourth nail and check actual Searing Wind status."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1367,7 +1912,20 @@
       "observe": "Both healers briefly have Searing Wind while a DPS receives Flaming Crush.",
       "why": "The two tanks and four DPS stack to shorten the resulting debuff. Searing Wind healers stay away to avoid knocking the stack apart."
     },
-    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p2-ifrit/images/02-hot-winds.svg",
+        "tc": {
+          "alt": "覺醒後斜角隊伍與兩位熱風補師分離的相對角落站位例",
+          "caption": "圖中正點十字是危險範圍示意，六人隊伍在斜角，兩名熱風補離隊。角落是相對第四柱的範例，不是固定場標，也要看熱風是否仍在。"
+        },
+        "en": {
+          "alt": "Woken Ifrit intercardinal party and separated Searing Wind healers at relative corners",
+          "caption": "The cardinal cross is illustrative danger. Keep the six-player group intercardinal, both Searing Wind healers separate. Rotate using the fourth nail and check actual Searing Wind status."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1393,7 +1951,20 @@
       "observe": "After all four nails receive enough Eruptions, destroy them in the agreed reverse-Z order.",
       "why": "Every nail's death damages the party. Staggering the kills and healing between them enables awakening without overlapping raid damage."
     },
-    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p2-ifrit/images/01-nails.svg",
+        "tc": {
+          "alt": "火柱逆 Z 的 1、2、3、4 編號與長短邊",
+          "caption": "圖的 1、2 靠近長邊，3、4 靠短邊；養成結束按逆 Z 的編號依序拆。實際角度由本輪火柱決定。"
+        },
+        "en": {
+          "alt": "Reverse-Z Infernal Nail numbering 1–4 using the long and short sides",
+          "caption": "1/2 are on the near wide side, 3/4 on the farther short side. Kill in reverse-Z number order after charging. Rotate to the actual nail layout."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1441,7 +2012,20 @@
       "observe": "Awoken Ifrit gains untelegraphed follow-up attacks, while cardinal charges restrict safe positions.",
       "why": "The intercardinal near the fourth nail establishes a common safe setup, separate from Eruption baits and Searing Wind."
     },
-    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p2-ifrit/images/02-hot-winds.svg",
+        "tc": {
+          "alt": "覺醒後斜角隊伍與兩位熱風補師分離的相對角落站位例",
+          "caption": "圖中正點十字是危險範圍示意，六人隊伍在斜角，兩名熱風補離隊。角落是相對第四柱的範例，不是固定場標，也要看熱風是否仍在。"
+        },
+        "en": {
+          "alt": "Woken Ifrit intercardinal party and separated Searing Wind healers at relative corners",
+          "caption": "The cardinal cross is illustrative danger. Keep the six-player group intercardinal, both Searing Wind healers separate. Rotate using the fourth nail and check actual Searing Wind status."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1471,7 +2055,20 @@
       "observe": "The four Ifrits charge in reverse-Z nail order; the actual Awoken one glows blue.",
       "why": "That Ifrit leaves a diagonal cross-shaped afterburn. Compare its direction type with the start to decide whether to rotate 45° or 90° total."
     },
-    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p2-ifrit/images/03-four-dashes.svg",
+        "tc": {
+          "alt": "四連衝兩類藍火方向：順時針 45° 或 90°",
+          "caption": "兩格比較一正一斜與同類方向，兩組朝同一方向轉；實際起點是本輪第四柱，不固定從圖示正點開始。"
+        },
+        "en": {
+          "alt": "Four charges: clockwise 45° or 90° depending on the Woken Ifrit orientation",
+          "caption": "Compare cardinal/intercardinal versus matching direction types. Both groups rotate the same way; the actual start is this pull’s fourth nail, not the example cardinal."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1724,7 +2321,20 @@
       "observe": "The outer bomb formation leaves a gap; knockback direction depends on position relative to Titan.",
       "why": "Align with the gap and immediately move diagonally after knockback to bait Landslide and place gaols before the last bomb."
     },
-    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p3-titan/images/titan-gap.svg",
+        "tc": {
+          "alt": "泰坦擊退左右兩種外排落石缺口與末顆補石",
+          "caption": "先以王所在側為上，辨認外排缺口，站王箭頭同側接受擊退；恢復行動就離開缺口後來補的落石，而非原地等待。範圍及角度是圖解。"
+        },
+        "en": {
+          "alt": "Titan knockback left/right outer bomb gaps and the final bomb that fills the gap",
+          "caption": "Take Titan’s side as up, read the outer bomb gap, stand beside the hitbox arrow on that side and take the knockback. After stun ends, leave before the final bomb fills the gap. Sizes and angles are illustrative."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1748,7 +2358,20 @@
       "observe": "A telegraphed Landslide overlaps the chain explosion after the three gaols form. Imprisoned players are immune to this Landslide.",
       "why": "The final Bomb Boulder detonates H2’s gaol, then H1’s, then D4’s. Sludge must reach Titan until he gains all four stacks to awaken; unjailed players avoid the Landslide and explosions."
     },
-    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p3-titan/images/titan-gaols.svg",
+        "tc": {
+          "alt": "三連桶由王往外 D4、H1、H2；末顆落石由外往內連爆",
+          "caption": "對照三人的排序和爆炸方向，H2 要依缺口左右鏡像；連爆後泥留王腳下供疊覺醒，其他人別踩泥。"
+        },
+        "en": {
+          "alt": "Triple gaols: D4 near Titan, H1 middle, H2 far; final bomb triggers the chain inward",
+          "caption": "Compare the three players’ order and the explosion chain. Mirror H2 to the actual gap side. Afterward keep Titan in sludge for Woken stacks and players out of it."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1816,7 +2439,20 @@
       "observe": "After the gaol chain resolves, purple sludge remains and can damage players.",
       "why": "Leave the sludge to regroup for healing, while Titan remains in it until he gains all four awakening stacks. Do not pull him away too early."
     },
-    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p3-titan/images/titan-gaols.svg",
+        "tc": {
+          "alt": "三連桶由王往外 D4、H1、H2；末顆落石由外往內連爆",
+          "caption": "對照三人的排序和爆炸方向，H2 要依缺口左右鏡像；連爆後泥留王腳下供疊覺醒，其他人別踩泥。"
+        },
+        "en": {
+          "alt": "Triple gaols: D4 near Titan, H1 middle, H2 far; final bomb triggers the chain inward",
+          "caption": "Compare the three players’ order and the explosion chain. Mirror H2 to the actual gap side. Afterward keep Titan in sludge for Woken stacks and players out of it."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1844,7 +2480,20 @@
       "observe": "Awoken Landslide has a visible first set and an untelegraphed second set.",
       "why": "Remember the first set, then return into its resolved footprint to avoid the second; avoid their boundary."
     },
-    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p3-titan/images/titan-landslide.svg",
+        "tc": {
+          "alt": "覺醒泰坦可見第一波與不可見第二波衝拳的雙拍示意",
+          "caption": "先站可見紅線間，第一波判定後進剛打過的線；虛線只是攻略畫出不可見第二波，遊戲不顯示。"
+        },
+        "en": {
+          "alt": "Woken Titan Landslide: first visible wave, second untelegraphed wave",
+          "caption": "Stand between visible red lines, then enter a resolved line after the first wave. Dashed lines illustrate the second wave only; the game does not telegraph them."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -1933,7 +2582,20 @@
       "observe": "The awakened primals' Beyond Limits effects refill the Limit Break gauge after the first three uses.",
       "why": "Caster handles the Magitek Bits, healer removes the lethal status, melee handles Lahabrea, and tank mitigates Ultima. These jobs cannot be interchanged."
     },
-    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p4-ultima-early/images/01-limit-break.svg",
+        "tc": {
+          "alt": "神兵轉場四次極限爆發：法系、補師、近戰、坦克",
+          "caption": "對照前面三個超越極限持有者的依序工作：浮游砲、即死、拉哈布雷亞，再由預定坦克蓋究極；四段是分開判定，不要搶按或對調。"
+        },
+        "en": {
+          "alt": "Four transition Limit Breaks in order: caster, healer, melee, tank",
+          "caption": "Review the duties in order: Magitek Bits, Doom, Lahabrea, then the assigned tank covers Ultima. The first three require Beyond Limits; all four resolve separately. Do not combine or swap steps."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2035,7 +2697,20 @@
       "observe": "After Predation, MT receives Aetheroplasm during repeated raidwides. Confirm the debuff before swapping.",
       "why": "The original MT becomes second enmity and takes both the laser and their own bomb, isolated with mitigation. Restore MT/ST enmity only after both hits resolve."
     },
-    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p4-ultima-early/images/03-post-predation.svg",
+        "tc": {
+          "alt": "一運後的外帶地火、東北凹位、掛彈後換坦三段順序",
+          "caption": "此時看第三格：只在掛彈確認後換坦，原 MT 去團外單吃二仇雷射與原本的彈；前兩格是已處理的機制。"
+        },
+        "en": {
+          "alt": "Post-Predation timeline: outer Eruptions, northeast notch, then swap after the bomb attaches",
+          "caption": "Use the third panel now: swap only after Viscous Aetheroplasm attaches. The original MT moves outside for the second-enmity laser and attached bomb. Earlier panels show resolved mechanics."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2083,7 +2758,20 @@
       "observe": "Ultimate Predation combines two sets of primal attacks; identify Garuda and Titan's relative positions first.",
       "why": "Dodge all of the first set. For the agreed cross strategy, mitigate only Ifrit's second-set afterburn, never the overlapping Landslide or donut."
     },
-    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p4-ultima-early/images/02-predation.svg",
+        "tc": {
+          "alt": "一運兩拍風西南、土西、火東南、神兵東北的範例",
+          "caption": "第一拍全避火神衝鋒及土神地裂，第二拍離神兵鋼鐵並帶盾處理十字；綠點僅為這種出怪方向的相對例，實際先讀風神與泰坦位置。"
+        },
+        "en": {
+          "alt": "Ultimate Predation two-wave example: Garuda SW, Titan W, Ifrit SE, Ultima NE",
+          "caption": "Dodge the charge and Landslide in wave one, then step away from Ultima in wave two and use shields for the cross. Green dots are one orientation example; read Garuda and Titan each pull."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2152,7 +2840,20 @@
       "observe": "Predation’s last Feather Rain has resolved; the next four Eruptions will be baited from the south.",
       "why": "Regroup for the next setup. Only D3 and D4 move south and outside to bait, while the rest preserve the inner area."
     },
-    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p4-ultima-early/images/03-post-predation.svg",
+        "tc": {
+          "alt": "一運後四輪地火由 D3/D4 外帶、其餘人中北、接續東北卡位",
+          "caption": "先看第一格：只有 D3/D4 往南外側誘導四輪地火，其餘人留中央偏北。之後才集合去東北，掛彈才換坦。"
+        },
+        "en": {
+          "alt": "Post-Predation D3/D4 bait four Eruptions outside south, others center-north, then northeast notch",
+          "caption": "Read the first panel now: only D3/D4 bait four Eruptions outside south while others stay center-north. Regroup northeast afterward; swap only after the bomb attaches."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2177,7 +2878,20 @@
       "observe": "Four Eruption rounds target the distant baiters, leaving hazards once positions are locked.",
       "why": "D3/D4 progress along the edge while the others remain inside to avoid stealing the bait or crossing old circles."
     },
-    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p4-ultima-early/images/03-post-predation.svg",
+        "tc": {
+          "alt": "一運後四輪地火由 D3/D4 外帶、其餘人中北、接續東北卡位",
+          "caption": "先看第一格：只有 D3/D4 往南外側誘導四輪地火，其餘人留中央偏北。之後才集合去東北，掛彈才換坦。"
+        },
+        "en": {
+          "alt": "Post-Predation D3/D4 bait four Eruptions outside south, others center-north, then northeast notch",
+          "caption": "Read the first panel now: only D3/D4 bait four Eruptions outside south while others stay center-north. Regroup northeast afterward; swap only after the bomb attaches."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2203,7 +2917,20 @@
       "observe": "Ultima and Titan use overlapping Landslides; Titan spawns opposite Ultima.",
       "why": "The northeast pull fixes the relative layout. After the first set resolves, move into its footprint to dodge Titan's additional Landslide."
     },
-    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p4-ultima-early/images/03-post-predation.svg",
+        "tc": {
+          "alt": "一運後先辨東北凹位，再避雙地裂，最後掛彈換坦",
+          "caption": "此拍看中格：先進東北凹位內側，第一波地裂過了才能進跡地躲第二波；第三格的換坦還在後面。"
+        },
+        "en": {
+          "alt": "Post-Predation northeast notch, double Landslide dodge, then later tank swap",
+          "caption": "Focus on the middle panel: use the inner northeast notch, then step into the resolved line after wave one to dodge wave two. The tank swap in panel three is later."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2231,7 +2958,20 @@
       "observe": "3111 means the four green orb explosions hit 3, 1, 1, and 1 players respectively; the damage is not a shared stack.",
       "why": "Each extra player hit adds Ultima Aether but spaces the corresponding purple pair farther apart. Orb one corresponds to AD, giving MT time to clear AB before AD."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p5-ultima-late/annihilation.svg",
+        "tc": {
+          "alt": "二運北團、南線、綠球 3111；D3 與熱風補分別承接中高壓",
+          "caption": "閱讀北側綠球與南側取線：第一顆 MT、ST、D1，後三顆 MT；D3 承第一線，實際中了熱風的補師承第二線。這是分工示意全段概觀，不代表現在每個機制同時判定。"
+        },
+        "en": {
+          "alt": "Annihilation north group, south tethers and 3111 green orbs; D3 then Searing Wind healer take Mesohigh",
+          "caption": "Read the north orb work and south tethers: MT/ST/D1 take green 1, MT takes the other three; D3 takes the first Mesohigh and the actual Searing Wind healer takes the second. This is a whole-segment assignment diagram, not simultaneous snapshots."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2255,7 +2995,20 @@
       "observe": "In Annihilation, Feather Rain targets player positions while the Searing Wind healer must split away.",
       "why": "Keep baits grouped west of Ultima, then move north to marker 2 after the chirp; the Searing Wind healer moves south to avoid clipping the party."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p5-ultima-late/annihilation.svg",
+        "tc": {
+          "alt": "二運北團、南線、綠球 3111；D3 與熱風補分別承接中高壓",
+          "caption": "閱讀北側綠球與南側取線：第一顆 MT、ST、D1，後三顆 MT；D3 承第一線，實際中了熱風的補師承第二線。這是分工示意全段概觀，不代表現在每個機制同時判定。"
+        },
+        "en": {
+          "alt": "Annihilation north group, south tethers and 3111 green orbs; D3 then Searing Wind healer take Mesohigh",
+          "caption": "Read the north orb work and south tethers: MT/ST/D1 take green 1, MT takes the other three; D3 takes the first Mesohigh and the actual Searing Wind healer takes the second. This is a whole-segment assignment diagram, not simultaneous snapshots."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2277,7 +3030,20 @@
       "observe": "D3 handles the first Annihilation Mesohigh tether while the green-orb group is elsewhere.",
       "why": "The tether damages the interceptor and nearby players. Isolating D3 prevents overlap with the green-orb explosion."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p5-ultima-late/annihilation.svg",
+        "tc": {
+          "alt": "二運北團、南線、綠球 3111；D3 與熱風補分別承接中高壓",
+          "caption": "閱讀北側綠球與南側取線：第一顆 MT、ST、D1，後三顆 MT；D3 承第一線，實際中了熱風的補師承第二線。這是分工示意全段概觀，不代表現在每個機制同時判定。"
+        },
+        "en": {
+          "alt": "Annihilation north group, south tethers and 3111 green orbs; D3 then Searing Wind healer take Mesohigh",
+          "caption": "Read the north orb work and south tethers: MT/ST/D1 take green 1, MT takes the other three; D3 takes the first Mesohigh and the actual Searing Wind healer takes the second. This is a whole-segment assignment diagram, not simultaneous snapshots."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2301,7 +3067,20 @@
       "observe": "The second Mesohigh tether belongs to the Searing Wind healer; wait for the actual tether to appear.",
       "why": "Keeping that healer away from the northern party isolates both the tether explosion and repeated Searing Wind knockbacks."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p5-ultima-late/annihilation.svg",
+        "tc": {
+          "alt": "二運北團、南線、綠球 3111；D3 與熱風補分別承接中高壓",
+          "caption": "閱讀北側綠球與南側取線：第一顆 MT、ST、D1，後三顆 MT；D3 承第一線，實際中了熱風的補師承第二線。這是分工示意全段概觀，不代表現在每個機制同時判定。"
+        },
+        "en": {
+          "alt": "Annihilation north group, south tethers and 3111 green orbs; D3 then Searing Wind healer take Mesohigh",
+          "caption": "Read the north orb work and south tethers: MT/ST/D1 take green 1, MT takes the other three; D3 takes the first Mesohigh and the actual Searing Wind healer takes the second. This is a whole-segment assignment diagram, not simultaneous snapshots."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2500,7 +3279,20 @@
       "observe": "Suppression overlaps Eruptions, wind spears, and other heavy damage.",
       "why": "This strategy chains tank LB3 while maintaining assigned formations; party mitigation and shields cover potential gaps."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p5-ultima-late/suppression.svg",
+        "tc": {
+          "alt": "三運起手坦補分組、MT 兩次坦 LB3 與大隊羽雨移位",
+          "caption": "先以圖認三組與 MT 兩次坦 LB3 分工；後面大隊才沿 ★→A→D 內側走。ST 留後段獨立取線與究極，不是此刻開第二次 LB 的人。"
+        },
+        "en": {
+          "alt": "Suppression opening groups, MT’s two Tank LB3s, and party Feather Rain route",
+          "caption": "Read the three groups and MT’s two Tank LB3s first. The party follows the inner ★→A→D route later. ST is reserved for the later Mesohigh and Ultima, not the second LB in this opening."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2522,7 +3314,20 @@
       "observe": "Annihilation ends before Suppression’s overlapping Eruptions, wind spears, and heavy damage.",
       "why": "Regroup and heal, confirming the MT double Tank LB3 and ST final Ultima LB3 assignments without spending the gauge early."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p5-ultima-late/suppression.svg",
+        "tc": {
+          "alt": "三運起手坦補分組、MT 兩次坦 LB3 與大隊羽雨移位",
+          "caption": "先以圖認三組與 MT 兩次坦 LB3 分工；後面大隊才沿 ★→A→D 內側走。ST 留後段獨立取線與究極，不是此刻開第二次 LB 的人。"
+        },
+        "en": {
+          "alt": "Suppression opening groups, MT’s two Tank LB3s, and party Feather Rain route",
+          "caption": "Read the three groups and MT’s two Tank LB3s first. The party follows the inner ★→A→D route later. ST is reserved for the later Mesohigh and Ultima, not the second LB in this opening."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2547,7 +3352,20 @@
       "observe": "A player in Granite Gaol cannot reposition without help.",
       "why": "Break the gaol en route so the trapped player can participate in later stacks and avoid Feather Rain."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p5-ultima-late/suppression.svg",
+        "tc": {
+          "alt": "三運羽雨後大隊內側 ★→A→D 破牢及分攤、ST 到 AD 單取線",
+          "caption": "前面的 MT 二連 LB 分組已經或即將處理；這一步看大隊內側路線、沿途破牢，以及 ST 離隊至 AD 承線。走到哪仍看實際羽雨、雷射和衝拳。"
+        },
+        "en": {
+          "alt": "Suppression party follows inner ★→A→D to break the gaol and stack, while ST takes the AD tether alone",
+          "caption": "Focus now on the inner party route, breaking the gaol en route, and ST taking Mesohigh alone at AD. The earlier MT double LB is separate. Use actual Feather Rain, lasers and Landslides while moving."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2571,7 +3389,20 @@
       "observe": "Suppression’s Feather Rain cue fixes the targets; gaols, lasers and the group’s positions remain relevant while moving.",
       "why": "Leave the locked area along the inside route to avoid spreading rain across the next gathering point. After the final rain, return toward center."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p5-ultima-late/suppression.svg",
+        "tc": {
+          "alt": "三運羽雨後大隊內側 ★→A→D 破牢及分攤、ST 到 AD 單取線",
+          "caption": "前面的 MT 二連 LB 分組已經或即將處理；這一步看大隊內側路線、沿途破牢，以及 ST 離隊至 AD 承線。走到哪仍看實際羽雨、雷射和衝拳。"
+        },
+        "en": {
+          "alt": "Suppression party follows inner ★→A→D to break the gaol and stack, while ST takes the AD tether alone",
+          "caption": "Focus now on the inner party route, breaking the gaol en route, and ST taking Mesohigh alone at AD. The earlier MT double LB is separate. Use actual Feather Rain, lasers and Landslides while moving."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2595,7 +3426,20 @@
       "observe": "The later Suppression set combines Mesohigh, a stack, and Titan's Landslides.",
       "why": "The assigned ST isolates the tether while the others stack after both Landslide sets, avoiding overlapping damage."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p5-ultima-late/suppression.svg",
+        "tc": {
+          "alt": "三運羽雨後大隊內側 ★→A→D 破牢及分攤、ST 到 AD 單取線",
+          "caption": "前面的 MT 二連 LB 分組已經或即將處理；這一步看大隊內側路線、沿途破牢，以及 ST 離隊至 AD 承線。走到哪仍看實際羽雨、雷射和衝拳。"
+        },
+        "en": {
+          "alt": "Suppression party follows inner ★→A→D to break the gaol and stack, while ST takes the AD tether alone",
+          "caption": "Focus now on the inner party route, breaking the gaol en route, and ST taking Mesohigh alone at AD. The earlier MT double LB is separate. Use actual Feather Rain, lasers and Landslides while moving."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",
@@ -2629,7 +3473,20 @@
       "observe": "Aetheric Boom knocks players back, then four pairs of purple orbs move toward each other.",
       "why": "Orb collisions wipe the raid. MT handles AB then AD, ST takes BC, and the party CD, leaving time for healing between contacts."
     },
-    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/",
+    "diagrams": [
+      {
+        "path": "guides/uwu/p5-ultima-late/boom.svg",
+        "tc": {
+          "alt": "乙太波動紫球四角分工：MT AB→AD、ST BC、大隊 CD",
+          "caption": "對照四組球的相對場標與撞球順序。每組兩顆球要由玩家先碰掉，勿讓它們互撞。這是分工圖，不是本輪紫球即時位置。"
+        },
+        "en": {
+          "alt": "Aetheric Boom purple orb groups: MT AB→AD, ST BC, party CD",
+          "caption": "Read the assigned corners and collision order. Players touch both orbs per group before they meet each other. This is an assignment schematic, not the live orb positions."
+        }
+      }
+    ]
   },
   {
     "raid": "uwu",

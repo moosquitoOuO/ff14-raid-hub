@@ -81,7 +81,20 @@
       "observe": "Four targets bait lines that leave rifts at the wall; the rest stack, then the groups reverse.",
       "why": "Alternating south and north preserves space for the other group. Avoid the lingering rifts afterward."
     },
-    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p1-slashes.svg",
+        "tc": {
+          "alt": "多維空間斬：南側四個黑洞點名與北側分攤",
+          "caption": "第一輪圖例：四位實際點名者南側散開，其餘北側分攤；第二輪南北及兩組職責對調。"
+        },
+        "en": {
+          "alt": "Hyperdimensional Slash: four southern rift baits and northern stack",
+          "caption": "Wave 1 example: the four actual marked players spread south and the other four stack north. Reverse the groups and sides for wave 2."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -131,7 +144,20 @@
       "observe": "Matching symbols link partners. Start near the boss and let the knockback send you along opposite rays.",
       "why": "Starting close and moving farther apart after knockback breaks the tether while separating individual AoEs. Do not use knockback immunity here."
     },
-    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p1-ps.svg",
+        "tc": {
+          "alt": "PS 聖鎖圖案與八方向配對",
+          "caption": "依實際符號和同符號優先序找方向；擊退前靠近，落地後往外拉斷。此圖不是本輪角色隨機分配。"
+        },
+        "en": {
+          "alt": "PS Holy Chain symbols and eight directional assignments",
+          "caption": "Use your actual symbol and matching priority to determine your direction. Start close together, then move outward after knockback. This is not the current random role assignment."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -235,7 +261,20 @@
       "observe": "The party is pulled into the western circle. Brightwing targets the two closest players, and seals fall where the actual baiters stand.",
       "why": "Rotate H→M→R→T; H/R place east, M/T west, then leave so the next baiters avoid the previous seals."
     },
-    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p1-hmrt.svg",
+        "tc": {
+          "alt": "西側小環內的光翼引導與 HMRT 順序",
+          "caption": "H／R 放真東，M／T 放真西；最近兩人依 H→M→R→T 順序引導，放圈後回團，不出小環。"
+        },
+        "en": {
+          "alt": "Brightwing bait and HMRT order within the western circle",
+          "caption": "H/R place circles true east; M/T true west. Bait as the closest pair in H→M→R→T order, then return without leaving the prison."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -345,7 +384,20 @@
       "observe": "Three knight charges leave opposite gaps; expanding rings originate at the knight.",
       "why": "Use separate group gaps for the spreads, move into cleared rings, then regroup to bait cones and dodge."
     },
-    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p2-strength.svg",
+        "tc": {
+          "alt": "雷槍三位騎士的衝刺與兩對稱安區",
+          "caption": "這是相對安全區範例。先讀三騎士實際位置，再找兩組對稱缺口；不要照搬圖中的絕對方向。"
+        },
+        "en": {
+          "alt": "Strength of the Ward knights and two opposite safe areas",
+          "caption": "This illustrates the relative safe areas. Read the three actual knights and identify the opposite gaps rather than copying the diagram’s absolute directions."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -411,7 +463,20 @@
       "observe": "Sword 1/2 assigns sides, inner knights show rotation, and gaze attacks overlap staggered orb explosions.",
       "why": "Swap matching roles to retain balanced four-person groups, face away from gazes and move after the next orb resolves."
     },
-    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p2-sanctity.svg",
+        "tc": {
+          "alt": "聖杖：黑騎基準、兩組相對與旋轉示意",
+          "caption": "黑騎位於東南只是範例。G2 找實際黑騎、G1 去對面，沿內騎朝向轉動；不是每次都順時針。"
+        },
+        "en": {
+          "alt": "Sanctity: opposing groups relative to the dark knight",
+          "caption": "The southeast dark knight is an example. G2 finds the actual knight, G1 goes opposite, and both follow the inner knights’ facing; clockwise is not guaranteed."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -433,7 +498,20 @@
       "observe": "Intercardinal fire circles and an outer donut appear first. Both meteor targets belong to the same role group.",
       "why": "Assign meteor holders north/south and pair on cardinals for ice circles, preserving outer meteor routes and inner tower access."
     },
-    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p2-meteors.svg",
+        "tc": {
+          "alt": "聖杖隕石北南點名與順時針路線",
+          "caption": "北南是固定點名位置，不是固定職業。此圖只示意隕石外圈同向跑法，實際塔位、火冰圈及每顆隕石距離仍須觀察。"
+        },
+        "en": {
+          "alt": "Sanctity meteor north/south assignments and clockwise routes",
+          "caption": "North/south are assigned positions, not fixed jobs. The diagram shows clockwise meteor routes only; read actual towers, ice/fire hazards and meteor spacing."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -493,7 +571,20 @@
       "observe": "Each of the two marked players drops seven meteors at their actual positions; others prepare second towers and knockback.",
       "why": "Run both meteors clockwise along the edge, spacing drops. Outer players resist knockback while inner players use it to reach towers; enter former fire/ice areas only after they disappear."
     },
-    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p2-meteors.svg",
+        "tc": {
+          "alt": "聖杖隕石北南點名與順時針路線",
+          "caption": "北南是固定點名位置，不是固定職業。此圖只示意隕石外圈同向跑法，實際塔位、火冰圈及每顆隕石距離仍須觀察。"
+        },
+        "en": {
+          "alt": "Sanctity meteor north/south assignments and clockwise routes",
+          "caption": "North/south are assigned positions, not fixed jobs. The diagram shows clockwise meteor routes only; read actual towers, ice/fire hazards and meteor spacing."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -583,7 +674,31 @@
       "observe": "Numbers 1–3 determine jump order; some players also have arrows.",
       "why": "Arrows override base positions. Face east on arrow drops because towers appear relative to facing, and separate jump targets."
     },
-    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p3-arrows.svg",
+        "tc": {
+          "alt": "麻將箭頭方向與放塔面向東的站位圖",
+          "caption": "↑ 西、↓ 東，放塔面向東；沒有箭頭依數字保留原站位。先看自己的數字和箭頭，不照抄圖上的隨機組合。"
+        },
+        "en": {
+          "alt": "Dive from Grace arrows and east-facing tower placement",
+          "caption": "Up arrow west, down arrow east; face east to place towers. Unmarked players keep the appropriate number position. Read your own number and arrow, not the example pattern."
+        }
+      },
+      {
+        "path": "guides/dsr/images/p3-loop.svg",
+        "tc": {
+          "alt": "尼德霍格三輪放塔及踩塔分工示意",
+          "caption": "1 放／3 踩；2 放／1 的兩側踩；3 放／2 加 1 南位踩。圖為放塔輪次概覽，塔依實際落點；踩後向外引龍槍再側移。"
+        },
+        "en": {
+          "alt": "Nidhogg three-wave tower assignment overview",
+          "caption": "1 drops / 3 soaks; 2 drops / side 1s soak; 3 drops / both 2s and south 1 soak. The image shows the wave structure, not exact tower locations; bait Geirskogul outward and sidestep after soaking."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -645,7 +760,20 @@
       "observe": "Previous jumps leave actual tower locations, then dragons bait lines at the nearest players.",
       "why": "Alternate tower drops and soaks by number; bait lines outward and sidestep instead of directing them through the party."
     },
-    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p3-loop.svg",
+        "tc": {
+          "alt": "尼德霍格三輪放塔及踩塔分工示意",
+          "caption": "1 放／3 踩；2 放／1 的兩側踩；3 放／2 加 1 南位踩。圖為放塔輪次概覽，塔依實際落點；踩後向外引龍槍再側移。"
+        },
+        "en": {
+          "alt": "Nidhogg three-wave tower assignment overview",
+          "caption": "1 drops / 3 soaks; 2 drops / side 1s soak; 3 drops / both 2s and south 1 soak. The image shows the wave structure, not exact tower locations; bait Geirskogul outward and sidestep after soaking."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -691,7 +819,20 @@
       "observe": "Four towers request varying counts totaling eight; read your tower’s number.",
       "why": "Healers/ranged remain fixed. Tanks/melee leave a one-player tower to fill an underfilled one in priority order."
     },
-    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p3-four.svg",
+        "tc": {
+          "alt": "四塔固定職與可補位職的基礎站位圖",
+          "caption": "補師／遠程留原塔；坦克／近戰只在單人塔時離開找缺人的塔：順時針＞逆時針＞對面。圖是基礎站位，不是本輪塔人數。"
+        },
+        "en": {
+          "alt": "Four towers: fixed healers/ranged and flex tanks/melee",
+          "caption": "Healers and ranged hold their towers; tanks and melee flex only from a single-occupancy tower toward a shortage: clockwise, counterclockwise, then opposite. This is a base layout, not the current tower counts."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -789,7 +930,20 @@
       "observe": "Red tether damage harms the eastern red eye; blue tether damage heals the western blue eye. The initial assignment randomly gives four players each color.",
       "why": "TUUF assigns red to tanks/healers and blue to DPS. Only incorrect colors exchange, preventing blue tether damage."
     },
-    "source": "src/content/raids/dsr/guide/p4.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p4.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p4-orbs.svg",
+        "tc": {
+          "alt": "龍眼紅藍線分工與黃球雙人、藍球單人搭檔圖",
+          "caption": "圖例為換色後的既定分配：坦補紅、DPS 藍；黃球後 DPS 找搭檔換紅，再各自單吃成熟藍球。初始線色仍須確認。"
+        },
+        "en": {
+          "alt": "Dragon eyes, initial role distribution and yellow/blue orb partners",
+          "caption": "The diagram shows assigned colors after correction: red T/H, blue DPS. After yellow orbs, DPS swap to red with their partner and solo a matured blue orb. Check your initial tether color."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -815,7 +969,20 @@
       "observe": "Orbs grow in stages; yellow needs two players and blue one.",
       "why": "Wait for maturity and use red tether holders to damage the red eye. Transfer red to DPS for blue orbs, and keep others away from orb centers."
     },
-    "source": "src/content/raids/dsr/guide/p4.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p4.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p4-orbs.svg",
+        "tc": {
+          "alt": "龍眼紅藍線分工與黃球雙人、藍球單人搭檔圖",
+          "caption": "圖例為換色後的既定分配：坦補紅、DPS 藍；黃球後 DPS 找搭檔換紅，再各自單吃成熟藍球。初始線色仍須確認。"
+        },
+        "en": {
+          "alt": "Dragon eyes, initial role distribution and yellow/blue orb partners",
+          "caption": "The diagram shows assigned colors after correction: red T/H, blue DPS. After yellow orbs, DPS swap to red with their partner and solo a matured blue orb. Check your initial tether color."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -849,7 +1016,20 @@
       "observe": "Each Mirage Dive hits two red tether holders and applies piercing vulnerability.",
       "why": "Hit players exchange to blue and enter the center; healers, tanks, then the previously hit DPS take over. Never re-hit vulnerable players; no exchange after round four."
     },
-    "source": "src/content/raids/dsr/guide/p4.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p4.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p4-dives.svg",
+        "tc": {
+          "alt": "西側藍眼幻象衝起始站位及 H、T、DPS 接替順序",
+          "caption": "四個紅線 DPS 在眼外起站；依實際被撞者換線，補師、坦克、第一輪被撞 DPS 依序接替。圖不是當輪隨機撞擊名單。"
+        },
+        "en": {
+          "alt": "Mirage Dive initial positions around the west blue eye and H/T/DPS swaps",
+          "caption": "Four red-tether DPS begin around the eye. Swap according to who was actually hit, with healers, tanks, then the first-hit DPS taking over. The image does not identify the current targets."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -943,7 +1123,20 @@
       "observe": "Inside the western circle, Brightwing targets the closest two and the seals fall at actual baiter positions.",
       "why": "Rotate H→M→R→T, dropping H/R east and M/T west then leaving, preserving room for healing and subsequent baits."
     },
-    "source": "src/content/raids/dsr/guide/p45.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes/#saving-haurchefant; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p45.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes/#saving-haurchefant; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p45-hmrt.svg",
+        "tc": {
+          "alt": "回溯西側牢獄：光翼朝南與 HMRT 放圈",
+          "caption": "仍按 H→M→R→T；H／R 真東、M／T 真西，未引導者留小環內集合。圖示半徑不是遊戲精確判定。"
+        },
+        "en": {
+          "alt": "Rewind Planar Prison: southward baits and HMRT circle placement",
+          "caption": "Use H→M→R→T, with H/R true east and M/T true west. The other players stay stacked inside the small western prison. Its pictured radius is approximate."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -991,7 +1184,20 @@
       "observe": "Wrath uses the white dragon as relative north; read blue markers, tethers, dives and lingering twisters.",
       "why": "Spread markers and charges first. After tethers vanish, skirt the twisters and separate the eight revealed cones."
     },
-    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p5-wrath.svg",
+        "tc": {
+          "alt": "風槍藍點、交叉連線與相對東五人組",
+          "caption": "以實際白龍作相對北，藍點去西北、兩線南側交叉，其餘五人相對東；圖不代表本輪點名者。"
+        },
+        "en": {
+          "alt": "Wrath example: blue mark, crossed tethers and the relative-east group",
+          "caption": "Set relative north from the actual white dragon. Blue goes northwest, tethers cross south, and the other five go relative east. Marked players vary."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -1053,7 +1259,20 @@
       "observe": "Death uses the axe knight as relative north. Four Doom and four non-Doom players retain their relative queue order.",
       "why": "Their entry timing differs: read dive gaps and expanding rings, keeping clear of lingering twisters."
     },
-    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p5-death.svg",
+        "tc": {
+          "alt": "死刻死宣和無死宣起始站位、三道衝刺危險區",
+          "caption": "以斧騎作相對北。紅區示意衝刺，依實際死宣分組和重踏環時機進安全區，不把圖當作實時範圍。"
+        },
+        "en": {
+          "alt": "Death of the Heavens Doom/no-Doom assignments and charge lanes",
+          "caption": "Use the axe knight as relative north. Red areas illustrate charges. Move by actual Doom assignments and ring timing; the diagram is not a live hitbox."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -1079,7 +1298,20 @@
       "observe": "The second and third rings resolve in order; Doom enters earlier, and outer Doom players bait circles.",
       "why": "Use cleared areas to avoid twisters and charges, preserve outer bait space and leave cleansing circles for the later Doom removal."
     },
-    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p5-death.svg",
+        "tc": {
+          "alt": "死刻死宣和無死宣起始站位、三道衝刺危險區",
+          "caption": "以斧騎作相對北。紅區示意衝刺，依實際死宣分組和重踏環時機進安全區，不把圖當作實時範圍。"
+        },
+        "en": {
+          "alt": "Death of the Heavens Doom/no-Doom assignments and charge lanes",
+          "caption": "Use the axe knight as relative north. Red areas illustrate charges. Move by actual Doom assignments and ring timing; the diagram is not a live hitbox."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -1103,7 +1335,20 @@
       "observe": "Matching-symbol chains, two gazes, knockback and individual Skyblind overlap; Doom must reach cleansing circles.",
       "why": "Keep Doom positions fixed and pair non-Doom with opposite symbols. Face away from both gazes, allow knockback to separate the chains and cleanse Doom after landing."
     },
-    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p5-ps.svg",
+        "tc": {
+          "alt": "死宣固定 PS 連線與擊退前後方向示意",
+          "caption": "紅色是死宣、藍色無死宣；死宣固定、無死宣找對面符號。△／□ 的左右隨機，須看實際連線，不固定照抄。"
+        },
+        "en": {
+          "alt": "Fixed Doom PS pairs and knockback directions",
+          "caption": "Red is Doom; blue is no Doom. Keep Doom fixed and pair the no-Doom player opposite. Triangle/square sides are random; read actual tethers rather than copying the example."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -1229,7 +1474,20 @@
       "observe": "Each dragon tethers three non-tanks. The first breath requires mixed elements in each pair; tanks read the mouths.",
       "why": "Swap only the flex players of same-color pairs to cancel fire/ice. Stretch tethers, avoid the glowing-mouth breath and read mouths for separate or shared tank damage."
     },
-    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p6-triangle.svg",
+        "tc": {
+          "alt": "冰火線一南三角固定者與機動者",
+          "caption": "綠色固定，黃色只在兩組同色時交換，要看實際冰火線色。黑白龍位置與圖中基準一致，仍須讀亮嘴吐息。"
+        },
+        "en": {
+          "alt": "Wyrmsbreath 1 south triangle: fixed and flex players",
+          "caption": "Green players hold their spots; yellow players swap only between same-color pairs according to actual tethers. Read the glowing mouths for breath mechanics."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -1345,7 +1603,20 @@
       "observe": "Hraesvelgr dives across half the arena, three eye groups appear sequentially and four stacks leave puddles.",
       "why": "Start in the safe half away from the second group of eyes, move off each old puddle and turn after the fourth stack to avoid the third crosses."
     },
-    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p6-wroth.svg",
+        "tc": {
+          "alt": "十字火東側白龍衝例、三組眼與四次分攤路線",
+          "caption": "此圖是白龍東側俯衝、第二組眼在東北的範例。先讀實際半場和眼位決定起點；四次分攤後避第三組十字，不能踩舊地火。"
+        },
+        "en": {
+          "alt": "Wroth Flames east-side dive example, eye sets and four stack positions",
+          "caption": "This assumes an eastern Hraesvelgr dive and the second eye set northeast. Identify the actual safe half and eye positions to choose your start. After the fourth stack, dodge the last crosses and old puddles."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -1391,7 +1662,20 @@
       "observe": "Second Wyrmsbreath differs from the first: keep your element while reading mouths and the selected fixed/5-1 variant.",
       "why": "Do not cancel elements or mix strategies. Fixed non-tank spots stay the same regardless of color; 5-1 separates the six tethers by assignment."
     },
-    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p6-fixed.svg",
+        "tc": {
+          "alt": "冰火線二固定法六非坦站位",
+          "caption": "【固定法限定】六名非坦依圖固定，雙坦按亮嘴調整；若本輪選 5-1，勿採用本圖，請依該變體走位。"
+        },
+        "en": {
+          "alt": "Fixed Wyrmsbreath 2 six non-tank positions",
+          "caption": "FIXED STRATEGY ONLY. The six non-tanks keep these assigned positions; tanks flex according to glowing mouths. If this run uses 5-1, do not use this diagram."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -1413,7 +1697,20 @@
       "observe": "Dragons randomly take north-side halves; ice freezes and fire becomes Pyretic.",
       "why": "Move early to the opposite dragon: ice to black, fire to white; stop actions when Pyretic. Tanks lead their halves and use or save invulnerability according to the selected P7 variant."
     },
-    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p6-cauterize.svg",
+        "tc": {
+          "alt": "雙龍衝：白龍北西範例與冰火反色消除",
+          "caption": "白龍在北西只是範例；實際雙龍可能換邊。火找白龍並停止動作，冰找黑龍；雙坦在各自半場最前。"
+        },
+        "en": {
+          "alt": "Cauterize example with Hraesvelgr northwest and opposite-element soaks",
+          "caption": "Hraesvelgr northwest is only an example; the dragons can swap sides. Fire finds Hraesvelgr and stops actions, ice finds Nidhogg. Tanks remain foremost in their halves."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -1521,7 +1818,20 @@
       "observe": "Red sword means out, blue means in. Three initial exaflare origins show subsequent travel.",
       "why": "Wait for the rear blast, step into its cleared origin, then retreat behind the boss to avoid needing to solve all front arrows."
     },
-    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p7-exa.svg",
+        "tc": {
+          "alt": "百京火光劍：王面北的地火首炸後移動圖",
+          "caption": "圖為王朝北的例子；若朝南，跟實際王面向旋轉。先躲火冰刀，後方首炸後才進剛炸區，再往後退。"
+        },
+        "en": {
+          "alt": "Exaflares: first-blast movement with boss facing north",
+          "caption": "The boss faces north in this example; rotate with actual facing if south. Avoid the fire/ice sword first, then enter the cleared rear explosion and retreat farther behind."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -1615,7 +1925,31 @@
       "observe": "Three towers receive repeated hits, and the first overlaps the red/blue sword. Later cycles may use 116.",
       "why": "Start in the intersection of your tower and sword-safe area, then stay in the tower. 332 and 116 have different counts; in 116 tanks take separate towers with mitigation/invulnerability."
     },
-    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p7-towers.svg",
+        "tc": {
+          "alt": "死亡輪迴劍 332：前側兩座紅塔各三人、後方藍塔雙坦",
+          "caption": "【332】依王實際面向分前後；圖僅畫王面北的三組。若此輪採 116，應使用另一張圖，兩套人數不可混。"
+        },
+        "en": {
+          "alt": "Akh Morn’s Edge 3-3-2: two forward red towers and rear two-tank blue tower",
+          "caption": "3-3-2 ONLY. Follow the actual boss facing; the shown layout faces north. If this round uses 1-1-6, use that diagram instead; do not mix tower counts."
+        }
+      },
+      {
+        "path": "guides/dsr/images/p7-116.svg",
+        "tc": {
+          "alt": "死亡輪迴劍 116：六非坦、全減坦、無敵坦示意",
+          "caption": "【116】六非坦同塔、另一前塔全減坦、後藍塔無敵坦；依當前王面向調整。只有本輪選 116 才參照這張。"
+        },
+        "en": {
+          "alt": "Akh Morn’s Edge 1-1-6: six non-tanks, full-mitigation tank and invulnerability tank",
+          "caption": "1-1-6 ONLY. Six non-tanks share one forward tower, the full-mitigation tank takes the other, and the invulnerability tank takes the rear tower. Rotate with the actual facing."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -1641,7 +1975,20 @@
       "observe": "Three proximity meteors explode sequentially; the first overlaps the fire/ice sword.",
       "why": "Begin far from the first meteor while respecting the sword safe zone, then move toward each cleared side away from the next meteor."
     },
-    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p7-giga.svg",
+        "tc": {
+          "alt": "十億火光劍三顆隕石爆炸次序與移動示例",
+          "caption": "只示意三次爆炸的走法，起點隨實際首顆隕石及火冰刀變動。遠離下一顆爆心，等上一顆炸完再移動。"
+        },
+        "en": {
+          "alt": "Gigaflare’s Edge three sequential meteor explosions and movement example",
+          "caption": "The route illustrates blast order only. Your starting point depends on the actual first meteor and sword AoE. Move away from the next impact after each blast resolves."
+        }
+      }
+    ]
   },
   {
     "raid": "dsr",
@@ -1701,7 +2048,20 @@
       "observe": "Read your 1–4 order, two towers and two tethers; tether and tower numbers differ by two.",
       "why": "Use same-number priority clockwise from A, with tethers heading to tower-free directions. Previous holders wait for handoff; others avoid intercepting."
     },
-    "source": "src/content/raids/top/guide/p1.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p1.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p1-loop.svg",
+        "tc": {
+          "alt": "循環程式 A／D 塔及接線示例",
+          "caption": "A、D 塔只是圖例；同號高低順位按 A 順時針取實際塔位或空位，不能把 B、C 接線當每輪固定答案。"
+        },
+        "en": {
+          "alt": "Program Loop example with towers at A and D",
+          "caption": "A/D towers are an example. High/low priority resolves actual towers or empty slots clockwise from A; B/C tether positions are not fixed each round."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -1779,7 +2139,20 @@
       "observe": "Same-number players split by priority. The first flame cone sets group sides and rotation is random. Floor puddles differ from numbered guided missiles.",
       "why": "Follow the rotating safe lane; missile targets exit inward and return outside while the other three share a boss-origin line. Never return through recorded puddles."
     },
-    "source": "src/content/raids/top/guide/p1.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p1.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p1-panto.svg",
+        "tc": {
+          "alt": "全能之主上下／左右分組與安全帶旋轉",
+          "caption": "兩種起始分組示例，依第一個火扇決定起點與實際旋轉方向；飛彈輪到才暫時離隊。"
+        },
+        "en": {
+          "alt": "Pantokrator north/south and west/east groups and safe lanes",
+          "caption": "Two illustrated starting groups. Read the first fire cone and actual rotation; peel off only for your assigned missile."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -1809,7 +2182,20 @@
       "observe": "Five diffuse cannons aim at the farthest two, while non-tank lasers target two successive batches.",
       "why": "Tanks stack far north with invulnerability, and six keep separate angles so the two attack types do not overlap."
     },
-    "source": "src/content/raids/top/guide/p1.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p1.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p1-ending.svg",
+        "tc": {
+          "alt": "五連擴散波動砲雙坦北與六非坦散開方位",
+          "caption": "雙坦在北外成最遠兩位，非坦依固定角度散開。圖為方位分工，仍按當下距離及實際點名判斷。"
+        },
+        "en": {
+          "alt": "Diffuse Wave Cannon fixed tank and non-tank directions",
+          "caption": "The two tanks stay north and farthest; non-tanks spread by their assigned angles. The image is a position plan; check actual distances and targets."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -1853,7 +2239,20 @@
       "observe": "Each symbol appears on two players; glitch type determines later distance requirements.",
       "why": "Compare shared priority within each symbol, high left and low right. Four different symbols per side enable later swaps."
     },
-    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p2-sony.svg",
+        "tc": {
+          "alt": "協作程式 PT 同符號左右順位與近遠線排法",
+          "caption": "以實際眼睛為新北。高左低右；近線同序，遠線右組倒序。圖中的符號排列是分工規則，不是職位點名。"
+        },
+        "en": {
+          "alt": "Party Synergy symbol priorities and Mid/Remote Glitch orders",
+          "caption": "Use the actual eye as new north. High left, low right; Mid uses matching order, Remote reverses the right group. The symbols show assignment rules, not fixed job targets."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -1897,7 +2296,20 @@
       "observe": "Use the eye as new north, with personal AoEs and Mid/Remote Glitch distances.",
       "why": "Mid uses matching order; Remote reverses the right side to stretch pairs. Use the correct ring or wall while avoiding beams and overlapping circles."
     },
-    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p2-sony.svg",
+        "tc": {
+          "alt": "協作程式 PT 同符號左右順位與近遠線排法",
+          "caption": "以實際眼睛為新北。高左低右；近線同序，遠線右組倒序。圖中的符號排列是分工規則，不是職位點名。"
+        },
+        "en": {
+          "alt": "Party Synergy symbol priorities and Mid/Remote Glitch orders",
+          "caption": "Use the actual eye as new north. High left, low right; Mid uses matching order, Remote reverses the right group. The symbols show assignment rules, not fixed job targets."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -1921,7 +2333,20 @@
       "observe": "Two Spotlight targets appear; three clustered M clones define new north and outer blade circles leave gaps.",
       "why": "If both marks are on one side, swap the lower target with their symbol partner for four-player stacks. Use knockback to reach the correct gaps while keeping glitch distances."
     },
-    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p2-knockback.svg",
+        "tc": {
+          "alt": "三男新北、近遠線擊退後雙分攤站位",
+          "caption": "三名集中男分身方向才是新北，近線／遠線右組落點不同；讀實際故障類型與聚光燈點名，必要時同符號交換。"
+        },
+        "en": {
+          "alt": "Discharger knockback and stack destinations for Mid/Remote Glitch",
+          "caption": "Use the actual three clustered male clones as new north. Right-group destinations differ for Mid and Remote; check Glitch and Spotlight targets and perform the matching-symbol swap if required."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -1947,7 +2372,20 @@
       "observe": "Sagittarius Arrow aims at a random player; diagonal clones produce tank tethers.",
       "why": "Stack to bait the arrow, then MT intercepts upper and ST lower tether, aiming large cones outward. Others avoid early dispersal."
     },
-    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p2-lb.svg",
+        "tc": {
+          "alt": "協作程式 LB 天箭引導與雙坦上下接線圖",
+          "caption": "以圖示相對方向理解 MT 上半、ST 下半截線，全隊先疊引天箭再閃避，不提早散開；分身的實際對角位置會變。"
+        },
+        "en": {
+          "alt": "Limitless Synergy Sagittarius Arrow bait and tank tether split",
+          "caption": "Use the relative layout for MT upper and ST lower tether interception. Stack to bait the arrow before dodging; actual diagonal clone positions can vary."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2007,7 +2445,20 @@
       "observe": "Expanding rings and two staggered arm waves overlap with final purple spreads and white pairs.",
       "why": "Use cleared first-arm locations to dodge the second wave, avoid persistent center damage, keep white pairs together and purple targets spread."
     },
-    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p2-transition.svg",
+        "tc": {
+          "alt": "轉場小運動會：鎖鏈／禁止雙人分攤及攻擊單人散開",
+          "caption": "只作最後分工的方向參考，讀實際紫圈、白圈、無狀態及手臂爆炸先後；兩人分攤同步移動，不固定站死圖點。"
+        },
+        "en": {
+          "alt": "Intermission paired stacks and solo spreads by assigned marks",
+          "caption": "These are reference directions for the final assignment. Read actual purple, white and unmarked roles and arm timing; partners move together instead of standing on a fixed diagram coordinate."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2067,7 +2518,20 @@
       "observe": "Four roles rotate: defamation, remote tether, stack and local tether. Read rot color; tower locations can change.",
       "why": "Defamation goes outside its matching tower, stacks inside, and tether players take assigned hits. In cycle four local players also stack to preserve immunity for Critical Error."
     },
-    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p3-towers.svg",
+        "tc": {
+          "alt": "Hello, World：紅藍四塔、大圈／小圈與兩種連線示例",
+          "caption": "圖例假定紅色大圈在北；實際塔色方向會變。大圈同色塔外、分攤同色塔內；第四輪紅綠線改去小圈分攤。"
+        },
+        "en": {
+          "alt": "Hello, World towers, large/stack circles and Local/Remote tethers",
+          "caption": "This example puts the red large circle north; actual tower color and direction vary. Large-circle holders use the outer matching tower, stacks the inner; Local tethers join the stack in round four."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2093,7 +2557,20 @@
       "observe": "Rot transfers by touching the correct holder after towers, not automatically; touching the other color can overwrite it.",
       "why": "Local tether receives defamation rot, Remote receives stack rot, then separate. No rot transfer is required in cycle four."
     },
-    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p3-towers.svg",
+        "tc": {
+          "alt": "Hello, World 藍線對應分攤、紅綠線對應大圈的位置關係",
+          "caption": "此圖是塔判定前的分工示意，用來辨認傳毒對象：紅綠線接大圈毒，藍線接分攤毒。塔後須接觸實際同伴，不能照抄圖中坐標。"
+        },
+        "en": {
+          "alt": "Hello, World relationship of Remote tethers to stack holders and Local tethers to large circles",
+          "caption": "This is the pre-tower layout to identify poison transfer partners: Local takes large-circle poison; Remote takes stack poison. After towers, touch your actual partner rather than copying diagram coordinates."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2159,7 +2636,20 @@
       "observe": "The boss and three players each fire a half-plane; a player’s lit monitor side determines the shot.",
       "why": "Moogle’s mirrored swap uses the safe half, with two targets per shot and space for personal AoEs. Facing is not the same as monitor direction."
     },
-    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p3-monitors.svg",
+        "tc": {
+          "alt": "小電視鏡像換邊式：王向右時的三人電視與五名無點名位置",
+          "caption": "圖例是王朝右半場掃射；往左則左右鏡像。按本輪實際小電視者、優先序及電視亮側分配，讓每道掃射命中兩人。"
+        },
+        "en": {
+          "alt": "Oversampled Wave Cannon mirrored positioning with boss shooting right",
+          "caption": "This example assumes the boss sweeps right; mirror left/right when it sweeps left. Use actual monitor assignments, priority and lit sides so each beam hits two players."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2235,7 +2725,20 @@
       "observe": "Wave Cannon fires eight lines at actual player positions, then remembers those directions for delayed repeats.",
       "why": "Bait far enough apart to avoid overlap and leave the original lanes once the first hits lock."
     },
-    "source": "src/content/raids/top/guide/p4.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p4.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p4-wave.svg",
+        "tc": {
+          "alt": "藍屏八方引導及 C 點兩側雙直線分攤",
+          "caption": "圖左是八方引導方向、圖右為兩組分攤。先確認首擊鎖定與延遲重射，再按兩個實際分攤點名分組；同側雙點名時南點交換。"
+        },
+        "en": {
+          "alt": "Blue Screen eight-way baits and two line stacks on either side of C",
+          "caption": "The left shows eight bait directions and the right both stacks. Confirm saved directions and delayed shots, then use the two actual stack targets; if both are on the same side, the southern target swaps."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2267,7 +2770,20 @@
       "observe": "Delayed cannons reuse prior bait lanes; two random stack targets require separate groups.",
       "why": "Use gaps left/right of C. If both targets are on one side, swap the lower target with the opposite group’s last player for four per line."
     },
-    "source": "src/content/raids/top/guide/p4.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p4.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p4-wave.svg",
+        "tc": {
+          "alt": "藍屏八方引導及 C 點兩側雙直線分攤",
+          "caption": "圖左是八方引導方向、圖右為兩組分攤。先確認首擊鎖定與延遲重射，再按兩個實際分攤點名分組；同側雙點名時南點交換。"
+        },
+        "en": {
+          "alt": "Blue Screen eight-way baits and two line stacks on either side of C",
+          "caption": "The left shows eight bait directions and the right both stacks. Confirm saved directions and delayed shots, then use the two actual stack targets; if both are on the same side, the southern target swaps."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2343,7 +2859,20 @@
       "observe": "Use the eye as north, green tethers toward Beetle and blue toward Final, and inspect fist colors.",
       "why": "Blue breaks at distance; green breaks by proximity. Break inner blue first. Swap outer fists only when colors match so opposite colors collide; stagger breaks."
     },
-    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p5-delta.svg",
+        "tc": {
+          "alt": "一運以眼為北，綠藍線內外組方向",
+          "caption": "圖為相對方向，先找實際眼睛、甲蟲與 Final；拳頭同色才由外組交換，不能依圖預判本輪線色／拳頭。"
+        },
+        "en": {
+          "alt": "Delta orientation from the eye, with inner/outer green and blue tether groups",
+          "caption": "This is a relative layout. Find the actual eye, Beetle and Final; outer groups swap only for same-color fists. Actual tethers and fist colors vary."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2451,7 +2980,20 @@
       "observe": "Beetle’s Swivel Cannon determines the safe half; each Near/Distant World bounce measures from the previous victim.",
       "why": "Arrange the six recipients as nearest/farthest chains and exclude two players, creating the correct stacks for the next run."
     },
-    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p5-delta-world.svg",
+        "tc": {
+          "alt": "一運南側安全範例與近遠世界接力站位",
+          "caption": "圖為南側安全的例子；北側安全時上下鏡像。讀甲蟲側掃及實際近遠世界、已斷／長綠線條件來分工。"
+        },
+        "en": {
+          "alt": "Delta World passes with south safe example",
+          "caption": "The south-safe case is illustrated; mirror north/south if north is safe. Read the actual Beetle sweep, World debuffs and which green tethers are already broken or long."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2501,7 +3043,20 @@
       "observe": "Rotate from the original eight-way spot between markers. Towers require one or two players and some sit between markers.",
       "why": "Inspect your adjacent towers and prioritize the two-person option. Use forced knockback to land correctly; the tower behind you may be real for someone else."
     },
-    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p5-sigma.svg",
+        "tc": {
+          "alt": "二運故障中六塔與故障遠五塔的半格、鄰塔選擇",
+          "caption": "兩圖分別示意中線及遠線；按實際塔數、自己相鄰兩標附近及雙人塔優先規則選塔。不可將自己的後方塔當全團假塔。"
+        },
+        "en": {
+          "alt": "Sigma Mid Glitch six towers and Remote Glitch five towers, adjacent selection",
+          "caption": "The panels show Mid and Remote. Use actual towers near your adjacent marks and prioritize doubles; a tower behind you can still be needed by a teammate."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2551,7 +3106,20 @@
       "observe": "Read Dynamis stacks, worlds, F position and rear laser rotation.",
       "why": "Mark one-stack non-world players by assignment; two bait arms without taking worlds so those needing stacks can receive bounces. Read F blades/staff while rotating."
     },
-    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p5-sigma-world.svg",
+        "tc": {
+          "alt": "二運二傳雷射旋轉結束的世界接力站位",
+          "caption": "此圖是旋轉結束後的相對站位，不是正在旋轉時的安全地板。讀實際潛能量、自己標記、F 方向和背環雷射決定如何轉入。"
+        },
+        "en": {
+          "alt": "Sigma second World pass after rear laser rotation",
+          "caption": "This is the relative layout after rotation, not a safe-floor prediction while lasers rotate. Read actual Dynamis, marks, F position and rear laser rotation to get there."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2601,7 +3169,31 @@
       "observe": "Third pass reads first/second world order and Dynamis; fourth reserves worlds for players below three stacks while two three-stack players take Beetle tethers.",
       "why": "Keep future world starters from reaching three too early. In fourth pass, full-stack baiters intercept and spread their tethers; six others form distance chains."
     },
-    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p5-omega-third.svg",
+        "tc": {
+          "alt": "三運三傳面向小電視標記站位",
+          "caption": "【三傳限定】麻將 1 先傳，按實際潛能量及小電視危險側決定攻擊／禁止／鎖鏈標記分工，不固定到絕對方向。"
+        },
+        "en": {
+          "alt": "Omega third pass markers facing the monitor",
+          "caption": "THIRD PASS ONLY. Mahjong 1 resolves first; use actual Dynamis stacks and monitor danger side to assign marks and rotate the layout."
+        }
+      },
+      {
+        "path": "guides/top/images/p5-omega-fourth.svg",
+        "tc": {
+          "alt": "三運四傳面向甲蟲，三層者接雙線",
+          "caption": "【四傳限定】麻將 2 傳世界，已三層的玩家接甲蟲雙線不接世界；依實際甲蟲方向及標記調整。"
+        },
+        "en": {
+          "alt": "Omega fourth pass facing Beetle and three-stack tether assignments",
+          "caption": "FOURTH PASS ONLY. Mahjong 2 carries World; players already at three stacks intercept Beetle tethers and do not take World. Rotate by actual Beetle direction and marks."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2757,7 +3349,20 @@
       "observe": "Cosmo Arrow alternates two patterns: cross outward and perimeter inward. The first telegraph sets the starting safe lane.",
       "why": "Cross only after the real hit, alternating moves and holds. The second set adds eight-way lasers, so do not reuse the first grouped route."
     },
-    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p6-arrow.svg",
+        "tc": {
+          "alt": "宇宙天箭十字先／外圈先與第二次八方圖",
+          "caption": "先看本輪第一個預兆，再等實際首擊；八方分離圖只用在第二次天箭，第一次除 MT 外依攻略走共同斜線。"
+        },
+        "en": {
+          "alt": "Cosmo Arrow cross-first / outer-first examples and second-arrow clock positions",
+          "caption": "Read this run’s initial cue and wait for the actual first hit. The clock spread applies to the second Arrow only; on the first Arrow, the seven non-MT players follow the shared diagonal route."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2831,7 +3436,20 @@
       "observe": "Identify the first outer arrow and rotation. Exaflares advance independently, while yellow puddles snapshot player positions and detonate later.",
       "why": "Move opposite rotation for the first two drops, then turn to follow the pattern. Wait for each puddle snapshot; early dispersal blocks safe routes."
     },
-    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p6-bait.svg",
+        "tc": {
+          "alt": "限制解除順時針地火、六圈誘導及 C 點直線分攤",
+          "caption": "左圖以順時針為例，逆時針鏡像；第六圈後若接波動砲才照右圖 C 點擋槍，若接宇宙龍炎則雙坦入內、六人在外。"
+        },
+        "en": {
+          "alt": "Unlimited Wave Cannon clockwise AoEs, six baits and C line stack",
+          "caption": "Left is a clockwise example; mirror for counterclockwise. Use the C line stack on the right only when Wave Cannon follows. If Cosmo Dive follows, tanks go inside and six stack outside."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2877,7 +3495,20 @@
       "observe": "The first two players in the Wave Cannon line stack take heavier hits.",
       "why": "Line up at south C with tanks in front and six behind. Coordinate mitigation and healing; never substitute non-tanks at the front."
     },
-    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p6-bait.svg",
+        "tc": {
+          "alt": "限制解除順時針地火、六圈誘導及 C 點直線分攤",
+          "caption": "左圖以順時針為例，逆時針鏡像；第六圈後若接波動砲才照右圖 C 點擋槍，若接宇宙龍炎則雙坦入內、六人在外。"
+        },
+        "en": {
+          "alt": "Unlimited Wave Cannon clockwise AoEs, six baits and C line stack",
+          "caption": "Left is a clockwise example; mirror for counterclockwise. Use the C line stack on the right only when Wave Cannon follows. If Cosmo Dive follows, tanks go inside and six stack outside."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2909,7 +3540,20 @@
       "observe": "After central puddles, two rounds of personal meteors each mark two batches, alongside two large meteors and smaller ones.",
       "why": "Stack to bait the puddle then spread, swapping MT/D3. Maintain separation for both batches rather than returning to center early."
     },
-    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p6-meteor.svg",
+        "tc": {
+          "alt": "宇宙流星 MT/D3 換位、LB 及 D3 有無距離衰減兩種分配",
+          "caption": "MT、D3 互換；D4 中央法系 LB3，D3 北往南遠敏 LB3。最後兩圖是 D3 有／無距離衰減的不同分攤方向，依本輪點名選其一。"
+        },
+        "en": {
+          "alt": "Cosmo Meteor MT/D3 swap, LB positions and both D3 flare outcomes",
+          "caption": "Swap MT/D3; D4 uses caster LB3 at center and D3 uses ranged LB3 north-to-south. The final panels show D3 with/without a flare; choose the one matching actual marks."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2931,7 +3575,20 @@
       "observe": "Small meteors need area damage while two large meteors lie north/south.",
       "why": "Caster LB3 covers central small meteors; D3 uses ranged LB3 from A toward C to hit both large meteors."
     },
-    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p6-meteor.svg",
+        "tc": {
+          "alt": "宇宙流星 MT/D3 換位、LB 及 D3 有無距離衰減兩種分配",
+          "caption": "MT、D3 互換；D4 中央法系 LB3，D3 北往南遠敏 LB3。最後兩圖是 D3 有／無距離衰減的不同分攤方向，依本輪點名選其一。"
+        },
+        "en": {
+          "alt": "Cosmo Meteor MT/D3 swap, LB positions and both D3 flare outcomes",
+          "caption": "Swap MT/D3; D4 uses caster LB3 at center and D3 uses ranged LB3 north-to-south. The final panels show D3 with/without a flare; choose the one matching actual marks."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
@@ -2953,7 +3610,20 @@
       "observe": "Three proximity markers overlap a five-person stack while D3 may be animation-locked after ranged LB.",
       "why": "If D3 is marked, keep them at A, send other proximity players B/D and five to C. Otherwise five stack A and markers go B/C/D; keep proximity targets far apart."
     },
-    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/top/images/p6-meteor.svg",
+        "tc": {
+          "alt": "宇宙流星 MT/D3 換位、LB 及 D3 有無距離衰減兩種分配",
+          "caption": "MT、D3 互換；D4 中央法系 LB3，D3 北往南遠敏 LB3。最後兩圖是 D3 有／無距離衰減的不同分攤方向，依本輪點名選其一。"
+        },
+        "en": {
+          "alt": "Cosmo Meteor MT/D3 swap, LB positions and both D3 flare outcomes",
+          "caption": "Swap MT/D3; D4 uses caster LB3 at center and D3 uses ranged LB3 north-to-south. The final panels show D3 with/without a flare; choose the one matching actual marks."
+        }
+      }
+    ]
   },
   {
     "raid": "top",
