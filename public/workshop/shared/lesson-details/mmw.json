@@ -1,0 +1,3125 @@
+[
+  {
+    "raid": "m7s",
+    "phase": "p2",
+    "id": "m7s-p2-firsttether",
+    "match": {
+      "tc": [
+        "荊棘生死戰"
+      ],
+      "en": [
+        "Thorny Deathmatch"
+      ]
+    },
+    "tc": {
+      "observe": "這次只有王所在牆的主坦連線；真正的另外兩面牆接線是稍後樓體。",
+      "why": "MT 維持最高仇恨，後續核爆坦帶遠、人群去對側，不要現在就安排 D3／D4 接還沒出現的線。"
+    },
+    "en": {
+      "observe": "This first Thorny Deathmatch only tethers MT to the boss wall. The additional walls belong to the later Demolition mechanic.",
+      "why": "MT keeps highest enmity. Then deal with the marked tank’s proximity blast; D3/D4 do not claim nonexistent tethers yet."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p5",
+    "id": "m6s-p5-wingmark",
+    "match": {
+      "tc": [
+        "翅膀標記"
+      ],
+      "en": [
+        "Wingmark"
+      ]
+    },
+    "tc": {
+      "observe": "玩家的翅膀標記歸零會依自身面向飛 34 米，不能在空中修正。",
+      "why": "知道真正安全角後到其對角，把角色面向安全角才等倒數結束；不能把畫上翼彈的固定右飛當自己的飛行方向。"
+    },
+    "en": {
+      "observe": "Your Wingmark launches you 34y along your facing when its timer expires; you cannot steer in flight.",
+      "why": "After finding the safe corner, start opposite and face it before expiry. Your facing-based flight is separate from the painted bomb’s fixed travel direction."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p5"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p1",
+    "id": "m6s-p1-wingmark",
+    "match": {
+      "tc": [
+        "翅膀標記"
+      ],
+      "en": [
+        "Wingmark"
+      ]
+    },
+    "tc": {
+      "observe": "玩家的翅膀標記歸零會依自身面向飛 34 米，不能在空中修正。",
+      "why": "知道真正安全角後到其對角，把角色面向安全角才等倒數結束；不能把畫上翼彈的固定右飛當自己的飛行方向。"
+    },
+    "en": {
+      "observe": "Your Wingmark launches you 34y along your facing when its timer expires; you cannot steer in flight.",
+      "why": "After finding the safe corner, start opposite and face it before expiry. Your facing-based flight is separate from the painted bomb’s fixed travel direction."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p1"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p3",
+    "id": "m5s-p3-bosscleave",
+    "match": {
+      "tc": [
+        "王的左右刀"
+      ],
+      "en": [
+        "Boss left/right cleave"
+      ]
+    },
+    "tc": {
+      "observe": "兩組蛙刀已判定，這次只有王依面向出的半場刀。",
+      "why": "看王面向與出刀側，移到剩下的半場；不再使用剛才兩蛙交集推算四分之一。"
+    },
+    "en": {
+      "observe": "Both frog pairs have resolved; now only the boss cleaves a half based on its facing.",
+      "why": "Read the boss cue and move into the remaining half rather than applying the earlier frog-quarter intersection."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p3"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p2",
+    "id": "m5s-p2-pull",
+    "match": {
+      "tc": [
+        "MT 拉王至南方"
+      ],
+      "en": [
+        "MT pulls boss south"
+      ]
+    },
+    "tc": {
+      "observe": "王放入 A／B 面，效果稍後才結算；目標圈恢復身位限制時 MT 可把王帶到南側。",
+      "why": "先記下 A／B 面再靠近南側處理地火；北側地火往南走，第一拍近戰能留南側，第二拍沿轉彎缺口重新站位。"
+    },
+    "en": {
+      "observe": "The selected A/B side will resolve later. MT can pull south when the boss regains its positional hitbox.",
+      "why": "Remember the selected side and follow the advancing puddles. Melee positions can stay south for the first beat, then follow the curved safe lane on the second."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p2"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p7",
+    "id": "m8s-p7-starcleaver",
+    "match": {
+      "tc": [
+        "剛刃一閃・終"
+      ],
+      "en": [
+        "Starcleaver (enrage)"
+      ]
+    },
+    "tc": {
+      "observe": "最後一輪八連光彈結束後是剛刃一閃・終，這次是狂暴，不是之前可換島躲過的拆島。",
+      "why": "前五輪利用指定分攤和坦克減傷是為了留存平台與時間；實戰必須在狂暴結算前擊倒王。"
+    },
+    "en": {
+      "observe": "After the final Howling Eight comes Starcleaver, the enrage rather than an ordinary platform destruction.",
+      "why": "The five stack assignments conserve platforms, mitigation and time. The real fight must end before enrage resolves."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p4"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p1",
+    "id": "m8s-p1-tower",
+    "match": {
+      "tc": [
+        "第二次擊退",
+        "四座單人塔",
+        "四道拉遠線"
+      ],
+      "en": [
+        "second knockback",
+        "four solo towers",
+        "four stretched tethers"
+      ]
+    },
+    "tc": {
+      "observe": "第二次擊退後有線組須拉長連線，無線組各踩一塔。線短會重傷，拉遠後仍有扇形。",
+      "why": "讓有線者走到狼首對側並把扇形導過塔間空隙，沒線者按塔位落點，不能兩組都去踩塔。"
+    },
+    "en": {
+      "observe": "After the second knockback, tethered players stretch tethers while untethered players take solo towers. A stretched tether still produces a cone.",
+      "why": "Stretch toward the opposite wolf side and angle cones between towers; untethered players land at their assigned towers."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p1"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-expanded",
+    "match": {
+      "tc": [
+        "避開冰花米字線"
+      ],
+      "en": [
+        "Dodge flower star lines"
+      ]
+    },
+    "tc": {
+      "observe": "四輪追蹤圈離開後會擴大，冰花從原落點打八向米字線。",
+      "why": "先取兩種危險區以外的空間，再集合八人分攤，別為了集合提前進危險區。"
+    },
+    "en": {
+      "observe": "Tracking puddles expand after the fourth bait; flowers emit eight-way lines from their placements.",
+      "why": "Find a gap safe from both before the party stack rather than rushing through hazards to regroup."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p2",
+    "id": "m7s-p2-pair",
+    "match": {
+      "tc": [
+        "種彈重擊",
+        "最後一組花線"
+      ],
+      "en": [
+        "Killer Seeds",
+        "Dodge final"
+      ]
+    },
+    "tc": {
+      "observe": "第五輪改成二二分攤，分攤落點仍留下冰花，牆線同時解除。",
+      "why": "依固定搭檔分攤後離開米字線即可，不再按奇偶分散跑。"
+    },
+    "en": {
+      "observe": "The fifth round becomes pair stacks and still leaves flowers; wall tethers end at this point.",
+      "why": "Join your assigned partner, then leave the final flower lines rather than continuing odd/even spreads."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-dual",
+    "match": {
+      "tc": [
+        "雙持石製武器",
+        "藤蔓金臂鉤"
+      ],
+      "en": [
+        "Stoneringer 2",
+        "Lashing Lariat"
+      ]
+    },
+    "tc": {
+      "observe": "先看哪把武器發光、王連哪牆；中間掃擊以發光手側為危險側，第二把在新牆判定。",
+      "why": "兩把武器分開讀，中間先躲半場，不能用第一把的牆與安全距離推第二把。"
+    },
+    "en": {
+      "observe": "Read the glowing weapon and tethered wall. The intermediate lariat hits the glowing arm's side, and weapon two resolves from a new wall.",
+      "why": "Treat each weapon separately with the intervening half-cleave; the first weapon's centre does not determine the second."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p2",
+    "id": "m7s-p2-wall",
+    "match": {
+      "tc": [
+        "石製武器：",
+        "野蠻橫掃"
+      ],
+      "en": [
+        "Stoneringer:",
+        "Brutish Swing"
+      ]
+    },
+    "tc": {
+      "observe": "棒槌鋼鐵、長刀月環；王會跳到藤蔓所連的牆才打出武器。",
+      "why": "先記武器再讀目的牆，安全距離以新牆為中心，不是王目前所在地。"
+    },
+    "en": {
+      "observe": "Club means point-blank, sword means donut; the attack originates at the wall the boss tethers to.",
+      "why": "Memorise the weapon and then read the destination wall. The safe range is measured from the new wall, not the current boss location."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p4",
+    "id": "m6s-p4-tower",
+    "match": {
+      "tc": [
+        "第一輪塔",
+        "第一輪：等待",
+        "第二輪：",
+        "第二輪塔"
+      ],
+      "en": [
+        "First towers",
+        "First wave:",
+        "Second wave:"
+      ]
+    },
+    "tc": {
+      "observe": "兩輪塔都要先等雷圈鎖定再踩；第二輪可能四二二或全在南島，翅膀飛行取面向。",
+      "why": "由塔分布決定目的島與飛行方向；塔須剛好一人，因此先引雷再按分工踩塔。"
+    },
+    "en": {
+      "observe": "Both tower sets require baiting lightning first; second towers may be 4/2/2 or all south, with flight along facing.",
+      "why": "Read the tower distribution before aiming your flight. Bait lightning away, then fill each assigned tower with exactly one player."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p4"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p2",
+    "id": "m6s-p2-sand",
+    "match": {
+      "tc": [
+        "中央流沙"
+      ],
+      "en": [
+        "Central quicksand"
+      ]
+    },
+    "tc": {
+      "observe": "九株仙人掌封一角，兩補熱圈先結算，仙人掌後才開始下沉。",
+      "why": "以危險角為基準，補師分去兩側、六人去對角。留外圈即可同時避開熱圈、仙人掌與啟動的流沙。"
+    },
+    "en": {
+      "observe": "Nine cacti block one corner; healer heat spreads resolve before cactus hits and sinking sand.",
+      "why": "Use the blocked corner as north, healers split left/right and six players take the opposite corner; stay outside active quicksand."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p2"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p2",
+    "id": "m5s-p2-waves",
+    "match": {
+      "tc": [
+        "舞浪全開",
+        "4 拍節奏 · 雙人分攤",
+        "8 拍節奏 · 全員散開"
+      ],
+      "en": [
+        "Ride the Waves",
+        "Quarter Beats · pair stacks",
+        "Eighth Beats · spread all"
+      ]
+    },
+    "tc": {
+      "observe": "地火由北往南走，安全缺口到下半場會向內拐；四拍是二二、八拍是八散。",
+      "why": "沿當次缺口找自己的西／東列及南北層次，留出分散距離，別照舊列直跑。"
+    },
+    "en": {
+      "observe": "Puddles travel north to south and the gaps bend inward. Quarter Beats are pair stacks; Eighth Beats are spreads.",
+      "why": "Follow the current gap using your assigned lane and row, keeping sufficient spacing for spreads."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p2"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p1",
+    "id": "m5s-p1-raidwide",
+    "match": {
+      "tc": [
+        "全體攻擊",
+        "歡慶時刻"
+      ],
+      "en": [
+        "Raidwide ",
+        "Celebrate Good Times"
+      ]
+    },
+    "tc": {
+      "observe": "這是全場團傷，不是能靠走位躲避的攻擊。",
+      "why": "集合方便團補及減傷，完成後留意接下來的站位。"
+    },
+    "en": {
+      "observe": "This raidwide damage cannot be avoided by movement.",
+      "why": "Gather for healing and mitigation, then prepare the next formation."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p1"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p1",
+    "id": "m5s-p1-tank",
+    "match": {
+      "tc": [
+        "雙坦扇形"
+      ],
+      "en": [
+        "Double tank cones"
+      ]
+    },
+    "tc": {
+      "observe": "王選仇恨第一、第二各打一個扇形死刑；命中後還有持續傷害。",
+      "why": "雙坦拆開引導能讓兩個扇形不重疊，也避免掃到其他六人。"
+    },
+    "en": {
+      "observe": "The boss targets first and second in enmity with separate tankbuster cones, followed by damage over time.",
+      "why": "Separate the tanks' cones so neither overlaps the other tank or the rest of the party."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p1"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p1",
+    "id": "m5s-p1-record",
+    "match": {
+      "tc": [
+        "放入",
+        "左右刀"
+      ],
+      "en": [
+        "Select ",
+        "Left/right cleave"
+      ]
+    },
+    "tc": {
+      "observe": "先辨 A／B 面，再看第一刀指向；同側連續打數次，最後才反向。",
+      "why": "記住拍數才換半場，不要第一刀過後就跑到下一個危險側。"
+    },
+    "en": {
+      "observe": "Read the selected side and first cleave direction. Several same-side hits precede a reversed final hit.",
+      "why": "Count the repeated strikes instead of swapping halves after the first one."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p1"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p1",
+    "id": "m5s-p1-a",
+    "match": {
+      "tc": [
+        "播放 A 面"
+      ],
+      "en": [
+        "Play Side A"
+      ]
+    },
+    "tc": {
+      "observe": "A 面分別朝一坦、一補、一輸出打扇形。",
+      "why": "同職能集中在各自方向，扇形才不會交叉掃到其他職能。"
+    },
+    "en": {
+      "observe": "Side A targets one tank, one healer and one DPS with cones.",
+      "why": "Keeping each role type in its designated direction prevents cones crossing into another role's group."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p1"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p1",
+    "id": "m5s-p1-b",
+    "match": {
+      "tc": [
+        "播放 B 面"
+      ],
+      "en": [
+        "Play Side B"
+      ]
+    },
+    "tc": {
+      "observe": "B 面朝兩名補師打直線分攤。",
+      "why": "北、南各四人，補師是分攤中心；保持兩隊路線分離。"
+    },
+    "en": {
+      "observe": "Side B sends line stacks toward both healers.",
+      "why": "Four players per north/south group share one healer's line without overlapping the other group."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p1"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p1",
+    "id": "m5s-p1-spot",
+    "match": {
+      "tc": [
+        "熱舞邀請",
+        "熱舞地板"
+      ],
+      "en": [
+        "Dance invitation",
+        "Funky Floor"
+      ]
+    },
+    "tc": {
+      "observe": "倒數分 24／32 秒，棋盤交替安全；外燈看初始先亮危險的兩個角。內圈短秒取初始危險但沒燈的格，長秒取初始危險且有燈的格。",
+      "why": "棋盤每四秒反相，外燈八秒、內燈十六秒循環。兩次都在初始反相時結算，長短秒內燈才會落在不同格；一盞燈同刻只能一人。"
+    },
+    "en": {
+      "observe": "Read the 24/32s timers. Outer spotlights end at the two corners initially dangerous; inner short timers use the initially dangerous unlit tile, and long timers use the initially dangerous lit tile.",
+      "why": "The floor reverses every four seconds, while the outer and inner lights cycle every eight and sixteen seconds. Both checks use the reversed floor, but the longer inner timer returns to the starting tile. Only one player resolves each spotlight at a time."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p1"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p1",
+    "id": "m5s-p1-inout",
+    "match": {
+      "tc": [
+        "內翻外轉",
+        "外翻內轉"
+      ],
+      "en": [
+        "Inside Out",
+        "Outside In"
+      ]
+    },
+    "tc": {
+      "observe": "技能名決定先鋼鐵還是月環，但棋盤仍持續交替。",
+      "why": "先找符合該拍距離的安全格，而不是只照燈的路線走。"
+    },
+    "en": {
+      "observe": "The cast determines the point-blank/donut order while the floor continues alternating.",
+      "why": "Choose a tile safe for both the current radial attack and the floor pattern."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p1"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p1",
+    "id": "m5s-p1-fever",
+    "match": {
+      "tc": [
+        "鋼鐵＋扇形",
+        "月環＋扇形",
+        "第九拍"
+      ],
+      "en": [
+        "Point-blank + cone",
+        "Donut + cone",
+        "Beat 9"
+      ]
+    },
+    "tc": {
+      "observe": "每拍交替鋼鐵、月環，新扇形鎖一人，上一拍扇形還會重播。",
+      "why": "剛被點名者下一拍要避開原射線，留在自己半場相鄰位置；最後一發只有重播。"
+    },
+    "en": {
+      "observe": "Each beat alternates point-blank and donut while adding a targeted cone and replaying the previous cone.",
+      "why": "If you were just targeted, change to an adjacent position on your own half for the replay. The final beat is replay only."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p1"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p1",
+    "id": "m5s-p1-bomb",
+    "match": {
+      "tc": [
+        "青蛙",
+        "音頻炸彈"
+      ],
+      "en": [
+        "Frog ",
+        "bomb pairs"
+      ]
+    },
+    "tc": {
+      "observe": "音頻炸彈看剩餘秒數與 α／β，蛙指向哪邊就切哪邊，從西向東結算。",
+      "why": "同秒異色成對，細幅跨線可維持搭檔距離；同色重疊、落單或多組擠在一起都會出問題。"
+    },
+    "en": {
+      "observe": "Read remaining Alpha/Beta bomb timers and frog pointing directions; frogs resolve west to east.",
+      "why": "Pair opposite types with identical timers. Small sidesteps keep partners together without mixing other pairs."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p1"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p2",
+    "id": "m5s-p2-frog",
+    "match": {
+      "tc": [
+        "青蛙劃線",
+        "4 拍節奏 · 雙人",
+        "8 拍節奏 · 分散"
+      ],
+      "en": [
+        "Frog lines",
+        "Quarter Beats · pairs",
+        "Eighth Beats · spread"
+      ]
+    },
+    "tc": {
+      "observe": "看南北向青蛙折返：向外分開，A／C 寬區安全；向內合攏，B／D 寬區安全。",
+      "why": "兩對蛙畫互補形狀，只要讀其中一對便可判斷安全區。四拍是此段專用搭檔分攤，八拍按區散開；不要沿用地火搭檔。"
+    },
+    "en": {
+      "observe": "Watch the north-south frogs turn: outward gives A/C safe sectors; inward gives B/D safe sectors.",
+      "why": "The other pair forms the complementary pattern. Use the frog-specific pairs for Quarter Beats and spread within assigned sectors for Eighth Beats, not the Ride the Waves partner map."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p2"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p2",
+    "id": "m5s-p2-spotfrog",
+    "match": {
+      "tc": [
+        "激熱夜舞廳"
+      ],
+      "en": [
+        "Disco Infernal"
+      ]
+    },
+    "tc": {
+      "observe": "短秒去外燈，長秒到內蛙旁；蛙會找最近玩家打扇形，燈和扇形同時結算。",
+      "why": "固定色區內讓一人引導、一人踩燈，下一輪交換；不能重吃扇形的易傷。"
+    },
+    "en": {
+      "observe": "Short timers take outer spotlights while long timers bait inner frogs, which target the nearest player. Both resolve together.",
+      "why": "Each colour pair separates baiter and spotlight soaks, then swaps jobs to avoid taking a second cone under vulnerability."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p2"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p2",
+    "id": "m5s-p2-encore",
+    "match": {
+      "tc": [
+        "返場夜狂熱",
+        "第九拍"
+      ],
+      "en": [
+        "Arcady Night Encore",
+        "Beat 9"
+      ]
+    },
+    "tc": {
+      "observe": "鋼鐵、月環交替，每拍有新扇形與上拍重播；最後只剩重播。",
+      "why": "沿本位內外移動時不要踩到上一拍射線，剛中扇形者先借鄰位。"
+    },
+    "en": {
+      "observe": "Point-blank and donut alternate with new cones and previous-cone replays; the last beat is replay only.",
+      "why": "Move radially on your assigned angle but leave the previous cone's line, using an adjacent spot after being targeted."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p2"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p2",
+    "id": "m5s-p2-frogcleave",
+    "match": {
+      "tc": [
+        "徹夜狂歡"
+      ],
+      "en": [
+        "All-night dance"
+      ]
+    },
+    "tc": {
+      "observe": "青蛙由西至東出刀，除了左右也會砍南北半場。",
+      "why": "看到指向就往對側短移，不要只用固定左右跑法。"
+    },
+    "en": {
+      "observe": "Frogs cleave west to east, now including north/south as well as east/west halves.",
+      "why": "Read each pointing direction individually rather than memorising left/right movement."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p2"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p2",
+    "id": "m5s-p2-record",
+    "match": {
+      "tc": [
+        "放入",
+        "定格與播放",
+        "播放 A 面",
+        "播放 B 面"
+      ],
+      "en": [
+        "Select A side",
+        "Select B side",
+        "Twist & Drop the Needle",
+        "Play Side A",
+        "Play Side B"
+      ]
+    },
+    "tc": {
+      "observe": "先處理連續半場刀，再看 A 面職能扇形或 B 面雙補直線分攤。",
+      "why": "最後一刀才反向；A 面靠同職能、B 面湊齊北南四四，避免不同判定互撞。"
+    },
+    "en": {
+      "observe": "Resolve repeated half-cleaves before Side A role cones or Side B healer line stacks.",
+      "why": "The final cleave reverses. Group by role for Side A and by north/south four-person groups for Side B."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p2"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p3",
+    "id": "m5s-p3-cleave",
+    "match": {
+      "tc": [
+        "青蛙左右刀"
+      ],
+      "en": [
+        "Frog cleave"
+      ]
+    },
+    "tc": {
+      "observe": "每組兩蛙各封半場，交集只剩四分之一；第二組安全區可能不變。",
+      "why": "兩組分開判斷，最後才讀王的左右刀，不要假設下一輪必須換區。"
+    },
+    "en": {
+      "observe": "Each pair's two half-cleaves leave a quarter of the arena; the second pair may leave the same quarter.",
+      "why": "Read each pair independently, then the boss's cleave. Don't assume the safe quarter always changes."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p3"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p3",
+    "id": "m5s-p3-lines",
+    "match": {
+      "tc": [
+        "劃線"
+      ],
+      "en": [
+        "Drawing lines"
+      ]
+    },
+    "tc": {
+      "observe": "畫線蛙向外分開封兩側，向內合攏封中央；內蛙同時朝最近玩家打扇形。",
+      "why": "引導者要靠自己固定斜角的蛙，又不能踏進畫線；兩輪交換坦補與輸出，避免重吃易傷。"
+    },
+    "en": {
+      "observe": "Outward turns cover the sides; inward turns cover the middle. Inner frogs simultaneously bait cones at closest players.",
+      "why": "Bait your assigned frog from the current safe strip, directing cones away from the waiting group. Tank/healer and DPS alternate."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p3"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p3",
+    "id": "m5s-p3-simultaneous",
+    "match": {
+      "tc": [
+        "青蛙與王"
+      ],
+      "en": [
+        "Frogs and boss"
+      ]
+    },
+    "tc": {
+      "observe": "兩蛙先提供北或南安全區，王同拍再把它切成東或西。",
+      "why": "取三道攻擊範圍之外的交集，才是安全的八分之一場。"
+    },
+    "en": {
+      "observe": "The frogs leave a northern or southern region, and the boss simultaneously cuts that into east or west.",
+      "why": "Intersect all three safe areas to identify the surviving eighth."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p3"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p3",
+    "id": "m5s-p3-floor",
+    "match": {
+      "tc": [
+        "熱舞場地"
+      ],
+      "en": [
+        "Funky Floor"
+      ]
+    },
+    "tc": {
+      "observe": "無聚光燈倒數，棋盤仍交替，四拍分攤、八拍分散還會疊鋼鐵／月環。",
+      "why": "各人維持自己的兩格區，分攤才短暫找搭檔，避免交錯跑位或分散圈重疊。"
+    },
+    "en": {
+      "observe": "There are no spotlight timers, but tiles alternate alongside pair stacks, spreads, and radial attacks.",
+      "why": "Keep your own two-tile lane; join your partner only for stacks to avoid crossing routes or overlapping spread circles."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p3"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p1",
+    "id": "m6s-p1-riot",
+    "match": {
+      "tc": [
+        "色彩暴亂"
+      ],
+      "en": [
+        "Color Riot"
+      ]
+    },
+    "tc": {
+      "observe": "王的高舉手打最近、低垂手打最遠；坦克身上的暖／冷標記決定下一次要吃異色。",
+      "why": "不是固定交換主副坦。高舉手同色就去遠處，其他六人靠王後方但不要搶最近或最遠。"
+    },
+    "en": {
+      "observe": "The raised hand hits the nearest player; the lowered hand hits the farthest. Tanks must alternate warm/cool damage types.",
+      "why": "This is not a fixed tank swap. Match your debuff to the raised hand to choose far or near, leaving both extremes to tanks."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p1"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p3",
+    "id": "m6s-p3-riot",
+    "match": {
+      "tc": [
+        "色彩暴亂"
+      ],
+      "en": [
+        "Color Riot"
+      ]
+    },
+    "tc": {
+      "observe": "王的高舉手打最近、低垂手打最遠；坦克身上的暖／冷標記決定下一次要吃異色。",
+      "why": "不是固定交換主副坦。高舉手同色就去遠處，其他六人靠王後方但不要搶最近或最遠。"
+    },
+    "en": {
+      "observe": "The raised hand hits the nearest player; the lowered hand hits the farthest. Tanks must alternate warm/cool damage types.",
+      "why": "This is not a fixed tank swap. Match your debuff to the raised hand to choose far or near, leaving both extremes to tanks."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p3"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p5",
+    "id": "m6s-p5-riot",
+    "match": {
+      "tc": [
+        "色彩暴亂"
+      ],
+      "en": [
+        "Color Riot"
+      ]
+    },
+    "tc": {
+      "observe": "王的高舉手打最近、低垂手打最遠；坦克身上的暖／冷標記決定下一次要吃異色。",
+      "why": "不是固定交換主副坦。高舉手同色就去遠處，其他六人靠王後方但不要搶最近或最遠。"
+    },
+    "en": {
+      "observe": "The raised hand hits the nearest player; the lowered hand hits the farthest. Tanks must alternate warm/cool damage types.",
+      "why": "This is not a fixed tank swap. Match your debuff to the raised hand to choose far or near, leaving both extremes to tanks."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p5"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p1",
+    "id": "m6s-p1-paint",
+    "match": {
+      "tc": [
+        "雙手塗鴉"
+      ],
+      "en": [
+        "Double Style"
+      ]
+    },
+    "tc": {
+      "observe": "看兩幅畫連到哪：普通爆彈原位炸，翼彈怪先向右飛 16 米再爆；其他圖的扇形或大圓也要一起考慮。",
+      "why": "先把兩招危險區疊起來只留一個安全角，注意翼彈的位移是怪物向右飛，不是玩家的翅膀標記方向。"
+    },
+    "en": {
+      "observe": "Read the linked paintings. Normal bombs explode in place; winged bomb paintings fly 16y right before exploding. Account for the other painting as well.",
+      "why": "Intersect the safe areas to identify one corner. The painted bomb travels right, independently of your own Wingmark flight."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p1"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p5",
+    "id": "m6s-p5-paint",
+    "match": {
+      "tc": [
+        "雙手塗鴉"
+      ],
+      "en": [
+        "Double Style"
+      ]
+    },
+    "tc": {
+      "observe": "看兩幅畫連到哪：普通爆彈原位炸，翼彈怪先向右飛 16 米再爆；其他圖的扇形或大圓也要一起考慮。",
+      "why": "先把兩招危險區疊起來只留一個安全角，注意翼彈的位移是怪物向右飛，不是玩家的翅膀標記方向。"
+    },
+    "en": {
+      "observe": "Read the linked paintings. Normal bombs explode in place; winged bomb paintings fly 16y right before exploding. Account for the other painting as well.",
+      "why": "Intersect the safe areas to identify one corner. The painted bomb travels right, independently of your own Wingmark flight."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p5"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p1",
+    "id": "m6s-p1-clash",
+    "match": {
+      "tc": [
+        "色彩衝擊"
+      ],
+      "en": [
+        "Color Clash"
+      ]
+    },
+    "tc": {
+      "observe": "兩槍代表四四、四槍代表二二，落地後以場心為北。",
+      "why": "預分不同角度或內外位置，讓各分攤不互相重疊。每次飛行都要重讀槍數。"
+    },
+    "en": {
+      "observe": "Two shots mean four-player stacks; four shots mean pairs. At landing, use centre as your north.",
+      "why": "Separate stack groups by angle or radial depth. Read the shot count anew every time."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p1"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p5",
+    "id": "m6s-p5-clash",
+    "match": {
+      "tc": [
+        "色彩衝擊"
+      ],
+      "en": [
+        "Color Clash"
+      ]
+    },
+    "tc": {
+      "observe": "兩槍代表四四、四槍代表二二，落地後以場心為北。",
+      "why": "預分不同角度或內外位置，讓各分攤不互相重疊。每次飛行都要重讀槍數。"
+    },
+    "en": {
+      "observe": "Two shots mean four-player stacks; four shots mean pairs. At landing, use centre as your north.",
+      "why": "Separate stack groups by angle or radial depth. Read the shot count anew every time."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p5"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p1",
+    "id": "m6s-p1-sticky",
+    "match": {
+      "tc": [
+        "黏黏慕斯怪"
+      ],
+      "en": [
+        "Sticky Mousse"
+      ]
+    },
+    "tc": {
+      "observe": "先隨機兩個非坦分散，命中後兩人被束縛；第二次變四四分攤。",
+      "why": "點名者先站定，其餘人根據當前王面向就近補足兩組四人，不讓束縛者追隊友。"
+    },
+    "en": {
+      "observe": "Two non-tanks receive spreads and are then rooted. The next hit requires four-player stacks.",
+      "why": "Targets stay put while the rest form two groups of four according to the boss's current facing."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p1"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p2",
+    "id": "m6s-p2-sticky",
+    "match": {
+      "tc": [
+        "黏黏慕斯怪"
+      ],
+      "en": [
+        "Sticky Mousse"
+      ]
+    },
+    "tc": {
+      "observe": "先隨機兩個非坦分散，命中後兩人被束縛；第二次變四四分攤。",
+      "why": "點名者先站定，其餘人根據當前王面向就近補足兩組四人，不讓束縛者追隊友。"
+    },
+    "en": {
+      "observe": "Two non-tanks receive spreads and are then rooted. The next hit requires four-player stacks.",
+      "why": "Targets stay put while the rest form two groups of four according to the boss's current facing."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p2"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p5",
+    "id": "m6s-p5-sticky",
+    "match": {
+      "tc": [
+        "黏黏慕斯怪"
+      ],
+      "en": [
+        "Sticky Mousse"
+      ]
+    },
+    "tc": {
+      "observe": "先隨機兩個非坦分散，命中後兩人被束縛；第二次變四四分攤。",
+      "why": "點名者先站定，其餘人根據當前王面向就近補足兩組四人，不讓束縛者追隊友。"
+    },
+    "en": {
+      "observe": "Two non-tanks receive spreads and are then rooted. The next hit requires four-player stacks.",
+      "why": "Targets stay put while the rest form two groups of four according to the boss's current facing."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p5"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p2",
+    "id": "m6s-p2-cacti",
+    "match": {
+      "tc": [
+        "糖心繪景",
+        "仙人掌飛針 "
+      ],
+      "en": [
+        "Sugarscape",
+        "Cactus Spray Pain "
+      ]
+    },
+    "tc": {
+      "observe": "酷暑給持續傷害和熱積蓄；每輪先長大的仙人掌先炸，下一批出現不代表上一批已安全。",
+      "why": "順序判斷左右空隙，最後才找熱圈與分攤位置，避免踩入未結算的仙人掌。"
+    },
+    "en": {
+      "observe": "Desert heat applies damage over time and heat debuffs. Each cactus wave resolves in growth order.",
+      "why": "Follow the gaps of the currently resolving wave. A new batch appearing does not mean the previous batch is safe."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p2"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p2",
+    "id": "m6s-p2-heat",
+    "match": {
+      "tc": [
+        "熱積蓄：兩人散開"
+      ],
+      "en": [
+        "Heat: two spreads"
+      ]
+    },
+    "tc": {
+      "observe": "一坦一輸出是大熱圈，另一輸出是六人重熱分攤。",
+      "why": "從北側朝場心分左右引開兩個大圈，另外六人留場邊分攤；若是 MT 中熱，ST 接王以維持王位。"
+    },
+    "en": {
+      "observe": "One tank and one DPS receive large heat spreads; another DPS receives a six-player stack.",
+      "why": "Separate the two spreads from the stack, using the agreed left/right orientation. If MT is marked, ST takes enmity to keep the boss in place."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p2"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p2",
+    "id": "m6s-p2-bombs",
+    "match": {
+      "tc": [
+        "翅膀組面向流沙",
+        "炸彈已落點",
+        "未被吸收的炸彈"
+      ],
+      "en": [
+        "winged group faces quicksand",
+        "Bombs placed",
+        "unabsorbed bombs"
+      ]
+    },
+    "tc": {
+      "observe": "普通爆彈在腳下，翅膀爆彈依分散瞬間面向飛；流沙稍後才吞掉炸彈。",
+      "why": "普通組必須先在流沙內放、趁未下沉撤退；翅膀組在外面朝流沙，才能令八顆都落入流沙。"
+    },
+    "en": {
+      "observe": "Normal bombs appear beneath players; winged bombs travel along facing at the spread snapshot. Quicksand activates later.",
+      "why": "Normal players place inside and leave before sinking; winged players aim inward from outside so all bombs land in the sand."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p2"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p3",
+    "id": "m6s-p3-zoo1",
+    "match": {
+      "tc": [
+        "動物園 1/4"
+      ],
+      "en": [
+        "Zoo 1/4"
+      ]
+    },
+    "tc": {
+      "observe": "羊會被附近松鼠強化，貓跳隨機玩家。",
+      "why": "MT 把松鼠與羊分離；隊伍先聚羊處讓貓跳入順劈，羊死再按分工轉火。"
+    },
+    "en": {
+      "observe": "Squirrels empower nearby sheep, while the cat jumps to random players.",
+      "why": "MT separates squirrel from sheep; the group gathers at the sheep to cleave cat jumps, then switches assigned targets."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p3"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p3",
+    "id": "m6s-p3-zoo2",
+    "match": {
+      "tc": [
+        "動物園 2/4"
+      ],
+      "en": [
+        "Zoo 2/4"
+      ]
+    },
+    "tc": {
+      "observe": "魚連第一個攻擊它的人；先在連線者腳下噴水加易傷，再於新位置留下持續水圈。",
+      "why": "讓 H2／D3 先手各接東／西魚，水帶北側遠離坦克；等水圈落地再離開，不能把兩次判定當同一點。"
+    },
+    "en": {
+      "observe": "Fish tether to their first attacker; they splash and apply vulnerability at that player's position, then leave a puddle at a later position.",
+      "why": "Let H2/D3 tag the east/west fish first and bait north away from tank routes. The splash and persistent puddle are separate snapshots."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p3"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p3",
+    "id": "m6s-p3-zoo3",
+    "match": {
+      "tc": [
+        "動物園 3/4"
+      ],
+      "en": [
+        "Zoo 3/4"
+      ]
+    },
+    "tc": {
+      "observe": "馬追被點的補師，補師稍後束縛；眩暈結束馬仍繼續追。",
+      "why": "被點補師先拉遠至東南，MT、D1、D2 依次暈馬而非同時交，延長全隊集火時間。"
+    },
+    "en": {
+      "observe": "The horse targets a healer who is rooted shortly afterwards, and resumes pursuit after each stun.",
+      "why": "The marked healer gains distance toward southeast; MT, D1 and D2 stagger stuns to extend the team's damage window."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p3"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p3",
+    "id": "m6s-p3-zoo4",
+    "match": {
+      "tc": [
+        "動物園 4/4"
+      ],
+      "en": [
+        "Zoo 4/4"
+      ]
+    },
+    "tc": {
+      "observe": "魚、馬、羊與松鼠同時在場；魚仍看第一擊，馬仍追點名補師。",
+      "why": "D3/D4 必須立即接魚，ST 與 MT 順序暈馬，並維持羊與松鼠分離；不能等馬死才處理魚。"
+    },
+    "en": {
+      "observe": "Fish, horse, sheep and squirrels overlap. First-hit fish tethers and healer pursuit remain active.",
+      "why": "D3/D4 claim fish promptly, tanks stagger horse stuns, and keep sheep apart from squirrels. The overlapping jobs cannot be handled one at a time."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p3"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p3",
+    "id": "m6s-p3-arrow",
+    "match": {
+      "tc": [
+        "單手塗鴉"
+      ],
+      "en": [
+        "Single Style"
+      ]
+    },
+    "tc": {
+      "observe": "箭矢從場邊指向橫、直線，形成井字危險區。",
+      "why": "先讀箭矢找沒被兩個方向覆蓋的格子，而不是固定前往某一角。"
+    },
+    "en": {
+      "observe": "Edge arrows indicate horizontal and vertical charge lanes forming a grid.",
+      "why": "Read both directions to find an uncovered tile rather than always choosing one corner."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p3"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p4",
+    "id": "m6s-p4-water",
+    "match": {
+      "tc": [
+        "溪水",
+        "火焰＋箭矢",
+        "雷＋箭"
+      ],
+      "en": [
+        "in water",
+        "Taste of Fire + arrows",
+        "Taste of Thunder + arrows"
+      ]
+    },
+    "tc": {
+      "observe": "溪水提供火抗卻降低雷抗；箭矢是橫直井字切。",
+      "why": "火時照 MMW 的兩組水域分攤；雷時改陸地或橋上分散，兩種都要避開箭線。"
+    },
+    "en": {
+      "observe": "Water increases fire resistance but lowers lightning resistance; arrows form crossing charge lanes.",
+      "why": "Fire requires the MMW water stacks, while lightning requires land/bridge spreads. Both must avoid arrow lanes."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p4"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p4",
+    "id": "m6s-p4-thunder",
+    "match": {
+      "tc": [
+        "糖糖雷電："
+      ],
+      "en": [
+        "Taste of Thunder:"
+      ]
+    },
+    "tc": {
+      "observe": "初始雷圈記錄玩家腳下，稍後才爆炸。",
+      "why": "先集合等位置鎖定再一起離開，避免提前離隊把雷圈放到目的地。"
+    },
+    "en": {
+      "observe": "The first lightning puddles snapshot player locations before exploding.",
+      "why": "Gather to place the puddles together and move only once the cue appears, keeping destinations clear."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p4"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p4",
+    "id": "m6s-p4-cloud",
+    "match": {
+      "tc": [
+        "界雷",
+        "百雷",
+        "落雷"
+      ],
+      "en": [
+        "Highlightning",
+        "Lightning Storm",
+        "Lightning Bolt"
+      ]
+    },
+    "tc": {
+      "observe": "雷雲封一座島；四輪各點一坦補、一輸出，另外還有兩批落雷。",
+      "why": "以雲要去的島為北，兩名點名者各去左右安全島、六人去對側橋。百雷傳遍整島，不能和點名者同島。"
+    },
+    "en": {
+      "observe": "The cloud strikes its island; each of four rounds marks one tank/healer and one DPS, with two lightning puddle waves.",
+      "why": "Use the cloud's destination as north. Marked roles take separate safe islands while six use the opposite bridge because the marked strikes propagate across the islands."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p4"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p4",
+    "id": "m6s-p4-lava",
+    "match": {
+      "tc": [
+        "添筆",
+        "熔岩：",
+        "啪嘰慕斯怪"
+      ],
+      "en": [
+        "Layer:",
+        "Lava:",
+        "Mousse Drip"
+      ]
+    },
+    "tc": {
+      "observe": "橋溪變熔岩；最遠兩人引導連續分攤，最近四人另引導扇形。",
+      "why": "遠程搭檔要一起沿各自島移動，避開上次落點；四近留南島分開扇形，不搶錯距離判定。"
+    },
+    "en": {
+      "observe": "Bridges and streams become lava. The farthest two bait repeated stacks, while four closest players bait separate cones.",
+      "why": "Ranged pairs move together across their own islands, away from old puddles. Melee-position roles remain south and separate cones."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p4"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p5",
+    "id": "m6s-p5-enrage",
+    "match": {
+      "tc": [
+        "藝術大亂鬥"
+      ],
+      "en": [
+        "Artistic Anarchy"
+      ]
+    },
+    "tc": {
+      "observe": "這是狂暴，畫卷圖案同時結算，沒有安全區。",
+      "why": "實戰須在它完成前擊倒王；走位測試不會驗證團隊輸出。"
+    },
+    "en": {
+      "observe": "The enrage resolves all paintings together, leaving no safe region.",
+      "why": "The real fight requires defeating the boss first; movement practice cannot verify party damage."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p5"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p1",
+    "id": "m7s-p1-weapon",
+    "match": {
+      "tc": [
+        "石製武器",
+        "近／遠側揮打"
+      ],
+      "en": [
+        "Stoneringer: dodge in/out first",
+        "Smash Here/There"
+      ]
+    },
+    "tc": {
+      "observe": "棒槌是鋼鐵、長刀是月環；避完武器後另有最近或最遠坦克死刑。",
+      "why": "先找內外安全，再讓當值坦搶指定距離，其餘人避開坦克判定，不能把死刑距離當成武器安全提示。"
+    },
+    "en": {
+      "observe": "Club indicates point-blank and sword indicates donut. A separate nearest/farthest tankbuster follows.",
+      "why": "Dodge the weapon first, then let the assigned tank bait the indicated distance while the party keeps away."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p1"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-weapon",
+    "match": {
+      "tc": [
+        "石製武器：先躲",
+        "近／遠側揮打"
+      ],
+      "en": [
+        "Stoneringer: dodge in/out first",
+        "Smash Here/There"
+      ]
+    },
+    "tc": {
+      "observe": "棒槌是鋼鐵、長刀是月環；避完武器後另有最近或最遠坦克死刑。",
+      "why": "先找內外安全，再讓當值坦搶指定距離，其餘人避開坦克判定，不能把死刑距離當成武器安全提示。"
+    },
+    "en": {
+      "observe": "Club indicates point-blank and sword indicates donut. A separate nearest/farthest tankbuster follows.",
+      "why": "Dodge the weapon first, then let the assigned tank bait the indicated distance while the party keeps away."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p1",
+    "id": "m7s-p1-spore",
+    "match": {
+      "tc": [
+        "孢囊：看",
+        "花粉："
+      ],
+      "en": [
+        "Spore Sac: read",
+        "Pollen: both"
+      ]
+    },
+    "tc": {
+      "observe": "看孢子落點及藤蔓伸出方向；兩端都會爆炸。",
+      "why": "安全位置須同時避開孢子及藤蔓終點，內外分開可為後續種彈分配距離。"
+    },
+    "en": {
+      "observe": "Read the spore positions and vine directions: both ends explode.",
+      "why": "Find space outside both circles, keeping inner and outer groups separate for subsequent proximity selection."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p1"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-spore",
+    "match": {
+      "tc": [
+        "孢囊：看",
+        "花粉："
+      ],
+      "en": [
+        "Spore Sac: read",
+        "Pollen: both"
+      ]
+    },
+    "tc": {
+      "observe": "看孢子落點及藤蔓伸出方向；兩端都會爆炸。",
+      "why": "安全位置須同時避開孢子及藤蔓終點，內外分開可為後續種彈分配距離。"
+    },
+    "en": {
+      "observe": "Read the spore positions and vine directions: both ends explode.",
+      "why": "Find space outside both circles, keeping inner and outer groups separate for subsequent proximity selection."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p1",
+    "id": "m7s-p1-seed",
+    "match": {
+      "tc": [
+        "種彈：近戰",
+        "種彈點名",
+        "圈：鎖定",
+        "圈：離開",
+        "圈與冰花"
+      ],
+      "en": [
+        "Seeds: melee inner",
+        "Seed markers",
+        "circle: snapshot",
+        "circle: leave",
+        "Third circle and flower"
+      ]
+    },
+    "tc": {
+      "observe": "王按距離選出冰花組，另一組腳下四次鎖定追蹤圈；第三圈與放花接近同時。",
+      "why": "維持近遠分組，再依點名放花或連續向前帶圈。鎖定後才離開原點，放花者也不能踩上前一圈。"
+    },
+    "en": {
+      "observe": "The boss selects flower targets by distance; the other group baits four snapshots beneath their feet. The third circle overlaps flower placement.",
+      "why": "Keep proximity groups distinct until selection, then place flowers or bait circles in sequence. Avoid moving into previously baited circles."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p1"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-seed",
+    "match": {
+      "tc": [
+        "種彈：近戰",
+        "種彈點名",
+        "圈：鎖定",
+        "圈：離開",
+        "圈與冰花"
+      ],
+      "en": [
+        "Seeds: melee inner",
+        "Seed markers",
+        "circle: snapshot",
+        "circle: leave",
+        "Third circle and flower"
+      ]
+    },
+    "tc": {
+      "observe": "王按距離選出冰花組，另一組腳下四次鎖定追蹤圈；第三圈與放花接近同時。",
+      "why": "維持近遠分組，再依點名放花或連續向前帶圈。鎖定後才離開原點，放花者也不能踩上前一圈。"
+    },
+    "en": {
+      "observe": "The boss selects flower targets by distance; the other group baits four snapshots beneath their feet. The third circle overlaps flower placement.",
+      "why": "Keep proximity groups distinct until selection, then place flowers or bait circles in sequence. Avoid moving into previously baited circles."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p1",
+    "id": "m7s-p1-flowerstack",
+    "match": {
+      "tc": [
+        "種彈：東西",
+        "荊棘蔓延"
+      ],
+      "en": [
+        "Seeds: east/west",
+        "Roots of Evil"
+      ]
+    },
+    "tc": {
+      "observe": "冰花由實際落點打米字線，先前四輪黃圈還會擴大。",
+      "why": "四四分攤要站線間安全區，分攤過後往西側集中，別跑進已擴大的圈。"
+    },
+    "en": {
+      "observe": "Flowers emit star-shaped lines from their placement, while previously baited puddles expand.",
+      "why": "Take the east/west stacks in gaps between the lines, then move west without entering expanding puddles."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p1"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p1",
+    "id": "m7s-p1-adds",
+    "match": {
+      "tc": [
+        "四花芽",
+        "環形／交叉突風",
+        "颶風狂暴",
+        "石化波動"
+      ],
+      "en": [
+        "all four adds",
+        "Donut/cross gusts",
+        "Hurricane Force",
+        "Quarry Swamp"
+      ]
+    },
+    "tc": {
+      "observe": "四花芽分別追坦克，兩隻詠唱環形、兩隻打十字；石化檢查實際視線遮擋。",
+      "why": "集中擊殺並分配兩坦打斷環形，留下屍體後再讓屍體位於王與玩家之間；背對王無效。"
+    },
+    "en": {
+      "observe": "Four adds follow tanks; two cast donuts and two use crosses. Petrification checks actual line of sight.",
+      "why": "Group and kill adds, splitting interrupts between tanks. Hide with a corpse physically between you and the boss; looking away does not work."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p1"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p1",
+    "id": "m7s-p1-meteor",
+    "match": {
+      "tc": [
+        "隕石",
+        "顆亮起",
+        "三顆都",
+        "顆已爆",
+        "第三顆仍"
+      ],
+      "en": [
+        "meteor",
+        "lights up",
+        "three appeared",
+        "First exploded",
+        "Second exploded"
+      ]
+    },
+    "tc": {
+      "observe": "三顆隕石先後出現並按原順序爆炸，距離愈遠傷害愈低。",
+      "why": "先往第一顆對側，再移向第三顆附近等首爆；逐一穿回已爆區，才能遠離下一顆。"
+    },
+    "en": {
+      "observe": "Three proximity meteors appear and explode in sequence; damage falls with distance.",
+      "why": "Start opposite the first, then wait near the third until the first explodes. Rotate into cleared ground to distance yourself from later meteors."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p1"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p1",
+    "id": "m7s-p1-pulp",
+    "match": {
+      "tc": [
+        "荊棘揮打",
+        "荊棘翻騰"
+      ],
+      "en": [
+        "Pulp Smash",
+        "It Came from the Dirt"
+      ]
+    },
+    "tc": {
+      "observe": "王跳到分攤點名者的實際位置，落地後才從新位置打鋼鐵和扇形。",
+      "why": "先八人分攤，再依新落點與王的面向分散，不沿舊場地八方硬跑。"
+    },
+    "en": {
+      "observe": "The boss jumps to the stack target's actual position, then uses a radial attack and cones from that new location.",
+      "why": "Stack first and then spread using the new landing spot and boss facing instead of fixed arena clocks."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p1"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-pulp",
+    "match": {
+      "tc": [
+        "荊棘揮打",
+        "荊棘翻騰"
+      ],
+      "en": [
+        "Pulp Smash",
+        "It Came from the Dirt"
+      ]
+    },
+    "tc": {
+      "observe": "王跳到分攤點名者的實際位置，落地後才從新位置打鋼鐵和扇形。",
+      "why": "先八人分攤，再依新落點與王的面向分散，不沿舊場地八方硬跑。"
+    },
+    "en": {
+      "observe": "The boss jumps to the stack target's actual position, then uses a radial attack and cones from that new location.",
+      "why": "Stack first and then spread using the new landing spot and boss facing instead of fixed arena clocks."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p1",
+    "id": "m7s-p1-transition",
+    "match": {
+      "tc": [
+        "新生超豪華"
+      ],
+      "en": [
+        "Neo Bombarian Special"
+      ]
+    },
+    "tc": {
+      "observe": "轉場擊飛從王所在位置推出，北側才接著下一平台。",
+      "why": "提前靠北並站夠深，避免擊飛落在平台外。"
+    },
+    "en": {
+      "observe": "The transition knockback pushes away from the boss toward the next platform to the north.",
+      "why": "Preposition sufficiently north so that the knockback lands on the new platform."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p1"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p2",
+    "id": "m7s-p2-lightning",
+    "match": {
+      "tc": [
+        "雷擊",
+        "野蠻怒視"
+      ],
+      "en": [
+        "Electrogenetic Force",
+        "Glower Power"
+      ]
+    },
+    "tc": {
+      "observe": "八人雷擊各自是圓形點名；稍後另有王正面直線。",
+      "why": "先分散再避開直線是兩次判定，分散位置也要留出後續安全路線。"
+    },
+    "en": {
+      "observe": "Eight individual circular spreads are followed by a separate frontal line.",
+      "why": "Maintain spread spacing, then dodge the later line. Choose spread positions with room for the follow-up."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-lightning",
+    "match": {
+      "tc": [
+        "雷擊",
+        "野蠻怒視"
+      ],
+      "en": [
+        "Electrogenetic Force",
+        "Glower Power"
+      ]
+    },
+    "tc": {
+      "observe": "八人雷擊各自是圓形點名；稍後另有王正面直線。",
+      "why": "先分散再避開直線是兩次判定，分散位置也要留出後續安全路線。"
+    },
+    "en": {
+      "observe": "Eight individual circular spreads are followed by a separate frontal line.",
+      "why": "Maintain spread spacing, then dodge the later line. Choose spread positions with room for the follow-up."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p2",
+    "id": "m7s-p2-tether",
+    "match": {
+      "tc": [
+        "樓體",
+        "虛線維持"
+      ],
+      "en": [
+        "Demolition",
+        "Dotted tethers"
+      ]
+    },
+    "tc": {
+      "observe": "樓體時 MT 維持一仇接王所在牆，另兩面牆先連最近角色；虛線可截走，實線才鎖定。",
+      "why": "D3／D4 分別預先靠短／長邊，若線被截走要在虛線期間拿回；實線越長持續傷害越高，後續核爆時也不能直接跟全隊穿場。"
+    },
+    "en": {
+      "observe": "During Demolition MT holds the boss-wall tether through highest enmity; the two other walls initially tether nearest players. Dotted tethers can be intercepted before lock.",
+      "why": "D3/D4 claim short/long walls before lock; reclaim an intercepted tether while dotted. Longer locked tethers deal more damage, so stay near your assigned wall even during the proximity blast."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p2",
+    "id": "m7s-p2-blink",
+    "match": {
+      "tc": [
+        "野蠻電火花"
+      ],
+      "en": [
+        "Abominable Blink"
+      ]
+    },
+    "tc": {
+      "observe": "核爆標記點一坦，傷害依點名坦的實際位置衰減。",
+      "why": "被點者盡量帶遠，人群去對側；接牆線的人仍要維持短線，不能照搬無線隊友的路線。"
+    },
+    "en": {
+      "observe": "A tank is marked for proximity damage centred on their actual position.",
+      "why": "Separate marked tank and party as far as practical, while wall-tether players must still keep their tethers short."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p2",
+    "id": "m7s-p2-spores",
+    "match": {
+      "tc": [
+        "孢子雲：第一批落點",
+        "孢子雲：第二、三批",
+        "批孢子判定",
+        "批判定"
+      ],
+      "en": [
+        "Sporesplosion:",
+        "spore batch",
+        "batch resolves"
+      ]
+    },
+    "tc": {
+      "observe": "三批各六個圈先後出現；途中王也會連到另一面牆。",
+      "why": "等第一批確實結算後走回清空地板，再以新牆與先前記住武器處理下一刀。"
+    },
+    "en": {
+      "observe": "Three batches of six circles appear in order; the boss also tethers to a different wall midway.",
+      "why": "Move into cleared ground only after the first batch resolves, then combine the new wall cue with the remembered weapon."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p2",
+    "id": "m7s-p2-flowers",
+    "match": {
+      "tc": [
+        "種彈炸裂",
+        "輪花線"
+      ],
+      "en": [
+        "Strange Seeds",
+        "Dodge no."
+      ]
+    },
+    "tc": {
+      "observe": "每輪兩人點名放花，一坦補一輸出；舊米字線與下一輪放花時間接近。",
+      "why": "奇偶分兩套站位，未被點者不跟跑。先找能避舊線又能放新花的位置，不能等舊線結束才開始走。"
+    },
+    "en": {
+      "observe": "Each round marks one tank/healer and one DPS. Previous flower lines and the next placement resolve close together.",
+      "why": "Odd/even assignments separate areas. Unmarked players stay clear, and marked players move to a spot safe from old lines while placing the new flower."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-tower",
+    "match": {
+      "tc": [
+        "野蠻衝"
+      ],
+      "en": [
+        "Slaminator"
+      ]
+    },
+    "tc": {
+      "observe": "中央塔是雙坦分攤死刑，不是八人團體分攤。",
+      "why": "雙坦一起進塔並減傷；其餘六人不要搶塔。"
+    },
+    "en": {
+      "observe": "The centre tower is a shared tankbuster, not a party stack.",
+      "why": "Both tanks soak it with mitigation; the other six remain outside."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-walltether",
+    "match": {
+      "tc": [
+        "荊棘生死戰",
+        "孢囊詠唱"
+      ],
+      "en": [
+        "Thorny Deathmatch",
+        "Spore Sac: dotted"
+      ]
+    },
+    "tc": {
+      "observe": "四面牆先連最近者，虛線期間可截走；讀完才鎖人，長線增加持續傷害。",
+      "why": "遠程提前到自己牆接線，若錯接趁虛線拿回，之後維持短線直到第三個追蹤圈及放花。"
+    },
+    "en": {
+      "observe": "Four walls initially tether nearest players. Dotted tethers can be intercepted before the cast locks them; longer lines increase damage.",
+      "why": "Assigned ranged-position players claim walls and keep tethers short until the third tracking circle and flower placement."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-pairflower",
+    "match": {
+      "tc": [
+        "花粉之後",
+        "四朵冰花"
+      ],
+      "en": [
+        "After Pollen",
+        "Four flowers resolve"
+      ]
+    },
+    "tc": {
+      "observe": "花粉結算後四組二二於四邊中點放花，花會打出米字線。",
+      "why": "把花放在固定牆邊可留下內場空隙；完成分攤才離開花線。"
+    },
+    "en": {
+      "observe": "After Pollen, four pairs place flowers at wall midpoints; those flowers emit star lines.",
+      "why": "Consistent wall placements preserve interior gaps. Resolve the pair stacks before dodging the lines."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-petrify",
+    "match": {
+      "tc": [
+        "取得花芽仇恨",
+        "石化波動"
+      ],
+      "en": [
+        "Acquire add enmity",
+        "Quarry Swamp"
+      ]
+    },
+    "tc": {
+      "observe": "這次要用活花芽擋石化；兩坦要先取得仇恨並確實拉到 1／3。",
+      "why": "真正的遮擋取決於花芽位置與王、玩家之間的視線，不是固定標點也不是背對王。"
+    },
+    "en": {
+      "observe": "This time living adds block petrification. Tanks must acquire enmity and actually pull them to markers 1/3.",
+      "why": "Line-of-sight depends on actual add positions between boss and player, not merely standing at a marker or facing away."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-dualflower",
+    "match": {
+      "tc": [
+        "輪種彈炸裂",
+        "輪冰花米字線"
+      ],
+      "en": [
+        "Strange Seeds",
+        "Flower star lines + Brutish Swing"
+      ]
+    },
+    "tc": {
+      "observe": "雙持兩次各點一整組，花米字線疊上武器鋼鐵／月環。",
+      "why": "放花者按指定點分開，下一步找所有危險區的交集安全處，不能只躲花或只躲王。"
+    },
+    "en": {
+      "observe": "In the dual-weapon sequence each full role group places flowers; star lines overlap radial attacks.",
+      "why": "Place flowers separately, then find the intersection of all safe areas rather than dodging only flowers or only the weapon."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-impact",
+    "match": {
+      "tc": [
+        "野蠻碎擊"
+      ],
+      "en": [
+        "Brutal Impact"
+      ]
+    },
+    "tc": {
+      "observe": "落地先七下，後續變成八下連續團傷。",
+      "why": "減傷、護盾與治療要覆蓋整串，走位模擬只展示節奏，不驗證團補量。"
+    },
+    "en": {
+      "observe": "Landing begins with seven raidwide hits; later sequences have eight.",
+      "why": "Plan mitigation and healing across the entire sequence. The simulator shows the cadence but does not verify healing output."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p1",
+    "id": "m8s-p1-earthwind",
+    "match": {
+      "tc": [
+        "土之魔技",
+        "風之魔技"
+      ],
+      "en": [
+        "Stonefang",
+        "Windfang"
+      ]
+    },
+    "tc": {
+      "observe": "光牙形成十字或 X 形直線；土是鋼鐵加八人扇形，風是月環加四組雙人扇形。",
+      "why": "土用錯開正斜線的八方；風依光牙封正或斜點，和同色搭檔一起找空位，避免扇形重疊。"
+    },
+    "en": {
+      "observe": "Fangs form a cross or X. Stonefang combines point-blank with eight cones; Windfang combines a donut with four paired cones.",
+      "why": "Use offset clocks for earth and the unblocked cardinal/intercardinal marker with your colour partner for wind."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p3",
+    "id": "m8s-p3-earthwind",
+    "match": {
+      "tc": [
+        "土之魔技",
+        "風之魔技"
+      ],
+      "en": [
+        "Stonefang",
+        "Windfang"
+      ]
+    },
+    "tc": {
+      "observe": "光牙形成十字或 X 形直線；土是鋼鐵加八人扇形，風是月環加四組雙人扇形。",
+      "why": "土用錯開正斜線的八方；風依光牙封正或斜點，和同色搭檔一起找空位，避免扇形重疊。"
+    },
+    "en": {
+      "observe": "Fangs form a cross or X. Stonefang combines point-blank with eight cones; Windfang combines a donut with four paired cones.",
+      "why": "Use offset clocks for earth and the unblocked cardinal/intercardinal marker with your colour partner for wind."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p1",
+    "id": "m8s-p1-wolves",
+    "match": {
+      "tc": [
+        "讀三角幻影",
+        "王移至",
+        "群狼劍・黃圈",
+        "群狼劍・直線衝鋒"
+      ],
+      "en": [
+        "Read clone triangle",
+        "Boss moves to one clone",
+        "Wolves' Reign · yellow",
+        "Wolves' Reign · line charge"
+      ]
+    },
+    "tc": {
+      "observe": "三個幻影排列成三角，中央圈先爆、王落腳圈最後爆；王再向對面衝鋒。",
+      "why": "先找幻影間外側空隙，確認最後一圈與衝鋒結算後，才以終點為基準重新分工。"
+    },
+    "en": {
+      "observe": "Three clones form a triangle. The centre circle resolves first and the boss's landing circle last, followed by a charge across the arena.",
+      "why": "Wait between clones outside the circles, then use the charge endpoint as the new reference once the hazards resolve."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p3",
+    "id": "m8s-p3-wolves",
+    "match": {
+      "tc": [
+        "讀三角幻影",
+        "王移至",
+        "群狼劍・黃圈",
+        "群狼劍・直線衝鋒"
+      ],
+      "en": [
+        "Read clone triangle",
+        "Boss moves to one clone",
+        "Wolves' Reign · yellow",
+        "Wolves' Reign · line charge"
+      ]
+    },
+    "tc": {
+      "observe": "三個幻影排列成三角，中央圈先爆、王落腳圈最後爆；王再向對面衝鋒。",
+      "why": "先找幻影間外側空隙，確認最後一圈與衝鋒結算後，才以終點為基準重新分工。"
+    },
+    "en": {
+      "observe": "Three clones form a triangle. The centre circle resolves first and the boss's landing circle last, followed by a charge across the arena.",
+      "why": "Wait between clones outside the circles, then use the charge endpoint as the new reference once the hazards resolve."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p1",
+    "id": "m8s-p1-wolves1331",
+    "match": {
+      "tc": [
+        "1–3–3–1"
+      ],
+      "en": [
+        "1–3–3–1"
+      ]
+    },
+    "tc": {
+      "observe": "王衝鋒完做雙坦扇形和兩個三人分攤，同時掃擊大扇形或旋擊鋼鐵。",
+      "why": "以終點當北，雙坦各引一側、兩補各帶兩 DPS，還要取王掃擊／旋擊的安全區，不靠防擊退硬吃。"
+    },
+    "en": {
+      "observe": "After charging, the boss uses two tank cones and two three-person stacks alongside a wide cone or point-blank.",
+      "why": "Use the endpoint as north, separate both tanks and healer trios, and avoid the main attack; knockback immunity does not prevent damage."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p3",
+    "id": "m8s-p3-wolves1331",
+    "match": {
+      "tc": [
+        "1–3–3–1"
+      ],
+      "en": [
+        "1–3–3–1"
+      ]
+    },
+    "tc": {
+      "observe": "王衝鋒完做雙坦扇形和兩個三人分攤，同時掃擊大扇形或旋擊鋼鐵。",
+      "why": "以終點當北，雙坦各引一側、兩補各帶兩 DPS，還要取王掃擊／旋擊的安全區，不靠防擊退硬吃。"
+    },
+    "en": {
+      "observe": "After charging, the boss uses two tank cones and two three-person stacks alongside a wide cone or point-blank.",
+      "why": "Use the endpoint as north, separate both tanks and healer trios, and avoid the main attack; knockback immunity does not prevent damage."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p1",
+    "id": "m8s-p1-millennial",
+    "match": {
+      "tc": [
+        "千年風化",
+        "大勁風・讀",
+        "千年風嘯",
+        "狂風・首輪",
+        "狂風・第二輪"
+      ],
+      "en": [
+        "Millennial Decay",
+        "Aero III · read",
+        "Breath of Decay",
+        "Gust ·"
+      ]
+    },
+    "tc": {
+      "observe": "狼首順或逆時針出現，五道直線輪轉；風圈分兩批，大勁風從場心擊退 8 米。場地半徑 12 米，自然擊退前距場心約 4 米以內可留在場上。",
+      "why": "先讀點名組、狼首方向及擊退起點，再沿已結算直線前進；風圈半徑 5 米，不能為了躲線把圈帶進內側人群。"
+    },
+    "en": {
+      "observe": "Wolves appear clockwise or counterclockwise, with five rotating beams and two sets of Gust spreads. Aero III knocks 8y outward in a 12y-radius arena, so begin within about 4y of centre for natural knockback.",
+      "why": "Read the marked group, wolf order and launch position. Follow beams after they resolve, and avoid bringing your 5y Gust circle into the inner group."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p1",
+    "id": "m8s-p1-pillars",
+    "match": {
+      "tc": [
+        "大地之喚",
+        "斬空劍",
+        "石柱崩塌"
+      ],
+      "en": [
+        "Terrestrial Titans",
+        "Titanic Pursuit",
+        "Towerfall"
+      ]
+    },
+    "tc": {
+      "observe": "石柱成對升起，另一對正點各出十字與 X 光牙；斬空劍的斜切顯示石柱倒塌方向。",
+      "why": "先用斜切選兩個候選角，再選較接近 X 光牙的一端，取兩種危險區之外的交集。"
+    },
+    "en": {
+      "observe": "Pillars rise in pairs, with cross and X fangs at other cardinals. The diagonal slash indicates pillar falls.",
+      "why": "Use the slash to narrow to two corners, then choose the one nearer the X fang to intersect both safe regions."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p1",
+    "id": "m8s-p1-tremor",
+    "match": {
+      "tc": [
+        "連震擊"
+      ],
+      "en": [
+        "Tracking Tremors"
+      ]
+    },
+    "tc": {
+      "observe": "這是同點八人連續分攤，不是八個獨立位置。",
+      "why": "全隊保持同一分攤點直到完整八下結算，實戰治療、團減需覆蓋連擊。"
+    },
+    "en": {
+      "observe": "Tracking Tremors repeatedly stacks all eight players at one location.",
+      "why": "Remain together for the full eight hits, planning healing and mitigation for the whole sequence."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p3",
+    "id": "m8s-p3-tremor",
+    "match": {
+      "tc": [
+        "連震擊"
+      ],
+      "en": [
+        "Tracking Tremors"
+      ]
+    },
+    "tc": {
+      "observe": "這是同點八人連續分攤，不是八個獨立位置。",
+      "why": "全隊保持同一分攤點直到完整八下結算，實戰治療、團減需覆蓋連擊。"
+    },
+    "en": {
+      "observe": "Tracking Tremors repeatedly stacks all eight players at one location.",
+      "why": "Remain together for the full eight hits, planning healing and mitigation for the whole sequence."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p1",
+    "id": "m8s-p1-divide",
+    "match": {
+      "tc": [
+        "一刀兩斷"
+      ],
+      "en": [
+        "Great Divide"
+      ]
+    },
+    "tc": {
+      "observe": "直線死刑由當值坦克獨自引導，其餘人不應在同一方向。",
+      "why": "分開坦和人群路線，依前一波坦克資源安排輪流單吃。"
+    },
+    "en": {
+      "observe": "Great Divide is a line tankbuster aimed at the assigned tank alone.",
+      "why": "Separate the tank from the group and rotate tank resources according to the earlier mechanic."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p3",
+    "id": "m8s-p3-divide",
+    "match": {
+      "tc": [
+        "一刀兩斷"
+      ],
+      "en": [
+        "Great Divide"
+      ]
+    },
+    "tc": {
+      "observe": "直線死刑由當值坦克獨自引導，其餘人不應在同一方向。",
+      "why": "分開坦和人群路線，依前一波坦克資源安排輪流單吃。"
+    },
+    "en": {
+      "observe": "Great Divide is a line tankbuster aimed at the assigned tank alone.",
+      "why": "Separate the tank from the group and rotate tank resources according to the earlier mechanic."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p2",
+    "id": "m8s-p2-swap",
+    "match": {
+      "tc": [
+        "光狼召喚"
+      ],
+      "en": [
+        "Tactical Pack"
+      ]
+    },
+    "tc": {
+      "observe": "每隻狼連一坦、一補、兩 DPS；玩家無法有效傷害與自己同屬性的狼。",
+      "why": "先換到另一側再建立仇恨；中央塌陷後只能走外環，因此要趁黃圈尚未結算過場。"
+    },
+    "en": {
+      "observe": "Each wolf tethers one tank, one healer and two DPS, who cannot damage that same elemental wolf.",
+      "why": "Switch to the opposite wolf before centre collapses, then stay on the outer ring and keep wolf aggro assigned."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p2"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p2",
+    "id": "m8s-p2-pack",
+    "match": {
+      "tc": [
+        "光狼陣"
+      ],
+      "en": [
+        "Pack Predation"
+      ]
+    },
+    "tc": {
+      "observe": "坦克帶狼沿乙太的移動方向，狼不能碰到自己同屬性的乙太；同時有直線與坦克死刑。",
+      "why": "坦克站在狼首前方保持間隔，補與輸出在狼首另一側，讓坦克攻擊與固定乙太接觸時序分開。"
+    },
+    "en": {
+      "observe": "Tanks lead wolves along the aether movement direction; a wolf must not touch its own elemental aether. Line attacks and tankbusters also resolve.",
+      "why": "Maintain separation while leading your wolf and keep party members out of its tankbuster/line path."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p2"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p2",
+    "id": "m8s-p2-aether",
+    "match": {
+      "tc": [
+        "風乙太",
+        "土乙太"
+      ],
+      "en": [
+        "WindAether",
+        "EarthAether"
+      ]
+    },
+    "tc": {
+      "observe": "三種詛咒倒數各有一風一土，先風後土；接觸正確乙太解除詛咒並交換屬性。",
+      "why": "看自己的倒數而非假設補師先吃，風等狼陣後、土等風爆易傷消失再接觸，然後換到另一隻狼。"
+    },
+    "en": {
+      "observe": "Each curse timer has one wind and one earth target, with wind resolving before earth. Touching matching aether clears the curse and swaps affinity.",
+      "why": "Read your own timer, let wind resolve after Pack Predation, and wait for wind vulnerability to expire before earth. Then join the opposite wolf."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p2"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p3",
+    "id": "m8s-p3-rage",
+    "match": {
+      "tc": [
+        "突進光牙",
+        "大地之怒・第一次",
+        "大地之怒・第二次"
+      ],
+      "en": [
+        "Fanged Charge",
+        "Terrestrial Rage · first",
+        "Terrestrial Rage · second"
+      ]
+    },
+    "tc": {
+      "observe": "第一次由一職能組分散，另外四人分攤；第二次交換，兩次光牙先後封線。",
+      "why": "等第一線判定走進已清區，第二線過後再準備第二次點名，別把兩波光牙誤當兩次分散。"
+    },
+    "en": {
+      "observe": "One role group spreads and the other stacks, then they swap. Two Fanged Charge sets resolve in sequence.",
+      "why": "Move into the cleared lane after the first line resolves; prepare the second spread/stack after the second line instead of mistaking each line for a spread."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p3",
+    "id": "m8s-p3-shadow",
+    "match": {
+      "tc": [
+        "殘影劍",
+        "風狼豪波"
+      ],
+      "en": [
+        "Shadowchase",
+        "Roaring Wind"
+      ]
+    },
+    "tc": {
+      "observe": "五條分身直線先結算，狼首再從交錯角度補五條線。",
+      "why": "等前一組真正結算，再進它清出的空間，第二組不是重播原線。"
+    },
+    "en": {
+      "observe": "Five clone lines resolve first, then wolves fire five lines at interleaved angles.",
+      "why": "Wait for the first set to resolve, then use the vacated lanes. The second set is not a replay."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p3",
+    "id": "m8s-p3-moon",
+    "match": {
+      "tc": [
+        "幻狼召喚",
+        "幻狼劍",
+        "大地之怒・第一輪",
+        "大地之怒・第二輪"
+      ],
+      "en": [
+        "Beckon Moonlight",
+        "Moonbeam's Bite",
+        "Terrestrial Rage · wave"
+      ]
+    },
+    "tc": {
+      "observe": "四分身依順／逆時針出現，各自武器亮側封半場；前二與後二的交集分開讀。",
+      "why": "第一輪分散分攤在首刀前處理，等第二刀完全結算才去後二刀安全角；第二輪互換職能在四刀後處理。"
+    },
+    "en": {
+      "observe": "Four clones appear in order, each glowing weapon side indicating its half-cleave. Read the safe intersections of the first two and last two separately.",
+      "why": "Resolve the first spread/stack before cleaves, move only after cleave two resolves, then handle swapped roles after the fourth."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p3",
+    "id": "m8s-p3-line",
+    "match": {
+      "tc": [
+        "土狼首",
+        "地烈波"
+      ],
+      "en": [
+        "Wolf of Stone",
+        "Weal of Stone"
+      ]
+    },
+    "tc": {
+      "observe": "土狼首沿面向打直線；最後四條線覆蓋場中與斜角。",
+      "why": "看狼首方向及線與線間空隙，最後四線可到任一正點外緣，結算後再回土風站位。"
+    },
+    "en": {
+      "observe": "Stone wolves attack in lines along their facing; the final four lines cover centre and diagonals.",
+      "why": "Read wolf facing and gaps between beams. For the final four lines take a cardinal edge, then return to earth/wind positions."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p4",
+    "id": "m8s-p4-quake",
+    "match": {
+      "tc": [
+        "大地槌"
+      ],
+      "en": [
+        "Quake III"
+      ]
+    },
+    "tc": {
+      "observe": "大地槌按補師所在島全島結算四四分攤。",
+      "why": "同一組四人同島即可，靠內是為了團補與減傷，不是要求四人疊同一點。"
+    },
+    "en": {
+      "observe": "Quake III resolves as four-player stacks on each healer's island.",
+      "why": "Keep four assigned players on each island. Staying near the inner edge supports healing and mitigation, not a tighter positional stack requirement."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p5",
+    "id": "m8s-p5-quake",
+    "match": {
+      "tc": [
+        "大地槌"
+      ],
+      "en": [
+        "Quake III"
+      ]
+    },
+    "tc": {
+      "observe": "大地槌按補師所在島全島結算四四分攤。",
+      "why": "同一組四人同島即可，靠內是為了團補與減傷，不是要求四人疊同一點。"
+    },
+    "en": {
+      "observe": "Quake III resolves as four-player stacks on each healer's island.",
+      "why": "Keep four assigned players on each island. Staying near the inner edge supports healing and mitigation, not a tighter positional stack requirement."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p2"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p4",
+    "id": "m8s-p4-blue",
+    "match": {
+      "tc": [
+        "魔光"
+      ],
+      "en": [
+        "Ultraviolent Ray"
+      ]
+    },
+    "tc": {
+      "observe": "五個藍標為整組坦補或 DPS 加另一方一人；每島還有光牙半島刀。",
+      "why": "按點名者從北到南排序，讓每個藍標各佔一島，未點者仍需看光牙安全半邊。"
+    },
+    "en": {
+      "observe": "Five blue markers target all tank/healers or all DPS plus one from the other group; fangs also cleave each island.",
+      "why": "Rank only marked players north to south to separate them onto distinct islands, then read the safe half for unmarked players."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p5",
+    "id": "m8s-p5-blue",
+    "match": {
+      "tc": [
+        "魔光"
+      ],
+      "en": [
+        "Ultraviolent Ray"
+      ]
+    },
+    "tc": {
+      "observe": "五個藍標為整組坦補或 DPS 加另一方一人；每島還有光牙半島刀。",
+      "why": "按點名者從北到南排序，讓每個藍標各佔一島，未點者仍需看光牙安全半邊。"
+    },
+    "en": {
+      "observe": "Five blue markers target all tank/healers or all DPS plus one from the other group; fangs also cleave each island.",
+      "why": "Rank only marked players north to south to separate them onto distinct islands, then read the safe half for unmarked players."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p2"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p6",
+    "id": "m8s-p6-blue",
+    "match": {
+      "tc": [
+        "魔光"
+      ],
+      "en": [
+        "Ultraviolent Ray"
+      ]
+    },
+    "tc": {
+      "observe": "五個藍標為整組坦補或 DPS 加另一方一人；每島還有光牙半島刀。",
+      "why": "按點名者從北到南排序，讓每個藍標各佔一島，未點者仍需看光牙安全半邊。"
+    },
+    "en": {
+      "observe": "Five blue markers target all tank/healers or all DPS plus one from the other group; fangs also cleave each island.",
+      "why": "Rank only marked players north to south to separate them onto distinct islands, then read the safe half for unmarked players."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p4",
+    "id": "m8s-p4-bite",
+    "match": {
+      "tc": [
+        "雙牙擊"
+      ],
+      "en": [
+        "Twinbite"
+      ]
+    },
+    "tc": {
+      "observe": "雙坦各一個死刑，島間分開判定。",
+      "why": "雙坦分島，其他人退回南島，避免同島或波及隊友。"
+    },
+    "en": {
+      "observe": "Each tank receives its own buster on a separate island.",
+      "why": "Place each tank on a different island while the rest return south to avoid collateral damage."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p5",
+    "id": "m8s-p5-bite",
+    "match": {
+      "tc": [
+        "雙牙擊"
+      ],
+      "en": [
+        "Twinbite"
+      ]
+    },
+    "tc": {
+      "observe": "雙坦各一個死刑，島間分開判定。",
+      "why": "雙坦分島，其他人退回南島，避免同島或波及隊友。"
+    },
+    "en": {
+      "observe": "Each tank receives its own buster on a separate island.",
+      "why": "Place each tank on a different island while the rest return south to avoid collateral damage."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p2"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p4",
+    "id": "m8s-p4-blow",
+    "match": {
+      "tc": [
+        "鎧袖一觸"
+      ],
+      "en": [
+        "Hero's Blow"
+      ]
+    },
+    "tc": {
+      "observe": "王的提刀側提示半場；再看光牙／武器表示的內外判定。",
+      "why": "取半場與內外安全區的交集。紅門有冷卻時先決定目的島，不能盲傳再調整。"
+    },
+    "en": {
+      "observe": "The raised blade indicates the half-cleave; read the other cue for in/out as well.",
+      "why": "Intersect both safe areas. During red portal cooldowns, choose a destination before teleporting."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p6",
+    "id": "m8s-p6-blow",
+    "match": {
+      "tc": [
+        "鎧袖一觸"
+      ],
+      "en": [
+        "Hero's Blow"
+      ]
+    },
+    "tc": {
+      "observe": "王的提刀側提示半場；再看光牙／武器表示的內外判定。",
+      "why": "取半場與內外安全區的交集。紅門有冷卻時先決定目的島，不能盲傳再調整。"
+    },
+    "en": {
+      "observe": "The raised blade indicates the half-cleave; read the other cue for in/out as well.",
+      "why": "Intersect both safe areas. During red portal cooldowns, choose a destination before teleporting."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p4",
+    "id": "m8s-p4-purge",
+    "match": {
+      "tc": [
+        "風震魔印",
+        "定時震擊",
+        "貪狼之劍"
+      ],
+      "en": [
+        "Elemental Purge",
+        "Geotemporal/Aerotemporal Blast",
+        "Hunter's Harvest"
+      ]
+    },
+    "tc": {
+      "observe": "風印坦單吃 16 米定時風擊；土印是六個非坦中的一人，定時震擊以其為中心做 6 米六人分攤。另有貪狼之劍鎖最高仇恨。",
+      "why": "六個非坦全員靠土印者（不是土印加六人），到風坦相鄰北島；無風印的坦維持一仇，兩坦分開承受各自死刑。土分攤不同於大地槌全島判定。"
+    },
+    "en": {
+      "observe": "The wind-marked tank solos a 16y Aerotemporal Blast. The earth mark is on one of the six non-tanks; Geotemporal Blast is a 6y stack centred on that player. Hunter’s Harvest separately locks highest enmity.",
+      "why": "All six non-tanks, including the marked player, stack on the northern island adjacent to the wind tank. The non-wind tank takes top enmity so the two busters hit separate tanks. Unlike Quake III, the earth stack has a limited radius."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p4",
+    "id": "m8s-p4-mooncleave",
+    "match": {
+      "tc": [
+        "剛刃一閃"
+      ],
+      "en": [
+        "Mooncleaver"
+      ]
+    },
+    "tc": {
+      "observe": "剛刃一閃在詠唱開始鎖定平台，之後才摧毀。",
+      "why": "先集合引導正確島，確認鎖定再離開；太早傳送可能讓王鎖到預定保留的島。"
+    },
+    "en": {
+      "observe": "Mooncleaver locks the targeted platform when its cast begins and destroys it later.",
+      "why": "Gather to bait the intended island, then evacuate after lock. Moving too early can cause destruction of a platform needed later."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p1"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p7",
+    "id": "m8s-p7-mooncleave",
+    "match": {
+      "tc": [
+        "剛刃一閃・等鎖定"
+      ],
+      "en": [
+        "Mooncleaver ·"
+      ]
+    },
+    "tc": {
+      "observe": "剛刃一閃在詠唱開始鎖定平台，之後才摧毀。",
+      "why": "先集合引導正確島，確認鎖定再離開；太早傳送可能讓王鎖到預定保留的島。"
+    },
+    "en": {
+      "observe": "Mooncleaver locks the targeted platform when its cast begins and destroys it later.",
+      "why": "Gather to bait the intended island, then evacuate after lock. Moving too early can cause destruction of a platform needed later."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p4"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p5",
+    "id": "m8s-p5-twotowers",
+    "match": {
+      "tc": [
+        "風狼陣"
+      ],
+      "en": [
+        "Prowling Gale"
+      ]
+    },
+    "tc": {
+      "observe": "四座剩餘島各有一個雙人塔，紅傳送裝置有七秒冷卻。",
+      "why": "提前和固定搭檔到對應島，確保每座兩人，避免錯傳導致來不及回塔。"
+    },
+    "en": {
+      "observe": "Each remaining island has a pair tower and red portals have a seven-second cooldown.",
+      "why": "Preposition with your assigned partner, keeping exactly two per tower and avoiding unnecessary teleports."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p2"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p5",
+    "id": "m8s-p5-tempest",
+    "match": {
+      "tc": [
+        "雙牙暴風擊",
+        "離毒圈"
+      ],
+      "en": [
+        "Twofold Tempest",
+        "move out of puddles"
+      ]
+    },
+    "tc": {
+      "observe": "每輪連線者吃二人圓分攤並留擴大毒圈；全場最近者另引直線二人分攤，易傷比下一輪間隔長。",
+      "why": "以首線島為 1，連線順序 1→2→3→4，最近直線同時為 3→4→1→2；四島依序分工才不會重吃易傷。毒圈放外側，交線後離開。"
+    },
+    "en": {
+      "observe": "Each round has a tethered pair stack leaving an expanding puddle and a separate closest-player line stack. Vulnerability lasts longer than the interval between rounds.",
+      "why": "Number islands from the first tether: tether order 1→2→3→4, simultaneous closest-line order 3→4→1→2. Rotating four islands prevents repeated hits under vulnerability. Place puddles outward and leave them after transfer."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p2"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p5",
+    "id": "m8s-p5-circuits",
+    "match": {
+      "tc": [
+        "光牙・第",
+        "回天動地"
+      ],
+      "en": [
+        "Fangs ·",
+        "Champion's Circuit"
+      ]
+    },
+    "tc": {
+      "observe": "王依順逆時針轉五輪，每島另有光牙半島刀，光牙比王招稍早結算。",
+      "why": "先找本島半邊與王招之外的交集；本島無安全處才計畫傳送，並預留紅門冷卻。"
+    },
+    "en": {
+      "observe": "The boss rotates through five rounds; each island has a separate fang half-cleave resolving slightly before the boss attack.",
+      "why": "Intersect the safe half-island and boss-safe region. Teleport only if no intersection exists, accounting for red portal cooldowns."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p2"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p6",
+    "id": "m8s-p6-alice",
+    "match": {
+      "tc": [
+        "獨狼的詛咒"
+      ],
+      "en": [
+        "Lone Wolf's Lament"
+      ]
+    },
+    "tc": {
+      "observe": "兩坦兩補各與一名 DPS 配線，有近線、遠線；詛咒期間需維持相應距離。",
+      "why": "Alice 解法讓補師留南島，近線同島、遠線分開，避免頻繁過紅門而拉錯線。"
+    },
+    "en": {
+      "observe": "Each tank/healer pairs with one DPS through a near or far tether, which must maintain distance throughout the curse.",
+      "why": "Alice keeps healers south, near pairs together and far pairs separated, avoiding unnecessary red portal transfers."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p6",
+    "id": "m8s-p6-towers",
+    "match": {
+      "tc": [
+        "風狼陣"
+      ],
+      "en": [
+        "Prowling Gale"
+      ]
+    },
+    "tc": {
+      "observe": "北兩島分別有一座雙人塔與單人塔，另有南島三人及兩側單人塔。",
+      "why": "先辨北邊雙人塔在哪，近坦搭檔同去雙人塔、遠補 DPS 去另一北島，其餘維持自己的島。"
+    },
+    "en": {
+      "observe": "The two northern islands have one pair tower and one solo tower, with three south and solo towers on the side islands.",
+      "why": "Read where the northern pair tower is. The near-tank pair takes it, the far-healer DPS takes the other north tower, and others stay on their assigned islands."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p7",
+    "id": "m8s-p7-eight",
+    "match": {
+      "tc": [
+        "八連光彈"
+      ],
+      "en": [
+        "Howling Eight"
+      ]
+    },
+    "tc": {
+      "observe": "五輪都是平台中心八連擊，第八下較重。MMW 81128 依序分配八人、MT、ST、雙坦、八人。",
+      "why": "分配利用坦克無敵與雙坦減傷保留後續資源；中間三輪人群先集合鎖定再離開，不能提前跳去下一島。"
+    },
+    "en": {
+      "observe": "Each of five sets is eight hits centred on a locked platform, with a heavier eighth hit. MMW uses eight players, MT, ST, both tanks, eight players.",
+      "why": "The allocation uses tank invulnerability and shared mitigation. The party gathers to lock each middle set before leaving, preserving later islands."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p4"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p2",
+    "id": "m5s-p2-tank",
+    "match": {
+      "tc": [
+        "雙坦扇形"
+      ],
+      "en": [
+        "double tank cones"
+      ]
+    },
+    "tc": {
+      "observe": "王朝仇恨第一及第二各打扇形死刑，附帶持續傷害。",
+      "why": "雙坦分兩側引導，其他人不要站進兩個扇形。"
+    },
+    "en": {
+      "observe": "The boss uses separate tankbuster cones on first and second in enmity, followed by damage over time.",
+      "why": "Keep both tank cones separate and away from the party."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p2"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p3",
+    "id": "m5s-p3-tank",
+    "match": {
+      "tc": [
+        "雙坦扇形"
+      ],
+      "en": [
+        "double tank cones"
+      ]
+    },
+    "tc": {
+      "observe": "王朝仇恨第一及第二各打扇形死刑，附帶持續傷害。",
+      "why": "雙坦分兩側引導，其他人不要站進兩個扇形。"
+    },
+    "en": {
+      "observe": "The boss uses separate tankbuster cones on first and second in enmity, followed by damage over time.",
+      "why": "Keep both tank cones separate and away from the party."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p3"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p2",
+    "id": "m5s-p2-raidwide",
+    "match": {
+      "tc": [
+        "全體攻擊",
+        "歡慶時刻"
+      ],
+      "en": [
+        "Raidwide ",
+        "Celebrate Good Times"
+      ]
+    },
+    "tc": {
+      "observe": "這是全場團傷，不是能靠走位躲避的攻擊。",
+      "why": "集合方便團補及減傷，完成後留意接下來的站位。"
+    },
+    "en": {
+      "observe": "This raidwide damage cannot be avoided by movement.",
+      "why": "Gather for healing and mitigation, then prepare the next formation."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p2"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p3",
+    "id": "m5s-p3-raidwide",
+    "match": {
+      "tc": [
+        "全體攻擊",
+        "歡慶時刻"
+      ],
+      "en": [
+        "Raidwide ",
+        "Celebrate Good Times"
+      ]
+    },
+    "tc": {
+      "observe": "這是全場團傷，不是能靠走位躲避的攻擊。",
+      "why": "集合方便團補及減傷，完成後留意接下來的站位。"
+    },
+    "en": {
+      "observe": "This raidwide damage cannot be avoided by movement.",
+      "why": "Gather for healing and mitigation, then prepare the next formation."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p3"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p1",
+    "id": "m5s-p1-pose",
+    "match": {
+      "tc": [
+        "停頓"
+      ],
+      "en": [
+        "Let's Pose!"
+      ]
+    },
+    "tc": {
+      "observe": "舞步在這裡逐人檢查，先前正確處理機制能累積節奏槽。",
+      "why": "檢查結果反映前面分散、聚光燈與配對是否正確，並非此時再走到某個點就能補救。"
+    },
+    "en": {
+      "observe": "The boss checks each player's performance; correct prior mechanics build the rhythm gauge.",
+      "why": "The check reflects earlier mechanic execution, not a new positioning solution that can undo mistakes."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p1"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p2",
+    "id": "m5s-p2-pose",
+    "match": {
+      "tc": [
+        "停頓"
+      ],
+      "en": [
+        "Let's Pose!"
+      ]
+    },
+    "tc": {
+      "observe": "舞步在這裡逐人檢查，先前正確處理機制能累積節奏槽。",
+      "why": "檢查結果反映前面分散、聚光燈與配對是否正確，並非此時再走到某個點就能補救。"
+    },
+    "en": {
+      "observe": "The boss checks each player's performance; correct prior mechanics build the rhythm gauge.",
+      "why": "The check reflects earlier mechanic execution, not a new positioning solution that can undo mistakes."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p2"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p2",
+    "id": "m5s-p2-inout",
+    "match": {
+      "tc": [
+        "外側 · 鋼鐵",
+        "內側 · 月環"
+      ],
+      "en": [
+        "Out · point-blank",
+        "In · donut"
+      ]
+    },
+    "tc": {
+      "observe": "看鋼鐵／月環的先後，地火尚未完全消失時仍需留意腳下。",
+      "why": "選符合王距離且不踏進地火的安全點，準備接續 A/B 面。"
+    },
+    "en": {
+      "observe": "Read the point-blank/donut order while remaining mindful of any unresolved puddles.",
+      "why": "Choose a position safe from both effects and prepare the following Side A/B."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p2"
+  },
+  {
+    "raid": "m5s",
+    "phase": "p3",
+    "id": "m5s-p3-finale",
+    "match": {
+      "tc": [
+        "舞團終演",
+        "高能夜狂熱"
+      ],
+      "en": [
+        "Frogtourage Finale",
+        "Hi-NRG Fever"
+      ]
+    },
+    "tc": {
+      "observe": "接近最後團傷與狂暴，最後的高能夜狂熱沒有走位解法。",
+      "why": "保持可接受團補的位置；實戰要在狂暴完成前擊倒王，走位測試不驗證輸出。"
+    },
+    "en": {
+      "observe": "The finale leads to raidwide damage and Hi-NRG Fever enrage; there is no movement solution to enrage.",
+      "why": "Stay in healing range. Actual victory requires defeating the boss before enrage, which movement practice does not test."
+    },
+    "source": "https://xivstrat.cn/07/m5s/p3"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p1",
+    "id": "m6s-p1-raidwide",
+    "match": {
+      "tc": [
+        "慕斯怪大雨"
+      ],
+      "en": [
+        "Mousse Mural"
+      ]
+    },
+    "tc": {
+      "observe": "慕斯怪大雨是全場團傷；流沙段尾另會復原場地。",
+      "why": "等地形危險確實消退再重整，不要為團補提前踏入流沙。"
+    },
+    "en": {
+      "observe": "Mousse Mural is raidwide damage; the desert segment also ends with the arena recovering.",
+      "why": "Regroup for healing once terrain hazards have actually cleared."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p1"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p2",
+    "id": "m6s-p2-raidwide",
+    "match": {
+      "tc": [
+        "慕斯怪大雨"
+      ],
+      "en": [
+        "Mousse Mural"
+      ]
+    },
+    "tc": {
+      "observe": "慕斯怪大雨是全場團傷；流沙段尾另會復原場地。",
+      "why": "等地形危險確實消退再重整，不要為團補提前踏入流沙。"
+    },
+    "en": {
+      "observe": "Mousse Mural is raidwide damage; the desert segment also ends with the arena recovering.",
+      "why": "Regroup for healing once terrain hazards have actually cleared."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p2"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p3",
+    "id": "m6s-p3-raidwide",
+    "match": {
+      "tc": [
+        "慕斯怪大雨"
+      ],
+      "en": [
+        "Mousse Mural"
+      ]
+    },
+    "tc": {
+      "observe": "慕斯怪大雨是全場團傷；流沙段尾另會復原場地。",
+      "why": "等地形危險確實消退再重整，不要為團補提前踏入流沙。"
+    },
+    "en": {
+      "observe": "Mousse Mural is raidwide damage; the desert segment also ends with the arena recovering.",
+      "why": "Regroup for healing once terrain hazards have actually cleared."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p3"
+  },
+  {
+    "raid": "m6s",
+    "phase": "p4",
+    "id": "m6s-p4-pudding",
+    "match": {
+      "tc": [
+        "布丁派對"
+      ],
+      "en": [
+        "Pudding Party"
+      ]
+    },
+    "tc": {
+      "observe": "雷雲四輪後有連續五次八人分攤。",
+      "why": "全隊集中同一座安全橋，保留治療與減傷直到最後一下。"
+    },
+    "en": {
+      "observe": "After the cloud sequence come five consecutive full-party stacks.",
+      "why": "Keep all eight together on one safe bridge with healing and mitigation through the last hit."
+    },
+    "source": "https://xivstrat.cn/07/m6s/p4"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p2",
+    "id": "m7s-p2-vines",
+    "match": {
+      "tc": [
+        "荊棘領域"
+      ],
+      "en": [
+        "Revenge of the Vines"
+      ]
+    },
+    "tc": {
+      "observe": "雷擊與野蠻怒視結束後是全場團傷。",
+      "why": "確認直線已結算再集合，方便補師照顧剛分散的人。"
+    },
+    "en": {
+      "observe": "The spreads and frontal line are followed by raidwide damage.",
+      "why": "Wait for the line to resolve, then regroup within healing range."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p2",
+    "id": "m7s-p2-fall",
+    "match": {
+      "tc": [
+        "強震衝"
+      ],
+      "en": [
+        "Powerslam"
+      ]
+    },
+    "tc": {
+      "observe": "王擊碎平台，全隊落到 P3。",
+      "why": "不像 P1 擊退轉場，這次不需要特定落點，留意下一階段連續團傷。"
+    },
+    "en": {
+      "observe": "The boss breaks the platform and everyone falls to phase three.",
+      "why": "Unlike the first knockback transition, no specific landing spot is required. Prepare for repeated raidwides."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p3",
+    "id": "m7s-p3-enrage",
+    "match": {
+      "tc": [
+        "八下團傷結束",
+        "王回到場中",
+        "究極超豪華",
+        "王上空"
+      ],
+      "en": [
+        "Eight-hit raidwide over",
+        "Boss returns centre",
+        "Special Bombarian Special",
+        "Boss airborne"
+      ]
+    },
+    "tc": {
+      "observe": "最後八下團傷結束後王回中，隨後升空不可選取並狂暴。",
+      "why": "這段沒有額外站位解法；實戰須在狂暴結算前擊倒王，走位模擬不能驗證輸出。"
+    },
+    "en": {
+      "observe": "After the final eight-hit raidwide, the boss returns centre, becomes untargetable in the air and enrages.",
+      "why": "There is no further positioning solution; defeat the boss in time in game. Movement practice does not test DPS."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p3",
+    "id": "m8s-p3-enrage",
+    "match": {
+      "tc": [
+        "空間斬",
+        "回到場中・準備狂暴",
+        "空間滅斬"
+      ],
+      "en": [
+        "Extraplanar Pursuit",
+        "Return centre",
+        "Extraplanar Feast"
+      ]
+    },
+    "tc": {
+      "observe": "空間斬是團傷，空間滅斬才是前半狂暴。",
+      "why": "團補及減傷後注意剩餘輸出時間，狂暴無法靠移動躲避。"
+    },
+    "en": {
+      "observe": "Extraplanar Pursuit is raidwide damage; Extraplanar Feast is the first-half enrage.",
+      "why": "Heal and mitigate, and finish the boss before the enrage; movement cannot dodge it."
+    },
+    "source": "https://xivstrat.cn/07/m8s1/p3"
+  },
+  {
+    "raid": "m8s",
+    "phase": "p5",
+    "id": "m8s-p5-restore",
+    "match": {
+      "tc": [
+        "南島修復"
+      ],
+      "en": [
+        "South island restored"
+      ]
+    },
+    "tc": {
+      "observe": "四島輪流分攤後毒圈仍在擴大；原先南島修復成可站平台。",
+      "why": "先離開毒圈，再回到南島，避免在外島久留，也重設後續方向基準。"
+    },
+    "en": {
+      "observe": "The persistent puddles continue expanding after four island rotations; the original southern island is restored.",
+      "why": "Leave the puddles before returning south, using the restored platform to reset the reference direction."
+    },
+    "source": "https://xivstrat.cn/07/m8s2/p2"
+  }
+]

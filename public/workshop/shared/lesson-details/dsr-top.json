@@ -1,0 +1,3008 @@
+[
+  {
+    "raid": "dsr",
+    "phase": "p1",
+    "id": "dsr-p1-0",
+    "match": {
+      "tc": [
+        "開場・全體傷害"
+      ],
+      "en": [
+        "Opening · raidwide"
+      ]
+    },
+    "tc": {
+      "observe": "雙騎士分別由雙坦拉住，先留意劍盾王的連線。",
+      "why": "分開仇恨可穩定王的方向，之後 MT 截線時不會把衝鋒帶進隊伍。"
+    },
+    "en": {
+      "observe": "Each knight is held by a different tank; watch for the sword-and-shield knight’s tether.",
+      "why": "Separate enmity stabilizes their facing so the main tank can intercept without charging through the party."
+    },
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p1",
+    "id": "dsr-p1-1",
+    "match": {
+      "tc": [
+        "聖盾猛擊・截取連線",
+        "無維空間、聖盾猛擊",
+        "聖光劍舞・第1擊",
+        "聖光劍舞・第2擊",
+        "聖光劍舞・第3擊",
+        "聖光劍舞・第4擊",
+        "聖光劍舞・第5擊",
+        "聖光劍舞・第6擊",
+        "團隊分攤"
+      ],
+      "en": [
+        "Holy Shield Bash · intercept tether",
+        "Empty Dimension, Holy Shield Bash",
+        "Holy Bladedance · hit 1 hit",
+        "Holy Bladedance · hit 2 hit",
+        "Holy Bladedance · hit 3 hit",
+        "Holy Bladedance · hit 4 hit",
+        "Holy Bladedance · hit 5 hit",
+        "Holy Bladedance · hit 6 hit",
+        "Party stack"
+      ]
+    },
+    "tc": {
+      "observe": "劍盾騎士衝向接線者，連續扇形朝衝鋒方向，同時無維空間的外圈危險；另一王的分攤找離真北最遠者。",
+      "why": "MT 向北單吃連擊，其他七人留在南側無維空間的內側安全圈分攤，讓兩類傷害不互相波及。"
+    },
+    "en": {
+      "observe": "The shield knight charges the tether holder and follows with repeated frontal cones, while Empty Dimension threatens the outer area. The stack selects the player farthest from true north.",
+      "why": "MT takes the cleaves north while the other seven remain south inside Empty Dimension’s inner safe circle for the stack, separating both damage areas."
+    },
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p1",
+    "id": "dsr-p1-2",
+    "match": {
+      "tc": [
+        "第一次多維空間斬",
+        "第二次多維空間斬"
+      ],
+      "en": [
+        "Hyperdimensional Slash 1",
+        "Hyperdimensional Slash 2"
+      ]
+    },
+    "tc": {
+      "observe": "四位點名引直線並在場邊留下裂隙；另一組分攤，下一輪身份對調。",
+      "why": "按南、北兩次分工能保留對側安全空間；裂隙不會立刻消失，不可折返穿過。"
+    },
+    "en": {
+      "observe": "Four targets bait lines that leave rifts at the wall; the rest stack, then the groups reverse.",
+      "why": "Alternating south and north preserves space for the other group. Avoid the lingering rifts afterward."
+    },
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p1",
+    "id": "dsr-p1-3",
+    "match": {
+      "tc": [
+        "劍盾衝刺與白球",
+        "處刑・副坦克承受"
+      ],
+      "en": [
+        "Sword-and-shield charges and white orbs",
+        "Execution · off-tank takes it"
+      ]
+    },
+    "tc": {
+      "observe": "看劍盾騎士首次衝刺的方向、白球與仍在場邊的裂隙。",
+      "why": "依實際衝刺方向找安全缺口；副坦出隊接處刑，避免額外傷害波及隊友。"
+    },
+    "en": {
+      "observe": "Watch the shield knight’s first charge direction, white orbs and existing rifts.",
+      "why": "Find the opening using the actual charge direction; ST separates for Execution to avoid clipping the party."
+    },
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p1",
+    "id": "dsr-p1-4",
+    "match": {
+      "tc": [
+        "PS 聖鎖・靠中心預站",
+        "堅定信仰・保留擊退",
+        "天火・拉斷聖鎖"
+      ],
+      "en": [
+        "PS Holy Chain: preposition centrally",
+        "Faith Unmoving · no knockback immunity",
+        "Heavensflame · break Holy Chain"
+      ]
+    },
+    "tc": {
+      "observe": "同符號配對連線，先靠近王，再沿對應射線被擊退。",
+      "why": "初始距離短，擊退後向相反方向移動才易拉斷線，並將個人圈分隔。這次不要防擊退。"
+    },
+    "en": {
+      "observe": "Matching symbols link partners. Start near the boss and let the knockback send you along opposite rays.",
+      "why": "Starting close and moving farther apart after knockback breaks the tether while separating individual AoEs. Do not use knockback immunity here."
+    },
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p1",
+    "id": "dsr-p1-5",
+    "match": {
+      "tc": [
+        "堅定信仰・擊退"
+      ],
+      "en": [
+        "Faith Unmoving · knockback"
+      ]
+    },
+    "tc": {
+      "observe": "先辨認擊退與接下來的劍盾衝刺位置。",
+      "why": "此輪可防擊退，並預留避開既有黑洞與白球的路線。"
+    },
+    "en": {
+      "observe": "Identify the knockback and the sword-and-shield knight’s next charge.",
+      "why": "This knockback can be resisted; preserve a route around existing rifts and orbs."
+    },
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p1",
+    "id": "dsr-p1-6",
+    "match": {
+      "tc": [
+        "至聖祥光 1",
+        "至聖祥光 2",
+        "至聖祥光 3"
+      ],
+      "en": [
+        "Holiest Hallowing 1",
+        "Holiest Hallowing 2",
+        "Holiest Hallowing 3"
+      ]
+    },
+    "tc": {
+      "observe": "至聖祥光是可以打斷的回復讀條。",
+      "why": "按 ST → D3 → ST 輪流打斷，不讓雙王回復大量血量。"
+    },
+    "en": {
+      "observe": "Holiest Hallow is an interruptible healing cast.",
+      "why": "Rotate interrupts ST → D3 → ST to prevent the knights from recovering substantial HP."
+    },
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p1",
+    "id": "dsr-p1-7",
+    "match": {
+      "tc": [
+        "無維空間"
+      ],
+      "en": [
+        "Empty Dimension"
+      ]
+    },
+    "tc": {
+      "observe": "無維空間是外圈危險的月環類型；看讀條確認。",
+      "why": "留在內側安全區，別把它和全維空間的近身攻擊混淆。"
+    },
+    "en": {
+      "observe": "Empty Dimension is a donut with danger outside; check the cast.",
+      "why": "Stay in the inner safe area rather than confusing it with the point-blank Full Dimension."
+    },
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p1",
+    "id": "dsr-p1-8",
+    "match": {
+      "tc": [
+        "空間牢獄・拉入西側圓環",
+        "光翼閃 1",
+        "光翼閃 2",
+        "光翼閃 3",
+        "光翼閃 4",
+        "最後光圈",
+        "純潔心靈・集合"
+      ],
+      "en": [
+        "Planar Prison · pull into western circle",
+        "Brightwing 1",
+        "Brightwing 2",
+        "Brightwing 3",
+        "Brightwing 4",
+        "Final circles",
+        "Pure of Heart · stack"
+      ]
+    },
+    "tc": {
+      "observe": "八人被拉入西側小圓環；光翼閃選最近兩人，刻印落在實際引導者站位。",
+      "why": "按 H→M→R→T 交接，H/R 真東、M/T 真西放圈後迅速離開，讓下一組引導不中前一組的圈。"
+    },
+    "en": {
+      "observe": "The party is pulled into the western circle. Brightwing targets the two closest players, and seals fall where the actual baiters stand.",
+      "why": "Rotate H→M→R→T; H/R place east, M/T west, then leave so the next baiters avoid the previous seals."
+    },
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p1",
+    "id": "dsr-p1-9",
+    "match": {
+      "tc": [
+        "全維空間"
+      ],
+      "en": [
+        "Full Dimension"
+      ]
+    },
+    "tc": {
+      "observe": "全維空間是近身鋼鐵，和無維空間的月環相反。",
+      "why": "讀取技能名稱，立刻離開近身範圍；等攻擊結束才回王身邊。"
+    },
+    "en": {
+      "observe": "Full Dimension is point-blank, opposite to Empty Dimension’s donut.",
+      "why": "Read the cast, leave the inner area and return only after it resolves."
+    },
+    "source": "src/content/raids/dsr/guide/p1.md; https://ffxiv.tuufless.com/elemental/dsr/01_the_holy_see; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p2",
+    "id": "dsr-p2-0",
+    "match": {
+      "tc": [
+        "阿斯卡隆之仁・引導",
+        "阿斯卡隆之仁・扇形閃避"
+      ],
+      "en": [
+        "Ascalon's Mercy · bait",
+        "Ascalon's Mercy · dodge cones"
+      ]
+    },
+    "tc": {
+      "observe": "王向每位玩家引導扇形，並非只打仇恨最高者。",
+      "why": "七人在王背後重疊引導，等方向固定後橫移，便把多條扇形集中到同一側。"
+    },
+    "en": {
+      "observe": "The boss baits a cone toward each player, not just top enmity.",
+      "why": "Stack seven players behind him to overlap the bait directions, then sidestep after they lock."
+    },
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p2",
+    "id": "dsr-p2-1",
+    "match": {
+      "tc": [
+        "三連順劈・第1擊",
+        "三連順劈・第2擊",
+        "三連順劈・第3擊",
+        "天踵・換坦",
+        "天踵後三連順劈・第1擊",
+        "天踵後三連順劈・第2擊",
+        "天踵後三連順劈・第3擊"
+      ],
+      "en": [
+        "Three cleaves · Hit 1 hit",
+        "Three cleaves · Hit 2 hit",
+        "Three cleaves · Hit 3 hit",
+        "Heavenly Heel · tank swap",
+        "Three cleaves after Heavenly Heel · Hit 1 hit",
+        "Three cleaves after Heavenly Heel · Hit 2 hit",
+        "Three cleaves after Heavenly Heel · Hit 3 hit"
+      ]
+    },
+    "tc": {
+      "observe": "天踵是坦克重擊，連續順劈則跟隨當前主仇恨。",
+      "why": "換坦時保持王朝外，其他人留在背側，別讓主仇恨變更把扇形掃過人群。"
+    },
+    "en": {
+      "observe": "Heavenly Heel is a tankbuster; subsequent cleaves follow current top enmity.",
+      "why": "Swap with the boss facing away from the group so the change in enmity does not sweep the party."
+    },
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p2",
+    "id": "dsr-p2-2",
+    "match": {
+      "tc": [
+        "雷槍・找對稱安全區",
+        "沉重衝擊第二圈・回中",
+        "沉重衝擊第三圈・集合引導",
+        "阿斯卡隆之仁・移開",
+        "沉重衝擊第五圈"
+      ],
+      "en": [
+        "Strength · find opposite safe spots",
+        "Heavy Impact ring 2 · return centre",
+        "Heavy Impact ring 3 · gather to bait",
+        "Ascalon's Mercy · move away",
+        "Heavy Impact ring 5"
+      ]
+    },
+    "tc": {
+      "observe": "三騎士衝過中心留下兩個對稱缺口，沉重衝擊的環從騎士處往外擴張。",
+      "why": "兩組分開躲第一輪散傷，等前一道環結算再進已炸區域，回中集合引扇形後移開。"
+    },
+    "en": {
+      "observe": "Three knight charges leave opposite gaps; expanding rings originate at the knight.",
+      "why": "Use separate group gaps for the spreads, move into cleared rings, then regroup to bait cones and dodge."
+    },
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p2",
+    "id": "dsr-p2-3",
+    "match": {
+      "tc": [
+        "藍點名・截取騎士連線",
+        "坦克交叉線、邪龍魔炎分攤",
+        "六塔・坦克交叉接線後"
+      ],
+      "en": [
+        "Blue markers · intercept knight tethers",
+        "Cross tank tethers and Dragon's Rage stack",
+        "Six towers · after tanks cross tethers"
+      ]
+    },
+    "tc": {
+      "observe": "藍點名、雙坦騎士連線、另外三人的分攤和六塔同場出現。",
+      "why": "雙坦交叉拉長線以降低傷害，六個非坦分隔分攤／點名後各踩一塔；不可讓坦線掃人群。"
+    },
+    "en": {
+      "observe": "Blue markers, two knight tethers, the remaining three-player stack and six towers appear together.",
+      "why": "Tanks cross to stretch their tethers and keep them away from the group; each non-tank takes one tower after their stack or marker."
+    },
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p2",
+    "id": "dsr-p2-4",
+    "match": {
+      "tc": [
+        "聖杖・劍標分組",
+        "神聖裂斬 1",
+        "白球爆炸 2",
+        "神聖裂斬 2",
+        "白球爆炸 4",
+        "神聖裂斬 3",
+        "白球爆炸 6",
+        "神聖裂斬 4",
+        "白球爆炸 8",
+        "白球爆炸 9"
+      ],
+      "en": [
+        "Sanctity · sword-marker groups",
+        "Sacred Sever 1",
+        "White orb explosion 2",
+        "Sacred Sever 2",
+        "White orb explosion 4",
+        "Sacred Sever 3",
+        "White orb explosion 6",
+        "Sacred Sever 4",
+        "White orb explosion 8",
+        "White orb explosion 9"
+      ]
+    },
+    "tc": {
+      "observe": "劍 1／2 決定兩組，內側騎士朝向決定順逆時針；同時有視線與分批白球爆炸。",
+      "why": "同職能交換保住兩組各四人及補師；背對視線，等白球炸後沿騎士旋轉方向移動。"
+    },
+    "en": {
+      "observe": "Sword 1/2 assigns sides, inner knights show rotation, and gaze attacks overlap staggered orb explosions.",
+      "why": "Swap matching roles to retain balanced four-person groups, face away from gazes and move after the next orb resolves."
+    },
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p2",
+    "id": "dsr-p2-5",
+    "match": {
+      "tc": [
+        "隕石・火圈月環與冰圈分組"
+      ],
+      "en": [
+        "Meteors · fire/donut and ice pairs"
+      ]
+    },
+    "tc": {
+      "observe": "斜點火圈及外側月環先出現，兩個隕石點名屬同一職能組。",
+      "why": "將點名固定南北，再按正點兩人組放冰圈，保留相對外側的隕石路線和內側塔位。"
+    },
+    "en": {
+      "observe": "Intercardinal fire circles and an outer donut appear first. Both meteor targets belong to the same role group.",
+      "why": "Assign meteor holders north/south and pair on cardinals for ice circles, preserving outer meteor routes and inner tower access."
+    },
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p2",
+    "id": "dsr-p2-6",
+    "match": {
+      "tc": [
+        "第一輪塔"
+      ],
+      "en": [
+        "First towers"
+      ]
+    },
+    "tc": {
+      "observe": "觀察八座塔，其中外塔不一定每區兩座，冰火圈仍然存在。",
+      "why": "隕石職能組優先外塔，另一組補剩餘外塔或內塔。從冰圈往正確方向脫離，別切過火圈。"
+    },
+    "en": {
+      "observe": "Read the eight towers; some sectors have only one outer tower, and fire/ice puddles persist.",
+      "why": "The meteor role group prioritizes outer towers; the other group fills remaining outer or inner towers. Exit ice safely without cutting through fire."
+    },
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p2",
+    "id": "dsr-p2-7",
+    "match": {
+      "tc": [
+        "隕石 1",
+        "隕石 2",
+        "隕石 3",
+        "隕石 4",
+        "隕石 5",
+        "隕石 6",
+        "隕石 7",
+        "第二輪塔・擊退",
+        "第二輪塔・判定"
+      ],
+      "en": [
+        "Meteor 1",
+        "Meteor 2",
+        "Meteor 3",
+        "Meteor 4",
+        "Meteor 5",
+        "Meteor 6",
+        "Meteor 7",
+        "Second towers · knockback",
+        "Second towers · resolution"
+      ]
+    },
+    "tc": {
+      "observe": "每位隕石點名者各放七顆隕石，依實際站位依序落下；其他人觀察第二輪塔與擊退。",
+      "why": "兩名點名沿外圈同向跑、保持隕石距離，避免跨火圈；外圈防擊退、內圈利用擊退進塔，等冰火圈消失才進原危險區。"
+    },
+    "en": {
+      "observe": "Each of the two marked players drops seven meteors at their actual positions; others prepare second towers and knockback.",
+      "why": "Run both meteors clockwise along the edge, spacing drops. Outer players resist knockback while inner players use it to reach towers; enter former fire/ice areas only after they disappear."
+    },
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p2",
+    "id": "dsr-p2-8",
+    "match": {
+      "tc": [
+        "奮力一揮 1・讀條",
+        "奮力一揮 1・第1擊",
+        "奮力一揮 1・第2擊",
+        "奮力一揮 1・第3擊",
+        "下一輪預站",
+        "奮力一揮 2・讀條",
+        "奮力一揮 2・第1擊",
+        "奮力一揮 2・第2擊",
+        "奮力一揮 2・第3擊"
+      ],
+      "en": [
+        "Broad Swing 1 · Cast",
+        "Broad Swing 1 · Hit 1 hit",
+        "Broad Swing 1 · Hit 2 hit",
+        "Broad Swing 1 · Hit 3 hit",
+        "Preposition next wave",
+        "Broad Swing 2 · Cast",
+        "Broad Swing 2 · Hit 1 hit",
+        "Broad Swing 2 · Hit 2 hit",
+        "Broad Swing 2 · Hit 3 hit"
+      ]
+    },
+    "tc": {
+      "observe": "王連續三次掃不同方向，讀條決定本輪起始方向。",
+      "why": "由背後開始，第一刀結束才移進已掃區，避開後續掃擊；下一輪重新辨識方向。"
+    },
+    "en": {
+      "observe": "Three consecutive cleaves sweep different directions; read the cast for the start.",
+      "why": "Start behind, then step into the cleared first sector after it resolves to avoid subsequent sweeps. Re-read the next set."
+    },
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p2",
+    "id": "dsr-p2-9",
+    "match": {
+      "tc": [
+        "古代大地槌",
+        "萬物終結・集合"
+      ],
+      "en": [
+        "Ancient Quaga",
+        "Ultimate End · stack"
+      ]
+    },
+    "tc": {
+      "observe": "全體傷害即將結算，沒有額外的個人分散點名。",
+      "why": "集合有利於團減和治療；不要把團傷當成躲地板的攻擊，也要為後續讀條預留技能。"
+    },
+    "en": {
+      "observe": "Raidwide damage is about to resolve, with no new personal spread markers.",
+      "why": "Grouping helps mitigation and heals; do not mistake raidwide damage for a positional dodge. Save resources for the following cast."
+    },
+    "source": "src/content/raids/dsr/guide/p2.md; https://ffxiv.tuufless.com/elemental/dsr/02_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p3",
+    "id": "dsr-p3-0",
+    "match": {
+      "tc": [
+        "墮天龍炎衝・麻將站位",
+        "第一跳與龍眼分攤",
+        "第二次跳・放塔",
+        "第三跳與龍眼分攤"
+      ],
+      "en": [
+        "Dive from Grace · Mahjong setup",
+        "First jump and eye stack",
+        "Second jump · drop towers",
+        "Third jump and eye stack"
+      ]
+    },
+    "tc": {
+      "observe": "1、2、3 數字決定跳躍輪次，部分玩家有上下箭頭。",
+      "why": "箭頭覆蓋原站位；放塔者面向東，因跳躍方向決定身前／身後落塔位置，並與其他跳躍者分隔。"
+    },
+    "en": {
+      "observe": "Numbers 1–3 determine jump order; some players also have arrows.",
+      "why": "Arrows override base positions. Face east on arrow drops because towers appear relative to facing, and separate jump targets."
+    },
+    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p3",
+    "id": "dsr-p3-1",
+    "match": {
+      "tc": [
+        "銳牙／邪尾：月環 → 鋼鐵（第一擊）",
+        "銳牙／邪尾：月環 → 鋼鐵（第二擊）",
+        "銳牙／邪尾：鋼鐵 → 月環（第一擊）",
+        "銳牙／邪尾：鋼鐵 → 月環（第二擊）"
+      ],
+      "en": [
+        "Gnash/Lash: donut → point-blank (first hit)",
+        "Gnash/Lash: donut → point-blank (second hit)",
+        "Gnash/Lash: point-blank → donut (first hit)",
+        "Gnash/Lash: point-blank → donut (second hit)"
+      ]
+    },
+    "tc": {
+      "observe": "讀 Gnash／Lash 的先後：鋼鐵近身危險，月環外側危險。",
+      "why": "兩次範圍是獨立判定，必須先躲第一刀再調整第二刀，不能死記先進或先出。"
+    },
+    "en": {
+      "observe": "Read the Gnash/Lash order: Gnash is point-blank, Lash is a donut.",
+      "why": "Both attacks resolve independently. Dodge the first and adjust for the second instead of memorizing a fixed in/out order."
+    },
+    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p3",
+    "id": "dsr-p3-2",
+    "match": {
+      "tc": [
+        "踩塔 1",
+        "第一組龍槍引導",
+        "第二組踩塔",
+        "第二組龍槍引導",
+        "踩塔 3",
+        "最後龍槍引導",
+        "最後龍槍・移開"
+      ],
+      "en": [
+        "Soak tower 1",
+        "Geirskogul bait 1",
+        "Soak tower set 2",
+        "Geirskogul bait 2",
+        "Soak tower 3",
+        "Final Drachenlance bait",
+        "Final Drachenlance · dodge"
+      ]
+    },
+    "tc": {
+      "observe": "前一輪跳躍留下實際塔位，踩塔後分身向最近者引直線。",
+      "why": "按輪次交替放／踩塔，踩完向外引線再側移；不要將直線引向集合點。"
+    },
+    "en": {
+      "observe": "Previous jumps leave actual tower locations, then dragons bait lines at the nearest players.",
+      "why": "Alternate tower drops and soaks by number; bait lines outward and sidestep instead of directing them through the party."
+    },
+    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p3",
+    "id": "dsr-p3-3",
+    "match": {
+      "tc": [
+        "騰龍槍・隨機面向快照",
+        "騰龍槍・離開扇形"
+      ],
+      "en": [
+        "Drachenlance · random facing snapshot",
+        "Drachenlance · dodge cone"
+      ]
+    },
+    "tc": {
+      "observe": "首次騰龍槍隨機轉向玩家，扇形根據王的實際面向。",
+      "why": "先確認王面向再離開扇區，別假設總是朝南；只有最後一輪固定南。"
+    },
+    "en": {
+      "observe": "The first Drachenlance faces a random player and uses the boss’s actual facing.",
+      "why": "Read the boss’s facing and leave that sector; only the final lance is fixed south."
+    },
+    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p3",
+    "id": "dsr-p3-4",
+    "match": {
+      "tc": [
+        "四塔人數判定"
+      ],
+      "en": [
+        "Four-tower occupancy"
+      ]
+    },
+    "tc": {
+      "observe": "四塔需求人數不同但總共八人，先讀自己塔的數字。",
+      "why": "補師／遠程固定，單人塔的坦克／近戰才找缺人的塔，依優先序移動，避免多人同時亂補。"
+    },
+    "en": {
+      "observe": "Four towers request varying counts totaling eight; read your tower’s number.",
+      "why": "Healers/ranged remain fixed. Tanks/melee leave a one-player tower to fill an underfilled one in priority order."
+    },
+    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p3",
+    "id": "dsr-p3-5",
+    "match": {
+      "tc": [
+        "追魂砲・截取連線",
+        "追魂砲、三條武神槍",
+        "閃避龍槍",
+        "最後南向龍槍"
+      ],
+      "en": [
+        "Soul Tether · intercept tethers",
+        "Soul Tether, three Geirskoguls",
+        "Dodge Geirskogul",
+        "Final south Drachenlance"
+      ]
+    },
+    "tc": {
+      "observe": "本體及分身出線，另外三分身向最近者引龍槍。",
+      "why": "雙坦接線分離人群、固定職向外引龍槍後側移；最後王朝南的扇形也要閃避。"
+    },
+    "en": {
+      "observe": "Boss and clone tethers overlap with three nearest-player clone lances.",
+      "why": "Tanks intercept away from non-tanks; fixed-role baiters aim lances outward then sidestep. Dodge the final south-facing cone."
+    },
+    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p3",
+    "id": "dsr-p3-6",
+    "match": {
+      "tc": [
+        "滅絕之詩"
+      ],
+      "en": [
+        "Final Chorus"
+      ]
+    },
+    "tc": {
+      "observe": "進場是全體傷害，後續會出現決定跳躍次序的數字。",
+      "why": "先集中接受補血和護盾，數字出現才按身份散開，不會永遠是同一職位放塔。"
+    },
+    "en": {
+      "observe": "The opening raidwide precedes the numbered jump assignments.",
+      "why": "Group for healing and shields, then spread by actual numbers rather than fixed roles."
+    },
+    "source": "src/content/raids/dsr/guide/p3.md; https://ffxiv.tuufless.com/elemental/dsr/03_nidhogg; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p4",
+    "id": "dsr-p4-0",
+    "match": {
+      "tc": [
+        "盟友的思念・巫女的思念"
+      ],
+      "en": [
+        "Soul of Friendship · Soul of Devotion"
+      ]
+    },
+    "tc": {
+      "observe": "開場阿爾菲諾給予兩種思念加護。",
+      "why": "先集合取得加護才散開，否則無法正常傷害龍眼。"
+    },
+    "en": {
+      "observe": "Alphinaud grants Soul of Friendship and Soul of Devotion.",
+      "why": "Gather for the buffs before spreading so the eyes can be damaged normally."
+    },
+    "source": "src/content/raids/dsr/guide/p4.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p4",
+    "id": "dsr-p4-1",
+    "match": {
+      "tc": [
+        "苦悶怒嚎・散開",
+        "邪龍爪牙・紅藍線",
+        "中央交換"
+      ],
+      "en": [
+        "Resentment · spread",
+        "Hatebound · red/blue tethers",
+        "Exchange in centre"
+      ]
+    },
+    "tc": {
+      "observe": "紅線承傷令東側紅眼扣血，藍線承傷令西側藍眼回血；初始隨機四紅四藍。",
+      "why": "TUUF 讓坦補成紅、DPS 成藍；錯色才接觸換線，避免藍線誤受傷。"
+    },
+    "en": {
+      "observe": "Red tether damage harms the eastern red eye; blue tether damage heals the western blue eye. The initial assignment randomly gives four players each color.",
+      "why": "TUUF assigns red to tanks/healers and blue to DPS. Only incorrect colors exchange, preventing blue tether damage."
+    },
+    "source": "src/content/raids/dsr/guide/p4.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p4",
+    "id": "dsr-p4-2",
+    "match": {
+      "tc": [
+        "黃球變大・兩人撞球",
+        "傳線給 DPS",
+        "藍球變大・一人撞球"
+      ],
+      "en": [
+        "Yellow orb grows · pair soak",
+        "Pass tethers to DPS",
+        "Blue orb grows · solo soak"
+      ]
+    },
+    "tc": {
+      "observe": "球會分次膨脹；黃球需兩人，藍球單人。",
+      "why": "成熟再由紅線玩家承受才有效削紅眼；黃球後把紅線交給 DPS 撞藍球，其他人遠離球心。"
+    },
+    "en": {
+      "observe": "Orbs grow in stages; yellow needs two players and blue one.",
+      "why": "Wait for maturity and use red tether holders to damage the red eye. Transfer red to DPS for blue orbs, and keep others away from orb centers."
+    },
+    "source": "src/content/raids/dsr/guide/p4.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p4",
+    "id": "dsr-p4-3",
+    "match": {
+      "tc": [
+        "幻象衝 1",
+        "幻象衝後交換 1",
+        "幻象衝 2",
+        "幻象衝後交換 2",
+        "幻象衝 3",
+        "幻象衝後交換 3",
+        "幻象衝 4"
+      ],
+      "en": [
+        "Mirage Dive 1",
+        "Swap after Mirage Dive 1",
+        "Mirage Dive 2",
+        "Swap after Mirage Dive 2",
+        "Mirage Dive 3",
+        "Swap after Mirage Dive 3",
+        "Mirage Dive 4"
+      ]
+    },
+    "tc": {
+      "observe": "每輪選兩名紅線者撞擊並留下穿刺耐性降低。",
+      "why": "被撞後換成藍線進中心、讓下一組接紅線。依 H、T、第一輪被撞 DPS 交接，避免易傷者再吃；第四輪不用換。"
+    },
+    "en": {
+      "observe": "Each Mirage Dive hits two red tether holders and applies piercing vulnerability.",
+      "why": "Hit players exchange to blue and enter the center; healers, tanks, then the previously hit DPS take over. Never re-hit vulnerable players; no exchange after round four."
+    },
+    "source": "src/content/raids/dsr/guide/p4.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p4",
+    "id": "dsr-p4-4",
+    "match": {
+      "tc": [
+        "憤怒波動・雙眼擊破"
+      ],
+      "en": [
+        "Steep in Rage · defeat both eyes"
+      ]
+    },
+    "tc": {
+      "observe": "四次幻象衝已結束，暗影侵蝕量表仍在累積。",
+      "why": "先削紅眼再集中藍眼，至少一眼須趕在憤怒波動前擊破；兩眼都存活太久會滅團。"
+    },
+    "en": {
+      "observe": "Four Mirage Dives are complete, but the corruption gauge continues rising.",
+      "why": "Damage red first and then focus blue; at least one eye must die before Steep in Rage to avoid the gauge wipe."
+    },
+    "source": "src/content/raids/dsr/guide/p4.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p45",
+    "id": "dsr-p45-0",
+    "match": {
+      "tc": [
+        "奧爾什方即將進場",
+        "戰女神之槍・擋槍",
+        "純潔心靈・治療奧爾什方"
+      ],
+      "en": [
+        "Haurchefant about to enter",
+        "Spear of the Fury · block spear",
+        "Pure of Heart · heal Haurchefant"
+      ]
+    },
+    "tc": {
+      "observe": "回溯後奧爾什方會承受長槍傷害，初始狀態無法被正常治療。",
+      "why": "坦 LB3 讓 NPC 可接受治療；這次必須保住他，與 P1 第一次門神不同。"
+    },
+    "en": {
+      "observe": "After the rewind, Haurchefant suffers spear damage and initially cannot be healed normally.",
+      "why": "Tank LB3 enables healing him. Unlike the first P1, he must survive this time."
+    },
+    "source": "src/content/raids/dsr/guide/p45.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes/#saving-haurchefant; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p45",
+    "id": "dsr-p45-1",
+    "match": {
+      "tc": [
+        "空間牢獄・拉入西側圓環",
+        "光翼閃 1",
+        "光翼閃 2",
+        "蒼天刻印 1・放置",
+        "蒼天刻印 1・爆炸",
+        "光翼閃 3",
+        "蒼天刻印 2・放置",
+        "蒼天刻印 2・爆炸",
+        "光翼閃 4",
+        "蒼天刻印 3・放置",
+        "蒼天刻印 3・爆炸",
+        "蒼天刻印 4・放置",
+        "蒼天刻印 4・爆炸"
+      ],
+      "en": [
+        "Planar Prison · pull into western circle",
+        "Brightwing 1",
+        "Brightwing 2",
+        "Skyblind 1 · Drop",
+        "Skyblind 1 · Explosion",
+        "Brightwing 3",
+        "Skyblind 2 · Drop",
+        "Skyblind 2 · Explosion",
+        "Brightwing 4",
+        "Skyblind 3 · Drop",
+        "Skyblind 3 · Explosion",
+        "Skyblind 4 · Drop",
+        "Skyblind 4 · Explosion"
+      ]
+    },
+    "tc": {
+      "observe": "西側小圓環內，光翼閃選最近兩人，蒼天刻印落在實際引導者位置。",
+      "why": "按 H→M→R→T 交接，H/R 真東、M/T 真西放圈再離開；留出團隊治療與後續引導位置。"
+    },
+    "en": {
+      "observe": "Inside the western circle, Brightwing targets the closest two and the seals fall at actual baiter positions.",
+      "why": "Rotate H→M→R→T, dropping H/R east and M/T west then leaving, preserving room for healing and subsequent baits."
+    },
+    "source": "src/content/raids/dsr/guide/p45.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes/#saving-haurchefant; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p45",
+    "id": "dsr-p45-2",
+    "match": {
+      "tc": [
+        "戰女神之槍・擊破"
+      ],
+      "en": [
+        "Spear of the Fury · destroy"
+      ]
+    },
+    "tc": {
+      "observe": "長槍持續團傷；純潔心靈是 NPC 要撐過的重擊。",
+      "why": "補師優先抬奧爾什方血量、全隊分配減傷，然後擊破長槍才能救下他。"
+    },
+    "en": {
+      "observe": "The spear deals persistent raidwide damage; Pure of Heart is a heavy hit Haurchefant must survive.",
+      "why": "Heal Haurchefant, rotate mitigation and destroy the spear to save him."
+    },
+    "source": "src/content/raids/dsr/guide/p45.md; https://ffxiv.tuufless.com/elemental/dsr/04_eyes/#saving-haurchefant; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p5",
+    "id": "dsr-p5-0",
+    "match": {
+      "tc": [
+        "風槍・白龍相對北",
+        "俯衝與旋風",
+        "阿斯卡隆之仁・揭示"
+      ],
+      "en": [
+        "Wrath · white dragon relative north",
+        "Dives and twisters",
+        "Ascalon's Mercy Revealed"
+      ]
+    },
+    "tc": {
+      "observe": "風槍把白龍作相對北，讀藍點、連線、騎士衝鋒與留下的旋風。",
+      "why": "先分開處理點名和衝鋒，再等連線消失沿外側避旋風，八人扇形也不能彼此重疊。"
+    },
+    "en": {
+      "observe": "Wrath uses the white dragon as relative north; read blue markers, tethers, dives and lingering twisters.",
+      "why": "Spread markers and charges first. After tethers vanish, skirt the twisters and separate the eight revealed cones."
+    },
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p5",
+    "id": "dsr-p5-1",
+    "match": {
+      "tc": [
+        "蒼天火液 1",
+        "蒼天火液 2・聖壇火光 1",
+        "蒼天火液 3・聖壇火光 2",
+        "蒼天火液 4・聖壇火光 3",
+        "蒼天火液 5・聖壇火光 4",
+        "月環、雷光鏈與雙龍衝"
+      ],
+      "en": [
+        "Liquid Heaven 1",
+        "Liquid Heaven 2 · Altar Flare 1",
+        "Liquid Heaven 3 · Altar Flare 2",
+        "Liquid Heaven 4 · Altar Flare 3",
+        "Liquid Heaven 5 · Altar Flare 4",
+        "Donut, Chain Lightning and double dive"
+      ]
+    },
+    "tc": {
+      "observe": "連續火液按引導者移動落下，後段斧騎腳下才是月環安全區。",
+      "why": "沿自己的路徑引火、保留安全集合點；等俯衝、火圈判定後才集合，不能把地火放在斧騎腳下。"
+    },
+    "en": {
+      "observe": "Successive puddles follow baiters’ positions; the axe knight’s feet become the donut safe area.",
+      "why": "Bait puddles along separate routes and preserve the later stack spot; regroup only after the dives and puddles resolve."
+    },
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p5",
+    "id": "dsr-p5-2",
+    "match": {
+      "tc": [
+        "死刻・斧騎士相對北",
+        "死宣分組",
+        "二二分散・重踏第一環",
+        "重踏第二環・雷暴及龍衝",
+        "重踏第五環"
+      ],
+      "en": [
+        "Death · Guerrique relative north",
+        "Doom grouping",
+        "2-2 spreads · Heavy Impact first ring",
+        "Heavy Impact ring 2 · Thunderstorm and dives",
+        "Heavy Impact ring 5"
+      ]
+    },
+    "tc": {
+      "observe": "這次斧騎士是相對北，四名死宣與四名無死宣按原橫排順序分組。",
+      "why": "死宣與無死宣要分開準備不同進圈時機；讀俯衝缺口及重踏環，不可越過仍在場的旋風。"
+    },
+    "en": {
+      "observe": "Death uses the axe knight as relative north. Four Doom and four non-Doom players retain their relative queue order.",
+      "why": "Their entry timing differs: read dive gaps and expanding rings, keeping clear of lingering twisters."
+    },
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p5",
+    "id": "dsr-p5-3",
+    "match": {
+      "tc": [
+        "躲旋風・死宣入第二環",
+        "無死宣入第三環",
+        "誘導圈與相對站位"
+      ],
+      "en": [
+        "Dodge twisters · Doom enters ring 2",
+        "No Doom enters ring 3",
+        "Bait circles and relative positions"
+      ]
+    },
+    "tc": {
+      "observe": "第二、第三環先後爆炸，死宣比無死宣早進；外側死宣負責誘導圈。",
+      "why": "先踩已清掉的區域避旋風和衝鋒，讓外側死宣有空間引圈，並保留白圈給稍後解死宣。"
+    },
+    "en": {
+      "observe": "The second and third rings resolve in order; Doom enters earlier, and outer Doom players bait circles.",
+      "why": "Use cleared areas to avoid twisters and charges, preserve outer bait space and leave cleansing circles for the later Doom removal."
+    },
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p5",
+    "id": "dsr-p5-4",
+    "match": {
+      "tc": [
+        "PS 標記・死宣固定",
+        "擊退、天火與白圈解死宣"
+      ],
+      "en": [
+        "PS markers: fixed Doom",
+        "Knockback, Heavensflame, white-circle Doom cleanse"
+      ]
+    },
+    "tc": {
+      "observe": "PS 同符號連線、雙視線、擊退與個人天火重疊，死宣須踩白圈。",
+      "why": "死宣位置固定，無死宣依符號找對面；背對兩個視線，不防擊退，借擊退拉斷線並分散，死宣落地後解狀態。"
+    },
+    "en": {
+      "observe": "Matching-symbol chains, two gazes, knockback and individual Skyblind overlap; Doom must reach cleansing circles.",
+      "why": "Keep Doom positions fixed and pair non-Doom with opposite symbols. Face away from both gazes, allow knockback to separate the chains and cleanse Doom after landing."
+    },
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p5",
+    "id": "dsr-p5-5",
+    "match": {
+      "tc": [
+        "八顆隕石"
+      ],
+      "en": [
+        "Eight meteors"
+      ]
+    },
+    "tc": {
+      "observe": "八顆隕石聖星需要迅速擊破。",
+      "why": "法系 LB2 打北側隕石並覆蓋左右相鄰者，其他人處理剩餘隕石，避免任何一顆漏打。"
+    },
+    "en": {
+      "observe": "Eight meteor stars must be destroyed quickly.",
+      "why": "Caster LB2 targets the northern meteor and covers its neighbors; the rest of the group destroys the remaining meteors."
+    },
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p5",
+    "id": "dsr-p5-6",
+    "match": {
+      "tc": [
+        "騎神求饒"
+      ],
+      "en": [
+        "Thordan surrenders"
+      ]
+    },
+    "tc": {
+      "observe": "騎神低血量時求饒，不是普通的擊殺檢定。",
+      "why": "停手留他存活，否則後續雙龍會滅團而無法進入 P7。"
+    },
+    "en": {
+      "observe": "Thordan begs for mercy at low HP instead of requiring an ordinary kill.",
+      "why": "Stop attacks and spare him; killing him prevents the later transition to P7."
+    },
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p5",
+    "id": "dsr-p5-7",
+    "match": {
+      "tc": [
+        "古代地震・團傷",
+        "古代地震・死刻後"
+      ],
+      "en": [
+        "Ancient Quaga · raidwide",
+        "Ancient Quaga · post-Death"
+      ]
+    },
+    "tc": {
+      "observe": "古代地震為全體傷害，接下來是坦克重擊。",
+      "why": "全隊集中接受減傷及補血，坦克另外保留個人減傷給後續死刑。"
+    },
+    "en": {
+      "observe": "Ancient Quaga is raidwide damage before the next tankbuster.",
+      "why": "Group for party mitigation and healing while tanks save personal mitigation for the following buster."
+    },
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p5",
+    "id": "dsr-p5-8",
+    "match": {
+      "tc": [
+        "天踵",
+        "阿斯卡隆之威・第1擊",
+        "阿斯卡隆之威・第2擊",
+        "阿斯卡隆之威・第3擊",
+        "天踵・死刻後",
+        "阿斯卡隆之威・第1擊・死刻後",
+        "阿斯卡隆之威・第2擊・死刻後",
+        "阿斯卡隆之威・第3擊・死刻後"
+      ],
+      "en": [
+        "Heavenly Heel",
+        "Ascalon's Might · hit 1 hit",
+        "Ascalon's Might · hit 2 hit",
+        "Ascalon's Might · hit 3 hit",
+        "Heavenly Heel・Post-Death",
+        "Ascalon's Might · hit 1 hit・Post-Death",
+        "Ascalon's Might · hit 2 hit・Post-Death",
+        "Ascalon's Might · hit 3 hit・Post-Death"
+      ]
+    },
+    "tc": {
+      "observe": "天踵重擊主仇恨，阿斯卡隆之威三連順劈朝當前主仇恨方向。",
+      "why": "坦克按安排交接並面向外側，其他人保持在王背後，避免重擊或扇形波及。"
+    },
+    "en": {
+      "observe": "Heavenly Heel hits top enmity, followed by repeated cleaves toward current top enmity.",
+      "why": "Coordinate the swap and face the boss away; the party stays behind to avoid buster and cleave overlap."
+    },
+    "source": "src/content/raids/dsr/guide/p5.md; https://ffxiv.tuufless.com/elemental/dsr/05_alternate_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p6",
+    "id": "dsr-p6-0",
+    "match": {
+      "tc": [
+        "冰火線 1・南三角"
+      ],
+      "en": [
+        "Wyrmsbreath 1 · south triangle"
+      ]
+    },
+    "tc": {
+      "observe": "兩龍各牽三位非坦，第一輪每組要有兩種元素；雙坦另看龍嘴。",
+      "why": "南三角兩組同色才交換機動者，讓每對冰火互消；拉長線、避開亮嘴吐息，雙坦按龍嘴分開承傷或合吃。"
+    },
+    "en": {
+      "observe": "Each dragon tethers three non-tanks. The first breath requires mixed elements in each pair; tanks read the mouths.",
+      "why": "Swap only the flex players of same-color pairs to cancel fire/ice. Stretch tethers, avoid the glowing-mouth breath and read mouths for separate or shared tank damage."
+    },
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p6",
+    "id": "dsr-p6-1",
+    "match": {
+      "tc": [
+        "初始毒・DPS 分散",
+        "傳毒・D2 → MT",
+        "傳毒・MT → ST",
+        "傳毒・ST → D1",
+        "傳毒・D1 → D3",
+        "傳毒・D1 → MT",
+        "傳毒・ST → D2",
+        "傳毒・D2 → D3",
+        "傳毒・D3 → MT",
+        "傳毒・D4 → MT"
+      ],
+      "en": [
+        "Initial Vow · DPS spread",
+        "Mortal Vow · D2 → MT",
+        "Mortal Vow · MT → ST",
+        "Mortal Vow · ST → D1",
+        "Mortal Vow · D1 → D3",
+        "Mortal Vow · D1 → MT",
+        "Mortal Vow · ST → D2",
+        "Mortal Vow · D2 → D3",
+        "Mortal Vow · D3 → MT",
+        "Mortal Vow · D4 → MT"
+      ]
+    },
+    "tc": {
+      "observe": "滅殺的誓言到期會在持有者位置爆炸，接手者須在圈內。",
+      "why": "按 DTTMR 約定交接，前三次中央、最後北側；其他人離開，無人承接會使黑龍狂暴。"
+    },
+    "en": {
+      "observe": "Mortal Vow expires in an explosion centered on the holder that must reach the next recipient.",
+      "why": "Use DTTMR: first three transfers in the center and final transfer north. Keep everyone else out; no recipient enrages Nidhogg."
+    },
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p6",
+    "id": "dsr-p6-2",
+    "match": {
+      "tc": [
+        "雙龍均血・44 分攤"
+      ],
+      "en": [
+        "Double Dragons HP balance · 4+4 stacks"
+      ]
+    },
+    "tc": {
+      "observe": "看雙龍血量及紫／白線；兩位補師各被四人分攤點名。",
+      "why": "先控制雙龍血差，再按 H1 北、H2 南四人分攤。輸出組的東西龍位並非分攤站位。"
+    },
+    "en": {
+      "observe": "Watch both dragons’ HP and purple/white links; each healer receives a four-person stack.",
+      "why": "Balance HP first, then stack four on H1 north and H2 south. East/west damage assignments are not stack spots."
+    },
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p6",
+    "id": "dsr-p6-3",
+    "match": {
+      "tc": [
+        "神聖之翼 1",
+        "神聖之翼 2"
+      ],
+      "en": [
+        "Hallowed Wings 1",
+        "Hallowed Wings 2"
+      ]
+    },
+    "tc": {
+      "observe": "第一輪看黑龍衝鋒與白龍亮翼；第二輪看 Hot Wing／Hot Tail 與亮翼。白龍頭部高低決定近／遠爆坦。",
+      "why": "取兩種攻擊剩下的交集；雙坦與六人依頭部高低拉開相反距離，避免坦克傷害掃人群。"
+    },
+    "en": {
+      "observe": "Read Nidhogg’s dive or Hot Wing/Tail and Hraesvelgr’s glowing wing; his head position selects nearest or farthest tank hits.",
+      "why": "Find the intersection of safe areas and separate both tanks from six players at the opposite distance, preventing tank hits from clipping the group."
+    },
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p6",
+    "id": "dsr-p6-4",
+    "match": {
+      "tc": [
+        "十字火・第 1 次分攤",
+        "十字火・第 2 次分攤",
+        "十字火・第 3 次分攤",
+        "十字火・第 4 次分攤",
+        "十字火・第三組十字"
+      ],
+      "en": [
+        "Wroth Flames · No. 1 stacks",
+        "Wroth Flames · No. 2 stacks",
+        "Wroth Flames · No. 3 stacks",
+        "Wroth Flames · No. 4 stacks",
+        "Wroth Flames · third crosses"
+      ]
+    },
+    "tc": {
+      "observe": "白龍俯衝切半場，三組眼依次出現並各放十字，四次分攤留下實際落點地火。",
+      "why": "先在安全半場離第二組眼較遠角落起跑，每次離開舊地火，第四次後轉向避第三組十字；不要穿過舊火。"
+    },
+    "en": {
+      "observe": "Hraesvelgr dives across half the arena, three eye groups appear sequentially and four stacks leave puddles.",
+      "why": "Start in the safe half away from the second group of eyes, move off each old puddle and turn after the fourth stack to avoid the third crosses."
+    },
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p6",
+    "id": "dsr-p6-5",
+    "match": {
+      "tc": [
+        "十字火・四散兩分攤"
+      ],
+      "en": [
+        "Wroth Flames · four spreads, two stacks"
+      ]
+    },
+    "tc": {
+      "observe": "四人紫火散開、兩人白火各找一位無狀態者分攤，另有黑龍翼／尾攻擊。",
+      "why": "固定西散東分保持分工，再依 Hot Wing／Tail 選安全帶，避免個人圈與分攤互撞。"
+    },
+    "en": {
+      "observe": "Four purple-fire players spread; two white-fire players each pair with an unmarked player, alongside Hot Wing/Tail.",
+      "why": "Keep west spreads and east pairs, then choose the safe band based on the dragon’s cast. Separate individual and shared damage."
+    },
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p6",
+    "id": "dsr-p6-6",
+    "match": {
+      "tc": [
+        "冰火線 2・5-1",
+        "冰火線 2・固定"
+      ],
+      "en": [
+        "Wyrmsbreath 2 · 5-1",
+        "Wyrmsbreath 2 · Fixed"
+      ]
+    },
+    "tc": {
+      "observe": "第二輪冰火線與第一輪不同：要保留元素，觀察龍嘴與自己所選的固定／5-1 變體。",
+      "why": "不要互消或臨時混用兩套站法；固定法的非坦位置不隨線色改變，5-1 則用六人分配保持線分離。"
+    },
+    "en": {
+      "observe": "Second Wyrmsbreath differs from the first: keep your element while reading mouths and the selected fixed/5-1 variant.",
+      "why": "Do not cancel elements or mix strategies. Fixed non-tank spots stay the same regardless of color; 5-1 separates the six tethers by assignment."
+    },
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p6",
+    "id": "dsr-p6-7",
+    "match": {
+      "tc": [
+        "雙龍衝・反色消除"
+      ],
+      "en": [
+        "Double Cauterize · opposite-element cleanse"
+      ]
+    },
+    "tc": {
+      "observe": "北側兩龍隨機換邊，冰將凍結、火將灼熱。",
+      "why": "提早站到反色龍前：冰找黑、火找白；火狀態停止動作。雙坦在各自半場最前，依已選 P7 變體決定無敵或保留無敵。"
+    },
+    "en": {
+      "observe": "Dragons randomly take north-side halves; ice freezes and fire becomes Pyretic.",
+      "why": "Move early to the opposite dragon: ice to black, fire to white; stop actions when Pyretic. Tanks lead their halves and use or save invulnerability according to the selected P7 variant."
+    },
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p6",
+    "id": "dsr-p6-8",
+    "match": {
+      "tc": [
+        "龍落地・北側集合"
+      ],
+      "en": [
+        "Dragon landings · gather north"
+      ]
+    },
+    "tc": {
+      "observe": "雙龍衝後龍落地，全隊準備最後一次傳毒。",
+      "why": "北側集合避開落地區域，給接最後毒的兩人留位置；其餘六人保持距離。"
+    },
+    "en": {
+      "observe": "Following Cauterize, Touchdown resolves before the final Vow pass.",
+      "why": "Gather near north away from landing danger and make room for the two final Vow players while six remain clear."
+    },
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p6",
+    "id": "dsr-p6-9",
+    "match": {
+      "tc": [
+        "雙龍狂暴・重傷轉場"
+      ],
+      "en": [
+        "Double Dragons enrage · heavy transition damage"
+      ]
+    },
+    "tc": {
+      "observe": "雙龍必須擊破；之後仍有兩次流血及轉場團傷。",
+      "why": "不要打死一條後才發現另一條血量過高，最後減傷與盾安排要覆蓋轉場。"
+    },
+    "en": {
+      "observe": "Both dragons must die, and the transition still contains bleed damage and a heavy raidwide.",
+      "why": "Avoid leaving one dragon with excessive HP; coordinate mitigation and shields through the transition."
+    },
+    "source": "src/content/raids/dsr/guide/p6.md; https://ffxiv.tuufless.com/elemental/dsr/06_double_dragons; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p7",
+    "id": "dsr-p7-0",
+    "match": {
+      "tc": [
+        "地火前・面向準備 1",
+        "死亡輪迴劍 1・換坦面向準備",
+        "隕石前・換坦面向準備",
+        "地火前・面向準備 2",
+        "死亡輪迴劍 2・換坦面向準備",
+        "地火前・面向準備 3",
+        "死亡輪迴劍 3・換坦面向準備",
+        "時間切前・面向準備"
+      ],
+      "en": [
+        "Pre-exaflare · facing setup 1",
+        "Akh Morn's Edge 1 · Tank swap and facing setup",
+        "Pre-Gigaflare · tank swap and facing setup",
+        "Pre-exaflare · facing setup 2",
+        "Akh Morn's Edge 2 · Tank swap and facing setup",
+        "Pre-exaflare · facing setup 3",
+        "Akh Morn's Edge 3 · Tank swap and facing setup",
+        "Pre-enrage · facing setup"
+      ]
+    },
+    "tc": {
+      "observe": "王跟隨主仇恨玩家的位置而轉向，不是看角色自己面朝哪裡。",
+      "why": "地火前維持正北／南，指定換坦在讀條鎖定前完成；最後時間切前兩刀之後保留當前主坦，不再換坦。其他人依王的實際前後判斷安全點。"
+    },
+    "en": {
+      "observe": "The boss follows top enmity’s position, not that player’s character facing.",
+      "why": "Establish north/south facing before exaflares and complete assigned swaps before the cast locks. After the final two Trinity hits, retain current top enmity for the enrage towers; navigate relative to boss facing."
+    },
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p7",
+    "id": "dsr-p7-1",
+    "match": {
+      "tc": [
+        "百京火光劍・火冰刀與首炸",
+        "地火・進後方剛炸點",
+        "地火・背後退安全點",
+        "地火・尾段"
+      ],
+      "en": [
+        "Exaflare's Edge · fire/ice sword and first blast",
+        "Exaflares · enter rear cleared origin",
+        "Exaflares · retreat behind boss",
+        "Exaflares · final wave"
+      ]
+    },
+    "tc": {
+      "observe": "紅刀出、藍刀進；三處地火首炸與箭頭指示後續移動。",
+      "why": "等背後首炸結束踩進剛炸區，再往背後外側撤離，不必賭前方箭頭組合。"
+    },
+    "en": {
+      "observe": "Red sword means out, blue means in. Three initial exaflare origins show subsequent travel.",
+      "why": "Wait for the rear blast, step into its cleared origin, then retreat behind the boss to avoid needing to solve all front arrows."
+    },
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p7",
+    "id": "dsr-p7-2",
+    "match": {
+      "tc": [
+        "三劍一體・D1",
+        "三劍一體・D2",
+        "三劍一體・D3",
+        "三劍一體・D4",
+        "三劍一體・H1",
+        "三劍一體・H2"
+      ],
+      "en": [
+        "Trinity · D1",
+        "Trinity · D2",
+        "Trinity · D3",
+        "Trinity · D4",
+        "Trinity · H1",
+        "Trinity · H2"
+      ]
+    },
+    "tc": {
+      "observe": "仇恨第一、第二及最近非坦分別承受三種攻擊，留下不同易傷。",
+      "why": "非坦依序接最近刀，前一位退出後下一位才進；雙坦每兩刀交接主仇恨，維持朝向。"
+    },
+    "en": {
+      "observe": "The top two enmity holders and closest non-tank receive distinct attacks and vulnerabilities.",
+      "why": "Rotate the closest non-tank; the previous baiter leaves before the next enters. Tanks swap every two attacks while stabilizing facing."
+    },
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p7",
+    "id": "dsr-p7-3",
+    "match": {
+      "tc": [
+        "死亡輪迴劍 1・準備",
+        "死亡輪迴劍 1・第 1 擊與火冰刀",
+        "死亡輪迴劍 1・第 2 擊",
+        "死亡輪迴劍 1・第 3 擊",
+        "死亡輪迴劍 1・第 4 擊",
+        "死亡輪迴劍 1・第 5 擊",
+        "死亡輪迴劍 2・準備",
+        "死亡輪迴劍 2・第 1 擊與火冰刀",
+        "死亡輪迴劍 2・第 2 擊",
+        "死亡輪迴劍 2・第 3 擊",
+        "死亡輪迴劍 2・第 4 擊",
+        "死亡輪迴劍 2・第 5 擊",
+        "死亡輪迴劍 2・第 6 擊",
+        "死亡輪迴劍 3・準備",
+        "死亡輪迴劍 3・第 1 擊與火冰刀",
+        "死亡輪迴劍 3・第 2 擊",
+        "死亡輪迴劍 3・第 3 擊",
+        "死亡輪迴劍 3・第 4 擊",
+        "死亡輪迴劍 3・第 5 擊",
+        "死亡輪迴劍 3・第 6 擊",
+        "死亡輪迴劍 3・第 7 擊"
+      ],
+      "en": [
+        "Akh Morn's Edge 1 · Setup",
+        "Akh Morn's Edge 1 · First hit and fire/ice sword",
+        "Akh Morn's Edge 1 · No. 2 hit",
+        "Akh Morn's Edge 1 · No. 3 hit",
+        "Akh Morn's Edge 1 · No. 4 hit",
+        "Akh Morn's Edge 1 · No. 5 hit",
+        "Akh Morn's Edge 2 · Setup",
+        "Akh Morn's Edge 2 · First hit and fire/ice sword",
+        "Akh Morn's Edge 2 · No. 2 hit",
+        "Akh Morn's Edge 2 · No. 3 hit",
+        "Akh Morn's Edge 2 · No. 4 hit",
+        "Akh Morn's Edge 2 · No. 5 hit",
+        "Akh Morn's Edge 2 · No. 6 hit",
+        "Akh Morn's Edge 3 · Setup",
+        "Akh Morn's Edge 3 · First hit and fire/ice sword",
+        "Akh Morn's Edge 3 · No. 2 hit",
+        "Akh Morn's Edge 3 · No. 3 hit",
+        "Akh Morn's Edge 3 · No. 4 hit",
+        "Akh Morn's Edge 3 · No. 5 hit",
+        "Akh Morn's Edge 3 · No. 6 hit",
+        "Akh Morn's Edge 3 · No. 7 hit"
+      ]
+    },
+    "tc": {
+      "observe": "三塔持續落傷，首擊與紅／藍刀幾乎同時；第二、三輪可能採 116。",
+      "why": "首擊須同時符合塔與火冰刀安全區，之後留在塔內。332 與 116 人數不同；116 兩坦分別全減與無敵，不可混用。"
+    },
+    "en": {
+      "observe": "Three towers receive repeated hits, and the first overlaps the red/blue sword. Later cycles may use 116.",
+      "why": "Start in the intersection of your tower and sword-safe area, then stay in the tower. 332 and 116 have different counts; in 116 tanks take separate towers with mitigation/invulnerability."
+    },
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p7",
+    "id": "dsr-p7-4",
+    "match": {
+      "tc": [
+        "十億火光劍・第 1 炸與火冰刀",
+        "隕石・第 2 炸",
+        "隕石・第 3 炸"
+      ],
+      "en": [
+        "Gigaflare's Edge · first blast and fire/ice sword",
+        "Meteor · No. 2 blast",
+        "Meteor · No. 3 blast"
+      ]
+    },
+    "tc": {
+      "observe": "三顆距離衰減按順序爆炸，第一發還要同時躲火冰刀。",
+      "why": "先遠離首個爆心且符合刀圈，再每次進剛炸過的一側，拉開與下一顆隕石距離。"
+    },
+    "en": {
+      "observe": "Three proximity meteors explode sequentially; the first overlaps the fire/ice sword.",
+      "why": "Begin far from the first meteor while respecting the sword safe zone, then move toward each cleared side away from the next meteor."
+    },
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p7",
+    "id": "dsr-p7-5",
+    "match": {
+      "tc": [
+        "無盡頓悟劍・獻祭 1",
+        "無盡頓悟劍・獻祭 2"
+      ],
+      "en": [
+        "Morn Afah's Edge · sacrifice 1",
+        "Morn Afah's Edge · sacrifice 2"
+      ]
+    },
+    "tc": {
+      "observe": "時間切三塔每輪處決進塔者，無法正常存活至第三波。",
+      "why": "按預定順序犧牲成員、保留近戰輸出；非指定者不進塔，避免提早失去輸出。"
+    },
+    "en": {
+      "observe": "Enrage towers execute their occupants, with no normal survival through the third wave.",
+      "why": "Sacrifice players in the agreed order and keep melee DPS attacking. Non-assigned players stay out to preserve damage."
+    },
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p1",
+    "id": "top-p1-0",
+    "match": {
+      "tc": [
+        "循環程式 1：接線",
+        "清除記憶污染S／衝擊波 1",
+        "循環程式 2：接線",
+        "清除記憶污染S／衝擊波 2",
+        "循環程式 3：接線",
+        "清除記憶污染S／衝擊波 3",
+        "循環程式 4：接線",
+        "清除記憶污染S／衝擊波 4"
+      ],
+      "en": [
+        "Program Loop 1: Tether Grab",
+        "Storage Violation / Blaster 1",
+        "Program Loop 2: Tether Grab",
+        "Storage Violation / Blaster 2",
+        "Program Loop 3: Tether Grab",
+        "Storage Violation / Blaster 3",
+        "Program Loop 4: Tether Grab",
+        "Storage Violation / Blaster 4"
+      ]
+    },
+    "tc": {
+      "observe": "看自己的 1–4 號狀態、兩座塔與兩條線；每輪踩塔號與接線號相差兩位。",
+      "why": "同號高低順位從 A 順時針分配，接線取無塔方向，避免接線爆炸波及塔。前持線者等線轉走，其他人別穿線。"
+    },
+    "en": {
+      "observe": "Read your 1–4 order, two towers and two tethers; tether and tower numbers differ by two.",
+      "why": "Use same-number priority clockwise from A, with tethers heading to tower-free directions. Previous holders wait for handoff; others avoid intercepting."
+    },
+    "source": "src/content/raids/top/guide/p1.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p1",
+    "id": "top-p1-1",
+    "match": {
+      "tc": [
+        "全能之主 · 飛彈命中P 首次放置",
+        "全能之主 · 火炎放射 1",
+        "全能之主 · 飛彈命中P 1",
+        "全能之主 · 火炎放射 2",
+        "全能之主 · 飛彈命中P 2",
+        "全能之主 · 火炎放射 3／第1輪",
+        "全能之主 · 飛彈命中P 3／第1輪",
+        "全能之主 · 火炎放射 4／第1輪",
+        "全能之主 · 飛彈命中P 4／第1輪",
+        "全能之主 · 火炎放射 5／第1輪",
+        "全能之主 · 飛彈命中P 5／第1輪",
+        "全能之主 · 火炎放射 6／第2輪",
+        "全能之主 · 飛彈命中P 6／第2輪",
+        "全能之主 · 火炎放射 7／第2輪",
+        "全能之主 · 飛彈命中P 7／第2輪",
+        "全能之主 · 火炎放射 8／第2輪",
+        "全能之主 · 飛彈命中P 8／第2輪",
+        "全能之主 · 火炎放射 9／第3輪",
+        "全能之主 · 飛彈命中P 9／第3輪",
+        "全能之主 · 火炎放射 10／第3輪",
+        "全能之主 · 飛彈命中P 10／第3輪",
+        "全能之主 · 火炎放射 11／第3輪",
+        "全能之主 · 飛彈命中P 11／第3輪",
+        "全能之主 · 火炎放射 12／第4輪",
+        "全能之主 · 飛彈命中P 12／第4輪",
+        "全能之主 · 火炎放射 13／第4輪",
+        "全能之主 · 飛彈命中P 13／第4輪",
+        "全能之主 · 火炎放射 14／第4輪",
+        "全能之主 · 飛彈命中P 14／第4輪"
+      ],
+      "en": [
+        "Pantokrator · First Ballistic Impact Bait",
+        "Pantokrator · Flame Thrower 1",
+        "Pantokrator · Ballistic Impact 1",
+        "Pantokrator · Flame Thrower 2",
+        "Pantokrator · Ballistic Impact 2",
+        "Pantokrator · Flame Thrower 3 / Round 1 ",
+        "Pantokrator · Ballistic Impact 3 / Round 1 ",
+        "Pantokrator · Flame Thrower 4 / Round 1 ",
+        "Pantokrator · Ballistic Impact 4 / Round 1 ",
+        "Pantokrator · Flame Thrower 5 / Round 1 ",
+        "Pantokrator · Ballistic Impact 5 / Round 1 ",
+        "Pantokrator · Flame Thrower 6 / Round 2 ",
+        "Pantokrator · Ballistic Impact 6 / Round 2 ",
+        "Pantokrator · Flame Thrower 7 / Round 2 ",
+        "Pantokrator · Ballistic Impact 7 / Round 2 ",
+        "Pantokrator · Flame Thrower 8 / Round 2 ",
+        "Pantokrator · Ballistic Impact 8 / Round 2 ",
+        "Pantokrator · Flame Thrower 9 / Round 3 ",
+        "Pantokrator · Ballistic Impact 9 / Round 3 ",
+        "Pantokrator · Flame Thrower 10 / Round 3 ",
+        "Pantokrator · Ballistic Impact 10 / Round 3 ",
+        "Pantokrator · Flame Thrower 11 / Round 3 ",
+        "Pantokrator · Ballistic Impact 11 / Round 3 ",
+        "Pantokrator · Flame Thrower 12 / Round 4 ",
+        "Pantokrator · Ballistic Impact 12 / Round 4 ",
+        "Pantokrator · Flame Thrower 13 / Round 4 ",
+        "Pantokrator · Ballistic Impact 13 / Round 4 ",
+        "Pantokrator · Flame Thrower 14 / Round 4 ",
+        "Pantokrator · Ballistic Impact 14 / Round 4 "
+      ]
+    },
+    "tc": {
+      "observe": "同號分高低兩人，第一個火扇決定兩組起位，旋轉方向隨機。每個人腳下的地火不同於按號碼到期的追蹤飛彈。",
+      "why": "跟旋轉安全帶移動；輪到飛彈者內出外回，其餘三人維持從王出發的線形分攤。地火記錄舊落點，不能折返。"
+    },
+    "en": {
+      "observe": "Same-number players split by priority. The first flame cone sets group sides and rotation is random. Floor puddles differ from numbered guided missiles.",
+      "why": "Follow the rotating safe lane; missile targets exit inward and return outside while the other three share a boss-origin line. Never return through recorded puddles."
+    },
+    "source": "src/content/raids/top/guide/p1.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p1",
+    "id": "top-p1-2",
+    "match": {
+      "tc": [
+        "擴散波動砲P 1＋第一組波動砲",
+        "擴散波動砲P 2",
+        "擴散波動砲P 3",
+        "擴散波動砲P 4",
+        "擴散波動砲P 5＋第二組波動砲"
+      ],
+      "en": [
+        "Diffuse Wave Cannon Kyrios 1 + First Wave Cannon Kyrios",
+        "Diffuse Wave Cannon Kyrios 2",
+        "Diffuse Wave Cannon Kyrios 3",
+        "Diffuse Wave Cannon Kyrios 4",
+        "Diffuse Wave Cannon Kyrios 5 + Second Wave Cannon Kyrios"
+      ]
+    },
+    "tc": {
+      "observe": "五次擴散波動砲找最遠兩人，非坦波動砲分兩批點名。",
+      "why": "雙坦在北外疊站開無敵，六人保持各自角度，讓兩種攻擊方向分開且個人直線不重疊。"
+    },
+    "en": {
+      "observe": "Five diffuse cannons aim at the farthest two, while non-tank lasers target two successive batches.",
+      "why": "Tanks stack far north with invulnerability, and six keep separate angles so the two attack types do not overlap."
+    },
+    "source": "src/content/raids/top/guide/p1.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p2",
+    "id": "top-p2-0",
+    "match": {
+      "tc": [
+        "防禦程式：分組與雙坦死刑"
+      ],
+      "en": [
+        "Firewall: Split Groups and Double Tankbuster"
+      ]
+    },
+    "tc": {
+      "observe": "兩王的防禦程式按最近四人賦予不能打另一王的狀態。",
+      "why": "分成兩組各一坦，讓雙王仇恨穩定並保持輸出目標，坦克承傷不要掃到隊友。"
+    },
+    "en": {
+      "observe": "Firewall marks the four closest players to each boss, preventing them from damaging the other.",
+      "why": "Use two balanced groups with a tank each to hold enmity, retain damage targets and isolate tankbuster damage."
+    },
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p2",
+    "id": "top-p2-1",
+    "match": {
+      "tc": [
+        "配對符號：排隊"
+      ],
+      "en": [
+        "Matching Symbols: Line Up"
+      ]
+    },
+    "tc": {
+      "observe": "每種 ○×△□ 都有兩人，故障線種類決定之後的距離要求。",
+      "why": "先以同符號比較共同優先序，高左低右；每側四種符號各一人，後續才有配對交換的基礎。"
+    },
+    "en": {
+      "observe": "Each symbol appears on two players; glitch type determines later distance requirements.",
+      "why": "Compare shared priority within each symbol, high left and low right. Four different symbols per side enable later swaps."
+    },
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p2",
+    "id": "top-p2-2",
+    "match": {
+      "tc": [
+        "男女分身組合"
+      ],
+      "en": [
+        "M/F Clone Combination"
+      ]
+    },
+    "tc": {
+      "observe": "M 看劍／盾，F 看杖／腿；兩個分身攻擊範圍交疊。",
+      "why": "M 劍遠離、盾靠近，F 杖避十字、腿取前後窄帶；同時滿足兩個安全區才移動，不必此刻找眼睛。"
+    },
+    "en": {
+      "observe": "Read M sword/shield and F staff/blades; their areas overlap.",
+      "why": "Move into the intersection: away from sword, inside shield, off staff cross or into F blade’s narrow front/rear lane. Find the eye afterward."
+    },
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p2",
+    "id": "top-p2-3",
+    "match": {
+      "tc": [
+        "光學射線F／八人散開"
+      ],
+      "en": [
+        "Optical Laser / Eight-person Spread"
+      ]
+    },
+    "tc": {
+      "observe": "以眼睛為新北，同時有個人圈與近／遠故障距離。",
+      "why": "近線兩側同序、遠線右組倒序以拉長配對距離。站在對應環或牆邊，既避光束又不讓圈重疊。"
+    },
+    "en": {
+      "observe": "Use the eye as new north, with personal AoEs and Mid/Remote Glitch distances.",
+      "why": "Mid uses matching order; Remote reverses the right side to stretch pairs. Use the correct ring or wall while avoiding beams and overlapping circles."
+    },
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p2",
+    "id": "top-p2-4",
+    "match": {
+      "tc": [
+        "能量放出：集合準備擊退",
+        "聚光燈／劍連擊B"
+      ],
+      "en": [
+        "Discharger: Prepare Knockback",
+        "Spotlight / Superliminal Steel"
+      ]
+    },
+    "tc": {
+      "observe": "聚光燈兩人被點；三隻集中男分身形成新北，外側劍連擊只留缺口。",
+      "why": "同側兩點時較南者與同符號交換，平衡四人分攤；利用擊退到正確缺口並維持故障距離。"
+    },
+    "en": {
+      "observe": "Two Spotlight targets appear; three clustered M clones define new north and outer blade circles leave gaps.",
+      "why": "If both marks are on one side, swap the lower target with their symbol partner for four-player stacks. Use knockback to reach the correct gaps while keeping glitch distances."
+    },
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p2",
+    "id": "top-p2-5",
+    "match": {
+      "tc": [
+        "歐米茄射手天箭：集合引導",
+        "刀光劍舞：上下接線",
+        "天箭／刀光劍舞判定"
+      ],
+      "en": [
+        "Optimized Sagittarius Arrow: Stack to Bait",
+        "Optimized Bladedance: Upper / Lower Tethers",
+        "Sagittarius Arrow / Bladedance Resolve"
+      ]
+    },
+    "tc": {
+      "observe": "天箭找隨機玩家方向，對角分身伸出坦克連線。",
+      "why": "先疊引天箭，再按 MT 上／ST 下截線，把大扇引向場外。其他人留安全區，避免提前散開亂引。"
+    },
+    "en": {
+      "observe": "Sagittarius Arrow aims at a random player; diagonal clones produce tank tethers.",
+      "why": "Stack to bait the arrow, then MT intercepts upper and ST lower tether, aiming large cones outward. Others avoid early dispersal."
+    },
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p2",
+    "id": "top-p2-6",
+    "match": {
+      "tc": [
+        "盾連擊S：雙坦引導",
+        "能量投射／歐米茄隕石流星"
+      ],
+      "en": [
+        "Beyond Defense: Two Tank Baits",
+        "Pile Pitch / Optimized Meteor"
+      ]
+    },
+    "tc": {
+      "observe": "盾連擊找最近兩人其中一位，能量投射後續找最近者分攤。",
+      "why": "雙坦先分開引盾；受盾擊者有易傷而離群，另一坦進七人分攤。隕石採團減集體承受。"
+    },
+    "en": {
+      "observe": "Beyond Defense selects one of the two nearest; Pile Pitch then stacks on the nearest.",
+      "why": "Separate the tank baits; the vulnerable shield-hit tank leaves, while the other joins the seven-person stack. The meteor overlap requires party mitigation."
+    },
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p2",
+    "id": "top-p2-7",
+    "match": {
+      "tc": [
+        "轉場擴張波動 1-1",
+        "轉場擴張波動 1-2",
+        "轉場擴張波動 1-3",
+        "轉場擴張波動 1-4",
+        "轉場擴張波動 2-1",
+        "轉場擴張波動 2-2",
+        "轉場擴張波動 2-3",
+        "轉場擴張波動 2-4"
+      ],
+      "en": [
+        "Transition Wave Repeater 1-1",
+        "Transition Wave Repeater 1-2",
+        "Transition Wave Repeater 1-3",
+        "Transition Wave Repeater 1-4",
+        "Transition Wave Repeater 2-1",
+        "Transition Wave Repeater 2-2",
+        "Transition Wave Repeater 2-3",
+        "Transition Wave Repeater 2-4"
+      ]
+    },
+    "tc": {
+      "observe": "中心向外擴張、兩批手臂錯開爆炸，最後紫圈個人與白圈兩人分攤同時判定。",
+      "why": "第一批炸完進已清範圍躲第二批，避免穿過持續傷害中心；無狀態者跟白圈搭檔同步移動，紫圈保持散開。"
+    },
+    "en": {
+      "observe": "Expanding rings and two staggered arm waves overlap with final purple spreads and white pairs.",
+      "why": "Use cleared first-arm locations to dodge the second wave, avoid persistent center damage, keep white pairs together and purple targets spread."
+    },
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p2",
+    "id": "top-p2-8",
+    "match": {
+      "tc": [
+        "宇宙記憶"
+      ],
+      "en": [
+        "Cosmo Memory"
+      ]
+    },
+    "tc": {
+      "observe": "兩王運動會結束後是全體傷害與輸出檢查。",
+      "why": "集合接受團減與治療，不把此處的團傷錯當散開點名；準備轉場的隨機狀態。"
+    },
+    "en": {
+      "observe": "Cosmo Memory follows the synergy mechanics as raidwide damage and a damage check.",
+      "why": "Group for shields and healing, and prepare to read random transition statuses rather than treating the raidwide as spreads."
+    },
+    "source": "src/content/raids/top/guide/p2.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p3",
+    "id": "top-p3-0",
+    "match": {
+      "tc": [
+        "Hello, World・讀取初始錯誤",
+        "第1輪・潛在錯誤準備",
+        "第1輪・四塔與大圈／分攤",
+        "第2輪・潛在錯誤準備",
+        "第2輪・四塔與大圈／分攤",
+        "第3輪・潛在錯誤準備",
+        "第3輪・四塔與大圈／分攤",
+        "第4輪・潛在錯誤準備",
+        "第4輪・四塔與大圈／分攤"
+      ],
+      "en": [
+        "Hello, World · Read initial debuffs",
+        "Cycle 1 · Latent Defect setup",
+        "Cycle 1 · Four towers and defamations/stacks",
+        "Cycle 2 · Latent Defect setup",
+        "Cycle 2 · Four towers and defamations/stacks",
+        "Cycle 3 · Latent Defect setup",
+        "Cycle 3 · Four towers and defamations/stacks",
+        "Cycle 4 · Latent Defect setup",
+        "Cycle 4 · Four towers and defamations/stacks"
+      ]
+    },
+    "tc": {
+      "observe": "四種身份輪流交換：大圈、藍線、分攤、紅綠線；先讀毒色，塔位置可變。",
+      "why": "大圈同色塔外、分攤同色塔內，連線者按責任承傷。第四輪紅綠線也進小圈分攤，保留免疫應付最後嚴重錯誤。"
+    },
+    "en": {
+      "observe": "Four roles rotate: defamation, remote tether, stack and local tether. Read rot color; tower locations can change.",
+      "why": "Defamation goes outside its matching tower, stacks inside, and tether players take assigned hits. In cycle four local players also stack to preserve immunity for Critical Error."
+    },
+    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p3",
+    "id": "top-p3-1",
+    "match": {
+      "tc": [
+        "第1輪・傳毒",
+        "第2輪・傳毒",
+        "第3輪・傳毒"
+      ],
+      "en": [
+        "Cycle 1 · Rot transfer",
+        "Cycle 2 · Rot transfer",
+        "Cycle 3 · Rot transfer"
+      ]
+    },
+    "tc": {
+      "observe": "塔結算後，帶毒者與對應連線者接觸才傳毒，誤蹭另一色會覆蓋。",
+      "why": "紅綠線接大圈毒，藍線接分攤毒，完成後分開；第四輪不再傳毒，身份循環已完成。"
+    },
+    "en": {
+      "observe": "Rot transfers by touching the correct holder after towers, not automatically; touching the other color can overwrite it.",
+      "why": "Local tether receives defamation rot, Remote receives stack rot, then separate. No rot transfer is required in cycle four."
+    },
+    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p3",
+    "id": "top-p3-2",
+    "match": {
+      "tc": [
+        "第1輪・拉斷藍線",
+        "第1輪・毒爆炸",
+        "第1輪・靠近斷紅綠線",
+        "第2輪・拉斷藍線",
+        "第2輪・毒爆炸",
+        "第2輪・靠近斷紅綠線",
+        "第3輪・拉斷藍線",
+        "第3輪・毒爆炸",
+        "第3輪・靠近斷紅綠線",
+        "第4輪・先斷紅綠線",
+        "第4輪・再斷藍線",
+        "第4輪・最後毒爆炸"
+      ],
+      "en": [
+        "Cycle 1 · Stretch remote tether",
+        "Cycle 1 · Rot explosions",
+        "Cycle 1 · Approach to break local tether",
+        "Cycle 2 · Stretch remote tether",
+        "Cycle 2 · Rot explosions",
+        "Cycle 2 · Approach to break local tether",
+        "Cycle 3 · Stretch remote tether",
+        "Cycle 3 · Rot explosions",
+        "Cycle 3 · Approach to break local tether",
+        "Cycle 4 · break local tether first",
+        "Cycle 4 · break remote tether next",
+        "Cycle 4 · final rot explosions"
+      ]
+    },
+    "tc": {
+      "observe": "藍線用拉遠斷，紅綠線用靠近斷，兩次斷線各有團傷；舊毒到期會爆。",
+      "why": "前三輪先藍再紅綠，第四輪反過來，錯開團傷。舊毒持有者與隊友拉開，避免毒爆波及。"
+    },
+    "en": {
+      "observe": "Stretch remote tethers; bring local tethers close. Each break deals raidwide damage, and expired rot explodes.",
+      "why": "Break remote then local in cycles 1–3, but reverse in cycle four to stagger damage. Old rot holders isolate their explosions."
+    },
+    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p3",
+    "id": "top-p3-3",
+    "match": {
+      "tc": [
+        "探測式波動砲・小電視（鏡像換邊）"
+      ],
+      "en": [
+        "Oversampled Wave Cannon · Mirrored Monitors"
+      ]
+    },
+    "tc": {
+      "observe": "王與三位玩家各有半面掃射，玩家身上小電視哪側亮才是射擊方向。",
+      "why": "莫古力鏡像換邊按安全側分配，各掃射接兩位，並拉開個人圈距離；別把角色朝向誤當螢幕射線方向。"
+    },
+    "en": {
+      "observe": "The boss and three players each fire a half-plane; a player’s lit monitor side determines the shot.",
+      "why": "Moogle’s mirrored swap uses the safe half, with two targets per shot and space for personal AoEs. Facing is not the same as monitor direction."
+    },
+    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p3",
+    "id": "top-p3-4",
+    "match": {
+      "tc": [
+        "嚴重錯誤・團傷"
+      ],
+      "en": [
+        "Critical Error · raidwide"
+      ]
+    },
+    "tc": {
+      "observe": "王再次釋放溢位大圈，需依靠 Hello World 留下的修復免疫。",
+      "why": "第四輪紅綠線改分攤正是為了保住免疫，避免在小電視前失去保護。"
+    },
+    "en": {
+      "observe": "Critical Error repeats defamation damage using the repair immunity from Hello World.",
+      "why": "The fourth-cycle local-tether players stack to preserve their immunity for this attack, before monitors."
+    },
+    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p3",
+    "id": "top-p3-5",
+    "match": {
+      "tc": [
+        "離子流出・狂暴前輸出"
+      ],
+      "en": [
+        "Ion Efflux · final DPS before enrage"
+      ]
+    },
+    "tc": {
+      "observe": "離子流出是本階段最後輸出檢查。",
+      "why": "小電視結束後需要在讀條完前擊倒王；模擬器練習站位，不代表已通過實戰輸出檢定。"
+    },
+    "en": {
+      "observe": "Ion Efflux is the phase’s terminal damage check.",
+      "why": "Defeat the boss before it completes after monitors. Positioning practice does not prove live DPS readiness."
+    },
+    "source": "src/content/raids/top/guide/p3.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p4",
+    "id": "top-p4-0",
+    "match": {
+      "tc": [
+        "進場・預備站位",
+        "第1輪・八方波動砲（引導）",
+        "第2輪・回八方位置",
+        "第2輪・八方波動砲（引導）",
+        "第3輪・回八方位置",
+        "第3輪・八方波動砲（引導）"
+      ],
+      "en": [
+        "Opening · setup",
+        "Cycle 1 · eight-way Wave Cannon (bait)",
+        "Cycle 2 · return to bait lanes",
+        "Cycle 2 · eight-way Wave Cannon (bait)",
+        "Cycle 3 · return to bait lanes",
+        "Cycle 3 · eight-way Wave Cannon (bait)"
+      ]
+    },
+    "tc": {
+      "observe": "波動砲先朝每人實際位置射出八條線，王記住方向延遲重射。",
+      "why": "八方站得夠遠才不重疊；等首擊鎖定後離開原射線，不能原地等第二發。"
+    },
+    "en": {
+      "observe": "Wave Cannon fires eight lines at actual player positions, then remembers those directions for delayed repeats.",
+      "why": "Bait far enough apart to avoid overlap and leave the original lanes once the first hits lock."
+    },
+    "source": "src/content/raids/top/guide/p4.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p4",
+    "id": "top-p4-1",
+    "match": {
+      "tc": [
+        "第1輪・延遲波動砲",
+        "第1輪・雙直線分攤",
+        "第2輪・延遲波動砲",
+        "第2輪・雙直線分攤",
+        "第3輪・延遲波動砲",
+        "第3輪・雙直線分攤"
+      ],
+      "en": [
+        "Cycle 1 · delayed Wave Cannon",
+        "Cycle 1 · two line stacks",
+        "Cycle 2 · delayed Wave Cannon",
+        "Cycle 2 · two line stacks",
+        "Cycle 3 · delayed Wave Cannon",
+        "Cycle 3 · two line stacks"
+      ]
+    },
+    "tc": {
+      "observe": "延遲波動砲照原引導射線再射；兩個隨機分攤點名須成兩組。",
+      "why": "用 C 左右缺口保持四人一組；同側兩點則較南點名者與對側末位交換，讓每條線都有四人，彼此不重疊。"
+    },
+    "en": {
+      "observe": "Delayed cannons reuse prior bait lanes; two random stack targets require separate groups.",
+      "why": "Use gaps left/right of C. If both targets are on one side, swap the lower target with the opposite group’s last player for four per line."
+    },
+    "source": "src/content/raids/top/guide/p4.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p4",
+    "id": "top-p4-2",
+    "match": {
+      "tc": [
+        "速射式波動砲・第1圈",
+        "速射式波動砲・第2圈",
+        "速射式波動砲・第3圈",
+        "速射式波動砲・第4圈"
+      ],
+      "en": [
+        "Wave Repeater ring 1 (ring)",
+        "Wave Repeater ring 2 (ring)",
+        "Wave Repeater ring 3 (ring)",
+        "Wave Repeater ring 4 (ring)"
+      ]
+    },
+    "tc": {
+      "observe": "擴散環按內至外依次爆炸，和波動砲引導／分攤交錯。",
+      "why": "等圈已炸再穿回安全帶，第二輪先在外側引導再往內，第三輪分攤後進已炸中央。"
+    },
+    "en": {
+      "observe": "Expanding rings resolve from inside to outside, overlapping Wave Cannon baits and stacks.",
+      "why": "Cross into a cleared band only after it resolves; bait outside then move inward in round two, and enter the cleared center after round-three stacks."
+    },
+    "source": "src/content/raids/top/guide/p4.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p4",
+    "id": "top-p4-3",
+    "match": {
+      "tc": [
+        "藍屏・狂暴前輸出"
+      ],
+      "en": [
+        "Blue Screen · final DPS before enrage"
+      ]
+    },
+    "tc": {
+      "observe": "三輪波動砲結束後藍屏會檢查王血量。",
+      "why": "正常解完站位仍須完成輸出檢定，模擬器不演算實戰傷害量。"
+    },
+    "en": {
+      "observe": "Blue Screen checks boss HP after three Wave Cannon rounds.",
+      "why": "Correct movement still requires meeting the live damage check; the simulator does not calculate actual damage."
+    },
+    "source": "src/content/raids/top/guide/p4.md; Moogle original https://www.bilibili.com/video/BV1Fk4y1n7MD/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-0",
+    "match": {
+      "tc": [
+        "一運・辨識連線",
+        "一運・連線啟動：先斷內側長藍線",
+        "一運・異色拳頭會合"
+      ],
+      "en": [
+        "Delta · Identify tethers",
+        "Delta · Tethers activate: Break inner long blue tether first",
+        "Delta · Merge opposite-color fists"
+      ]
+    },
+    "tc": {
+      "observe": "以眼睛為北，綠線靠甲蟲、藍線靠 Final，拳頭各有顏色。",
+      "why": "藍線拉遠、綠線靠近會斷，先斷內藍線；拳頭同色才由外組換位，讓異色拳相撞。按順序斷線避免易傷重疊。"
+    },
+    "en": {
+      "observe": "Use the eye as north, green tethers toward Beetle and blue toward Final, and inspect fist colors.",
+      "why": "Blue breaks at distance; green breaks by proximity. Break inner blue first. Swap outer fists only when colors match so opposite colors collide; stagger breaks."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-1",
+    "match": {
+      "tc": [
+        "一運・六支手臂取樣引導",
+        "一運・旋轉超能脈衝 1/6",
+        "一運・旋轉超能脈衝 2/6",
+        "一運・旋轉超能脈衝 3/6",
+        "一運・旋轉超能脈衝 4/6",
+        "一運・旋轉超能脈衝 5/6",
+        "一運・旋轉超能脈衝 6/6"
+      ],
+      "en": [
+        "Delta · Snapshot six arm baits",
+        "Delta · Rotating Hyper Pulse 1/6",
+        "Delta · Rotating Hyper Pulse 2/6",
+        "Delta · Rotating Hyper Pulse 3/6",
+        "Delta · Rotating Hyper Pulse 4/6",
+        "Delta · Rotating Hyper Pulse 5/6",
+        "Delta · Rotating Hyper Pulse 6/6"
+      ]
+    },
+    "tc": {
+      "observe": "六支手臂依實際最近者取樣引導，再沿箭頭轉動。",
+      "why": "先按分組把手臂引向外側，瞄準固定後跟方向移動躲雷射，不可穿進拳頭爆炸點。"
+    },
+    "en": {
+      "observe": "Six arms snapshot their nearest baiter and then rotate along their arrows.",
+      "why": "Bait them outward by group, then move along the rotation after targeting locks and avoid fist explosions."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-2",
+    "match": {
+      "tc": [
+        "一運・盾連擊S：雙人靠近引導",
+        "一運・能量投射三人分攤",
+        "一運・雙探測式波動砲（小電視）"
+      ],
+      "en": [
+        "Delta · Beyond Defense: Two-player bait",
+        "Delta · Three-player Pile Pitch stack",
+        "Delta · Double Oversampled Wave Cannon (monitors)"
+      ]
+    },
+    "tc": {
+      "observe": "盾擊從靠近 M 的玩家選人，後續三人分攤；兩組電視半面依面向攻擊。",
+      "why": "受盾擊者離群避免易傷再受擊，另外三名藍線者分攤；電視看亮側、指定兩名綠線承傷。"
+    },
+    "en": {
+      "observe": "Beyond Defense selects a nearby player, followed by a three-player stack and two directional monitor shots.",
+      "why": "The shield-hit player separates to avoid a vulnerable second hit; three blue tether players stack, while monitor baits orient their lit halves toward assigned green players."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-3",
+    "match": {
+      "tc": [
+        "一運・內側綠線斷線",
+        "一運・一傳完成：等待易傷消退",
+        "一運・最後長綠線靠近斷線"
+      ],
+      "en": [
+        "Delta · Break inner green tether",
+        "Delta · First pass complete: Wait for vulnerability",
+        "Delta · Bring final long green tether together and break"
+      ]
+    },
+    "tc": {
+      "observe": "綠線靠近才會斷，斷線與世界傳遞都可能留下易傷。",
+      "why": "內綠線按時斷，長綠線在世界傳遞完成且易傷消退後才靠近，避免重複受傷。"
+    },
+    "en": {
+      "observe": "Green tethers break through proximity and both breaks and world bounces can leave vulnerabilities.",
+      "why": "Break the inner green at its assigned time; hold long green until world bounces finish and vulnerability falls off, avoiding repeat damage."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-4",
+    "match": {
+      "tc": [
+        "一運・甲蟲側掃及世界就位"
+      ],
+      "en": [
+        "Delta · Swivel Cannon and World positions"
+      ]
+    },
+    "tc": {
+      "observe": "甲蟲側掃決定安全半場，近遠世界依每次上一位受擊者的距離傳遞。",
+      "why": "把六個承接者安排為最近／最遠的鏈條並保持兩人不吃世界，讓下一運有正確補層條件。"
+    },
+    "en": {
+      "observe": "Beetle’s Swivel Cannon determines the safe half; each Near/Distant World bounce measures from the previous victim.",
+      "why": "Arrange the six recipients as nearest/farthest chains and exclude two players, creating the correct stacks for the next run."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-5",
+    "match": {
+      "tc": [
+        "二運・符號兩行排隊",
+        "二運・正米字八方波動砲"
+      ],
+      "en": [
+        "Sigma · Two-row symbol lineup",
+        "Sigma · Eight-way Wave Cannon spread"
+      ]
+    },
+    "tc": {
+      "observe": "每種符號兩人，六個點名形成兩組雙點及兩組單點，另有中／遠故障。",
+      "why": "按符號行與點名狀態分配八角，保持不同故障距離；這能隔開射線並為後續塔提供固定參考。"
+    },
+    "en": {
+      "observe": "Two players share each symbol; six markers create two double-marked and two single-marked pairs, with Mid/Remote Glitch.",
+      "why": "Assign eight angles by symbol row and marker state, preserving glitch distance. This separates lasers and provides a tower reference."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-6",
+    "match": {
+      "tc": [
+        "二運・順時針 22.5° 找塔",
+        "二運・靠內準備強制擊退",
+        "二運・擊退後踩塔"
+      ],
+      "en": [
+        "Sigma · Rotate clockwise 22.5° to choose towers",
+        "Sigma · Move inside for knockback",
+        "Sigma · Soak towers after knockback"
+      ]
+    },
+    "tc": {
+      "observe": "依原八方站位轉至兩標間，塔有單人與雙人需求，且有的塔在半格。",
+      "why": "只看相鄰兩個標點附近，優先雙人塔；利用強制擊退落塔，不能把自己後方塔一律視作假塔。"
+    },
+    "en": {
+      "observe": "Rotate from the original eight-way spot between markers. Towers require one or two players and some sit between markers.",
+      "why": "Inspect your adjacent towers and prioritize the two-person option. Use forced knockback to land correctly; the tower behind you may be real for someone else."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-7",
+    "match": {
+      "tc": [
+        "二運・二傳標記、靠 F 或對面",
+        "二運・背環雷射 1/14",
+        "二運・背環雷射 2/14",
+        "二運・背環雷射 3/14",
+        "二運・背環雷射 4/14",
+        "二運・背環雷射 5/14",
+        "二運・背環雷射 6/14",
+        "二運・背環雷射 7/14",
+        "二運・背環雷射 8/14",
+        "二運・背環雷射 9/14",
+        "二運・背環雷射 10/14",
+        "二運・背環雷射 11/14",
+        "二運・背環雷射 12/14",
+        "二運・背環雷射 13/14",
+        "二運・背環雷射 14/14"
+      ],
+      "en": [
+        "Sigma · Second pass markers: F side or opposite",
+        "Sigma · Rear Lasers 1/14",
+        "Sigma · Rear Lasers 2/14",
+        "Sigma · Rear Lasers 3/14",
+        "Sigma · Rear Lasers 4/14",
+        "Sigma · Rear Lasers 5/14",
+        "Sigma · Rear Lasers 6/14",
+        "Sigma · Rear Lasers 7/14",
+        "Sigma · Rear Lasers 8/14",
+        "Sigma · Rear Lasers 9/14",
+        "Sigma · Rear Lasers 10/14",
+        "Sigma · Rear Lasers 11/14",
+        "Sigma · Rear Lasers 12/14",
+        "Sigma · Rear Lasers 13/14",
+        "Sigma · Rear Lasers 14/14"
+      ]
+    },
+    "tc": {
+      "observe": "讀潛能量層數、世界狀態、F 位置與背環雷射旋轉方向。",
+      "why": "一層非世界者按標記分工；兩人引臂但不接世界，留出遠近接力給需要補層者。沿旋轉移動時也讀 F 腿／杖。"
+    },
+    "en": {
+      "observe": "Read Dynamis stacks, worlds, F position and rear laser rotation.",
+      "why": "Mark one-stack non-world players by assignment; two bait arms without taking worlds so those needing stacks can receive bounces. Read F blades/staff while rotating."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-8",
+    "match": {
+      "tc": [
+        "三運・第一組 M/F 幻影",
+        "三運・第二組 M/F 幻影及擴散波動砲"
+      ],
+      "en": [
+        "Omega · First M/F clone pair",
+        "Omega · Second M/F clone pair and Diffuse Wave Cannon"
+      ]
+    },
+    "tc": {
+      "observe": "兩組對角 M/F 先後出現，第二組在第一組結算前已可看見，另有 Final 擴散砲。",
+      "why": "先記兩個安全區，等第一組判定後換去第二組；同時滿足男女分身與中央砲的安全交集。"
+    },
+    "en": {
+      "observe": "Two diagonal M/F sets appear in sequence, with the second visible before the first resolves, plus Final’s diffuse cannon.",
+      "why": "Identify both safe areas beforehand, swap only after the first resolves, and satisfy both clone and central cannon safety."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-9",
+    "match": {
+      "tc": [
+        "三運・三傳標記與小電視",
+        "三運・取得甲蟲隨機雙線",
+        "三運・四傳標記及甲蟲雙線"
+      ],
+      "en": [
+        "Omega · Third pass markers and monitors",
+        "Omega · Collect random Beetle tethers",
+        "Omega · Fourth pass markers and Beetle tethers"
+      ]
+    },
+    "tc": {
+      "observe": "三傳讀麻將1／2和潛能量，四傳只讓未滿三層者承接世界，兩個三層者處理甲蟲線。",
+      "why": "先保障未來世界點名者不提前拿第三層；四傳滿層者接線拉至兩側，其他六人依距離分配接力，避免重複增層。"
+    },
+    "en": {
+      "observe": "Third pass reads first/second world order and Dynamis; fourth reserves worlds for players below three stacks while two three-stack players take Beetle tethers.",
+      "why": "Keep future world starters from reaching three too early. In fourth pass, full-stack baiters intercept and spread their tethers; six others form distance chains."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-10",
+    "match": {
+      "tc": [
+        "一傳・世界起爆",
+        "一傳・第一次傳遞",
+        "一傳・第二次傳遞",
+        "二傳・世界起爆",
+        "二傳・第一次傳遞",
+        "二傳・第二次傳遞",
+        "三傳・世界起爆",
+        "三傳・第一次傳遞",
+        "三傳・第二次傳遞",
+        "四傳・世界起爆",
+        "四傳・第一次傳遞",
+        "四傳・第二次傳遞"
+      ],
+      "en": [
+        "First pass・World detonation",
+        "First pass・First jump",
+        "First pass・Second jump",
+        "Second pass・World detonation",
+        "Second pass・First jump",
+        "Second pass・Second jump",
+        "Third pass・World detonation",
+        "Third pass・First jump",
+        "Third pass・Second jump",
+        "Fourth pass・World detonation",
+        "Fourth pass・First jump",
+        "Fourth pass・Second jump"
+      ]
+    },
+    "tc": {
+      "observe": "世界先在原點名者爆大圈，再依上一個受擊者選最近或最遠的玩家傳兩次。",
+      "why": "各接力點需建立正確距離次序，站定且不互撞，讓應得層數者受擊一次，不要提前靠近或誤吃另一條世界。"
+    },
+    "en": {
+      "observe": "Worlds first explode at their marked starters, then bounce twice to the nearest or farthest from the previous victim.",
+      "why": "Build the ordered distance chains and hold positions apart. Each intended recipient takes one hit; avoid approaching early or intercepting the other world."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p5",
+    "id": "top-p5-11",
+    "match": {
+      "tc": [
+        "三運・確認全員三層潛能量"
+      ],
+      "en": [
+        "Omega · Confirm everyone has three Dynamis stacks"
+      ]
+    },
+    "tc": {
+      "observe": "四傳後八人應恰好各三層潛能量。",
+      "why": "P6 需要全員的增益及 LB 回復能力，漏層不能靠後續站位補救。"
+    },
+    "en": {
+      "observe": "After four passes, all eight should have exactly three Dynamis stacks.",
+      "why": "P6 requires those buffs and LB refunds; missing stacks cannot be corrected by later positioning."
+    },
+    "source": "src/content/raids/top/guide/p5.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-0",
+    "match": {
+      "tc": [
+        "宇宙記憶 · 坦克 LB3"
+      ],
+      "en": [
+        "Cosmo Memory · tank LB3"
+      ]
+    },
+    "tc": {
+      "observe": "宇宙記憶是致命級團傷，P5 的三層潛能此時轉化。",
+      "why": "坦 LB3 與護盾保全隊，首次使用 LB 的回復能力來自前階段累積的三層，而非任意使用 LB。"
+    },
+    "en": {
+      "observe": "Cosmo Memory is lethal raidwide damage, and P5’s three stacks transform.",
+      "why": "Tank LB3 and shields protect the party. First-use LB refunds depend on the correctly accumulated stacks."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-1",
+    "match": {
+      "tc": [
+        "閃光風 1",
+        "閃光風 2"
+      ],
+      "en": [
+        "Flash Gale 1",
+        "Flash Gale 2"
+      ]
+    },
+    "tc": {
+      "observe": "閃光風同時打主仇恨與離王最遠者，兩個小圈互不應重疊。",
+      "why": "ST 留外側成為最遠，其他人比 ST 近並遠離兩坦；閃光風無視坦克無敵，需減傷並補滿血。"
+    },
+    "en": {
+      "observe": "Flash Gale targets top enmity and the player farthest from the boss with separate small AoEs.",
+      "why": "ST stays farthest, while others remain closer and clear of both tanks. Flash Gale bypasses tank invulnerability; mitigate and heal."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-2",
+    "match": {
+      "tc": [
+        "宇宙天箭 1",
+        "宇宙天箭 2",
+        "宇宙天箭 3",
+        "宇宙天箭 4",
+        "宇宙天箭 5",
+        "宇宙天箭 6",
+        "宇宙天箭 7",
+        "宇宙天箭 6 ＋ 波動砲 1",
+        "宇宙天箭 7 ＋ 波動砲 2",
+        "宇宙天箭 8",
+        "宇宙天箭 5 ＋ 波動砲 1",
+        "宇宙天箭 6 ＋ 波動砲 2"
+      ],
+      "en": [
+        "Cosmo Arrow 1",
+        "Cosmo Arrow 2",
+        "Cosmo Arrow 3",
+        "Cosmo Arrow 4",
+        "Cosmo Arrow 5",
+        "Cosmo Arrow 6",
+        "Cosmo Arrow 7",
+        "Cosmo Arrow 6 + Wave Cannon 1",
+        "Cosmo Arrow 7 + Wave Cannon 2",
+        "Cosmo Arrow 8",
+        "Cosmo Arrow 5 + Wave Cannon 1",
+        "Cosmo Arrow 6 + Wave Cannon 2"
+      ]
+    },
+    "tc": {
+      "observe": "兩種天箭圖樣交錯：十字往外、外圈往內；第一個出現的預兆決定起始安全帶。",
+      "why": "等真正首擊後才穿入剛炸區，依先後交錯穿／停。第二次還要在行進中分開八方雷射，不能照搬第一次的集合路徑。"
+    },
+    "en": {
+      "observe": "Cosmo Arrow alternates two patterns: cross outward and perimeter inward. The first telegraph sets the starting safe lane.",
+      "why": "Cross only after the real hit, alternating moves and holds. The second set adds eight-way lasers, so do not reuse the first grouped route."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-3",
+    "match": {
+      "tc": [
+        "宇宙龍炎 1",
+        "宇宙龍炎 2"
+      ],
+      "en": [
+        "Cosmo Dive 1",
+        "Cosmo Dive 2"
+      ]
+    },
+    "tc": {
+      "observe": "最近兩人各吃爆坦，最遠者引六人分攤。",
+      "why": "雙坦進圈且彼此拉開，六人站外側集中；最近／最遠是當下距離判定，站錯會換點名。"
+    },
+    "en": {
+      "observe": "Cosmo Dive targets the two closest with separate tankbusters and the farthest with a six-person stack.",
+      "why": "Both tanks enter and separate while six stack outside. Targeting uses actual distance, so incorrect spacing changes who is hit."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-4",
+    "match": {
+      "tc": [
+        "波動砲：限制解除 · 讀條",
+        "觀察地火箭頭",
+        "黃圈 1 · 放置",
+        "地火向內推進",
+        "黃圈 2 · 放置",
+        "黃圈 1 · 爆炸",
+        "黃圈 3 · 放置",
+        "黃圈 2 · 爆炸",
+        "黃圈 4 · 放置",
+        "黃圈 3 · 爆炸",
+        "黃圈 5 · 放置",
+        "黃圈 4 · 爆炸",
+        "黃圈 6 · 放置",
+        "黃圈 5 · 爆炸",
+        "黃圈 6 · 爆炸"
+      ],
+      "en": [
+        "Unlimited Wave Cannon · cast",
+        "Read exaflare arrows",
+        "Yellow circle 1 · placed",
+        "Exaflares advance inward",
+        "Yellow circle 2 · placed",
+        "Yellow circle 1 · explosion",
+        "Yellow circle 3 · placed",
+        "Yellow circle 2 · explosion",
+        "Yellow circle 4 · placed",
+        "Yellow circle 3 · explosion",
+        "Yellow circle 5 · placed",
+        "Yellow circle 4 · explosion",
+        "Yellow circle 6 · placed",
+        "Yellow circle 5 · explosion",
+        "Yellow circle 6 · explosion"
+      ]
+    },
+    "tc": {
+      "observe": "先找場邊第一個箭頭及後續旋轉方向。地火自己向內推進，黃圈則記錄玩家實際位置後延遲炸。",
+      "why": "整隊先反旋轉方向放前兩圈，再轉向沿地火序列走；每次確認黃圈定位才移動，別提前散開封死路線。"
+    },
+    "en": {
+      "observe": "Identify the first outer arrow and rotation. Exaflares advance independently, while yellow puddles snapshot player positions and detonate later.",
+      "why": "Move opposite rotation for the first two drops, then turn to follow the pattern. Wait for each puddle snapshot; early dispersal blocks safe routes."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-5",
+    "match": {
+      "tc": [
+        "波動砲 · 四人雷射①",
+        "波動砲 · 四人雷射②"
+      ],
+      "en": [
+        "Wave Cannon · four lasers ①",
+        "Wave Cannon · four lasers ②"
+      ]
+    },
+    "tc": {
+      "observe": "波動砲分兩批各四名目標，射線由王朝實際點名方向延伸。",
+      "why": "兩輪都保持各自八方，第一批被打後也別提前集合，直到第二批完成才回人群。"
+    },
+    "en": {
+      "observe": "Wave Cannon picks four targets in each of two batches and shoots from the boss toward their actual directions.",
+      "why": "Remain in eight-way positions for both batches; do not regroup immediately after your own laser."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-6",
+    "match": {
+      "tc": [
+        "波動砲 · 八人直線分攤"
+      ],
+      "en": [
+        "Wave Cannon · eight-person line stack"
+      ]
+    },
+    "tc": {
+      "observe": "波動砲直線分攤前兩人承受更重傷害。",
+      "why": "南 C 同一條線，雙坦在前、六人在後。提前安排減傷及補滿血，不要讓非坦取代最前者。"
+    },
+    "en": {
+      "observe": "The first two players in the Wave Cannon line stack take heavier hits.",
+      "why": "Line up at south C with tanks in front and six behind. Coordinate mitigation and healing; never substitute non-tanks at the front."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-7",
+    "match": {
+      "tc": [
+        "宇宙流星 · 中央引導",
+        "宇宙流星 · 黃圈爆炸",
+        "法系 LB3 ＋ 第一批個人隕石",
+        "第一輪 · 其餘四人",
+        "第二輪 · 第一批四人",
+        "第二輪 · 其餘四人"
+      ],
+      "en": [
+        "Cosmo Meteor · bait center",
+        "Cosmo Meteor · yellow circle explosion",
+        "Caster LB3 + first four personal meteors",
+        "First round · remaining four",
+        "Second round · first four",
+        "Second round · remaining four"
+      ]
+    },
+    "tc": {
+      "observe": "中央落圈後，兩輪個人隕石都分兩批點名，另有兩顆大隕石與小隕石。",
+      "why": "先疊引黃圈再八方，MT 與 D3 交換；各批都保持分散，別因第一批沒點自己就提早回中。"
+    },
+    "en": {
+      "observe": "After central puddles, two rounds of personal meteors each mark two batches, alongside two large meteors and smaller ones.",
+      "why": "Stack to bait the puddle then spread, swapping MT/D3. Maintain separation for both batches rather than returning to center early."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-8",
+    "match": {
+      "tc": [
+        "遠敏 LB3 · 由 A 向 C"
+      ],
+      "en": [
+        "Physical ranged LB3 · A toward C"
+      ]
+    },
+    "tc": {
+      "observe": "小隕石需要範圍傷害，兩顆大隕石分處南北。",
+      "why": "法系 LB3 打中央覆蓋小隕石；D3 由 A 朝 C 用遠敏 LB3 貫穿南北兩顆，不能亂換位置縮短射線。"
+    },
+    "en": {
+      "observe": "Small meteors need area damage while two large meteors lie north/south.",
+      "why": "Caster LB3 covers central small meteors; D3 uses ranged LB3 from A toward C to hit both large meteors."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-9",
+    "match": {
+      "tc": [
+        "三個距離衰減＋五人分攤"
+      ],
+      "en": [
+        "Three flares + five-person stack"
+      ]
+    },
+    "tc": {
+      "observe": "三個隨機距離衰減與五人分攤同場，D3 可能仍在遠敏 LB 動畫鎖定。",
+      "why": "D3 有距離點名則留 A，另外兩人 B／D、五人 C；無點名則五人到 A、其餘 B／C／D。距離點彼此拉遠。"
+    },
+    "en": {
+      "observe": "Three proximity markers overlap a five-person stack while D3 may be animation-locked after ranged LB.",
+      "why": "If D3 is marked, keep them at A, send other proximity players B/D and five to C. Otherwise five stack A and markers go B/C/D; keep proximity targets far apart."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-10",
+    "match": {
+      "tc": [
+        "魔數① · 坦克 LB3",
+        "魔數① · 治療 LB3",
+        "魔數② · 坦克 LB3",
+        "魔數② · 治療 LB3"
+      ],
+      "en": [
+        "Magic Number ① · tank LB3",
+        "Magic Number ① · healer LB3",
+        "Magic Number ② · tank LB3",
+        "Magic Number ② · healer LB3"
+      ]
+    },
+    "tc": {
+      "observe": "魔數先造成致命級團傷，之後才出現即死狀態。",
+      "why": "先坦 LB3 生存，再等狀態出現才治療 LB3 清除；莫古力固定 MT→H1→ST→H2，避免重複消耗 LB。"
+    },
+    "en": {
+      "observe": "Magic Number first deals lethal raidwide damage and then applies a Doom-like status.",
+      "why": "Use tank LB3 to survive, then healer LB3 after the status is applied. Moogle order is MT→H1→ST→H2; avoid double spending."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "top",
+    "phase": "p6",
+    "id": "top-p6-11",
+    "match": {
+      "tc": [
+        "狂暴前 · 輸出結算"
+      ],
+      "en": [
+        "Before enrage · DPS check"
+      ]
+    },
+    "tc": {
+      "observe": "兩次魔數處理完後進入最後輸出檢定。",
+      "why": "妥善分配剩餘 LB 與減傷，必須在狂暴前擊殺；走位過關不能當作真實輸出驗證。"
+    },
+    "en": {
+      "observe": "The final damage check follows both Magic Numbers.",
+      "why": "Use remaining LB and mitigation according to plan, and defeat the boss before enrage. Positioning success is not a live damage check."
+    },
+    "source": "src/content/raids/top/guide/p6.md; Moogle original https://www.bilibili.com/video/BV1vz4y1B7xP/; https://docs.qq.com/doc/DSlBpR0JqSElVelhH; cactbot/BossMod source links in guide."
+  }
+]

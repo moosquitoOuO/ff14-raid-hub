@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 // Native M5S first tank resolution: idle in the correct initial MT sector.
 // Confirm actual mechanism success, result portrait and challenge suppression.
 import assert from 'node:assert/strict';
@@ -16,7 +17,7 @@ try{
   const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewport({width:1440,height:900});
   await page.goto(base+locale+'#/raid/m5s/p1/sim');
   const f=await(await page.waitForSelector('iframe.sim-frame')).contentFrame();await f.waitForSelector('#mentor2d-mode');await f.select('#role','MT');await f.select('#mentor2d-mode','teach');await f.click('#start');
-  await f.waitForSelector('#mentor2d-card:not([hidden])',{visible:true});
+  await f.waitForSelector('#mentor2d-card:not([hidden])',{visible:true});await reachLessonAction(f,'#mentor2d-card');
   await f.click('#mentor2d-continue');
   const visibleOutcome=()=>f.waitForFunction(()=>{const n=document.querySelector('.mentor-2d-result');return n&&!n.hidden&&n.querySelector('img')?.complete&&n.querySelector('img').naturalWidth>0},{timeout:25000});
   await visibleOutcome();

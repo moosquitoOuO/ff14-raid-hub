@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 // Real browser and actual trusted keyboard/mouse input against the generated
 // workshop entry. The clock is stepped only by the external test harness; no
 // model state, movement or skill bypass is used. Engine exhaustive test is separate.
@@ -54,7 +55,7 @@ async function runRole(role,seed){
 try{
  if(process.env.P1_TEST_INPUT_ONLY!=='1')for(const [i,r] of roles.entries())await runRole(r,123+i*37);
  const {p,canvas}=await open('MT',21,'tutorial');try{
-  await p.click('#tea-start');await p.evaluate(()=>window.__advance(.05,true));let a=await state(p);assert.equal(a.state,'paused');assert.equal(a.coach.blocked,true);assert.ok(a.view.coachMarker);const t=a.t;await p.evaluate(()=>window.__advance(2,true));assert.equal((await state(p)).t,t);await p.click('#p1-tutorial-continue');await p.evaluate(()=>window.__advance(.2,true));assert.equal((await state(p)).state,'running');await p.click('#tea-retry');await p.evaluate(()=>window.__advance(.1,true));assert.equal((await state(p)).coach.seen.length,1);assert.ok((await state(p)).coach.blocked);console.log('Tutorial freezes true clock, visible marker, resumes and resets');
+  await p.click('#tea-start');await p.evaluate(()=>window.__advance(.05,true));let a=await state(p);assert.equal(a.state,'paused');assert.equal(a.coach.blocked,true);assert.ok(a.view.coachMarker);const t=a.t;await p.evaluate(()=>window.__advance(2,true));assert.equal((await state(p)).t,t);await reachLessonAction(p,'#p1-tutorial');await p.click('#p1-tutorial-continue');await p.evaluate(()=>window.__advance(.2,true));assert.equal((await state(p)).state,'running');await p.click('#tea-retry');await p.evaluate(()=>window.__advance(.1,true));assert.equal((await state(p)).coach.seen.length,1);assert.ok((await state(p)).coach.blocked);console.log('Tutorial freezes true clock, visible marker, resumes and resets');
  }finally{await p.close()}
  const fallback=await open('MT',21,'challenge',true);try{assert.ok(await fallback.p.$('.p1-webgl-fallback'));await fallback.p.click('#tea-start');await advance(fallback.p,12,true);const s=await state(fallback.p);assert.equal(s.state,'failed');assert.ok(s.mistakes.length);console.log('WebGL-disabled fallback genuine missing-mitigation failure');}finally{await fallback.p.close()}
  // Real 3D input controls in a separate browser session (virtual test clock,

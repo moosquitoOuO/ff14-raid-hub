@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer-core';
 
@@ -39,7 +40,7 @@ try{
   assert.equal(s.view.marker.y,s.lesson.marker.y);
   await new Promise(resolve=>setTimeout(resolve,220));
   assert.equal((await snapshot()).time,s.time,'Decision-time pause must actually freeze the simulation');
-  await page.click('#continue');
+  await reachLessonAction(page,'#lessonCard');await page.click('#continue');
   if(id==='predation-cross')await page.keyboard.press('2');
   // The renderer's overhead camera uses a 224-unit square world extent,
   // fitted to the shorter canvas dimension. Click the real projected point.

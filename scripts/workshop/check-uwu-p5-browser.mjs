@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer-core';
 // The test accelerates only the clock. All gameplay actions use trusted mouse/keyboard input.
@@ -18,7 +19,7 @@ try{
  await p.waitForFunction(()=>window.__UWU_3D__.snapshot().paused);
  const initial=await read(); assert.equal(initial.lesson.id,'sup-start');
  await new Promise(r=>setTimeout(r,300));assert.equal((await read()).time,initial.time);
- await p.click('#continue');
+ await reachLessonAction(p,'#lessonCard');await p.click('#continue');
  const box=await p.$('#arena3d'),bb=await box.boundingBox();
  await p.mouse.move(bb.x+bb.width*.5,bb.y+bb.height*.5);
  await p.mouse.down({button:'right'});
@@ -59,7 +60,7 @@ try{
    assert.equal(s.units.some(u=>u.id.startsWith('purpleBC')),false);
    if(s.paused)completed++;
   }
-  if(s.paused){await new Promise(r=>setTimeout(r,45));await frame();await p.click('#continue');}
+  if(s.paused){await new Promise(r=>setTimeout(r,45));await frame();await reachLessonAction(p,'#lessonCard');await p.click('#continue');}
   if(s.lesson?.marker&&(s.time-lastTarget>=.3||s.paused)){
    await clickMarker(s.lesson.marker);lastTarget=s.time;
   }

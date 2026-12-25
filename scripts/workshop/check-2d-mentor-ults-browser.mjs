@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer-core';
 const root=process.env.MENTOR_TEST_ROOT||'http://127.0.0.1:5873';
@@ -11,7 +12,7 @@ try{
    await page.waitForSelector('#mentor2d-mode');
    assert.equal(await page.$eval('#mentor2d-mode',e=>e.value),'challenge');
    await page.select('#mentor2d-mode','teach');await page.click('#overlayStart');
-   await page.waitForSelector('#mentor2d-card',{visible:true});
+   await page.waitForSelector('#mentor2d-card',{visible:true});await reachLessonAction(page,'#mentor2d-card');
    await page.waitForFunction(()=>document.documentElement.dataset.running==='false');
    const snapshot=()=>page.evaluate(()=>{const {x,y,elapsed,step}=document.documentElement.dataset;return {x,y,elapsed,step};});
    const before=await snapshot();await page.keyboard.down('KeyW');

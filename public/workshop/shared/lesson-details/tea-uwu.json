@@ -1,0 +1,2751 @@
+[
+  {
+    "raid": "tea",
+    "phase": "p1",
+    "id": "tea-p1-swing",
+    "match": {
+      "tc": [
+        "第一次扇形死刑",
+        "後續雙死刑"
+      ],
+      "en": [
+        "First Fluid Swing",
+        "Final Fluid Swing"
+      ]
+    },
+    "tc": {
+      "observe": "留意活水與手的面向，以及死刑讀條。",
+      "why": "扇形朝仇恨目標打出，坦克在外側接招可以避免正面掃到大隊。"
+    },
+    "en": {
+      "observe": "Watch the Living Liquid and Liquid Hand facings and tankbuster casts.",
+      "why": "Their frontal tankbusters aim at the enmity target. Facing them away from the group keeps the party out of the cleaves."
+    },
+    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815"
+  },
+  {
+    "raid": "tea",
+    "phase": "p1",
+    "id": "tea-p1-cascade",
+    "match": {
+      "tc": [
+        "瀑布 · 水柱"
+      ],
+      "en": [
+        "Cascade · Liquid Rages"
+      ]
+    },
+    "tc": {
+      "observe": "瀑布後三根水柱的空缺決定相對南方，手與本體分裂。",
+      "why": "先將兩者拉開以觸發張掌，再依共同方向處理誘導；這樣不受隨機水柱方向影響。"
+    },
+    "en": {
+      "observe": "After Cascade, use the missing Liquid Rage as relative south; Liquid Hand separates from Living Liquid.",
+      "why": "Separating them sets up the open-hand check. A shared relative south makes the strategy work regardless of the random orientation."
+    },
+    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815"
+  },
+  {
+    "raid": "tea",
+    "phase": "p1",
+    "id": "tea-p1-hand",
+    "match": {
+      "tc": [
+        "手掌亮起"
+      ],
+      "en": [
+        "Liquid Hand glows"
+      ]
+    },
+    "tc": {
+      "observe": "觀察手是張開還是握拳；這套打法引出張掌。",
+      "why": "張掌要求兩王靠近才能正確處理；坦克不能在距離判定前就將它們重新拉開。"
+    },
+    "en": {
+      "observe": "Look for the hand opening rather than closing; this strategy sets up the open hand.",
+      "why": "The open palm requires the bosses close together for the distance check. Moving them apart too soon fails that check."
+    },
+    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815"
+  },
+  {
+    "raid": "tea",
+    "phase": "p1",
+    "id": "tea-p1-heal",
+    "match": {
+      "tc": [
+        "不可見扇結算後"
+      ],
+      "en": [
+        "Regroup after invisible Rage Wave"
+      ]
+    },
+    "tc": {
+      "observe": "無預兆扇形過後，苦痛之手即將到來。",
+      "why": "這時集中治療和盾可以保護下一次團傷；坦克無敵不是全隊減傷。"
+    },
+    "en": {
+      "observe": "After the invisible Rage Waves, Hand of Pain approaches.",
+      "why": "Regrouping supports healing and shields for the next party-wide hit; tank invulnerability does not protect everyone."
+    },
+    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815"
+  },
+  {
+    "raid": "tea",
+    "phase": "p1",
+    "id": "tea-p1-waves",
+    "match": {
+      "tc": [
+        "可見水扇"
+      ],
+      "en": [
+        "Visible Rage Wave"
+      ]
+    },
+    "tc": {
+      "observe": "水柱先發出有預兆的扇形，再發出無預兆的扇形，後者仍找最近玩家。",
+      "why": "先躲第一輪並維持各自誘導優先距離，讓第二輪不會打中同伴或造成重複水傷。"
+    },
+    "en": {
+      "observe": "Liquid Rages use a telegraphed cone followed by an untelegraphed closest-player cone.",
+      "why": "Avoiding the first while preserving each baiter's distance priority prevents the later cone from clipping allies or stacking water damage."
+    },
+    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815"
+  },
+  {
+    "raid": "tea",
+    "phase": "p1",
+    "id": "tea-p1-orb",
+    "match": {
+      "tc": [
+        "水球",
+        "沿外圈前進",
+        "西南",
+        "苦痛之手後帶王避球",
+        "小怪移出水球線",
+        "抵達西南側",
+        "西南最後站位"
+      ],
+      "en": [
+        "Embolus",
+        "outside arc",
+        "southwest",
+        "Move the Jagd Doll away from Embolus",
+        "Reach the southwest",
+        "Final southwest position"
+      ]
+    },
+    "tc": {
+      "observe": "水球出現時已鎖定王的位置，之後沿直線前進。",
+      "why": "王、玩家與未削弱小怪都要避免碰球；外圈移動保留安全距離，不會直接橫切已鎖定路徑。"
+    },
+    "en": {
+      "observe": "Embolus fixes its trajectory toward the boss's recorded position when it appears.",
+      "why": "Bosses, players and high-health dolls must avoid contact. Moving around the outside avoids crossing the fixed trajectory."
+    },
+    "source": "P1 local guide; https://2aka-ff14.hatenablog.com/entry/2024/05/22/192815"
+  },
+  {
+    "raid": "tea",
+    "phase": "p15",
+    "id": "tea-p15-start",
+    "match": {
+      "tc": [
+        "確認頭上的骰子號碼",
+        "全員先在中央集合",
+        "看第1次爆炸：選北側"
+      ],
+      "en": [
+        "Everyone gathers center first",
+        "Watch the first explosion: choose"
+      ]
+    },
+    "tc": {
+      "observe": "頭上的 1～8 號是飛機攻擊順序，不是地板爆炸的次數。",
+      "why": "開場一起等首炸並依約定選其中一端，才能讓全團按相同路線跑。"
+    },
+    "en": {
+      "observe": "The numbers 1–8 determine Cruise Chaser's attack order, not the floor explosion count.",
+      "why": "Waiting together for the first blast and choosing the agreed side prevents the party from splitting."
+    },
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+  },
+  {
+    "raid": "tea",
+    "phase": "p15",
+    "id": "tea-p15-finish",
+    "match": {
+      "tc": [
+        "第10次（中央）爆炸後",
+        "確認追擊者突進8號之後才往中央",
+        "往中央集合",
+        "確認突進後往中央集合",
+        "8 號突進",
+        "8號突進"
+      ],
+      "en": [
+        "Regroup in center after explosion 10",
+        "Confirm Cruise Chaser has dashed at number 8",
+        "Gather in center.",
+        "Regroup mid after the dash."
+      ]
+    },
+    "tc": {
+      "observe": "第 10 炸在場中，但飛機的最後一次直線可能尚未結算。",
+      "why": "收中前看清 8 號直線是否已過，避免隊伍正好穿越最後一擊。"
+    },
+    "en": {
+      "observe": "The tenth explosion is at the center, but the final Cruise Chaser charge may still be pending.",
+      "why": "Confirm that number eight's charge has resolved before regrouping so the party does not cross the final attack."
+    },
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+  },
+  {
+    "raid": "tea",
+    "phase": "p15",
+    "id": "tea-p15-cross",
+    "match": {
+      "tc": [
+        "第6次爆炸前不要過線",
+        "5號吃完扇形前不要過線",
+        "5號吃完扇形後，順時針跨過第4條線"
+      ],
+      "en": [
+        "do not cross until explosion 6",
+        "do not cross until number 5's cone resolves",
+        "cross line 4 clockwise"
+      ]
+    },
+    "tc": {
+      "observe": "第 5 炸在場中，仍算一拍，但不是跨線口令。第 6 炸才讓後半組通過第 3 線。",
+      "why": "這樣可以避開 4 號直線；6 號還須留意第 7 炸後的小跨線，不能一直停在下一次爆炸的位置。"
+    },
+    "en": {
+      "observe": "Blast five occurs in the center and counts as a beat, not a signal to cross. Blast six releases the later pairs across line three.",
+      "why": "This avoids number four's charge. Number six also needs the small adjustment after blast seven rather than remaining in the next explosion."
+    },
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+  },
+  {
+    "raid": "tea",
+    "phase": "p15",
+    "id": "tea-p15-route",
+    "match": {
+      "tc": [
+        "第1次爆炸一結束就跑進",
+        "順時針追爆炸",
+        "從內周追上大家"
+      ],
+      "en": [
+        "Enter the first explosion's position immediately after it resolves",
+        "clockwise behind explosions",
+        "catch up via the inner side",
+        "Catch up via inner side",
+        "catch up via inner side"
+      ]
+    },
+    "tc": {
+      "observe": "對面的兩顆外圈炸彈同時爆算一拍；第 5、10 炸在中央。",
+      "why": "沿外圈進剛炸完的區域，比追下一個未爆點安全。不熟悉時先辨認首炸與固定地板線。"
+    },
+    "en": {
+      "observe": "Opposite outer blasts are one beat; the fifth and tenth are central.",
+      "why": "Follow the already-resolved outer sectors rather than racing toward an imminent blast. First identify the starting blast and arena lines."
+    },
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+  },
+  {
+    "raid": "tea",
+    "phase": "p15",
+    "id": "tea-p15-arm",
+    "match": {
+      "tc": [
+        "按 Q 防擊退"
+      ],
+      "en": [
+        "Press Q for knockback immunity."
+      ]
+    },
+    "tc": {
+      "observe": "飛機攻擊會依骰號進行，並帶有擊退效果。",
+      "why": "防擊退須覆蓋自己的命中。奇數向外引扇形仍需要防擊退，偶數面對飛機則可以免除正向擊退，開技能作保險。"
+    },
+    "en": {
+      "observe": "Cruise Chaser attacks in number order and applies knockback.",
+      "why": "Time knockback immunity to cover your own hit. Odd numbers face out and need immunity; even numbers facing Cruise Chaser can resist the frontal knockback and use immunity as insurance."
+    },
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+  },
+  {
+    "raid": "tea",
+    "phase": "p15",
+    "id": "tea-p15-odd",
+    "match": {
+      "tc": [
+        "面向外側",
+        "追擊者會出現在你背後",
+        "面朝正外",
+        "面向場外"
+      ],
+      "en": [
+        "face directly outward",
+        "face outward",
+        "Cruise Chaser appears behind you"
+      ]
+    },
+    "tc": {
+      "observe": "輪到奇數時，飛機出現在角色背後並朝角色面向的方向打扇形。",
+      "why": "站外側、面朝外，把扇形送離大隊；防擊退要覆蓋命中，不是開場施放。"
+    },
+    "en": {
+      "observe": "On an odd number, Cruise Chaser appears behind that character and aims the cone in the character's facing direction.",
+      "why": "An outside position and outward facing send the cone away from the group. Time knockback immunity to cover the actual hit."
+    },
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+  },
+  {
+    "raid": "tea",
+    "phase": "p15",
+    "id": "tea-p15-even",
+    "match": {
+      "tc": [
+        "面向追擊者",
+        "面向飛機",
+        "偶數接直線"
+      ],
+      "en": [
+        "face Cruise Chaser",
+        "Facing Cruise Chaser",
+        "Face Cruise Chaser"
+      ]
+    },
+    "tc": {
+      "observe": "輪到偶數時，飛機從前一位奇數造成的落點對偶數打直線。",
+      "why": "靠燈泡但不太深入，能使直線遠離仍在追地板的隊友；等命中再離開。"
+    },
+    "en": {
+      "observe": "For an even number, Cruise Chaser charges from the previous odd number's placement toward the even player.",
+      "why": "Staying near the designated bulb rather than too deep keeps the charge away from the party's rotating route. Leave only after it resolves."
+    },
+    "source": "1211 local guide; https://jp.finalfantasyxiv.com/lodestone/character/21777744/blog/4694009/; https://www.youtube.com/watch?v=IEBln4h0pzI"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-open",
+    "match": {
+      "tc": [
+        "開場八方"
+      ],
+      "en": [
+        "Eight-direction",
+        "Opening positions"
+      ]
+    },
+    "tc": {
+      "observe": "非最終審判會指定四色毒，不能在點名前假定自己是哪個顏色。",
+      "why": "彼此拉開讓毒不會在意外接觸時轉移；後續才按實際狀態交換。"
+    },
+    "en": {
+      "observe": "Judgment Nisi assigns four colours; do not assume your colour before it appears.",
+      "why": "Separation prevents accidental Nisi transfers, leaving deliberate exchanges for later."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-chakram",
+    "match": {
+      "tc": [
+        "飛輪／制導",
+        "飛輪及制導",
+        "飛輪躲避",
+        "壓縮水／雷已"
+      ],
+      "en": [
+        "Chakram",
+        "Chakrams"
+      ]
+    },
+    "tc": {
+      "observe": "辨認飛輪本體所形成的穿場軸；制導之後會鎖定玩家腳下。",
+      "why": "離開飛輪路線並在遠處誘導光圈，落點鎖定後再收內圈，才不會把制導留在後續分攤位。"
+    },
+    "en": {
+      "observe": "Read the actual chakram bodies to identify their line; Optical Sight later targets player locations.",
+      "why": "Bait outside the chakram path, then move inward once the ground attacks are fixed so future stack locations stay clear."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-spin",
+    "match": {
+      "tc": [
+        "迴旋碎踢",
+        "第一次傳毒",
+        "一傳"
+      ],
+      "en": [
+        "Spin Crusher",
+        "First Nisi Pass",
+        "first Nisi"
+      ]
+    },
+    "tc": {
+      "observe": "飛機會朝坦克轉向，迴旋碎踢鎖定後才停止追蹤；第一輪毒有固定搭檔。",
+      "why": "先讓正面遠離人群，再只觸碰指定搭檔，避免扇形擊退及異色毒碰撞。"
+    },
+    "en": {
+      "observe": "Cruise Chaser tracks its tank until Spin Crusher locks. The first Nisi exchange uses fixed partners.",
+      "why": "Keep the frontal cone away from the group and contact only the assigned partner to avoid knockback and mixed Nisi."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-water1",
+    "match": {
+      "tc": [
+        "第一次水雷",
+        "第一次水分攤",
+        "第一次雷分攤"
+      ],
+      "en": [
+        "First Water",
+        "First Lightning",
+        "first Water/Lightning"
+      ]
+    },
+    "tc": {
+      "observe": "壓縮水與壓縮雷都有實際點名，水與雷人數要求不同。",
+      "why": "分流後水組需足夠人數，雷組只允許兩人；還要保持異色毒距離。"
+    },
+    "en": {
+      "observe": "Compressed Water and Compressed Lightning have visible targets and different player-count requirements.",
+      "why": "Water needs sufficient participants while Lightning requires exactly two; keep incompatible Nisi carriers apart."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-missile",
+    "match": {
+      "tc": [
+        "飛彈齊發",
+        "橙區已鎖",
+        "地雷已鎖",
+        "生命計算術已顯示"
+      ],
+      "en": [
+        "Missile"
+      ]
+    },
+    "tc": {
+      "observe": "正義號連續依最遠距離選兩人，之後還有可見計數圈及冰圈。",
+      "why": "依序固定飛彈和地雷落點，讓 ST 有路可踩雷；計數圈必須等點名後組成三人，冰圈留給水龍捲。"
+    },
+    "en": {
+      "observe": "Brute Justice selects the two farthest players for successive attacks; Enumeration and the Ice marker appear later.",
+      "why": "Fix missile and mine locations in order so ST has an approach. Wait for actual Enumeration targets before making groups of three, and reserve ice for the tornado."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-mine",
+    "match": {
+      "tc": [
+        "第二次傳毒",
+        "ST 踩地雷",
+        "二傳"
+      ],
+      "en": [
+        "Second Nisi",
+        "Second Pass"
+      ]
+    },
+    "tc": {
+      "observe": "地雷落地後仍存在，ST 要先清除，毒的計時仍然進行。",
+      "why": "減傷後清雷能避免其後玩家踩爆；再依約定搭檔交接才能延續毒至終審。"
+    },
+    "en": {
+      "observe": "The mines remain after deployment while Nisi timers continue running.",
+      "why": "ST clears them with mitigation before they become hazards for others; the assigned exchange keeps Nisi alive until Gavel."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-water2",
+    "match": {
+      "tc": [
+        "第二次水雷",
+        "第二次水分攤",
+        "第二次雷分攤"
+      ],
+      "en": [
+        "Second Water",
+        "Second Lightning"
+      ]
+    },
+    "tc": {
+      "observe": "第二次水雷延續先前的水弱、雷弱及本輪點名。",
+      "why": "先前受過相同元素的玩家不能再照舊分組；依弱點與實際點名分流，避免致命重複傷害。"
+    },
+    "en": {
+      "observe": "The second Water/Lightning set uses the current marks and earlier resistance-down debuffs.",
+      "why": "Do not simply reuse the first groups. Check vulnerabilities and new marks to avoid lethal repeated elemental damage."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-flame",
+    "match": {
+      "tc": [
+        "大火炎放射",
+        "電漿護盾"
+      ],
+      "en": [
+        "Flamethrower",
+        "Plasma Shield"
+      ]
+    },
+    "tc": {
+      "observe": "正義號火炎會找最近玩家，飛機電漿護盾需要正面攻擊。",
+      "why": "讓 MT 將火引向 B 點水龍捲，D 點冰塊才可保留給螺旋槳強風；指定人員從飛機正面破盾。"
+    },
+    "en": {
+      "observe": "Brute Justice's Flamethrower targets the closest player, while Plasma Shield is vulnerable from the front.",
+      "why": "Have MT aim fire toward the B tornado, preserving the D ice for Propeller Wind, while assigned players break the shield from Cruise Chaser's front."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-pass3",
+    "match": {
+      "tc": [
+        "第三次傳毒",
+        "疫苗配對"
+      ],
+      "en": [
+        "Third Nisi",
+        "Third Pass"
+      ]
+    },
+    "tc": {
+      "observe": "查看疫苗與現有毒的顏色，不是看固定職能代號。",
+      "why": "第三次傳毒的搭檔由當前顏色決定；D 找 TH 是誰主動移動的約定，不改變同色配對規則。"
+    },
+    "en": {
+      "observe": "Read each actual Nisi and Judgment colour rather than memorizing job slots.",
+      "why": "The third transfer pairs matching colours. DPS-to-T/H decides who moves, not which colours are compatible."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-water3",
+    "match": {
+      "tc": [
+        "第三次水雷",
+        "第三次雷分攤",
+        "第三次水分攤"
+      ],
+      "en": [
+        "Third Water",
+        "Third Lightning"
+      ]
+    },
+    "tc": {
+      "observe": "第三輪水雷要看本輪雷補、前一輪水弱與雷弱；D 點水龍捲已凍成冰塊。",
+      "why": "雷補與水弱 DPS 在冰塊右側二人分雷，雷弱補與其他兩名 DPS 在 B 點三人分水。ST 把飛機拉到既有冰塊南側，準備之後的強風。"
+    },
+    "en": {
+      "observe": "For the third set, read the current Lightning healer and existing Water/Lightning Resistance Down; the D tornado is already frozen.",
+      "why": "The marked healer and water-vulnerable DPS take Lightning east of the ice; the lightning-vulnerable healer and other two assigned DPS take Water near B. ST pulls Cruise Chaser south of the existing ice to prepare for Propeller Wind."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-gavel",
+    "match": {
+      "tc": [
+        "終審排隊",
+        "螺旋槳強風",
+        "閉庭"
+      ],
+      "en": [
+        "Gavel",
+        "Propeller Wind"
+      ]
+    },
+    "tc": {
+      "observe": "最終審判檢查毒和自己的疫苗顏色是否一致；強風可由冰塊遮住。",
+      "why": "先讓帶毒者定點再讓同色搭檔接近，避免交換路線交錯，並使全團留在冰塊掩護內直到判定。"
+    },
+    "en": {
+      "observe": "Gavel checks that each player's Nisi matches their Judgment, and Propeller Wind can be blocked by ice.",
+      "why": "Let carriers establish positions before matching partners approach. This reduces accidental Nisi contacts and keeps the party in cover until the check."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-jump",
+    "match": {
+      "tc": [
+        "雙重火箭拳擊",
+        "超級跳躍"
+      ],
+      "en": [
+        "Double Rocket Punch",
+        "Super Jump"
+      ]
+    },
+    "tc": {
+      "observe": "雙重火箭拳擊與超級跳躍是不同點名：前者由雙坦承接，後者以最遠玩家誘導。",
+      "why": "分攤死刑與遠距跳躍分開處理，才能讓跳躍範圍遠離大隊。"
+    },
+    "en": {
+      "observe": "Double Rocket Punch and Super Jump have different targets: the tank pair and the farthest player.",
+      "why": "Separate the shared tankbuster from the jump bait so the landing AoE stays away from the party."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p2",
+    "id": "tea-p2-ray",
+    "match": {
+      "tc": [
+        "末世宣言"
+      ],
+      "en": [
+        "Apocalyptic Ray"
+      ]
+    },
+    "tc": {
+      "observe": "正義號會朝最遠玩家鎖定末世宣言方向。",
+      "why": "等方向鎖定後，誘導者可側移避開廣扇；大隊保留安全距離，不穿越其正面。"
+    },
+    "en": {
+      "observe": "Brute Justice locks Apocalyptic Ray toward the farthest player.",
+      "why": "Once direction is fixed, the baiter can step aside while the group stays clear of the frontal cone."
+    },
+    "source": "P2 local guide sep改 D找TH; https://bbs.tggfl.com/topic/25/sep%E6%94%B9-%E4%BA%9A%E5%8E%86%E5%B1%B1%E5%A4%A7%E7%BB%9D%E5%A2%83%E6%88%98p2-separe%E5%BC%8F%E4%BC%98%E5%8C%96%E6%94%BB%E7%95%A5; cactbot TEA timeline"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-tether",
+    "match": {
+      "tc": [
+        "綠線要",
+        "藍線必須",
+        "加重罰",
+        "無標到"
+      ],
+      "en": [
+        "green tether",
+        "blue tether",
+        "Aggravated Assault",
+        "unmarked",
+        "House Arrest",
+        "Restraining Order partners",
+        "Unmarked players"
+      ]
+    },
+    "tc": {
+      "observe": "時停前辨識親近／疏遠連線、加重罰和沒有標記的人。",
+      "why": "時停期間不能修正位置，因此先滿足連線距離並把扇形引離不能承受額外傷害的人。"
+    },
+    "en": {
+      "observe": "Identify close/far tethers, Aggravated Assault, and unmarked players before Temporal Stasis.",
+      "why": "Once time stops you cannot adjust. Satisfy tether distance and keep baited cones away from those who cannot take an extra hit."
+    },
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-resume",
+    "match": {
+      "tc": [
+        "本體在場中重現"
+      ],
+      "en": [
+        "Alexander Prime returns to center",
+        "reappears in the center",
+        "MT goes alone to the north"
+      ]
+    },
+    "tc": {
+      "observe": "時間恢復後亞歷山大本體在中央，坦克死刑與三連槍接續。",
+      "why": "坦克單獨向北引導正面，其他人留南側，可避免死刑和正面連續攻擊掃到大隊。"
+    },
+    "en": {
+      "observe": "When time resumes, Alexander Prime returns to center and follows with Chastening Heat and Divine Spears.",
+      "why": "Isolating its active tank north and the other seven south keeps the tankbuster and frontal attacks away from the group."
+    },
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-resume-done",
+    "match": {
+      "tc": [
+        "三連槍結束"
+      ],
+      "en": [
+        "After the three Divine Spears"
+      ]
+    },
+    "tc": {
+      "observe": "三連槍全部結算後，坦克死刑的正面危險已解除。",
+      "why": "此時收中央讓全員吃到補血和護盾，準備時空潛行；不要在最後一道槍仍會命中時提前跟坦克靠攏。"
+    },
+    "en": {
+      "observe": "All three Divine Spears have resolved, ending the frontal tankbuster sequence.",
+      "why": "Regroup now for party-wide heals and shields before Inception Formation rather than approaching the tank while the last spear is still pending."
+    },
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-crystal",
+    "match": {
+      "tc": [
+        "綠球沿連線",
+        "審判結晶",
+        "真心擦"
+      ],
+      "en": [
+        "green orb",
+        "Judgment Crystal",
+        "crystals",
+        "tethered Plasma Sphere",
+        "True Heart must pass"
+      ]
+    },
+    "tc": {
+      "observe": "綠球會追連線玩家；四顆審判結晶需按真心的直線路徑排兩排兩列。",
+      "why": "在對岸接球，結晶彼此不能重疊、間隙也不能過大，讓真心同時擦到四顆變成金心，取得之後未來觀測所需的能力。"
+    },
+    "en": {
+      "observe": "Plasma Spheres pursue tethered players; Judgment Crystals are arranged in two rows of two along True Heart’s straight path.",
+      "why": "Intercept spheres across the arena. Keep crystals from overlapping but do not leave too wide a gap, so True Heart touches all four and turns golden, granting the ability needed for later Fate Calibration."
+    },
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-flame",
+    "match": {
+      "tc": [
+        "最近噴火",
+        "引導自己的噴火",
+        "第三道噴火"
+      ],
+      "en": [
+        "Flamethrower",
+        "third cone",
+        "Flarethrower"
+      ]
+    },
+    "tc": {
+      "observe": "正義號的噴火依玩家位置引導。",
+      "why": "固定分組保持各道扇形分離，避免同一人被兩道火打中。"
+    },
+    "en": {
+      "observe": "Brute Justice's Flamethrower cones are baited by player positions.",
+      "why": "Keeping the assigned groups separate prevents overlapping cones from hitting the same player."
+    },
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-heart",
+    "match": {
+      "tc": [
+        "金心移動方向",
+        "中央聖禮",
+        "最近三扇"
+      ],
+      "en": [
+        "golden heart",
+        "gold heart",
+        "three closest",
+        "Golden True Heart",
+        "three nearest Cruise Chaser"
+      ]
+    },
+    "tc": {
+      "observe": "用金心方向建立相對北，再讀連線及機體位置。",
+      "why": "連線需滿足距離，飛機扇形找最近三人而超跳找最遠者；分開這兩組才不會重疊傷害。"
+    },
+    "en": {
+      "observe": "Use True Heart's direction as relative north, then read tethers and robot positions.",
+      "why": "Tethers impose separation checks, Cruise Chaser targets the closest three and Super Jump the farthest. Keeping those baits apart prevents overlapping attacks."
+    },
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-wormhole",
+    "match": {
+      "tc": [
+        "骰號公布",
+        "奇西偶東"
+      ],
+      "en": [
+        "dice",
+        "odd west",
+        "even east",
+        "After numbers appear",
+        "Spread odds west"
+      ]
+    },
+    "tc": {
+      "observe": "斷絕時先公布骰號，飛輪之後依玩家站位鎖定穿場。",
+      "why": "全員先中間集合讓飛輪路線可預期，之後依各組骰號分邊，防止過早分散造成路線偏移。"
+    },
+    "en": {
+      "observe": "Wormhole reveals numbers before chakrams lock from player positions.",
+      "why": "Stacking first makes the chakram paths predictable; splitting by the assigned number groups afterward avoids misdirected lines."
+    },
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-repent",
+    "match": {
+      "tc": [
+        "懺悔",
+        "3、4 固定南側"
+      ],
+      "en": [
+        "Repentance",
+        "3 and 4"
+      ]
+    },
+    "tc": {
+      "observe": "斷絕同時有飛機骰號、懺悔圈與其他機體攻擊，不能只看自己的下一個點。",
+      "why": "固定 3、4 南側，懺悔以 5、6 → 7、8 → 1、2 順序處理；過早踩會搶走別組的判定。"
+    },
+    "en": {
+      "observe": "Wormhole combines numbered attacks, Repentance circles, and other robot attacks.",
+      "why": "With fixed south 3/4, Repentance is handled by 5/6, then 7/8, then 1/2. Entering early can consume another pair's check."
+    },
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-face",
+    "match": {
+      "tc": [
+        "確認面向",
+        "奇數號",
+        "偶數號"
+      ],
+      "en": [
+        "Check facing",
+        "odd number",
+        "even number",
+        "Odd faces outward",
+        "even faces Cruise Chaser",
+        "odds face outward",
+        "evens face Cruise Chaser"
+      ]
+    },
+    "tc": {
+      "observe": "飛機的奇數扇形依角色面向引導，偶數由該飛機位置向玩家突進。",
+      "why": "奇數向外開防擊退，偶數準備面向飛機接直線；這讓兩道攻擊各自避開人群。"
+    },
+    "en": {
+      "observe": "Cruise Chaser's odd-number cone follows character facing, then charges toward the even number.",
+      "why": "Odd numbers face outward with knockback immunity; even numbers align to receive the charge, keeping both attacks away from teammates."
+    },
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-enum",
+    "match": {
+      "tc": [
+        "人數圈",
+        "三人圈"
+      ],
+      "en": [
+        "Enumeration",
+        "three-player"
+      ]
+    },
+    "tc": {
+      "observe": "計數圈根據兩名實際 DPS 點名而形成。",
+      "why": "每個圈恰好需要三人；未分配者必須離開，才能避免超出人數。"
+    },
+    "en": {
+      "observe": "Enumeration markers form around the actual marked DPS.",
+      "why": "Each circle requires exactly three players; unassigned players stay out to avoid overfilling."
+    },
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-lb",
+    "match": {
+      "tc": [
+        "神聖審判",
+        "坦克 LB3"
+      ],
+      "en": [
+        "Divine Judgment",
+        "Tank LB3"
+      ]
+    },
+    "tc": {
+      "observe": "轉場的神聖審判不是普通可躲開的地板攻擊。",
+      "why": "必須讓坦克 LB3 的減傷覆蓋實際判定；團隊集中便於其他盾和治療。"
+    },
+    "en": {
+      "observe": "Divine Judgment is not an ordinary avoidable ground attack.",
+      "why": "Tank LB3 must cover the damage snapshot; regrouping supports the party's additional shields and healing."
+    },
+    "source": "P3 local guide ぬけまる斷絕34固定; https://ffxiv.tuufless.com/elemental/tea/03_alex_prime/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p4",
+    "id": "tea-p4-motion",
+    "match": {
+      "tc": [
+        "行動命令"
+      ],
+      "en": [
+        "Ordained Motion"
+      ]
+    },
+    "tc": {
+      "observe": "辨識讀條是行動命令而不是靜止命令。",
+      "why": "命中時需要主動移動或跳躍；站在安全點連跳，能維持行動又不破壞站位。"
+    },
+    "en": {
+      "observe": "Read Ordained Motion rather than Ordained Stillness.",
+      "why": "At resolution, active movement or jumping is required. Jumping in a safe spot satisfies motion without changing positioning."
+    },
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p4",
+    "id": "tea-p4-still",
+    "match": {
+      "tc": [
+        "靜止命令"
+      ],
+      "en": [
+        "Ordained Stillness"
+      ]
+    },
+    "tc": {
+      "observe": "靜止命令檢查的是實際行動，並非只看角色座標。",
+      "why": "收刀可避免自動攻擊，停下移動、翻轉面向與跳躍才不會觸發靜止處罰。"
+    },
+    "en": {
+      "observe": "Ordained Stillness checks actual actions, not merely position.",
+      "why": "Sheathing prevents auto-attacks; stopping movement, turning, and jumping prevents the stillness penalty."
+    },
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p4",
+    "id": "tea-p4-beta",
+    "match": {
+      "tc": [
+        "未來觀測 β",
+        "強移後立即",
+        "強移後立即修位：五人分攤或誘導跳"
+      ],
+      "en": [
+        "Fate Projection β",
+        "Forced March ends",
+        "Fate Projection β",
+        "Fate Calibration β",
+        "Fate Projection Beta",
+        "After Forced March: Five-person Stack or Jump Bait",
+        "After Forced March: Five-person Stack or Jump Bait"
+      ]
+    },
+    "tc": {
+      "observe": "β 同時要辨認光暗和近／遠連線，預演亦顯示分身攻擊。",
+      "why": "初始站位決定強移結果；近線靠合、遠線保持距離，分開誘導最遠跳躍才能保留分攤位置。"
+    },
+    "en": {
+      "observe": "Beta combines Light/Dark, close/far tethers, and clone previews.",
+      "why": "Initial positions determine the march outcome. Satisfying tether distances and separating farthest-player jump baits preserves the stack location."
+    },
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p4",
+    "id": "tea-p4-word",
+    "match": {
+      "tc": [
+        "終審判決",
+        "強移位置",
+        "第一次動靜劍結算後：補到強移位置"
+      ],
+      "en": [
+        "The Final Word",
+        "Forced March",
+        "After the First Sword"
+      ]
+    },
+    "tc": {
+      "observe": "光暗身分決定強制移動：小光被大光吸引，碰到親就死；小暗被大暗推離，離太遠也會死。",
+      "why": "小光需保持足夠距離、小暗靠近暗親；但動靜劍優先，親若死亡同組全滅。第一劍結算後再補足強移前站位。"
+    },
+    "en": {
+      "observe": "Light and Dark determine Forced March: Light followers move toward their parent and die on contact; Dark followers move away and die if too far from theirs.",
+      "why": "Set Light followers far enough away and Dark followers close enough. Prioritize Ordained Motion or Stillness over positioning, because losing a parent wipes that group. Finish the setup after the first sword resolves."
+    },
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p4",
+    "id": "tea-p4-sight",
+    "match": {
+      "tc": [
+        "制導：4／4",
+        "制導：八人"
+      ],
+      "en": [
+        "Optical Sight"
+      ]
+    },
+    "tc": {
+      "observe": "Optical Sight 的實際分攤或分散點名決定本拍。",
+      "why": "四人分攤要正好分成兩組；個人範圍則要拉開，避免多圈重疊。"
+    },
+    "en": {
+      "observe": "Read the actual Optical Sight stack or spread markers.",
+      "why": "Two four-player groups handle the stacks; individual spread markers must remain separated to avoid overlapping damage."
+    },
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p4",
+    "id": "tea-p4-alpha",
+    "match": {
+      "tc": [
+        "未來觀測 α",
+        "罪罰"
+      ],
+      "en": [
+        "Fate Projection α",
+        "Sentences",
+        "Fate Calibration α",
+        "Fate Projection Alpha"
+      ]
+    },
+    "tc": {
+      "observe": "觀測時記下自己影子的罪罰特效、兩次動靜劍，再看北側兩個分身哪個翅膀發金光。",
+      "why": "大圈獨自去金光分身前，其餘七人在對角五邊形分開加重罪與四人集團罪；兩次動靜劍各自讀取，不能假設必定相反。"
+    },
+    "en": {
+      "observe": "During the projection, remember your clone’s sentence effect and both sword casts, then identify which of the two northern clones has glowing golden wings.",
+      "why": "Defamation goes alone in front of the glowing clone; the other seven use the opposite pentagonal safe area, separating aggravated lightning from the four-person Shared Sentence. Read both swords independently."
+    },
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p4",
+    "id": "tea-p4-green",
+    "match": {
+      "tc": [
+        "大綠球",
+        "小綠球"
+      ],
+      "en": [
+        "Large Green Orbs",
+        "Small Green Orbs"
+      ]
+    },
+    "tc": {
+      "observe": "綠球大小提示接下來要按光暗分攤還是八人分散。",
+      "why": "兩團分攤不能重疊；若要分散，也不能直奔月環而讓個人圈重疊。"
+    },
+    "en": {
+      "observe": "Orb size signals the next Light/Dark stack or eight-person spread.",
+      "why": "Separate the two stack groups; if spread is shown, do not rush to the donut and overlap individual attacks."
+    },
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p4",
+    "id": "tea-p4-donut",
+    "match": {
+      "tc": [
+        "鋼鐵／月環"
+      ],
+      "en": [
+        "Radiant Sacrament",
+        "Donut Clone"
+      ]
+    },
+    "tc": {
+      "observe": "鋼鐵與月環的中心由之前的分身跳躍落點決定。",
+      "why": "月環只有內側安全，其他鋼鐵圓必須離開；辨認正確分身比背固定場標更可靠。"
+    },
+    "en": {
+      "observe": "The point-blank and donut attack centers depend on prior clone jumps.",
+      "why": "Only the donut's interior is safe, while the other point-blank circles must be avoided. Read the correct clone rather than fixed markers."
+    },
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p4",
+    "id": "tea-p4-exa",
+    "match": {
+      "tc": [
+        "神聖大審判",
+        "第一波炸完"
+      ],
+      "en": [
+        "Almighty Judgment",
+        "After Wave 1"
+      ]
+    },
+    "tc": {
+      "observe": "三組固定位置的圓形攻擊以隨機順序顯示。",
+      "why": "第一波炸完就可進它的跡地，等待另外兩波全部判定；提早跨或繞進其他波次會吃炸。"
+    },
+    "en": {
+      "observe": "Three sets of fixed circle locations are shown in random order.",
+      "why": "Move into the first resolved set and remain there through the other two. Early crossing or detouring into another wave is unsafe."
+    },
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p4",
+    "id": "tea-p4-exa-stack",
+    "match": {
+      "tc": [
+        "第三波炸完：回中央分攤株連"
+      ],
+      "en": [
+        "After Wave 3: Return Center for Irresistible Grace"
+      ]
+    },
+    "tc": {
+      "observe": "三波神聖大審判結算完畢，接著是株連的全員分攤。",
+      "why": "確認最後一波已炸完再收中央，讓八人共同承受株連；提早進場中仍可能踩到地火。"
+    },
+    "en": {
+      "observe": "After all three Almighty Judgment waves resolve, Irresistible Grace requires the party to stack.",
+      "why": "Return to center only once the final wave has exploded so all eight can share Irresistible Grace without crossing a live ground AoE."
+    },
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p4",
+    "id": "tea-p4-prison",
+    "match": {
+      "tc": [
+        "時間牢獄"
+      ],
+      "en": [
+        "Temporal Prison"
+      ]
+    },
+    "tc": {
+      "observe": "牢籠由東北開始按順時針逐次生成，共七個。",
+      "why": "每座只能進一人，依順位佔位避免有人搶走前一位的牢籠；第八人須保留在外。"
+    },
+    "en": {
+      "observe": "Temporal Prisons appear sequentially clockwise from northeast, seven in total.",
+      "why": "Each accepts one player. Enter in the agreed order, leaving the eighth player outside so no jail is stolen."
+    },
+    "source": "P4 local guide 魚子醬; https://ffxiv.tuufless.com/elemental/tea/04_perfect_alex/ (shared mechanics only)"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-gap",
+    "match": {
+      "tc": [
+        "辨認真缺口"
+      ],
+      "en": [
+        "identify the real gap"
+      ]
+    },
+    "tc": {
+      "observe": "入場會看到兩個未被炎柱覆蓋的缺口，其中一個就在衝鋒終點。",
+      "why": "直衝先判定，再爆炎柱；終點雖無炎柱仍會吃直衝，另一個側邊缺口才同時避開兩招。"
+    },
+    "en": {
+      "observe": "Two gaps lack Radiant Plumes; one lies directly at Ifrit's charge destination.",
+      "why": "The charge resolves before the plumes. The side gap avoids both, whereas the apparent gap at the endpoint is still hit by the charge."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-burst",
+    "match": {
+      "tc": [
+        "全體攻擊與擊退"
+      ],
+      "en": [
+        "Raidwide and knockback"
+      ]
+    },
+    "tc": {
+      "observe": "地獄火焰之後緊接爆炎擊退，外圈附近被推出場會死亡。",
+      "why": "靠近王有較大擊退容錯；足夠護盾或防擊退技能都可防止擊退，用不用技能需留意之後 ST 的三連焚燬安排。"
+    },
+    "en": {
+      "observe": "Hellfire is followed by Vulcan Burst, whose knockback can push players out at the arena edge.",
+      "why": "Being near Ifrit gives room for knockback. Adequate shielding or knockback immunity can prevent displacement; preserve the planned ST Incinerate mitigation."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-plume-done",
+    "match": {
+      "tc": [
+        "炎柱已結算"
+      ],
+      "en": [
+        "Radiant Plume has resolved"
+      ]
+    },
+    "tc": {
+      "observe": "直衝與炎柱都已判定，接下來是火神地獄火焰。",
+      "why": "先確定兩種入場傷害都過了再收近王；集中能讓隊伍一起吃盾與治療，並預留擊退空間。"
+    },
+    "en": {
+      "observe": "The charge and Radiant Plumes have both resolved; Ifrit follows with Hellfire.",
+      "why": "Return near the boss only after both entry attacks resolve. Regrouping allows shields and healing and leaves room for the following knockback."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-buster",
+    "match": {
+      "tc": [
+        "三連焚燬",
+        "三連死刑",
+        "建立仇恨",
+        "第三下"
+      ],
+      "en": [
+        "triple Incinerate",
+        "triple tankbuster",
+        "enmity",
+        "Third hit"
+      ]
+    },
+    "tc": {
+      "observe": "Incinerate 是連續三次的正面坦克攻擊。",
+      "why": "指定坦克接仇並將面向帶離隊伍；防護要覆蓋三次判定而非只第一下。"
+    },
+    "en": {
+      "observe": "Incinerate is a three-hit frontal tankbuster.",
+      "why": "The assigned tank establishes enmity and faces away from the party. Mitigation needs to cover all three hits, not just the first."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-bait",
+    "match": {
+      "tc": [
+        "近柱：",
+        "遠柱：",
+        "四圈完成",
+        "不搶遠隔地火"
+      ],
+      "en": [
+        "Near nail",
+        "Far nail",
+        "Four baits complete",
+        "steal Eruption"
+      ]
+    },
+    "tc": {
+      "observe": "每輪地火取離王最遠的兩人，火柱吃兩次地火才完成養成。",
+      "why": "D3/D4 須一邊把圓心覆蓋火柱一邊向前離開舊圈，其他人不能搶走最遠順位。"
+    },
+    "en": {
+      "observe": "Violent Eruption targets the two farthest players. Each Infernal Nail needs two Eruption hits.",
+      "why": "D3/D4 cover the nails while progressing away from previous circles; others must not steal the farthest bait positions."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-heat",
+    "match": {
+      "tc": [
+        "熱風補",
+        "熱風：",
+        "雙熱風"
+      ],
+      "en": [
+        "Searing Wind",
+        "Double Searing Wind"
+      ]
+    },
+    "tc": {
+      "observe": "熱風持續對補師附近玩家造成傷害與擊退，不是只在點名瞬間發作。",
+      "why": "熱風補與隊伍和另一名熱風補維持距離，才能讓其餘六人正確集合。"
+    },
+    "en": {
+      "observe": "Searing Wind repeatedly damages and knocks back players near the marked healer, not just when applied.",
+      "why": "Separating the marked healers from the party and each other lets the remaining six stack safely."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-stack-six",
+    "match": {
+      "tc": [
+        "六人分攤"
+      ],
+      "en": [
+        "Six-player stack"
+      ]
+    },
+    "tc": {
+      "observe": "覺醒後兩位補師短暫都帶熱風，另有 DPS 火球分攤點名。",
+      "why": "雙坦加四 DPS 聚成六人攤短詛咒之炎時間；熱風補不可加入，否則會反覆擊退分攤隊伍。"
+    },
+    "en": {
+      "observe": "Both healers briefly have Searing Wind while a DPS receives Flaming Crush.",
+      "why": "The two tanks and four DPS stack to shorten the resulting debuff. Searing Wind healers stay away to avoid knocking the stack apart."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-nails",
+    "match": {
+      "tc": [
+        "拆柱",
+        "逆 Z 火柱"
+      ],
+      "en": [
+        "Nails:",
+        "nail turn",
+        "nail order",
+        "nail raidwide"
+      ]
+    },
+    "tc": {
+      "observe": "四柱已吸收足夠地火後，依逆 Z 約定順序拆除。",
+      "why": "每柱爆炸都傷害全隊；逐根拆並確認團血，才能完成覺醒並降低連爆壓力。"
+    },
+    "en": {
+      "observe": "After all four nails receive enough Eruptions, destroy them in the agreed reverse-Z order.",
+      "why": "Every nail's death damages the party. Staggering the kills and healing between them enables awakening without overlapping raid damage."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-nail-awake",
+    "match": {
+      "tc": [
+        "自己的柱已拆掉",
+        "覺醒：準備地獄火焰"
+      ],
+      "en": [
+        "Your nail is destroyed",
+        "Woken: prepare for Hellfire"
+      ]
+    },
+    "tc": {
+      "observe": "每個養成的柱子被擊破會給火神一層覺醒；每次柱死亦有全隊傷害。",
+      "why": "輪到自己拆完後勿搶下一根，收回治療範圍等其餘人完成，四層覺醒才會觸發後續正確流程。"
+    },
+    "en": {
+      "observe": "Each correctly grown nail destroyed adds one awakening stack to Ifrit and damages the party.",
+      "why": "After your nail, leave the rest to assigned players and regroup for healing. Four awakening stacks are needed for the following sequence."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-cross",
+    "match": {
+      "tc": [
+        "覺醒：找第四柱",
+        "正點十字衝"
+      ],
+      "en": [
+        "Woken: find",
+        "Cardinal cross-charge"
+      ]
+    },
+    "tc": {
+      "observe": "火神覺醒後會有無預兆追加攻擊，正點十字衝也限制可站位置。",
+      "why": "以第四柱方向附近的斜角建立隊伍站位，將地火誘導與熱風隔離於外側。"
+    },
+    "en": {
+      "observe": "Awoken Ifrit gains untelegraphed follow-up attacks, while cardinal charges restrict safe positions.",
+      "why": "The intercardinal near the fourth nail establishes a common safe setup, separate from Eruption baits and Searing Wind."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-dash",
+    "match": {
+      "tc": [
+        "四連衝",
+        "第一衝",
+        "第二衝",
+        "保持第一段",
+        "第四柱原方向就位"
+      ],
+      "en": [
+        "Four charges",
+        "First charge passed",
+        "Second charge passed",
+        "Hold the first-step",
+        "Return to original fourth nail direction"
+      ]
+    },
+    "tc": {
+      "observe": "四隻火神依逆 Z 拆柱順序出現，真正覺醒的那隻有藍光。",
+      "why": "藍光火神衝完會在斜交方向追加攻擊；用藍光與起點的方向類型判斷只轉 45° 還是共轉 90°。"
+    },
+    "en": {
+      "observe": "The four Ifrits charge in reverse-Z nail order; the actual Awoken one glows blue.",
+      "why": "That Ifrit leaves a diagonal cross-shaped afterburn. Compare its direction type with the start to decide whether to rotate 45° or 90° total."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-dash-done",
+    "match": {
+      "tc": [
+        "追加十字已結算"
+      ],
+      "en": [
+        "Extra cross-charge resolved"
+      ]
+    },
+    "tc": {
+      "observe": "四隻火神的直衝已過，藍火本體的追加十字也已結算。",
+      "why": "確認後熱風解除才全團收中，避免最後一發無預兆追加或仍有熱風把人擊退。"
+    },
+    "en": {
+      "observe": "All four charges and the awakened Ifrit’s extra cross have resolved.",
+      "why": "Confirm Searing Wind expires before the full group returns center, avoiding the final hidden afterburn and residual Searing Wind."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-light",
+    "match": {
+      "tc": [
+        "覺醒光",
+        "土神落地"
+      ],
+      "en": [
+        "light for D4",
+        "Light collected",
+        "Titan landing",
+        "collect the light"
+      ]
+    },
+    "tc": {
+      "observe": "火神的覺醒光是之後 LB 轉場所需的資源；泰坦落地先作距離衰減判定。",
+      "why": "先遠離落地點，判定結束再由法系 D4 拾取，避免其他人拿走。"
+    },
+    "en": {
+      "observe": "Ifrit's Beyond Limits light is needed for the later LB transition; Titan's Geocrush is proximity damage.",
+      "why": "Move away from Titan's landing first, then leave the light for the assigned caster D4."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-tail",
+    "match": {
+      "tc": [
+        "尾段地火",
+        "沿外圈引下一發",
+        "地火已鎖"
+      ],
+      "en": [
+        "Final four Eruption",
+        "Final Eruptions",
+        "next Eruption",
+        "Eruption snapshotted"
+      ]
+    },
+    "tc": {
+      "observe": "地火會在誘導者腳下鎖定，舊圓在鎖定後仍危險。",
+      "why": "沿同一方向前進可繼續維持最遠順位，避免折返重踩上一個落點。"
+    },
+    "en": {
+      "observe": "Eruptions fix their locations under the baiters, leaving previous circles dangerous.",
+      "why": "Progressing in one direction maintains distance priority and avoids returning into a previously targeted circle."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p2",
+    "id": "uwu-p2-tail-stack",
+    "match": {
+      "tc": [
+        "尾段分攤"
+      ],
+      "en": [
+        "Final Flaming Crush"
+      ]
+    },
+    "tc": {
+      "observe": "最後四輪地火完成後會有火球分攤。",
+      "why": "引導者要確認舊圈安全再回王腳下，讓隊伍共同承受最後分攤傷害。"
+    },
+    "en": {
+      "observe": "After the final Eruptions, Ifrit uses a Flaming Crush stack.",
+      "why": "Baiters wait until the path is clear before returning to the group so the party can share the final hit."
+    },
+    "source": "Ifrit local guide 新Minto逆Z; https://ffxiv.tuufless.com/elemental/uwu/02_ifrit/ (mechanics); https://2aka-ff14.hatenablog.com/entry/2024/05/05/200719"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-drop",
+    "match": {
+      "tc": [
+        "遠離落地點",
+        "第一次跳躍",
+        "第二次跳躍"
+      ],
+      "en": [
+        "proximity",
+        "Geocrush",
+        "First jump",
+        "Second jump",
+        "Move away from the landing point"
+      ]
+    },
+    "tc": {
+      "observe": "泰坦跳起後會在新的位置落地，傷害隨距離增加而減少。",
+      "why": "先遠離落地標記，而不是跟著王跑，才可以降低落地傷害。"
+    },
+    "en": {
+      "observe": "Titan jumps to a new location and deals proximity damage on landing.",
+      "why": "Moving away from the landing marker rather than chasing him reduces the incoming damage."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-light",
+    "match": {
+      "tc": [
+        "拾取泰坦碎片"
+      ],
+      "en": [
+        "Collect Titan"
+      ]
+    },
+    "tc": {
+      "observe": "泰坦完成四層覺醒後才會在擊殺時留下覺醒光。",
+      "why": "由 D1 拾取其超越極限效果，才能接之後近戰 LB3 並補滿極限槽；其他人不要搶光。"
+    },
+    "en": {
+      "observe": "Titan leaves the awakening light only if he gained his four required stacks before defeat.",
+      "why": "D1 collects Beyond Limits to restore the Limit Break gauge after the later melee LB3; other players must leave that light alone."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-buster",
+    "match": {
+      "tc": [
+        "坦克分位",
+        "使用減傷",
+        "山崩輪替"
+      ],
+      "en": [
+        "Tank positioning",
+        "Use mitigation",
+        "Mountain Buster rotation"
+      ]
+    },
+    "tc": {
+      "observe": "泰坦順劈與山崩會對仇恨目標方向造成高額傷害。",
+      "why": "接招坦克用預排減傷，王面向離團；後期指定坦克輪流承接時仍要保持正面無其他隊友。"
+    },
+    "en": {
+      "observe": "Titan’s cleaves and Mountain Buster deal heavy damage toward the enmity target.",
+      "why": "The assigned tank mitigates and faces the boss away from the party, including the later tankbuster rotation."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-drop-return",
+    "match": {
+      "tc": [
+        "落地後回位"
+      ],
+      "en": [
+        "Return after landing"
+      ]
+    },
+    "tc": {
+      "observe": "泰坦距離衰減已結算，接著是 D4 拾取火神覺醒光與泰坦開場攻擊。",
+      "why": "光只能由約定角色拾取；MT 回王正面，其餘人避開順劈，才不會在轉場後立即受額外傷害。"
+    },
+    "en": {
+      "observe": "Titan’s landing has resolved. D4 collects Ifrit’s awakening light before Titan’s opening attacks.",
+      "why": "Reserve the light for the assigned caster. MT positions in front and the rest stay behind to avoid the opening cleave."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-sac",
+    "match": {
+      "tc": [
+        "犧牲組",
+        "第二輪集合",
+        "等待連爆",
+        "存活組"
+      ],
+      "en": [
+        "Sacrifice",
+        "Second stack",
+        "Wait for chain",
+        "Stack for the second wave",
+        "Wait for the chain explosions",
+        "Survival group"
+      ]
+    },
+    "tc": {
+      "observe": "自殺三連桶打法刻意讓 ST、D1、D2、D3 因第二輪大地重壓倒地。",
+      "why": "縮小石牢可點名的存活人選，三牢才可依固定分工連爆；接受復活時間須依團隊約定，本站採連爆後起身。"
+    },
+    "en": {
+      "observe": "The sacrifice strategy deliberately lets ST and D1–D3 die to the second Weight of the Land.",
+      "why": "This restricts eligible gaol targets and permits fixed placements. Follow the group's raise timing; this simulator uses after the chain explosion."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-gap",
+    "match": {
+      "tc": [
+        "缺口與擊退",
+        "觀察落石",
+        "擊退後立即斜引"
+      ],
+      "en": [
+        "gap",
+        "rock pattern",
+        "Gap and Upheaval",
+        "Read the Bomb Boulders",
+        "Bait diagonally immediately after Upheaval"
+      ]
+    },
+    "tc": {
+      "observe": "外排落石只留一個缺口，擊退方向由角色與王的位置決定。",
+      "why": "找準缺口被擊飛後立即斜引衝拳並準備放牢；原地久等會來不及避末顆落石。"
+    },
+    "en": {
+      "observe": "The outer bomb formation leaves a gap; knockback direction depends on position relative to Titan.",
+      "why": "Align with the gap and immediately move diagonally after knockback to bait Landslide and place gaols before the last bomb."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-place",
+    "match": {
+      "tc": [
+        "三連石牢",
+        "第二波與連爆"
+      ],
+      "en": [
+        "Triple Granite Gaol placement",
+        "Second Landslide and chain explosions"
+      ]
+    },
+    "tc": {
+      "observe": "封桶後有一輪可見的衝拳與連爆；被鎖在石牢的三人免疫這輪衝拳。",
+      "why": "最後一顆落石引爆 H2，再依序傳到 H1、D4。泥地必須覆蓋泰坦直到疊滿四層，才能完成覺醒；未被關的人要避開衝拳與連爆。"
+    },
+    "en": {
+      "observe": "A telegraphed Landslide overlaps the chain explosion after the three gaols form. Imprisoned players are immune to this Landslide.",
+      "why": "The final Bomb Boulder detonates H2’s gaol, then H1’s, then D4’s. Sludge must reach Titan until he gains all four stacks to awaken; unjailed players avoid the Landslide and explosions."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-tumult",
+    "match": {
+      "tc": [
+        "八連踩集合"
+      ],
+      "en": [
+        "Stack for eight Tumults"
+      ]
+    },
+    "tc": {
+      "observe": "三桶連爆後泰坦會連續八次全體攻擊；剛復活者血量可能不足。",
+      "why": "留在補師的範圍內，兩補接續治療與團減，不必一次耗完。"
+    },
+    "en": {
+      "observe": "Eight consecutive Tumults follow the gaol chain; recently raised players may still have low HP.",
+      "why": "Regroup within healer range for sustained healing and coordinated mitigation rather than spending every defense at once."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-pre-gaol-landslide",
+    "match": {
+      "tc": [
+        "第一波衝拳已鎖"
+      ],
+      "en": [
+        "First Landslide locked"
+      ]
+    },
+    "tc": {
+      "observe": "泰坦的可見衝拳已鎖定，末顆落石及石牢落點仍需處理。",
+      "why": "存活組繞開紅線與落石再準備三連石牢，不能為了搶放牢直穿衝拳。"
+    },
+    "en": {
+      "observe": "Titan’s visible Landslide is locked, while the last bomb and gaol placements still need attention.",
+      "why": "The survivors route around red lines and the bomb to reach gaol positions safely rather than cutting straight through Landslide."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-sludge",
+    "match": {
+      "tc": [
+        "連爆後集合",
+        "接受復活"
+      ],
+      "en": [
+        "Regroup after the chain",
+        "Accept resurrection"
+      ]
+    },
+    "tc": {
+      "observe": "連爆完成後仍會留下紫色泥地，玩家可能受到持續傷害。",
+      "why": "離開泥地讓團隊能集合治療，泰坦則須留在泥上直到四層覺醒；別急著把王拉走。"
+    },
+    "en": {
+      "observe": "After the gaol chain resolves, purple sludge remains and can damage players.",
+      "why": "Leave the sludge to regroup for healing, while Titan remains in it until he gains all four awakening stacks. Do not pull him away too early."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-landslide",
+    "match": {
+      "tc": [
+        "覺醒衝拳",
+        "回到第一波",
+        "外圈與衝拳重疊"
+      ],
+      "en": [
+        "Awoken Landslide",
+        "first set",
+        "Return to the first",
+        "Awakened Landslide",
+        "Perimeter movement plus Landslide"
+      ]
+    },
+    "tc": {
+      "observe": "覺醒後衝拳有可見第一波與無預兆第二波。",
+      "why": "記住第一波紅線，待它判定後利用其跡地避開第二波，不可停留在兩波交界。"
+    },
+    "en": {
+      "observe": "Awoken Landslide has a visible first set and an untelegraphed second set.",
+      "why": "Remember the first set, then return into its resolved footprint to avoid the second; avoid their boundary."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-weight",
+    "match": {
+      "tc": [
+        "大地重壓",
+        "外圈分流",
+        "外圈跑",
+        "外圈集合",
+        "離開橙圈",
+        "覺醒後集合"
+      ],
+      "en": [
+        "Weight of the Land",
+        "outer circle",
+        "outer ring",
+        "perimeter",
+        "Leave the orange circles",
+        "Regroup after awakening",
+        "Stack at the outer edge"
+      ]
+    },
+    "tc": {
+      "observe": "重量按腳下位置鎖定橙圈，後段中央還有落石。",
+      "why": "集中落點後沿指定方向移動，能留下連續安全空間；中央落石在場時不可切中捷徑。"
+    },
+    "en": {
+      "observe": "Weight of the Land targets player positions; the later sequence includes central bombs.",
+      "why": "Bait together then advance along the assigned routes to preserve safe space. Avoid cutting across center while the bombs remain."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p3",
+    "id": "uwu-p3-jail",
+    "match": {
+      "tc": [
+        "單補石牢",
+        "攻擊石牢"
+      ],
+      "en": [
+        "Healer gaol",
+        "Attack the gaol",
+        "Single healer Granite Gaol",
+        "Attack Granite Gaol"
+      ]
+    },
+    "tc": {
+      "observe": "這次石牢是單一補師點名，不是故意連爆的三連桶。",
+      "why": "隊伍需及時轉火破牢，讓被拘束的補師可以閃開接下來的衝拳。"
+    },
+    "en": {
+      "observe": "This single healer Granite Gaol is not the planned three-gaol chain.",
+      "why": "Break it promptly so the imprisoned healer can evade the following Landslide."
+    },
+    "source": "Titan local guide 新Minto自殺; https://2aka-ff14.hatenablog.com/entry/2024/05/06/075121; https://ffxiv.tuufless.com/elemental/uwu/03_titan/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-lb",
+    "match": {
+      "tc": [
+        "法系 LB3",
+        "補師 LB3",
+        "近戰 LB3",
+        "坦克 LB3",
+        "1 HP"
+      ],
+      "en": [
+        "caster LB3",
+        "healer LB3",
+        "melee LB3",
+        "tank LB3",
+        "1 HP"
+      ]
+    },
+    "tc": {
+      "observe": "三蠻神覺醒後留下的超越極限效果會讓前三次 LB 均能補充極限槽。",
+      "why": "依序由法系處理浮游砲、補師解即死、近戰處理拉哈布雷亞、坦克擋究極；職能順序不能互換。"
+    },
+    "en": {
+      "observe": "The awakened primals' Beyond Limits effects refill the Limit Break gauge after the first three uses.",
+      "why": "Caster handles the Magitek Bits, healer removes the lethal status, melee handles Lahabrea, and tank mitigates Ultima. These jobs cannot be interchanged."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-proximity",
+    "match": {
+      "tc": [
+        "距離衰減：回中央"
+      ],
+      "en": [
+        "Proximity damage: return to the center"
+      ]
+    },
+    "tc": {
+      "observe": "轉場的四面距離衰減標記在場地外緣同時出現。",
+      "why": "中央距離各落點較遠，可降低全隊傷害並集中補盾，準備下一步浮游砲。"
+    },
+    "en": {
+      "observe": "The transition places four proximity markers near the outside of the arena.",
+      "why": "The central area stays farther from those impact points and lets the party receive shields and healing before Magitek Bits."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-bomb",
+    "match": {
+      "tc": [
+        "爆彈掛在一仇",
+        "二仇誘導射線",
+        "吸附式爆彈引爆",
+        "開場魔導火光"
+      ],
+      "en": [
+        "Viscous Aetheroplasm targets first enmity",
+        "Homing Lasers target second enmity",
+        "Viscous Aetheroplasm detonates",
+        "Opening: Tank Purge"
+      ]
+    },
+    "tc": {
+      "observe": "開場吸附式爆彈由一仇 MT 掛上，誘導射線按二仇 ST 判定；掛彈與引爆不同時。",
+      "why": "開場不換坦。兩坦分開減傷，先由 ST 承接射線，再由 MT 承接自己的爆炸，避免掛彈或範圍傷害波及團隊。"
+    },
+    "en": {
+      "observe": "At the opening, Viscous Aetheroplasm attaches to first enmity (MT), while Homing Lasers target second enmity (ST). Application and detonation are separate.",
+      "why": "Do not swap here. Keep the tanks apart with mitigation: ST takes the laser first, then MT takes their own bomb, keeping application and AoE damage away from the party."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-purge",
+    "match": {
+      "tc": [
+        "魔導火光結算"
+      ],
+      "en": [
+        "Tank Purge resolves"
+      ]
+    },
+    "tc": {
+      "observe": "魔導火光是全體傷害，後續一仇掛彈、二仇射線分別判定。",
+      "why": "先治療團血，再讓兩坦分散處理各自傷害，避免團員跟進坦克死刑區。"
+    },
+    "en": {
+      "observe": "Tank Purge damages the party. Viscous Aetheroplasm and Homing Lasers subsequently target first and second enmity separately.",
+      "why": "Heal the raid before the tanks isolate their separate attacks. Other players should not follow them into tankbuster AoEs."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-post-bomb",
+    "match": {
+      "tc": [
+        "多段團傷、先確認掛彈",
+        "原 MT：雷射前重減傷",
+        "掛彈確認：ST 接一仇",
+        "雷射過了，爆彈未炸",
+        "兩道結算：恢復一、二仇"
+      ],
+      "en": [
+        "Repeated raidwides: confirm Aetheroplasm first",
+        "Original MT: heavy mitigation before lasers",
+        "Aetheroplasm confirmed: ST takes first enmity",
+        "Lasers resolved, Aetheroplasm pending",
+        "Both hits resolved: restore tank enmity"
+      ]
+    },
+    "tc": {
+      "observe": "一運後多段團傷中 MT 再被掛吸附彈；等狀態確認後才換坦。",
+      "why": "原 MT 變二仇、單吃雷射及原本的爆彈；新一仇別靠近他。兩道都結算後才能換回原來的第一、第二仇。"
+    },
+    "en": {
+      "observe": "After Predation, MT receives Aetheroplasm during repeated raidwides. Confirm the debuff before swapping.",
+      "why": "The original MT becomes second enmity and takes both the laser and their own bomb, isolated with mitigation. Restore MT/ST enmity only after both hits resolve."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-post-finish",
+    "match": {
+      "tc": [
+        "一運及過門已完成"
+      ],
+      "en": [
+        "Predation and transition complete"
+      ]
+    },
+    "tc": {
+      "observe": "一運過門的爆彈、二仇射線和兩次羽雨都已結算。",
+      "why": "恢復正常 MT 一仇／ST 二仇並集合，後續二運會按新的分工處理綠球和中高壓。"
+    },
+    "en": {
+      "observe": "The post-Predation Aetheroplasm, second-enmity lasers, and two Feather Rains have resolved.",
+      "why": "Restore MT first and ST second enmity and regroup; Annihilation will use a new set of green-orb and Mesohigh assignments."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-predation",
+    "match": {
+      "tc": [
+        "一運：",
+        "第一拍：",
+        "第二拍："
+      ],
+      "en": [
+        "Predation:",
+        "First set:",
+        "Second set:"
+      ]
+    },
+    "tc": {
+      "observe": "追擊之究極幻想有兩拍各式蠻神攻擊；先辨認風神與泰坦的相對位置。",
+      "why": "第一拍全避，第二拍按十字無視策略只承受已安排減傷的火神追加十字，不能連地裂或月環一起硬吃。"
+    },
+    "en": {
+      "observe": "Ultimate Predation combines two sets of primal attacks; identify Garuda and Titan's relative positions first.",
+      "why": "Dodge all of the first set. For the agreed cross strategy, mitigate only Ifrit's second-set afterburn, never the overlapping Landslide or donut."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-regroup-predation",
+    "match": {
+      "tc": [
+        "回中央準備一運"
+      ],
+      "en": [
+        "Regroup before Ultimate Predation"
+      ]
+    },
+    "tc": {
+      "observe": "開場兩種坦克傷害已結算，下一段會重新生成四個敵人。",
+      "why": "回中央便於辨認風神相對泰坦的位置，再整團往正確的正點移動，不先背固定場標。"
+    },
+    "en": {
+      "observe": "The opening tank hits are finished and four enemies are about to appear.",
+      "why": "Regrouping centrally provides a common starting point to locate Garuda and Titan and move together to the correct cardinal gap."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-feather",
+    "match": {
+      "tc": [
+        "羽雨",
+        "鳥叫"
+      ],
+      "en": [
+        "Feather Rain",
+        "chirp",
+        "Chirp"
+      ]
+    },
+    "tc": {
+      "observe": "羽雨的傷害落在鎖定時的玩家位置，鳥叫是移動的重要提示。",
+      "why": "先集中落點，再一起離開舊位置，才能避免下次羽雨散落到隊友要去的路線。"
+    },
+    "en": {
+      "observe": "Feather Rain targets recorded player positions; the chirp is the key movement cue.",
+      "why": "Keep the baits together, then leave the locked area so subsequent rain does not cover the party's route."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-regroup-post",
+    "match": {
+      "tc": [
+        "回場中"
+      ],
+      "en": [
+        "Return to center"
+      ]
+    },
+    "tc": {
+      "observe": "一運最後一次羽雨已結算，接下來要處理南側四輪地火。",
+      "why": "先回中準備團隊站位，只有 D3、D4 往南外側成為最遠誘導者，其餘人保留內側空間。"
+    },
+    "en": {
+      "observe": "Predation’s last Feather Rain has resolved; the next four Eruptions will be baited from the south.",
+      "why": "Regroup for the next setup. Only D3 and D4 move south and outside to bait, while the rest preserve the inner area."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-bait",
+    "match": {
+      "tc": [
+        "四輪地火",
+        "地火已鎖定"
+      ],
+      "en": [
+        "Four Eruptions",
+        "Eruption targeted",
+        "Fourth Eruption"
+      ]
+    },
+    "tc": {
+      "observe": "四輪地火依遠近選中誘導者，每次鎖定後才會留下攻擊區域。",
+      "why": "D3/D4 保持外側連續向前，其他人留內側，避免搶誘導及回踩舊圈。"
+    },
+    "en": {
+      "observe": "Four Eruption rounds target the distant baiters, leaving hazards once positions are locked.",
+      "why": "D3/D4 progress along the edge while the others remain inside to avoid stealing the bait or crossing old circles."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4a",
+    "id": "uwu-p4a-notch",
+    "match": {
+      "tc": [
+        "神兵引至東北",
+        "雙地裂",
+        "第一拍結束：切入"
+      ],
+      "en": [
+        "Pull Ultima northeast",
+        "Northeast notch",
+        "cut left"
+      ]
+    },
+    "tc": {
+      "observe": "神兵與泰坦共同打出地裂，泰坦在神兵對側出現。",
+      "why": "東北牽引固定相對位置；第一波消失後切進它的跡地可以躲泰坦的第二波追加地裂。"
+    },
+    "en": {
+      "observe": "Ultima and Titan use overlapping Landslides; Titan spawns opposite Ultima.",
+      "why": "The northeast pull fixes the relative layout. After the first set resolves, move into its footprint to dodge Titan's additional Landslide."
+    },
+    "source": "Ultima early local guide 新Minto; https://2aka-ff14.hatenablog.com/entry/2024/05/09/211104; https://ffxiv.tuufless.com/elemental/uwu/04a_predation/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-green",
+    "match": {
+      "tc": [
+        "綠球①",
+        "綠球②",
+        "綠球③",
+        "綠球④"
+      ],
+      "en": [
+        "Green orb 1",
+        "Green orb 2",
+        "Green orb 3",
+        "Green orb 4"
+      ]
+    },
+    "tc": {
+      "observe": "3111 指四顆綠球爆炸分別命中 3、1、1、1 人，並非分攤傷害。",
+      "why": "每多命中一人增加神兵乙太，卻也讓對應紫球起始距離更遠。第一顆三人命中對應 AD，因此 MT 先拆 AB 再去 AD 才有足夠時間。"
+    },
+    "en": {
+      "observe": "3111 means the four green orb explosions hit 3, 1, 1, and 1 players respectively; the damage is not a shared stack.",
+      "why": "Each extra player hit adds Ultima Aether but spaces the corresponding purple pair farther apart. Orb one corresponds to AD, giving MT time to clear AB before AD."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-ann-feather",
+    "match": {
+      "tc": [
+        "等待羽雨",
+        "羽雨鎖定：前往北 2"
+      ],
+      "en": [
+        "Wait for Feather Rain",
+        "Feather Rain locked: north to 2"
+      ]
+    },
+    "tc": {
+      "observe": "二運羽雨會鎖定玩家所在位置；熱風補與其他人需要分流。",
+      "why": "先將落點集中在王西側，聽到鳥叫再往北 2；熱風補改走南，避免把羽雨與擊退帶入大隊。"
+    },
+    "en": {
+      "observe": "In Annihilation, Feather Rain targets player positions while the Searing Wind healer must split away.",
+      "why": "Keep baits grouped west of Ultima, then move north to marker 2 after the chirp; the Searing Wind healer moves south to avoid clipping the party."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-first-line",
+    "match": {
+      "tc": [
+        "第一條中高壓"
+      ],
+      "en": [
+        "First Mesohigh"
+      ]
+    },
+    "tc": {
+      "observe": "二運第一條中高壓交給 D3 單獨承受，綠球組同時在另一側。",
+      "why": "線會在承接者附近造成範圍傷害，D3 分離可以避免線傷害與綠球爆炸重疊。"
+    },
+    "en": {
+      "observe": "D3 handles the first Annihilation Mesohigh tether while the green-orb group is elsewhere.",
+      "why": "The tether damages the interceptor and nearby players. Isolating D3 prevents overlap with the green-orb explosion."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-second-line",
+    "match": {
+      "tc": [
+        "第二條中高壓",
+        "北團等第二線"
+      ],
+      "en": [
+        "Second Mesohigh: Searing Wind healer",
+        "North group waits for second tether"
+      ]
+    },
+    "tc": {
+      "observe": "第二條中高壓由這輪熱風補承接；等線實際出現再去取。",
+      "why": "南側的熱風補與北團隔開，取線也不會讓中高壓與綠球組或熱風擊退重疊。"
+    },
+    "en": {
+      "observe": "The second Mesohigh tether belongs to the Searing Wind healer; wait for the actual tether to appear.",
+      "why": "Keeping that healer away from the northern party isolates both the tether explosion and repeated Searing Wind knockbacks."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-heat",
+    "match": {
+      "tc": [
+        "熱風",
+        "灼熱"
+      ],
+      "en": [
+        "Searing Wind"
+      ]
+    },
+    "tc": {
+      "observe": "熱風在點名補師附近反覆造成範圍傷害和擊退，持續到狀態消失。",
+      "why": "南北分組隔離帶熱風的補師，避免北團的綠球工作或分攤被擊退破壞；回中前確認狀態已消失。"
+    },
+    "en": {
+      "observe": "Searing Wind repeatedly damages and knocks back players around the marked healer until the debuff expires.",
+      "why": "The north/south split keeps the marked healer away from the orb group and stacks. Confirm the debuff expires before regrouping."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-ann-lasers",
+    "match": {
+      "tc": [
+        "誘導雷射：副坦",
+        "誘導雷射：大隊"
+      ],
+      "en": [
+        "Homing Lasers: ST",
+        "Homing Lasers: party"
+      ]
+    },
+    "tc": {
+      "observe": "二運末段誘導雷射以二仇為中心造成範圍傷害。",
+      "why": "ST 單獨去團外接射線並減傷，大隊不要追他，以免同吃死刑。"
+    },
+    "en": {
+      "observe": "Homing Lasers at the end of Annihilation target second enmity with an AoE.",
+      "why": "ST isolates and mitigates the laser; the party stays away to avoid sharing the tankbuster."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-flare",
+    "match": {
+      "tc": [
+        "魔導核爆"
+      ],
+      "en": [
+        "Magitek Flare"
+      ]
+    },
+    "tc": {
+      "observe": "二運尾段魔導核爆造成全體傷害，此時熱風可能還在。",
+      "why": "需要團減、群補和盾；熱風補仍維持南北分離，直到狀態解除才合流。"
+    },
+    "en": {
+      "observe": "Magitek Flare deals raidwide damage near the end of Annihilation while Searing Wind may still persist.",
+      "why": "Mitigate and heal the hit but keep the marked healer separated until the debuff expires."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-weight",
+    "match": {
+      "tc": [
+        "二運：貼王集合",
+        "第一輪重量",
+        "第二輪重量",
+        "第三輪重量",
+        "土神：集合起點"
+      ],
+      "en": [
+        "Annihilation: stack close",
+        "First Weight",
+        "Second Weight",
+        "Third Weight",
+        "Titan: gather at starting point"
+      ]
+    },
+    "tc": {
+      "observe": "重量在玩家當下的腳下鎖定，移動後不會再追蹤。",
+      "why": "先集中再同步移動，避免把地板灑滿其他機制的安全區。"
+    },
+    "en": {
+      "observe": "Weight of the Land locks onto players' current positions and does not follow after targeting.",
+      "why": "Grouping first and moving together keeps the hazards from covering safe areas for other mechanics."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-axes",
+    "match": {
+      "tc": [
+        "火土連擊",
+        "風神外圈"
+      ],
+      "en": [
+        "Ifrit and Titan",
+        "Garuda donut"
+      ]
+    },
+    "tc": {
+      "observe": "覺醒火神與泰坦攻擊有追加判定，風神還有外側月環。",
+      "why": "按實際刷新的方向躲過兩拍，之後向內收避月環，不可只看到第一波消失就回原地。"
+    },
+    "en": {
+      "observe": "Awoken Ifrit and Titan have follow-up attacks, and Garuda adds an outer donut.",
+      "why": "Read the spawn directions and avoid both sets before moving inward for the donut; do not return merely because the first telegraph disappeared."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-ultima",
+    "match": {
+      "tc": [
+        "究極：副坦 LB3",
+        "究極：集合"
+      ],
+      "en": [
+        "Ultima: ST Tank LB3",
+        "Ultima: stack"
+      ]
+    },
+    "tc": {
+      "observe": "亂擊結尾神兵讀條究極，與前面 MT 連開兩次坦 LB3 是不同的判定。",
+      "why": "這一發依本站採用的新 Minto 分工，由 ST 施放坦 LB3 覆蓋究極命中；其他人集合吃盾、團減和補血。"
+    },
+    "en": {
+      "observe": "At the end of Suppression, Ultima Weapon casts Ultima, a separate hit from the earlier two MT Tank LB3 windows.",
+      "why": "In this New Minto setup, ST times Tank LB3 to cover Ultima while the party regroups for shields, mitigation, and healing."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-sup-heal",
+    "match": {
+      "tc": [
+        "回中補滿"
+      ],
+      "en": [
+        "Return to center and heal"
+      ]
+    },
+    "tc": {
+      "observe": "最後羽雨後還有全體傷害與究極，前兩次坦 LB3 已用完。",
+      "why": "回中補滿並上盾，保留 ST 的坦 LB3 給究極讀條；隊伍太散會妨礙治療和減傷。"
+    },
+    "en": {
+      "observe": "After the final Feather Rain, raidwide damage and Ultima remain; the earlier two Tank LB3s have already been used.",
+      "why": "Regroup for healing and shielding, reserving ST’s Tank LB3 for Ultima. Spreading out interferes with healing and mitigation coverage."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-sup",
+    "match": {
+      "tc": [
+        "三運：三組",
+        "第一次坦 LB3",
+        "第二次坦 LB3",
+        "第一輪地火與風槍",
+        "雙 LB3"
+      ],
+      "en": [
+        "Suppression: three",
+        "First Tank LB3",
+        "Second Tank LB3",
+        "wind spears",
+        "handoff"
+      ]
+    },
+    "tc": {
+      "observe": "亂擊把地火、風槍及其他大量傷害疊在同一段。",
+      "why": "這套策略讓坦克按約定接續 LB3 並維持指定分組，團減和盾須填補可能的空窗。"
+    },
+    "en": {
+      "observe": "Suppression overlaps Eruptions, wind spears, and other heavy damage.",
+      "why": "This strategy chains tank LB3 while maintaining assigned formations; party mitigation and shields cover potential gaps."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-regroup-sup",
+    "match": {
+      "tc": [
+        "回中準備三運"
+      ],
+      "en": [
+        "Return to center for Suppression"
+      ]
+    },
+    "tc": {
+      "observe": "二運結束即將進入亂擊，前半有大量重疊的地火、風槍和全體傷害。",
+      "why": "先補血並確認 MT 連開兩次坦 LB3、ST 留給結尾究極的分工，不要把極限槽提前用掉。"
+    },
+    "en": {
+      "observe": "Annihilation ends before Suppression’s overlapping Eruptions, wind spears, and heavy damage.",
+      "why": "Regroup and heal, confirming the MT double Tank LB3 and ST final Ultima LB3 assignments without spending the gauge early."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-gaol",
+    "match": {
+      "tc": [
+        "石牢拘束",
+        "石牢已可",
+        "沿路破石牢"
+      ],
+      "en": [
+        "Granite Gaol",
+        "Break the gaol"
+      ]
+    },
+    "tc": {
+      "observe": "被石牢關住的人無法自行走位，隊友須打破牢籠。",
+      "why": "沿安全動線轉火救人，讓被困隊友可以完成後續分攤和羽雨閃避。"
+    },
+    "en": {
+      "observe": "A player in Granite Gaol cannot reposition without help.",
+      "why": "Break the gaol en route so the trapped player can participate in later stacks and avoid Feather Rain."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-sup-feather",
+    "match": {
+      "tc": [
+        "羽雨叫聲：先往 A",
+        "最後羽雨"
+      ],
+      "en": [
+        "Feather Rain cue: toward A",
+        "Final Feather Rain"
+      ]
+    },
+    "tc": {
+      "observe": "亂擊羽雨在鳥叫時鎖定；移動時還需要留意石牢、雷射及其他玩家位置。",
+      "why": "先離開鎖定落點，沿內側路線過牢並集合；最後羽雨再回中，不能把落點留在隊伍下一站。"
+    },
+    "en": {
+      "observe": "Suppression’s Feather Rain cue fixes the targets; gaols, lasers and the group’s positions remain relevant while moving.",
+      "why": "Leave the locked area along the inside route to avoid spreading rain across the next gathering point. After the final rain, return toward center."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-line",
+    "match": {
+      "tc": [
+        "副坦 AD 拉線",
+        "D 內側分攤"
+      ],
+      "en": [
+        "ST takes Mesohigh at AD",
+        "Stack inside D"
+      ]
+    },
+    "tc": {
+      "observe": "亂擊後段同時有中高壓線、分攤和泰坦衝拳。",
+      "why": "指定 ST 單獨接線，其餘人進分攤，等衝拳兩段判定後移動可避免把兩種傷害重疊。"
+    },
+    "en": {
+      "observe": "The later Suppression set combines Mesohigh, a stack, and Titan's Landslides.",
+      "why": "The assigned ST isolates the tether while the others stack after both Landslide sets, avoiding overlapping damage."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-purple",
+    "match": {
+      "tc": [
+        "MT：AB 紫球",
+        "ST：BC 紫球",
+        "大隊：CD 紫球",
+        "MT：接完 AB 再 AD",
+        "MT：AB 後先補血",
+        "乙太波動",
+        "擊退結算"
+      ],
+      "en": [
+        "MT: AB purple",
+        "ST: BC purple",
+        "Party: CD purple",
+        "MT: AB then AD",
+        "MT: recover after AB",
+        "Aetheric Boom",
+        "Knockback resolves"
+      ]
+    },
+    "tc": {
+      "observe": "乙太波動先擊退，再生成四組互相靠近的紫球。",
+      "why": "球若相撞會滅團；MT 先處理 AB 再 AD，ST 處理 BC，大隊 CD，接球之間留足治療時間。"
+    },
+    "en": {
+      "observe": "Aetheric Boom knocks players back, then four pairs of purple orbs move toward each other.",
+      "why": "Orb collisions wipe the raid. MT handles AB then AD, ST takes BC, and the party CD, leaving time for healing between contacts."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-purple-done",
+    "match": {
+      "tc": [
+        "紫球完成"
+      ],
+      "en": [
+        "Purple orbs complete"
+      ]
+    },
+    "tc": {
+      "observe": "指定分區紫球都已成功拆除，接球判定完成。",
+      "why": "此時集合為家長會準備；不要再碰其他分區尚未處理的紫球，以免增加傷害。"
+    },
+    "en": {
+      "observe": "The assigned purple orbs have been intercepted and their checks are complete.",
+      "why": "Regroup for Primal Roulette. Avoid any remaining orbs belonging to other groups so you do not take unnecessary damage."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-garuda",
+    "match": {
+      "tc": [
+        "風神：A 北",
+        "風神：進 A",
+        "羽雨：往 2"
+      ],
+      "en": [
+        "Garuda:",
+        "Feather Rain: toward 2"
+      ]
+    },
+    "tc": {
+      "observe": "家長會風神先放貼身鋼鐵，再放沒有預兆的外環，之後羽雨。",
+      "why": "先外後內，再依羽雨鎖定移動，才能連續避開各道範圍。"
+    },
+    "en": {
+      "observe": "In Primal Roulette, Garuda uses a point-blank attack followed by an untelegraphed donut and Feather Rain.",
+      "why": "Move outside first, then inside, then away after rain targets to avoid the consecutive attacks."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-ifrit",
+    "match": {
+      "tc": [
+        "火神：2",
+        "火神：疾跑"
+      ],
+      "en": [
+        "Ifrit:"
+      ]
+    },
+    "tc": {
+      "observe": "家長會火神會在玩家附近誘導地火，接著直衝與追加判定。",
+      "why": "集中地火落點後才疾跑，可避開後續攻擊而不把地火散在路線上。"
+    },
+    "en": {
+      "observe": "During Primal Roulette, Ifrit baits Eruptions before charges and follow-up attacks.",
+      "why": "Stack the bait first, then sprint away after it locks to keep the route clear."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-stack",
+    "match": {
+      "tc": [
+        "乙太炸彈分攤",
+        "火球分攤"
+      ],
+      "en": [
+        "Aetheric Burst stack",
+        "Flaming Crush",
+        "Flame Crush"
+      ]
+    },
+    "tc": {
+      "observe": "分攤標記指定一名玩家，但傷害要由指定群組共同承擔。",
+      "why": "維持足夠人數和治療距離，避免單人吃下整次分攤傷害。"
+    },
+    "en": {
+      "observe": "The stack marker selects a player, but the designated group must share the damage.",
+      "why": "Stay in range with the correct number of players and healers so one person does not take the full hit."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  },
+  {
+    "raid": "uwu",
+    "phase": "p4b",
+    "id": "uwu-p4b-enrage",
+    "match": {
+      "tc": [
+        "狂暴前輸出"
+      ],
+      "en": [
+        "Damage before enrage"
+      ]
+    },
+    "tc": {
+      "observe": "三蠻神全部結束後，神兵回北。乙太達 100 時會陸續抓人，之後硬狂暴。",
+      "why": "抓人動畫不是停止輸出的訊號；在安全攻擊距離持續輸出，務求狂暴前擊破。"
+    },
+    "en": {
+      "observe": "Ultima Weapon returns north after Primal Roulette. At 100 Aether it starts removing players before the hard enrage.",
+      "why": "The removal animation is not a signal to stop attacking. Stay in safe attack range and continue damage before enrage."
+    },
+    "source": "Ultima late local guide 新Minto 3111; https://asellog.com/uwu-annihilation/; https://asellog.com/uwu-suppression/; https://ffxiv.tuufless.com/elemental/uwu/04d_primal_roulette/"
+  }
+]

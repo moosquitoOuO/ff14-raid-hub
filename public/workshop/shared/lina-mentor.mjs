@@ -1,5 +1,7 @@
 // Presentation-only portraits. These helpers never alter the simulation,
 // input, paused state, timer, resolution, target or mechanic instructions.
+import {mountLessonPages} from './lina-lesson-pages.mjs';
+export {showLinaLesson,resetLinaLesson,lessonCanResume} from './lina-lesson-pages.mjs';
 import {mentorName,mentorOutcome} from './lina-mentor-tone.mjs';
 const portraits={
   guide:new URL('./lina-mentor.webp',import.meta.url).href,
@@ -25,19 +27,20 @@ export function mountLinaMentor(card){
   const line=document.createElement('div');line.className='lina-mentor-line';line.append(who);
   caption.append(line);
   // Keep the explicit existing pause status visible inside the same header.
-  const badge=card.querySelector(':scope > .p2-tutorial-badge,:scope > .p4-coach-eyebrow,:scope:is(#p1-tutorial) > strong');
+  const badge=card.querySelector(':scope > .mentor-2d-badge,:scope > .p2-tutorial-badge,:scope > .p4-coach-eyebrow,:scope:is(#p1-tutorial) > strong');
   if(badge){badge.classList.add('lina-mentor-pause');caption.append(badge);}
   mentor.append(portrait,caption);card.prepend(mentor);
   let n=0,lastHidden=card.hidden;
   const size=()=>card.classList.toggle('lina-mentor-wide',card.clientWidth>=500&&card.clientHeight>=350);
   new ResizeObserver(size).observe(card);
   new MutationObserver(()=>{
-    if(!card.hidden&&lastHidden){
+    if(!card.hidden&&lastHidden&&!card.dataset.lessonPage){
       const pose=guiding[n%guiding.length];
       portrait.src=portraits[pose];mentor.dataset.pose=pose;n++;size();
     }
     lastHidden=card.hidden;
   }).observe(card,{attributes:true,attributeFilter:['hidden']});
+  mountLessonPages(card,pose=>{portrait.src=portraits[pose];mentor.dataset.pose=pose;});
   size();
 }
 // Observe existing authoritative result presentation at low frequency. A

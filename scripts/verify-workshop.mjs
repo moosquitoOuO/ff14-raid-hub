@@ -1,3 +1,4 @@
+import {reachLessonAction} from './workshop/lesson-action-helper.mjs';
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -195,7 +196,7 @@ try {
           await new Promise(resolve=>setTimeout(resolve,200));
           assert.deepEqual(await frame.evaluate(() => { const s=window.__TEA_SIM__.getState();const p=s.players[s.playerRole];return {t:s.stageElapsed,timer:s.timer,x:p.x,y:p.y}; }),paused,"tutorial must freeze clock and not move player");
           if (screenshotDir) await page.screenshot({ path: join(screenshotDir,"trainer-tea-p2-tutorial-paused.png"), fullPage:true });
-          await frame.click("#p2-tutorial-continue");
+          await reachLessonAction(frame,"#p2-tutorial-card");await frame.click("#p2-tutorial-continue");
           await frame.waitForFunction(paused=>{const s=window.__TEA_SIM__.getState();return !s.paused && !s.ended && s.stageElapsed > paused.t;}, {timeout:8000},paused);
           const resumed = await frame.evaluate(() => { const s=window.__TEA_SIM__.getState();const p=s.players[s.playerRole];return {demo:s.demoMode, stage:s.stageIdx,x:p.x,y:p.y}; });
           assert.equal(resumed.demo,false,"tutorial must not enable auto demonstration");

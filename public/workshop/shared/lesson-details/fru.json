@@ -1,0 +1,2454 @@
+[
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "cyclonic-initial",
+    "match": {
+      "tc": [
+        "暴風破・第一輪"
+      ],
+      "en": [
+        "Cyclonic Break · first"
+      ]
+    },
+    "tc": {
+      "observe": "王會朝八名玩家當下的方位各打一道扇形。",
+      "why": "先把八道扇形均勻引開，因為後續扇形會重播及旋轉這一組方向。"
+    },
+    "en": {
+      "observe": "The boss aims one cone at each player’s current direction.",
+      "why": "Evenly spread the initial baits: later cones replay and rotate these directions."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "cyclonic-element",
+    "match": {
+      "tc": [
+        "暴風破・重複"
+      ],
+      "en": [
+        "Cyclonic Break · repeating"
+      ]
+    },
+    "tc": {
+      "observe": "看王武器火紅或雷藍；上一輪扇形會原方向再打。",
+      "why": "火要兩人分攤，雷是個人圓，所以兩種都要離開原扇，卻不能用同一種隊形。"
+    },
+    "en": {
+      "observe": "Read the red fire or blue lightning tell; the previous cones repeat.",
+      "why": "Fire requires pairs, lightning requires personal spreads. Leave the previous cones with the appropriate formation."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "cyclonic-third",
+    "match": {
+      "tc": [
+        "暴風破・第三"
+      ],
+      "en": [
+        "Cyclonic Break · third"
+      ]
+    },
+    "tc": {
+      "observe": "扇形從首次實際引導方向順時針轉半格。",
+      "why": "之前的八方點現在是扇形之間的間隙；王並沒有重新瞄準你。"
+    },
+    "en": {
+      "observe": "The baited cones rotate clockwise by half a clock spacing.",
+      "why": "Your original clock positions now lie in the gaps between cones; the boss does not re-aim them."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "cyclonic-fourth",
+    "match": {
+      "tc": [
+        "暴風破・第四"
+      ],
+      "en": [
+        "Cyclonic Break · fourth"
+      ]
+    },
+    "tc": {
+      "observe": "上一輪扇形已判定，下一輪再轉半格。",
+      "why": "踏進剛打過的方向，利用攻擊離開的空間。"
+    },
+    "en": {
+      "observe": "The previous cones have resolved and rotate another half clock spacing.",
+      "why": "Move into a just-hit direction, using the space the cones have vacated."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "powder",
+    "match": {
+      "tc": [
+        "連鎖爆印銘刻",
+        "爆印・坦克死刑"
+      ],
+      "en": [
+        "Powder Mark Trail",
+        "Burn Mark · tankbuster"
+      ]
+    },
+    "tc": {
+      "observe": "一仇先承受死刑與物理易傷；爆印之後點持有者與最近隊友。",
+      "why": "兩坦做最近搭檔但不能讓兩圈重疊；其他人遠離兩坦，並安排換坦與減傷。"
+    },
+    "en": {
+      "observe": "The initial buster applies physical vulnerability and a mark. The mark later hits its holder and closest teammate.",
+      "why": "Keep tanks nearest to each other without overlapping their circles; others stay clear and arrange swaps and mitigation."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §1 連鎖爆印銘刻; §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "utopian-clone",
+    "match": {
+      "tc": [
+        "樂園絕技・八方"
+      ],
+      "en": [
+        "Utopian Sky · identify"
+      ]
+    },
+    "tc": {
+      "observe": "霧中的八個分身需要由隊友各自觀察；僅 ST、D4 交換基本方位。",
+      "why": "每人負責一個方向，能同時辨認分身訊號，又為兩坦爆印留足空間。"
+    },
+    "en": {
+      "observe": "Each player watches one of eight clones in the fog; only ST and D4 swap clocks.",
+      "why": "Separate observation positions cover every clone while keeping space for the tank marks."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "utopian-signal",
+    "match": {
+      "tc": [
+        "樂園絕技・分身"
+      ],
+      "en": [
+        "Utopian Sky · raised"
+      ]
+    },
+    "tc": {
+      "observe": "三個舉刀分身及其對面都會被直線覆蓋。",
+      "why": "見自己舉刀或對面隊友內移才傳訊；最後仍在外側的相對兩人標出安區。"
+    },
+    "en": {
+      "observe": "Three raised-sword clones and their opposite directions will be covered by lines.",
+      "why": "Signal inward only when your clone raises its sword or the opposite player signals; the two players left outside identify the safe pair."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "utopian-resolve",
+    "match": {
+      "tc": [
+        "樂園絕技・爆破"
+      ],
+      "en": [
+        "Utopian Sky · Blasting"
+      ]
+    },
+    "tc": {
+      "observe": "依之前記下的火或雷屬性，在兩條相對的安全缺口處理。",
+      "why": "火要各四人分攤；雷個人圓用 T 字排列，在狹窄缺口內避免互相重疊。"
+    },
+    "en": {
+      "observe": "Use the previously read fire or lightning element in the two opposite safe gaps.",
+      "why": "Fire needs four-player stacks; lightning uses a T-shaped spread to separate circles within narrow gaps."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "halo-ew",
+    "match": {
+      "tc": [
+        "光輪召喚・燃燒擊東西"
+      ],
+      "en": [
+        "Turn of the Heavens · Burnt"
+      ]
+    },
+    "tc": {
+      "observe": "首先是東西線，之後線會加寬。",
+      "why": "保持北、南兩組在直線之外，不要看到第一下消失就跨線。"
+    },
+    "en": {
+      "observe": "First comes an east-west line, followed by a wider hit.",
+      "why": "Keep both north and south groups outside; the first hit ending does not make the lane safe yet."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "halo-wide",
+    "match": {
+      "tc": [
+        "光輪召喚・雷燃爆加寬",
+        "雷燃爆・加寬"
+      ],
+      "en": [
+        "Turn of the Heavens · Burnout",
+        "Burnout · enlarged"
+      ]
+    },
+    "tc": {
+      "observe": "雷燃爆的直線比燃燒擊更寬。",
+      "why": "等加寬判定結束才靠近中軸，避免誤用前一擊的安區。"
+    },
+    "en": {
+      "observe": "Burnout is wider than the initial Burnt Strike.",
+      "why": "Wait for the expanded hit before approaching the axis; the first safe zone is no longer sufficient."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §3, §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "halo-ns",
+    "match": {
+      "tc": [
+        "罪壤刺・南北",
+        "燃燒擊・南北"
+      ],
+      "en": [
+        "Bound of Faith · N/S",
+        "Burnt Strike · narrow"
+      ]
+    },
+    "tc": {
+      "observe": "這次窄直線改成南北軸。",
+      "why": "先避開直線；依接下來火／雷效果決定進線準備擊退還是繼續向外。"
+    },
+    "en": {
+      "observe": "This narrow line runs north-south.",
+      "why": "Dodge the initial hit, then read fire or lightning to decide whether to enter the lane for knockback or stay outward."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §3, §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "halo-kb",
+    "match": {
+      "tc": [
+        "火燃爆・"
+      ],
+      "en": [
+        "Blastburn ·"
+      ]
+    },
+    "tc": {
+      "observe": "火燃爆由中軸向玩家所在的一側強制推開。",
+      "why": "先等窄線打完再靠近中軸，留足擊退距離；防擊退無法取代走位。"
+    },
+    "en": {
+      "observe": "Blastburn forces players away from the center axis.",
+      "why": "Enter near the axis after the narrow hit, leaving room for the knockback; knockback immunity cannot replace positioning."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §3, §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "halo-circles",
+    "match": {
+      "tc": [
+        "光炎・八光輪"
+      ],
+      "en": [
+        "Brightfire · eight"
+      ]
+    },
+    "tc": {
+      "observe": "和北方分身同元素的光輪變成大圈，異元素保留小圈。",
+      "why": "小圈也會爆炸，所以只能利用小圈之間的缺口；等圈判定完成再回中。"
+    },
+    "en": {
+      "observe": "Halos matching the north clone’s element become larger circles; the other four remain smaller.",
+      "why": "Small circles still explode; use the gaps between them and return inward only after they resolve."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "halo-stack",
+    "match": {
+      "tc": [
+        "罪炎・兩組"
+      ],
+      "en": [
+        "Sinsmoke · two four"
+      ]
+    },
+    "tc": {
+      "observe": "兩名死爆印點名各需要四人分攤。",
+      "why": "坦補北、輸出南，若點名落在同組就互換以維持兩圈各四人；回中但不要兩圈重疊。"
+    },
+    "en": {
+      "observe": "Each of two marked players needs a four-player stack.",
+      "why": "Hino splits tanks/healers north and DPS south, swapping if both marks are in one group. Regroup inward without overlapping stacks."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "faith-hit",
+    "match": {
+      "tc": [
+        "第1擊",
+        "第2擊",
+        "第3擊",
+        "第4擊"
+      ],
+      "en": [
+        "#1Hit",
+        "#2Hit",
+        "#3Hit",
+        "#4Hit"
+      ]
+    },
+    "tc": {
+      "observe": "火線由最近者引一個朝外分攤扇；雷線由最近三人各引一扇。",
+      "why": "奇數西、偶數東交替吃傷以避開魔法易傷；同側先後有線者在本次判定後換位。"
+    },
+    "en": {
+      "observe": "Fire aims one shared outward cone at the nearest player; lightning aims three cones at the nearest three.",
+      "why": "Odd tethers west and even east alternate damage to avoid vulnerability. Swap same-side tether holders after resolution."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "faith-tethers",
+    "match": {
+      "tc": [
+        "罪壤斷・第"
+      ],
+      "en": [
+        "Fall of Faith · tether"
+      ]
+    },
+    "tc": {
+      "observe": "四條線依次出現，顏色與目標均可變；每條線都給不同玩家。",
+      "why": "有線者按奇西偶東分配，無線者等四條全出再依優先順序補兩側，便於下一輪交替承傷。"
+    },
+    "en": {
+      "observe": "Four tethers appear in sequence with variable colors and distinct targets.",
+      "why": "Assign odd tethers west and even east; untethered players fill both sides by priority once all four are known."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "towers",
+    "match": {
+      "tc": [
+        "爆炸・三座塔"
+      ],
+      "en": [
+        "Explosion · three towers"
+      ]
+    },
+    "tc": {
+      "observe": "三塔人數合計六；北、中、南各有固定的 H1、H2、D4。",
+      "why": "按不足人數讓 D1–D3 由北往南補塔；兩坦去對側，別讓爆印覆蓋塔。"
+    },
+    "en": {
+      "observe": "Three towers require six players total; H1, H2 and D4 anchor north, middle and south.",
+      "why": "Fill remaining slots with D1–D3 north to south; tanks remain opposite to keep Burn Marks away from towers."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "enrage",
+    "match": {
+      "tc": [
+        "光焰圓光・狂暴"
+      ],
+      "en": [
+        "Burnished Glory · enrage"
+      ]
+    },
+    "tc": {
+      "observe": "最後讀條為狂暴，這是輸出檢查。",
+      "why": "走位練習不能驗證真實傷害或火力；實戰須在狂暴前擊殺。"
+    },
+    "en": {
+      "observe": "The final cast is the enrage DPS check.",
+      "why": "Movement practice cannot validate actual damage or output; defeat the boss before enrage in combat."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p1",
+    "id": "glory",
+    "match": {
+      "tc": [
+        "光焰圓光"
+      ],
+      "en": [
+        "Burnished Glory"
+      ]
+    },
+    "tc": {
+      "observe": "全隊受傷，並可能持續掉血。",
+      "why": "把減傷與持續回復排入時間軸，不能只依躲招成功而忽略團傷。"
+    },
+    "en": {
+      "observe": "Raidwide damage is followed by a damage-over-time effect.",
+      "why": "Plan mitigation and sustained healing; successful movement alone does not cover raidwide damage."
+    },
+    "source": "src/content/raids/fru/guide/p1.md — §3, §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "slap",
+    "match": {
+      "tc": [
+        "四劍斬"
+      ],
+      "en": [
+        "Quadruple Slap"
+      ]
+    },
+    "tc": {
+      "observe": "兩次物理死刑連續打向主仇恨坦克，第一擊帶物理耐性下降。",
+      "why": "實戰要用驅散、換坦、減傷或無敵安排後續傷害；練習不計 HP。"
+    },
+    "en": {
+      "observe": "Two consecutive physical tankbusters target the main enmity holder; the first applies physical vulnerability.",
+      "why": "Arrange Esuna, a swap, mitigation or invulnerability for the follow-up; HP is not simulated."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "dd-start",
+    "match": {
+      "tc": [
+        "鏡中顯影、鑽石星塵"
+      ],
+      "en": [
+        "Mirror Image, Diamond Dust"
+      ]
+    },
+    "tc": {
+      "observe": "讀第一對冰柱方向、自己有沒有冰石點名，以及王的迴旋踢讀條。",
+      "why": "這三個資訊決定誰引扇、誰放圈及內外站位，不要只憑固定方位跑。"
+    },
+    "en": {
+      "observe": "Read the first opposing icicles, your Frigid Stone mark, and the kick cast.",
+      "why": "These three cues determine cone baits, circles and in/out positioning; clocks alone are insufficient."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "dd-kick",
+    "match": {
+      "tc": [
+        "闊斧迴旋踢",
+        "鐮形迴旋踢（月環）"
+      ],
+      "en": [
+        "Axe Kick (",
+        "Scythe Kick ("
+      ]
+    },
+    "tc": {
+      "observe": "鋼鐵要離王，月環要靠王；最近四人引扇，另外四人有冰石圈。",
+      "why": "無圈者比有圈者更靠王，才能分開兩種攻擊；等踢技判定再走。"
+    },
+    "en": {
+      "observe": "Axe means out, scythe means in; the nearest four bait cones while the other four have Frigid Stone.",
+      "why": "Unmarked players stay closer to separate the two attacks; wait for the kick to resolve before moving."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "dd-stone",
+    "match": {
+      "tc": [
+        "冰石・第一組"
+      ],
+      "en": [
+        "Frigid Stone · first"
+      ]
+    },
+    "tc": {
+      "observe": "冰石圈在實際腳下結算，並決定後續冰針直線。",
+      "why": "有圈者等落地再離開；把冰石放好才能保留擊退落點。"
+    },
+    "en": {
+      "observe": "Frigid Stone resolves at players’ actual positions and determines later needle lines.",
+      "why": "Marked players wait for their circles to land; clean baits preserve knockback landing space."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "dd-kb",
+    "match": {
+      "tc": [
+        "極樂冰柱"
+      ],
+      "en": [
+        "Heavenly Strike"
+      ]
+    },
+    "tc": {
+      "observe": "第一波冰柱已爆完，準備從中心向外擊退。",
+      "why": "朝第一波跡地落地才有空間避開冰針；不可防擊退或起點太外。"
+    },
+    "en": {
+      "observe": "The first icicles have resolved; prepare for a radial knockback.",
+      "why": "Land in the first icicle positions to avoid needles; immunity or starting too far out spoils the route."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "dd-needle",
+    "match": {
+      "tc": [
+        "冰針"
+      ],
+      "en": [
+        "Frigid Needle"
+      ]
+    },
+    "tc": {
+      "observe": "後續冰柱與先前冰石落點形成危險區。",
+      "why": "先留在首波跡地，等冰針判定才沿下一段路放分攤。"
+    },
+    "en": {
+      "observe": "Later icicles and earlier Frigid Stone positions create danger.",
+      "why": "Remain in the first-wave landing gap until needles resolve before starting the stack route."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "dd-holy",
+    "match": {
+      "tc": [
+        "罪神聖・第"
+      ],
+      "en": [
+        "Sinbound Holy · two"
+      ]
+    },
+    "tc": {
+      "observe": "兩補師各有四輪四人分攤，每輪留下危險地板；同時看白琳位置。",
+      "why": "邊放邊走，以白琳相對擊退軸的角度決定繞行方向，保留後續滑冰路線。"
+    },
+    "en": {
+      "observe": "Each healer receives four stacks that leave dangerous ground; read Ryne’s position as well.",
+      "why": "Move between hits based on her angle relative to the knockback axis to preserve the ice-slide route."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "dd-gaze",
+    "match": {
+      "tc": [
+        "閃光護甲"
+      ],
+      "en": [
+        "Shining Armor"
+      ]
+    },
+    "tc": {
+      "observe": "視線源是場外另一王，不是白琳本身。",
+      "why": "先轉身避開視線，否則暈眩會阻礙冰滑；還要避開未消失的地板。"
+    },
+    "en": {
+      "observe": "The gaze comes from the other boss outside the arena, not Ryne herself.",
+      "why": "Face away or the stun prevents the ice slide; avoid remaining puddles while doing so."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "dd-pre-slide",
+    "match": {
+      "tc": [
+        "薄冰・"
+      ],
+      "en": [
+        "Thin Ice ·"
+      ]
+    },
+    "tc": {
+      "observe": "薄冰使第一次移動方向鎖定，白琳正背面是接下來的安區基準。",
+      "why": "起滑前先確認前方沒有殘留地板；已在正面者不必為了提示多滑一次。"
+    },
+    "en": {
+      "observe": "Thin Ice locks the direction of the first movement; Ryne’s front and back define the next safe areas.",
+      "why": "Check the route for remaining puddles before sliding; players already in front need not slide unnecessarily."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "dd-blades",
+    "match": {
+      "tc": [
+        "的雙劍技"
+      ],
+      "en": [
+        "Twin blades"
+      ]
+    },
+    "tc": {
+      "observe": "靜寂先躲背、閒寂先躲正面，第二擊安區交換。",
+      "why": "等第一擊實際判定才起滑；冰上不能轉彎，確認完整直線路徑而非只看落點。"
+    },
+    "en": {
+      "observe": "Stillness is back first; Silence is front first. The second hit reverses the safe side.",
+      "why": "Slide only after the first hit resolves; steering is impossible on ice, so check the full path, not just the endpoint."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "mirror-ray",
+    "match": {
+      "tc": [
+        "神聖射線"
+      ],
+      "en": [
+        "Hallowed Ray"
+      ]
+    },
+    "tc": {
+      "observe": "王回中後隨機點一名玩家直線分攤。",
+      "why": "全隊站在同側同一條線上共同分傷，不要仍留在白琳兩側。"
+    },
+    "en": {
+      "observe": "The boss returns to center and targets a player with a line stack.",
+      "why": "Gather all eight on one line instead of remaining split across Ryne’s sides."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §2, §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "mirror-blue-pre",
+    "match": {
+      "tc": [
+        "藍鏡出現"
+      ],
+      "en": [
+        "Blue mirror appears"
+      ]
+    },
+    "tc": {
+      "observe": "藍鏡會同步王的月環與扇形。",
+      "why": "把王拉到對側，兩組各四人靠自己的來源，避免都成為同一來源最近玩家。"
+    },
+    "en": {
+      "observe": "The blue mirror copies the boss’s donut and cones simultaneously.",
+      "why": "Separate the boss and mirror so each has its own four nearest players."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "mirror-blue",
+    "match": {
+      "tc": [
+        "王與藍鏡"
+      ],
+      "en": [
+        "Boss and blue mirror"
+      ]
+    },
+    "tc": {
+      "observe": "王與藍鏡各打月環，並各瞄準四名最近玩家。",
+      "why": "各組在自己的月環內分散引扇，別把八人集中到同一來源。"
+    },
+    "en": {
+      "observe": "Boss and blue mirror each use a donut and target their four nearest players.",
+      "why": "Spread cones inside each group’s donut instead of concentrating all eight at one source."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "mirror-red",
+    "match": {
+      "tc": [
+        "紅鏡・"
+      ],
+      "en": [
+        "Red mirrors ·"
+      ]
+    },
+    "tc": {
+      "observe": "兩面紅鏡稍晚反射同樣的月環與四扇。",
+      "why": "近戰就近（等距順時針）、遠程另一面；引扇別朝另一鏡或同組隊友。"
+    },
+    "en": {
+      "observe": "The red mirrors reflect the same donuts and four cones later.",
+      "why": "Melee take the nearer red mirror (clockwise if tied), ranged the other; avoid aiming cones into teammates or the other mirror."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "banish",
+    "match": {
+      "tc": [
+        "強放逐 1",
+        "強放逐 2"
+      ],
+      "en": [
+        "Banish III 1",
+        "Banish III 2"
+      ]
+    },
+    "tc": {
+      "observe": "王頭單顆大球是雙人分攤；四小球是八人散開。",
+      "why": "第一次用紅鏡搭檔，第二次改 X 字搭檔；個人圈時每人都需要留距離。"
+    },
+    "en": {
+      "observe": "One large orb means pair stacks; four small orbs mean eight personal circles.",
+      "why": "Use mirror partners for the first cast and X pairs for the second. On individual spreads, everyone needs separation."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §3, §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "lr-init",
+    "match": {
+      "tc": [
+        "光之失控・"
+      ],
+      "en": [
+        "Light Rampant · two"
+      ]
+    },
+    "tc": {
+      "observe": "兩人是放圈點名，其餘六人形成連線環。",
+      "why": "先看各自實際連線，區分放圈與踩塔；不要在連線形成時交叉走動。"
+    },
+    "en": {
+      "observe": "Two players receive puddle marks while the other six form a tether ring.",
+      "why": "Identify actual links and bait versus tower roles; avoid crossing lines during setup."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "lr-six",
+    "match": {
+      "tc": [
+        "人數調整與六塔"
+      ],
+      "en": [
+        "Adjust headcount"
+      ]
+    },
+    "tc": {
+      "observe": "去掉放圈兩人後，先調整北、南各三名連線者。",
+      "why": "按日野順序配塔能拉開相連玩家，避免連線過短；放圈者不踩六塔。"
+    },
+    "en": {
+      "observe": "Remove the two puddle players and balance three tethered players north and south.",
+      "why": "Hino’s tower order keeps linked players apart to prevent short tethers; puddle players do not soak these towers."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "lr-puddles",
+    "match": {
+      "tc": [
+        "光流侵蝕・"
+      ],
+      "en": [
+        "Luminous Hammer · puddle"
+      ]
+    },
+    "tc": {
+      "observe": "兩位放圈者在實際腳下留下五輪持續傷害地板；第三輪附近同時踩六塔。",
+      "why": "沿弧線依次移動，勿穿過舊圈或堵外緣，並讓六名連線者各自完成塔。"
+    },
+    "en": {
+      "observe": "Two players leave five sets of persistent puddles; six towers resolve around the third.",
+      "why": "Move along the arc without crossing old puddles or blocking the edge, while all six tethered players resolve towers."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "lr-stack",
+    "match": {
+      "tc": [
+        "光爆・"
+      ],
+      "en": [
+        "Powerful Light"
+      ]
+    },
+    "tc": {
+      "observe": "兩個光爆點名各四人分攤，第一批三顆光球出現預告。",
+      "why": "放圈者走外緣合流，連線者仍須保持距離；先分攤再等光球實際爆炸。"
+    },
+    "en": {
+      "observe": "Two Powerful Light targets need four-player stacks, and the first three orbs are previewed.",
+      "why": "Puddle players join around the outside and tethered players keep apart; resolve stacks before moving on actual orb explosions."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "lr-orbs",
+    "match": {
+      "tc": [
+        "爆炸・第一批",
+        "爆炸・第二批"
+      ],
+      "en": [
+        "Burst · first",
+        "Burst · second"
+      ]
+    },
+    "tc": {
+      "observe": "兩批光球先後各三顆，先亮的不代表已爆完。",
+      "why": "等第一批真的炸完才沿外圈進騰出的安區，避開第二批及仍存在的地板。"
+    },
+    "en": {
+      "observe": "Two sets of three orbs explode in sequence; glowing is not the same as resolved.",
+      "why": "Wait for actual first explosions, then move around the edge into the freed space, avoiding second orbs and leftover puddles."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "lr-mid",
+    "match": {
+      "tc": [
+        "侵蝕光"
+      ],
+      "en": [
+        "Bright Hunger"
+      ]
+    },
+    "tc": {
+      "observe": "看自己過量光是 2 層還是 3 層。",
+      "why": "僅四名 2 層者進中塔，令全員達 3 層；3 層者踩塔會令後續光之海嘯超過安全層數。"
+    },
+    "en": {
+      "observe": "Read whether you have two or three stacks of Lightsteeped.",
+      "why": "Only the four two-stack players soak center to bring everyone to three; a three-stack soaker would exceed the safe total after House of Light."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "lr-finish",
+    "match": {
+      "tc": [
+        "光之海嘯・八方"
+      ],
+      "en": [
+        "House of Light · personal"
+      ]
+    },
+    "tc": {
+      "observe": "最後八人各引一道光之海嘯，命中使過量光增加。",
+      "why": "維持八方間隔避免重疊，多吃一道可能達五層而爆炸。"
+    },
+    "en": {
+      "observe": "Each player baits a final House of Light cone, increasing Lightsteeped.",
+      "why": "Keep eight directions separate: an extra hit may reach five stacks and explode."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p2",
+    "id": "zero",
+    "match": {
+      "tc": [
+        "絕對零度"
+      ],
+      "en": [
+        "Absolute Zero"
+      ]
+    },
+    "tc": {
+      "observe": "實戰要達血量門檻才轉階；接下來會有擊退。",
+      "why": "提前回內圈留空間，走位模擬並不驗證輸出。"
+    },
+    "en": {
+      "observe": "The real fight requires the HP threshold to transition, followed by a knockback.",
+      "why": "Move inward to leave space; movement practice does not validate DPS."
+    },
+    "source": "src/content/raids/fru/guide/p2.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p25",
+    "id": "knock",
+    "match": {
+      "tc": [
+        "寒波"
+      ],
+      "en": [
+        "Swelling Frost"
+      ]
+    },
+    "tc": {
+      "observe": "寒波從中心往外推並凍結。",
+      "why": "先靠內保留落地距離，否則會被推下場地。"
+    },
+    "en": {
+      "observe": "Swelling Frost pushes outward from center and freezes players.",
+      "why": "Start inward to leave landing room and avoid being knocked off."
+    },
+    "source": "src/content/raids/fru/guide/p25.md — 開場"
+  },
+  {
+    "raid": "fru",
+    "phase": "p25",
+    "id": "crystals",
+    "match": {
+      "tc": [
+        "八冰晶"
+      ],
+      "en": [
+        "Eight crystals"
+      ]
+    },
+    "tc": {
+      "observe": "四光晶在正點、四暗晶在斜點，中央有永久冰晶。",
+      "why": "近戰引光晶圓，遠程引暗晶扇往外，只攻光晶；四暗晶必須存活才能成立後續命運條件。"
+    },
+    "en": {
+      "observe": "Four light crystals occupy cardinals, four dark crystals intercardinals, with the Ice Veil in center.",
+      "why": "Melee bait light-crystal circles and ranged aim dark-crystal cones outward; attack light crystals only. All dark crystals must survive for the later unlock."
+    },
+    "source": "src/content/raids/fru/guide/p25.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p25",
+    "id": "hail-bait",
+    "match": {
+      "tc": [
+        "嚴冬風暴・第"
+      ],
+      "en": [
+        "Hiemal Storm · circle bait"
+      ]
+    },
+    "tc": {
+      "observe": "光晶鎖最近人的實際位置，暗晶朝最近玩家射扇。",
+      "why": "分開近遠引導可讓圓和扇互不干擾；暗扇不能掃到光晶或中央。"
+    },
+    "en": {
+      "observe": "Light crystals lock circles at their closest players; dark crystals aim cones at their nearest players.",
+      "why": "Separate melee and ranged baits; dark cones must not cover light crystals or center."
+    },
+    "source": "src/content/raids/fru/guide/p25.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p25",
+    "id": "hail-dodge",
+    "match": {
+      "tc": [
+        "嚴冬風暴・離開"
+      ],
+      "en": [
+        "Hiemal Storm · leave"
+      ]
+    },
+    "tc": {
+      "observe": "嚴冬風暴已鎖定先前圓形位置。",
+      "why": "預告出現再側移，保留回到近位引下一輪的路線。"
+    },
+    "en": {
+      "observe": "Hiemal Storm has locked the earlier circle position.",
+      "why": "Step aside after the tell, leaving space to return for the next bait."
+    },
+    "source": "src/content/raids/fru/guide/p25.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p25",
+    "id": "rays",
+    "match": {
+      "tc": [
+        "嚴冬射線"
+      ],
+      "en": [
+        "Hiemal Ray"
+      ]
+    },
+    "tc": {
+      "observe": "連線者被多次點圈，地板持續留在落點；暗晶仍繼續引扇。",
+      "why": "逐次把圈放開、避過舊地板，遠程保持朝外引導；不能只確認最終站位安全。"
+    },
+    "en": {
+      "observe": "Tethered players repeatedly drop puddles; dark crystals still bait cones.",
+      "why": "Lay circles apart and avoid old ground along the entire route. Ranged keep cones outward; a safe endpoint alone is not enough."
+    },
+    "source": "src/content/raids/fru/guide/p25.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p25",
+    "id": "veil",
+    "match": {
+      "tc": [
+        "永久冰晶"
+      ],
+      "en": [
+        "Ice veil · melee"
+      ]
+    },
+    "tc": {
+      "observe": "四光晶全破、四暗晶仍活才攻中央永久冰晶；需等蓋婭錘擊。",
+      "why": "近戰 LB3 協助壓血，不可提早殺死中央或用範圍 LB 打暗晶。模擬只練操作，不計實際血量。"
+    },
+    "en": {
+      "observe": "Attack the Ice Veil after all light crystals die and all dark crystals survive; wait for Gaia’s hammer.",
+      "why": "Melee LB3 helps lower HP; do not kill the Veil too early or hit dark crystals with an area LB. This practice does not simulate HP."
+    },
+    "source": "src/content/raids/fru/guide/p25.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "junction",
+    "match": {
+      "tc": [
+        "融合／地獄審判"
+      ],
+      "en": [
+        "Junction / Hell"
+      ]
+    },
+    "tc": {
+      "observe": "融合後地獄審判將全隊血量壓至 1。",
+      "why": "安排補血、盾及減傷才可進入下一次團傷；練習器不計實際 HP。"
+    },
+    "en": {
+      "observe": "After Junction, Hell’s Judgment reduces the party to 1 HP.",
+      "why": "Heal, shield and mitigate before the next raidwide; the trainer does not simulate HP."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "rel-early",
+    "match": {
+      "tc": [
+        "早火與神聖"
+      ],
+      "en": [
+        "EarlyFire and Holy"
+      ]
+    },
+    "tc": {
+      "observe": "看黑暗大火焰倒數及自己的宏號，找 Y 字頂端的單獨黃線砂漏作相對北。",
+      "why": "早火者先外放個人火圈，不放火的人集中神聖；之後仍要設置回返及引導沙漏。"
+    },
+    "en": {
+      "observe": "Read Dark Fire III duration and your macro mark; relative north is the lone yellow tether at the top of the Y.",
+      "why": "Early Fire players drop personal circles outside; the rest gather for Unholy Darkness, then still need to handle Returns and hourglasses."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "rel-mid",
+    "match": {
+      "tc": [
+        "中火與神聖"
+      ],
+      "en": [
+        "CenterFire and Holy"
+      ]
+    },
+    "tc": {
+      "observe": "中火者這輪爆個人火，冰封者此時在中央放圓環。",
+      "why": "中火需遠離人群，其他人貼近冰封者進圓環中心並分攤神聖。"
+    },
+    "en": {
+      "observe": "Middle Fire resolves now, with a donut around the central ice player.",
+      "why": "Middle Fire spreads away; the rest gather close to the ice player inside the donut and share Unholy Darkness."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "rel-late",
+    "match": {
+      "tc": [
+        "晚火與神聖"
+      ],
+      "en": [
+        "LateFire and Holy"
+      ]
+    },
+    "tc": {
+      "observe": "晚火者在已設回返点後，準備個人火圈。",
+      "why": "外放火可避免與神聖分攤重疊；沒有到期火的玩家仍需集中。"
+    },
+    "en": {
+      "observe": "Late Fire players prepare their personal circles after recording Return.",
+      "why": "Dropping fire outside keeps it away from Unholy Darkness; players without expiring fire still need to stack."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "rel-ret1",
+    "match": {
+      "tc": [
+        "回返①與沙漏引導"
+      ],
+      "en": [
+        "Return① and hourglass bait"
+      ]
+    },
+    "tc": {
+      "observe": "此時部分人記錄回返位置，而黃線沙漏由晚火席位引導。",
+      "why": "記錄者分開噴發位置及中央水花；引導者讓沙漏首發朝外，判定後即離開光束。"
+    },
+    "en": {
+      "observe": "Some players record Return while late-fire slots bait yellow hourglasses.",
+      "why": "Separate eruption records from the central water record; bait the first beam outward and leave after it resolves."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "rel-ret2",
+    "match": {
+      "tc": [
+        "回返②與沙漏引導"
+      ],
+      "en": [
+        "Return② and hourglass bait"
+      ]
+    },
+    "tc": {
+      "observe": "晚火席位設置中央偏外視線回返，早火席位引無線沙漏。",
+      "why": "回返點是最後暈眩後的位置；引導首束朝外，勿把旋轉光束帶進中央。"
+    },
+    "en": {
+      "observe": "Late-fire slots record gaze positions just off center; early-fire slots bait untethered hourglasses.",
+      "why": "Return records determine the later stunned position; aim the first beam away from center."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "rel-slow",
+    "match": {
+      "tc": [
+        "慢沙漏引導"
+      ],
+      "en": [
+        "slow hourglass baits"
+      ]
+    },
+    "tc": {
+      "observe": "紫線砂漏最後發射，首束取實際最近玩家方向。",
+      "why": "中火席位負責向外引導；看旋轉箭頭，離開光束即可，不能連吃。"
+    },
+    "en": {
+      "observe": "Purple hourglasses fire last, aiming the first beam at the actual nearest player.",
+      "why": "Middle-fire slots bait outward; read the rotation arrow and leave the beam to prevent repeated hits."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "rel-beams",
+    "match": {
+      "tc": [
+        "迴避轉動光束"
+      ],
+      "en": [
+        "dodge rotating beams"
+      ]
+    },
+    "tc": {
+      "observe": "砂漏依最初引導方向和箭頭逐發旋轉。",
+      "why": "首次承傷會有火耐性下降，切勿留在掃射路線再中光束；同時留意當前法術及回返狀態。"
+    },
+    "en": {
+      "observe": "Hourglass beams rotate from their first bait direction according to the visible arrow.",
+      "why": "A first hit applies fire vulnerability; leave the sweep and keep watching current spell and Return status."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "rel-return",
+    "match": {
+      "tc": [
+        "回返・強制返回"
+      ],
+      "en": [
+        "Return · forced return"
+      ]
+    },
+    "tc": {
+      "observe": "即將被拉回記錄點並暈眩，朝向在回返時鎖定。",
+      "why": "現在依記錄點朝場外避開三個視線持有者；回返後再按移動或轉身來不及。"
+    },
+    "en": {
+      "observe": "You are about to return to your recorded position and be stunned; facing is locked at Return.",
+      "why": "Face away from the three gaze holders based on your saved position now; trying to move or turn afterward is too late."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "rel-final",
+    "match": {
+      "tc": [
+        "暗影之眼／黑暗"
+      ],
+      "en": [
+        "Shadoweye / Dark Water"
+      ]
+    },
+    "tc": {
+      "observe": "回返後同時結算四人噴發、三人視線、一人水花。",
+      "why": "外圈噴發必須彼此及中央分開；非噴發者在中央共分攤水花，面向避開視線。"
+    },
+    "en": {
+      "observe": "Return resolves four eruptions, three gazes and one Water stack together.",
+      "why": "Separate outer eruptions from each other and the central Water stack; non-eruption players share Water while avoiding gazes."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "rel-stun",
+    "match": {
+      "tc": [
+        "等待暈眩"
+      ],
+      "en": [
+        "Wait for stun"
+      ]
+    },
+    "tc": {
+      "observe": "強制回返期間角色暈眩。",
+      "why": "此時無法更改站位或面向，稍等光束及暈眩結束才集合。"
+    },
+    "en": {
+      "observe": "Forced Return briefly stuns players.",
+      "why": "You cannot change position or facing now; wait for the remaining beams and stun to end before gathering."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "rel-shell",
+    "match": {
+      "tc": [
+        "破盾一擊"
+      ],
+      "en": [
+        "Shell Crusher"
+      ]
+    },
+    "tc": {
+      "observe": "暗之巫女跳向隨機玩家，全隊共同分攤。",
+      "why": "確認掃射完全結束再集合八人，別因急著回中而進殘留光束。"
+    },
+    "en": {
+      "observe": "The Oracle jumps to a random player for a full-party stack.",
+      "why": "Gather all eight after the remaining beams finish; do not rush through lingering lasers."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "memory-end",
+    "match": {
+      "tc": [
+        "記憶終結"
+      ],
+      "en": [
+        "Memory's End"
+      ]
+    },
+    "tc": {
+      "observe": "最後團傷後是血量門檻檢查。",
+      "why": "需要在記憶終結前將王壓至 20% 以下；走位成功不代表火力通關。"
+    },
+    "en": {
+      "observe": "The final raidwide is followed by an HP threshold check.",
+      "why": "Reduce the boss below 20% before Memory’s End; movement success does not mean the DPS check has passed."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "pulsar",
+    "match": {
+      "tc": [
+        "脈衝星震波"
+      ],
+      "en": [
+        "Shockwave Pulsar"
+      ]
+    },
+    "tc": {
+      "observe": "這是全體傷害。",
+      "why": "留意減傷及治療時間軸，而非把所有資源用在之前的走位。"
+    },
+    "en": {
+      "observe": "This is a raidwide.",
+      "why": "Plan healing and mitigation here rather than using every resource on the preceding movement."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "halo",
+    "match": {
+      "tc": [
+        "黑色光環"
+      ],
+      "en": [
+        "Black Halo"
+      ]
+    },
+    "tc": {
+      "observe": "王朝主仇恨方向施放坦克死刑。",
+      "why": "坦克安排分攤或減傷／無敵，其他人離開死刑方向。"
+    },
+    "en": {
+      "observe": "The boss cleaves toward the main enmity target with a tankbuster.",
+      "why": "Tanks arrange sharing or mitigation/invulnerability; everyone else stays out of the buster direction."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "ap-groups",
+    "match": {
+      "tc": [
+        "延遲詠唱・遞進"
+      ],
+      "en": [
+        "Spell-in-Waiting Refrain"
+      ]
+    },
+    "tc": {
+      "observe": "全隊各兩名短、中、長水花及無點名。",
+      "why": "按優先度把同組重複的類別交換，令兩組各有一人每種倒數；之後三次都維持新組。"
+    },
+    "en": {
+      "observe": "The party has two each of short, medium, long Water and no mark.",
+      "why": "Swap duplicate categories by priority to make each party contain one of every category; keep the adjusted groups for all three stacks."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "ap-water1",
+    "match": {
+      "tc": [
+        "第一次黑暗大水花"
+      ],
+      "en": [
+        "first Dark Water III"
+      ]
+    },
+    "tc": {
+      "observe": "第一輪水花在短秒數持有者身上爆。",
+      "why": "各四人分攤且不重疊，落下後立即散開準備碎靈一擊。"
+    },
+    "en": {
+      "observe": "The first Water resolves on short-duration holders.",
+      "why": "Stack in separate groups of four, then spread immediately for Spirit Taker."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "ap-spirit",
+    "match": {
+      "tc": [
+        "碎靈一擊"
+      ],
+      "en": [
+        "Spirit Taker"
+      ]
+    },
+    "tc": {
+      "observe": "王跳向隨機一人，範圍內其他玩家會被擊退。",
+      "why": "散開防止多人被波及，同時開始辨認啟示白光。"
+    },
+    "en": {
+      "observe": "The boss jumps to a random player, knocking away nearby teammates.",
+      "why": "Spread to avoid clipping others while reading the initial Apocalypse flashes."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §3, §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "ap-read",
+    "match": {
+      "tc": [
+        "啟示・觀察白光",
+        "啟示爆炸①"
+      ],
+      "en": [
+        "watch white flash",
+        "Apocalypse blast ①"
+      ]
+    },
+    "tc": {
+      "observe": "找第一個白光對角軸及後續轉向；初始爆炸仍包含中央。",
+      "why": "日野以第一光的色區而非安區定組，再找反旋轉側躲開後續爆炸。"
+    },
+    "en": {
+      "observe": "Identify the initial opposite light axis and the following rotation; the first blast still covers center.",
+      "why": "Hino assigns groups by the first flash’s color, not the safe zone’s color, then uses the side opposite rotation."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "ap-eruption",
+    "match": {
+      "tc": [
+        "啟示爆炸②"
+      ],
+      "en": [
+        "Apocalypse blast ②"
+      ]
+    },
+    "tc": {
+      "observe": "暗炎噴發與第二波啟示同時判定。",
+      "why": "各組按 Z 字散開，留足個人圓距離；先等噴發打完才回中。"
+    },
+    "en": {
+      "observe": "Dark Eruption resolves with the second Apocalypse blast.",
+      "why": "Use the Z spread to separate personal circles and wait for Eruption before returning mid."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "ap-center",
+    "match": {
+      "tc": [
+        "啟示爆炸③",
+        "啟示爆炸④"
+      ],
+      "en": [
+        "Apocalypse blast ③",
+        "Apocalypse blast ④"
+      ]
+    },
+    "tc": {
+      "observe": "第三波起中央不再爆炸，外圈仍依序爆。",
+      "why": "從安全方位進中央並維持兩組距離，不要為了抄近路穿越下一個爆炸點。"
+    },
+    "en": {
+      "observe": "Center stops exploding from the third wave onward, while outer blasts continue.",
+      "why": "Enter through a safe direction and preserve group separation rather than cutting through the next blast."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "ap-water2",
+    "match": {
+      "tc": [
+        "啟示爆炸⑤"
+      ],
+      "en": [
+        "Apocalypse blast ⑤"
+      ]
+    },
+    "tc": {
+      "observe": "第二次水花與第五波啟示同時結算。",
+      "why": "原本調整後的組別在中央兩側各四人，誘導坦別提前離隊。"
+    },
+    "en": {
+      "observe": "Second Water resolves alongside the fifth Apocalypse blast.",
+      "why": "Keep the adjusted four-player groups apart at center; the bait tank must not leave too early."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §4, §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "ap-tank",
+    "match": {
+      "tc": [
+        "啟示爆炸⑥",
+        "暗夜舞蹈・跳躍"
+      ],
+      "en": [
+        "Apocalypse blast ⑥",
+        "Darkest Dance · jump"
+      ]
+    },
+    "tc": {
+      "observe": "暗夜舞蹈會跳向實際最遠玩家並打出圓形死刑。",
+      "why": "指定坦在安全外側單獨引導，其餘留中，防止死刑掃到全隊。"
+    },
+    "en": {
+      "observe": "Darkest Dance jumps to the actual farthest player with a circular tankbuster.",
+      "why": "The assigned tank baits alone at a safe edge; others stay central and clear of the buster."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "ap-knock",
+    "match": {
+      "tc": [
+        "暗夜舞蹈・不可"
+      ],
+      "en": [
+        "Darkest Dance · unavoidable"
+      ]
+    },
+    "tc": {
+      "observe": "擊退以跳躍後王的位置作圓心，無法防擊退。",
+      "why": "先靠近王的場內側，兩原組按面向王的左右分開，留出向場內被推的距離。"
+    },
+    "en": {
+      "observe": "The knockback originates from the boss’s landing position and cannot be prevented.",
+      "why": "Stand on the arena-facing side, with groups to the left/right facing the boss, leaving room to be pushed inward."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p3",
+    "id": "ap-water3",
+    "match": {
+      "tc": [
+        "第三次黑暗大水花"
+      ],
+      "en": [
+        "Third Dark Water III"
+      ]
+    },
+    "tc": {
+      "observe": "擊退後立即迎接最後一輪水花。",
+      "why": "依調整後的組別重新集合成兩個四人圈，避免錯組或雙重命中。"
+    },
+    "en": {
+      "observe": "The final Water stack follows the knockback.",
+      "why": "Regroup into the same adjusted four-player parties, avoiding incorrect grouping or overlapping hits."
+    },
+    "source": "src/content/raids/fru/guide/p3.md — §5"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "rhai-record",
+    "match": {
+      "tc": [
+        "聖光護甲"
+      ],
+      "en": [
+        "Drachen Armor"
+      ]
+    },
+    "tc": {
+      "observe": "天光輪迴會記錄八人當下腳下位置。",
+      "why": "先集中在王旁放記錄，避免讓後續連續圈波及北方未來碎片。"
+    },
+    "en": {
+      "observe": "Akh Rhai records the eight players’ current positions.",
+      "why": "Stack near the boss for the snapshots to keep repeated circles away from the northern fragment."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "rhai-dodge",
+    "match": {
+      "tc": [
+        "天光輪迴・避開"
+      ],
+      "en": [
+        "Akh Rhai · dodge"
+      ]
+    },
+    "tc": {
+      "observe": "羽翼展開後，攻擊會連續落在原記錄點。",
+      "why": "一起離開舊位置即可；不要向碎片跑或再踩回危險地板。"
+    },
+    "en": {
+      "observe": "After wings unfold, attacks keep striking the recorded spots.",
+      "why": "Leave the recorded area together; avoid moving toward the fragment or stepping back into the circles."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "darklit",
+    "match": {
+      "tc": [
+        "光與暗的龍詩"
+      ],
+      "en": [
+        "Darklit Dragonsong"
+      ]
+    },
+    "tc": {
+      "observe": "四位有線者形成環，另外四位無線；兩個水花各點一名有線及無線者。",
+      "why": "先把 H 與沒有直接連線的人安排北塔，水花同側則調整無線者，確保稍後兩個四人組。"
+    },
+    "en": {
+      "observe": "Four tethered players form a ring; the two Waters target one tethered and one untethered player.",
+      "why": "Hino pairs the healer with their unlinked partner in north tower, then adjusts untethered Water players so later stacks are balanced."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "darklit-towers",
+    "match": {
+      "tc": [
+        "兩人塔"
+      ],
+      "en": [
+        "Two-player towers"
+      ]
+    },
+    "tc": {
+      "observe": "兩座塔各需兩位有光之束縛玩家，王向最近四人打扇。",
+      "why": "有線者踩外塔，無線者靠王引扇；避免塔和扇雙吃第五層過量光。"
+    },
+    "en": {
+      "observe": "Each tower needs two light-bound players; the boss aims cones at its four nearest players.",
+      "why": "Tethered players soak outer towers, untethered bait cones close to the boss; double hits risk a fifth Lightsteeped stack."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-spirit-kb",
+    "match": {
+      "tc": [
+        "碎靈一擊・減傷"
+      ],
+      "en": [
+        "Spirit Taker · mitigation"
+      ]
+    },
+    "tc": {
+      "observe": "回返前需先散開碎靈一擊，再安排防擊退。",
+      "why": "回返會將全隊拉回 Y 字記錄並暈眩，防擊退必須事先使用，勿讓碎靈範圍碰碎片。"
+    },
+    "en": {
+      "observe": "Spread for Spirit Taker before Return, then prepare knockback immunity.",
+      "why": "Return restores the recorded Y and stuns everyone, so use immunity beforehand and protect the fragment from Spirit Taker."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "darklit-spirit",
+    "match": {
+      "tc": [
+        "碎靈一擊"
+      ],
+      "en": [
+        "Spirit Taker"
+      ]
+    },
+    "tc": {
+      "observe": "王跳向隨機玩家造成個人圓，靠近者會受傷。",
+      "why": "沿東西散開並保留原南北分組與連線距離，準備下一個水花。"
+    },
+    "en": {
+      "observe": "The boss jumps to a random player with a personal circle, clipping nearby teammates.",
+      "why": "Spread east/west while preserving north/south groups and tether distances for the upcoming Water stacks."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "darklit-wings",
+    "match": {
+      "tc": [
+        "黑暗大水花・神聖"
+      ],
+      "en": [
+        "Dark Water III · Hallowed"
+      ]
+    },
+    "tc": {
+      "observe": "看王哪一側翼發光，該半場即將被斬；同時兩人有水花點名。",
+      "why": "移往不發光的半場，仍分南北各四人；別為躲翼將兩圈擠在一起。"
+    },
+    "en": {
+      "observe": "Read which wing glows: that half is about to be cleaved while two players have Water.",
+      "why": "Move to the opposite half in two north/south groups of four; do not overlap stacks while dodging the wing."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "dance",
+    "match": {
+      "tc": [
+        "真夜舞蹈"
+      ],
+      "en": [
+        "Somber Dance"
+      ]
+    },
+    "tc": {
+      "observe": "第一下跳最遠玩家，第二下再打最近玩家。",
+      "why": "同一位無敵坦先成最遠、再成最近，其餘七人離開落點；實戰依坦職及技能安排。"
+    },
+    "en": {
+      "observe": "The first leap targets the farthest player; the second hit targets the closest.",
+      "why": "The same invulnerable tank baits both, first farthest then closest; the other seven leave the landing spot."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §1"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "morn",
+    "match": {
+      "tc": [
+        "死亡輪迴"
+      ],
+      "en": [
+        "Akh Morn"
+      ]
+    },
+    "tc": {
+      "observe": "這段日野採兩次 1:7，每次四下連擊。",
+      "why": "單吃坦要大減傷及盾，不能靠無敵；連擊未完全結束別換位或重疊兩圈。"
+    },
+    "en": {
+      "observe": "Hino uses two 1:7 sequences, each with four hits.",
+      "why": "The solo tank needs strong mitigation and shields, not invulnerability; hold groups until all hits end."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "afah",
+    "match": {
+      "tc": [
+        "無盡頓悟"
+      ],
+      "en": [
+        "Morn Afah"
+      ]
+    },
+    "tc": {
+      "observe": "全隊共同分攤，實戰同時核對兩王血量差。",
+      "why": "八人集中；兩王血量在結算時須控制於五個百分點內，走位練習不計輸出。"
+    },
+    "en": {
+      "observe": "The party stacks and the two boss HP values are checked in combat.",
+      "why": "Gather all eight and keep the bosses within five percentage points of HP; movement practice does not simulate DPS."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §2"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-assign",
+    "match": {
+      "tc": [
+        "時間結晶・分配"
+      ],
+      "en": [
+        "Crystallize Time · assign"
+      ]
+    },
+    "tc": {
+      "observe": "看自己紅冰、紅風或四種藍色之一，並辨認紫線砂漏對角。",
+      "why": "紅色用龍頭解除、藍色用白床解除；依同類優先度與藍色宏號分工，並不按職位硬鎖。"
+    },
+    "en": {
+      "observe": "Read your red ice, red wind or one of four blue debuffs and identify the purple hourglass diagonal.",
+      "why": "Red cleanses by touching dragon heads; blue cleanses via white puddles. Assign by same-type priority and blue macro numbers, not fixed jobs."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-water",
+    "match": {
+      "tc": [
+        "黃線砂漏"
+      ],
+      "en": [
+        "Yellow hourglass"
+      ]
+    },
+    "tc": {
+      "observe": "黃線砂漏先爆，南紫側三藍與紅風組四人水花。",
+      "why": "四人分攤時別靠冰環或錯把紅風吹人的位置當安區；北紫藍暗炎單獨留外。"
+    },
+    "en": {
+      "observe": "Yellow hourglasses explode first; three blues and the south-purple red wind share Water.",
+      "why": "Resolve a four-player stack, keeping the upcoming ice and wind geometry in mind; the north-purple blue eruption stays separate."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-ice-head",
+    "match": {
+      "tc": [
+        "紅冰接龍頭"
+      ],
+      "en": [
+        "Red ice touches dragon heads"
+      ]
+    },
+    "tc": {
+      "observe": "龍頭移動，紅冰需接觸實際龍鼻解除紅色即死狀態。",
+      "why": "龍頭爆炸很大且留下白床；隔離隊友及北方碎片，讓四名藍色稍後各用一床。"
+    },
+    "en": {
+      "observe": "Dragon heads move; red ice must contact the actual heads to cleanse fatal red debuffs.",
+      "why": "The contact creates a large explosion and cleanse puddle; isolate it from teammates and the northern fragment."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-wind-ice",
+    "match": {
+      "tc": [
+        "黑暗大暴雪・黑暗大勁風"
+      ],
+      "en": [
+        "Dark Blizzard III · Dark Aero"
+      ]
+    },
+    "tc": {
+      "observe": "冰封施放圓環，紅風把身旁玩家沿離開自己的方向推走，藍暗炎獨自結算。",
+      "why": "三藍站在紅風朝北紫的內側才可被吹往下一安區；冰環確實結束後才跑。"
+    },
+    "en": {
+      "observe": "Ice creates a donut, red wind pushes nearby players away from its own position, and blue eruption resolves alone.",
+      "why": "The three blues stand toward north purple relative to their wind player so they land in the next safe area; wait for ice to resolve before running."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-holy",
+    "match": {
+      "tc": [
+        "黑暗神聖・無線"
+      ],
+      "en": [
+        "Unholy Darkness · untethered"
+      ]
+    },
+    "tc": {
+      "observe": "無線砂漏次之爆炸，北紫組要分攤神聖。",
+      "why": "至少五人分攤；紅冰需先解除，而紅風要留意自己的龍頭時機及周圍玩家。"
+    },
+    "en": {
+      "observe": "Untethered hourglasses explode next, while the north-purple group shares Holy.",
+      "why": "At least five players stack; red ice must already cleanse, and red wind must watch dragon timing and nearby players."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-wind-head",
+    "match": {
+      "tc": [
+        "紅風接龍頭"
+      ],
+      "en": [
+        "Red wind touches dragon head"
+      ]
+    },
+    "tc": {
+      "observe": "尚未解除的紅風需接觸龍頭，已解除者不要再碰。",
+      "why": "避免爆炸打到隊友、碎片或錯用別人龍頭，讓白床留給藍色。"
+    },
+    "en": {
+      "observe": "Uncleansed red wind players must touch a dragon head; those already cleansed should not touch another.",
+      "why": "Keep contact explosions away from teammates and the fragment, reserving white puddles for blue players."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §3"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-wave-purple",
+    "match": {
+      "tc": [
+        "光之巨浪・東西 1 ＋ 紫"
+      ],
+      "en": [
+        "Tidal Light · E/W 1 + purple"
+      ]
+    },
+    "tc": {
+      "observe": "第一道東西光浪與紫線砂漏同時段結算。",
+      "why": "先同時避開兩個危險來源；之後藍色要在光浪之間取得自己白床。"
+    },
+    "en": {
+      "observe": "The first east/west wave overlaps the purple hourglass timing.",
+      "why": "Dodge both danger sources first; then blues must collect their assigned cleanse puddles between waves."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-wave",
+    "match": {
+      "tc": [
+        "光之巨浪"
+      ],
+      "en": [
+        "Tidal Light"
+      ]
+    },
+    "tc": {
+      "observe": "東西與南北兩組長條光浪依次推進；要注意兩組可能同期。",
+      "why": "藍色須在解除床仍可使用時通過，紅色及已解除者不可浪費白床；移動路線也不能踩浪。"
+    },
+    "en": {
+      "observe": "East/west and north/south wave sets sweep in sequence and can overlap in time.",
+      "why": "Uncleansed blues collect still-available puddles; reds and cleansed blues must not consume them. Avoid the full wave route, not just the endpoint."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-y",
+    "match": {
+      "tc": [
+        "回返・Y字"
+      ],
+      "en": [
+        "Return · Y formation"
+      ]
+    },
+    "tc": {
+      "observe": "以第二波光浪的來向（南北波）定相對北，先確認八人是否已解除。",
+      "why": "記錄 Y 字要讓兩次重傷首位都是坦克，並保留第二下擊退的落地空間。"
+    },
+    "en": {
+      "observe": "Use the north/south wave’s origin as relative north and ensure all eight fatal debuffs are cleansed.",
+      "why": "Record a Y that puts tanks first for both heavy hits and leaves room for the second knockback."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-wing1",
+    "match": {
+      "tc": [
+        "神聖之翼一"
+      ],
+      "en": [
+        "Hallowed Wings 1"
+      ]
+    },
+    "tc": {
+      "observe": "回返後角色處於暈眩；第一翼從東西側擊退。",
+      "why": "事先使用防擊退才能保留 Y 字站位，讓第一下較重承傷由坦克承受。"
+    },
+    "en": {
+      "observe": "After Return, players are stunned; the first wing knocks from east or west.",
+      "why": "Pre-applied knockback immunity preserves the recorded Y and keeps a tank first for the heavier hit."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-wing2",
+    "match": {
+      "tc": [
+        "神聖之翼二"
+      ],
+      "en": [
+        "Hallowed Wings 2"
+      ]
+    },
+    "tc": {
+      "observe": "第二翼從南北側來，此時防擊退已失效。",
+      "why": "先前 Y 字位置必須留向對側的空間，否則暈眩中無法修正出界。"
+    },
+    "en": {
+      "observe": "The second wing knocks from north or south after immunity expires.",
+      "why": "The recorded Y must leave landing distance toward the opposite side; stunned players cannot fix an out-of-bounds landing."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p4",
+    "id": "ct-end",
+    "match": {
+      "tc": [
+        "時間結晶結束"
+      ],
+      "en": [
+        "Crystallize Time complete"
+      ]
+    },
+    "tc": {
+      "observe": "時間結晶結束後兩王返回場中。",
+      "why": "重新安排兩坦仇恨及團隊血量，準備第二次 1:7，別把走位成功當成血量已滿。"
+    },
+    "en": {
+      "observe": "Both bosses return to center after Crystallize Time.",
+      "why": "Restore enmity assignments and party HP before the second 1:7; clean movement does not automatically restore health."
+    },
+    "source": "src/content/raids/fru/guide/p4.md — §4"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "blade-split",
+    "match": {
+      "tc": [
+        "波動 8／左右分組"
+      ],
+      "en": [
+        "pulse 8 / split groups"
+      ]
+    },
+    "tc": {
+      "observe": "最後地火仍在移動，王的面向已鎖定。",
+      "why": "確認王頭再分左右，保持兩個四人組不同側，同時避開最後波動。"
+    },
+    "en": {
+      "observe": "The last moving pulses remain active and the boss facing is locked.",
+      "why": "Read boss facing before splitting into two four-player sides, while avoiding the final pulse."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 光塵之劍 → 死亡輪迴"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "blade-lines",
+    "match": {
+      "tc": [
+        "六線現形"
+      ],
+      "en": [
+        "six lines appear"
+      ]
+    },
+    "tc": {
+      "observe": "六條交叉線形成三對，先亮的一對從兩端之一開始。",
+      "why": "先找皇冠側集合，等實際第一對亮起才決定移動方向，勿背固定場標。"
+    },
+    "en": {
+      "observe": "Six intersecting lines form three pairs; one end pair glows first.",
+      "why": "Gather at the crown side and read the first glowing pair before deciding movement; avoid memorizing absolute marks."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 光塵之劍 → 死亡輪迴"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "blade-pulse",
+    "match": {
+      "tc": [
+        "波動 "
+      ],
+      "en": [
+        " · pulse "
+      ]
+    },
+    "tc": {
+      "observe": "每組光暗波動沿各自方向推進，後續組會與先前波動重疊。",
+      "why": "等實際爆炸再進入剛炸過的菱形，利用騰出空間；別只追著安全提示點而穿越新波動。"
+    },
+    "en": {
+      "observe": "Each light/dark pulse moves in its own direction while later pairs overlap earlier moving pulses.",
+      "why": "Wait for actual explosions before entering a vacated diamond; do not cross a new pulse simply to reach a marked location."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 光塵之劍 → 死亡輪迴"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "akh",
+    "match": {
+      "tc": [
+        "死亡輪迴"
+      ],
+      "en": [
+        "Akh Morn"
+      ]
+    },
+    "tc": {
+      "observe": "王朝 MT 鎖定面向後，左右側各隨機點一人四人分攤。",
+      "why": "相對王頭左為 MT 組、右為 ST 組；離開身位分界並保持兩圈不重疊。"
+    },
+    "en": {
+      "observe": "After the boss locks facing toward MT, a player on each side receives a four-player stack.",
+      "why": "Use MT group left and ST group right relative to boss facing; cross the dividing line fully and avoid stack overlap."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 死亡輪迴"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "wing2",
+    "match": {
+      "tc": [
+        "／第二塔"
+      ],
+      "en": [
+        " / second tower"
+      ]
+    },
+    "tc": {
+      "observe": "第二翼與第二塔接近同時結算；MT 與 ST 已交換引斬／死刑責任。",
+      "why": "D1/D2 移往剛掃過的塔側，D3/D4 留原待機側；注意最近／最遠死刑不能掃到塔內隊友。"
+    },
+    "en": {
+      "observe": "The second wing and second tower resolve close together; MT and ST have exchanged cleave and buster roles.",
+      "why": "D1/D2 move to the just-cleaved tower side, D3/D4 remain on their waiting side; keep nearest/farthest busters away from towers."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "wing-light",
+    "match": {
+      "tc": [
+        "光先・遠線"
+      ],
+      "en": [
+        "Light first · far tether"
+      ]
+    },
+    "tc": {
+      "observe": "光翼先亮，會掃王左側加前側，另點最遠玩家死刑。",
+      "why": "第一斬由 MT 引，ST 站遠接死刑；雙補站第一塔安全側，DPS 等在另一安全塔側。"
+    },
+    "en": {
+      "observe": "Light glows first: it cleaves boss-left and front, with a separate farthest-player buster.",
+      "why": "MT baits the first cleave and ST takes the far buster; healers soak the safe half of first tower while DPS wait at the safe tower side."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "wing-dark",
+    "match": {
+      "tc": [
+        "暗先・近線"
+      ],
+      "en": [
+        "Dark first · near tether"
+      ]
+    },
+    "tc": {
+      "observe": "暗翼先亮，會掃王右側加前側，另點最近玩家死刑。",
+      "why": "第一斬由 MT 引，ST 靠王接死刑；雙補站第一塔安全側，DPS 在另一安全塔側待機。"
+    },
+    "en": {
+      "observe": "Dark glows first: it cleaves boss-right and front, with a separate nearest-player buster.",
+      "why": "MT baits the first cleave and ST takes the near buster; healers soak the safe half of first tower while DPS wait on the other safe side."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "tower3",
+    "match": {
+      "tc": [
+        "覆樂園・第三塔"
+      ],
+      "en": [
+        "Paradise Regained · third tower"
+      ]
+    },
+    "tc": {
+      "observe": "最後一座塔仍需獨立結算；之前踩塔者已有易傷。",
+      "why": "未踩塔者維持站位直到爆炸，不要跟著其他人提前離開。"
+    },
+    "en": {
+      "observe": "The final tower resolves separately; previous soakers have vulnerability.",
+      "why": "Players who have not soaked yet hold the position until resolution instead of leaving early."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "swap-back",
+    "match": {
+      "tc": [
+        "MT接回仇恨"
+      ],
+      "en": [
+        "MT takes aggro back"
+      ]
+    },
+    "tc": {
+      "observe": "兩翼與三塔處理完畢。",
+      "why": "MT 接回主仇，讓下一個星靈之劍的王頭與兩組排列一致；實際仇恨不在模擬計算。"
+    },
+    "en": {
+      "observe": "Both wings and all three towers have finished.",
+      "why": "MT takes enmity back to establish facing for Polarizing Strikes; actual enmity is not simulated."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "tower-init",
+    "match": {
+      "tc": [
+        "覆樂園 1・讀條",
+        "覆樂園 2・讀條",
+        "第一塔辨位"
+      ],
+      "en": [
+        "Paradise Regained 1 · cast",
+        "Paradise Regained 2 · cast",
+        "first tower orientation"
+      ]
+    },
+    "tc": {
+      "observe": "三塔相隔 120°，第一座方向不固定。",
+      "why": "第一座定為相對 6 點，對面為 12 點；先讀首塔才決定兩坦、補師及 DPS 分工。"
+    },
+    "en": {
+      "observe": "Three towers are spaced 120° apart; the first direction is variable.",
+      "why": "Set the first tower as relative six o’clock and its opposite as twelve to orient the tank, healer and DPS assignments."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "polar-dodge",
+    "match": {
+      "tc": [
+        "次殘留光暗波動"
+      ],
+      "en": [
+        "lingering light/dark pulses"
+      ]
+    },
+    "tc": {
+      "observe": "每輪兩條線分攤後原方向還會再爆一次。",
+      "why": "先躲進兩線之間，等殘留爆完再按下一輪站位；已擋槍者之後永久交換色組。"
+    },
+    "en": {
+      "observe": "Both original line directions strike again after each stack.",
+      "why": "Dodge between the lines, then reform after lingering hits; previous first soakers permanently switch color groups."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 星靈之劍"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "polar-line",
+    "match": {
+      "tc": [
+        "次直線分攤"
+      ],
+      "en": [
+        "line stack"
+      ]
+    },
+    "tc": {
+      "observe": "兩側各一名隨機玩家決定直線方向，真正最靠王的人獲同色耐性下降。",
+      "why": "按坦、近、遠、補依序首位輪替；已擋槍者改去對面吃相反色，後三人須排成同線。"
+    },
+    "en": {
+      "observe": "One player on each side determines the line direction; the actual nearest hit receives same-color vulnerability.",
+      "why": "Rotate tanks, melee, ranged and healers through first position. Previous soakers move to the opposite color; rear players line up behind."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 星靈之劍"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "pandora",
+    "match": {
+      "tc": [
+        "潘朵拉魔盒"
+      ],
+      "en": [
+        "Pandora's Box"
+      ]
+    },
+    "tc": {
+      "observe": "第一次星靈之劍後為重團傷。",
+      "why": "按隊伍安排由坦克 LB3 覆蓋傷害；實際生效時機以詠唱條為準，不依模擬秒數死背。"
+    },
+    "en": {
+      "observe": "A heavy raidwide follows the first Polarizing Strikes sequence.",
+      "why": "Use the assigned tank LB3 to cover the hit; time it from the real cast bar rather than memorizing trainer seconds."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 潘朵拉魔盒與失樂園"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "enrage",
+    "match": {
+      "tc": [
+        "失樂園"
+      ],
+      "en": [
+        "Paradise Lost"
+      ]
+    },
+    "tc": {
+      "observe": "最終失樂園是火力檢查；琳與蓋婭會補充 LB。",
+      "why": "三格已滿時指定近戰立即 LB3，其餘持續輸出。模擬只練操作，不代表實戰通關。"
+    },
+    "en": {
+      "observe": "Paradise Lost is the final DPS check; Ryne and Gaia replenish LB.",
+      "why": "When all three bars are full, assigned melee uses LB3 immediately while others keep attacking. Practice alone is not a real clear."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 潘朵拉魔盒與失樂園"
+  },
+  {
+    "raid": "fru",
+    "phase": "p5",
+    "id": "blade-raidwide",
+    "match": {
+      "tc": [
+        "光塵之劍 1・全體傷害",
+        "光塵之劍 2・全體傷害",
+        "光塵之劍 3・全體傷害"
+      ],
+      "en": [
+        "Fulgent Blade 1 · raidwide",
+        "Fulgent Blade 2 · raidwide",
+        "Fulgent Blade 3 · raidwide"
+      ]
+    },
+    "tc": {
+      "observe": "光塵之劍先施放物理團傷，再顯示地火交叉線。",
+      "why": "團傷安排減傷和治療；接著以場上線形而不是固定場標定方向。"
+    },
+    "en": {
+      "observe": "Fulgent Blade starts with a physical raidwide before the intersecting lines appear.",
+      "why": "Plan healing and mitigation, then orient by the actual line geometry rather than fixed marks."
+    },
+    "source": "src/content/raids/fru/guide/p5.md — 光塵之劍"
+  }
+]

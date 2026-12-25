@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 // Regression: the portal can switch theme before the child module has booted.
 // This is a real same-origin portal iframe, not an injected synthetic storage event.
 import assert from 'node:assert/strict';
@@ -42,7 +43,7 @@ try{for(const locale of ['tc','en']){
  await frame.select('#mode','teaching');await frame.click('#start');await frame.waitForFunction(()=>window.__TEA_P3_3D__.snapshot().paused);const before=await frame.evaluate(()=>window.__TEA_P3_3D__.snapshot());await page.click('.theme-toggle');await frame.waitForFunction(()=>document.documentElement.dataset.theme==='light');let after=await frame.evaluate(()=>window.__TEA_P3_3D__.snapshot());assert.equal(after.t,before.t);assert.equal(after.paused,true);assert.deepEqual(after.actors,before.actors);assert.equal(await page.$eval('.workshop-game-frame',e=>e.src),oldSrc);
  // Resume after the actual portal theme toggle, exercise trusted keyboard input
  // in the iframe. A missing movement declaration used to silently break keys.
- await frame.click('#continue');await (await frame.$('#fallback')).focus();
+ await reachLessonAction(frame,'#coach');await frame.click('#continue');await (await frame.$('#fallback')).focus();
  let pos=await frame.evaluate(()=>window.__TEA_P3_3D__.snapshot().actors[0].p);
  await page.keyboard.down('w');await frame.waitForFunction(y=>window.__TEA_P3_3D__.snapshot().actors[0].p[1]<y-.1,{},pos[1]);await page.keyboard.up('w');
  pos=await frame.evaluate(()=>window.__TEA_P3_3D__.snapshot().actors[0].p);

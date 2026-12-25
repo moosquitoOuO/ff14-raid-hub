@@ -1,3 +1,4 @@
+import {reachLessonAction} from './lesson-action-helper.mjs';
 // Actual built portal entries, teaching overlay and targets, without injecting
 // simulator positions or bypassing its real decision pauses.
 import assert from 'node:assert/strict';
@@ -51,7 +52,7 @@ try{
       console.log(locale||'TC',three?'3D':'2D','actual portal stack teaching target',lesson.target,lesson.text);
       break;
     }
-    await f.click(go);
+    await reachLessonAction(f,card);await f.click(go);
     // 3D real projected clicks follow the teaching point after each pause.
     if(three&&lesson.target){const point=await f.evaluate(([x,y])=>window.__FRU_3D__.project(x,y),lesson.target),ib=await(await p.$('iframe')).boundingBox();if(point)await p.mouse.click(ib.x+point.x,ib.y+point.y);}
    }
