@@ -1,5 +1,12 @@
 [
   {
+    "id": "privacy-friendly-visit-analytics",
+    "date": "2026-12-25",
+    "category": "feature",
+    "tc": "新增免費 Cloudflare Web Analytics 供站主查看公開網站造訪與載入效能。僅統計符合條件的正式入口載入，不追蹤個別訪客、不送出回報或許願內容，並於頁尾揭露用途。",
+    "en": "Add free Cloudflare Web Analytics for private site-owner access to public site visits and loading performance. Count eligible production document entries only, without tracking individual visitors or sending feedback or wishing well contents. Disclose the purpose in the footer."
+  },
+  {
     "id": "raid-coaching-clarity-review-20261225",
     "date": "2026-12-25",
     "category": "fix",

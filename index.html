@@ -56,5 +56,28 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Cloudflare Web Analytics (opt-in by the site owner): document entries only. -->
+    <script>
+      (function () {
+        // Restrict this public beacon to the two production portal documents.
+        // Embedded trainers, previews, automation and direct form links are out of scope.
+        if (window.self !== window.top || navigator.webdriver === true) return;
+        if (location.origin !== "https://moosquitoouo.github.io") return;
+        if (!["/ff14-raid-hub/", "/ff14-raid-hub/en/"].includes(location.pathname)) return;
+        const publicRoute = /^(?:#\/)?$|^#\/(?:gallery|category\/(?:ultimate|savage(?:\/(?:arcadion|other))?)|raid\/(?:tea|uwu|dsr|top|fru|m[5-8]s)(?:\/p[1-7][0-9ab]?(?:\/(?:guide|sim))?)?|workshop\/(?:tea1211|tea-p[1-4]|uwu-p[2-5]|fru-p(?:[1-5]|25))-3d)\/?$/;
+        if (location.search || !publicRoute.test(location.hash)) return;
+        if (document.getElementById("raid-hub-web-analytics")) return;
+        const beacon = document.createElement("script");
+        beacon.id = "raid-hub-web-analytics";
+        beacon.type = "module";
+        beacon.async = true;
+        beacon.referrerPolicy = "origin";
+        beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        // Public Web Analytics site token, not a secret API token.
+        // No SPA route sampling: one eligible document load, not every hash transition.
+        beacon.setAttribute("data-cf-beacon", '{"token":"ecca18151f7b443bb43d0939501adcfc","spa":false}');
+        document.body.appendChild(beacon);
+      })();
+    </script>
   </body>
 </html>
