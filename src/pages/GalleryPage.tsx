@@ -1,8 +1,7 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { galleryPhotos, galleryAsset } from "../data/gallery";
 import { assetUrl } from "../lib/assetUrl";
-import { siteConfig } from "../data/siteConfig";
 
 function GalleryDialog({ index, onChange, onClose }: { index: number; onChange: (index: number) => void; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -62,19 +61,30 @@ export function GalleryPage() {
 
   return <main className="page gallery-page">
     <Link className="back-link" to="/">返回副本總覽</Link>
-    <section className="hero-panel gallery-heading">
-      <span className="eyebrow">{siteConfig.raidGroupName}</span>
-      <h1>固定團留影</h1>
-      <p className="lede">除了攻略與練習，也留下每一次並肩作戰的瞬間。</p>
+    <header className="gallery-heading">
+      <div>
+        <h1>固定團留影</h1>
+        <p className="lede">除了攻略與練習，也留下每一次並肩作戰的瞬間。</p>
+      </div>
       <p className="gallery-total">共 {galleryPhotos.length} 張照片</p>
-    </section>
+    </header>
     <div className="gallery-grid">
-      {galleryPhotos.map((photo, i) => <button className="gallery-item" type="button" key={photo.id}
-        onClick={() => setSelected(i)} aria-label={`放大檢視固定團留影 ${i + 1}`}>
-        <img src={assetUrl(galleryAsset(photo, "thumb"))}
-          width={photo.width} height={photo.height} alt={`固定團留影 ${i + 1}`} loading="lazy" decoding="async" />
-        <span className="gallery-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-      </button>)}
+      {galleryPhotos.reduce<Array<Array<{ photo: typeof galleryPhotos[number]; index: number }>>>((rows, photo, index) => {
+        const row = rows.at(-1);
+        if (!row || row.length >= (rows.length % 2 === 1 ? 2 : 3)) rows.push([]);
+        rows.at(-1)!.push({ photo, index });
+        return rows;
+      }, []).map(row => <div className="gallery-spread" key={row[0].photo.id}>
+        {row.map(({ photo, index: i }) => <button className="gallery-item" type="button" key={photo.id}
+          style={{ "--gallery-ratio": photo.width / photo.height, "--gallery-tint": photo.color.join(",") } as CSSProperties}
+          onClick={() => setSelected(i)} aria-label={`放大檢視固定團留影 ${i + 1}`}>
+          <img src={assetUrl(galleryAsset(photo, "thumb"))}
+            srcSet={`${assetUrl(galleryAsset(photo, "thumb"))} 480w, ${assetUrl(galleryAsset(photo, "display"))} 1120w`}
+            sizes={row.length === 2 ? "(max-width: 620px) 95vw, 46vw" : "(max-width: 620px) 95vw, 30vw"}
+            width={photo.width} height={photo.height} alt={`固定團留影 ${i + 1}`} loading="lazy" decoding="async" />
+          <span className="gallery-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+        </button>)}
+      </div>)}
     </div>
     {selected !== null && <GalleryDialog index={selected} onChange={setSelected} onClose={() => setSelected(null)} />}
   </main>;
