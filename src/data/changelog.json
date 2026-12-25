@@ -1,5 +1,19 @@
 [
   {
+    "id": "lina-guided-diagrams",
+    "date": "2026-12-25",
+    "category": "feature",
+    "tc": "璃娜教學加入與機制配對的原攻略圖例、雙語圖說與放大檢視；新增四種璃娜姿勢，回報頁也加入聆聽形象。翻頁及查看圖例期間保持暫停。",
+    "en": "Add matching guide illustrations, bilingual captions and an enlarged view to Lina’s tutorials; add four teaching poses and the listening portrait to the feedback page. Simulation time remains paused while reading."
+  },
+  {
+    "id": "workshop-centered-fullscreen",
+    "date": "2026-12-25",
+    "category": "interface",
+    "tc": "整理全站 3D 全螢幕排版，讓絕亞 P4、絕神兵與絕伊甸的場地及側欄置中排列，窄視窗採直向布局。",
+    "en": "Center the arena and bounded HUD in fullscreen for TEA P4, UWU and FRU 3D trainers, with a stacked layout in narrow windows."
+  },
+  {
     "id": "lina-lesson-pages",
     "date": "2026-12-25",
     "category": "feature",

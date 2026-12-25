@@ -1,1 +1,19 @@
-{"translations": {"先看什麼": "What to look for", "為什麼這樣處理": "Why it works", "現在怎麼走": "Your positioning", "上一步": "Previous", "下一步": "Next", "時間已暫停": "Time paused", "正在載入機制解說…": "Loading mechanic explanation…", "機制詳解暫時無法載入，以下仍是原有走位提示。": "The mechanic explanation is unavailable. The original positioning instruction is still here.", "這個提示暫未配對到機制詳解，以下保留原有走位提示。": "No matching mechanic explanation yet. The original positioning instruction is still here."}}
+{
+  "translations": {
+    "先看什麼": "What to look for",
+    "為什麼這樣處理": "Why it works",
+    "現在怎麼走": "Your positioning",
+    "上一步": "Previous",
+    "下一步": "Next",
+    "時間已暫停": "Time paused",
+    "正在載入機制解說…": "Loading mechanic explanation…",
+    "機制詳解暫時無法載入，以下仍是原有走位提示。": "The mechanic explanation is unavailable. The original positioning instruction is still here.",
+    "這個提示暫未配對到機制詳解，以下保留原有走位提示。": "No matching mechanic explanation yet. The original positioning instruction is still here.",
+    "攻略圖例": "Guide illustration",
+    "攻略示意圖，並非本次隨機點名或實際畫面。": "This strategy illustration is schematic, not the current random assignment or actual encounter display.",
+    "放大圖例": "Enlarge illustration",
+    "返回機制解說": "Back to explanation",
+    "圖例暫時無法載入，文字解說仍可使用。": "The illustration is unavailable. You can continue reading the text.",
+    "放大圖例，可捲動查看": "Enlarged illustration; scroll to inspect"
+  }
+}

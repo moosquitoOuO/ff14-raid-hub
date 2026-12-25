@@ -19,7 +19,20 @@
       "observe": "The boss aims one cone at each player’s current direction.",
       "why": "Evenly spread the initial baits: later cones replay and rotate these directions."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §1"
+    "source": "src/content/raids/fru/guide/p1.md — §1",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-cyclonic.svg",
+        "tc": {
+          "alt": "暴風破八方引導、火分攤及雷散開",
+          "caption": "圖示由標準八方引導開始。火時坦補逆、DPS順；雷時全員順移，ST與遠程外拉。後兩輪按已引出的扇形判斷，並非重新瞄準。"
+        },
+        "en": {
+          "alt": "Cyclonic Break: clock positions, fire pairs, and lightning spreads",
+          "caption": "The diagram starts from standard clock positions. Fire: supports counterclockwise, DPS clockwise. Lightning: all clockwise; ST and ranged move outward. Read later cones from the original baits, not the current player positions."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -41,7 +54,20 @@
       "observe": "Read the red fire or blue lightning tell; the previous cones repeat.",
       "why": "Fire requires pairs, lightning requires personal spreads. Leave the previous cones with the appropriate formation."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §1"
+    "source": "src/content/raids/fru/guide/p1.md — §1",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-cyclonic.svg",
+        "tc": {
+          "alt": "暴風破八方引導、火分攤及雷散開",
+          "caption": "圖示由標準八方引導開始。火時坦補逆、DPS順；雷時全員順移，ST與遠程外拉。後兩輪按已引出的扇形判斷，並非重新瞄準。"
+        },
+        "en": {
+          "alt": "Cyclonic Break: clock positions, fire pairs, and lightning spreads",
+          "caption": "The diagram starts from standard clock positions. Fire: supports counterclockwise, DPS clockwise. Lightning: all clockwise; ST and ranged move outward. Read later cones from the original baits, not the current player positions."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -63,7 +89,20 @@
       "observe": "The baited cones rotate clockwise by half a clock spacing.",
       "why": "Your original clock positions now lie in the gaps between cones; the boss does not re-aim them."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §1"
+    "source": "src/content/raids/fru/guide/p1.md — §1",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-cyclonic.svg",
+        "tc": {
+          "alt": "暴風破八方引導、火分攤及雷散開",
+          "caption": "圖示由標準八方引導開始。火時坦補逆、DPS順；雷時全員順移，ST與遠程外拉。後兩輪按已引出的扇形判斷，並非重新瞄準。"
+        },
+        "en": {
+          "alt": "Cyclonic Break: clock positions, fire pairs, and lightning spreads",
+          "caption": "The diagram starts from standard clock positions. Fire: supports counterclockwise, DPS clockwise. Lightning: all clockwise; ST and ranged move outward. Read later cones from the original baits, not the current player positions."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -85,7 +124,20 @@
       "observe": "The previous cones have resolved and rotate another half clock spacing.",
       "why": "Move into a just-hit direction, using the space the cones have vacated."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §1"
+    "source": "src/content/raids/fru/guide/p1.md — §1",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-cyclonic.svg",
+        "tc": {
+          "alt": "暴風破八方引導、火分攤及雷散開",
+          "caption": "圖示由標準八方引導開始。火時坦補逆、DPS順；雷時全員順移，ST與遠程外拉。後兩輪按已引出的扇形判斷，並非重新瞄準。"
+        },
+        "en": {
+          "alt": "Cyclonic Break: clock positions, fire pairs, and lightning spreads",
+          "caption": "The diagram starts from standard clock positions. Fire: supports counterclockwise, DPS clockwise. Lightning: all clockwise; ST and ranged move outward. Read later cones from the original baits, not the current player positions."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -131,7 +183,20 @@
       "observe": "Each player watches one of eight clones in the fog; only ST and D4 swap clocks.",
       "why": "Separate observation positions cover every clone while keeping space for the tank marks."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §2"
+    "source": "src/content/raids/fru/guide/p1.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-utopia.svg",
+        "tc": {
+          "alt": "樂園絕技八方分身辨識及兩組T字站位",
+          "caption": "左圖示 ST／D4 交換與分身辨識；右圖只是西北／東南雷屬性的例子。其他安全方向按實際分身旋轉；火屬性改四人分攤。"
+        },
+        "en": {
+          "alt": "Utopian Sky: clone callouts and two T-shaped groups",
+          "caption": "The left panel shows the ST/D4 swap and clone reads. The right panel is only the NW/SE lightning example. Rotate to the actual safe directions; fire uses four-player stacks."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -153,7 +218,20 @@
       "observe": "Three raised-sword clones and their opposite directions will be covered by lines.",
       "why": "Signal inward only when your clone raises its sword or the opposite player signals; the two players left outside identify the safe pair."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §2"
+    "source": "src/content/raids/fru/guide/p1.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-utopia.svg",
+        "tc": {
+          "alt": "樂園絕技八方分身辨識及兩組T字站位",
+          "caption": "左圖示 ST／D4 交換與分身辨識；右圖只是西北／東南雷屬性的例子。其他安全方向按實際分身旋轉；火屬性改四人分攤。"
+        },
+        "en": {
+          "alt": "Utopian Sky: clone callouts and two T-shaped groups",
+          "caption": "The left panel shows the ST/D4 swap and clone reads. The right panel is only the NW/SE lightning example. Rotate to the actual safe directions; fire uses four-player stacks."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -175,7 +253,20 @@
       "observe": "Use the previously read fire or lightning element in the two opposite safe gaps.",
       "why": "Fire needs four-player stacks; lightning uses a T-shaped spread to separate circles within narrow gaps."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §2"
+    "source": "src/content/raids/fru/guide/p1.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-utopia.svg",
+        "tc": {
+          "alt": "樂園絕技八方分身辨識及兩組T字站位",
+          "caption": "左圖示 ST／D4 交換與分身辨識；右圖只是西北／東南雷屬性的例子。其他安全方向按實際分身旋轉；火屬性改四人分攤。"
+        },
+        "en": {
+          "alt": "Utopian Sky: clone callouts and two T-shaped groups",
+          "caption": "The left panel shows the ST/D4 swap and clone reads. The right panel is only the NW/SE lightning example. Rotate to the actual safe directions; fire uses four-player stacks."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -245,7 +336,20 @@
       "observe": "This narrow line runs north-south.",
       "why": "Dodge the initial hit, then read fire or lightning to decide whether to enter the lane for knockback or stay outward."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §3, §5"
+    "source": "src/content/raids/fru/guide/p1.md — §3, §5",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-halo.svg",
+        "tc": {
+          "alt": "光輪大小圓、擊退及回中四四分攤",
+          "caption": "圖例是火輪變大、西側為火的情形；實際依北方分身及小光輪缺口判斷。窄線落地後才進線吃擊退，光輪爆完回中分成北南兩組。"
+        },
+        "en": {
+          "alt": "Turn of the Heavens: large and small rings, knockback, and two stacks",
+          "caption": "Example: enlarged fire rings with fire to the west. Read the northern clone and gaps between the actual small rings instead. Enter after the narrow line resolves, then return inward for north/south stacks after the rings explode."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -267,7 +371,20 @@
       "observe": "Blastburn forces players away from the center axis.",
       "why": "Enter near the axis after the narrow hit, leaving room for the knockback; knockback immunity cannot replace positioning."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §3, §5"
+    "source": "src/content/raids/fru/guide/p1.md — §3, §5",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-halo.svg",
+        "tc": {
+          "alt": "光輪大小圓、擊退及回中四四分攤",
+          "caption": "圖例是火輪變大、西側為火的情形；實際依北方分身及小光輪缺口判斷。窄線落地後才進線吃擊退，光輪爆完回中分成北南兩組。"
+        },
+        "en": {
+          "alt": "Turn of the Heavens: large and small rings, knockback, and two stacks",
+          "caption": "Example: enlarged fire rings with fire to the west. Read the northern clone and gaps between the actual small rings instead. Enter after the narrow line resolves, then return inward for north/south stacks after the rings explode."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -289,7 +406,20 @@
       "observe": "Halos matching the north clone’s element become larger circles; the other four remain smaller.",
       "why": "Small circles still explode; use the gaps between them and return inward only after they resolve."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §3"
+    "source": "src/content/raids/fru/guide/p1.md — §3",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-halo.svg",
+        "tc": {
+          "alt": "光輪大小圓、擊退及回中四四分攤",
+          "caption": "圖例是火輪變大、西側為火的情形；實際依北方分身及小光輪缺口判斷。窄線落地後才進線吃擊退，光輪爆完回中分成北南兩組。"
+        },
+        "en": {
+          "alt": "Turn of the Heavens: large and small rings, knockback, and two stacks",
+          "caption": "Example: enlarged fire rings with fire to the west. Read the northern clone and gaps between the actual small rings instead. Enter after the narrow line resolves, then return inward for north/south stacks after the rings explode."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -311,7 +441,20 @@
       "observe": "Each of two marked players needs a four-player stack.",
       "why": "Hino splits tanks/healers north and DPS south, swapping if both marks are in one group. Regroup inward without overlapping stacks."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §3"
+    "source": "src/content/raids/fru/guide/p1.md — §3",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-halo.svg",
+        "tc": {
+          "alt": "光輪大小圓、擊退及回中四四分攤",
+          "caption": "圖例是火輪變大、西側為火的情形；實際依北方分身及小光輪缺口判斷。窄線落地後才進線吃擊退，光輪爆完回中分成北南兩組。"
+        },
+        "en": {
+          "alt": "Turn of the Heavens: large and small rings, knockback, and two stacks",
+          "caption": "Example: enlarged fire rings with fire to the west. Read the northern clone and gaps between the actual small rings instead. Enter after the narrow line resolves, then return inward for north/south stacks after the rings explode."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -339,7 +482,20 @@
       "observe": "Fire aims one shared outward cone at the nearest player; lightning aims three cones at the nearest three.",
       "why": "Odd tethers west and even east alternate damage to avoid vulnerability. Swap same-side tether holders after resolution."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §4"
+    "source": "src/content/raids/fru/guide/p1.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-fall.svg",
+        "tc": {
+          "alt": "罪壤斷西組雷扇及東組火扇例",
+          "caption": "兩個圖分別示範西一雷、東二火；實際四線顏色和人員皆隨機。先按奇西偶東分組，再依當輪顏色決定扇形。"
+        },
+        "en": {
+          "alt": "Fall of Faith: west lightning and east fire examples",
+          "caption": "The panels show the first west hit as lightning and the second east hit as fire. All four tether colors and targets vary. Assign odd tethers west and even east, then read the current color."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -361,7 +517,20 @@
       "observe": "Four tethers appear in sequence with variable colors and distinct targets.",
       "why": "Assign odd tethers west and even east; untethered players fill both sides by priority once all four are known."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §4"
+    "source": "src/content/raids/fru/guide/p1.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-fall.svg",
+        "tc": {
+          "alt": "罪壤斷西組雷扇及東組火扇例",
+          "caption": "兩個圖分別示範西一雷、東二火；實際四線顏色和人員皆隨機。先按奇西偶東分組，再依當輪顏色決定扇形。"
+        },
+        "en": {
+          "alt": "Fall of Faith: west lightning and east fire examples",
+          "caption": "The panels show the first west hit as lightning and the second east hit as fire. All four tether colors and targets vary. Assign odd tethers west and even east, then read the current color."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -383,7 +552,20 @@
       "observe": "Three towers require six players total; H1, H2 and D4 anchor north, middle and south.",
       "why": "Fill remaining slots with D1–D3 north to south; tanks remain opposite to keep Burn Marks away from towers."
     },
-    "source": "src/content/raids/fru/guide/p1.md — §5"
+    "source": "src/content/raids/fru/guide/p1.md — §5",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p1-towers.svg",
+        "tc": {
+          "alt": "北中南三塔分工及坦克對側示意",
+          "caption": "圖中是西側 1／3／2 塔的例子。塔側及人數可變；H1、H2、D4 固定北、中、南，D1–D3 由北往南補空缺，兩坦去對側。"
+        },
+        "en": {
+          "alt": "Three towers: north, middle, south and tanks opposite",
+          "caption": "This example has west-side towers requiring 1/3/2 players. Tower side and counts vary. H1/H2/D4 take north/middle/south; D1–D3 fill remaining slots north to south, and tanks take the opposite side."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -471,7 +653,20 @@
       "observe": "Read the first opposing icicles, your Frigid Stone mark, and the kick cast.",
       "why": "These three cues determine cone baits, circles and in/out positioning; clocks alone are insufficient."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §2"
+    "source": "src/content/raids/fru/guide/p2.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-dd.svg",
+        "tc": {
+          "alt": "鑽石星塵八方起始及 AC 首波冰柱範例",
+          "caption": "圖中第一波 AC、坦補有冰石只是其中一種組合。按本輪冰柱和自己是否被點冰石決定圈、扇位置；引扇組比放圈組靠王。"
+        },
+        "en": {
+          "alt": "Diamond Dust: starting clock spots and an A/C first-pillar example",
+          "caption": "A/C first pillars and ice markers on the supports are just one pattern. Read your actual marker and pillar order to choose circle or cone positions; cone baiters stay closer to the boss."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -495,7 +690,20 @@
       "observe": "Axe means out, scythe means in; the nearest four bait cones while the other four have Frigid Stone.",
       "why": "Unmarked players stay closer to separate the two attacks; wait for the kick to resolve before moving."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §2"
+    "source": "src/content/raids/fru/guide/p2.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-dd.svg",
+        "tc": {
+          "alt": "鑽石星塵八方起始及 AC 首波冰柱範例",
+          "caption": "圖中第一波 AC、坦補有冰石只是其中一種組合。按本輪冰柱和自己是否被點冰石決定圈、扇位置；引扇組比放圈組靠王。"
+        },
+        "en": {
+          "alt": "Diamond Dust: starting clock spots and an A/C first-pillar example",
+          "caption": "A/C first pillars and ice markers on the supports are just one pattern. Read your actual marker and pillar order to choose circle or cone positions; cone baiters stay closer to the boss."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -517,7 +725,20 @@
       "observe": "Frigid Stone resolves at players’ actual positions and determines later needle lines.",
       "why": "Marked players wait for their circles to land; clean baits preserve knockback landing space."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §2"
+    "source": "src/content/raids/fru/guide/p2.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-dd.svg",
+        "tc": {
+          "alt": "鑽石星塵八方起始及 AC 首波冰柱範例",
+          "caption": "圖中第一波 AC、坦補有冰石只是其中一種組合。按本輪冰柱和自己是否被點冰石決定圈、扇位置；引扇組比放圈組靠王。"
+        },
+        "en": {
+          "alt": "Diamond Dust: starting clock spots and an A/C first-pillar example",
+          "caption": "A/C first pillars and ice markers on the supports are just one pattern. Read your actual marker and pillar order to choose circle or cone positions; cone baiters stay closer to the boss."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -539,7 +760,31 @@
       "observe": "The first icicles have resolved; prepare for a radial knockback.",
       "why": "Land in the first icicle positions to avoid needles; immunity or starting too far out spoils the route."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §2"
+    "source": "src/content/raids/fru/guide/p2.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-dd.svg",
+        "tc": {
+          "alt": "鑽石星塵八方起始及 AC 首波冰柱範例",
+          "caption": "圖中第一波 AC、坦補有冰石只是其中一種組合。按本輪冰柱和自己是否被點冰石決定圈、扇位置；引扇組比放圈組靠王。"
+        },
+        "en": {
+          "alt": "Diamond Dust: starting clock spots and an A/C first-pillar example",
+          "caption": "A/C first pillars and ice markers on the supports are just one pattern. Read your actual marker and pillar order to choose circle or cone positions; cone baiters stay closer to the boss."
+        }
+      },
+      {
+        "path": "guides/fru/images/p2-ice.svg",
+        "tc": {
+          "alt": "擊退、四輪罪神聖與薄冰滑行位置圖",
+          "caption": "圖示 AC 首波及白琳在 C 的同軸例子；其餘方位需依實際白琳和擊退方向調整。留出正背軸滑冰路線，先讀雙劍技、避開視線與殘留地板。"
+        },
+        "en": {
+          "alt": "Knockback, four Holy stacks, and Thin Ice slide example",
+          "caption": "This depicts A/C first pillars and the aligned case with Ryne at C. Adapt to the actual Ryne and knockback directions. Preserve a front/back slide lane, read Twin Stillness/Twin Silence, and avoid gaze and lingering puddles."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -561,7 +806,31 @@
       "observe": "Later icicles and earlier Frigid Stone positions create danger.",
       "why": "Remain in the first-wave landing gap until needles resolve before starting the stack route."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §2"
+    "source": "src/content/raids/fru/guide/p2.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-dd.svg",
+        "tc": {
+          "alt": "鑽石星塵八方起始及 AC 首波冰柱範例",
+          "caption": "圖中第一波 AC、坦補有冰石只是其中一種組合。按本輪冰柱和自己是否被點冰石決定圈、扇位置；引扇組比放圈組靠王。"
+        },
+        "en": {
+          "alt": "Diamond Dust: starting clock spots and an A/C first-pillar example",
+          "caption": "A/C first pillars and ice markers on the supports are just one pattern. Read your actual marker and pillar order to choose circle or cone positions; cone baiters stay closer to the boss."
+        }
+      },
+      {
+        "path": "guides/fru/images/p2-ice.svg",
+        "tc": {
+          "alt": "擊退、四輪罪神聖與薄冰滑行位置圖",
+          "caption": "圖示 AC 首波及白琳在 C 的同軸例子；其餘方位需依實際白琳和擊退方向調整。留出正背軸滑冰路線，先讀雙劍技、避開視線與殘留地板。"
+        },
+        "en": {
+          "alt": "Knockback, four Holy stacks, and Thin Ice slide example",
+          "caption": "This depicts A/C first pillars and the aligned case with Ryne at C. Adapt to the actual Ryne and knockback directions. Preserve a front/back slide lane, read Twin Stillness/Twin Silence, and avoid gaze and lingering puddles."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -583,7 +852,20 @@
       "observe": "Each healer receives four stacks that leave dangerous ground; read Ryne’s position as well.",
       "why": "Move between hits based on her angle relative to the knockback axis to preserve the ice-slide route."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §2"
+    "source": "src/content/raids/fru/guide/p2.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-ice.svg",
+        "tc": {
+          "alt": "擊退、四輪罪神聖與薄冰滑行位置圖",
+          "caption": "圖示 AC 首波及白琳在 C 的同軸例子；其餘方位需依實際白琳和擊退方向調整。留出正背軸滑冰路線，先讀雙劍技、避開視線與殘留地板。"
+        },
+        "en": {
+          "alt": "Knockback, four Holy stacks, and Thin Ice slide example",
+          "caption": "This depicts A/C first pillars and the aligned case with Ryne at C. Adapt to the actual Ryne and knockback directions. Preserve a front/back slide lane, read Twin Stillness/Twin Silence, and avoid gaze and lingering puddles."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -605,7 +887,20 @@
       "observe": "The gaze comes from the other boss outside the arena, not Ryne herself.",
       "why": "Face away or the stun prevents the ice slide; avoid remaining puddles while doing so."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §2"
+    "source": "src/content/raids/fru/guide/p2.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-ice.svg",
+        "tc": {
+          "alt": "擊退、四輪罪神聖與薄冰滑行位置圖",
+          "caption": "圖示 AC 首波及白琳在 C 的同軸例子；其餘方位需依實際白琳和擊退方向調整。留出正背軸滑冰路線，先讀雙劍技、避開視線與殘留地板。"
+        },
+        "en": {
+          "alt": "Knockback, four Holy stacks, and Thin Ice slide example",
+          "caption": "This depicts A/C first pillars and the aligned case with Ryne at C. Adapt to the actual Ryne and knockback directions. Preserve a front/back slide lane, read Twin Stillness/Twin Silence, and avoid gaze and lingering puddles."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -627,7 +922,20 @@
       "observe": "Thin Ice locks the direction of the first movement; Ryne’s front and back define the next safe areas.",
       "why": "Check the route for remaining puddles before sliding; players already in front need not slide unnecessarily."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §2"
+    "source": "src/content/raids/fru/guide/p2.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-ice.svg",
+        "tc": {
+          "alt": "擊退、四輪罪神聖與薄冰滑行位置圖",
+          "caption": "圖示 AC 首波及白琳在 C 的同軸例子；其餘方位需依實際白琳和擊退方向調整。留出正背軸滑冰路線，先讀雙劍技、避開視線與殘留地板。"
+        },
+        "en": {
+          "alt": "Knockback, four Holy stacks, and Thin Ice slide example",
+          "caption": "This depicts A/C first pillars and the aligned case with Ryne at C. Adapt to the actual Ryne and knockback directions. Preserve a front/back slide lane, read Twin Stillness/Twin Silence, and avoid gaze and lingering puddles."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -649,7 +957,20 @@
       "observe": "Stillness is back first; Silence is front first. The second hit reverses the safe side.",
       "why": "Slide only after the first hit resolves; steering is impossible on ice, so check the full path, not just the endpoint."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §2"
+    "source": "src/content/raids/fru/guide/p2.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-ice.svg",
+        "tc": {
+          "alt": "擊退、四輪罪神聖與薄冰滑行位置圖",
+          "caption": "圖示 AC 首波及白琳在 C 的同軸例子；其餘方位需依實際白琳和擊退方向調整。留出正背軸滑冰路線，先讀雙劍技、避開視線與殘留地板。"
+        },
+        "en": {
+          "alt": "Knockback, four Holy stacks, and Thin Ice slide example",
+          "caption": "This depicts A/C first pillars and the aligned case with Ryne at C. Adapt to the actual Ryne and knockback directions. Preserve a front/back slide lane, read Twin Stillness/Twin Silence, and avoid gaze and lingering puddles."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -693,7 +1014,20 @@
       "observe": "The blue mirror copies the boss’s donut and cones simultaneously.",
       "why": "Separate the boss and mirror so each has its own four nearest players."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §3"
+    "source": "src/content/raids/fru/guide/p2.md — §3",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-mirrors.svg",
+        "tc": {
+          "alt": "藍鏡、王側及兩面紅鏡雙四人組引扇圖",
+          "caption": "藍鏡在南、紅鏡在北西只是例子。近戰組跟王或就近紅鏡，遠程組跟另一側；分開引扇並避免掃到另一面鏡。"
+        },
+        "en": {
+          "alt": "Blue mirror, boss, and red mirror four-player cone groups",
+          "caption": "The south blue mirror and north/west red mirrors are examples. Melee stay with the boss or take the nearer red mirror; ranged take the other side. Bait cones apart and away from the other mirror group."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -715,7 +1049,20 @@
       "observe": "Boss and blue mirror each use a donut and target their four nearest players.",
       "why": "Spread cones inside each group’s donut instead of concentrating all eight at one source."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §3"
+    "source": "src/content/raids/fru/guide/p2.md — §3",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-mirrors.svg",
+        "tc": {
+          "alt": "藍鏡、王側及兩面紅鏡雙四人組引扇圖",
+          "caption": "藍鏡在南、紅鏡在北西只是例子。近戰組跟王或就近紅鏡，遠程組跟另一側；分開引扇並避免掃到另一面鏡。"
+        },
+        "en": {
+          "alt": "Blue mirror, boss, and red mirror four-player cone groups",
+          "caption": "The south blue mirror and north/west red mirrors are examples. Melee stay with the boss or take the nearer red mirror; ranged take the other side. Bait cones apart and away from the other mirror group."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -737,7 +1084,20 @@
       "observe": "The red mirrors reflect the same donuts and four cones later.",
       "why": "Melee take the nearer red mirror (clockwise if tied), ranged the other; avoid aiming cones into teammates or the other mirror."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §3"
+    "source": "src/content/raids/fru/guide/p2.md — §3",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-mirrors.svg",
+        "tc": {
+          "alt": "藍鏡、王側及兩面紅鏡雙四人組引扇圖",
+          "caption": "藍鏡在南、紅鏡在北西只是例子。近戰組跟王或就近紅鏡，遠程組跟另一側；分開引扇並避免掃到另一面鏡。"
+        },
+        "en": {
+          "alt": "Blue mirror, boss, and red mirror four-player cone groups",
+          "caption": "The south blue mirror and north/west red mirrors are examples. Melee stay with the boss or take the nearer red mirror; ranged take the other side. Bait cones apart and away from the other mirror group."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -761,7 +1121,20 @@
       "observe": "One large orb means pair stacks; four small orbs mean eight personal circles.",
       "why": "Use mirror partners for the first cast and X pairs for the second. On individual spreads, everyone needs separation."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §3, §4"
+    "source": "src/content/raids/fru/guide/p2.md — §3, §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-banish.svg",
+        "tc": {
+          "alt": "強放逐單大球四組雙人及四小球八人散開",
+          "caption": "圖中雙人站位是第二次強放逐的 X 字配對；第一次大球須按紅鏡搭檔，不能照抄圖中角色。兩次四小球皆為八人散開。"
+        },
+        "en": {
+          "alt": "Banish: one large orb for pairs, four small orbs for eight spreads",
+          "caption": "The pair positions shown are the second Banish X-pattern partners. For the first large orb use red-mirror partners, not the illustrated roles. Four small orbs mean all eight spread in either cast."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -783,7 +1156,20 @@
       "observe": "Two players receive puddle marks while the other six form a tether ring.",
       "why": "Identify actual links and bait versus tower roles; avoid crossing lines during setup."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §4"
+    "source": "src/content/raids/fru/guide/p2.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-lr.svg",
+        "tc": {
+          "alt": "光暴排隊、六塔編號與②⑤、④⑥交換",
+          "caption": "圖例放圈點名 ST、D3，實際兩人隨機。去除圈者並調整北南各三人，按六塔編號完成②⑤、④⑥換位。"
+        },
+        "en": {
+          "alt": "Light Rampant: line-up, six tower numbers, and swaps 2/5 and 4/6",
+          "caption": "ST/D3 are example puddle baiters; the actual two targets vary. Remove them from the line-up, balance north and south to three linked players, and swap 2/5 and 4/6 using the tower numbering."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -805,7 +1191,20 @@
       "observe": "Remove the two puddle players and balance three tethered players north and south.",
       "why": "Hino’s tower order keeps linked players apart to prevent short tethers; puddle players do not soak these towers."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §4"
+    "source": "src/content/raids/fru/guide/p2.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-lr.svg",
+        "tc": {
+          "alt": "光暴排隊、六塔編號與②⑤、④⑥交換",
+          "caption": "圖例放圈點名 ST、D3，實際兩人隨機。去除圈者並調整北南各三人，按六塔編號完成②⑤、④⑥換位。"
+        },
+        "en": {
+          "alt": "Light Rampant: line-up, six tower numbers, and swaps 2/5 and 4/6",
+          "caption": "ST/D3 are example puddle baiters; the actual two targets vary. Remove them from the line-up, balance north and south to three linked players, and swap 2/5 and 4/6 using the tower numbering."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -849,7 +1248,20 @@
       "observe": "Two Powerful Light targets need four-player stacks, and the first three orbs are previewed.",
       "why": "Puddle players join around the outside and tethered players keep apart; resolve stacks before moving on actual orb explosions."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §4"
+    "source": "src/content/raids/fru/guide/p2.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-orbs.svg",
+        "tc": {
+          "alt": "兩批交錯光球爆炸及四人中央塔",
+          "caption": "只示意光球先後爆炸與中央塔；實際球位與過量光依本輪。先等第一批實際判定才移動，最後僅 2 層者踩中塔。"
+        },
+        "en": {
+          "alt": "Light Rampant: interleaved orb explosions and the central four-player tower",
+          "caption": "This shows the orb sequence and central tower concept, not this pull’s positions or stacks. Move after the first batch resolves; only players with two Lightsteeped stacks take the center tower."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -873,7 +1285,20 @@
       "observe": "Two sets of three orbs explode in sequence; glowing is not the same as resolved.",
       "why": "Wait for actual first explosions, then move around the edge into the freed space, avoiding second orbs and leftover puddles."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §4"
+    "source": "src/content/raids/fru/guide/p2.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-orbs.svg",
+        "tc": {
+          "alt": "兩批交錯光球爆炸及四人中央塔",
+          "caption": "只示意光球先後爆炸與中央塔；實際球位與過量光依本輪。先等第一批實際判定才移動，最後僅 2 層者踩中塔。"
+        },
+        "en": {
+          "alt": "Light Rampant: interleaved orb explosions and the central four-player tower",
+          "caption": "This shows the orb sequence and central tower concept, not this pull’s positions or stacks. Move after the first batch resolves; only players with two Lightsteeped stacks take the center tower."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -895,7 +1320,20 @@
       "observe": "Read whether you have two or three stacks of Lightsteeped.",
       "why": "Only the four two-stack players soak center to bring everyone to three; a three-stack soaker would exceed the safe total after House of Light."
     },
-    "source": "src/content/raids/fru/guide/p2.md — §4"
+    "source": "src/content/raids/fru/guide/p2.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p2-orbs.svg",
+        "tc": {
+          "alt": "兩批交錯光球爆炸及四人中央塔",
+          "caption": "只示意光球先後爆炸與中央塔；實際球位與過量光依本輪。先等第一批實際判定才移動，最後僅 2 層者踩中塔。"
+        },
+        "en": {
+          "alt": "Light Rampant: interleaved orb explosions and the central four-player tower",
+          "caption": "This shows the orb sequence and central tower concept, not this pull’s positions or stacks. Move after the first batch resolves; only players with two Lightsteeped stacks take the center tower."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -983,7 +1421,20 @@
       "observe": "Four light crystals occupy cardinals, four dark crystals intercardinals, with the Ice Veil in center.",
       "why": "Melee bait light-crystal circles and ranged aim dark-crystal cones outward; attack light crystals only. All dark crystals must survive for the later unlock."
     },
-    "source": "src/content/raids/fru/guide/p25.md — §1"
+    "source": "src/content/raids/fru/guide/p25.md — §1",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p25-crystals.svg",
+        "tc": {
+          "alt": "冰晶階段近戰光晶與遠程暗晶分工",
+          "caption": "正點光晶由近戰組引圓並攻擊；斜點暗晶由遠程組向外引扇。圖示初始分工，落圈與引扇仍按實際位置判定；四暗晶必須留活。"
+        },
+        "en": {
+          "alt": "Crystal phase: melee light crystals and ranged dark crystals",
+          "caption": "Melee bait circles and attack cardinal light crystals; ranged bait outward cones from intercardinal dark crystals. The diagram shows assignments, but actual positions determine baits. Keep all four dark crystals alive."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1005,7 +1456,20 @@
       "observe": "Light crystals lock circles at their closest players; dark crystals aim cones at their nearest players.",
       "why": "Separate melee and ranged baits; dark cones must not cover light crystals or center."
     },
-    "source": "src/content/raids/fru/guide/p25.md — §1"
+    "source": "src/content/raids/fru/guide/p25.md — §1",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p25-crystals.svg",
+        "tc": {
+          "alt": "冰晶階段近戰光晶與遠程暗晶分工",
+          "caption": "正點光晶由近戰組引圓並攻擊；斜點暗晶由遠程組向外引扇。圖示初始分工，落圈與引扇仍按實際位置判定；四暗晶必須留活。"
+        },
+        "en": {
+          "alt": "Crystal phase: melee light crystals and ranged dark crystals",
+          "caption": "Melee bait circles and attack cardinal light crystals; ranged bait outward cones from intercardinal dark crystals. The diagram shows assignments, but actual positions determine baits. Keep all four dark crystals alive."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1027,7 +1491,20 @@
       "observe": "Hiemal Storm has locked the earlier circle position.",
       "why": "Step aside after the tell, leaving space to return for the next bait."
     },
-    "source": "src/content/raids/fru/guide/p25.md — §1"
+    "source": "src/content/raids/fru/guide/p25.md — §1",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p25-crystals.svg",
+        "tc": {
+          "alt": "冰晶階段近戰光晶與遠程暗晶分工",
+          "caption": "正點光晶由近戰組引圓並攻擊；斜點暗晶由遠程組向外引扇。圖示初始分工，落圈與引扇仍按實際位置判定；四暗晶必須留活。"
+        },
+        "en": {
+          "alt": "Crystal phase: melee light crystals and ranged dark crystals",
+          "caption": "Melee bait circles and attack cardinal light crystals; ranged bait outward cones from intercardinal dark crystals. The diagram shows assignments, but actual positions determine baits. Keep all four dark crystals alive."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1115,7 +1592,20 @@
       "observe": "Read Dark Fire III duration and your macro mark; relative north is the lone yellow tether at the top of the Y.",
       "why": "Early Fire players drop personal circles outside; the rest gather for Unholy Darkness, then still need to handle Returns and hourglasses."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §2"
+    "source": "src/content/raids/fru/guide/p3.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-hourglass.svg",
+        "tc": {
+          "alt": "八個沙漏、三波線色、相對北與宏席位",
+          "caption": "先把 Y 字頂端的單獨黃線當相對北，再按早①／②／③、中①／②、晚①／②／③及冰封分配找自己的點。圖可旋轉，不代表本輪固定 A 或固定角色。"
+        },
+        "en": {
+          "alt": "Ultimate Relativity: eight hourglasses, three tether waves, relative north, and macro slots",
+          "caption": "Use the lone yellow tether at the top of the Y as relative north, then identify your early, mid, late, or ice macro slot. Rotate the diagram; it does not lock this pull to A or assign fixed roles."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1137,7 +1627,20 @@
       "observe": "Middle Fire resolves now, with a donut around the central ice player.",
       "why": "Middle Fire spreads away; the rest gather close to the ice player inside the donut and share Unholy Darkness."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §2"
+    "source": "src/content/raids/fru/guide/p3.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-hourglass.svg",
+        "tc": {
+          "alt": "八個沙漏、三波線色、相對北與宏席位",
+          "caption": "先把 Y 字頂端的單獨黃線當相對北，再按早①／②／③、中①／②、晚①／②／③及冰封分配找自己的點。圖可旋轉，不代表本輪固定 A 或固定角色。"
+        },
+        "en": {
+          "alt": "Ultimate Relativity: eight hourglasses, three tether waves, relative north, and macro slots",
+          "caption": "Use the lone yellow tether at the top of the Y as relative north, then identify your early, mid, late, or ice macro slot. Rotate the diagram; it does not lock this pull to A or assign fixed roles."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1159,7 +1662,20 @@
       "observe": "Late Fire players prepare their personal circles after recording Return.",
       "why": "Dropping fire outside keeps it away from Unholy Darkness; players without expiring fire still need to stack."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §2"
+    "source": "src/content/raids/fru/guide/p3.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-hourglass.svg",
+        "tc": {
+          "alt": "八個沙漏、三波線色、相對北與宏席位",
+          "caption": "先把 Y 字頂端的單獨黃線當相對北，再按早①／②／③、中①／②、晚①／②／③及冰封分配找自己的點。圖可旋轉，不代表本輪固定 A 或固定角色。"
+        },
+        "en": {
+          "alt": "Ultimate Relativity: eight hourglasses, three tether waves, relative north, and macro slots",
+          "caption": "Use the lone yellow tether at the top of the Y as relative north, then identify your early, mid, late, or ice macro slot. Rotate the diagram; it does not lock this pull to A or assign fixed roles."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1181,7 +1697,31 @@
       "observe": "Some players record Return while late-fire slots bait yellow hourglasses.",
       "why": "Separate eruption records from the central water record; bait the first beam outward and leave after it resolves."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §2"
+    "source": "src/content/raids/fru/guide/p3.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-hourglass.svg",
+        "tc": {
+          "alt": "八個沙漏、三波線色、相對北與宏席位",
+          "caption": "先把 Y 字頂端的單獨黃線當相對北，再按早①／②／③、中①／②、晚①／②／③及冰封分配找自己的點。圖可旋轉，不代表本輪固定 A 或固定角色。"
+        },
+        "en": {
+          "alt": "Ultimate Relativity: eight hourglasses, three tether waves, relative north, and macro slots",
+          "caption": "Use the lone yellow tether at the top of the Y as relative north, then identify your early, mid, late, or ice macro slot. Rotate the diagram; it does not lock this pull to A or assign fixed roles."
+        }
+      },
+      {
+        "path": "guides/fru/images/p3-return.svg",
+        "tc": {
+          "alt": "回返点、噴發外側、中央水花及視線面向圖",
+          "caption": "四位噴發者回返点在各自沙漏稍內側；三位視線與中火 DPS 水花在中央附近。箭頭是強制回返前的面向。依單獨黃線旋轉圖例、核對本輪宏號，不是固定場標。"
+        },
+        "en": {
+          "alt": "Return positions: four eruptions outside, central water stack, and gaze facings",
+          "caption": "Four eruption players record just inside their own hourglasses; three gaze players and the mid-fire DPS water stack record near center. Arrows show facings before forced Return. Rotate from the lone yellow tether and use your actual macro slot."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1203,7 +1743,31 @@
       "observe": "Late-fire slots record gaze positions just off center; early-fire slots bait untethered hourglasses.",
       "why": "Return records determine the later stunned position; aim the first beam away from center."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §2"
+    "source": "src/content/raids/fru/guide/p3.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-hourglass.svg",
+        "tc": {
+          "alt": "八個沙漏、三波線色、相對北與宏席位",
+          "caption": "先把 Y 字頂端的單獨黃線當相對北，再按早①／②／③、中①／②、晚①／②／③及冰封分配找自己的點。圖可旋轉，不代表本輪固定 A 或固定角色。"
+        },
+        "en": {
+          "alt": "Ultimate Relativity: eight hourglasses, three tether waves, relative north, and macro slots",
+          "caption": "Use the lone yellow tether at the top of the Y as relative north, then identify your early, mid, late, or ice macro slot. Rotate the diagram; it does not lock this pull to A or assign fixed roles."
+        }
+      },
+      {
+        "path": "guides/fru/images/p3-return.svg",
+        "tc": {
+          "alt": "回返点、噴發外側、中央水花及視線面向圖",
+          "caption": "四位噴發者回返点在各自沙漏稍內側；三位視線與中火 DPS 水花在中央附近。箭頭是強制回返前的面向。依單獨黃線旋轉圖例、核對本輪宏號，不是固定場標。"
+        },
+        "en": {
+          "alt": "Return positions: four eruptions outside, central water stack, and gaze facings",
+          "caption": "Four eruption players record just inside their own hourglasses; three gaze players and the mid-fire DPS water stack record near center. Arrows show facings before forced Return. Rotate from the lone yellow tether and use your actual macro slot."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1225,7 +1789,20 @@
       "observe": "Purple hourglasses fire last, aiming the first beam at the actual nearest player.",
       "why": "Middle-fire slots bait outward; read the rotation arrow and leave the beam to prevent repeated hits."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §2"
+    "source": "src/content/raids/fru/guide/p3.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-hourglass.svg",
+        "tc": {
+          "alt": "八個沙漏、三波線色、相對北與宏席位",
+          "caption": "先把 Y 字頂端的單獨黃線當相對北，再按早①／②／③、中①／②、晚①／②／③及冰封分配找自己的點。圖可旋轉，不代表本輪固定 A 或固定角色。"
+        },
+        "en": {
+          "alt": "Ultimate Relativity: eight hourglasses, three tether waves, relative north, and macro slots",
+          "caption": "Use the lone yellow tether at the top of the Y as relative north, then identify your early, mid, late, or ice macro slot. Rotate the diagram; it does not lock this pull to A or assign fixed roles."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1247,7 +1824,20 @@
       "observe": "Hourglass beams rotate from their first bait direction according to the visible arrow.",
       "why": "A first hit applies fire vulnerability; leave the sweep and keep watching current spell and Return status."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §2"
+    "source": "src/content/raids/fru/guide/p3.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-hourglass.svg",
+        "tc": {
+          "alt": "八個沙漏、三波線色、相對北與宏席位",
+          "caption": "先把 Y 字頂端的單獨黃線當相對北，再按早①／②／③、中①／②、晚①／②／③及冰封分配找自己的點。圖可旋轉，不代表本輪固定 A 或固定角色。"
+        },
+        "en": {
+          "alt": "Ultimate Relativity: eight hourglasses, three tether waves, relative north, and macro slots",
+          "caption": "Use the lone yellow tether at the top of the Y as relative north, then identify your early, mid, late, or ice macro slot. Rotate the diagram; it does not lock this pull to A or assign fixed roles."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1269,7 +1859,20 @@
       "observe": "You are about to return to your recorded position and be stunned; facing is locked at Return.",
       "why": "Face away from the three gaze holders based on your saved position now; trying to move or turn afterward is too late."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §2"
+    "source": "src/content/raids/fru/guide/p3.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-return.svg",
+        "tc": {
+          "alt": "回返点、噴發外側、中央水花及視線面向圖",
+          "caption": "四位噴發者回返点在各自沙漏稍內側；三位視線與中火 DPS 水花在中央附近。箭頭是強制回返前的面向。依單獨黃線旋轉圖例、核對本輪宏號，不是固定場標。"
+        },
+        "en": {
+          "alt": "Return positions: four eruptions outside, central water stack, and gaze facings",
+          "caption": "Four eruption players record just inside their own hourglasses; three gaze players and the mid-fire DPS water stack record near center. Arrows show facings before forced Return. Rotate from the lone yellow tether and use your actual macro slot."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1291,7 +1894,20 @@
       "observe": "Return resolves four eruptions, three gazes and one Water stack together.",
       "why": "Separate outer eruptions from each other and the central Water stack; non-eruption players share Water while avoiding gazes."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §2"
+    "source": "src/content/raids/fru/guide/p3.md — §2",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-return.svg",
+        "tc": {
+          "alt": "回返点、噴發外側、中央水花及視線面向圖",
+          "caption": "四位噴發者回返点在各自沙漏稍內側；三位視線與中火 DPS 水花在中央附近。箭頭是強制回返前的面向。依單獨黃線旋轉圖例、核對本輪宏號，不是固定場標。"
+        },
+        "en": {
+          "alt": "Return positions: four eruptions outside, central water stack, and gaze facings",
+          "caption": "Four eruption players record just inside their own hourglasses; three gaze players and the mid-fire DPS water stack record near center. Arrows show facings before forced Return. Rotate from the lone yellow tether and use your actual macro slot."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1491,7 +2107,20 @@
       "observe": "Identify the initial opposite light axis and the following rotation; the first blast still covers center.",
       "why": "Hino assigns groups by the first flash’s color, not the safe zone’s color, then uses the side opposite rotation."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §4"
+    "source": "src/content/raids/fru/guide/p3.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-apocalypse.svg",
+        "tc": {
+          "alt": "啟示六波爆炸，AC 起始與順時針範例",
+          "caption": "這是第一光在 A/C、順時針的例子。先用第一光色區定調整後的組別，再找反旋轉的一側；第三波起才可利用中央。圖中綠點是示意，勿當固定安點。"
+        },
+        "en": {
+          "alt": "Apocalypse: six waves, A/C starting axis and clockwise example",
+          "caption": "This example starts at A/C and rotates clockwise. Assign your adjusted group from the first light color sector, then choose the side opposite rotation. The center opens from wave three; illustrated green points are schematic, not fixed safe spots."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1513,7 +2142,31 @@
       "observe": "Dark Eruption resolves with the second Apocalypse blast.",
       "why": "Use the Z spread to separate personal circles and wait for Eruption before returning mid."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §4"
+    "source": "src/content/raids/fru/guide/p3.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-apocalypse.svg",
+        "tc": {
+          "alt": "啟示六波爆炸，AC 起始與順時針範例",
+          "caption": "這是第一光在 A/C、順時針的例子。先用第一光色區定調整後的組別，再找反旋轉的一側；第三波起才可利用中央。圖中綠點是示意，勿當固定安點。"
+        },
+        "en": {
+          "alt": "Apocalypse: six waves, A/C starting axis and clockwise example",
+          "caption": "This example starts at A/C and rotates clockwise. Assign your adjusted group from the first light color sector, then choose the side opposite rotation. The center opens from wave three; illustrated green points are schematic, not fixed safe spots."
+        }
+      },
+      {
+        "path": "guides/fru/images/p3-z-spread.svg",
+        "tc": {
+          "alt": "啟示第二波四人 Z 字內外左右散開",
+          "caption": "依調整後組內優先度排 ①內左、②內右、③外左、④外右，兩組各四人。圖示第一光 A、順時針的例子；反轉或旋轉以本輪第一光和轉向為準，不照抄絕對方向。"
+        },
+        "en": {
+          "alt": "Apocalypse wave two: two groups of four in Z-shaped eruption spreads",
+          "caption": "After adjusting water groups, rank four players as inner-left, inner-right, outer-left, outer-right. This example starts at A and rotates clockwise; rotate or mirror using the actual first light and rotation, not absolute directions."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1537,7 +2190,20 @@
       "observe": "Center stops exploding from the third wave onward, while outer blasts continue.",
       "why": "Enter through a safe direction and preserve group separation rather than cutting through the next blast."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §4"
+    "source": "src/content/raids/fru/guide/p3.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-apocalypse.svg",
+        "tc": {
+          "alt": "啟示六波爆炸，AC 起始與順時針範例",
+          "caption": "這是第一光在 A/C、順時針的例子。先用第一光色區定調整後的組別，再找反旋轉的一側；第三波起才可利用中央。圖中綠點是示意，勿當固定安點。"
+        },
+        "en": {
+          "alt": "Apocalypse: six waves, A/C starting axis and clockwise example",
+          "caption": "This example starts at A/C and rotates clockwise. Assign your adjusted group from the first light color sector, then choose the side opposite rotation. The center opens from wave three; illustrated green points are schematic, not fixed safe spots."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1559,7 +2225,20 @@
       "observe": "Second Water resolves alongside the fifth Apocalypse blast.",
       "why": "Keep the adjusted four-player groups apart at center; the bait tank must not leave too early."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §4, §5"
+    "source": "src/content/raids/fru/guide/p3.md — §4, §5",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-apocalypse.svg",
+        "tc": {
+          "alt": "啟示六波爆炸，AC 起始與順時針範例",
+          "caption": "這是第一光在 A/C、順時針的例子。先用第一光色區定調整後的組別，再找反旋轉的一側；第三波起才可利用中央。圖中綠點是示意，勿當固定安點。"
+        },
+        "en": {
+          "alt": "Apocalypse: six waves, A/C starting axis and clockwise example",
+          "caption": "This example starts at A/C and rotates clockwise. Assign your adjusted group from the first light color sector, then choose the side opposite rotation. The center opens from wave three; illustrated green points are schematic, not fixed safe spots."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1583,7 +2262,31 @@
       "observe": "Darkest Dance jumps to the actual farthest player with a circular tankbuster.",
       "why": "The assigned tank baits alone at a safe edge; others stay central and clear of the buster."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §5"
+    "source": "src/content/raids/fru/guide/p3.md — §5",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-apocalypse.svg",
+        "tc": {
+          "alt": "啟示六波爆炸，AC 起始與順時針範例",
+          "caption": "這是第一光在 A/C、順時針的例子。先用第一光色區定調整後的組別，再找反旋轉的一側；第三波起才可利用中央。圖中綠點是示意，勿當固定安點。"
+        },
+        "en": {
+          "alt": "Apocalypse: six waves, A/C starting axis and clockwise example",
+          "caption": "This example starts at A/C and rotates clockwise. Assign your adjusted group from the first light color sector, then choose the side opposite rotation. The center opens from wave three; illustrated green points are schematic, not fixed safe spots."
+        }
+      },
+      {
+        "path": "guides/fru/images/p3-dance.svg",
+        "tc": {
+          "alt": "暗夜舞蹈外圈誘導、面王左右及向場內擊退",
+          "caption": "圖例王跳向北側；實際由安全外圈的指定坦引導，王落地後兩組靠其場內側分左右。沿用延遲詠唱調整後的組別，不換回原職能組。"
+        },
+        "en": {
+          "alt": "Darkest Dance: outer bait, boss-relative sides, and inward knockback",
+          "caption": "The diagram has the boss jumping north. The designated tank baits from the actual safe outer side; after the jump the two adjusted groups take opposite sides on the boss’s arena-facing side. Keep the adjusted water groups, not the original support/DPS groups."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1605,7 +2308,20 @@
       "observe": "The knockback originates from the boss’s landing position and cannot be prevented.",
       "why": "Stand on the arena-facing side, with groups to the left/right facing the boss, leaving room to be pushed inward."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §5"
+    "source": "src/content/raids/fru/guide/p3.md — §5",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-dance.svg",
+        "tc": {
+          "alt": "暗夜舞蹈外圈誘導、面王左右及向場內擊退",
+          "caption": "圖例王跳向北側；實際由安全外圈的指定坦引導，王落地後兩組靠其場內側分左右。沿用延遲詠唱調整後的組別，不換回原職能組。"
+        },
+        "en": {
+          "alt": "Darkest Dance: outer bait, boss-relative sides, and inward knockback",
+          "caption": "The diagram has the boss jumping north. The designated tank baits from the actual safe outer side; after the jump the two adjusted groups take opposite sides on the boss’s arena-facing side. Keep the adjusted water groups, not the original support/DPS groups."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1627,7 +2343,20 @@
       "observe": "The final Water stack follows the knockback.",
       "why": "Regroup into the same adjusted four-player parties, avoiding incorrect grouping or overlapping hits."
     },
-    "source": "src/content/raids/fru/guide/p3.md — §5"
+    "source": "src/content/raids/fru/guide/p3.md — §5",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p3-dance.svg",
+        "tc": {
+          "alt": "暗夜舞蹈外圈誘導、面王左右及向場內擊退",
+          "caption": "圖例王跳向北側；實際由安全外圈的指定坦引導，王落地後兩組靠其場內側分左右。沿用延遲詠唱調整後的組別，不換回原職能組。"
+        },
+        "en": {
+          "alt": "Darkest Dance: outer bait, boss-relative sides, and inward knockback",
+          "caption": "The diagram has the boss jumping north. The designated tank baits from the actual safe outer side; after the jump the two adjusted groups take opposite sides on the boss’s arena-facing side. Keep the adjusted water groups, not the original support/DPS groups."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1693,7 +2422,31 @@
       "observe": "Four tethered players form a ring; the two Waters target one tethered and one untethered player.",
       "why": "Hino pairs the healer with their unlinked partner in north tower, then adjusts untethered Water players so later stacks are balanced."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §1"
+    "source": "src/content/raids/fru/guide/p4.md — §1",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-darklit-links.svg",
+        "tc": {
+          "alt": "光與暗的龍詩蝴蝶、四角、沙漏三種連線",
+          "caption": "H 不換，T 按蝴蝶／四角／沙漏決定是否和左或右 D 交換。圖中角色指實際有線者，不是固定職位；H 與沒有直接連線者一起踩北塔。"
+        },
+        "en": {
+          "alt": "Darklit Dragonsong: butterfly, box, and hourglass tether shapes",
+          "caption": "H stays fixed; T swaps with left or right D only as the actual butterfly/box/hourglass shape requires. Letters indicate tethered players, not fixed job slots. H pairs north with the player not directly linked to H."
+        }
+      },
+      {
+        "path": "guides/fru/images/p4-darklit-towers.svg",
+        "tc": {
+          "alt": "兩人塔、近王扇形與安全半場南北分攤",
+          "caption": "有線者外塔、無線者近王引扇；兩個水花按實際點名分南北兩組，移到不亮翼的半場。圖形說明分工原理，不是當輪水花點名或翼方向。"
+        },
+        "en": {
+          "alt": "Darklit Dragonsong: towers, close cone baits, and two safe-half stacks",
+          "caption": "Tethered players take outer towers while untethered players bait cones near the boss. Split actual water markers between north/south groups, then move to the unlit-wing half. The diagram illustrates assignments, not the current markers or wing."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1715,7 +2468,20 @@
       "observe": "Each tower needs two light-bound players; the boss aims cones at its four nearest players.",
       "why": "Tethered players soak outer towers, untethered bait cones close to the boss; double hits risk a fifth Lightsteeped stack."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §1"
+    "source": "src/content/raids/fru/guide/p4.md — §1",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-darklit-towers.svg",
+        "tc": {
+          "alt": "兩人塔、近王扇形與安全半場南北分攤",
+          "caption": "有線者外塔、無線者近王引扇；兩個水花按實際點名分南北兩組，移到不亮翼的半場。圖形說明分工原理，不是當輪水花點名或翼方向。"
+        },
+        "en": {
+          "alt": "Darklit Dragonsong: towers, close cone baits, and two safe-half stacks",
+          "caption": "Tethered players take outer towers while untethered players bait cones near the boss. Split actual water markers between north/south groups, then move to the unlit-wing half. The diagram illustrates assignments, not the current markers or wing."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1781,7 +2547,20 @@
       "observe": "Read which wing glows: that half is about to be cleaved while two players have Water.",
       "why": "Move to the opposite half in two north/south groups of four; do not overlap stacks while dodging the wing."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §1"
+    "source": "src/content/raids/fru/guide/p4.md — §1",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-darklit-towers.svg",
+        "tc": {
+          "alt": "兩人塔、近王扇形與安全半場南北分攤",
+          "caption": "有線者外塔、無線者近王引扇；兩個水花按實際點名分南北兩組，移到不亮翼的半場。圖形說明分工原理，不是當輪水花點名或翼方向。"
+        },
+        "en": {
+          "alt": "Darklit Dragonsong: towers, close cone baits, and two safe-half stacks",
+          "caption": "Tethered players take outer towers while untethered players bait cones near the boss. Split actual water markers between north/south groups, then move to the unlit-wing half. The diagram illustrates assignments, not the current markers or wing."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1869,7 +2648,20 @@
       "observe": "Read your red ice, red wind or one of four blue debuffs and identify the purple hourglass diagonal.",
       "why": "Red cleanses by touching dragon heads; blue cleanses via white puddles. Assign by same-type priority and blue macro numbers, not fixed jobs."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §3"
+    "source": "src/content/raids/fru/guide/p4.md — §3",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-crystal-start.svg",
+        "tc": {
+          "alt": "時間結晶北東紫線、紅冰紅風與四色藍分工",
+          "caption": "這是東北／西南紫線範例；另一對角須左右鏡像。按實際紅冰、紅風與藍色點名分配；北方碎片位置固定，不可受傷。"
+        },
+        "en": {
+          "alt": "Crystallize Time: northeast purple tether example, red ice/wind and blue assignments",
+          "caption": "The example uses NE/SW purple tethers; mirror horizontally for the other diagonal. Read the actual red ice, red wind, and blue debuffs. The north shard remains fixed and must not be hit."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1891,7 +2683,20 @@
       "observe": "Yellow hourglasses explode first; three blues and the south-purple red wind share Water.",
       "why": "Resolve a four-player stack, keeping the upcoming ice and wind geometry in mind; the north-purple blue eruption stays separate."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §3"
+    "source": "src/content/raids/fru/guide/p4.md — §3",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-crystal-start.svg",
+        "tc": {
+          "alt": "時間結晶北東紫線、紅冰紅風與四色藍分工",
+          "caption": "這是東北／西南紫線範例；另一對角須左右鏡像。按實際紅冰、紅風與藍色點名分配；北方碎片位置固定，不可受傷。"
+        },
+        "en": {
+          "alt": "Crystallize Time: northeast purple tether example, red ice/wind and blue assignments",
+          "caption": "The example uses NE/SW purple tethers; mirror horizontally for the other diagonal. Read the actual red ice, red wind, and blue debuffs. The north shard remains fixed and must not be hit."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1913,7 +2718,20 @@
       "observe": "Dragon heads move; red ice must contact the actual heads to cleanse fatal red debuffs.",
       "why": "The contact creates a large explosion and cleanse puddle; isolate it from teammates and the northern fragment."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §3"
+    "source": "src/content/raids/fru/guide/p4.md — §3",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-crystal-start.svg",
+        "tc": {
+          "alt": "時間結晶北東紫線、紅冰紅風與四色藍分工",
+          "caption": "這是東北／西南紫線範例；另一對角須左右鏡像。按實際紅冰、紅風與藍色點名分配；北方碎片位置固定，不可受傷。"
+        },
+        "en": {
+          "alt": "Crystallize Time: northeast purple tether example, red ice/wind and blue assignments",
+          "caption": "The example uses NE/SW purple tethers; mirror horizontally for the other diagonal. Read the actual red ice, red wind, and blue debuffs. The north shard remains fixed and must not be hit."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1935,7 +2753,20 @@
       "observe": "Ice creates a donut, red wind pushes nearby players away from its own position, and blue eruption resolves alone.",
       "why": "The three blues stand toward north purple relative to their wind player so they land in the next safe area; wait for ice to resolve before running."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §3"
+    "source": "src/content/raids/fru/guide/p4.md — §3",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-crystal-start.svg",
+        "tc": {
+          "alt": "時間結晶北東紫線、紅冰紅風與四色藍分工",
+          "caption": "這是東北／西南紫線範例；另一對角須左右鏡像。按實際紅冰、紅風與藍色點名分配；北方碎片位置固定，不可受傷。"
+        },
+        "en": {
+          "alt": "Crystallize Time: northeast purple tether example, red ice/wind and blue assignments",
+          "caption": "The example uses NE/SW purple tethers; mirror horizontally for the other diagonal. Read the actual red ice, red wind, and blue debuffs. The north shard remains fixed and must not be hit."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1957,7 +2788,20 @@
       "observe": "Untethered hourglasses explode next, while the north-purple group shares Holy.",
       "why": "At least five players stack; red ice must already cleanse, and red wind must watch dragon timing and nearby players."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §3"
+    "source": "src/content/raids/fru/guide/p4.md — §3",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-crystal-start.svg",
+        "tc": {
+          "alt": "時間結晶北東紫線、紅冰紅風與四色藍分工",
+          "caption": "這是東北／西南紫線範例；另一對角須左右鏡像。按實際紅冰、紅風與藍色點名分配；北方碎片位置固定，不可受傷。"
+        },
+        "en": {
+          "alt": "Crystallize Time: northeast purple tether example, red ice/wind and blue assignments",
+          "caption": "The example uses NE/SW purple tethers; mirror horizontally for the other diagonal. Read the actual red ice, red wind, and blue debuffs. The north shard remains fixed and must not be hit."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -1979,7 +2823,20 @@
       "observe": "Uncleansed red wind players must touch a dragon head; those already cleansed should not touch another.",
       "why": "Keep contact explosions away from teammates and the fragment, reserving white puddles for blue players."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §3"
+    "source": "src/content/raids/fru/guide/p4.md — §3",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-crystal-start.svg",
+        "tc": {
+          "alt": "時間結晶北東紫線、紅冰紅風與四色藍分工",
+          "caption": "這是東北／西南紫線範例；另一對角須左右鏡像。按實際紅冰、紅風與藍色點名分配；北方碎片位置固定，不可受傷。"
+        },
+        "en": {
+          "alt": "Crystallize Time: northeast purple tether example, red ice/wind and blue assignments",
+          "caption": "The example uses NE/SW purple tethers; mirror horizontally for the other diagonal. Read the actual red ice, red wind, and blue debuffs. The north shard remains fixed and must not be hit."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2001,7 +2858,20 @@
       "observe": "The first east/west wave overlaps the purple hourglass timing.",
       "why": "Dodge both danger sources first; then blues must collect their assigned cleanse puddles between waves."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §4"
+    "source": "src/content/raids/fru/guide/p4.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-crystal-return.svg",
+        "tc": {
+          "alt": "四白床編號、回返Y字及兩次神聖之翼",
+          "caption": "四白床從東起順時針編號；以第二波南北光浪來向作相對北排 Y 字。第二次擊退方向依實際來向；先確認本輪解除、記錄和防擊退時機。"
+        },
+        "en": {
+          "alt": "Crystallize Time: four white puddle numbers, Return Y formation, and wing knockbacks",
+          "caption": "Number the four white puddles clockwise from east. Set Y-formation relative north from the second (north/south) wave source. Read the actual knockback direction, confirm cleanses, record positions, and time knockback immunity."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2023,7 +2893,20 @@
       "observe": "East/west and north/south wave sets sweep in sequence and can overlap in time.",
       "why": "Uncleansed blues collect still-available puddles; reds and cleansed blues must not consume them. Avoid the full wave route, not just the endpoint."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §4"
+    "source": "src/content/raids/fru/guide/p4.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-crystal-return.svg",
+        "tc": {
+          "alt": "四白床編號、回返Y字及兩次神聖之翼",
+          "caption": "四白床從東起順時針編號；以第二波南北光浪來向作相對北排 Y 字。第二次擊退方向依實際來向；先確認本輪解除、記錄和防擊退時機。"
+        },
+        "en": {
+          "alt": "Crystallize Time: four white puddle numbers, Return Y formation, and wing knockbacks",
+          "caption": "Number the four white puddles clockwise from east. Set Y-formation relative north from the second (north/south) wave source. Read the actual knockback direction, confirm cleanses, record positions, and time knockback immunity."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2045,7 +2928,20 @@
       "observe": "Use the north/south wave’s origin as relative north and ensure all eight fatal debuffs are cleansed.",
       "why": "Record a Y that puts tanks first for both heavy hits and leaves room for the second knockback."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §4"
+    "source": "src/content/raids/fru/guide/p4.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-crystal-return.svg",
+        "tc": {
+          "alt": "四白床編號、回返Y字及兩次神聖之翼",
+          "caption": "四白床從東起順時針編號；以第二波南北光浪來向作相對北排 Y 字。第二次擊退方向依實際來向；先確認本輪解除、記錄和防擊退時機。"
+        },
+        "en": {
+          "alt": "Crystallize Time: four white puddle numbers, Return Y formation, and wing knockbacks",
+          "caption": "Number the four white puddles clockwise from east. Set Y-formation relative north from the second (north/south) wave source. Read the actual knockback direction, confirm cleanses, record positions, and time knockback immunity."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2067,7 +2963,20 @@
       "observe": "After Return, players are stunned; the first wing knocks from east or west.",
       "why": "Pre-applied knockback immunity preserves the recorded Y and keeps a tank first for the heavier hit."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §4"
+    "source": "src/content/raids/fru/guide/p4.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-crystal-return.svg",
+        "tc": {
+          "alt": "四白床編號、回返Y字及兩次神聖之翼",
+          "caption": "四白床從東起順時針編號；以第二波南北光浪來向作相對北排 Y 字。第二次擊退方向依實際來向；先確認本輪解除、記錄和防擊退時機。"
+        },
+        "en": {
+          "alt": "Crystallize Time: four white puddle numbers, Return Y formation, and wing knockbacks",
+          "caption": "Number the four white puddles clockwise from east. Set Y-formation relative north from the second (north/south) wave source. Read the actual knockback direction, confirm cleanses, record positions, and time knockback immunity."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2089,7 +2998,20 @@
       "observe": "The second wing knocks from north or south after immunity expires.",
       "why": "The recorded Y must leave landing distance toward the opposite side; stunned players cannot fix an out-of-bounds landing."
     },
-    "source": "src/content/raids/fru/guide/p4.md — §4"
+    "source": "src/content/raids/fru/guide/p4.md — §4",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p4-crystal-return.svg",
+        "tc": {
+          "alt": "四白床編號、回返Y字及兩次神聖之翼",
+          "caption": "四白床從東起順時針編號；以第二波南北光浪來向作相對北排 Y 字。第二次擊退方向依實際來向；先確認本輪解除、記錄和防擊退時機。"
+        },
+        "en": {
+          "alt": "Crystallize Time: four white puddle numbers, Return Y formation, and wing knockbacks",
+          "caption": "Number the four white puddles clockwise from east. Set Y-formation relative north from the second (north/south) wave source. Read the actual knockback direction, confirm cleanses, record positions, and time knockback immunity."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2133,7 +3055,31 @@
       "observe": "The last moving pulses remain active and the boss facing is locked.",
       "why": "Read boss facing before splitting into two four-player sides, while avoiding the final pulse."
     },
-    "source": "src/content/raids/fru/guide/p5.md — 光塵之劍 → 死亡輪迴"
+    "source": "src/content/raids/fru/guide/p5.md — 光塵之劍 → 死亡輪迴",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-exalines.svg",
+        "tc": {
+          "alt": "光塵之劍六條交叉線及波動躲避路徑",
+          "caption": "圖中是其中一個先亮方向及波動路線。先讀本輪皇冠與先亮的一對，等待爆炸離開才進入菱形；綠點只是可行示例。"
+        },
+        "en": {
+          "alt": "Fulgent Blade: six crossing lines and example exaline movement",
+          "caption": "The picture is one orientation and line activation order. Read this pull’s crown and first lit pair, wait for actual explosions to move on, then enter the diamond. Green points are examples, not mandatory safe spots."
+        }
+      },
+      {
+        "path": "guides/fru/images/p5-akhmorn.svg",
+        "tc": {
+          "alt": "死亡輪迴依王頭分 MT 與 ST 四人組",
+          "caption": "圖中王頭朝西只是例子。以本輪鎖定的王頭判斷面王左 MT 組、右 ST 組；最後地火可能同期結算，不站分界。"
+        },
+        "en": {
+          "alt": "Akh Morn: MT and ST four-player groups relative to boss facing",
+          "caption": "West-facing boss is only the example. Read the locked facing: MT group on the left when facing the boss, ST group on the right. Final exalines may still resolve; avoid the dividing line."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2155,7 +3101,20 @@
       "observe": "Six intersecting lines form three pairs; one end pair glows first.",
       "why": "Gather at the crown side and read the first glowing pair before deciding movement; avoid memorizing absolute marks."
     },
-    "source": "src/content/raids/fru/guide/p5.md — 光塵之劍 → 死亡輪迴"
+    "source": "src/content/raids/fru/guide/p5.md — 光塵之劍 → 死亡輪迴",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-exalines.svg",
+        "tc": {
+          "alt": "光塵之劍六條交叉線及波動躲避路徑",
+          "caption": "圖中是其中一個先亮方向及波動路線。先讀本輪皇冠與先亮的一對，等待爆炸離開才進入菱形；綠點只是可行示例。"
+        },
+        "en": {
+          "alt": "Fulgent Blade: six crossing lines and example exaline movement",
+          "caption": "The picture is one orientation and line activation order. Read this pull’s crown and first lit pair, wait for actual explosions to move on, then enter the diamond. Green points are examples, not mandatory safe spots."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2177,7 +3136,20 @@
       "observe": "Each light/dark pulse moves in its own direction while later pairs overlap earlier moving pulses.",
       "why": "Wait for actual explosions before entering a vacated diamond; do not cross a new pulse simply to reach a marked location."
     },
-    "source": "src/content/raids/fru/guide/p5.md — 光塵之劍 → 死亡輪迴"
+    "source": "src/content/raids/fru/guide/p5.md — 光塵之劍 → 死亡輪迴",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-exalines.svg",
+        "tc": {
+          "alt": "光塵之劍六條交叉線及波動躲避路徑",
+          "caption": "圖中是其中一個先亮方向及波動路線。先讀本輪皇冠與先亮的一對，等待爆炸離開才進入菱形；綠點只是可行示例。"
+        },
+        "en": {
+          "alt": "Fulgent Blade: six crossing lines and example exaline movement",
+          "caption": "The picture is one orientation and line activation order. Read this pull’s crown and first lit pair, wait for actual explosions to move on, then enter the diamond. Green points are examples, not mandatory safe spots."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2199,7 +3171,20 @@
       "observe": "After the boss locks facing toward MT, a player on each side receives a four-player stack.",
       "why": "Use MT group left and ST group right relative to boss facing; cross the dividing line fully and avoid stack overlap."
     },
-    "source": "src/content/raids/fru/guide/p5.md — 死亡輪迴"
+    "source": "src/content/raids/fru/guide/p5.md — 死亡輪迴",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-akhmorn.svg",
+        "tc": {
+          "alt": "死亡輪迴依王頭分 MT 與 ST 四人組",
+          "caption": "圖中王頭朝西只是例子。以本輪鎖定的王頭判斷面王左 MT 組、右 ST 組；最後地火可能同期結算，不站分界。"
+        },
+        "en": {
+          "alt": "Akh Morn: MT and ST four-player groups relative to boss facing",
+          "caption": "West-facing boss is only the example. Read the locked facing: MT group on the left when facing the boss, ST group on the right. Final exalines may still resolve; avoid the dividing line."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2221,7 +3206,20 @@
       "observe": "The second wing and second tower resolve close together; MT and ST have exchanged cleave and buster roles.",
       "why": "D1/D2 move to the just-cleaved tower side, D3/D4 remain on their waiting side; keep nearest/farthest busters away from towers."
     },
-    "source": "src/content/raids/fru/guide/p5.md — 覆樂園"
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-wings-towers.svg",
+        "tc": {
+          "alt": "覆樂園光先與暗先、兩翼與三塔分工圖",
+          "caption": "第一塔定相對南（6 點）；光先與暗先坦克遠近不同。D1/D2 去第一翼已掃側、D3/D4 留待機側；實際第二第三塔可交換順序，不照抄塔序。"
+        },
+        "en": {
+          "alt": "Paradise Regained: light-first and dark-first wings, tank baits, and three tower assignments",
+          "caption": "Treat the first tower as relative south (6 o’clock). Near/far tank assignments differ for light-first and dark-first. D1/D2 use the swept side, D3/D4 the original waiting side; towers two and three may swap order."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2243,7 +3241,20 @@
       "observe": "Light glows first: it cleaves boss-left and front, with a separate farthest-player buster.",
       "why": "MT baits the first cleave and ST takes the far buster; healers soak the safe half of first tower while DPS wait at the safe tower side."
     },
-    "source": "src/content/raids/fru/guide/p5.md — 覆樂園"
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-wings-towers.svg",
+        "tc": {
+          "alt": "覆樂園光先與暗先、兩翼與三塔分工圖",
+          "caption": "第一塔定相對南（6 點）；光先與暗先坦克遠近不同。D1/D2 去第一翼已掃側、D3/D4 留待機側；實際第二第三塔可交換順序，不照抄塔序。"
+        },
+        "en": {
+          "alt": "Paradise Regained: light-first and dark-first wings, tank baits, and three tower assignments",
+          "caption": "Treat the first tower as relative south (6 o’clock). Near/far tank assignments differ for light-first and dark-first. D1/D2 use the swept side, D3/D4 the original waiting side; towers two and three may swap order."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2265,7 +3276,20 @@
       "observe": "Dark glows first: it cleaves boss-right and front, with a separate nearest-player buster.",
       "why": "MT baits the first cleave and ST takes the near buster; healers soak the safe half of first tower while DPS wait on the other safe side."
     },
-    "source": "src/content/raids/fru/guide/p5.md — 覆樂園"
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-wings-towers.svg",
+        "tc": {
+          "alt": "覆樂園光先與暗先、兩翼與三塔分工圖",
+          "caption": "第一塔定相對南（6 點）；光先與暗先坦克遠近不同。D1/D2 去第一翼已掃側、D3/D4 留待機側；實際第二第三塔可交換順序，不照抄塔序。"
+        },
+        "en": {
+          "alt": "Paradise Regained: light-first and dark-first wings, tank baits, and three tower assignments",
+          "caption": "Treat the first tower as relative south (6 o’clock). Near/far tank assignments differ for light-first and dark-first. D1/D2 use the swept side, D3/D4 the original waiting side; towers two and three may swap order."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2287,7 +3311,20 @@
       "observe": "The final tower resolves separately; previous soakers have vulnerability.",
       "why": "Players who have not soaked yet hold the position until resolution instead of leaving early."
     },
-    "source": "src/content/raids/fru/guide/p5.md — 覆樂園"
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-wings-towers.svg",
+        "tc": {
+          "alt": "覆樂園光先與暗先、兩翼與三塔分工圖",
+          "caption": "第一塔定相對南（6 點）；光先與暗先坦克遠近不同。D1/D2 去第一翼已掃側、D3/D4 留待機側；實際第二第三塔可交換順序，不照抄塔序。"
+        },
+        "en": {
+          "alt": "Paradise Regained: light-first and dark-first wings, tank baits, and three tower assignments",
+          "caption": "Treat the first tower as relative south (6 o’clock). Near/far tank assignments differ for light-first and dark-first. D1/D2 use the swept side, D3/D4 the original waiting side; towers two and three may swap order."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2335,7 +3372,20 @@
       "observe": "Three towers are spaced 120° apart; the first direction is variable.",
       "why": "Set the first tower as relative six o’clock and its opposite as twelve to orient the tank, healer and DPS assignments."
     },
-    "source": "src/content/raids/fru/guide/p5.md — 覆樂園"
+    "source": "src/content/raids/fru/guide/p5.md — 覆樂園",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-wings-towers.svg",
+        "tc": {
+          "alt": "覆樂園光先與暗先、兩翼與三塔分工圖",
+          "caption": "第一塔定相對南（6 點）；光先與暗先坦克遠近不同。D1/D2 去第一翼已掃側、D3/D4 留待機側；實際第二第三塔可交換順序，不照抄塔序。"
+        },
+        "en": {
+          "alt": "Paradise Regained: light-first and dark-first wings, tank baits, and three tower assignments",
+          "caption": "Treat the first tower as relative south (6 o’clock). Near/far tank assignments differ for light-first and dark-first. D1/D2 use the swept side, D3/D4 the original waiting side; towers two and three may swap order."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2357,7 +3407,20 @@
       "observe": "Both original line directions strike again after each stack.",
       "why": "Dodge between the lines, then reform after lingering hits; previous first soakers permanently switch color groups."
     },
-    "source": "src/content/raids/fru/guide/p5.md — 星靈之劍"
+    "source": "src/content/raids/fru/guide/p5.md — 星靈之劍",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-polarizing.svg",
+        "tc": {
+          "alt": "星靈之劍四輪首位輪替、交換及避殘留分工",
+          "caption": "四輪首位依坦、近、遠、補。等兩條殘留線實際爆完才回列，已接首位者永久去相反色；列方向仍依本輪王頭及實際直線。"
+        },
+        "en": {
+          "alt": "Polarizing Strikes: four rounds of front positions, swaps, and lingering line dodges",
+          "caption": "Front players rotate tank, melee, ranged, healer. Dodge the two repeat lines before reforming; previous front players stay on the opposite color. Read actual boss facing and line directions."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",
@@ -2379,7 +3442,20 @@
       "observe": "One player on each side determines the line direction; the actual nearest hit receives same-color vulnerability.",
       "why": "Rotate tanks, melee, ranged and healers through first position. Previous soakers move to the opposite color; rear players line up behind."
     },
-    "source": "src/content/raids/fru/guide/p5.md — 星靈之劍"
+    "source": "src/content/raids/fru/guide/p5.md — 星靈之劍",
+    "diagrams": [
+      {
+        "path": "guides/fru/images/p5-polarizing.svg",
+        "tc": {
+          "alt": "星靈之劍四輪首位輪替、交換及避殘留分工",
+          "caption": "四輪首位依坦、近、遠、補。等兩條殘留線實際爆完才回列，已接首位者永久去相反色；列方向仍依本輪王頭及實際直線。"
+        },
+        "en": {
+          "alt": "Polarizing Strikes: four rounds of front positions, swaps, and lingering line dodges",
+          "caption": "Front players rotate tank, melee, ranged, healer. Dodge the two repeat lines before reforming; previous front players stay on the opposite color. Read actual boss facing and line directions."
+        }
+      }
+    ]
   },
   {
     "raid": "fru",

@@ -1,3 +1,4 @@
+import {bindCenteredFullscreen} from '../shared/centered-fullscreen.mjs';
 import {mountLinaMentor,showLinaLesson,resetLinaLesson,lessonCanResume,watchLinaOutcome} from '../shared/lina-mentor.mjs';
 import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
 import {createEngine,DT,getPhases,roles} from './engine.generated.mjs';
@@ -199,10 +200,9 @@ export function mountFRU({phaseId}){
  $('start').onclick=$('overlayStart').onclick=start;$('retry').onclick=()=>initialize(true,loadedSeed);$('new').onclick=()=>initialize(true,randomSeed());$('continue').onclick=resume;$('pause').onclick=togglePause;
  $('action').onclick=()=>{fire();focus();};role.onchange=chapter.onchange=mode.onchange=()=>initialize(false,loadedSeed);seedField.onchange=()=>initialize(false,seedField.value.trim()||'1');
  $('top').onclick=()=>{if(webgl)renderer.overhead=!renderer.overhead;focus();paint(true);};$('zoomIn').onclick=()=>{renderer.zoom(-4);focus();};$('zoomOut').onclick=()=>{renderer.zoom(4);focus();};$('reset').onclick=()=>{renderer.reset();focus();paint(true);};
- const fullState=()=>{let parentFull=false;try{parentFull=parent!==window&&!!parent.document.fullscreenElement}catch{}return !!document.fullscreenElement||parentFull;};
- function resize(){const full=fullState();document.documentElement.dataset.full=full?'true':'false';document.documentElement.style.setProperty('--board-side',Math.max(240,Math.min(innerHeight-180,innerWidth*.64))+'px');$('fullscreen').textContent=full?L.closeFull:L.full;renderer?.fit();paint(true);}
- addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize);try{if(parent!==window)parent.document.addEventListener('fullscreenchange',resize)}catch{}
- $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(fullState()&&parent!==window)await parent.document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}resize();focus();};
+ const layout=bindCenteredFullscreen({layout:root.querySelector('main'),board:$('arenaBox'),topControls:root.querySelector('.controls'),extras:[...root.querySelectorAll('.arena-col > .camera,.arena-col > .touch,.arena-col > small')],onChange:full=>{$('fullscreen').textContent=full?L.closeFull:L.full;renderer?.fit();paint(true)}});
+ const resize=layout.schedule;
+ $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(layout.full()&&parent!==window)await parent.document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}resize();focus()};
  new MutationObserver(()=>paint(true)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  setRenderer(true);setChapters(seedField.value,q.get('checkpoint')??0);initialize(false,seedField.value);resize();requestAnimationFrame(frame);
  Object.defineProperty(window,'__FRU_3D__',{value:Object.freeze({snapshot:()=>{const d=current();if(!d)return null;const {phase,step,...plain}=d;return structuredClone({...plain,phase:phase.id,stepName:step.name,variant:'hino',seed:loadedSeed,mode:modeRun,paused:d.state==='paused',lesson:modeRun==='teach'?lesson:null,target,view:{...renderer.snapshot(),mouseOrbit:orbit?.snapshot()??null,webgl}});},project:(x,y)=>renderer.project(x,y)}),writable:false,configurable:false});

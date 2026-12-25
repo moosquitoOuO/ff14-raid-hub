@@ -7,6 +7,10 @@ const portraits={
   guide:new URL('./lina-mentor.webp',import.meta.url).href,
   think:new URL('./lina-think.webp',import.meta.url).href,
   careful:new URL('./lina-careful.webp',import.meta.url).href,
+  listen:new URL('./lina-listen.webp',import.meta.url).href,
+  explain:new URL('./lina-explain.webp',import.meta.url).href,
+  divide:new URL('./lina-divide.webp',import.meta.url).href,
+  notice:new URL('./lina-notice.webp',import.meta.url).href,
   encourage:new URL('./lina-encourage.webp',import.meta.url).href,
   error:new URL('./lina-error.webp',import.meta.url).href,
 };

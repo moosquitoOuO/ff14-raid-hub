@@ -49,3 +49,18 @@ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p
  body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-main.p4-main{grid-template-columns:minmax(0,1fr)!important}
  body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-canvas-wrap.p4-canvas-wrap{width:min(100%,100dvh)!important;max-width:none!important}
 }
+
+/* A finite sidebar matches P2/P3; the arena consumes the usable screen height
+ * rather than a hard-coded left-aligned column with a stretched HUD. */
+@media(min-width:880px) and (min-height:520px){
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .tea-shell-heading{display:none!important}
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] > .tea-controls{justify-content:center;align-items:center!important}
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] > .tea-controls label:not([hidden]){display:flex!important;align-items:center}
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-main.p4-main{grid-template-columns:minmax(0,var(--p4-fullscreen-arena,560px)) minmax(0,var(--p4-fullscreen-sidebar,28vw))!important;justify-content:center!important}
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-side.p4-side{max-height:var(--p4-fullscreen-arena,80dvh)!important;min-width:0;overscroll-behavior:contain;scrollbar-width:thin}
+}
+@media(max-width:879px),(max-height:519px){
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-main.p4-main{grid-template-columns:minmax(0,1fr)!important}
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-canvas-wrap.p4-canvas-wrap{width:min(100%,640px,100dvh)!important;max-width:none!important;margin-inline:auto!important}
+ body[data-tea-native="ready"][data-tea-shell="p4"][data-p4-fullscreen="true"] .p4-side.p4-side{grid-column:1!important;grid-row:2!important;max-height:none;overflow:visible!important}
+}

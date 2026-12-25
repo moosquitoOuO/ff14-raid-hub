@@ -75,9 +75,9 @@ try{
    await attemptBypass(before);assert.equal(await page.$eval(card,c=>c.dataset.lessonPage),'1');
    const action=await page.$eval(card,c=>[...c.querySelectorAll('.lina-lesson-action')].map(x=>x.textContent).join('|'));
    const geometry=await page.$eval(card,c=>{const b=c.querySelector('.lina-lesson-next').getBoundingClientRect(),r=c.getBoundingClientRect(),body=c.querySelector('.lina-lesson-body');return {buttonHeight:b.height,inBounds:b.left>=r.left-1&&b.right<=r.right+1&&b.bottom<=r.bottom+1,bodyHeight:body.clientHeight,copy:body.textContent,pose:c.querySelector('.lina-mentor').dataset.pose,scroll:scrollY};});
-   assert(geometry.buttonHeight>=44&&geometry.inBounds&&geometry.bodyHeight>0&&geometry.copy&&geometry.pose==='guide',route+' '+JSON.stringify(geometry));
+   assert(geometry.buttonHeight>=44&&geometry.inBounds&&geometry.bodyHeight>0&&geometry.copy&&['guide','listen'].includes(geometry.pose),route+' '+JSON.stringify(geometry));
    await page.click(card+' .lina-lesson-next');assert.equal(await page.$eval(card,c=>c.dataset.lessonPage),'2');
-   const second=await page.$eval(card,c=>({text:c.querySelector('.lina-lesson-body').textContent,pose:c.querySelector('.lina-mentor').dataset.pose}));assert(second.text&&second.pose==='think');
+   const second=await page.$eval(card,c=>({text:c.querySelector('.lina-lesson-body').textContent,pose:c.querySelector('.lina-mentor').dataset.pose}));assert(second.text&&(geometry.pose==='listen'?['explain','divide'].includes(second.pose):second.pose==='think'));
    const readable=await page.$eval(card,c=>{const b=c.querySelector('.lina-lesson-body'),pause=c.querySelector('.lina-mentor-pause');return {overflow:b.scrollHeight-b.clientHeight,font:parseFloat(getComputedStyle(b).fontSize),pause:pause?.getBoundingClientRect().height,scroll:scrollY};});assert(readable.font>=16&&readable.pause>0,route+' unreadable lesson '+JSON.stringify(readable));
    if(width<700&&readable.overflow>3){await page.focus(card+' .lina-lesson-body');await page.keyboard.press('End');await wait(160);assert(await page.$eval(card,c=>c.querySelector('.lina-lesson-body').scrollTop>0),route+' inner scroll failed');assert.equal(await page.evaluate(()=>scrollY),readable.scroll);}
    await page.keyboard.press('KeyW');await wait(150);
@@ -85,7 +85,7 @@ try{
    await page.click(card+' .lina-lesson-prev');assert.equal(await page.$eval(card,c=>c.dataset.lessonPage),'1');
    await page.click(card+' .lina-lesson-next');await page.click(card+' .lina-lesson-next');assert.equal(await page.$eval(card,c=>c.dataset.lessonPage),'3');
    assert.equal(await page.$eval(card,c=>[...c.querySelectorAll('.lina-lesson-action')].map(x=>x.textContent).join('|')),action);
-   assert.equal(await page.$eval(card,c=>c.querySelector('.lina-mentor').dataset.pose),'careful');
+   assert.equal(await page.$eval(card,c=>c.querySelector('.lina-mentor').dataset.pose),geometry.pose==='listen'?'notice':'careful');
    const frozen2=await snapshot(page,type);assert.equal(frozen2.time,before.time);assert.deepEqual(frozen2.players,before.players);
    assert((await page.$eval(resume,e=>e.getBoundingClientRect().height))>=44);
    const actionBounds=await page.$eval(card,c=>{const body=c.querySelector('.p1-coach-copy,.p2-tutorial-copy,#coachText,.mentor-2d-copy,p');return {bodyHeight:body?.clientHeight,cardHeight:c.clientHeight,cardScroll:c.scrollHeight-c.clientHeight};});assert(actionBounds.bodyHeight>0,route+' clipped action '+JSON.stringify(actionBounds));
@@ -106,7 +106,7 @@ try{
     await page.reload({waitUntil:'domcontentloaded'});await page.waitForSelector(mode);await waitNative(page,type);await page.select(mode,teach);
     const retry=type==='P2'?'#tea-retry':type==='UWU'||type==='FRU'?'#retry':'#restart';await page.click(start);
     await page.waitForFunction(c=>document.querySelector(c)?.dataset.lessonPage==='1',{},card);await page.click(card+' .lina-lesson-next');
-    await page.click(retry);await page.waitForFunction(c=>document.querySelector(c)?.dataset.lessonPage==='1',{},card);assert.equal(await page.$eval(card,c=>c.querySelector('.lina-mentor').dataset.pose),'guide');
+    await page.click(retry);await page.waitForFunction(c=>document.querySelector(c)?.dataset.lessonPage==='1',{},card);assert(['guide','listen'].includes(await page.$eval(card,c=>c.querySelector('.lina-mentor').dataset.pose)));
     if(type==='P2'&&locale){
       // A later, longer real role-specific instruction in a narrow phone arena.
       await page.setViewport({width:320,height:850});

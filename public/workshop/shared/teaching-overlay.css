@@ -241,3 +241,37 @@ body:has(#tea-mode option:checked:not([value=tutorial])) .lina-mentor-outcome{di
 
 .lina-lesson-notice[hidden]{display:none!important}
 .lina-lesson-notice{flex:none;font-size:clamp(12px,2.6cqw,14px);line-height:1.2;color:#bcebe4;overflow-wrap:anywhere;pointer-events:none}
+
+/* Guide diagrams exist only on the paused Why page. Keep the preview within
+ * the scrollable explanation; enlarge within the same arena when requested. */
+.lina-lesson-diagrams{display:flex;flex-direction:column;gap:.35rem;margin:.55rem 0 0;min-width:0;white-space:normal;text-align:left}
+.lina-diagram-label{font-size:16px;color:#ffe0a5}
+.lina-diagram-note{font-size:13px;line-height:1.22;color:#bcebe4}
+.lina-diagram-figure{display:grid;grid-template-columns:minmax(84px,118px) minmax(0,1fr);gap:.45rem;align-items:center;margin:0;padding:.35rem;border:1px solid #d6b47855;border-radius:.5rem;background:#171510df}
+.lina-mentor-card .lina-diagram-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;width:100%;min-height:44px!important;max-width:100%;padding:.2rem!important;margin:0!important;border:1px solid #d6b47888!important;border-radius:.4rem;background:#332d24!important;color:#ffe0a5!important;cursor:zoom-in;box-shadow:none!important;text-shadow:none}
+.lina-diagram-preview .lina-diagram-image{display:block;max-width:100%;width:100%;height:76px;object-fit:contain;background:#faf5e8;border-radius:.15rem}
+.lina-diagram-preview-label{font-size:12px;line-height:1.17;overflow-wrap:anywhere}
+.lina-diagram-caption{font-size:clamp(14px,3cqw,17px);line-height:1.3;overflow-wrap:anywhere}
+.lina-diagram-failure{margin:0;font-size:14px;color:#bcebe4;overflow-wrap:anywhere}
+.lina-mentor-card>.lina-diagram-viewer[hidden]{display:none!important}
+.lina-mentor-card[data-lesson-zoom]{overflow:hidden!important}
+.lina-mentor-card>.lina-diagram-viewer:not([hidden]){
+ position:absolute!important;inset:0!important;z-index:100!important;
+ box-sizing:border-box;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.3rem;
+ padding:clamp(4px,1.5cqw,12px)!important;overflow:hidden;pointer-events:auto!important;
+ background:#171510f7!important;color:#fff7e8;color-scheme:dark;text-shadow:none;min-height:0;touch-action:pan-x pan-y
+}
+.lina-diagram-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:.35rem;flex:none}
+.lina-diagram-viewer-title{font-size:clamp(15px,3.2cqw,20px);color:#ffe0a5}
+.lina-mentor-card .lina-diagram-close{min-height:44px!important;min-width:44px;padding:.3rem .65rem!important;margin:0!important;font-size:15px!important;line-height:1.15!important;font-weight:750;background:#e3ba77!important;color:#20170d!important;border:1px solid #e3ba77!important;border-radius:.5rem;cursor:pointer}
+.lina-diagram-viewer-media{flex:1 1 auto;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-width:thin;background:#211c17;text-align:left;border-radius:.25rem}
+.lina-diagram-viewer-media .lina-diagram-image{display:block;width:max(100%,560px);max-width:none;height:auto;object-fit:contain;background:#faf5e8}
+.lina-diagram-viewer-media .lina-diagram-failure{color:#bcebe4;padding:.5rem}
+.lina-diagram-viewer-caption{flex:0 1 auto;font-size:clamp(13px,2.4cqw,16px);line-height:1.25;max-height:24%;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;text-align:left}
+.lina-diagram-viewer :focus-visible,.lina-mentor-card .lina-diagram-preview:focus-visible{outline:2px solid #ffe0a5!important;outline-offset:-2px!important}
+@container(max-width:330px){
+ .lina-diagram-figure{grid-template-columns:minmax(76px,90px) minmax(0,1fr);gap:.3rem;padding:.25rem}
+ .lina-diagram-preview .lina-diagram-image{height:64px}
+ .lina-diagram-viewer-caption{max-height:22%;line-height:1.15}
+}
