@@ -1,0 +1,148 @@
+/* Editorial practice desk — TEA hosts only. The existing simulator wrappers
+ * control arena dimensions, fullscreen and touch input. This stylesheet only
+ * restyles the surrounding controls, information panels and framing; it never
+ * changes the canvas backing resolution, actors, hazards or their colors. */
+html:has(body[data-tea-shell],body[data-tea-editorial]){
+ --desk-bg:#181b1e;--desk-panel:#24292e;--desk-paper:#292d30;
+ --desk-ink:#f1efea;--desk-muted:#adb4b7;--desk-rule:#ffffff27;
+ --desk-accent:#d8bf90;--desk-selected:#38332c;--desk-onaccent:#211e19;
+}
+html[data-theme=light]:has(body[data-tea-shell],body[data-tea-editorial]){
+ --desk-bg:#f1eadd;--desk-panel:#f8f1e5;--desk-paper:#e8ddc8;
+ --desk-ink:#282824;--desk-muted:#625e55;--desk-rule:#28282430;
+ --desk-accent:#725b36;--desk-selected:#e4d5b9;--desk-onaccent:#fffaf0;
+}
+html:has(body[data-tea-shell]){
+ --tea-bg:var(--desk-bg);--tea-panel:var(--desk-panel);--tea-ink:var(--desk-ink);
+ --tea-muted:var(--desk-muted);--tea-border:var(--desk-rule);--tea-accent:var(--desk-accent);
+ --tea-cta:var(--desk-onaccent);
+}
+html[data-theme=light]:has(body[data-tea-shell]){
+ --tea-bg:var(--desk-bg);--tea-panel:var(--desk-panel);--tea-ink:var(--desk-ink);
+ --tea-muted:var(--desk-muted);--tea-border:var(--desk-rule);--tea-accent:var(--desk-accent);
+ --tea-cta:var(--desk-onaccent);
+}
+html:has(body[data-tea-editorial="p3-workshop"]),
+html[data-theme=light]:has(body[data-tea-editorial="p3-workshop"]){
+ --bg:var(--desk-bg);--panel:var(--desk-panel);--text:var(--desk-ink);--muted:var(--desk-muted);
+ --accent:var(--desk-accent);--line:var(--desk-rule);--btn:var(--desk-panel);--focus:var(--desk-accent);
+}
+html:has(body[data-tea-editorial="1211-workshop"]),
+html[data-theme=light]:has(body[data-tea-editorial="1211-workshop"]){
+ --bg:var(--desk-bg);--panel:var(--desk-panel);--panel2:var(--desk-bg);--soft:var(--desk-paper);
+ --border:var(--desk-rule);--text:var(--desk-ink);--muted:var(--desk-muted);
+ --gold:var(--desk-accent);--accent:var(--desk-accent);--contrast:var(--desk-onaccent);--radius:4px;
+}
+body[data-tea-shell] .tea-shell-heading h1,
+body[data-tea-editorial="p3-workshop"] header h1,
+body[data-tea-editorial="1211-workshop"] .brand strong{
+ font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif!important;
+ font-weight:750;letter-spacing:.025em;line-height:1.22;
+}
+body[data-tea-shell] .tea-shell-heading h1{font-size:clamp(1.18rem,2.05vw,1.5rem)}
+body[data-tea-shell] .tea-shell-heading p,
+body[data-tea-editorial="p3-workshop"] header p{font-size:.84rem!important;line-height:1.45;color:var(--desk-muted)!important}
+body[data-tea-shell][data-tea-native=ready] > .tea-controls,
+body[data-tea-editorial="p3-workshop"] > .controls{
+ border-block:1px solid var(--desk-rule);padding:.46rem 0 .52rem!important;
+ margin:.4rem 0 .64rem!important;gap:.36rem .6rem!important;
+}
+body[data-tea-shell][data-tea-native=ready] .tea-controls label,
+body[data-tea-editorial="p3-workshop"] .controls label,
+body[data-tea-editorial="1211-workshop"] .settings label{
+ color:var(--desk-muted)!important;font-size:.77rem!important;letter-spacing:.015em;font-weight:550;
+}
+body[data-tea-shell][data-tea-native=ready] .tea-controls :is(select,button,input),
+body[data-tea-shell] .tea-readout > button,
+body[data-tea-shell] :is(.tea-settings-switch,.p1-camera,.p2-camera,.p4-camera,.tea-touch,.tea-touch-skills) button,
+body[data-tea-editorial="p3-workshop"] :is(.controls,.camera,.touch,aside) :is(select,button,input),
+body[data-tea-editorial="1211-workshop"] :is(.bar,.viewbar,.hud) :is(select,button){
+ background:var(--desk-panel)!important;color:var(--desk-ink)!important;
+ border:1px solid var(--desk-rule)!important;border-radius:4px!important;
+ box-shadow:none!important;font-weight:550;
+}
+body[data-tea-shell][data-tea-native=ready] .tea-controls :is(select,button,input),
+body[data-tea-editorial="p3-workshop"] .controls :is(select,button,input){
+ font-size:.86rem!important;line-height:1.3!important;padding:.35rem .55rem!important;
+}
+body[data-tea-shell][data-tea-native=ready] .tea-controls :is(button,select,input:not([type=checkbox])){min-height:38px}
+body[data-tea-shell][data-tea-native=ready] .tea-controls :is(button,select):hover,
+body[data-tea-shell] .tea-readout > button:hover,
+body[data-tea-editorial] :is(.controls,.camera,.bar,.viewbar,.hud) :is(button,select):hover{
+ border-color:var(--desk-accent)!important;
+}
+body[data-tea-shell][data-tea-native=ready] .tea-controls .tea-primary,
+body[data-tea-shell] :is(.btn-primary,#startChallengeBtn,[data-testid=btn-start]):not(:disabled),
+body[data-tea-editorial] :is(.primary,.splash-card .primary):not(:disabled){
+ background:var(--desk-accent)!important;color:var(--desk-onaccent)!important;
+ border-color:var(--desk-accent)!important;border-radius:4px!important;
+ font-weight:750!important;box-shadow:none!important;
+}
+body[data-tea-shell] .tea-readout .tea-run{border-block:1px solid var(--desk-rule);padding:.5rem 0;margin:.55rem 0}
+body[data-tea-shell] .tea-readout #tea-mechanic{
+ color:var(--desk-ink)!important;font-size:1.13em;font-weight:750!important;line-height:1.4;
+}
+body[data-tea-shell] .tea-readout #tea-brief{font-size:.81em;line-height:1.4;color:var(--desk-muted)}
+body[data-tea-shell] .tea-readout #tea-note{color:var(--desk-muted);line-height:1.5}
+body[data-tea-shell] .tea-readout #tea-time{
+ color:var(--desk-accent)!important;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.015em;
+}
+body[data-tea-shell] :is(.side-dock,.sidebar,.p4-side),
+body[data-tea-editorial="p3-workshop"] aside,
+body[data-tea-editorial="1211-workshop"] .hud{
+ border:1px solid var(--desk-rule)!important;border-radius:5px!important;
+ background:var(--desk-panel)!important;box-shadow:none!important;
+}
+body[data-tea-shell] :is(.card:not(.result),.p4-side > div:not(.p4-result)),
+body[data-tea-editorial="p3-workshop"] aside .card:not(:has(#result)),
+body[data-tea-editorial="1211-workshop"] .hud .card:not(.result){
+ background:transparent!important;box-shadow:none!important;border:0!important;
+ border-bottom:1px solid var(--desk-rule)!important;border-radius:0!important;
+}
+body[data-tea-shell][data-tea-native=ready] .party-status .actor{
+ border:1px solid var(--desk-rule)!important;border-radius:3px!important;
+ padding:.3rem .35rem;color:var(--desk-muted);
+}
+body[data-tea-shell][data-tea-native=ready] .party-status .actor.is-you{
+ background:var(--desk-selected)!important;border-color:var(--desk-accent)!important;
+}
+body[data-tea-shell][data-tea-native=ready] .party-status .actor.is-you b{color:var(--desk-accent)!important}
+body[data-tea-shell] :is(.card h3,.card-title,details.card > summary),
+body[data-tea-editorial="p3-workshop"] aside .card h2,
+body[data-tea-editorial="1211-workshop"] .hud :is(h2,summary){
+ color:var(--desk-accent)!important;font-weight:750;letter-spacing:.015em;
+}
+body[data-tea-shell] .tea-readout #tea-log-wrap{color:var(--desk-muted);border-top:1px solid var(--desk-rule);padding-top:.5rem}
+body[data-tea-shell] :is(.arena-box,.board,.p4-canvas-wrap),
+body[data-tea-editorial="p3-workshop"] .arena-box,
+body[data-tea-editorial="1211-workshop"] .canvas-wrap{
+ border-radius:5px!important;border-color:var(--desk-rule)!important;box-shadow:none!important;
+}
+body[data-tea-shell] :is(.arena-box canvas,.arena-svg,.board canvas,.p4-canvas-wrap canvas){border-radius:4px!important}
+body[data-tea-shell] :is(.ready-overlay,#cover,.challenge-overlay,[data-testid=ready-overlay]){border-radius:4px!important}
+body[data-tea-shell] :is(.result,.modal-card){border-radius:5px!important}
+body[data-tea-editorial="p3-workshop"] .stage-head{font-variant-numeric:tabular-nums;line-height:1.3}
+body[data-tea-editorial="p3-workshop"] aside{padding:.6rem;min-width:0}
+body[data-tea-editorial="p3-workshop"] aside .card{padding:.65rem .45rem;line-height:1.5;margin:0}
+body[data-tea-editorial="p3-workshop"] .party span{border-color:var(--desk-rule);border-radius:3px}
+body[data-tea-editorial="p3-workshop"] .party .me{border-color:#49bed2}
+body[data-tea-editorial="1211-workshop"] .bar{background:var(--desk-bg);border-bottom:1px solid var(--desk-rule)}
+body[data-tea-editorial="1211-workshop"] .brand strong span{border-radius:3px}
+body[data-tea-editorial="1211-workshop"] .hud{gap:0;padding:.35rem}
+body[data-tea-editorial="1211-workshop"] .hud .card{padding:.68rem .7rem}
+body[data-tea-editorial="1211-workshop"] .hud .hero-num b{color:var(--desk-accent)}
+body[data-tea-editorial="1211-workshop"] .hud .badge{border-radius:3px}
+body[data-tea-editorial="1211-workshop"] .splash-card{border-radius:5px;box-shadow:none}
+body[data-tea-editorial="1211-workshop"] .splash-card h1{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif}
+@media(max-width:760px){
+ body[data-tea-shell][data-tea-native=ready] .tea-controls :is(button,select,input:not([type=checkbox])){min-height:44px}
+ body[data-tea-shell][data-tea-native=ready] > .tea-controls,body[data-tea-editorial="p3-workshop"] > .controls{gap:.3rem .4rem!important;padding:.4rem 0!important}
+ body[data-tea-shell] .tea-shell-heading h1{font-size:1.16rem}
+}
+/* A 32-bit seed may have ten digits. Keep every digit visible on desktop;
+ * ordinary mobile settings retain their wrapping two-column structure. */
+body[data-tea-shell][data-tea-native=ready] .tea-controls #tea-seed{width:17ch;max-width:100%}
+/* Ready buttons sit on a dark arena scrim in both themes. The surrounding
+ * warm-paper text palette must not leak into these labels. */
+body[data-tea-shell][data-tea-native=ready] :is(.ready-overlay .ttl,.cover strong,.challenge-overlay-title,[data-testid=ready-overlay] > div:first-child){color:#fff4de!important}
+body[data-tea-shell][data-tea-native=ready] :is(.ready-overlay .keys,.cover p,.challenge-overlay-desc,[data-testid=ready-overlay] > div:not(:first-child)){color:#f0e3ca!important}

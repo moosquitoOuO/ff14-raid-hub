@@ -1,0 +1,157 @@
+/* Reading-desk presentation for non-TEA simulators. Linked after each
+ * trainer's stylesheet; canvas colours, arena/overlay positions,
+ * fullscreen sizing and engine logic remain owned by the trainer. */
+html {
+  --sim-desk-bg:#181b1e; --sim-desk-panel:#24292e; --sim-desk-paper:#292d30;
+  --sim-desk-ink:#f1efea; --sim-desk-muted:#adb4b7; --sim-desk-rule:#ffffff27;
+  --sim-desk-accent:#d8bf90; --sim-desk-accent-text:#211e19;
+  --sim-desk-hover:#ffffff09; --sim-desk-selected:#38332c;
+  background:var(--sim-desk-bg);
+}
+html[data-theme="light"] {
+  --sim-desk-bg:#f1eadd; --sim-desk-panel:#f8f1e5; --sim-desk-paper:#e8ddc8;
+  --sim-desk-ink:#282824; --sim-desk-muted:#625e55; --sim-desk-rule:#28282430;
+  --sim-desk-accent:#725b36; --sim-desk-accent-text:#fffaf0;
+  --sim-desk-hover:#8067420c; --sim-desk-selected:#e4d5b9;
+  background:var(--sim-desk-bg);
+}
+/* Keep chrome tokens on body: UWU 2D reads the original canvas palette from
+ * documentElement. Overriding those root variables would change cue colours. */
+body {
+  --bg:var(--sim-desk-bg); --panel:var(--sim-desk-panel);
+  --ink:var(--sim-desk-ink); --text:var(--sim-desk-ink);
+  --muted:var(--sim-desk-muted); --border:var(--sim-desk-rule);
+  --line:var(--sim-desk-rule); --accent:var(--sim-desk-accent);
+  --accent-ink:var(--sim-desk-accent-text); --btn:var(--sim-desk-panel);
+  --focus:var(--sim-desk-accent); --brass-bright:var(--sim-desk-accent);
+  background:var(--sim-desk-bg); color:var(--sim-desk-ink);
+}
+body > main > header,
+:is(#uwu-root,#fru-root) > header {
+  border-bottom:1px solid var(--sim-desk-rule); padding-block:0 .65rem; margin-bottom:.65rem;
+}
+body > main > header h1,
+:is(#uwu-root,#fru-root) > header h1 {
+  font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",Georgia,serif;
+  font-size:clamp(1.2rem,2.5vw,1.5rem); letter-spacing:.025em;
+  line-height:1.25; font-weight:600; margin:0 0 .25rem;
+}
+body > main > header p,
+:is(#uwu-root,#fru-root) > header p {
+  color:var(--sim-desk-muted); font-size:.875rem; line-height:1.5; margin:.25rem 0 0;
+}
+body > main .eyebrow { letter-spacing:.045em; color:var(--sim-desk-accent); }
+body > main > :is(.controls,.setup),
+:is(#uwu-root,#fru-root) > .controls {
+  align-items:end; gap:.4rem .65rem; margin:.35rem 0 .75rem;
+  padding:.45rem 0 .65rem; border:0; border-bottom:1px solid var(--sim-desk-rule);
+  background:transparent; box-shadow:none;
+}
+body > main > :is(.controls,.setup) label,
+:is(#uwu-root,#fru-root) > .controls label {
+  min-width:0; max-width:100%; font-size:.82rem; color:var(--sim-desk-muted);
+}
+body > main > :is(.controls,.setup) label > select,
+:is(#uwu-root,#fru-root) > .controls label > select { min-width:0; max-width:100%; }
+/* Control selectors exclude Lina's overlays to preserve their own focused
+ * accessibility, contrast, sizing, and pause/continue presentation. */
+body > main > header > button,
+body > main :is(.setup,.controls,.face-controls,.mobile,.actions) > button,
+body > main :is(.setup,.controls) :is(select,input:not([type=checkbox])),
+:is(#uwu-root,#fru-root) > .controls :is(button,select,input:not([type=checkbox])),
+:is(#uwu-root,#fru-root) :is(.camera,.touch,.card,.face-controls) button {
+  border-radius:4px; border:1px solid var(--sim-desk-rule);
+  color:var(--sim-desk-ink); background:var(--sim-desk-panel); box-shadow:none; padding-inline:.65em;
+}
+body > main > header > button:hover,
+body > main :is(.setup,.controls,.face-controls,.mobile,.actions) > button:hover:not(:disabled),
+:is(#uwu-root,#fru-root) :is(.controls,.camera,.touch,.card,.face-controls) button:hover:not(:disabled) {
+  border-color:var(--sim-desk-accent);
+}
+body > main > header > button:focus-visible,
+body > main :is(.setup,.controls,.face-controls,.mobile,.actions) :is(button,select,input):focus-visible,
+:is(#uwu-root,#fru-root) :is(.controls,.camera,.touch,.card,.face-controls) :is(button,select,input):focus-visible {
+  outline:2px solid var(--sim-desk-accent); outline-offset:2px;
+}
+body > main :is(.setup,.controls) > #start,
+:is(#uwu-root,#fru-root) > .controls > #start,
+:is(#uwu-root,#fru-root) .card #action,
+:is(#uwu-root,#fru-root) .cover #overlayStart,
+body > main .ready-overlay #overlayStart {
+  border:1px solid var(--sim-desk-accent); border-radius:4px;
+  color:var(--sim-desk-accent-text); background:var(--sim-desk-accent); font-weight:750;
+}
+
+:is(#uwu-root,#fru-root) .cover #overlayStart,
+body > main .ready-overlay #overlayStart {
+  background:#d8bf90; color:#211e19; border-color:#d8bf90;
+}
+body > main .controls > :is(#action,#restart):not([hidden]) { border-color:var(--sim-desk-accent); }
+/* Flat bordered surfaces and headings. Semantic result states retain their
+ * trainer-specific pass/fail/warn colours. */
+body > main :is(.readout,.surface:not(.setup)),
+:is(#uwu-root,#fru-root) .card {
+  border-radius:4px; box-shadow:none; border-color:var(--sim-desk-rule); background:var(--sim-desk-panel);
+}
+body > main .readout { padding:.75rem .85rem; align-self:start; }
+body > main .readout > :is(#brief,#mechanic),
+:is(#uwu-root,#fru-root) .card > :is(#stageIntro,#mechanic) {
+  color:var(--sim-desk-ink); font-weight:650;
+}
+body > main .readout #mechanic {
+  font-size:1.06rem; border-bottom:1px solid var(--sim-desk-rule); padding:0 0 .45rem;
+}
+body > main .readout .controls {
+  border-block-start:1px solid var(--sim-desk-rule); padding-block-start:.5rem; margin-block:.5rem;
+}
+body > main .readout .controls:has(>button[hidden]):not(:has(>button:not([hidden]))) {
+  border:0; padding:0; margin:0;
+}
+body > main .readout #log { padding-top:.35rem; border-top:1px solid var(--sim-desk-rule); }
+body > main .party-status .actor,
+:is(#uwu-root,#fru-root) .party span { border-radius:3px; }
+body > main .party-status .actor.is-you {
+  border-color:var(--sim-desk-accent); background:var(--sim-desk-selected);
+}
+body > main > .layout canvas,
+body > main .ready-overlay,
+body > main .field #arena,
+:is(#uwu-root,#fru-root) .arena-box { border-radius:4px; }
+body > main .field .cast { border-radius:3px; background:var(--sim-desk-paper); }
+body > main .info { gap:.65rem; }
+body > main .info > #result:not([hidden]) { background:var(--sim-desk-paper); }
+body > main .info > :is(.help,.endnote),
+:is(#uwu-root,#fru-root) .card.notes {
+  color:var(--sim-desk-muted); border-top:1px solid var(--sim-desk-rule); padding-top:.55rem;
+}
+:is(#uwu-root,#fru-root) .stage-head {
+  font-size:.86em; font-weight:650; color:var(--sim-desk-muted);
+}
+:is(#uwu-root,#fru-root) .card { padding:.65rem .75rem; margin-bottom:.5rem; }
+:is(#uwu-root,#fru-root) .card h2 {
+  font-size:.88em; letter-spacing:.02em; padding-bottom:.4em; margin-bottom:.45em;
+  border-bottom:1px solid var(--sim-desk-rule);
+}
+:is(#uwu-root,#fru-root) .view-label { border-radius:3px; }
+:is(#uwu-root,#fru-root) .camera {
+  padding-top:.4rem; border-top:1px solid var(--sim-desk-rule); margin:.4rem 0 .6rem;
+}
+body > main progress,
+:is(#uwu-root,#fru-root) progress { accent-color:var(--sim-desk-accent); }
+html[data-full=true] :is(#uwu-root,#fru-root) > .controls { margin:0 0 .4rem; padding:0 0 .25rem; }
+@media(max-width:700px) {
+  body > main > :is(.controls,.setup),
+  :is(#uwu-root,#fru-root) > .controls { gap:.35rem .4rem; }
+  body > main > .controls > label,
+  :is(#uwu-root,#fru-root) > .controls > label { flex:0 1 auto; }
+  body > main .readout { padding:.65rem; }
+  :is(#uwu-root,#fru-root) .camera { gap:.35rem; }
+}
+@media(pointer:coarse) {
+  body > main > header > button,
+  body > main :is(.setup,.controls,.face-controls,.mobile,.actions) > button,
+  body > main :is(.setup,.controls) select,
+  :is(#uwu-root,#fru-root) :is(.controls,.camera,.touch,.card,.face-controls) :is(button,select) {
+    min-height:44px;
+  }
+}
