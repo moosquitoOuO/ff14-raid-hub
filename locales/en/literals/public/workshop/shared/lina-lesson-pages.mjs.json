@@ -14,6 +14,11 @@
     "放大圖例": "Enlarge illustration",
     "返回機制解說": "Back to explanation",
     "圖例暫時無法載入，文字解說仍可使用。": "The illustration is unavailable. You can continue reading the text.",
-    "放大圖例，可捲動查看": "Enlarged illustration; scroll to inspect"
+    "放大圖例，可捲動查看": "Enlarged illustration; scroll to inspect",
+    "你看你身上！水弱和雷弱標識都在，這次要避開兩種分攤。": "Look at your status! You have both Water and Lightning Vulnerability Up, so avoid both stacks this time.",
+    "你看你身上！有水弱標識欸，這次不能再吃水分攤。": "Look at your status! You have Water Vulnerability Up, so avoid the water stack this time.",
+    "你看你身上！有雷弱標識欸，這次不能再吃雷分攤。": "Look at your status! You have Lightning Vulnerability Up, so avoid the lightning stack this time.",
+    "看頭上！你是 ": "Look above your head! You are ",
+    " 號欸，這次要按自己的骰號分工，不是按職能喔。": " this time, so follow your number assignment, not your role."
   }
 }

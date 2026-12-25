@@ -44,7 +44,7 @@ export function create2DCoach({arena,controls,onResume=()=>{},onMode=()=>{},resu
  function show(lesson){
   if(getComputedStyle(host).position==='static'){previousPosition=host.style.position;host.style.position='relative';setPosition=true;}
   title.textContent=friendlyInstruction(String(lesson.title??labels.lesson));copy.textContent=friendlyInstruction(String(lesson.body??''));
-  paused=true;card.hidden=false;fit();resume.focus({preventScroll:true});showLinaLesson(card,lesson.key);
+  paused=true;card.hidden=false;fit();resume.focus({preventScroll:true});showLinaLesson(card,lesson.key,lesson.voiceContext);
  }
  function hide(){
   paused=false;card.hidden=true;

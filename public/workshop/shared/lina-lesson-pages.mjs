@@ -40,6 +40,34 @@ export function lessonDiagrams(record,locale,base=import.meta.url){
   return url&&typeof copy?.alt==='string'&&copy.alt.trim()&&typeof copy?.caption==='string'&&copy.caption.trim()?[{url,alt:copy.alt,caption:copy.caption}]:[];
  });
 }
+// Snapshot only status fields already rendered in the simulator HUD. Stage 6
+// and 9 are the actual second and third water/lightning split decisions; the
+// encounter engine rejects repeat same-element vulnerability there.
+export function teaP2VoiceContext(state){
+ if(![6,9].includes(state?.stageIdx))return null;
+ const self=state.players?.[state.playerRole];
+ if(!self)return null;
+ const water=self.waterVuln===true,lightning=self.lightVuln===true;
+ return water||lightning?Object.freeze({kind:'tea-p2-vuln',stage:state.stageIdx,water,lightning}):null;
+}
+export function teaP3VoiceContext(game){
+ if(game?.current!=='wormhole'||!Number.isFinite(game.t)||game.t<8.4||game.t>=20)return null;
+ const number=game.actors?.[game.role]?.num;
+ return Number.isInteger(number)&&number>=1&&number<=8?Object.freeze({kind:'tea-p3-dice',number}):null;
+}
+// Explicit typed, bounded context only, never arbitrary strings or guessed
+// status from prose. Skip in English; its translations remain the old guide.
+export function liveLessonLine(route,locale,context){
+ if(locale!=='tc'||route?.raid!=='tea')return '';
+ if(route.phase==='p2'&&context?.kind==='tea-p2-vuln'&&[6,9].includes(context.stage)){
+  if(context.water===true&&context.lightning===true)return '你看你身上！水弱和雷弱標識都在，這次要避開兩種分攤。';
+  if(context.water===true)return '你看你身上！有水弱標識欸，這次不能再吃水分攤。';
+  if(context.lightning===true)return '你看你身上！有雷弱標識欸，這次不能再吃雷分攤。';
+ }
+ if(route.phase==='p3'&&context?.kind==='tea-p3-dice'&&Number.isInteger(context.number)&&context.number>=1&&context.number<=8)
+  return '看頭上！你是 '+context.number+' 號欸，這次要按自己的骰號分工，不是按職能喔。';
+ return '';
+}
 function currentRoute(){
  const phase=document.querySelector('select#phase')?.value||new URLSearchParams(location.search).get('phase')||'';
  return lessonRoute(location.pathname,phase);
@@ -120,7 +148,7 @@ export function mountLessonPages(card,pose){
  }
  function fallback(reason){notice.hidden=false;notice.textContent=labels[reason];card.dataset.lessonStatus=reason;}
  function clearFallback(){notice.hidden=true;notice.textContent='';delete card.dataset.lessonStatus;}
- let page=0,record=null,open=false,pending=false,requestId=0,previousDisabled=false;
+ let page=0,record=null,open=false,pending=false,requestId=0,previousDisabled=false,voiceLine='';
  const blocked=()=>!card.hidden&&(pending||!!record&&page<2||!viewer.hidden);
  function setPending(value){
   if(value===pending)return;pending=value;
@@ -135,7 +163,7 @@ export function mountLessonPages(card,pose){
   detail.hidden=action;nav.hidden=false;prev.hidden=page===0;next.hidden=action;
   detailTitle.textContent=(title?.textContent?title.textContent+' · ':'')+(page===0?labels.observe:labels.why);
   if(action)restoreAria();else{card.setAttribute('aria-labelledby',detailTitle.id);card.setAttribute('aria-describedby',detailBody.id);}
-  detailBody.textContent=page===0?record[locale].observe:record[locale].why;
+  detailBody.textContent=page===0?[voiceLine,record[locale].observe].filter(Boolean).join('\n\n'):record[locale].why;
   if(page===1)appendDiagrams(locale);
   counter.textContent=(page+1)+'/3';counter.setAttribute('aria-label',action?labels.action:detailTitle.textContent);
   detailBody.scrollTop=0;card.scrollTop=0;
@@ -144,14 +172,15 @@ export function mountLessonPages(card,pose){
   if(focus)(action?resume:next)?.focus({preventScroll:true});
  }
  function reset(){
-  open=false;record=null;page=0;requestId++;setPending(false);clearFallback();delete card.dataset.lessonReady;render();
+  open=false;record=null;voiceLine='';page=0;requestId++;setPending(false);clearFallback();delete card.dataset.lessonReady;render();
  }
- function show(identity=''){
+ function show(identity='',voiceContext=null){
   if(card.hidden)return;
   // An explicit decision may re-open within the same task as a restart.
   // Always reset the presentation here, even before the hidden observer runs.
   reset();open=true;const route=currentRoute();if(!route){fallback('unmatched');card.dataset.lessonReady='true';return;}
   const request=++requestId,locale=document.documentElement.lang.toLowerCase().startsWith('en')?'en':'tc';
+  voiceLine=liveLessonLine(route,locale,voiceContext);
   const visibleText=original.map(node=>node.textContent).join('\n');
   // While the local source lookup is outstanding, no Continue is available.
   // On timeout/failure/missing match the untouched original lesson is restored.
@@ -207,6 +236,6 @@ export function mountLessonPages(card,pose){
  resume?.addEventListener('click',e=>{if(blocked()){e.preventDefault();e.stopImmediatePropagation();}},true);
  for(const node of [detail,nav,viewer])for(const name of ['keydown','keyup','pointerdown','pointerup','pointermove','mousedown','mouseup','mousemove','click','contextmenu','touchstart','touchmove','touchend','wheel'])node.addEventListener(name,e=>e.stopPropagation());
 }
-export function showLinaLesson(card,identity){cards.get(card)?.show(identity);}
+export function showLinaLesson(card,identity,voiceContext){cards.get(card)?.show(identity,voiceContext);}
 export function resetLinaLesson(card){cards.get(card)?.reset();}
 export function lessonCanResume(card){return !cards.get(card)?.blocked();}

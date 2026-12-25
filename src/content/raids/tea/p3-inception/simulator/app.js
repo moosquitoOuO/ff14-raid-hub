@@ -1,5 +1,6 @@
 import {integrateMode,selectLegacy} from '../../../workshop/shared/tea-readonly-2d.mjs';
 import {create2DCoach} from '../../../workshop/shared/mentor-2d.mjs';
+import {teaP3VoiceContext} from '../../../workshop/shared/lina-lesson-pages.mjs';
 import {createCoach} from '../../../workshop/tea-p3-3d/coach.mjs';
 import {makeGame,tick,skill,duration,target,labels,roles,dist,C,lcFacing} from './engine.mjs';
 const $=id=>document.getElementById(id),cv=$('arena'),ctx=cv.getContext('2d');
@@ -9,7 +10,7 @@ let seed=Math.floor(Math.random()*40320),mode='guided',g,playing=false,paused=fa
 const lessonSource=createCoach();
 const mentorControls=document.createElement("div");cv.closest(".arena-stage").before(mentorControls);requestAnimationFrame(function attach(){const legacy=document.querySelector("#tea-mode"),host=document.querySelector(".tea-controls");if(!legacy||!host){requestAnimationFrame(attach);return}host.append(mentorControls);integrateMode(legacy)});
 const coach=create2DCoach({arena:cv,controls:mentorControls,onResume:()=>{keys.clear();point=null;acc=0;cv.focus({preventScroll:true})},onMode:enabled=>selectLegacy(document.querySelector("#tea-mode"),enabled,"guide"),result:()=>$("result"),outcome:()=>g?.done?(g.passed?"pass":"fail"):null});
-function teach(){if(!coach.enabled||!playing||g.done)return false;if(coach.paused)return true;const item=lessonSource.update(g);if(item&&coach.consider({key:item.id,title:item.title,body:item.reason,target:item.p})){keys.clear();point=null;acc=0;return true}return false}
+function teach(){if(!coach.enabled||!playing||g.done)return false;if(coach.paused)return true;const item=lessonSource.update(g);if(item&&coach.consider({key:item.id,title:item.title,body:item.reason,target:item.p,voiceContext:teaP3VoiceContext(g)})){keys.clear();point=null;acc=0;return true}return false}
 const config=()=>({phase:$('drill').value,role:+$('actor').value,number:+$('number').value,pattern:+$('pattern').value,seed,mode});
 function reset(start=false){coach.reset();lessonSource.reset();g=makeGame(config());playing=start;paused=false;point=null;keys.clear();acc=0;$('cover').hidden=start;$('result').hidden=true;$('pause').innerHTML='暫停 <kbd>Space</kbd>';render()}
 function go(){reset(true);if(teach()){render();return}cv.focus({preventScroll:true})}
