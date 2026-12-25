@@ -1,4 +1,4 @@
-import {mountLinaMentor,showLinaLesson,watchLinaOutcome} from '../shared/lina-mentor.mjs';
+import {mountLinaMentor,showLinaLesson,resetLinaLesson,watchLinaOutcome} from '../shared/lina-mentor.mjs';
 import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
 // Teaching only pauses before a decision; it never edits player positions,
 // random assignments, timer values, AI paths or hit tests.
@@ -42,8 +42,8 @@ export function installTeaching(bridge,box){
   }
   const api={
     get enabled(){return enabled;},
-    setEnabled(v){enabled=!!v;close();seen.clear();},
-    reset(){close();seen.clear();},
+    setEnabled(v){enabled=!!v;close();seen.clear();resetLinaLesson(card);},
+    reset(){close();seen.clear();resetLinaLesson(card);},
     active:()=>current,
     beforeStep(){
       if(!enabled||current)return false;

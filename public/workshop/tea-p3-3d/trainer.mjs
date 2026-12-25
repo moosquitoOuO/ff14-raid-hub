@@ -1,4 +1,4 @@
-import {mountLinaMentor,showLinaLesson,lessonCanResume,watchLinaOutcome} from '../shared/lina-mentor.mjs';
+import {mountLinaMentor,showLinaLesson,resetLinaLesson,lessonCanResume,watchLinaOutcome} from '../shared/lina-mentor.mjs';
 import {teaP3VoiceContext} from '../shared/lina-lesson-pages.mjs';
 import {friendlyInstruction} from '../shared/lina-mentor-tone.mjs';
 import {makeGame,tick,skill,duration,target,labels,roles,dist,lcFacing} from '../../sims/tea/p3-inception/engine.mjs';
@@ -15,7 +15,7 @@ function mix(v){v=Math.imul(v^(v>>>16),0x21f0aaad);v=Math.imul(v^(v>>>15),0x735a
 let g,arena=null,playing=false,lesson=null,keys=new Set(),point=null,last=0,acc=0,active=null,mouseOrbit=null,screen=null,frameCount=0,renderStamp=-1,lastDraw=-1;
 function cfg(){const seed=seedValue();return {phase:$('phase').value,role:Number($('role').value),number:$('number').value==='auto'?mix(seed^0x3f31)%8+1:Number($('number').value),pattern:mix(seed^0xf31a)%8,seed:seed%40320,mode:$('mode').value==='teaching'?'guided':$('mode').value}}
 function clear(){keys.clear();point=null;acc=0;active=null;}
-function reset(start=false){g=makeGame(cfg());playing=start;lesson=null;coach.reset();clear();mouseOrbit?.release();$('ready').hidden=start;$('coach').hidden=true;$('result').hidden=true;if(arena)arena.reset();$('seed').value=seedValue();$('clock').textContent='';render(true);if(start)screen?.focus({preventScroll:true});}
+function reset(start=false){g=makeGame(cfg());playing=start;lesson=null;coach.reset();clear();mouseOrbit?.release();$('ready').hidden=start;$('coach').hidden=true;resetLinaLesson($('coach'));$('result').hidden=true;if(arena)arena.reset();$('seed').value=seedValue();$('clock').textContent='';render(true);if(start)screen?.focus({preventScroll:true});}
 function start(){reset(true)}function resume(){if(!lesson||!lessonCanResume($('coach')))return;lesson=null;clear();$('coach').hidden=true;screen.focus({preventScroll:true})}
 function paused(){return !!lesson}function allowed(){return playing&&!paused()&&!g.done}
 function use(k){if(allowed()){skill(g,k);render(true)}}
