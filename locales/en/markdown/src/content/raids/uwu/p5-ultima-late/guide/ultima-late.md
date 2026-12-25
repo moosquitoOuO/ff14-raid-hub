@@ -4,6 +4,8 @@
 
 Starts at **Ultimate Annihilation**, then **Ultimate Suppression**, Ultima, Aetheric Boom, primal finale and enrage. Directions below are **absolute map directions**, A north, B east, C south, D west; 2/3 use this strat's markers, not other macros. MT/ST tanks, H1/H2 healers, D1–D4 DPS; TLB3 tank level-three Limit Break.
 
+A/B/C/D are the inner cardinal markers, 1 is center, 2 is north outer edge and 3 northeast outer edge; all seven keep the same positions from Garuda to enrage.
+
 ## 1 | Ultimate Annihilation
 
 Ultima moves north, Garuda south, Ifrit/Titan SE/SW can swap. **Start with group; move separately only on assignment cue.**
@@ -30,8 +32,8 @@ Two major party mitigations cover first half, not full invulnerability. Ultima N
 | First Eruption telegraph | MT first TLB3; ST/physical ranged raid mitigation; healers anti-interrupt and AoE healing/shields | One LB not enough; HP still drops while mitigated |
 | First LB buff ~2s remaining | MT second TLB3; healers keep healing, not wait for low HP | Overlap before Feather Rain/Mistral Song to prevent gap |
 | Feather Rain bird call, gaol attackable | Party ★→A→inside D, break gaol en route, gather inside D | Don't leave trapped player to die or stand in NE Ultima laser trying to break gaol; macro route mainly Feathers, doesn't guarantee arbitrary movement avoids laser |
-| Titan Landslides and stack | Party baits inside D; wait both beats then stack. ST takes Mesohigh at AD and returns, isolate AoE | Edge plumes explode; don't move to wall; ST tether not inside stack |
-| Last Feather Rain → raidwide → Ultima | Return mid, heal/shield; ST TLB3 first half of Ultima cast, don't wait end; MT assists boss mitigation | Double LB done doesn't mean next raidwide covered. Late cast or distant allies may miss buff |
+| Titan Landslides and stack | Bait the visible Landslide at D, dodge west, then return to the spent lane after the first hit to avoid its invisible follow-up. ST isolates Mesohigh at AD | Edge plumes explode; don't move to wall; ST tether not inside stack |
+| Last Feather Rain → raidwide → Ultima | Dodge Feather Rain west on the cry, then return mid, heal/shield; ST TLB3 first half of Ultima cast, don't wait end; MT assists boss mitigation | Double LB done doesn't mean next raidwide covered. Late cast or distant allies may miss buff |
 
 ![Suppression opening and after Feather Rain party route, ST AD tether](suppression.svg)
 
@@ -39,11 +41,11 @@ Two major party mitigations cover first half, not full invulnerability. Ultima N
 
 ## 3 | Aetheric Boom: intercept assigned purple orbs
 
-After Ultima, **ST TLB1 before knockback**. Four purple orb pairs move toward each other along connecting lines. **Two orbs merging wipes**, touch and detonate **both** orbs of each group, not only one or wait on line. Shield, confirm sectors, take knockback toward yours without wall.
+After Ultima, **ST TLB1 before knockback**. Four purple orb pairs move toward each other along connecting lines. **Two orbs merging wipes**, the assigned group touches either orb to trigger one shared damage explosion and remove both tethered orbs. Do not wait for the pair to collide. With 3111 the original Minto diagram gives AD about 12 seconds and AB/BC/CD about 4 seconds each after spawn; the drill uses these allowances. Positions and damage remain approximations. Shield, confirm sectors, take knockback toward yours without wall.
 
 | Group | Path | Rule |
 | --- | --- | --- |
-| MT | **AB (NE) → AD (NW)** | Personal mitigation + Sprint, both AB then AD; confirm heals/shield/mitigation before second pair. AD has extra time from 3-person first green orb. |
+| MT | **AB (NE) → AD (NW)** | Personal mitigation + Sprint, finish AB then AD; confirm heals/shield/mitigation before second pair. AD has extra time from 3-person first green orb. |
 | ST | **BC (SE)** | After TLB1 intercept own pair, plan mitigation. |
 | H1/H2/D1–D4 | **CD (SW)** | Together for same pair so all receive heals/shields; don't independently assist MT. |
 
@@ -51,7 +53,7 @@ After Ultima, **ST TLB1 before knockback**. Four purple orb pairs move toward ea
 
 ## 4 | Primal finale and enrage
 
-**First primal determines order.** Three random players receive staggered Aetheroplasm explosions; regardless targets, party moves and stacks together. Primal raidwides from untargetable summons; Feint/Addle/Reprisal on Ultima won't mitigate them. Assign **party-applied mitigation, shields and AoE healing** across three primals; reserve small cooldowns for MT.
+**The first primal mechanic determines order.** Garuda/Ifrit appear centrally; Titan's Weight can appear before his symbol. Ultima remains north and auto-attacks MT. Three random players receive staggered Aetheroplasm explosions; regardless targets, party moves and stacks together. Primal raidwides from untargetable summons; Feint/Addle/Reprisal on Ultima won't mitigate them. Assign **party-applied mitigation, shields and AoE healing** across three primals; reserve small cooldowns for MT.
 
 | First | Order | Party positions |
 | --- | --- | --- |
@@ -76,6 +78,8 @@ After Ultima, **ST TLB1 before knockback**. Four purple orb pairs move toward ea
 | D3 | First Mesohigh→south→north | Ranged raid mit, break gaol/stack | CD; dodge together |
 
 ## Videos and references
+
+- [Original New Minto finale stills and notes](https://2aka-ff14.hatenablog.com/entry/2024/05/12/164607) · [All-phase seven-waymark client layout](https://asellog.com/uwu/) · [Combat-event guide: paired purple orbs](https://thaliak.com/ultimates/uwu/) (one contact per pair, supported by combat damage events).
 
 - [TC New Minto DRK MT perspective](https://www.youtube.com/watch?v=4I789E_sdkc&t=667s): 11:07 Annihilation, 12:05 Suppression, 13:18 finale.
 - [TC SGE H2 perspective](https://www.youtube.com/watch?v=tcX4OcNr4Lw): Titan sacrifice and Suppression TLB3.

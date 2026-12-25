@@ -26,6 +26,7 @@ const chapters=[
  {id:'post',label:'1.5 運：地火、雙地裂、換坦',description:'兩人誘導、東北切線，原主坦帶彈單吃並復位。'}
 ];
 export default {
+ staticWaymarks:true,
  title:'究極武器前段｜新 Minto',
  description:'按開始後全程照時間跑。其他七職由隊友模型補位；相對走位、點名、觸及範圍與順序會實際判定，不重現遊戲伺服器判定框、精確秒數或技能循環。',
  chapters,

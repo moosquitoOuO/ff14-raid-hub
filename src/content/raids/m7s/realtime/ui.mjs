@@ -1,3 +1,5 @@
+import {zariFifthCoachNote} from './zari-routes.mjs';
+import {drawBloomCues} from './bloom-cues.mjs';
 import {drawWaymarks,m7PhysicalPoint} from '../m5s/waymarks.mjs';
 import {create2DCoach} from '../../workshop/shared/mentor-2d.mjs';
 import {lessonBody,pointOK} from '../m5s/coach.mjs';
@@ -152,7 +154,7 @@ function draw(){
    for(const h of [...(s.hazards||[]),...(s.liveHazards?.(mem)||[])])if(!(display&&h.w===5&&h.h===5)&&(hints||s.showHazards||s.liveHazards||h.show||(phase.id!=='p1'&&h.kind==='rect'&&h.w<=5&&h.h<=5)))shape(h,'#e8605550');
    if(s.repeat&&mem.cone&&(hints||s.showReplay))shape(mem.cone,'#d76eff45');
    for(const h of mem.fields||[])shape(h,'#e8605550');
-   for(const h of mem.bloomFields||[])shape(h,'#82c6fb55');
+   drawBloomCues(c,mem,hints||coach.enabled,shape);
    if(s.stored)for(const [x,y] of mem.seeds||[])shape({x,y,r:12},'#d9a25845');
    for(const w of mem.tethers||[]){const q=pos[w.role];c.beginPath();c.moveTo(...w.at);c.lineTo(...q);c.lineWidth=.19;c.strokeStyle=mem.tethersPreview?'#d9aaff':tetherDistance(w.at,q)>22?'#fa5e63':tetherDistance(w.at,q)>11?'#f4af68':'#d9aaff';if(mem.tethersPreview)c.setLineDash([.38,.18]);c.stroke();c.setLineDash([]);}
    const adds=s.p3Track&&mem.p3Live?mem.p3Live.map(a=>a.p):s.p1Track&&mem.p1Live?mem.p1Live.map(a=>a.p):s.aides?s.aides.map(a=>a.from.map((x,i)=>x+((Math.max(a.to[i]-3,Math.min(a.to[i]+3,pos[a.role][i]+(a.to[i]>0?-.9:.9))))-x)*f)):(s.cover?(mem.aides?.length?mem.aides:s.cover):[]);
@@ -202,6 +204,7 @@ function frame(now){
 function coaching(s){
  const held=(frozen[hero]??0)>elapsed;
  const extra=[];
+ const fifth=zariFifthCoachNote(s,hero);if(fifth)extra.push(fifth);
  if(s.action&&(!s.actionRoles||s.actionRoles.includes(hero)))extra.push(s.action+'（E）');
  if(s.tetherThreat)extra.push('牆線離牆過遠會受到持續傷害，沿自己負責的牆側移動。');
  if(s.enrage)extra.push('狂暴不能靠走位躲避；本練習不判定輸出過關。');
@@ -211,7 +214,8 @@ function coaching(s){
 function beforeCoachTick(){
  if(t!==0&&elapsed-lastCoachAt<.1)return false;
  lastCoachAt=elapsed;
- const s=phase.steps[index],lesson=coaching(s);
+ const s=phase.steps[index];if(s.skipCoach){coach.updateTarget(null);return false;}
+ const lesson=coaching(s);
  const show=coach.consider({key:phase.id+':'+index+':'+(lesson.key||''),title:s.name,body:lessonBody({step:s,hero,at:m7PhysicalPoint(phase.id,pos[hero]),target:m7PhysicalPoint(phase.id,lesson.target),status:lesson.status??s.status?.[hero],extra:lesson.extra||[],held:lesson.held,route:lesson.route}),target:lesson.target});
  if(show){state='paused';keys.clear();clicks.clear();ss();return true;}
  return false;

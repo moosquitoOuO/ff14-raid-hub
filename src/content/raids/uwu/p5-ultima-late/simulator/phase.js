@@ -5,14 +5,11 @@ const L=(x1,y1,x2,y2,width)=>({kind:'line',x1,y1,x2,y2,width});
 const in3=new Set(['MT','ST','D1']);
 const N=[0,-90], MID=[0,0], W=[-28,-46], E=[27,-46], S=[0,68], G=[25,-37], G2=[31,-40], GREEN1_AFTER=[0,-58], D3_ISOLATE=[-10,3];
 const WEST_WAIT=[-58,-36], D3_ARC1=[63,17], D3_ARC2=[64,-67];
-// North-up marker screenshot from the original New Minto lesson: A/B/C/D
-// are inside the arena, 1 at centre, 2 north edge, 3 northeast. Normalized
-// positions are visual estimates, not exported exact marker coordinates.
-const ANN_MARKS=[['A',0,-36,'#e67575'],['B',36,0,'#e7d363'],['C',0,36,'#6eb3e8'],['D',-36,0,'#bba1dc'],['1',0,0,'#e67575'],['2',0,-92,'#e7d363'],['3',65,-63,'#6eb3e8']];
-const A=[-14,-56], AN=[-14,-83], M2=[26,-58], M3=[60,-39];
+const A=[0,-36], AN=[0,-53], M2=[0,-92], M3=[65,-63];
 const mix=([ax,ay],[bx,by],f)=>[ax+(bx-ax)*f,ay+(by-ay)*f];
 const color=r=>r.startsWith('H')?'#68dcad':r.startsWith('D')?'#ff9c92':'#88b9fb';
 export default {
+ staticWaymarks:true,
  title:'究極武器後半｜新 Minto',
  description:'從爆擊 3111 到家長會連續實跑。隊友會自行處理分工；判定是本站示意範圍，不等於遊戲伺服器快照。',
  chapters:[{id:'all',label:'後半全段'},{id:'ann',label:'二運・爆擊'},{id:'sup',label:'三運・亂擊'},{id:'boom',label:'乙太波動・紫球'},{id:'final',label:'家長會'}],
@@ -23,7 +20,7 @@ export default {
   const orb3Route=(seed>>>10)%3;
   const jailRole=roles[2+((seed>>>4)%6)], jailed=role===jailRole;
   const order=[['g','f','t'],['f','g','t'],['t','f','g']][(seed>>>8)%3];
-  const spawn=chapter==='ann'||chapter==='all'?W:chapter==='sup'?(role==='MT'?[18,26]:role==='ST'?[-29,-28]:MID):chapter==='boom'?[0,0]:order[0]==='g'?AN:M2;
+  const spawn=chapter==='ann'||chapter==='all'?W:chapter==='sup'?(role==='MT'?[18,26]:role==='ST'?[-29,-28]:MID):chapter==='boom'?[0,0]:M2;
   const p={...Object.fromEntries(roles.map((r,i)=>[r,{x:spawn[0]+Math.cos(i)*4,y:spawn[1]+Math.sin(i)*4,goal:spawn}]))};
   for(const r of roles)if(r!==role)api.unit('bot-'+r,{x:p[r].x,y:p[r].y,label:r,color:color(r),radius:2.4});
   const bots=(w,pos,targets=roles)=>{for(const r of targets)if(r!==role)p[r].goal=typeof pos==='function'?pos(r):pos};
@@ -56,7 +53,7 @@ export default {
     // New Minto TC D3 firsthand route: W → E → W, stack before splitting
     // for the final Weight bait and branches. Bait
     // locks and subsequent damage are separate (training-clock approximation).
-    at(0,w=>{mode='ann';unit(w,'boss',0,-53,'神兵');unit(w,'garuda',0,86,'風神','#82e7db');bots(w,W);for(const [id,x,y,color] of ANN_MARKS)w.unit('ann-waymark-'+id,{x,y,label:id,color,radius:3,waymark:true,visible:false});if(role==='D3')w.buff('低氣壓',45);w.cue('爆擊之究極幻想');});
+    at(0,w=>{mode='ann';unit(w,'boss',0,-53,'神兵');unit(w,'garuda',0,86,'風神','#82e7db');bots(w,W);if(role==='D3')w.buff('低氣壓',45);w.cue('爆擊之究極幻想');});
     cue(1.9,'第一輪重量出現。');
     snap('a1',1.9,1.65,15,'第一輪重量');
     at(1.9,w=>bots(w,E));
@@ -103,7 +100,7 @@ export default {
    }
    if(section==='sup'){
     const positions=r=>r==='MT'?[17,26]:r==='ST'?[-28,-25]:[0,0];
-    at(0,w=>{mode='sup';for(const [id] of ANN_MARKS)remove(w,'ann-waymark-'+id);flags.lb3=0;flags.lbEnd=0;flags.jailHP=0;flags.rockOpen=false;flags.stUlt=0;
+    at(0,w=>{mode='sup';flags.lb3=0;flags.lbEnd=0;flags.jailHP=0;flags.rockOpen=false;flags.stUlt=0;
      unit(w,'boss',61,-61,'神兵');unit(w,'garuda',-57,-57,'風神');unit(w,'titan',-53,53,'泰坦');unit(w,'ifrit',56,56,'火神');bots(w,positions);w.cue('亂擊：MT 偏南、ST 偏西北，其餘靠中央 ★。');});
     rule(3.5,'沒有就位：風槍需要雙坦擋在團隊前',w=>near(w,positions(role),T?22:19));
     at(4.0,w=>{flags.lbWindow=1;flags.sl1=[w.player.x,w.player.y];w.cue('第一輪地火預兆：MT 現在開第一個坦 LB3（3）。');});
@@ -117,16 +114,23 @@ export default {
     });
     feather('sfirst',13.9,1.8,()=>[-2,-36],'羽雨',jailed?{damage:0,onHit:w=>{w.hurt(17,'被關期間以團坦 LB 承受羽雨');}}:{});
     at(15.1,w=>{flags.rockOpen=true;flags.rockOpened=w.t;w.cue('石牢可被打（1）：未被關的隊友沿 A 走向 D 內側，路過時轉火。');});
-    at(16.3,w=>bots(w,r=>r==='ST'?[-52,-47]:[-41,-22]));
+    at(16.3,w=>bots(w,[-36,0]));
     hazard(14.5,17.75,L(61,-61,-65,69,14),'東北神兵直線雷射');
     rule(18.9,'石牢沒有及時打破',w=>flags.jailHP===0);
-    at(19.0,w=>w.cue('D 內側等兩段沖拳；ST 去 AD 取線，其餘人在 D 內側分攤。'));
-    hazard(19.0,21.4,L(-59,40,-11,-25,16),'泰坦第一段沖拳');
-    hazard(21.4,22.9,L(-60,51,-15,-14,13),'泰坦追加沖拳',{hidden:true});
-    at(21.55,w=>setLine(w,'supLine',-52,-47,'中高壓'));
-    rule(24.0,'ST 要在 AD 拉開中高壓；其餘留 D 內側分攤',w=>role==='ST'?(near(w,[-52,-47],19)&&partyCount(w.player.x,w.player.y,19)===0):partyCount(w.player.x,w.player.y,21)>=4);
+    // Minto's source diagram baits the first fan at D, steps west,
+    // then returns into its spent lane for the invisible awakened follow-up.
+    const supD=[-36,0], supAD=[-38,-38], source=[-72,72], dodge=[-61,0];
+    const fan=(angle,width)=>L(...source,source[0]+190*Math.cos(angle),source[1]+190*Math.sin(angle),width);
+    const theta=Math.atan2(supD[1]-source[1],supD[0]-source[0]);
+    at(19.0,w=>{bots(w,dodge);w.cue('泰坦第一段沖拳');});
+    for(const a of [-.69,0,.69])hazard(19.0,21.4,fan(theta+a,26),'泰坦第一段沖拳');
+    at(21.401,w=>{bots(w,r=>r==='ST'?supAD:supD);w.cue('泰坦第一段沖拳');});
+    for(const a of [-1.04,-.345,.345,1.04])hazard(21.4,22.9,fan(theta+a,22),'泰坦追加沖拳',{hidden:true});
+    at(21.55,w=>setLine(w,'supLine',...supAD,'中高壓'));
+    rule(24.0,'ST 要在 AD 拉開中高壓；其餘留 D 內側分攤',w=>role==='ST'?(near(w,supAD,17)&&partyCount(w.player.x,w.player.y,19)===0):partyCount(w.player.x,w.player.y,21)>=4);
     at(24.05,w=>remove(w,'supLine'));
-    feather('slast',24.6,1.55,()=>MID);
+    feather('slast',24.6,1.55,r=>r==='ST'?[-61,-38]:[-65,0]);
+    at(26.16,w=>bots(w,MID));
     at(27.6,w=>{w.heal(28);unit(w,'boss',0,0,'神兵');remove(w,'ifrit','titan','garuda');flags.ultimaWindow=true;w.cue('究極開始讀條：ST 在前半開坦 LB3（3）；其餘靠中。');});
     at(29.7,w=>flags.ultimaWindow=false);
     rule(31.25,'究極：ST 沒有在讀條前半提供坦 LB3，或有人離隊太遠',w=>(role!=='ST'||flags.stUlt)&&(near(w,MID,47)));
@@ -134,49 +138,84 @@ export default {
     offset+=34;
    }
    if(section==='boom'){
-    const centers={AB:[51,-42],AD:[-48,-43],BC:[47,42],CD:[-45,44]};
+    // From the 3111 New Minto frame: NW pair ~12s, other pairs ~4s.
+    // Seconds after spawn remain source-derived; positions/HP are drill scale.
+    const centers={AB:[43,-44],AD:[-39,-40],BC:[43,43],CD:[-43,39]};
+    const inv=Math.SQRT1_2,axes={AB:[inv,inv],AD:[inv,-inv],BC:[inv,-inv],CD:[inv,inv]};
+    const teams={AB:['MT'],AD:['MT'],BC:['ST'],CD:roles.filter(r=>r!=='MT'&&r!=='ST')};
     const mine=role==='MT'?['AB','AD']:role==='ST'?['BC']:['CD'];
-    at(0,w=>{mode='boom';flags.purpleLB=false;flags.purpleAB=0;unit(w,'boss',0,0,'神兵');bots(w,r=>r==='MT'?[19,-18]:r==='ST'?[20,17]:[-18,18]);w.cue('乙太波動：先靠自己分區的內側備擊退。ST 開坦 LB1（3）。');});
+    at(0,w=>{mode='boom';flags.purpleLB=false;flags.purpleAB=false;flags.purpleHealReady=false;unit(w,'boss',0,0,'神兵');bots(w,r=>r==='MT'?[19,-18]:r==='ST'?[20,17]:[-18,18]);w.cue('乙太波動');});
     rule(3.9,'ST 沒有在乙太波動擊退前開坦 LB1',w=>role!=='ST'||flags.purpleLB);
-    at(4,w=>{w.knockback(0,0,24);w.cue('擊退已結算：找到自己分區，兩顆紫球都要實際撞掉。');});
+    at(4,w=>{
+     w.knockback(0,0,24);
+     // Each teammate is physically pushed as well, rather than teleporting
+     // toward an orb after the selected player has already been knocked back.
+     for(const r of roles){if(r===role)continue;const q=p[r],d=Math.hypot(q.x,q.y)||1;q.x+=24*q.x/d;q.y+=24*q.y/d;q.goal=[q.x,q.y];w.unit('bot-'+r,{x:q.x,y:q.y});}
+     w.cue('乙太波動已結算。');
+    });
     at(4.8,w=>{for(const [name,[x,y]] of Object.entries(centers)){
-     const duration=name==='AD'?18:10, axis=name==='AB'||name==='BC'?[1,0]:[0,1];
-     const pair={name,x,y,start:w.t,duration,axis,hit:[false,false],assigned:mine.includes(name)};
-     pairs.push(pair);for(const j of [0,1])unit(w,'purple'+name+j,x+axis[0]*(j?16:-16),y+axis[1]*(j?16:-16),name+'・'+(j+1),'#df9bff',4.2);
+     const duration=name==='AD'?12:4, axis=axes[name], separation=name==='AD'?30:12;
+     const pair={name,x,y,start:w.t,duration,axis,separation,resolved:false,team:teams[name],assigned:mine.includes(name)};
+     pairs.push(pair);
+     for(const j of [0,1])w.unit('purple'+name+j,{x:x+axis[0]*(j?separation:-separation),y:y+axis[1]*(j?separation:-separation),label:'紫球',color:'#df9bff',radius:4.2,...(j===0?{tetherUnit:'purple'+name+1}:{})});
     }
-    bots(w,r=>centers[r==='MT'?'AB':r==='ST'?'BC':'CD']);});
-    at(12,w=>{if(role==='MT'&&flags.purpleAB===2){w.heal(38);w.cue('AB 兩顆已拆。先接補血／減傷，再往西北 AD。');}});
+    bots(w,r=>centers[r==='MT'?'AB':r==='ST'?'BC':'CD']);w.cue('紫球出現。');});
     at(22.9,w=>{w.heal(52);bots(w,M2);w.cue('紫球結束，跟團準備下一隻蠻神。');});
     offset+=26;
    }
    if(section==='final'){
     const names={g:'風神',f:'火神',t:'泰坦'};
-    at(0,w=>{mode='final';flags.dps=0;flags.finalBuff=0;remove(w,'boss');unit(w,'A',...A,'A','#9db0f5',3);unit(w,'mark2',...M2,'2','#9db0f5',3);unit(w,'mark3',...M3,'3','#9db0f5',3);w.cue('家長會：首隻是'+names[order[0]]+'。依出現的蠻神及地板移動。');});
+    // Three distinct Viscous Aetheroplasm targets are assigned together,
+    // with different expirations. Match original New Minto lesson ordering;
+    // the rounded cactbot Titan entry places Aetheroplasm slightly earlier,
+    // so exact drill times are not asserted as server timings.
+    const bombRoles=[roles[seed%8],roles[(seed+3)%8],roles[(seed+6)%8]];
+    const partyDamage=(w,r,label)=>{
+     const q=r===role?w.player:p[r];
+     const joined=w.distance(q.x,q.y)<=24&&partyCount(q.x,q.y,24)>=4;
+     if(!joined){w.fail('家長會分攤沒有跟上隊伍');return;}
+     guarded(w,24,11,label);
+    };
+    at(0,w=>{mode='final';flags.dps=0;flags.finalBuff=0;unit(w,'boss',0,-53,'神兵','#ffd0a2',8);bots(w,M2);
+     if(bombRoles.includes(role)){const i=bombRoles.indexOf(role);w.buff('乙太炸彈',1+15*i+({g:6.1,f:7.4,t:10.6}[order[i]]));}
+     w.cue('乙太炸彈：'+bombRoles.join(' / '));});
     order.forEach((what,i)=>{
-     const t=1+15*i, bombRole=roles[(seed+i*3)%8];
+     const t=1+15*i, bombRole=bombRoles[i];
      const partyPos=what==='g'?AN:what==='t'&&order[0]==='g'?M3:M2;
-     at(t,w=>{bots(w,partyPos);unit(w,'primal',what==='g'?-14:70,what==='g'?-45:10,names[what],what==='g'?'#82e7db':what==='f'?'#ff856d':'#ffd079');w.cue(names[what]+'出現・'+bombRole+' 中乙太炸彈：跟團走，等分攤。');});
+     at(t,w=>{bots(w,partyPos);if(what!=='t')unit(w,'primal',0,0,names[what],what==='g'?'#82e7db':'#ff856d');
+      if(what==='f'){unit(w,'ifritEast',93,0,'火神','#ff856d');unit(w,'ifritSouth',0,93,'火神','#ff856d');}
+      if(what!=='t')w.cue(names[what]+'出現');});
+     const burst=(when)=>at(t+when,w=>{if(role===bombRole)w.buff('乙太炸彈',0);partyDamage(w,bombRole,'乙太炸彈 '+bombRole);});
+     const raid=(when,label)=>at(t+when,w=>{guarded(w,33,14,label);w.heal(30)});
      if(what==='g'){
-      hazard(t+1.5,t+4.8,C(-14,-42,31),'風神鋼鐵');
-      at(t+4.8,w=>{bots(w,A);w.cue('鋼鐵已判定，進 A 躲外圈。');});
-      hazard(t+4.8,t+7.1,R(-14,-42,34),'風神外圈',{hidden:true});
-      feather('fg'+i,t+7.4,1.6,()=>M2);
+      hazard(t+1.5,t+4.8,C(0,0,40),'風神鋼鐵');
+      at(t+4.8,w=>{bots(w,A);w.cue('風神鋼鐵');});
+      burst(6.1);
+      hazard(t+4.8,t+7.1,R(0,0,41),'風神外圈',{hidden:true});
+      raid(8.7,'風神全體傷');
+      feather('fg'+i,t+10.0,1.6,()=>M2);
      }else if(what==='f'){
-      snap('ff'+i,t+3.5,2.3,15,'火神地火');
-      at(t+3.5,w=>{bots(w,M3);w.cue('地火鎖定，往 3 跑；留意衝鋒。');});
-      hazard(t+5.1,t+7.0,L(74,4,-68,-38,15),'火神衝鋒');
-      hazard(t+7.0,t+9.0,L(73,-13,-72,-13,13),'火神追加橫線',{hidden:true});
+      snap('ff'+i,t+3.5,3.1,19,'火神地火');
+      at(t+3.5,w=>{bots(w,M3);w.cue('火神地火');});
+      // Two cardinal clones, central cross-shaped charge coverage;
+      // the native tell is the clones, not predictive lanes.
+      hazard(t+5.0,t+6.6,L(0,99,0,-99,96),'火神衝鋒',{hidden:true});
+      hazard(t+5.0,t+6.6,L(-99,0,99,0,96),'火神衝鋒',{hidden:true});
+      burst(7.4);
+      raid(11.1,'火神全體傷');
      }else{
       const between=mix(M2,M3,.5);
       snap('ft'+i,t+3,2,12,'第一輪重量');
-      at(t+3,w=>{bots(w,between);w.cue('第一輪重量：往 2、3 之間。');});
+      at(t+3,w=>{bots(w,between);w.cue('第一輪重量');});
+      at(t+3.7,w=>unit(w,'primal',0,0,names[what],'#ffd079'));
       snap('ftb'+i,t+5.55,2,12,'第二輪重量');
-      at(t+5.55,w=>{bots(w,partyPos);w.cue('第二輪重量：回起步點。');});
+      at(t+5.55,w=>{bots(w,partyPos);w.cue('第二輪重量');});
       snap('ftc'+i,t+8.3,2,13,'第三輪重量');
-      at(t+8.3,w=>{bots(w,between);w.cue('第三輪重量：躲腳下，跟團迎接炸彈。');});
+      at(t+8.3,w=>{bots(w,between);w.cue('第三輪重量');});
+      burst(10.6);
+      raid(11.7,'泰坦全體傷');
      }
-     rule(t+11.8,'家長會分攤沒有跟上隊伍',w=>partyCount(w.player.x,w.player.y,24)>=4);
-     at(t+12,w=>{guarded(w,33,14,names[what]+'全體傷');w.heal(24);remove(w,'primal');});
+     at(t+12.6,w=>{remove(w,'primal','ifritEast','ifritSouth');});
     });
     at(46.3,w=>{unit(w,'boss',0,-58,'神兵','#ffd0a2',8);bots(w,[0,-39]);flags.enrage=true;w.cue('神兵回到北方。進攻擊距離按 1 輸出，在後半狂暴前收掉。');});
     rule(56,'狂暴：未在時間內輸出',w=>flags.dps>=(healer?2:3));
@@ -249,23 +288,36 @@ export default {
     }
    }
    if(mode==='boom')for(const pair of pairs){
+    if(pair.resolved)continue;
     const t=w.t-pair.start;
-    const radius=Math.max(0,16*(1-t/pair.duration));
-    for(let j=0;j<2;j++){
-     if(pair.hit[j])continue;
-     const dir=j?1:-1,x=pair.x+dir*pair.axis[0]*radius,y=pair.y+dir*pair.axis[1]*radius;
-     w.unit('purple'+pair.name+j,{x,y,label:pair.name+'・'+(j+1),color:'#df9bff',radius:4.2});
-     if(t>pair.duration){w.fail(pair.name+' 紫球未拆完；仍有球到達匯合點');return;}
-     if(w.distance(x,y)<7.6){
-      if(!pair.assigned|| (pair.name==='AD'&&flags.purpleAB!==2)){w.fail('撞錯紫球分組／順序：'+pair.name);return;}
-      pair.hit[j]=true;remove(w,'purple'+pair.name+j);if(pair.name==='AB')flags.purpleAB++;
-      guarded(w,T?31:22,T?13:9,'紫球 '+pair.name+'・'+(j+1));
-      if(pair.name==='AB'&&flags.purpleAB===2){w.heal(24);w.note('AB 已拆完，補血後移往 AD。');}
-     }else if(!pair.assigned&&t>3.2+1.45*j+(pair.name==='AD'?8:0)){
-      pair.hit[j]=true;remove(w,'purple'+pair.name+j);
-     }
+    // At convergence, the wipe resolves before a last-moment body contact.
+    if(t>=pair.duration){w.fail(pair.name+' 紫球未處理；兩球已匯合');return;}
+    const radius=pair.separation*(1-t/pair.duration);
+    const points=[-1,1].map(dir=>[pair.x+dir*pair.axis[0]*radius,pair.y+dir*pair.axis[1]*radius]);
+    points.forEach(([x,y],j)=>w.unit('purple'+pair.name+j,{x,y}));
+    const playerContact=points.find(([x,y])=>w.distance(x,y)<7.6);
+    if(playerContact&&!pair.assigned){w.fail('撞錯紫球分組／順序：'+pair.name);return;}
+    // Selected role must perform the assigned contact. Other sectors can be
+    // resolved only by an actual occupying bot in their assigned team.
+    const npcContact=!pair.assigned&&points.find(([x,y])=>pair.team.some(r=>Math.hypot(p[r].x-x,p[r].y-y)<7.6));
+    const contact=playerContact||npcContact;
+    if(!contact)continue;
+    const [x,y]=contact;
+    if(pair.name==='AD'&&(!flags.purpleAB||!flags.purpleHealReady)){w.fail('必須完成 AB 並補血後才接 AD');return;}
+    const teamNear=pair.team.every(r=>r===role?w.distance(x,y)<=24:Math.hypot(p[r].x-x,p[r].y-y)<=24);
+    if(!teamNear){if(playerContact){w.fail('紫球分攤組未集合：'+pair.name);return;}continue;}
+    if(!pair.assigned&&w.distance(x,y)<=24){w.fail('紫球爆炸波及非分工者：'+pair.name);return;}
+    const wrongBot=roles.some(r=>r!==role&&!pair.team.includes(r)&&Math.hypot(p[r].x-x,p[r].y-y)<=24);
+    if(wrongBot){if(playerContact){w.fail('紫球爆炸波及非分工者：'+pair.name);return;}continue;}
+    // One collision resolves the sector and removes both tethered bodies.
+    pair.resolved=true;remove(w,'purple'+pair.name+0,'purple'+pair.name+1);
+    if(playerContact)guarded(w,T?43:25,T?18:11,'紫球 '+pair.name);
+    if(pair.name==='AB'){
+     flags.purpleAB=true;
+     api.at(w.t+.85,q=>{flags.purpleHealReady=true;if(role==='MT'){q.heal(48);q.note('AB 已拆完，補血後移往 AD。');}bots(q,[ -39,-40 ],['MT']);});
     }
    }
+
   });
   return{duration:offset,spawn,actions:{hit:'攻擊／破石牢',guard:healer?'護盾／回復':'個人減傷',utility:T?'限時坦 LB':'團減／補盾'}};
  }

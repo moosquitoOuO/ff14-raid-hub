@@ -234,6 +234,56 @@
   {
     "raid": "m7s",
     "phase": "p2",
+    "id": "m7s-p2-zari-wait",
+    "match": {
+      "tc": [
+        "種彈炸裂前：先到安全區等待點名",
+        "種彈炸裂：等待下一輪點名",
+        "等待第五輪兩人分攤點名",
+        "閃過第 4 輪花線：回安全區"
+      ],
+      "en": [
+        "Before Strange Seeds: wait in the safe zone for the markers",
+        "Strange Seeds: wait for the next markers",
+        "Wait for wave 5 pair-stack markers",
+        "Dodge no. 4 flower lines: return to a safe zone"
+      ]
+    },
+    "tc": {
+      "observe": "還沒有下一輪分攤或放花點名。先看這輪已出現的冰花線；未被點名時待絕對安全區。",
+      "why": "下一輪的點名出現才開始按那輪的規則走位。第四輪花線先結算，第五輪分攤預兆約 0.2 秒後才出現，別提早過場。"
+    },
+    "en": {
+      "observe": "The next markers have not appeared. Read the current flower lines and use the original absolute safe zones when unmarked.",
+      "why": "Move to the next assignment once its cue appears. The fifth stack markers appear about 0.2s after wave 4 flower lines resolve."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p2",
+    "id": "m7s-p2-zari-release",
+    "match": {
+      "tc": [
+        "第五輪分攤後：牆線尚未消失"
+      ],
+      "en": [
+        "After wave 5 stacks: keep tethers until release"
+      ]
+    },
+    "tc": {
+      "observe": "第五輪傷害已結算，牆線還有約 1.47 秒才會消失。",
+      "why": "先保持自己牆線的安全距離，同時準備躲最後冰花米字線；確認斷線後再完成移動。"
+    },
+    "en": {
+      "observe": "The fifth stacks have resolved, but tethers remain for about 1.47s.",
+      "why": "Keep the tether within safe distance while preparing to dodge the final flower lines. Finish moving once the tether actually releases."
+    },
+    "source": "https://xivstrat.cn/07/m7s/p2"
+  },
+  {
+    "raid": "m7s",
+    "phase": "p2",
     "id": "m7s-p2-pair",
     "match": {
       "tc": [
@@ -246,12 +296,12 @@
       ]
     },
     "tc": {
-      "observe": "第五輪換規則啦。剛才兩人各自散開，這次要兩人站一起承受傷害（二二分攤）。落點仍會放冰花，牆線在這輪解除。",
-      "why": "找到自己固定搭檔，兩人一起分攤。分完再躲冰花最後的米字線，前面奇數輪、偶數輪的分散跑法這次不用了。"
+      "observe": "第五輪換成兩人分攤。第四輪米字線結算後才出現分攤點名，約 5 秒後打傷害；落點仍會放冰花，牆線要再過約 1.47 秒才解除。",
+      "why": "看到第五輪分攤標記才去固定搭檔的角落或中軸線。四名坦補或四名輸出會被點名，無論誰被點名都用同一組固定搭檔。分完仍需保持牆線，等斷線後躲開最後的冰花米字線。"
     },
     "en": {
-      "observe": "The fifth round becomes pair stacks and still leaves flowers; wall tethers end at this point.",
-      "why": "Join your assigned partner, then leave the final flower lines rather than continuing odd/even spreads."
+      "observe": "Wave 5 pair-stack markers appear only after wave 4 flower lines resolve; damage follows about 5 seconds later. Flower placement leaves tethers active for another 1.47s.",
+      "why": "Join the fixed partner at the assigned corner or axis once the pair cue appears. All four tanks/healers or all four DPS receive markers; this never changes the fixed pairing. Keep tethers until their actual release, then dodge the final flower lines."
     },
     "source": "https://xivstrat.cn/07/m7s/p2"
   },

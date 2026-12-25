@@ -1,5 +1,19 @@
 [
   {
+    "id": "fru-p4-spawn-and-p5-facing-20261225",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "絕伊甸 P4 開場練習加入王從真北或真南出現的兩種情況，依實際出現位置選擇同側斜角場標，光之結晶仍固定真北；P5 樂園再現開場王面向真北。同步圖文與教學，保留實戰模式的原始訊號。",
+    "en": "FRU P4 opening practice now samples true-north and true-south boss spawns, uses intercardinal markers on the actual spawn side and keeps the Fragment of Fate at true north. P5 Pandora faces true north at the start of Paradise Regained. Align the guide and coach without revealing tactical hints in challenge mode."
+  },
+  {
+    "id": "uwu-static-place-boom-and-m7-zari-source-clock-20261225",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "絕神兵新 Minto 各階段統一場標，修正亂擊走位、紫球成對接觸判定與三神隨機順序；零式 M7S P2 依 MMW 原始時序與站位圖修正花圈、第五輪分攤及解線順序，實戰模式不提前顯示花的攻擊預測線。同步繁中、英文攻略與教學。 第五輪分攤隨機點名四坦補或四輸出，修正英文波次名稱。",
+    "en": "Align New Minto UWU waymarks across phases, correct Suppression movement, Aetheric Boom paired-orb contact and Primal Roulette patterns. Correct M7S P2 Zari flower and fifth-pair positioning, marker timing and tether release from original MMW timeline and diagrams; hide predictive flower beams in challenge mode. Synchronize TC/EN guides and coaching. Randomize the fifth-wave marker team between four supports and four DPS, and fix English wave titles."
+  },
+  {
     "id": "raid-fidelity-waymarks-cues-review-20261225",
     "date": "2026-12-25",
     "category": "fix",

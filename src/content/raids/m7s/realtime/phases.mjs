@@ -1,3 +1,4 @@
+import {zariRoleRoutes,zariFifthStackPacket,zariClock} from './zari-routes.mjs';
 import {roles,rng,hit,dist,pulpPositions} from './rules.mjs';
 import {p1Adds} from './p1-adds.mjs';
 import {spores,movingPlants,sporeCloud,transition,wallSwing,space,slideAOE} from './extra.mjs';
@@ -181,7 +182,7 @@ function flareAtWall(r,wall,weaponCue){
   step('野蠻電火花：點名坦帶往外角，其餘人散開核爆距離',6.5,out,{boss:wall,marks:[flare],flare,tetherThreat:true})
  ]);
 }
-function building(r,currentWall){
+function building(r,currentWall,markTH){
  // Original XivStrat Zari role diagrams use a 50×25 horizontal view. Transform
  // their horizontal axis into this simulator’s north/south long axis.
  const boss=currentWall, sign=boss[0]<0?1:-1,shortNear=boss[1]<0,f=([x,y])=>[x*sign,y*sign];
@@ -193,66 +194,37 @@ function building(r,currentWall){
  // permits the measured long-enough flare position while the wall link stays short.
  const out=map([f([-10.4,shortNear?2:3])]);out[mt]=target;
  out.D3=f(shortNear?[10.8,-23.2]:[-1.2,22.8]);out.D4=f([10.5,shortNear?3:8.7]);
- const oddSpots={th:f([-11.5,0]),melee:f([-11.4,-23.5]),D3:f([shortNear?11.2:-11.2,shortNear?-23.5:23.5]),D4:f([11,0])};
- const evenSpots={th:f([-3.4,-3.4]),melee:f([-3.5,-21]),D3:f([-3.5,shortNear?-21:21]),D4:f([7.4,14.1])};
  const th=['MT','ST','H1','H2'], d=['D1','D2','D3','D4'];
  const thOrder=[...th], dOrder=[...d];
  for(const order of [thOrder,dOrder])for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
- function bloomTargets(active,spots){
-   const points=active.map((k,i)=>spots[i===0?'th':k==='D3'||k==='D4'?k:'melee']);
-   const center=f([-7.9,10.2]);
-   const targets=map([nearby(center,center,p=>points.every(q=>dist(p,q)>6.4),17,[12,24])]);
-   active.forEach((k,i)=>{targets[k]=points[i];});
-   return targets;
- }
- function dodge(points,old,wants=old){
-   return Object.fromEntries(roles.map(k=>[k,nearby(old[k],wants[k],p=>points.every(([x,y])=>[0,1,2,3].every(i=>!hit(rect(x,y,116,4.18,i*pi/4),p))),26,[12,24])]));
- }
+ const plan=zariRoleRoutes({sign,shortNear,out,thOrder,dOrder});
+ if(!plan.ok)throw new Error('Unreachable Zari source route '+JSON.stringify(plan));
  const steps=[
  step('樓體：主坦仇恨，D3 短邊、D4 長邊',5,initial,{clear:true,boss,tether:t,tetherPreview:true}),
  step('虛線維持約五秒；變實線前接回並靠近自己的牆',5,initial,{boss,tetherFix:true,tetherLimit:5.5,tetherThreat:true}),
  step('野蠻電火花：核爆坦去遠角，其他人遠離',6,out,{boss,marks:[mt],flare:mt,flareSupport:shortNear?{D3:20}:undefined,tetherThreat:true})];
- const rounds=[];
+ const {preFlower,rounds,bridgeMap,pairMap,finish}=plan;
+ const stackPacket=zariFifthStackPacket(markTH);
+ const timed=(name,start,end,targets,more={})=>step(name,Math.round((end-start)*1000)/1000,targets,{boss,timeline:[start,end],...more});
+ const {preview,damage,lines,flare,release}=zariClock;
+ const bloomNames=['種彈炸裂：第 1 輪奇數放花','種彈炸裂：第 2 輪偶數放花','種彈炸裂：第 3 輪奇數放花','種彈炸裂：第 4 輪偶數放花'];
+ const dodgeNames=['閃過第 1 輪花線，同時準備下一點名','閃過第 2 輪花線，同時準備下一點名','閃過第 3 輪花線，同時準備下一點名'];
+ steps.push(timed('種彈炸裂前：先到安全區等待點名',flare,preview[0],preFlower,{tetherThreat:true}));
  for(let i=0;i<4;i++){
-   const bloom=[thOrder[i],dOrder[i]], wait=bloomTargets(bloom,i%2?evenSpots:oddSpots);
-   if(!bloom.includes('D3'))wait.D3=i%2?(shortNear&&['D1','D2'].includes(bloom[1])?f([3.5,-21]):evenSpots.D3):oddSpots.D3;
-   if(!bloom.includes('D4'))wait.D4=i%2?evenSpots.D4:oddSpots.D4;
-   rounds.push({bloom,wait});
- }
- const pairs=[['MT','D1'],['ST','D2'],['H1','D3'],['H2','D4']];
- const ps=[oddSpots.melee,oddSpots.th,oddSpots.D3,oddSpots.D4];
- const pairMap=Object.fromEntries(pairs.flatMap((pair,i)=>pair.map(k=>[k,ps[i]])));
- const buddies=Object.fromEntries(pairs.map(([a,b])=>[b,a])), stackMarkers=pairs.map(p=>p[1]);
- function noLines(points,p){
-   return points.every(([x,y])=>[0,1,2,3].every(i=>!hit(rect(x,y,116,4.15,i*pi/4),p)));
- }
- for(let i=0;i<4;i++){
-   const {bloom,wait}=rounds[i], following=rounds[i+1], old=bloom.map(k=>wait[k]);
-   steps.push(step('種彈炸裂：第 '+(i+1)+' 輪'+(i%2?'偶數':'奇數')+'放花',i===0?7.5:.3,wait,{boss,marks:bloom,bloom,tetherThreat:true}));
-   let ready={};
+   const {bloom,wait}=rounds[i], following=rounds[i+1];
+   if(i===0)steps.push(timed(bloomNames[0],preview[0],damage[0],wait,{marks:bloom,bloom,tetherThreat:true}));
+   else steps.push(timed(bloomNames[i],lines[i-1],damage[i],wait,{marks:bloom,bloom,tetherThreat:true}));
    if(following){
-     const placed=[];
-     for(const k of following.bloom){
-       ready[k]=nearby(wait[k],following.wait[k],p=>noLines(old,p)&&placed.every(q=>dist(p,q)>6.6),29.6,[12,24]);
-       placed.push(ready[k]);
-     }
-     for(const k of roles.filter(k=>!following.bloom.includes(k))){
-       ready[k]=nearby(wait[k],following.wait[k],p=>noLines(old,p)&&placed.every(q=>dist(p,q)>6.6),29.6,[12,24]);
-     }
-     following.wait=ready;
-   } else {
-     const centers=[];
-     for(const [a,b] of pairs){
-       const aim=pairMap[a];
-       const v=nearby(wait[a],aim,p=>noLines(old,p)&&dist(wait[b],p)<29.6&&centers.every(q=>dist(q,p)>6.5),29.6,[12,24]);
-       centers.push(v);ready[a]=v;ready[b]=v;
-     }
-     for(const k of roles)pairMap[k]=ready[k];
+     if(preview[i+1]>damage[i])steps.push(timed('種彈炸裂：等待下一輪點名',damage[i],preview[i+1],wait,{tetherThreat:true,skipCoach:true}));
+     steps.push(timed(dodgeNames[i],preview[i+1],lines[i],following.wait,{bloomBlast:true,marks:following.bloom,tetherThreat:true}));
+   }else{
+     steps.push(timed('閃過第 4 輪花線：回安全區',damage[i],lines[i],bridgeMap,{bloomBlast:true,tetherThreat:true}));
+     steps.push(timed('等待第五輪兩人分攤點名',lines[i],preview[4],bridgeMap,{tetherThreat:true,skipCoach:true}));
    }
-   steps.push(step('閃過第 '+(i+1)+' 輪花線，同時準備下一點名',4.7,ready,{boss,bloomBlast:true,marks:following?.bloom||stackMarkers,tetherThreat:true}));
  }
- steps.push(step('種彈重擊：第五輪兩人分攤',.3,pairMap,{boss,checks:pairs.map((roles)=>({kind:'stack',target:roles[1],r:6,roles})),bloom:stackMarkers,flowerBuddies:buddies,tetherThreat:true,tetherRelease:true}));
- steps.push(step('離開最後一組花線',4.6,dodge(stackMarkers.map(k=>pairMap[k]),pairMap),{boss,bloomBlast:true}));
+ steps.push(timed('種彈重擊：第五輪兩人分攤',preview[4],damage[4],pairMap,{...stackPacket,tetherThreat:true}));
+ steps.push(timed('第五輪分攤後：牆線尚未消失',damage[4],release,finish,{tetherThreat:true,tetherRelease:true}));
+ steps.push(timed('離開最後一組花線',release,lines[4],finish,{bloomBlast:true}));
  return init(steps);
 }
 function meteors(r,weapon){
@@ -319,7 +291,7 @@ export function getPhases(seed){
   make('swing-2','掛壁：鋼鐵／月環與雷擊','辨認王掛在哪面牆，再讀武器。',firstWallP2),
   make('flare-2a','掛牆連線與第一次電火花','MT 維持仇恨接線，點名坦帶走以腳下為中心的核爆。',flareAtWall(r,firstWallP2.at(-1).boss,afterCloud[1].cue)),
   make('cloud-2','孢子雲＋第二組武器','辨認三批落點；王在後兩批連往對側長邊，躲完才判定鋼月、雷擊與怒視。',[...sporeCloud(r,afterCloud[1]),...afterCloud.slice(2)]),
-  make('building','樓體接線與放花','D3 短邊、D4 長邊、MT 接王牆。四次奇偶放花，再做第五次兩兩分攤。',building(r,buildingWall)),
+  make('building','樓體接線與放花','D3 短邊、D4 長邊、MT 接王牆。四次奇偶放花，再做第五次兩兩分攤。',building(r,buildingWall,rng(`m7s-p2-killer-seeds:${seed}`)()<.5)),
   make('swing-2b','牆上第二輪武器','讀王的當前牆面，不沿用上次方向。',wallSwing(r,'later',buildingWall)),
   make('transition-2','P2 到 P3','練轉場定位。',transition('p2')),
 

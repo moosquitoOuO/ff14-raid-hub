@@ -3,6 +3,13 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const round = (n) => Math.round(n * 1000) / 1000;
 const angleDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 export const roles = ["MT","ST","H1","H2","D1","D2","D3","D4"];
+// The seven New Minto waymarks stay fixed relative to the arena, including
+// Titan's shrunken arena. Normalized visual estimates, not exact game coordinates.
+// Source: New Minto lesson and https://asellog.com/uwu/ (diagram and client view).
+export const UWU_WAYMARKS = Object.freeze([
+  ['A',0,-36,'#e67575'],['B',36,0,'#e7d363'],['C',0,36,'#6eb3e8'],['D',-36,0,'#bba1dc'],
+  ['1',0,0,'#e67575'],['2',0,-92,'#e7d363'],['3',65,-63,'#6eb3e8'],
+].map(Object.freeze));
 export const speed = Object.freeze({walk:29,sprint:43});
 
 export function contains(s, p) {
@@ -109,6 +116,8 @@ export function createTrial(phase, {role,chapter,seed,audio=()=>{}}) {
     check(t,label,fn){at(t,(w)=>{const ok=fn(w);if(ok!==true)world.fail(typeof ok==="string"&&ok?ok:label);});},
     zone(spec){zones.push(spec)},unit:put,onTick(fn){ticks.push(fn)},onAction(fn){actions.push(fn)},
   };
+  if (phase.staticWaymarks) for(const [label,x,y,color] of UWU_WAYMARKS)
+    put('static-waymark-'+label,{label,x,y,color,radius:3,waymark:true,visible:false});
   config = phase.build({role,chapter,seed,api});
   if (!(config?.duration>0) || !Number.isFinite(config.duration)) throw new Error("A trial needs a valid duration");
   duration=config.duration;
@@ -231,8 +240,8 @@ function render(ctx,g,d,p,touch,target) {
  for(const f of d.flashes)paintShape(ctx,f.shape,f.hit?p.hit:p.danger,Math.max(0, .48-(d.time-f.time)));
  // The tether is an existing encounter entity, not a suggested movement or
  // future hazard. Draw to the assigned role's current location only.
- for(const u of d.units.values())if(u.tetherTo){
-   const target=u.tetherTo===d.role?d.player:d.units.get('bot-'+u.tetherTo);
+ for(const u of d.units.values())if(u.tetherTo||u.tetherUnit){
+   const target=u.tetherUnit?d.units.get(u.tetherUnit):u.tetherTo===d.role?d.player:d.units.get('bot-'+u.tetherTo);
    if(target){ctx.save();ctx.strokeStyle=u.color||'#78dc78';ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(u.x,u.y);ctx.lineTo(target.x,target.y);ctx.stroke();ctx.restore();}
  }
 

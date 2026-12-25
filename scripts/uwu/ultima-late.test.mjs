@@ -29,9 +29,11 @@ const route=(role,chapter,t,seed,snap)=>{
  if(chapter==='sup'){
   if(t<14)return role==='MT'?[17,26]:role==='ST'?[-28,-25]:mid;
   if(t<15.3)return [-2,-36];
-  if(t<19)return [-19,-20];
-  if(t<24.65)return role==='ST'?[-52,-47]:[-41,-22];
-  return t<26.3?[12,-19]:mid;
+  if(t<18.2)return [-19,-20];
+  if(t<19.05)return [-36,0];
+  if(t<21.45)return [-61,0];
+  if(t<24.65)return role==='ST'?[-38,-38]:[-36,0];
+  return t<26.17?(role==='ST'?[-61,-38]:[-65,0]):mid;
  }
  if(chapter==='boom'){
   const first=role==='MT'?'AB':role==='ST'?'BC':'CD';
@@ -49,8 +51,8 @@ const route=(role,chapter,t,seed,snap)=>{
   const i=Math.max(0,Math.floor((t-1)/15));
   if(i>2)return [0,-39];
   const local=t-(1+15*i), what=order[i];
-  const m2=[26,-58], m3=[60,-39], between=[43,-48.5], target=order[0]==='g'?m3:m2;
-  if(what==='g')return local<4.85?[-14,-83]:local<7.45?[-14,-56]:m2;
+  const m2=[0,-92], m3=[65,-63], between=[32.5,-77.5], target=order[0]==='g'?m3:m2;
+  if(what==='g')return local<4.85?[0,-53]:local<10.05?[0,-36]:m2;
   if(what==='f')return local<3.55?m2:m3;
   return local<3.05?target:local<5.6?between:local<8.35?target:between;
  }

@@ -138,6 +138,24 @@
     "沿東側外圈繼續向北，別抄捷徑穿過王前的綠球。": "Continue north along the outer east side; do not cut through the green orb in front of Ultima.",
     "等其他隊友離開綠球爆炸範圍，按 2 減傷在王東南側接球，接完才往北 2。": "Wait until the other players are outside the green orb blast. Press 2 to mitigate and intercept it southeast of Ultima, then head to north marker 2.",
     "綠球①已結算": "Green orb 1 resolved",
-    "第一顆綠球已爆，先移到王身旁，等羽雨叫聲後再依分工走。": "The first green orb exploded. Move beside Ultima and wait for the Feather Rain sound before following your assignment."
+    "第一顆綠球已爆，先移到王身旁，等羽雨叫聲後再依分工走。": "The first green orb exploded. Move beside Ultima and wait for the Feather Rain sound before following your assignment.",
+    "家長會": "Primal finale",
+    "確認蠻神出現後才移動。": "Wait for the primal to appear before moving.",
+    "D 點引導沖拳": "Bait Landslide at D",
+    "在 D 集合引第一拍沖拳，等可見預兆才往西躲。": "Gather at D to bait the first Landslide. Move west only when the visible tell appears.",
+    "第一拍：向西閃": "First Landslide: dodge west",
+    "看可見地裂，往 D 的西側移動，第一拍命中才回原位。": "Read the visible lane, move west of D, then return only after the first hit.",
+    "第一拍結算後回到打過的區域，ST 去 AD 獨接中高壓並減傷，避開分攤隊伍。": "Return to the spent first lane. ST takes Mesohigh alone at AD with mitigation, away from the stack.",
+    "第一拍結算後回到 D 躲不可見追加，再與大隊分攤。": "Return to D after the first hit to avoid the invisible follow-up, then stack with the party.",
+    "叫聲後向西離開羽雨，接著回中央。": "Move west on the cry to dodge Feather Rain, then return to center.",
+    "AB 演練已完成，接補血與減傷後往 AD；球對匯合會滅團。": "AB rehearsal complete; heal and mitigate before AD. Orb-pair convergence wipes the party.",
+    "先完成 AB 分組，再走 AD；按 2 減傷及補血。": "Resolve AB before moving to AD. Press 2 and heal.",
+    "處理 BC 分組；上減傷，勿碰其他分組。": "Resolve BC; mitigate and avoid other sectors.",
+    "AB 演練已完成。留在安全位置等補血，再開減傷去 AD。": "AB rehearsal complete. Wait in safety for heals and mitigate before AD.",
+    "AB 已處理。等補血，再開減傷去 AD。": "AB resolved. Wait for heals, mitigate, then go AD.",
+    "AB 已處理，補血減傷後觸碰 AD 任一顆，整對消失。": "AB resolved. After healing and mitigation, touch either AD orb; the entire pair disappears.",
+    "觸碰 AB 任一顆即可解除整對；減傷，補滿後再去 AD。": "Touch either AB orb to resolve the pair; mitigate, heal, then move to AD.",
+    "獨自觸碰 BC 任一顆，整對消失；個人減傷。": "Touch either BC orb alone to remove the pair; use personal mitigation.",
+    "與五位隊友集合分攤，觸碰 CD 任一顆即可解除整對。": "Stack with five teammates; touching either CD orb resolves the pair."
   }
 }

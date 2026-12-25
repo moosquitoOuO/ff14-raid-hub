@@ -11,6 +11,7 @@ const circle=(p,r)=>({kind:"circle",x:p[0],y:p[1],r});
 const lane=(a,b,width)=>({kind:"line",x1:a[0],y1:a[1],x2:b[0],y2:b[1],width});
 
 export default {
+ staticWaymarks:true,
  title:"泰坦｜新 Minto 自殺三連石牢", description:"按一次開始，自動演算擊退、石牢連爆與覺醒衝拳。石牢、場地與秒數依單人版縮放，並非原作伺服器判定。",
  chapters:[
   {id:"all",label:"完整泰坦",description:"火神退場 → 犧牲與三連石牢 → 覺醒 → 泰坦碎片"},
@@ -34,8 +35,8 @@ export default {
   const stageRear=rot([0,49]);
   const group=teamLeft;
   const rock=gap;
-  const waymarks=[[0,-38],[0,-2],[0,31]].map(rot);
-  const barrels=[waymarks[0],waymarks[1],rot([mirror*17,31])];
+  // Relative gaol targets near the actual static cardinal/center waymarks.
+  const barrels=[rot([0,-38]),rot([0,-2]),rot([mirror*17,31])];
   const rockRadius=28, gaolRadius=38, mudRadius=26;
   const knockDistance=94;
   const pulledFan=(p,width)=>{
@@ -238,10 +239,6 @@ export default {
    // one inner rock is the only one missing; that exact slot is filled next.
    const rockGrid=[[-19,24],[19,24],[-55,55],[-19,55],[19,55],[55,55]]
     .filter(([x,y])=>x!==mirror*19||y!==55).map(rot);
-   const markNames=["近・字母標","中・1 標","遠・字母標"];
-   begin(26,w=>waymarks.forEach((p,i)=>w.unit("waymark"+i,{
-    x:p[0],y:p[1],label:markNames[i],radius:1.7,color:"#86cfdc"
-   })));
    rockGrid.forEach((p,i)=>{
     const land=i<2?28.05:28.30;
     begin(land,w=>spawnRock(w,"rock"+i,p));
