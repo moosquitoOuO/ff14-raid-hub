@@ -57,8 +57,8 @@ try {
   assert.equal(await current(savage), "arcadion");
   await page.hover(`${ult} .carousel-edge--next`);
   await page.waitForFunction(selector => document.querySelector(selector).dataset.paused === "true", {}, ult);
-  const edgeOpacity = await page.$eval(`${ult} .carousel-edge--next svg`, el => Number(getComputedStyle(el).opacity));
-  assert(edgeOpacity > 0 || await page.waitForFunction(selector => Number(getComputedStyle(document.querySelector(selector)).opacity) > 0.5, {}, `${ult} .carousel-edge--next svg`));
+  await page.waitForFunction(selector => getComputedStyle(document.querySelector(selector)).backgroundImage.includes("gradient"), {}, `${ult} .carousel-edge--next`);
+  assert.equal(await page.$(`${ult} .carousel-edge--next svg`), null, "no visible chevron controls");
   await sleep(7200);
   assert.equal(await current(ult), "uwu", "hover should hold autoplay");
   await page.click(`${ult} .carousel-edge--prev`);

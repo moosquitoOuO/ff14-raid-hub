@@ -1,5 +1,12 @@
 [
   {
+    "id": "editorial-raid-hub",
+    "date": "2026-12-24",
+    "category": "interface",
+    "tc": "首頁採用固團刊物風格與米黃淺色配色；副本總覽、攻略目錄及圖文閱讀介面重新整理，保留既有模擬器及機制。",
+    "en": "Refresh the homepage with an editorial layout and warm paper light theme; streamline raid overviews and guide navigation while preserving existing simulators and mechanics."
+  },
+  {
     "id": "tea-p3-centered-fullscreen",
     "date": "2026-12-24",
     "category": "interface",

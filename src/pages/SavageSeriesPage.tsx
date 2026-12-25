@@ -1,6 +1,5 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useLayoutEffect } from "react";
-import { RaidCrest } from "../components/RaidCrest";
 import { RaidCardList, raidCardEntry } from "../components/RaidCards";
 import { savageSeries, savageTiers } from "../data/raidCategories";
 import { liveRaids, livePhases } from "../data/raids";
@@ -20,14 +19,12 @@ export function SavageSeriesPage() {
     <main className="page raid-overview series-page">
       <Link className="back-link" to="/category/savage">返回零式系列</Link>
       <section className="hero-panel raid-hero" data-raid={series?.crest ?? "arcadion"}>
-        <RaidCrest raidId={series?.crest ?? "arcadion"} />
-        <span className="eyebrow">SAVAGE SERIES</span>
         <h1>{title}</h1>
         <p className="lede">{series?.englishName ?? "Other Savage encounters"}</p>
         <div className="hero-facts"><span><strong>{floors.length}</strong> 層副本</span><span><strong>{phases.length}</strong> 個階段</span></div>
       </section>
       <section aria-labelledby="floor-heading">
-        <div className="section-head"><div><p className="section-kicker">ENCOUNTERS</p><h2 className="section-title" id="floor-heading">各層攻略</h2></div></div>
+        <div className="section-head"><div><h2 className="section-title" id="floor-heading">各層攻略</h2></div></div>
         <div className="series-tier-status" aria-label="重量級收錄狀態">
           {groups.map(group => <span key={group.id} className={group.floors.length ? "series-tier-live" : ""}>{group.name}<small>{group.floors.length ? `${group.floors.length} 層` : "未收錄"}</small></span>)}
         </div>
