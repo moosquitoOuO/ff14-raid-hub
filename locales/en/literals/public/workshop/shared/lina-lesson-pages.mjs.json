@@ -19,6 +19,17 @@
     "你看你身上！有水弱標識欸，這次不能再吃水分攤。": "Look at your status! You have Water Vulnerability Up, so avoid the water stack this time.",
     "你看你身上！有雷弱標識欸，這次不能再吃雷分攤。": "Look at your status! You have Lightning Vulnerability Up, so avoid the lightning stack this time.",
     "看頭上！你是 ": "Look above your head! You are ",
-    " 號欸，這次要按自己的骰號分工，不是按職能喔。": " this time, so follow your number assignment, not your role."
+    " 號欸，這次要按自己的骰號分工，不是按職能喔。": " this time, so follow your number assignment, not your role.",
+    "往下捲動查看更多": "Scroll down for more",
+    "下一個站位": "Next position",
+    "準備就緒": "Ready",
+    "的": " of ",
+    "現在來看「": "Now let’s look at “",
+    "」這一步。": "”.",
+    "，現在我們來看": ", now let’s look at "
+  },
+  "keep": {
+    "[\\s·・：:｜|、，。！？!?「」的]+": "Chinese-only punctuation/grammar comparison inside the Traditional Chinese spoken observation function, skipped entirely in English.",
+    "^第\\s*\\d+\\s*\\/\\s*\\d+\\s*段\\s*[｜|]\\s*": "Chinese-only stage prefix match inside the Traditional Chinese spoken observation function, skipped entirely in English."
   }
 }

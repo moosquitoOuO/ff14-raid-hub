@@ -12,8 +12,8 @@
       ]
     },
     "tc": {
-      "observe": "先看王所在那面牆！第一次荊棘生死戰只需要 MT 接這條線；另外兩面要等樓體才有。",
-      "why": "MT 先穩住一仇。等核爆點名出來，被點坦拉遠、隊伍去對側；D3、D4 這次不用急著找線。"
+      "observe": "看王站在哪面牆！第一次荊棘生死戰只有一條線，由 MT（主坦）接。另兩面牆要到樓體才會出現線。",
+      "why": "MT 先保持一仇，也就是讓王一直盯著自己。核爆點名出現後，被點的坦克跑遠，其他人去對面，離爆炸越遠越安全。D3、D4 這次還不用接線。"
     },
     "en": {
       "observe": "This first Thorny Deathmatch only tethers MT to the boss wall. The additional walls belong to the later Demolition mechanic.",
@@ -34,8 +34,8 @@
       ]
     },
     "tc": {
-      "observe": "看看身上的翅膀倒數！它歸零會把你朝面向送出 34 米，飛出去就不能轉向了。",
-      "why": "先確認安全角，去對角站定，再朝安全角轉身。畫上的翼彈固定向右飛，跟你自己的面向無關喔。"
+      "observe": "看看身上的翅膀標記，有倒數喔！倒數到 0 時，你會朝角色臉朝的方向飛出 34 米。起飛後就不能轉彎了。",
+      "why": "先找安全角，再到它的對角站好，面向安全角等起飛。注意，畫上的翼彈會固定向右飛；它和你飛的方向是兩件不同的事。"
     },
     "en": {
       "observe": "Your Wingmark launches you 34y along your facing when its timer expires; you cannot steer in flight.",
@@ -69,8 +69,8 @@
       ]
     },
     "tc": {
-      "observe": "看看身上的翅膀倒數！它歸零會把你朝面向送出 34 米，飛出去就不能轉向了。",
-      "why": "先確認安全角，去對角站定，再朝安全角轉身。畫上的翼彈固定向右飛，跟你自己的面向無關喔。"
+      "observe": "看看身上的翅膀標記，有倒數喔！倒數到 0 時，你會朝角色臉朝的方向飛出 34 米。起飛後就不能轉彎了。",
+      "why": "先找安全角，再到它的對角站好，面向安全角等起飛。注意，畫上的翼彈會固定向右飛；它和你飛的方向是兩件不同的事。"
     },
     "en": {
       "observe": "Your Wingmark launches you 34y along your facing when its timer expires; you cannot steer in flight.",
@@ -104,8 +104,8 @@
       ]
     },
     "tc": {
-      "observe": "前兩對蛙刀判完後，這刀只看王的面向就好。",
-      "why": "看王哪側出刀，去另一半；這次不用再拿剛剛的蛙刀交集找四分之一場。"
+      "observe": "前兩對蛙刀都打完了，現在換王出刀！這次只要看王的面向和出刀側。",
+      "why": "王只打半場。哪邊要被砍，我們就去另一半，不用再像剛才那樣同時算兩隻蛙的四分之一安全區。"
     },
     "en": {
       "observe": "Both frog pairs have resolved; now only the boss cleaves a half based on its facing.",
@@ -126,8 +126,8 @@
       ]
     },
     "tc": {
-      "observe": "先記下王放入哪一面，A／B 面要稍後才結算；身位判定恢復時，MT 可以先把王拉南。",
-      "why": "地火會由北往南跑。近戰第一拍可以留南側，第二拍再沿拐彎缺口走，不用硬跟遠隔跑北。"
+      "observe": "先記王選的是 A 面還是 B 面，稍後才會打。等身位判定（從王背後或側面打的判定）恢復，MT 就能把王拉到南邊。",
+      "why": "地火從北往南一排排炸。近戰第一拍可留南邊，第二拍才跟著彎掉的缺口走。遠隔先去北邊，近戰不用跟著他們跑。"
     },
     "en": {
       "observe": "The selected A/B side will resolve later. MT can pull south when the boss regains its positional hitbox.",
@@ -161,8 +161,8 @@
       ]
     },
     "tc": {
-      "observe": "最後一輪八連光彈過後，看到剛刃一閃・終就知道是狂暴了，不是普通拆島。",
-      "why": "前五輪分攤和坦克減傷是用來保住平台、爭取時間的。這裡實戰得在狂暴結算前打倒王。"
+      "observe": "八連光彈的最後一輪結束後，看到剛刃一閃・終，這是狂暴喔！這次不是一般拆島。",
+      "why": "前五輪靠分攤（多人一起承受傷害）及坦克減傷保住平台，換取更多打王的時間。狂暴躲不掉，實戰必須在它結算前打倒王。"
     },
     "en": {
       "observe": "After the final Howling Eight comes Starcleaver, the enrage rather than an ordinary platform destruction.",
@@ -187,8 +187,8 @@
       ]
     },
     "tc": {
-      "observe": "第二次擊退後先看你有沒有狼首連線。沒線的人踩單人塔，有線的人得拉長；拉長後也還有扇形。",
-      "why": "有線就去自己狼首對側，讓扇形從塔與塔之間穿過；沒線才按分工踩塔。短線會重傷，不能兩組一起擠進塔。"
+      "observe": "第二次擊退後，先看自己有沒有和狼首連線。沒線的人去踩單人塔，有線的人要先把線拉長；線拉長後還有扇形攻擊。",
+      "why": "有線就去自己狼首的對面，讓扇形從兩座塔中間穿過。短線傷害很高。沒線的人各踩一座塔，別讓扇形組和踩塔組擠在一起。"
     },
     "en": {
       "observe": "After the second knockback, tethered players stretch tethers while untethered players take solo towers. A stretched tether still produces a cone.",
@@ -222,8 +222,8 @@
       ]
     },
     "tc": {
-      "observe": "注意剛才四輪追蹤圈還會變大，冰花也會從落點打八向米字線。",
-      "why": "集合八人分攤前，先找兩種攻擊都打不到的空間。不要為了趕集合就穿過危險區。"
+      "observe": "剛才四輪追著人跑的圈不會停在原本的大小，還會變大！冰花也會從落點打出八個方向的米字線。",
+      "why": "先找大圈碰不到、米字線也穿不過的空隙，再去集合做八人分攤。就算集合點是對的，跑過危險區也會先被打到。"
     },
     "en": {
       "observe": "Tracking puddles expand after the fourth bait; flowers emit eight-way lines from their placements.",
@@ -246,8 +246,8 @@
       ]
     },
     "tc": {
-      "observe": "第五輪不再二人散開了，改成二二分攤。落點仍會放冰花，牆線這時解除。",
-      "why": "找你的固定搭檔，分完再躲最後的米字線就好，不用繼續奇偶散開的跑法。"
+      "observe": "第五輪換規則啦。剛才兩人各自散開，這次要兩人站一起承受傷害（二二分攤）。落點仍會放冰花，牆線在這輪解除。",
+      "why": "找到自己固定搭檔，兩人一起分攤。分完再躲冰花最後的米字線，前面奇數輪、偶數輪的分散跑法這次不用了。"
     },
     "en": {
       "observe": "The fifth round becomes pair stacks and still leaves flowers; wall tethers end at this point.",
@@ -270,8 +270,8 @@
       ]
     },
     "tc": {
-      "observe": "先記發光的是哪把武器，再看王連哪面牆。中間掃擊打發光手側，第二把會換牆。",
-      "why": "把兩次鋼月當兩道題：第一把躲完、半場刀判完，再重新讀第二把的中心與安全距離。"
+      "observe": "先認發光的是哪把武器，再看王連著哪面牆。中間的掃擊會打發光手的那半邊，第二把武器又會換牆。",
+      "why": "把兩次鋼鐵／月環當兩道題。鋼鐵是中心圓，月環是外圍圈。第一把打完、半場刀也打完，才從第二面牆重新找安全距離。"
     },
     "en": {
       "observe": "Read the glowing weapon and tethered wall. The intermediate lariat hits the glowing arm's side, and weapon two resolves from a new wall.",
@@ -294,8 +294,8 @@
       ]
     },
     "tc": {
-      "observe": "認棒槌和長刀：棒槌鋼鐵、長刀月環。王會先跳去藤蔓連著的牆才出招。",
-      "why": "先記武器，再找目的牆。安全距離得從新牆算，不能以王現在的位置當中心。"
+      "observe": "看王拿的是棒槌還是長刀！棒槌是鋼鐵（中心圓），長刀是月環（外圍圈）。王會先跳到藤蔓連著的牆再攻擊。",
+      "why": "先看武器決定靠近或遠離，再找王要跳去的牆。距離要從新牆算，別站在現在王的位置旁等。"
     },
     "en": {
       "observe": "Club means point-blank, sword means donut; the attack originates at the wall the boss tethers to.",
@@ -321,8 +321,8 @@
       ]
     },
     "tc": {
-      "observe": "先看塔落在哪些島！第二輪可能是四二二，也可能全在南島。兩輪都得等雷圈鎖定，翅膀會朝面向飛。",
-      "why": "先按塔的位置想好要去的島和方向，引雷結束再踩。每塔剛好一人，不能兩人搶同一座。"
+      "observe": "先看塔出現在哪幾座島。第二輪可能是四、二、二座，或全部在南島。兩輪都先等雷圈鎖位置，翅膀則朝角色面向飛。",
+      "why": "先想好自己要去的島和臉朝哪邊，雷圈位置固定後才能去踩塔。每座塔剛好一人；兩個人一起踩，另一座就會空掉。"
     },
     "en": {
       "observe": "Both tower sets require baiting lightning first; second towers may be 4/2/2 or all south, with flight along facing.",
@@ -356,8 +356,8 @@
       ]
     },
     "tc": {
-      "observe": "看九株仙人掌封了哪一角，兩位補師的熱圈會先判，仙人掌炸完流沙才開始下沉。",
-      "why": "把被封的角當北，H1、H2 分去兩側，其他六人去對角。走外圈才不會撞熱圈、仙人掌或開始下沉的沙。"
+      "observe": "找九株仙人掌封住的角。先會打兩位補師的熱圈，仙人掌炸完，流沙才開始下沉。",
+      "why": "把封住的角當作北方，H1、H2（兩位補師）分去兩側，其他六人去對角。繞外圈走，才不會碰上熱圈、仙人掌或正在下沉的沙。"
     },
     "en": {
       "observe": "Nine cacti block one corner; healer heat spreads resolve before cactus hits and sinking sand.",
@@ -395,8 +395,8 @@
       ]
     },
     "tc": {
-      "observe": "看地火正往哪走，北往南的兩道缺口到了南半會往內拐。四拍是兩人分攤，八拍是全散。",
-      "why": "跟當次缺口走，找自己分配的東西列、南北層；八拍要留分散距離，別仍照原來那條直線跑。"
+      "observe": "你看地火從北往南炸，留著兩條缺口，到南半場會往中間拐。四拍要兩人分攤，八拍則每個人分開。",
+      "why": "跟著本輪缺口走，找自己分配的東／西列與南／北層。八拍時和其他人留距離，別還沿著原來的直線走，缺口已經彎了。"
     },
     "en": {
       "observe": "Puddles travel north to south and the gaps bend inward. Quarter Beats are pair stacks; Eighth Beats are spreads.",
@@ -432,8 +432,8 @@
       ]
     },
     "tc": {
-      "observe": "這次是全場團傷，找角落也躲不掉的。",
-      "why": "靠近隊伍讓團補和減傷照顧到大家，判定後再準備下個站位。"
+      "observe": "這次是全場團傷，也就是全員都會掉血。跑到角落也躲不掉喔。",
+      "why": "靠近隊伍，讓團補（一次治療多人）和減傷都能照顧到你。傷害打完再去下一個站位。"
     },
     "en": {
       "observe": "This raidwide damage cannot be avoided by movement.",
@@ -454,8 +454,8 @@
       ]
     },
     "tc": {
-      "observe": "看看王的仇恨列表：一仇、二仇各吃一個扇形死刑，後面還有持續傷害。",
-      "why": "雙坦各帶自己的扇形去兩側；其他六人不要站進去，才不會與另一坦的判定重疊。"
+      "observe": "看王的仇恨列表，一仇和二仇（王最想打的兩人）各會吃一個很痛的扇形死刑，之後還會持續掉血。",
+      "why": "兩位坦克把各自扇形帶往不同側，不讓兩道攻擊重疊。其他六人都避開扇形，這招不是給全隊分攤的。"
     },
     "en": {
       "observe": "The boss targets first and second in enmity with separate tankbuster cones, followed by damage over time.",
@@ -478,8 +478,8 @@
       ]
     },
     "tc": {
-      "observe": "先記住 A 還是 B，再看第一刀方向。同側會連砍好幾下，只有最後一刀反向。",
-      "why": "所以別一見第一刀結算就換邊，要跟拍數等到最後的反向刀才過去。"
+      "observe": "先記王選了 A 面還是 B 面，再看第一刀打哪側。王會在同一側連續砍好幾下，只有最後一刀會砍另一側。",
+      "why": "現在先數拍。第一刀打完也別急著換邊，等最後一刀要反方向砍時才過去，剛才被砍那側這時才安全。"
     },
     "en": {
       "observe": "Read the selected side and first cleave direction. Several same-side hits precede a reversed final hit.",
@@ -500,8 +500,8 @@
       ]
     },
     "tc": {
-      "observe": "看到 A 面，這次會各挑一位坦、補和輸出打扇形。",
-      "why": "找同職能的隊友靠在指定方向，讓同組扇形不掃到別的職能區。"
+      "observe": "看到 A 面了嗎？王會各挑一位坦克、補師和輸出，朝他們打扇形。",
+      "why": "找和自己同職能的隊友，依分工站在指定方向。這樣同組的扇形集中在同一區，就不會掃到另一組。"
     },
     "en": {
       "observe": "Side A targets one tank, one healer and one DPS with cones.",
@@ -535,8 +535,8 @@
       ]
     },
     "tc": {
-      "observe": "B 面就盯雙補的位置，直線分攤會朝兩位補師打。",
-      "why": "北南各四人跟自己的補師站好，讓兩條分攤線分開，別跨進另一組。"
+      "observe": "B 面是朝兩位補師打直線分攤。分攤就是要幾個人站一起，分掉同一道傷害。",
+      "why": "找自己的補師，北、南各四人。兩條分攤線要分開，別跑錯組，否則可能兩道都吃到或有人分不到。"
     },
     "en": {
       "observe": "Side B sends line stacks toward both healers.",
@@ -572,8 +572,8 @@
       ]
     },
     "tc": {
-      "observe": "看看倒數是 24 還是 32 秒？外燈找初始亮危險的兩角；內燈短秒找初始危險且沒燈的格、長秒找初始危險且有燈的格。",
-      "why": "棋盤每四秒換色，外燈八秒、內燈十六秒循環。兩次都在初始棋盤反相時結算，長秒內燈才回初始格。同一盞燈同一刻只有一人能踩。"
+      "observe": "先看你燈的倒數是 24 還是 32 秒。外燈找最初亮成危險色的兩角；內燈短秒找最初危險且沒燈的格，長秒找最初危險且有燈的格。",
+      "why": "棋盤每四秒換色，外燈每八秒循環，內燈每十六秒循環。兩次結算都是棋盤和最初顏色相反的時候；只有長秒內燈最後回最初格。每盞燈同一時間只給一人踩。"
     },
     "en": {
       "observe": "Read the 24/32s timers. Outer spotlights end at the two corners initially dangerous; inner short timers use the initially dangerous unlit tile, and long timers use the initially dangerous lit tile.",
@@ -609,8 +609,8 @@
       ]
     },
     "tc": {
-      "observe": "讀條告訴你先鋼鐵還是先月環，但腳下棋盤還會一直換色。",
-      "why": "同時找對內外圈和安全格；只顧著照燈路線走，腳下仍可能會炸。"
+      "observe": "讀條先告訴你是鋼鐵（離開王腳下）還是月環（靠近王腳下），腳下棋盤卻還一直換色。",
+      "why": "要同時找對王的內外安全圈和棋盤安全格。如果只追燈、沒看腳下顏色，就算王的招躲對了也會被地板炸到。"
     },
     "en": {
       "observe": "The cast determines the point-blank/donut order while the floor continues alternating.",
@@ -648,8 +648,8 @@
       ]
     },
     "tc": {
-      "observe": "每拍的鋼鐵、月環交替時，還會鎖一人打新扇形、重播上一拍扇形。",
-      "why": "如果你剛吃過新扇，下拍借自己半場的相鄰位置躲重播，別沿原射線走。最後一發只有重播。"
+      "observe": "這裡每拍會輪流打鋼鐵（中心圓）和月環（外圍圈），同時鎖一人打新扇形，還會再打一次上一拍的扇形。",
+      "why": "如果你剛吃過新扇形，下拍就留在自己半場、挪到相鄰位置，別沿舊扇形那條線跑。最後一發只會重播上一拍，不會再點新人。"
     },
     "en": {
       "observe": "Each beat alternates point-blank and donut while adding a targeted cone and replaying the previous cone.",
@@ -685,8 +685,8 @@
       ]
     },
     "tc": {
-      "observe": "看你身上音頻炸彈是 α 還是 β、剩幾秒，再看蛙指哪邊：由西到東依序切半場。",
-      "why": "找同秒、異色搭檔，小幅跨線才不會把搭檔甩開；同色或多人重疊、落單都不行。"
+      "observe": "看你身上的音頻炸彈是 α 還是 β、還剩幾秒。蛙由西到東依序砍半場，指哪邊就打哪邊。",
+      "why": "找倒數一樣、顏色相反的搭檔，躲刀時只小幅跨線，兩人不要走散。同色、太多人重疊或只有自己一人，都不能正確解除炸彈。"
     },
     "en": {
       "observe": "Read remaining Alpha/Beta bomb timers and frog pointing directions; frogs resolve west to east.",
@@ -724,8 +724,8 @@
       ]
     },
     "tc": {
-      "observe": "盯南北向那對蛙轉彎！向外分開就去 A／C 寬區，向內合攏就去 B／D 寬區。",
-      "why": "另一對畫的是互補形狀，看這一對就夠。四拍找青蛙專用搭檔，八拍按區散開，不要帶前面的地火搭檔過來。"
+      "observe": "只看南北那對蛙轉彎：往外分開，安全寬區在 A／C；向內合攏，安全寬區在 B／D。",
+      "why": "另一對蛙剛好補上相反的形狀，所以看這一對就夠了。四拍找青蛙這段的專用搭檔；八拍各自在安全區散開。前面的地火搭檔不算。"
     },
     "en": {
       "observe": "Watch the north-south frogs turn: outward gives A/C safe sectors; inward gives B/D safe sectors.",
@@ -759,8 +759,8 @@
       ]
     },
     "tc": {
-      "observe": "看倒數：短秒找外燈、長秒靠內蛙引導。蛙找最近的人打扇形，和燈同時結算。",
-      "why": "同色兩人一位踩燈、一位引蛙，下輪交換。剛吃過扇形有易傷，別再接第二次。"
+      "observe": "先看倒數。短秒找外燈，長秒靠內蛙引導。內蛙會朝離它最近的人打扇形，扇形和燈一起判定。",
+      "why": "同色兩人，一個去踩燈、另一個靠近蛙讓它朝自己打。下一輪交換任務。吃過扇形會有易傷（再被打會更痛），所以別連接兩次。"
     },
     "en": {
       "observe": "Short timers take outer spotlights while long timers bait inner frogs, which target the nearest player. Both resolve together.",
@@ -796,8 +796,8 @@
       ]
     },
     "tc": {
-      "observe": "這回還是鋼鐵、月環交替，新扇形加上上一拍重播；尾拍只剩重播。",
-      "why": "沿自己的八方射線收放，但別踩剛才的扇形；如果你剛被點，先挪到相鄰位置。"
+      "observe": "和剛才一樣，鋼鐵（中心圓）和月環（外圍圈）輪流打；每拍有新的扇形和前一拍的扇形，尾拍只重播。",
+      "why": "沿自己分配的八方射線靠近或遠離王。如果剛才是你被點扇形，就先挪到相鄰位置，再收放距離，別踩回舊扇形。"
     },
     "en": {
       "observe": "Point-blank and donut alternate with new cones and previous-cone replays; the last beat is replay only.",
@@ -831,8 +831,8 @@
       ]
     },
     "tc": {
-      "observe": "蛙還是西到東依序打，不過這回指向也可能是北或南，不只左右。",
-      "why": "看到每隻蛙指哪邊，就短步去對側；不要用只會左右的固定跑法。"
+      "observe": "看蛙指哪邊！牠們由西往東依序攻擊，但現在不只朝東西，也可能指北或南。",
+      "why": "每隻蛙砍它指的半場，只走一小段到另一側。別只記左右切，指北或南時也要跟著改方向。"
     },
     "en": {
       "observe": "Frogs cleave west to east, now including north/south as well as east/west halves.",
@@ -860,8 +860,8 @@
       ]
     },
     "tc": {
-      "observe": "先處理半場連刀，再辨認 A 面職能扇形或 B 面雙補直線分攤。",
-      "why": "最後一刀才反向。結算完 A 面靠同職能；B 面北南各四人，別讓兩種分工混在一起。"
+      "observe": "先處理半場連刀，只有最後一刀反方向。接著看是 A 面職能扇形，還是 B 面雙補直線分攤。",
+      "why": "等最後一刀完，再按剛記的面分組。A 面找同職能的隊友；B 面找自己的補師，北南各四人。兩種站法用途不同，別混用。"
     },
     "en": {
       "observe": "Resolve repeated half-cleaves before Side A role cones or Side B healer line stacks.",
@@ -895,8 +895,8 @@
       ]
     },
     "tc": {
-      "observe": "每對兩隻蛙各砍半場，合起來只剩四分之一安全；第二對可能留同一角。",
-      "why": "逐對讀方向，最後才看王的左右刀。別預設每次都要換角。"
+      "observe": "看第一對蛙，每隻都會打半場，把兩個被打的半場去掉，就只剩四分之一場可以站。第二對也照這樣讀。",
+      "why": "別背固定換角，第二對可能留下和第一對一樣的角。每對蛙都重新讀方向，等牠們打完才看王下一個左右刀。"
     },
     "en": {
       "observe": "Each pair's two half-cleaves leave a quarter of the arena; the second pair may leave the same quarter.",
@@ -917,8 +917,8 @@
       ]
     },
     "tc": {
-      "observe": "看畫線蛙是向外分開還是往內合攏：外封兩側、內封中央；內蛙也同時找最近玩家打扇形。",
-      "why": "依現在安全帶靠自己的固定斜角蛙，引導扇形別掃到等待組；第一輪坦補、第二輪輸出，換組才能避開易傷。"
+      "observe": "看畫線蛙往外分還是往內合：往外會封住兩側，往內會封住中央。同時內蛙會朝最近的人打扇形。",
+      "why": "先找沒被封的安全帶，再靠自己分配的斜角蛙引扇形，別掃到還在等的人。第一輪坦補引導，第二輪輸出引導，因為吃過扇形的人有易傷。"
     },
     "en": {
       "observe": "Outward turns cover the sides; inward turns cover the middle. Inner frogs simultaneously bait cones at closest players.",
@@ -939,8 +939,8 @@
       ]
     },
     "tc": {
-      "observe": "雙蛙先留下北或南，王同一拍又把那區切成東或西。",
-      "why": "把三道危險區都排除，剩下那一小塊八分之一安全地板才是要去的地方。"
+      "observe": "這次只靠蛙找安全地板還不夠！雙蛙先留下北或南，王同一拍還會再砍東或西那邊。",
+      "why": "把雙蛙兩個危險區先去掉，再去掉王砍到的區域，三種攻擊都打不到的那一小塊八分之一地板才安全。"
     },
     "en": {
       "observe": "The frogs leave a northern or southern region, and the boss simultaneously cuts that into east or west.",
@@ -974,8 +974,8 @@
       ]
     },
     "tc": {
-      "observe": "這次不用追燈了，但棋盤照樣換色，四拍、八拍還疊鋼鐵／月環。",
-      "why": "在自己那兩格之間換就好；四拍才短暫找搭檔，八拍拉開距離，別跨到別人的跑道。"
+      "observe": "燈不必再追了，可是棋盤依然會換色，四拍／八拍還會跟鋼鐵（中心圓）、月環（外圈）一起來。",
+      "why": "在自己的兩格之間換，根據腳下顏色和王招找安全格。四拍短暫找搭檔分攤；八拍留距離。別跨進其他人的跑道，散開才不會互炸。"
     },
     "en": {
       "observe": "There are no spotlight timers, but tiles alternate alongside pair stacks, spreads, and radial attacks.",
@@ -1009,8 +1009,8 @@
       ]
     },
     "tc": {
-      "observe": "坦克先看身上暖／冷標記，再看王舉高的手！高舉打近、低垂打遠，要吃和身上相反的顏色。",
-      "why": "高舉手同色就去遠，不同色就引近；不是固定主副坦交換。其他六人靠王後方，別搶了最近或最遠。"
+      "observe": "坦克先看身上的暖色／冷色標記，再看王舉高的手。高舉的手打最近的人，低垂的手打最遠的人。你要吃與身上標記相反顏色的攻擊。",
+      "why": "如果高舉手和自己同色，你就去遠處；不同色就去近處引導。不是固定 MT、ST 對換。其他六人靠王背後，別成為比坦克更近或更遠的人。"
     },
     "en": {
       "observe": "The raised hand hits the nearest player; the lowered hand hits the farthest. Tanks must alternate warm/cool damage types.",
@@ -1031,8 +1031,8 @@
       ]
     },
     "tc": {
-      "observe": "坦克先看身上暖／冷標記，再看王舉高的手！高舉打近、低垂打遠，要吃和身上相反的顏色。",
-      "why": "高舉手同色就去遠，不同色就引近；不是固定主副坦交換。其他六人靠王後方，別搶了最近或最遠。"
+      "observe": "坦克先看身上的暖色／冷色標記，再看王舉高的手。高舉的手打最近的人，低垂的手打最遠的人。你要吃與身上標記相反顏色的攻擊。",
+      "why": "如果高舉手和自己同色，你就去遠處；不同色就去近處引導。不是固定 MT、ST 對換。其他六人靠王背後，別成為比坦克更近或更遠的人。"
     },
     "en": {
       "observe": "The raised hand hits the nearest player; the lowered hand hits the farthest. Tanks must alternate warm/cool damage types.",
@@ -1053,8 +1053,8 @@
       ]
     },
     "tc": {
-      "observe": "坦克先看身上暖／冷標記，再看王舉高的手！高舉打近、低垂打遠，要吃和身上相反的顏色。",
-      "why": "高舉手同色就去遠，不同色就引近；不是固定主副坦交換。其他六人靠王後方，別搶了最近或最遠。"
+      "observe": "坦克先看身上的暖色／冷色標記，再看王舉高的手。高舉的手打最近的人，低垂的手打最遠的人。你要吃與身上標記相反顏色的攻擊。",
+      "why": "如果高舉手和自己同色，你就去遠處；不同色就去近處引導。不是固定 MT、ST 對換。其他六人靠王背後，別成為比坦克更近或更遠的人。"
     },
     "en": {
       "observe": "The raised hand hits the nearest player; the lowered hand hits the farthest. Tanks must alternate warm/cool damage types.",
@@ -1075,8 +1075,8 @@
       ]
     },
     "tc": {
-      "observe": "先看兩幅畫各連到哪！普通爆彈當場爆，翅膀爆彈會向右飛 16 米才炸，另外那幅畫的扇形或大圓也要算。",
-      "why": "把兩種危險區疊起來，找唯一沒被覆蓋的角。怪物固定右飛，跟玩家身上的翅膀面向是兩回事。"
+      "observe": "看兩幅畫各連著什麼！普通爆彈在原地炸，翅膀爆彈先往右飛 16 米再炸。另一幅畫的扇形或大圓也會打到地板。",
+      "why": "兩幅畫都沒打到的角只有一個。找到它就是安全角。畫裡爆彈固定往右飛，不受你角色面向影響；玩家自己的翅膀標記才看面向。"
     },
     "en": {
       "observe": "Read the linked paintings. Normal bombs explode in place; winged bomb paintings fly 16y right before exploding. Account for the other painting as well.",
@@ -1110,8 +1110,8 @@
       ]
     },
     "tc": {
-      "observe": "先看兩幅畫各連到哪！普通爆彈當場爆，翅膀爆彈會向右飛 16 米才炸，另外那幅畫的扇形或大圓也要算。",
-      "why": "把兩種危險區疊起來，找唯一沒被覆蓋的角。怪物固定右飛，跟玩家身上的翅膀面向是兩回事。"
+      "observe": "看兩幅畫各連著什麼！普通爆彈在原地炸，翅膀爆彈先往右飛 16 米再炸。另一幅畫的扇形或大圓也會打到地板。",
+      "why": "兩幅畫都沒打到的角只有一個。找到它就是安全角。畫裡爆彈固定往右飛，不受你角色面向影響；玩家自己的翅膀標記才看面向。"
     },
     "en": {
       "observe": "Read the linked paintings. Normal bombs explode in place; winged bomb paintings fly 16y right before exploding. Account for the other painting as well.",
@@ -1145,8 +1145,8 @@
       ]
     },
     "tc": {
-      "observe": "數清王開了幾槍：兩槍四四，四槍二二。落地時把場心當成北。",
-      "why": "預先分開各組角度和內外距離，分攤才不重疊。每次都得重新數槍，不背上次的分組。"
+      "observe": "數王開幾槍！兩槍表示每組四人（四四），四槍表示每組兩人（二二）。落地後，把場心視為北方。",
+      "why": "先分開各組的角度與內外距離，每組才能在自己的位置一起承受傷害，避免兩組分攤互炸。每次要重新數槍。"
     },
     "en": {
       "observe": "Two shots mean four-player stacks; four shots mean pairs. At landing, use centre as your north.",
@@ -1180,8 +1180,8 @@
       ]
     },
     "tc": {
-      "observe": "數清王開了幾槍：兩槍四四，四槍二二。落地時把場心當成北。",
-      "why": "預先分開各組角度和內外距離，分攤才不重疊。每次都得重新數槍，不背上次的分組。"
+      "observe": "數王開幾槍！兩槍表示每組四人（四四），四槍表示每組兩人（二二）。落地後，把場心視為北方。",
+      "why": "先分開各組的角度與內外距離，每組才能在自己的位置一起承受傷害，避免兩組分攤互炸。每次要重新數槍。"
     },
     "en": {
       "observe": "Two shots mean four-player stacks; four shots mean pairs. At landing, use centre as your north.",
@@ -1215,8 +1215,8 @@
       ]
     },
     "tc": {
-      "observe": "先留意哪兩位非坦中分散；被點的人吃完會束縛，下一次就要四四分攤了。",
-      "why": "點名者站定，其餘人按王現在的面向就近補兩組四人；不要讓被束縛的人追隊友。"
+      "observe": "留意哪兩位非坦被點分散圈。吃完會被束縛（不能移動），下一招反而要四人、四人站在一起分攤。",
+      "why": "被點名的人留在原地。其他隊友按照王現在面向，就近補成兩組四人。不能動的人追不上我們，所以由能走的人來集合。"
     },
     "en": {
       "observe": "Two non-tanks receive spreads and are then rooted. The next hit requires four-player stacks.",
@@ -1250,8 +1250,8 @@
       ]
     },
     "tc": {
-      "observe": "先留意哪兩位非坦中分散；被點的人吃完會束縛，下一次就要四四分攤了。",
-      "why": "點名者站定，其餘人按王現在的面向就近補兩組四人；不要讓被束縛的人追隊友。"
+      "observe": "留意哪兩位非坦被點分散圈。吃完會被束縛（不能移動），下一招反而要四人、四人站在一起分攤。",
+      "why": "被點名的人留在原地。其他隊友按照王現在面向，就近補成兩組四人。不能動的人追不上我們，所以由能走的人來集合。"
     },
     "en": {
       "observe": "Two non-tanks receive spreads and are then rooted. The next hit requires four-player stacks.",
@@ -1285,8 +1285,8 @@
       ]
     },
     "tc": {
-      "observe": "先留意哪兩位非坦中分散；被點的人吃完會束縛，下一次就要四四分攤了。",
-      "why": "點名者站定，其餘人按王現在的面向就近補兩組四人；不要讓被束縛的人追隊友。"
+      "observe": "留意哪兩位非坦被點分散圈。吃完會被束縛（不能移動），下一招反而要四人、四人站在一起分攤。",
+      "why": "被點名的人留在原地。其他隊友按照王現在面向，就近補成兩組四人。不能動的人追不上我們，所以由能走的人來集合。"
     },
     "en": {
       "observe": "Two non-tanks receive spreads and are then rooted. The next hit requires four-player stacks.",
@@ -1322,8 +1322,8 @@
       ]
     },
     "tc": {
-      "observe": "酷暑會持續扣血，身上還有熱積蓄；每輪先長大的仙人掌會先炸。",
-      "why": "看當輪的左右空隙跟走，下一批冒出來不表示上一批安全。最後才找熱圈和六人分攤位。"
+      "observe": "酷暑會一直扣血，身上也會累積熱積蓄。看哪些仙人掌先長大，那一批就會先爆。",
+      "why": "每輪先找左右哪裡有空隙。下一批仙人掌出現，不代表前一批已經炸完。等危險處理完，再看熱圈與六人分攤各自去哪。"
     },
     "en": {
       "observe": "Desert heat applies damage over time and heat debuffs. Each cactus wave resolves in growth order.",
@@ -1344,8 +1344,8 @@
       ]
     },
     "tc": {
-      "observe": "看熱圈點名：一坦、一輸出大熱圈，另一位輸出帶六人重熱分攤。",
-      "why": "從北側面向場心，把大圈左右拉開，另外六人在場邊集合。若 MT 中大熱，ST 接一仇讓王留在原位。"
+      "observe": "看看誰被點熱圈：一位坦克和一位輸出各有大熱圈，另一位輸出有重熱，需要六人集合分攤。",
+      "why": "從北側面向場心，兩個大圈各拉左、右，剩下六人在場邊集合，避免兩圈炸隊友。若 MT 被點大圈，ST 接一仇（讓王盯他），王才不用跟 MT 跑。"
     },
     "en": {
       "observe": "One tank and one DPS receive large heat spreads; another DPS receives a six-player stack.",
@@ -1370,8 +1370,8 @@
       ]
     },
     "tc": {
-      "observe": "看自己是哪種爆彈！普通的留在腳下，翅膀款照分散判定時的面向飛；流沙稍後才啟動。",
-      "why": "普通組入沙放完趁未下沉趕緊撤；翅膀組在沙外向沙瞄準，讓八顆都能被沙吞掉。"
+      "observe": "看你身上的爆彈種類。普通爆彈放在腳下；翅膀爆彈在分散判定時，會照角色面向飛出去。流沙這時還沒開始下沉。",
+      "why": "普通組趁沙還沒下沉走進去放彈，放完馬上撤。翅膀組站在沙外、面朝流沙，讓炸彈飛進去。八顆都被流沙吞掉，場上才不會留下爆彈。"
     },
     "en": {
       "observe": "Normal bombs appear beneath players; winged bombs travel along facing at the spread snapshot. Quicksand activates later.",
@@ -1405,8 +1405,8 @@
       ]
     },
     "tc": {
-      "observe": "先認羊、松鼠和貓：松鼠靠羊會強化它，貓則跳隨機玩家。",
-      "why": "MT 拉開松鼠和羊；大隊先聚羊處，貓跳過來才方便一起打。羊倒後再各自轉火。"
+      "observe": "看看場上的三種小怪：羊、松鼠、貓。松鼠靠羊會讓羊變強；貓會跳到一個隨機玩家身邊。",
+      "why": "MT 把松鼠拉離羊，其他人先集合在羊旁邊。貓跳來就能和羊一起打；等羊倒下，再照分工去打別的怪。"
     },
     "en": {
       "observe": "Squirrels empower nearby sheep, while the cat jumps to random players.",
@@ -1440,8 +1440,8 @@
       ]
     },
     "tc": {
-      "observe": "這次有魚，先打它的人就接線。它先在連線者腳下噴水加易傷，再在新位置放持續水圈。",
-      "why": "H2 先打東魚、D3 先打西魚，水引去北側遠離坦克，水圈落下才離開。噴水和持續水圈不是同一個判定點喔。"
+      "observe": "魚會把線連給第一個攻擊牠的人。先在那個人的腳下噴水加易傷，稍後才在新位置留下持續水圈。",
+      "why": "H2 先打東邊魚，D3 先打西邊魚，把水往北側引，遠離坦克。等最後水圈真正落下才走；第一次噴水和第二次留水圈的位置不同。"
     },
     "en": {
       "observe": "Fish tether to their first attacker; they splash and apply vulnerability at that player's position, then leave a puddle at a later position.",
@@ -1475,8 +1475,8 @@
       ]
     },
     "tc": {
-      "observe": "注意馬的補師點名，補師稍後會被束縛；馬被暈完還會繼續追。",
-      "why": "被點的補先跑東南拉距離，MT→D1→D2 依序暈，不要一次全交，讓全隊有更長的集火時間。"
+      "observe": "馬會點名一位補師，那位補師稍後會被束縛，不能再走。即使馬被暈眩，解除後還是會繼續追。",
+      "why": "被點的補師先去東南拉距離。MT、D1、D2 依序用暈眩讓馬停下。全部同時暈只會浪費時間，輪流暈才能讓隊友多打一會。"
     },
     "en": {
       "observe": "The horse targets a healer who is rooted shortly afterwards, and resumes pursuit after each stun.",
@@ -1510,8 +1510,8 @@
       ]
     },
     "tc": {
-      "observe": "這輪魚、馬、羊和松鼠會重疊；魚依然找第一擊，馬依然追點名補師。",
-      "why": "D3、D4 立即接魚，ST 與 MT 依序暈馬，雙坦還得維持羊鼠分開，不能等馬倒再管魚。"
+      "observe": "這回魚、馬、羊和松鼠同時在場。魚還是找第一個打牠的人，馬還是追被點名的補師；不是打倒一隻才開始下一隻。",
+      "why": "D3、D4 馬上攻擊魚接線，ST 再 MT 依序暈馬。兩坦還要把羊、松鼠保持分開。每件事情同時做，不能等馬倒了才管魚。"
     },
     "en": {
       "observe": "Fish, horse, sheep and squirrels overlap. First-hit fish tethers and healer pursuit remain active.",
@@ -1545,8 +1545,8 @@
       ]
     },
     "tc": {
-      "observe": "注意場邊箭矢指向，橫線和直線會交錯成井字危險區。",
-      "why": "找兩個方向都沒被覆蓋的格子才安全，不要每次都預設同一角。"
+      "observe": "看場邊箭矢指哪裡，箭會沿橫向和直向畫直線，交錯成像井字的危險區。",
+      "why": "先去掉橫線會打的格子，再去掉直線會打的格子，兩個方向都沒碰到的才安全。每次箭矢可能不同，別固定站某一角。"
     },
     "en": {
       "observe": "Edge arrows indicate horizontal and vertical charge lanes forming a grid.",
@@ -1571,8 +1571,8 @@
       ]
     },
     "tc": {
-      "observe": "看你身邊的溪水：進水能增加火抗，卻降低雷抗，場邊箭矢還會切橫直線。",
-      "why": "遇火就照 MMW 兩組水域分攤；遇雷改去陸地或橋上分散。不管哪種先避箭線。"
+      "observe": "腳下溪水有個特性：站進水會增加火抗（火比較不痛），卻降低雷抗（雷更痛）。場邊箭還會打橫線和直線。",
+      "why": "先避開箭線。遇火按 MMW 兩組去水裡分攤，利用火抗；遇雷到陸地或橋上各自分散，避免水使傷害變大。"
     },
     "en": {
       "observe": "Water increases fire resistance but lowers lightning resistance; arrows form crossing charge lanes.",
@@ -1593,8 +1593,8 @@
       ]
     },
     "tc": {
-      "observe": "這輪雷圈先記錄大家腳下的位置，稍後才爆炸。",
-      "why": "一起集合就能把圈集中在舊點；等鎖定提示再整隊搬走，別提早把圈放在目的地。"
+      "observe": "雷圈這一輪會先記住每個人的腳下位置，過一會才在記下的地方炸，不是一直追著人走。",
+      "why": "先集合，大家的圈就能集中在一個舊位置。等位置鎖定提示出現，再一起離開。不然太早走，雷圈就可能被放到要去的安全點。"
     },
     "en": {
       "observe": "The first lightning puddles snapshot player locations before exploding.",
@@ -1619,8 +1619,8 @@
       ]
     },
     "tc": {
-      "observe": "看雷雲要去哪一島，四輪各點一位坦補、一位輸出，還會有兩批落雷。",
-      "why": "以雲去的島當北；兩位點名各去左右島，另外六人去對側橋。百雷會打遍整島，同島就會互炸。"
+      "observe": "看雷雲往哪座島走。這裡有四輪點名，每輪一位坦補和一位輸出，另外兩批雷也會陸續落下。",
+      "why": "把雲去的島當北，兩個點名的人分去左島和右島，其他六人去對面橋。百雷會打遍整座島，所以兩個點名不能擠在同島。"
     },
     "en": {
       "observe": "The cloud strikes its island; each of four rounds marks one tank/healer and one DPS, with two lightning puddle waves.",
@@ -1658,8 +1658,8 @@
       ]
     },
     "tc": {
-      "observe": "水橋已變熔岩，要按距離分工：離王最遠兩人引導連續分攤，最近四人另引扇形。",
-      "why": "遠程搭檔一起沿自己的島離開舊圈，四個近戰位留南島分開扇形，別搶錯遠近判定。"
+      "observe": "水橋已變成熔岩。王會按距離選人：最遠兩位引連續分攤，最近四人各引一個扇形。",
+      "why": "兩個遠程搭檔待同組，沿自己島離開舊圈；四個近戰位留在南島，把扇形分開。不要比指定引導的人更近或更遠，不然王會挑錯人。"
     },
     "en": {
       "observe": "Bridges and streams become lava. The farthest two bait repeated stacks, while four closest players bait separate cones.",
@@ -1680,8 +1680,8 @@
       ]
     },
     "tc": {
-      "observe": "看到最後的畫卷全體結算了，這是狂暴，已沒有安全區。",
-      "why": "只能在狂暴判定前打倒王；這個走位練習不能替你驗證團隊輸出。"
+      "observe": "最後的畫卷開始全體結算，這是狂暴，場上沒有安全區。",
+      "why": "狂暴只能在傷害打出前把王打倒。這個模擬器練的是走位，不會驗證隊伍打得夠不夠快。"
     },
     "en": {
       "observe": "The enrage resolves all paintings together, leaving no safe region.",
@@ -1704,8 +1704,8 @@
       ]
     },
     "tc": {
-      "observe": "棒槌鋼鐵、長刀月環，記住看的是現在武器！躲完才另有最近／最遠死刑。",
-      "why": "先挑武器安全內外，然後由當值坦搶指定距離，其餘人讓開。死刑遠近並不是武器的安全提示。"
+      "observe": "看現在的武器！棒槌是鋼鐵（中心圓），長刀是月環（外圈）。躲完後，王才會另選最近或最遠的人打死刑（很重的單人傷害）。",
+      "why": "先按武器決定離王近還是遠，再由當值坦克站成指定的最近或最遠，其他人讓開。死刑的距離不是武器招式的安全提示。"
     },
     "en": {
       "observe": "Club indicates point-blank and sword indicates donut. A separate nearest/farthest tankbuster follows.",
@@ -1741,8 +1741,8 @@
       ]
     },
     "tc": {
-      "observe": "棒槌鋼鐵、長刀月環，記住看的是現在武器！躲完才另有最近／最遠死刑。",
-      "why": "先挑武器安全內外，然後由當值坦搶指定距離，其餘人讓開。死刑遠近並不是武器的安全提示。"
+      "observe": "看現在的武器！棒槌是鋼鐵（中心圓），長刀是月環（外圈）。躲完後，王才會另選最近或最遠的人打死刑（很重的單人傷害）。",
+      "why": "先按武器決定離王近還是遠，再由當值坦克站成指定的最近或最遠，其他人讓開。死刑的距離不是武器招式的安全提示。"
     },
     "en": {
       "observe": "Club indicates point-blank and sword indicates donut. A separate nearest/farthest tankbuster follows.",
@@ -1778,8 +1778,8 @@
       ]
     },
     "tc": {
-      "observe": "先找孢子落點，再追藤蔓延伸到哪，這兩端都會爆炸喔。",
-      "why": "選兩個圈都打不到的位置，維持內外組分開；後續種彈按距離分工才不會選錯人。"
+      "observe": "找孢子落在哪，再沿藤蔓看它連到哪。藤蔓兩端都會炸圈，不是只有孢子那頭喔。",
+      "why": "找兩個圈都打不到的地方，同時保持自己和隊友分成近王組、遠王組。下一招種彈會按距離點人，站亂了就可能被點錯。"
     },
     "en": {
       "observe": "Read the spore positions and vine directions: both ends explode.",
@@ -1815,8 +1815,8 @@
       ]
     },
     "tc": {
-      "observe": "先找孢子落點，再追藤蔓延伸到哪，這兩端都會爆炸喔。",
-      "why": "選兩個圈都打不到的位置，維持內外組分開；後續種彈按距離分工才不會選錯人。"
+      "observe": "找孢子落在哪，再沿藤蔓看它連到哪。藤蔓兩端都會炸圈，不是只有孢子那頭喔。",
+      "why": "找兩個圈都打不到的地方，同時保持自己和隊友分成近王組、遠王組。下一招種彈會按距離點人，站亂了就可能被點錯。"
     },
     "en": {
       "observe": "Read the spore positions and vine directions: both ends explode.",
@@ -1845,8 +1845,8 @@
       ]
     },
     "tc": {
-      "observe": "王按距離挑四位放冰花，另一組腳下會連續鎖四次追蹤圈；第三圈和放花差不多同時。",
-      "why": "先讓近遠分組分清楚，再按實際點名放花或依序帶圈。等鎖定才移動，放花者也別踩上前輪的圈。"
+      "observe": "王按距離挑四位放冰花，另一組腳下會被連續鎖四次追蹤圈。第三圈和放冰花差不多同時發生。",
+      "why": "先把近、遠組分清楚。按點名決定放花或帶圈，圈鎖定舊腳下位置後才走。放花的人也要避開前一輪已鎖的圈。"
     },
     "en": {
       "observe": "The boss selects flower targets by distance; the other group baits four snapshots beneath their feet. The third circle overlaps flower placement.",
@@ -1888,8 +1888,8 @@
       ]
     },
     "tc": {
-      "observe": "王按距離挑四位放冰花，另一組腳下會連續鎖四次追蹤圈；第三圈和放花差不多同時。",
-      "why": "先讓近遠分組分清楚，再按實際點名放花或依序帶圈。等鎖定才移動，放花者也別踩上前輪的圈。"
+      "observe": "王按距離挑四位放冰花，另一組腳下會被連續鎖四次追蹤圈。第三圈和放冰花差不多同時發生。",
+      "why": "先把近、遠組分清楚。按點名決定放花或帶圈，圈鎖定舊腳下位置後才走。放花的人也要避開前一輪已鎖的圈。"
     },
     "en": {
       "observe": "The boss selects flower targets by distance; the other group baits four snapshots beneath their feet. The third circle overlaps flower placement.",
@@ -1925,8 +1925,8 @@
       ]
     },
     "tc": {
-      "observe": "看看冰花的落點，接下來會伸出米字線，先前四個引導圈還在擴大。",
-      "why": "四四分攤選東西兩邊的線間空隙，判完再往西集中，不要跑進擴大的圈。"
+      "observe": "看冰花留下的位置！它們會向八個方向打米字線，同時剛才的四個引導圈還在變大。",
+      "why": "東、西兩組各四人，選米字線之間的空隙分攤；判定完才往西集中。不要因為分攤要集合，就穿過變大的舊圈。"
     },
     "en": {
       "observe": "Flowers emit star-shaped lines from their placement, while previously baited puddles expand.",
@@ -1953,8 +1953,8 @@
       ]
     },
     "tc": {
-      "observe": "四隻花芽會跟拉怪坦走，其中兩隻讀環形、兩隻十字。石化看的是實際視線。",
-      "why": "雙坦分工打斷、全隊集中擊殺，之後要讓屍體真的在王與你之間。光是背對王躲不了石化。"
+      "observe": "四隻花芽會跟著拉怪的坦克，其中兩隻讀環形招、兩隻讀十字招。之後石化要看王能不能真的看見你。",
+      "why": "雙坦分工打斷招式，全隊集中打倒花芽。石化時讓花芽的屍體留在你和王之間，像一道牆遮住視線；只是背對王擋不住。"
     },
     "en": {
       "observe": "Four adds follow tanks; two cast donuts and two use crosses. Petrification checks actual line of sight.",
@@ -1983,8 +1983,8 @@
       ]
     },
     "tc": {
-      "observe": "看隕石出現順序，三顆會按同樣順序爆；離爆心愈遠傷害愈低。",
-      "why": "先往第一顆對面，再去第三顆附近等首爆，接著逐次穿回已炸過的地方，才能離下一顆夠遠。"
+      "observe": "記三顆隕石出現的順序，牠們會照這個順序爆。這招離爆炸中心越遠，就越不痛。",
+      "why": "先往第一顆的對面，再到第三顆附近等第一顆炸完。之後一步步回到已爆過的地方，和下一顆隕石就能留足距離。"
     },
     "en": {
       "observe": "Three proximity meteors appear and explode in sequence; damage falls with distance.",
@@ -2007,8 +2007,8 @@
       ]
     },
     "tc": {
-      "observe": "留意分攤點名者，王會跳到那人的實際位置，落地再從新位置打鋼鐵和扇形。",
-      "why": "先八人分攤，再看王的新落腳點及面向向外散，別沿舊場地的八方硬跑。"
+      "observe": "留意誰被點名分攤！王會跳到那位玩家真正站的位置。落地後，從新位置放鋼鐵（中心圓）和扇形。",
+      "why": "先全隊八人集合分攤，然後看王的新位置和面向，朝外散開。別以舊場心來站八個方向，攻擊的中心已經跟著王移動了。"
     },
     "en": {
       "observe": "The boss jumps to the stack target's actual position, then uses a radial attack and cones from that new location.",
@@ -2031,8 +2031,8 @@
       ]
     },
     "tc": {
-      "observe": "留意分攤點名者，王會跳到那人的實際位置，落地再從新位置打鋼鐵和扇形。",
-      "why": "先八人分攤，再看王的新落腳點及面向向外散，別沿舊場地的八方硬跑。"
+      "observe": "留意誰被點名分攤！王會跳到那位玩家真正站的位置。落地後，從新位置放鋼鐵（中心圓）和扇形。",
+      "why": "先全隊八人集合分攤，然後看王的新位置和面向，朝外散開。別以舊場心來站八個方向，攻擊的中心已經跟著王移動了。"
     },
     "en": {
       "observe": "The boss jumps to the stack target's actual position, then uses a radial attack and cones from that new location.",
@@ -2053,8 +2053,8 @@
       ]
     },
     "tc": {
-      "observe": "轉場被擊飛會從王的位置往外推，只有北邊接著下一平台。",
-      "why": "所以先到北而且要站得夠深，別讓擊飛把你送到平台外。"
+      "observe": "轉場時王會把你從牠所在位置向外推飛，只有北側連著下一個平台。",
+      "why": "先去北方站得夠深，讓擊飛把你送往有地板的方向。站歪或太外面，都可能被推出平台。"
     },
     "en": {
       "observe": "The transition knockback pushes away from the boss toward the next platform to the north.",
@@ -2090,8 +2090,8 @@
       ]
     },
     "tc": {
-      "observe": "這次八個雷擊是各自分散圓，稍後王還會打正面直線，別當成同一下。",
-      "why": "分散時就留出躲線的空間，等圓判定再躲後面的直線。"
+      "observe": "這次先有八個雷圈，每人一個。王接下來還會朝正面打直線，所以不是同一次傷害。",
+      "why": "雷圈要和別人分開，但別散到沒地方躲直線。等雷圈結算，再離開王正面的線。"
     },
     "en": {
       "observe": "Eight individual circular spreads are followed by a separate frontal line.",
@@ -2114,8 +2114,8 @@
       ]
     },
     "tc": {
-      "observe": "這次八個雷擊是各自分散圓，稍後王還會打正面直線，別當成同一下。",
-      "why": "分散時就留出躲線的空間，等圓判定再躲後面的直線。"
+      "observe": "這次先有八個雷圈，每人一個。王接下來還會朝正面打直線，所以不是同一次傷害。",
+      "why": "雷圈要和別人分開，但別散到沒地方躲直線。等雷圈結算，再離開王正面的線。"
     },
     "en": {
       "observe": "Eight individual circular spreads are followed by a separate frontal line.",
@@ -2138,8 +2138,8 @@
       ]
     },
     "tc": {
-      "observe": "樓體時 MT 接王牆，另外兩面牆先找最近的人；看看線還是虛的嗎？虛線可以被截走，實線才鎖定。",
-      "why": "D3 找短邊、D4 找長邊，若被截線要趁虛線拿回。實線愈長傷害愈高，核爆時也別直接跟大隊穿場。"
+      "observe": "樓體時，MT 接王那面牆的線；另兩面先找最近的人。仔細看線，虛線能換人接，變成實線就鎖定了。",
+      "why": "D3 去短邊、D4 去長邊，若隊友拿錯，虛線時就拿回來。鎖定後線拉得越長，吃的傷害越大。躲核爆時也別直接跟大隊穿場把線扯長。"
     },
     "en": {
       "observe": "During Demolition MT holds the boss-wall tether through highest enmity; the two other walls initially tether nearest players. Dotted tethers can be intercepted before lock.",
@@ -2173,8 +2173,8 @@
       ]
     },
     "tc": {
-      "observe": "看看核爆點了哪一位坦，衰減傷害從那人的實際位置開始算。",
-      "why": "被點者拉遠，人群去另一側。若你有牆線還得維持短線，不能所有人都照同一條隊友路線跑。"
+      "observe": "看核爆點了哪位坦克。爆炸是從那位坦克真正站的位置開始算，離他越遠傷害越少。",
+      "why": "被點坦克拉遠，人群去反側。如果你身上還有牆線，得一起顧到線的長度，不能所有人都跟著同一條路跑。"
     },
     "en": {
       "observe": "A tank is marked for proximity damage centred on their actual position.",
@@ -2213,8 +2213,8 @@
       ]
     },
     "tc": {
-      "observe": "每次六個圈，分三批先後出現；途中王也會換連到另一面牆。",
-      "why": "等第一批真的結算，再回它剛清空的地板。記得把剛記住的武器套用在新牆，而不是舊牆。"
+      "observe": "六個危險圈會分三批依序出現。這段王還會把線換到另一面牆。",
+      "why": "等第一批圈真的炸完，再進它清空的地板。前面記的武器沒變，但它會從新牆攻擊，所以安全距離要重新算。"
     },
     "en": {
       "observe": "Three batches of six circles appear in order; the boss also tethers to a different wall midway.",
@@ -2237,8 +2237,8 @@
       ]
     },
     "tc": {
-      "observe": "每輪找一坦補一輸出放花；留意舊米字線和下一輪放花時間很接近。",
-      "why": "看這次是奇還是偶，再找對應安全點。沒被點的人先留開，不要跟跑；有點名的要同時避舊線、放好新花，別等舊線結算才動。"
+      "observe": "每輪選一位坦補和一位輸出放花。注意，前一朵花的米字線和下一輪放花時間很接近。",
+      "why": "先看是奇數輪還是偶數輪，再找當輪分配的安全點。沒點名就先留開；被點的要一邊躲舊線一邊去放新花，別等舊線完全打完才開始跑。"
     },
     "en": {
       "observe": "Each round marks one tank/healer and one DPS. Previous flower lines and the next placement resolve close together.",
@@ -2272,8 +2272,8 @@
       ]
     },
     "tc": {
-      "observe": "看到中央塔別一起衝進去，這個是雙坦分攤死刑。",
-      "why": "兩位坦克進塔、交減傷，另外六人在外面等，避免搶錯判定。"
+      "observe": "看到中央的塔了嗎？不是所有人都要進去。它是要兩位坦克一起承受的重傷死刑。",
+      "why": "雙坦進塔並交減傷，另外六人在外面等。其他人進去會搶到塔的傷害判定，反而更危險。"
     },
     "en": {
       "observe": "The centre tower is a shared tankbuster, not a party stack.",
@@ -2296,8 +2296,8 @@
       ]
     },
     "tc": {
-      "observe": "四面牆先找最近的人接線；虛線還能截走，讀條完才鎖人。線拉長了會更痛。",
-      "why": "遠程位先去自己牆接線，若接錯趁虛線拿回，維持短線直到第三個追蹤圈與放花。"
+      "observe": "四面牆都先把線連給最近的人。虛線可以換人，讀條結束變實線才鎖定。線拉得長會更痛。",
+      "why": "被分配接牆的遠程位先去自己的牆，如果接錯就趁虛線拿回。第三個追蹤圈和放花以前，都要保持線短。"
     },
     "en": {
       "observe": "Four walls initially tether nearest players. Dotted tethers can be intercepted before the cast locks them; longer lines increase damage.",
@@ -2333,8 +2333,8 @@
       ]
     },
     "tc": {
-      "observe": "花粉判完後，四組搭檔在四邊中點各放一朵花，接著就會打出米字線。",
-      "why": "固定放在牆邊，場內才保得住空隙。先跟搭檔分攤，再離開花線。"
+      "observe": "花粉判定後，四對搭檔各去一面牆的中點放花。之後每朵花都會打八向米字線。",
+      "why": "花放牆邊，中間才留得出安全空隙。先跟搭檔一起承受分攤傷害，再離開花的米字線；兩人別放到不同的位置。"
     },
     "en": {
       "observe": "After Pollen, four pairs place flowers at wall midpoints; those flowers emit star lines.",
@@ -2370,8 +2370,8 @@
       ]
     },
     "tc": {
-      "observe": "和前面不同，這次用活花芽擋石化。兩坦要先拉到仇恨，把花芽真的帶到標點 1／3。",
-      "why": "看看王和你之間是不是真的有花芽擋住。只站在標點上或背對王都不算遮擋。"
+      "observe": "前面靠屍體擋石化，這次是活著的花芽。坦克先建立仇恨，讓花芽跟著自己到標點 1／3。",
+      "why": "看你跟王之間是不是真的隔著花芽。它就像一面牆，要把王的視線擋住。光人站標點，或轉身背對王，都沒有效果。"
     },
     "en": {
       "observe": "This time living adds block petrification. Tanks must acquire enmity and actually pull them to markers 1/3.",
@@ -2407,8 +2407,8 @@
       ]
     },
     "tc": {
-      "observe": "雙持的兩次放花各點整組坦補或輸出，米字線還會疊上武器鋼鐵／月環。",
-      "why": "被點的先按指定點分開放花，再找花線和王招都打不到的交集；只躲一種會中另一種。"
+      "observe": "雙持時兩次放花分別挑整組坦補或輸出。花會打米字線，還會和王的鋼鐵（中心圓）或月環（外圈）重疊。",
+      "why": "被點整組先按指定位置散開放花。接著看看哪裡既沒有花線、也沒被王的招打到，再去那裡。只躲開一種，還會中另一種。"
     },
     "en": {
       "observe": "In the dual-weapon sequence each full role group places flowers; star lines overlap radial attacks.",
@@ -2429,8 +2429,8 @@
       ]
     },
     "tc": {
-      "observe": "落地先七下，後面的會變成八下團傷，要數完整串。",
-      "why": "團減、盾和治療要覆蓋到最後，不是只扛第一下。模擬器能練節奏，不會驗證團補量。"
+      "observe": "落地這一次是七下連續團傷；後面的會變八下，整隊都會一直掉血。",
+      "why": "要把傷害的拍數數完，減傷、盾和補血都照顧到最後一下。這個模擬器能練節奏，不能驗證補血量。"
     },
     "en": {
       "observe": "Landing begins with seven raidwide hits; later sequences have eight.",
@@ -2453,8 +2453,8 @@
       ]
     },
     "tc": {
-      "observe": "看光牙是十字還是 X，再辨土或風：土是鋼鐵加八個扇形，風是月環加四組雙人扇形。",
-      "why": "土去錯開正斜線的八方，風找沒被光牙封住的正／斜點和同色搭檔集合，避免扇形重疊。"
+      "observe": "先看光牙打十字還是 X 形，再看土或風。土會打鋼鐵（中心圓）加八個扇形；風會打月環（外圈）加四組雙人扇形。",
+      "why": "土時躲開光牙正／斜線，八人各站一個方向。風時找光牙沒封的正點或斜點，和同色搭檔兩人一起站。分組是為了讓扇形不重疊。"
     },
     "en": {
       "observe": "Fangs form a cross or X. Stonefang combines point-blank with eight cones; Windfang combines a donut with four paired cones.",
@@ -2490,8 +2490,8 @@
       ]
     },
     "tc": {
-      "observe": "看光牙是十字還是 X，再辨土或風：土是鋼鐵加八個扇形，風是月環加四組雙人扇形。",
-      "why": "土去錯開正斜線的八方，風找沒被光牙封住的正／斜點和同色搭檔集合，避免扇形重疊。"
+      "observe": "先看光牙打十字還是 X 形，再看土或風。土會打鋼鐵（中心圓）加八個扇形；風會打月環（外圈）加四組雙人扇形。",
+      "why": "土時躲開光牙正／斜線，八人各站一個方向。風時找光牙沒封的正點或斜點，和同色搭檔兩人一起站。分組是為了讓扇形不重疊。"
     },
     "en": {
       "observe": "Fangs form a cross or X. Stonefang combines point-blank with eight cones; Windfang combines a donut with four paired cones.",
@@ -2531,8 +2531,8 @@
       ]
     },
     "tc": {
-      "observe": "三個幻影排成三角，場中先炸，王落腳的圈最後炸，然後王才衝到對面。",
-      "why": "先到幻影間的外側空隙等。最後圈和衝鋒都真的結算，再把終點當新的站位基準。"
+      "observe": "看三個幻影排成三角：場中先炸，王落腳的圈最後炸。之後王才會往對面衝。",
+      "why": "先站在幻影之間的外側空隙。等最後的圈和衝鋒真的都打完，再把王的終點當新的站位方向，別太早穿過衝鋒路線。"
     },
     "en": {
       "observe": "Three clones form a triangle. The centre circle resolves first and the boss's landing circle last, followed by a charge across the arena.",
@@ -2572,8 +2572,8 @@
       ]
     },
     "tc": {
-      "observe": "三個幻影排成三角，場中先炸，王落腳的圈最後炸，然後王才衝到對面。",
-      "why": "先到幻影間的外側空隙等。最後圈和衝鋒都真的結算，再把終點當新的站位基準。"
+      "observe": "看三個幻影排成三角：場中先炸，王落腳的圈最後炸。之後王才會往對面衝。",
+      "why": "先站在幻影之間的外側空隙。等最後的圈和衝鋒真的都打完，再把王的終點當新的站位方向，別太早穿過衝鋒路線。"
     },
     "en": {
       "observe": "Three clones form a triangle. The centre circle resolves first and the boss's landing circle last, followed by a charge across the arena.",
@@ -2607,8 +2607,8 @@
       ]
     },
     "tc": {
-      "observe": "王衝完會有雙坦扇形和兩個三人分攤，同時還出掃擊大扇形或旋擊鋼鐵。",
-      "why": "以剛才的終點當北，雙坦各帶一側、兩補各帶兩輸出；再找王招安全區。防擊退不是無敵，不能硬吃。"
+      "observe": "王衝完會有雙坦扇形、兩組三人分攤，還會加掃擊的大扇形或旋擊鋼鐵（中心圓）。",
+      "why": "把剛才王衝鋒終點當北。雙坦各帶一側扇形、每位補師各帶兩位輸出分攤，再一起躲王的招。防擊退只能防推飛，不能讓傷害消失。"
     },
     "en": {
       "observe": "After charging, the boss uses two tank cones and two three-person stacks alongside a wide cone or point-blank.",
@@ -2642,8 +2642,8 @@
       ]
     },
     "tc": {
-      "observe": "王衝完會有雙坦扇形和兩個三人分攤，同時還出掃擊大扇形或旋擊鋼鐵。",
-      "why": "以剛才的終點當北，雙坦各帶一側、兩補各帶兩輸出；再找王招安全區。防擊退不是無敵，不能硬吃。"
+      "observe": "王衝完會有雙坦扇形、兩組三人分攤，還會加掃擊的大扇形或旋擊鋼鐵（中心圓）。",
+      "why": "把剛才王衝鋒終點當北。雙坦各帶一側扇形、每位補師各帶兩位輸出分攤，再一起躲王的招。防擊退只能防推飛，不能讓傷害消失。"
     },
     "en": {
       "observe": "After charging, the boss uses two tank cones and two three-person stacks alongside a wide cone or point-blank.",
@@ -2684,8 +2684,8 @@
       ]
     },
     "tc": {
-      "observe": "看狼首順還是逆時針出現、五道線怎樣轉，再看哪組先中風圈。大勁風從場中擊退 8 米，場半徑 12 米。",
-      "why": "自然擊退先站距場中約 4 米內。依點名、狼首方向和擊退起點判斷，等線結算才跟進；5 米風圈別帶進內側人群。"
+      "observe": "先看狼首照順時針還是逆時針出現、五道線怎麼轉，再看哪組先被風圈點名。大勁風從場中推你 8 米，而場地半徑只有 12 米。",
+      "why": "不使用防擊退時要先站距場中約 4 米內，才不會被推出場。按點名與狼首方向算好路線及擊退起點，等線打完才跟進；5 米風圈要避開內側隊友。"
     },
     "en": {
       "observe": "Wolves appear clockwise or counterclockwise, with five rotating beams and two sets of Gust spreads. Aero III knocks 8y outward in a 12y-radius arena, so begin within about 4y of centre for natural knockback.",
@@ -2710,8 +2710,8 @@
       ]
     },
     "tc": {
-      "observe": "先看哪兩側升石柱，其他兩個正點會出十字、X 光牙；斬空劍的斜切才告訴你石柱倒向哪邊。",
-      "why": "用斜切挑出兩個候選斜角，再取較靠近 X 光牙那端，才是兩種危險都躲得開的地方。"
+      "observe": "先找哪兩側出石柱，另外兩個正方向會出十字和 X 光牙。要再看斬空劍往哪斜切，才知道石柱會倒向哪。",
+      "why": "先用斜切找出兩個可能安全的斜角，再選比較靠近 X 光牙的那端。這樣才能同時躲開石柱和光牙。"
     },
     "en": {
       "observe": "Pillars rise in pairs, with cross and X fangs at other cardinals. The diagonal slash indicates pillar falls.",
@@ -2732,8 +2732,8 @@
       ]
     },
     "tc": {
-      "observe": "連震擊是八人同點連續分攤，不是八次各換一個位置。",
-      "why": "全員留在同一點直到八下完全結算。補師和團減要顧完整串。"
+      "observe": "看到連震擊了！它是八人站一起連續分攤八下，不是每打一下一起換地方。",
+      "why": "全部留在同一個點，直到第八下真的打完。補師和全隊減傷都要顧整串，不是只第一下。"
     },
     "en": {
       "observe": "Tracking Tremors repeatedly stacks all eight players at one location.",
@@ -2754,8 +2754,8 @@
       ]
     },
     "tc": {
-      "observe": "連震擊是八人同點連續分攤，不是八次各換一個位置。",
-      "why": "全員留在同一點直到八下完全結算。補師和團減要顧完整串。"
+      "observe": "看到連震擊了！它是八人站一起連續分攤八下，不是每打一下一起換地方。",
+      "why": "全部留在同一個點，直到第八下真的打完。補師和全隊減傷都要顧整串，不是只第一下。"
     },
     "en": {
       "observe": "Tracking Tremors repeatedly stacks all eight players at one location.",
@@ -2776,8 +2776,8 @@
       ]
     },
     "tc": {
-      "observe": "這是一刀兩斷直線死刑，只有當值坦克需要引導。",
-      "why": "坦克與大隊方向分開，依前面已交的資源輪流單吃；其他人不要跟進同一條線。"
+      "observe": "一刀兩斷會朝當值坦克打一條直線，傷害很高，這就是死刑。",
+      "why": "坦克把線引離大隊，雙坦依之前用掉的減傷資源輪流一人承受。其他人別跟著坦克跑進線裡。"
     },
     "en": {
       "observe": "Great Divide is a line tankbuster aimed at the assigned tank alone.",
@@ -2798,8 +2798,8 @@
       ]
     },
     "tc": {
-      "observe": "這是一刀兩斷直線死刑，只有當值坦克需要引導。",
-      "why": "坦克與大隊方向分開，依前面已交的資源輪流單吃；其他人不要跟進同一條線。"
+      "observe": "一刀兩斷會朝當值坦克打一條直線，傷害很高，這就是死刑。",
+      "why": "坦克把線引離大隊，雙坦依之前用掉的減傷資源輪流一人承受。其他人別跟著坦克跑進線裡。"
     },
     "en": {
       "observe": "Great Divide is a line tankbuster aimed at the assigned tank alone.",
@@ -2820,8 +2820,8 @@
       ]
     },
     "tc": {
-      "observe": "看你連的是哪一隻狼，每狼連一坦一補兩輸出；自己同屬性的狼打不動。",
-      "why": "黃圈還沒判定、中央未塌前先換對側，再建立仇恨。中央塌了就只能走外環喔。"
+      "observe": "看自己連到哪隻狼。每隻狼連一坦、一補、兩個輸出。自己和狼同屬性，攻擊牠就打不動。",
+      "why": "趁黃圈還沒打、中央地板還沒塌，先換到對面，讓坦克建立仇恨。中央掉了之後只能繞外環，就不能直接穿過去了。"
     },
     "en": {
       "observe": "Each wolf tethers one tank, one healer and two DPS, who cannot damage that same elemental wolf.",
@@ -2855,8 +2855,8 @@
       ]
     },
     "tc": {
-      "observe": "坦克留意乙太前進方向，帶的狼不能撞到同屬性乙太；還會有直線和死刑。",
-      "why": "坦克在狼首前方保持距離，補和輸出留另一側。這樣死刑、線和乙太接觸不會混在一起。"
+      "observe": "坦克注意乙太（正在移動的屬性物體）的方向，拉著的狼不能碰到與牠同屬性的乙太。還有直線和重傷死刑要處理。",
+      "why": "坦克在狼頭前方帶著牠保持距離，補師和輸出站另一側。這樣狼不會撞乙太，也不會讓朝坦克的線和死刑打到隊友。"
     },
     "en": {
       "observe": "Tanks lead wolves along the aether movement direction; a wolf must not touch its own elemental aether. Line attacks and tankbusters also resolve.",
@@ -2879,8 +2879,8 @@
       ]
     },
     "tc": {
-      "observe": "看自己詛咒倒數和屬性：每種秒數各一風一土，先風後土。碰對乙太會解除詛咒並換屬性。",
-      "why": "不要以為補師一定先吃。風等狼陣結束，土再等風爆易傷消失才接觸；吃完就換去另一隻狼那邊。"
+      "observe": "先看詛咒的剩餘時間和風／土屬性。每種倒數都有一風一土，先風後土。碰到正確乙太會解除詛咒，並且改變自己的屬性。",
+      "why": "不是補師固定先吃。風要等狼陣結束再碰；土要等風爆留下的易傷（再次受傷會更痛）消失再碰。碰完屬性已換，就去另一隻狼那邊。"
     },
     "en": {
       "observe": "Each curse timer has one wind and one earth target, with wind resolving before earth. Touching matching aether clears the curse and swaps affinity.",
@@ -2905,8 +2905,8 @@
       ]
     },
     "tc": {
-      "observe": "看身上分散標記，第一輪一整組分散、另外四人分攤，第二輪互換；兩波光牙也先後封線。",
-      "why": "第一線真判完再踏進清空區域；第二線過後才準備第二輪分散／分攤，不是一道光牙就分一次。"
+      "observe": "看身上的分散標記：第一輪一整組分開、另外四人集合分攤；第二輪兩組換工作。兩批光牙也會先後打直線。",
+      "why": "第一批線真的打完才走進清空地板；第二批線過後才準備第二輪分散／分攤。不是每一批光牙都會分攤一次，別提早交換。"
     },
     "en": {
       "observe": "One role group spreads and the other stacks, then they swap. Two Fanged Charge sets resolve in sequence.",
@@ -2929,8 +2929,8 @@
       ]
     },
     "tc": {
-      "observe": "先看五條殘影直線，接著狼首在交錯角度另補五條。",
-      "why": "等第一組確實判完，踏進它留下的空間；第二批可不是原線重播。"
+      "observe": "五條殘影直線先打，狼首接著從交錯角度再放五條線。第二批會打不同方向，不是重播第一批。",
+      "why": "先躲第一組，看到它真正判完，再踏進剛清空的地板避第二組。別還沿上一批線當安全方向來站。"
     },
     "en": {
       "observe": "Five clone lines resolve first, then wolves fire five lines at interleaved angles.",
@@ -2956,8 +2956,8 @@
       ]
     },
     "tc": {
-      "observe": "依序看四分身的武器亮哪側，那側就封半場；前兩隻和後兩隻分別取交集，不要一次全混起來。",
-      "why": "首刀前先做第一輪分散分攤，等第二刀真結算才換後兩刀安全角；第四刀後再處理互換職能的第二輪。"
+      "observe": "依序看四個分身哪側的武器亮起，亮的半場會被砍。先只算第一、第二隻都沒打到的位置，第三、第四隻待會再算。",
+      "why": "首刀前做第一輪分散及分攤。第二刀真的打完才換到後兩刀都安全的角。第四刀後，原本分散的職能組去分攤，原本分攤的職能組改分散。"
     },
     "en": {
       "observe": "Four clones appear in order, each glowing weapon side indicating its half-cleave. Read the safe intersections of the first two and last two separately.",
@@ -2993,8 +2993,8 @@
       ]
     },
     "tc": {
-      "observe": "石狼首朝面向打直線，最後四條線會封中央和斜角。",
-      "why": "按當次狼首朝向找線間空隙，最後四條就去任一正點外緣，判完回土／風站位。"
+      "observe": "石狼首會朝牠臉的方向打直線。最後四條線會封住場中央和斜角。",
+      "why": "先跟著這次狼首方向找線與線之間的空隙；最後四條就去任一正點外緣（東南西北的場邊）。打完再回土／風的分工站位。"
     },
     "en": {
       "observe": "Stone wolves attack in lines along their facing; the final four lines cover centre and diagonals.",
@@ -3028,8 +3028,8 @@
       ]
     },
     "tc": {
-      "observe": "大地槌是照補師所在島整島四四分攤，不是小範圍圓分攤。",
-      "why": "同一組四人同島就夠；靠內側是為了吃到另一邊的團補和減傷，不必擠成一點。"
+      "observe": "看到大地槌了！它會在兩位補師所在的島上，分別由四人承受整座島的傷害，不是小圓圈分攤。",
+      "why": "同一組四人站同一島就足夠，靠內側是讓另一邊的團補和減傷也能照顧到你。不需要所有人擠在同一點。"
     },
     "en": {
       "observe": "Quake III resolves as four-player stacks on each healer's island.",
@@ -3063,8 +3063,8 @@
       ]
     },
     "tc": {
-      "observe": "大地槌是照補師所在島整島四四分攤，不是小範圍圓分攤。",
-      "why": "同一組四人同島就夠；靠內側是為了吃到另一邊的團補和減傷，不必擠成一點。"
+      "observe": "看到大地槌了！它會在兩位補師所在的島上，分別由四人承受整座島的傷害，不是小圓圈分攤。",
+      "why": "同一組四人站同一島就足夠，靠內側是讓另一邊的團補和減傷也能照顧到你。不需要所有人擠在同一點。"
     },
     "en": {
       "observe": "Quake III resolves as four-player stacks on each healer's island.",
@@ -3098,8 +3098,8 @@
       ]
     },
     "tc": {
-      "observe": "先看你有沒有藍標：五個點名是完整坦補或輸出組加另一組一人；每個島還有光牙半島刀。",
-      "why": "只數被點者，依南北排序從北到南分到不同島。沒藍標也記得看光牙，留在安全半邊。"
+      "observe": "先看自己有沒有藍色標記。五位被點的人，是完整一組坦補或輸出，再加另一組一人。每座島還會有光牙砍半島。",
+      "why": "只數有藍標的五個人，依原本南北排序，從北到南各分一座不同的島。沒藍標不用去搶島，但也要看光牙，躲到自己島安全的那半邊。"
     },
     "en": {
       "observe": "Five blue markers target all tank/healers or all DPS plus one from the other group; fangs also cleave each island.",
@@ -3133,8 +3133,8 @@
       ]
     },
     "tc": {
-      "observe": "先看你有沒有藍標：五個點名是完整坦補或輸出組加另一組一人；每個島還有光牙半島刀。",
-      "why": "只數被點者，依南北排序從北到南分到不同島。沒藍標也記得看光牙，留在安全半邊。"
+      "observe": "先看自己有沒有藍色標記。五位被點的人，是完整一組坦補或輸出，再加另一組一人。每座島還會有光牙砍半島。",
+      "why": "只數有藍標的五個人，依原本南北排序，從北到南各分一座不同的島。沒藍標不用去搶島，但也要看光牙，躲到自己島安全的那半邊。"
     },
     "en": {
       "observe": "Five blue markers target all tank/healers or all DPS plus one from the other group; fangs also cleave each island.",
@@ -3168,8 +3168,8 @@
       ]
     },
     "tc": {
-      "observe": "先看你有沒有藍標：五個點名是完整坦補或輸出組加另一組一人；每個島還有光牙半島刀。",
-      "why": "只數被點者，依南北排序從北到南分到不同島。沒藍標也記得看光牙，留在安全半邊。"
+      "observe": "先看自己有沒有藍色標記。五位被點的人，是完整一組坦補或輸出，再加另一組一人。每座島還會有光牙砍半島。",
+      "why": "只數有藍標的五個人，依原本南北排序，從北到南各分一座不同的島。沒藍標不用去搶島，但也要看光牙，躲到自己島安全的那半邊。"
     },
     "en": {
       "observe": "Five blue markers target all tank/healers or all DPS plus one from the other group; fangs also cleave each island.",
@@ -3190,8 +3190,8 @@
       ]
     },
     "tc": {
-      "observe": "雙坦各有自己的死刑，這次每座島獨立判定。",
-      "why": "兩坦拆成不同島；其他六人回南島，別跟坦克擠同一島吃到死刑。"
+      "observe": "這輪雙坦各有一個死刑，會打坦克所在的整座島，各島分開判定。",
+      "why": "兩位坦克各去不同島，其他六人回南島。不要跟坦克擠在同一島，因為這招不是給大家分攤的。"
     },
     "en": {
       "observe": "Each tank receives its own buster on a separate island.",
@@ -3225,8 +3225,8 @@
       ]
     },
     "tc": {
-      "observe": "雙坦各有自己的死刑，這次每座島獨立判定。",
-      "why": "兩坦拆成不同島；其他六人回南島，別跟坦克擠同一島吃到死刑。"
+      "observe": "這輪雙坦各有一個死刑，會打坦克所在的整座島，各島分開判定。",
+      "why": "兩位坦克各去不同島，其他六人回南島。不要跟坦克擠在同一島，因為這招不是給大家分攤的。"
     },
     "en": {
       "observe": "Each tank receives its own buster on a separate island.",
@@ -3260,8 +3260,8 @@
       ]
     },
     "tc": {
-      "observe": "看王提刀側判斷哪半場要砍，再讀光牙／武器的鋼鐵月環提示。",
-      "why": "要找兩種危險都躲得開的交集；紅門還有冷卻，先想定目的島才傳送。"
+      "observe": "看王哪一側提刀，認出會被砍的半場，再讀光牙或武器的鋼鐵（中心圓）／月環（外圈）。",
+      "why": "找兩種攻擊都碰不到的地方。紅門傳送後要等冷卻，先決定要去的島才進門，不能傳錯了馬上再傳。"
     },
     "en": {
       "observe": "The raised blade indicates the half-cleave; read the other cue for in/out as well.",
@@ -3282,8 +3282,8 @@
       ]
     },
     "tc": {
-      "observe": "看王提刀側判斷哪半場要砍，再讀光牙／武器的鋼鐵月環提示。",
-      "why": "要找兩種危險都躲得開的交集；紅門還有冷卻，先想定目的島才傳送。"
+      "observe": "看王哪一側提刀，認出會被砍的半場，再讀光牙或武器的鋼鐵（中心圓）／月環（外圈）。",
+      "why": "找兩種攻擊都碰不到的地方。紅門傳送後要等冷卻，先決定要去的島才進門，不能傳錯了馬上再傳。"
     },
     "en": {
       "observe": "The raised blade indicates the half-cleave; read the other cue for in/out as well.",
@@ -3308,8 +3308,8 @@
       ]
     },
     "tc": {
-      "observe": "看印記！風印在一坦身上，要單吃 16 米定時風擊；土印是六個非坦中的一人，以他為中心 6 米六人分攤。另有貪狼之劍鎖一仇。",
-      "why": "六位非坦全員（含土印者，不是再加六人）去風坦相鄰北島靠住土印者。無風印的坦維持一仇，讓兩個死刑分給兩坦；土分攤不同於整島大地槌，別散太開。"
+      "observe": "看印記！風印在一位坦克身上，他要單吃 16 米定時風擊。土印在六位非坦中的一人，會以他為中心放 6 米、六人分攤。貪狼之劍另找一仇（王最想攻擊的人）。",
+      "why": "六位非坦包含土印者在內，一起去風坦相鄰的北島，靠住土印者。無風印坦保持一仇，兩個死刑才由兩坦分開吃。土分攤是小圈，不是整島大地槌，彼此別站太遠。"
     },
     "en": {
       "observe": "The wind-marked tank solos a 16y Aerotemporal Blast. The earth mark is on one of the six non-tanks; Geotemporal Blast is a 6y stack centred on that player. Hunter’s Harvest separately locks highest enmity.",
@@ -3330,8 +3330,8 @@
       ]
     },
     "tc": {
-      "observe": "注意剛刃一閃的讀條開始就鎖島了，不是摧毀那一刻才決定。",
-      "why": "先集合讓王鎖指定島，確認鎖定才撤。太早傳送會讓王拆掉下輪還要用的島。"
+      "observe": "剛刃一閃一開始讀條，就會鎖定要拆的島，不是刀真的下來才決定。",
+      "why": "先整隊集合到指定要犧牲的島，確認王已經鎖定才撤走。太早傳送，王可能改鎖下輪要用的島，把它先拆掉。"
     },
     "en": {
       "observe": "Mooncleaver locks the targeted platform when its cast begins and destroys it later.",
@@ -3352,8 +3352,8 @@
       ]
     },
     "tc": {
-      "observe": "注意剛刃一閃的讀條開始就鎖島了，不是摧毀那一刻才決定。",
-      "why": "先集合讓王鎖指定島，確認鎖定才撤。太早傳送會讓王拆掉下輪還要用的島。"
+      "observe": "剛刃一閃一開始讀條，就會鎖定要拆的島，不是刀真的下來才決定。",
+      "why": "先整隊集合到指定要犧牲的島，確認王已經鎖定才撤走。太早傳送，王可能改鎖下輪要用的島，把它先拆掉。"
     },
     "en": {
       "observe": "Mooncleaver locks the targeted platform when its cast begins and destroys it later.",
@@ -3387,8 +3387,8 @@
       ]
     },
     "tc": {
-      "observe": "四座剩餘島各有一座雙人塔；別忘紅門有七秒冷卻。",
-      "why": "提早找固定搭檔，去各自那座島，讓每塔剛好兩人。傳錯門可能來不及回來。"
+      "observe": "剩下四座島，每島都有一座需要兩人站進去的塔。紅門傳送有七秒冷卻。",
+      "why": "提前找到固定搭檔，兩個人一起去分配的島。每塔剛好兩人。如果傳錯門，就可能得等七秒，趕不回來踩塔。"
     },
     "en": {
       "observe": "Each remaining island has a pair tower and red portals have a seven-second cooldown.",
@@ -3411,8 +3411,8 @@
       ]
     },
     "tc": {
-      "observe": "看哪個島先接線。每輪連線者吃二人圓分攤留擴大毒圈；最接近王的人另引直線二人分攤，易傷比輪間隔長。",
-      "why": "把首線島編成 1，依 1→2→3→4 傳線，同輪直線依 3→4→1→2；輪轉四島才不會帶易傷連吃。毒圈放外側，交完線後離開。"
+      "observe": "先找哪座島接到第一條線。每輪有兩種二人分攤：連線組吃圓圈並留下會變大的毒圈；離王最近的人引直線分攤。吃完的易傷比換輪時間還長。",
+      "why": "把首線島叫 1，其他照輪轉編 2、3、4。四輪傳線 1→2→3→4；同輪直線依 3→4→1→2。輪流處理才不會帶著易傷又吃傷害。毒圈放外側，交完線就離開。"
     },
     "en": {
       "observe": "Each round has a tethered pair stack leaving an expanding puddle and a separate closest-player line stack. Vulnerability lasts longer than the interval between rounds.",
@@ -3448,8 +3448,8 @@
       ]
     },
     "tc": {
-      "observe": "看王朝順還是逆時針轉，總共五輪；每島還有另一道光牙半島刀，光牙會比王招早一點判。",
-      "why": "先找本島沒被光牙砍的半邊且躲開王招的位置。若本島沒交集，才計畫換島並算進紅門冷卻。"
+      "observe": "看王順時針還是逆時針轉，總共五輪。每座島還有光牙半島刀，而且光牙比王的招稍早打。",
+      "why": "先找自己這座島沒被光牙砍、也躲得開王招的位置。只有兩者完全沒有共同安全點時才換島，並記得紅門傳送要等冷卻。"
     },
     "en": {
       "observe": "The boss rotates through five rounds; each island has a separate fang half-cleave resolving slightly before the boss attack.",
@@ -3470,8 +3470,8 @@
       ]
     },
     "tc": {
-      "observe": "看看你和誰配對、是近線還是遠線。每位坦補連一位輸出，整段詛咒都要維持距離。",
-      "why": "Alice 讓補師留南島、近線搭檔同島靠近、遠線分開。這樣少走紅門，也比較不會在傳送時拉錯線。"
+      "observe": "看跟你連線的人是誰，線是近線還是遠線。每位坦補配一位輸出，整段詛咒都要讓兩人距離符合線的要求。",
+      "why": "Alice 分工讓補師留南島，近線搭檔在同島靠近，遠線搭檔分開。這樣不用一直穿過紅門，也比較不會因為傳送而把線的距離弄錯。"
     },
     "en": {
       "observe": "Each tank/healer pairs with one DPS through a near or far tether, which must maintain distance throughout the curse.",
@@ -3505,8 +3505,8 @@
       ]
     },
     "tc": {
-      "observe": "先看北邊兩島哪個是雙人塔、哪個是單人塔，南島還有三人塔，兩側各一座單人塔。",
-      "why": "近坦和搭檔去北雙人塔，遠補連的輸出去另一北單人塔；其他人留自己原分配的島。"
+      "observe": "看看北邊兩座島：一座有雙人塔，一座是單人塔。南島是三人塔，兩側另外各一座單人塔。",
+      "why": "近線坦克和搭檔去北雙人塔，遠線補師連著的輸出去另一座北單人塔。其他人留在原分配島。依塔人數分開，別重疊或漏人。"
     },
     "en": {
       "observe": "The two northern islands have one pair tower and one solo tower, with three south and solo towers on the side islands.",
@@ -3527,8 +3527,8 @@
       ]
     },
     "tc": {
-      "observe": "五輪八連光彈都鎖平台中心，第八擊較重。MMW 的 81128 分工是八人、MT、ST、雙坦、八人。",
-      "why": "利用坦克無敵及雙坦減傷把資源留給後段；中間三輪先全隊集合鎖島才離開，別太早傳到下一島。"
+      "observe": "五輪八連光彈都打在平台中心，每輪第八擊尤其重。MMW 叫這套分工 81128：第一輪八人、第二 MT、第三 ST、第四雙坦、第五八人。",
+      "why": "利用坦克無敵、兩坦減傷分擔中間三輪，把資源保留到後段。這三輪也要先全隊在指定島集合，等王鎖島才撤走。太早去下一島可能讓王鎖錯。"
     },
     "en": {
       "observe": "Each of five sets is eight hits centred on a locked platform, with a heavier eighth hit. MMW uses eight players, MT, ST, both tanks, eight players.",
@@ -3562,8 +3562,8 @@
       ]
     },
     "tc": {
-      "observe": "看看王的仇恨列表：一仇、二仇各吃一個扇形死刑，後面還有持續傷害。",
-      "why": "雙坦各帶自己的扇形去兩側；其他六人不要站進去，才不會與另一坦的判定重疊。"
+      "observe": "看王的仇恨列表，一仇和二仇（王最想打的兩人）各會吃一個很痛的扇形死刑，之後還會持續掉血。",
+      "why": "兩位坦克把各自扇形帶往不同側，不讓兩道攻擊重疊。其他六人都避開扇形，這招不是給全隊分攤的。"
     },
     "en": {
       "observe": "The boss uses separate tankbuster cones on first and second in enmity, followed by damage over time.",
@@ -3584,8 +3584,8 @@
       ]
     },
     "tc": {
-      "observe": "看看王的仇恨列表：一仇、二仇各吃一個扇形死刑，後面還有持續傷害。",
-      "why": "雙坦各帶自己的扇形去兩側；其他六人不要站進去，才不會與另一坦的判定重疊。"
+      "observe": "看王的仇恨列表，一仇和二仇（王最想打的兩人）各會吃一個很痛的扇形死刑，之後還會持續掉血。",
+      "why": "兩位坦克把各自扇形帶往不同側，不讓兩道攻擊重疊。其他六人都避開扇形，這招不是給全隊分攤的。"
     },
     "en": {
       "observe": "The boss uses separate tankbuster cones on first and second in enmity, followed by damage over time.",
@@ -3608,8 +3608,8 @@
       ]
     },
     "tc": {
-      "observe": "這次是全場團傷，找角落也躲不掉的。",
-      "why": "靠近隊伍讓團補和減傷照顧到大家，判定後再準備下個站位。"
+      "observe": "這次是全場團傷，也就是全員都會掉血。跑到角落也躲不掉喔。",
+      "why": "靠近隊伍，讓團補（一次治療多人）和減傷都能照顧到你。傷害打完再去下一個站位。"
     },
     "en": {
       "observe": "This raidwide damage cannot be avoided by movement.",
@@ -3632,8 +3632,8 @@
       ]
     },
     "tc": {
-      "observe": "這次是全場團傷，找角落也躲不掉的。",
-      "why": "靠近隊伍讓團補和減傷照顧到大家，判定後再準備下個站位。"
+      "observe": "這次是全場團傷，也就是全員都會掉血。跑到角落也躲不掉喔。",
+      "why": "靠近隊伍，讓團補（一次治療多人）和減傷都能照顧到你。傷害打完再去下一個站位。"
     },
     "en": {
       "observe": "This raidwide damage cannot be avoided by movement.",
@@ -3654,8 +3654,8 @@
       ]
     },
     "tc": {
-      "observe": "這裡王檢查的是剛才每個人的舞步，正確完成機制會把節奏槽疊起來。",
-      "why": "現在走到一個新點也補不回前面失誤，這次是在結算分散、踩燈和配對的結果。"
+      "observe": "這裡王在檢查剛才每位玩家的舞步。之前正確做完機制，節奏槽才會一層層加上去。",
+      "why": "現在不是要找新的安全點，走去哪裡也不能補回剛才的失誤，王是在結算前面的分散、踩燈與配對結果。"
     },
     "en": {
       "observe": "The boss checks each player's performance; correct prior mechanics build the rhythm gauge.",
@@ -3676,8 +3676,8 @@
       ]
     },
     "tc": {
-      "observe": "這裡王檢查的是剛才每個人的舞步，正確完成機制會把節奏槽疊起來。",
-      "why": "現在走到一個新點也補不回前面失誤，這次是在結算分散、踩燈和配對的結果。"
+      "observe": "這裡王在檢查剛才每位玩家的舞步。之前正確做完機制，節奏槽才會一層層加上去。",
+      "why": "現在不是要找新的安全點，走去哪裡也不能補回剛才的失誤，王是在結算前面的分散、踩燈與配對結果。"
     },
     "en": {
       "observe": "The boss checks each player's performance; correct prior mechanics build the rhythm gauge.",
@@ -3700,8 +3700,8 @@
       ]
     },
     "tc": {
-      "observe": "先看鋼鐵、月環哪個先來，地火如果還沒消就不要忘了腳下。",
-      "why": "同時選王招距離和地火安全的位置，然後準備下一個 A／B 面。"
+      "observe": "先看鋼鐵（中心圓）和月環（外圈）哪個先來。地火如果還在，別光看王而忘了腳下。",
+      "why": "同一個位置要同時避開王的攻擊和正在炸的地火，確定兩種都安全，再準備下一個 A／B 面。"
     },
     "en": {
       "observe": "Read the point-blank/donut order while remaining mindful of any unresolved puddles.",
@@ -3724,8 +3724,8 @@
       ]
     },
     "tc": {
-      "observe": "進入最後的團傷與高能夜狂熱了，最後是狂暴，不是能找安全點躲掉的招。",
-      "why": "留在團補能照顧到的地方。實戰要趕在狂暴前打倒王，這裡只練走位，不驗證輸出。"
+      "observe": "最後會有團傷和高能夜狂熱，最後的那招叫狂暴，不是可以找安全點躲過去的招。",
+      "why": "留在全隊補師能補到的地方。實戰要在狂暴前打倒王；這個模擬器只練走位，不能測出隊伍輸出夠不夠。"
     },
     "en": {
       "observe": "The finale leads to raidwide damage and Hi-NRG Fever enrage; there is no movement solution to enrage.",
@@ -3746,8 +3746,8 @@
       ]
     },
     "tc": {
-      "observe": "慕斯怪大雨是全場團傷；如果是在流沙段尾，也要留意場地逐漸復原。",
-      "why": "先等地形危險真的消退再集合補血，別為了靠近補師提早走進流沙。"
+      "observe": "慕斯怪大雨是全場團傷。若這是流沙段結尾，還要看場地是不是正在恢復。",
+      "why": "雖然全隊要集合方便補血，但地形危險如果還沒消失，要先等它恢復才走。別急著回補師身邊踩進流沙。"
     },
     "en": {
       "observe": "Mousse Mural is raidwide damage; the desert segment also ends with the arena recovering.",
@@ -3768,8 +3768,8 @@
       ]
     },
     "tc": {
-      "observe": "慕斯怪大雨是全場團傷；如果是在流沙段尾，也要留意場地逐漸復原。",
-      "why": "先等地形危險真的消退再集合補血，別為了靠近補師提早走進流沙。"
+      "observe": "慕斯怪大雨是全場團傷。若這是流沙段結尾，還要看場地是不是正在恢復。",
+      "why": "雖然全隊要集合方便補血，但地形危險如果還沒消失，要先等它恢復才走。別急著回補師身邊踩進流沙。"
     },
     "en": {
       "observe": "Mousse Mural is raidwide damage; the desert segment also ends with the arena recovering.",
@@ -3790,8 +3790,8 @@
       ]
     },
     "tc": {
-      "observe": "慕斯怪大雨是全場團傷；如果是在流沙段尾，也要留意場地逐漸復原。",
-      "why": "先等地形危險真的消退再集合補血，別為了靠近補師提早走進流沙。"
+      "observe": "慕斯怪大雨是全場團傷。若這是流沙段結尾，還要看場地是不是正在恢復。",
+      "why": "雖然全隊要集合方便補血，但地形危險如果還沒消失，要先等它恢復才走。別急著回補師身邊踩進流沙。"
     },
     "en": {
       "observe": "Mousse Mural is raidwide damage; the desert segment also ends with the arena recovering.",
@@ -3812,8 +3812,8 @@
       ]
     },
     "tc": {
-      "observe": "四輪雷雲後會來五次連續八人分攤，第一下完別急著散。",
-      "why": "全員在同一座安全橋留好，回血與減傷覆蓋到最後一次。"
+      "observe": "四輪雷雲之後，會有五次連續八人分攤。第一下分完還沒結束！",
+      "why": "全員留在同一座安全橋，把五下傷害一起分掉。治療和減傷要陪到最後一下，再散開。"
     },
     "en": {
       "observe": "After the cloud sequence come five consecutive full-party stacks.",
@@ -3834,8 +3834,8 @@
       ]
     },
     "tc": {
-      "observe": "雷擊和野蠻怒視直線過後，接著是全場團傷。",
-      "why": "等直線真的結算才回到團補範圍，讓補師能顧到剛才分散的大家。"
+      "observe": "雷擊、野蠻怒視那道直線打完後，下一次是全場團傷，每個人都會掉血。",
+      "why": "等直線真的打完再回隊伍身邊。這樣剛才分散的人才都在團補範圍，也不會提早走進直線被打。"
     },
     "en": {
       "observe": "The spreads and frontal line are followed by raidwide damage.",
@@ -3856,8 +3856,8 @@
       ]
     },
     "tc": {
-      "observe": "王會拆掉平台，整隊掉到 P3，這次跟 P1 擊飛轉場不一樣。",
-      "why": "沒有特定落點要先踩，準備好下一階段的連續團傷就好。"
+      "observe": "王會把平台拆掉，所有人都掉到 P3，和 P1 被擊飛到另一個平台不同。",
+      "why": "這次不用先跑特定落點，大家都會一起下去。準備進下一階段的連續團傷。"
     },
     "en": {
       "observe": "The boss breaks the platform and everyone falls to phase three.",
@@ -3884,8 +3884,8 @@
       ]
     },
     "tc": {
-      "observe": "最後八下團傷完，王會回中再升空不可選取，然後就是狂暴。",
-      "why": "沒有別的站位能躲；實戰須在狂暴前擊倒王。這個練習不會驗證輸出。"
+      "observe": "最後八下團傷打完，王會回到場中，再升空變成不可選取，接下來就是狂暴。",
+      "why": "狂暴沒有安全站位。實戰得在這之前打倒王，模擬器只練走位，不能驗證全隊輸出。"
     },
     "en": {
       "observe": "After the final eight-hit raidwide, the boss returns centre, becomes untargetable in the air and enrages.",
@@ -3910,8 +3910,8 @@
       ]
     },
     "tc": {
-      "observe": "空間斬只是團傷，空間滅斬才是前半的狂暴，看清別混淆。",
-      "why": "先補血及減傷，再留意剩下輸出時間；狂暴判定不能靠走位躲。"
+      "observe": "注意招式名字：空間斬只是團傷；空間滅斬才是前半的狂暴。名字相似，意義不一樣。",
+      "why": "先補血和減傷處理空間斬，接著注意還有多少輸出時間。若到了空間滅斬，不能靠走位躲掉狂暴。"
     },
     "en": {
       "observe": "Extraplanar Pursuit is raidwide damage; Extraplanar Feast is the first-half enrage.",
@@ -3932,8 +3932,8 @@
       ]
     },
     "tc": {
-      "observe": "四島輪完毒圈還在擴大，留意原先的南島已重新修復成可站平台。",
-      "why": "先離開毒圈，再回南島，別在外島等圈擴大；南島也讓大家重新對好下一段的方向。"
+      "observe": "四島輪流處理完，毒圈還在長大。看看原來的南島，已經修復成可以站的地板了。",
+      "why": "先離開毒圈，再回南島，不要留在外島等圈變大。回南島後大家也能重新用同一個方向準備下段。"
     },
     "en": {
       "observe": "The persistent puddles continue expanding after four island rotations; the original southern island is restored.",

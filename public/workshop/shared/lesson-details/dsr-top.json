@@ -12,8 +12,8 @@
       ]
     },
     "tc": {
-      "observe": "先看場上那兩位騎士，各由一名坦克拉住。等一下留意拿劍盾的那位有沒有出線！",
-      "why": "為什麼開場要分開拉？這樣兩隻王的方向比較穩定，MT 之後截線時，衝鋒才不會掃過整團。"
+      "observe": "先認出場上兩位騎士：兩個坦克各拉一位。再留意拿劍盾的騎士有沒有出現連向玩家的線。",
+      "why": "王會朝拉住他的人攻擊。把兩隻王分開，方向就比較穩。主坦（MT）待會走進連線接走它，也不會把衝鋒帶進隊伍。"
     },
     "en": {
       "observe": "Each knight is held by a different tank; watch for the sword-and-shield knight’s tether.",
@@ -50,8 +50,8 @@
       ]
     },
     "tc": {
-      "observe": "先認一下劍盾騎士的連線跟方向。他會衝向接線者、連打扇形；同時無維空間外圈危險，另一王的分攤找離真北最遠的人。",
-      "why": "所以 MT 往北單吃連擊，其他七個人留南側內圈分攤。兩邊分遠一點，才不會把坦重擊和分攤帶到彼此身上。"
+      "observe": "先看劍盾騎士的連線。他會衝向線的持有人，再連打扇子形狀的範圍。無維空間會打外圈；另一王找離場地真北最遠的人當分攤中心。",
+      "why": "主坦 MT 往北自己承受連擊。其他七個人留在南側的安全內圈，一起吃分攤傷害。把這兩種傷害隔開，才不會同時打到同一群人。"
     },
     "en": {
       "observe": "The shield knight charges the tether holder and follows with repeated frontal cones, while Empty Dimension threatens the outer area. The stack selects the player farthest from true north.",
@@ -74,8 +74,8 @@
       ]
     },
     "tc": {
-      "observe": "找找四個點名。如果你被點，直線朝你引導，場邊還會留下裂隙！沒被點的那組要分攤，下一輪再換。",
-      "why": "第一輪南、第二輪北，大家才有另一邊可以處理。裂隙不會立刻消失，放完別折返穿過它。"
+      "observe": "找找四個點名！如果身上有記號，攻擊直線會朝你打去，還會在場地邊緣留下裂隙。沒有被點的四人要集合，一起吃傷害（分攤）。",
+      "why": "第一輪點名往南，第二輪換成北，原本兩組也對調。這樣另一邊才有地方可走。已經放下的裂隙暫時不會消失，別走回去穿過它。"
     },
     "en": {
       "observe": "Four targets bait lines that leave rifts at the wall; the rest stack, then the groups reverse.",
@@ -111,8 +111,8 @@
       ]
     },
     "tc": {
-      "observe": "看劍盾騎士第一下衝刺朝哪邊！還要留意白球跟場邊沒消失的裂隙。",
-      "why": "安全缺口要跟著這次衝刺方向找，不能只背一邊。ST 另外出隊接處刑，不然額外傷害會掃到隊友。"
+      "observe": "劍盾騎士第一下往哪邊衝刺？先找找那個方向，再看場上的白球和之前放的裂隙。",
+      "why": "要找的是這一輪實際留下的安全缺口，不是固定某一邊。副坦（ST）自己出隊承受處刑，其他人別靠過來，不然會多吃他的傷害。"
     },
     "en": {
       "observe": "Watch the shield knight’s first charge direction, white orbs and existing rifts.",
@@ -137,8 +137,8 @@
       ]
     },
     "tc": {
-      "observe": "看看自己的符號，找出同符號的搭檔。先靠近王，等一下會沿對應方向被擊退。",
-      "why": "先靠近再利用擊退往相反方向拉開，線比較容易斷，個人圈也不會撞在一起。這次別開防擊退喔。"
+      "observe": "看看自己身上的符號，找出同符號的搭檔。先到王附近準備；之後擊退會把你們推向各自的方向。",
+      "why": "起點近，才有空間讓你和搭檔被擊退到相反方向，再往外拉斷連線。大家分開也不會互撞個人圈。這次別使用防止被擊退的技能。"
     },
     "en": {
       "observe": "Matching symbols link partners. Start near the boss and let the knockback send you along opposite rays.",
@@ -172,8 +172,8 @@
       ]
     },
     "tc": {
-      "observe": "這一次先看擊退，以及劍盾騎士接下來從哪裡衝過來。",
-      "why": "這輪可以防擊退。趁現在想好繞過原有黑洞跟白球的路，別把自己卡在危險區。"
+      "observe": "先看要把你推走的擊退，以及劍盾騎士接下來從哪個方向衝來。",
+      "why": "這次可以用防擊退技能，讓自己不被推走。先找一條繞過黑洞和白球的路，不然會把自己卡在危險區。"
     },
     "en": {
       "observe": "Identify the knockback and the sword-and-shield knight’s next charge.",
@@ -198,8 +198,8 @@
       ]
     },
     "tc": {
-      "observe": "看讀條！至聖祥光是能打斷的回復技能。",
-      "why": "照 ST → D3 → ST 的順序打斷吧。放它唱完，兩隻王會回血很多。"
+      "observe": "看王的技能進度條！至聖祥光會幫兩位騎士回復血量，而且能被打斷。",
+      "why": "快在技能唱完前打斷它。照副坦 ST → D3 → ST 的順序輪流打斷，才不會浪費技能，也不會讓兩隻王回大量血。"
     },
     "en": {
       "observe": "Holiest Hallow is an interruptible healing cast.",
@@ -220,8 +220,8 @@
       ]
     },
     "tc": {
-      "observe": "先讀名字：無維空間。這是外圈危險的月環。",
-      "why": "待在內圈才安全喔。別把它跟剛好相反、會打近身的全維空間混在一起。"
+      "observe": "先認讀條的技能名稱：無維空間。這是月環，像甜甜圈一樣，中間不打、外面會打。",
+      "why": "所以這時留在安全的內圈。別跟全維空間搞混：全維空間是剛好相反，會打王身邊。"
     },
     "en": {
       "observe": "Empty Dimension is a donut with danger outside; check the cast.",
@@ -254,8 +254,8 @@
       ]
     },
     "tc": {
-      "observe": "大家會被拉到西側小圓環。你看光翼閃找的是最近兩人，刻印就落在實際引導者站的位置。",
-      "why": "照 H→M→R→T 輪流引導；H/R 去真東、M/T 去真西放圈，放完快離開。這樣下一組才不會踩到上一組的刻印。"
+      "observe": "大家會被拉進場地西邊的小圓環。光翼閃會選最靠近的兩人；留下的圈（刻印）就在實際被選的人站的位置。",
+      "why": "順序是補師 H、近戰 M、遠程 R、坦克 T。補師和遠程把圈放在場地真東，近戰和坦克放真西。放好就離開，下一組才不會被上一組的圈打到。"
     },
     "en": {
       "observe": "The party is pulled into the western circle. Brightwing targets the two closest players, and seals fall where the actual baiters stand.",
@@ -289,8 +289,8 @@
       ]
     },
     "tc": {
-      "observe": "看讀條是不是全維空間？這次是近身鋼鐵，不是無維空間的月環。",
-      "why": "那就先離開王身邊。等鋼鐵判定結束再回去，別太早進。"
+      "observe": "這次讀條是全維空間！它是鋼鐵，也就是王身邊的圓形攻擊，跟無維空間的月環相反。",
+      "why": "現在先走離王的近身範圍。等攻擊真的打完再靠回去，太早回去會被圓形範圍打到。"
     },
     "en": {
       "observe": "Full Dimension is point-blank, opposite to Empty Dimension’s donut.",
@@ -313,8 +313,8 @@
       ]
     },
     "tc": {
-      "observe": "留意王的扇形！這招其實會朝每個人引導，不只是打主坦。",
-      "why": "七個人在王背後重疊，等引導方向鎖定才橫移，這樣扇形會疊在同一邊，比較好一起避開。"
+      "observe": "看王準備打的扇形。這招會朝每個人所在的方向各打一條，不是只打主坦。",
+      "why": "七個人先疊在王背後，把多條扇形集中朝同一側。等攻擊方向固定，再一起往旁邊走。這樣不需要從八個方向的扇形中找路。"
     },
     "en": {
       "observe": "The boss baits a cone toward each player, not just top enmity.",
@@ -347,8 +347,8 @@
       ]
     },
     "tc": {
-      "observe": "注意天踵讀條和現在誰是主仇恨。天踵重擊坦克，接著的順劈也會跟主仇恨走。",
-      "why": "換坦時還是要讓王朝外，其他人留在背側。別讓仇恨變更帶著扇形轉向人群。"
+      "observe": "注意天踵的讀條，看看王現在鎖定哪位坦克（主仇恨）。天踵會重擊他，接著王也會朝當前主仇恨揮出順劈。",
+      "why": "兩位坦克交換讓王攻擊的人時，還是要讓王朝向場外。其他人站在背後，這樣王轉向主仇恨時，就不會把扇形掃進隊伍。"
     },
     "en": {
       "observe": "Heavenly Heel is a tankbuster; subsequent cleaves follow current top enmity.",
@@ -377,8 +377,8 @@
       ]
     },
     "tc": {
-      "observe": "先看看三個騎士會從哪裡衝過中心。他們中間剩兩個相對的缺口，沉重衝擊的環會從騎士往外擴。",
-      "why": "我們兩組分開躲第一輪散傷，等前一道環炸完再踩進去，之後回中一起引扇形再移開。別急著穿還沒炸的環。"
+      "observe": "先看三個騎士從哪個方向衝過場中。路線之間會留兩個相對的缺口，沉重衝擊的圓環也會從騎士那裡向外擴張。",
+      "why": "兩組先分開去各自缺口，處理散傷。等第一道環真的爆完，才進去剛爆過的地方。之後回中間集合，把扇形集中引到一處再躲開；不要穿還沒爆的環。"
     },
     "en": {
       "observe": "Three knight charges leave opposite gaps; expanding rings originate at the knight.",
@@ -416,8 +416,8 @@
       ]
     },
     "tc": {
-      "observe": "看一下藍點名、兩條騎士線、另外三人的分攤跟六座塔。先認清自己是做哪一邊的！",
-      "why": "雙坦交叉去把線拉長，傷害就能降低，但不能把線掃進隊伍。六名非坦處理完分攤或點名，再各去一塔。"
+      "observe": "找藍色點名和兩條騎士連線，再認出另外三人的分攤與場上六座塔（需要玩家站入的圓圈）。先確認自己負責哪一種。",
+      "why": "兩個坦克交叉拉長連線，可降低傷害；但線不能穿過隊伍。六個非坦克先各自處理藍點名或一起吃分攤，之後每人站一座塔，不能搶同一座。"
     },
     "en": {
       "observe": "Blue markers, two knight tethers, the remaining three-player stack and six towers appear together.",
@@ -456,8 +456,8 @@
       ]
     },
     "tc": {
-      "observe": "找自己的劍 1／2 來分組，再觀察內側騎士朝向，是順還是逆時針；同時留意視線跟分批爆的白球。",
-      "why": "同職能交換才會讓兩組都維持四人和補師。背對視線，等下一批白球判定再跟騎士旋轉方向走。"
+      "observe": "看自己被標成劍 1 還是劍 2，再看內側騎士面向，判斷要順時針還是逆時針走。另有必須背對的視線和分批爆炸的白球。",
+      "why": "交換時找同一職能的人，才會讓兩邊都有四人、有補師。先背對視線，等下一批白球爆完，再沿騎士指定的旋轉方向移動。"
     },
     "en": {
       "observe": "Sword 1/2 assigns sides, inner knights show rotation, and gaze attacks overlap staggered orb explosions.",
@@ -491,8 +491,8 @@
       ]
     },
     "tc": {
-      "observe": "先看斜點火圈跟外側月環，再檢查誰被點隕石。兩個隕石點名會在同一職能組。",
-      "why": "把兩位點名安排到南北，正點兩人組再放冰圈，才會保留外側的隕石跑道跟內側的塔位。"
+      "observe": "先認出斜角火圈和外圈會打人的月環。再看誰有隕石點名，兩個點名會同屬坦補組或輸出職組。",
+      "why": "把兩名隕石玩家分到南、北，八人再依四個正點分成兩人一組放冰圈。這樣冰圈不會擋住隕石要跑的外圈路線，也能保留中間的塔位。"
     },
     "en": {
       "observe": "Intercardinal fire circles and an outer donut appear first. Both meteor targets belong to the same role group.",
@@ -526,8 +526,8 @@
       ]
     },
     "tc": {
-      "observe": "看場上的八座塔！有些區域外塔只有一座，冰火圈也還沒消失。",
-      "why": "讓隕石職能組先佔外塔，另一組補剩下外塔或內塔。從自己的冰圈朝安全方向脫離，不要為了抄近路切過火圈。"
+      "observe": "數數場上的八座塔！有的區域外側塔只有一座。冰圈、火圈現在都還在，不能直接穿過。",
+      "why": "有隕石點名的整組先選外側塔；另一組去剩餘外塔或內塔。大家從自己冰圈朝安全方向出去，寧可繞路也不要從火圈抄近路。"
     },
     "en": {
       "observe": "Read the eight towers; some sectors have only one outer tower, and fire/ice puddles persist.",
@@ -564,8 +564,8 @@
       ]
     },
     "tc": {
-      "observe": "有隕石點名的話，數著自己放的七顆，它們會落在你實際站的位置；其他人留意第二輪塔跟擊退。",
-      "why": "兩個隕石點名沿外圈同向順時針跑，保持每顆距離，別跨火圈。外圈防擊退、內圈借擊退去塔；冰火圈消失後才能進原本的危險區。"
+      "observe": "身上有隕石點名嗎？那就數自己放的七顆，隕石會落在當下站的位置。沒點名則準備第二輪站塔與擊退。",
+      "why": "兩名隕石玩家沿外圈一起順時針走，讓每顆隕石彼此有距離，避開火圈。外圈用防擊退，內圈讓擊退把自己送進塔。原本危險的冰火圈要消失了才能走進去。"
     },
     "en": {
       "observe": "Each of the two marked players drops seven meteors at their actual positions; others prepare second towers and knockback.",
@@ -615,8 +615,8 @@
       ]
     },
     "tc": {
-      "observe": "看這次王的讀條，先確認第一刀從哪邊掃。總共有三刀，方向不同。",
-      "why": "先站王背後，等第一刀真的結束才移進剛掃過的區域，後兩刀就比較好躲。下一輪要重新讀方向。"
+      "observe": "看讀條，王第一刀要往哪邊掃？這輪總共有三刀，每刀方向不一樣。",
+      "why": "先站在王背後，等第一刀真的打完，再走進剛才被掃過的那邊。第一刀不會再打那裡，所以能躲後兩刀。下一輪仍要重新看方向。"
     },
     "en": {
       "observe": "Three consecutive cleaves sweep different directions; read the cast for the start.",
@@ -639,8 +639,8 @@
       ]
     },
     "tc": {
-      "observe": "這裡是團傷讀條，沒有新的個人分散點名。",
-      "why": "我們先集合，團減和補血比較能一起吃到。這種傷害不是靠逃離地板來躲的，也記得為後續讀條留技能。"
+      "observe": "這次是團傷讀條，也就是全隊都會受到傷害。沒有新的個人散開點名。",
+      "why": "先集合，讓補師治療與全隊減輕傷害的技能（團減）一起覆蓋大家。這種傷害不是離開地板範圍就能躲掉，後續讀條也需要留技能。"
     },
     "en": {
       "observe": "Raidwide damage is about to resolve, with no new personal spread markers.",
@@ -667,8 +667,8 @@
       ]
     },
     "tc": {
-      "observe": "看看自己頭上！是哪個數字，1、2 還是 3？再檢查有沒有上下箭頭，它們會改你這輪的位置。",
-      "why": "箭頭會蓋過原本站位，放塔時有箭頭就朝東；因為跳躍跟你面向有關，塔會落在身前或身後。也記得跟其他跳躍者分隔，不要撞在一起。"
+      "observe": "看看頭上的數字，是 1、2 還是 3？那是你的跳躍輪次。再確認有沒有上下箭頭，有箭頭時你原本的站位會改變。",
+      "why": "有箭頭先照箭頭選邊：↑ 去西、↓ 去東，放塔時面朝東；沒箭頭就照數字原站位。想像塔從身前或身後掉下來，面向會改變落點。同輪跳躍的人也要分開，攻擊圈才不會互撞。"
     },
     "en": {
       "observe": "Numbers 1–3 determine jump order; some players also have arrows.",
@@ -719,8 +719,8 @@
       ]
     },
     "tc": {
-      "observe": "先看這次 Gnash／Lash 的順序！Gnash 是貼王危險的鋼鐵，Lash 是外圈危險的月環。",
-      "why": "兩刀是分開判定的。先躲第一刀，等它打完再處理第二刀，不要死背一定先進還是先出。"
+      "observe": "讀這次技能順序：Gnash 是鋼鐵，王身邊的圓會打人；Lash 是月環，像甜甜圈，只有內側安全。",
+      "why": "兩刀不是一起打。先找第一刀的安全範圍，等它打完，再換到第二刀的安全範圍。不用背一定要「先進」或「先出」。"
     },
     "en": {
       "observe": "Read the Gnash/Lash order: Gnash is point-blank, Lash is a donut.",
@@ -753,8 +753,8 @@
       ]
     },
     "tc": {
-      "observe": "找找前一輪跳躍後實際留下的塔。踩塔之後，分身的直線龍槍會找最近的人。",
-      "why": "照數字輪次交換放塔跟踩塔的人。踩完先把龍槍往外引，鎖定後再側移，別讓它掃到集合點。"
+      "observe": "看看上一輪跳躍後，場上真的留下哪些塔。塔要由指定數字的人站進去。踩塔後，分身還會朝離它最近的人打直線龍槍。",
+      "why": "第 1 輪 1 放塔、3 踩；第 2 輪 2 放、1 的兩側踩；第 3 輪 3 放、2 加 1 的南位踩。找到實際落下的塔。踩完去外側，讓龍槍朝場外，鎖定後旁移，別掃到集合的隊友。"
     },
     "en": {
       "observe": "Previous jumps leave actual tower locations, then dragons bait lines at the nearest players.",
@@ -790,8 +790,8 @@
       ]
     },
     "tc": {
-      "observe": "留意王現在朝哪個方向。第一次騰龍槍會隨機轉向一位玩家！",
-      "why": "扇形是照王當下的面向打出來的，先確認再離開被掃的那側。只有最後一輪才固定朝南。"
+      "observe": "留意王的面向！第一次騰龍槍會隨機轉向一位玩家，跟著牠現在朝哪邊看。",
+      "why": "這次攻擊像一把朝前打開的扇子。先認出王前方，再離開扇形會掃到的位置。只有最後一輪才固定朝南，不能每輪都照固定方向跑。"
     },
     "en": {
       "observe": "The first Drachenlance faces a random player and uses the boss’s actual facing.",
@@ -812,8 +812,8 @@
       ]
     },
     "tc": {
-      "observe": "你面前的塔要幾個人？四座塔的需求不一樣，但加起來就是八人。",
-      "why": "補師跟遠程原地留著；只有自己在單人塔的坦克、近戰才去缺人的塔。照優先序找，不然兩個人會同時補到同一座。"
+      "observe": "你原本站的塔上寫了幾個人？四座塔分別要求不同人數，加起來剛好八人，大家要一起填滿。",
+      "why": "補師和遠程輸出職留原塔。只有原塔只要一人的坦克或近戰，才去缺人的塔，順時針優先、再逆時針、再對面。照順序補，不然兩人可能搶同一座。"
     },
     "en": {
       "observe": "Four towers request varying counts totaling eight; read your tower’s number.",
@@ -853,8 +853,8 @@
       ]
     },
     "tc": {
-      "observe": "看看本體跟分身的線，另外三個分身會朝最近的人引龍槍。",
-      "why": "雙坦接線時要遠離其他人；負責引龍槍的固定職往外引，再側移。最後王固定朝南那一下扇形也要避開。"
+      "observe": "認一下王本體和分身的連線；另外三隻分身會朝離它們最近的人射出直線龍槍。",
+      "why": "兩個坦克接線後要離隊友遠一點。負責引龍槍的固定職位先到外側，讓攻擊朝外，鎖定後旁移。王最後朝南的扇形也要避開。"
     },
     "en": {
       "observe": "Boss and clone tethers overlap with three nearest-player clone lances.",
@@ -875,8 +875,8 @@
       ]
     },
     "tc": {
-      "observe": "進場先留意團傷，等一等會有數字點名來決定跳躍順序。",
-      "why": "我們先集中補血和上盾；數字出來再按身份散開，不是固定某個職位永遠放塔喔。"
+      "observe": "剛進場的團傷是全隊一起受傷。稍後每人會出現數字，代表哪一輪要跳。",
+      "why": "先集中補血、上盾，等數字真的出現才按照自己的身份分開。分工是看隨機點名，不是某個職業每次都放同一座塔。"
     },
     "en": {
       "observe": "The opening raidwide precedes the numbered jump assignments.",
@@ -897,8 +897,8 @@
       ]
     },
     "tc": {
-      "observe": "注意阿爾菲諾給大家的兩種思念加護！等兩個都有了再處理下一步。",
-      "why": "先集合拿到盟友的思念跟巫女的思念，才能正常打龍眼。太早散開可能會漏掉加護。"
+      "observe": "看阿爾菲諾給大家的加護，有兩種：盟友的思念、巫女的思念。",
+      "why": "先站在一起拿齊兩個狀態才散開。要有它們才能正常對龍眼造成傷害，太早離開就可能拿不到。"
     },
     "en": {
       "observe": "Alphinaud grants Soul of Friendship and Soul of Devotion.",
@@ -923,8 +923,8 @@
       ]
     },
     "tc": {
-      "observe": "看你自己的線是什麼顏色！初始隨機四紅四藍；紅線挨打會扣東邊紅眼的血，藍線挨打卻會補西邊藍眼的血。",
-      "why": "所以 TUUF 先讓坦補拿紅線、DPS 拿藍線。顏色本來就對的別去碰，只有錯色才交換，等下才不會誤讓藍線承傷回血。"
+      "observe": "看連進自己身上的線，是紅色還是藍色？初始隨機四紅、四藍。紅線持有人受傷會扣東側紅眼的血，藍線持有人受傷反而會補西側藍眼的血。",
+      "why": "我們用的 TUUF 打法先把坦克和補師換成紅線、四名輸出職換成藍線。碰到另一種顏色就會交換，只有線色不對的人需要去碰，避免讓藍線吃傷幫眼睛回血。"
     },
     "en": {
       "observe": "Red tether damage harms the eastern red eye; blue tether damage heals the western blue eye. The initial assignment randomly gives four players each color.",
@@ -962,8 +962,8 @@
       ]
     },
     "tc": {
-      "observe": "看球有沒有膨脹到成熟，黃色球要兩人，藍色球只要一個人。",
-      "why": "要讓紅線的人等球成熟才去承傷，這樣才能扣紅眼血。黃球後把紅線交給 DPS 再撞藍球；不負責的人記得離球心遠一點。"
+      "observe": "看看球是不是已經膨脹成熟。黃球要兩個人一起承受傷害，藍球只要一個人。",
+      "why": "拿紅線的人等球成熟才撞，自己的受傷才會有效削減紅眼血量。處理黃球後，把紅線交換給輸出職去單吃藍球。不負責的人離球心遠一點。"
     },
     "en": {
       "observe": "Orbs grow in stages; yellow needs two players and blue one.",
@@ -1009,8 +1009,8 @@
       ]
     },
     "tc": {
-      "observe": "看這一輪哪兩位紅線被幻象衝撞到。他們身上還會有穿刺耐性降低。",
-      "why": "讓剛被撞的人換成藍線回中心，下一組拿紅接傷害。依 H、T、第一輪被撞 DPS 交接，別讓帶易傷的人再吃一次；第四輪就不必換了。"
+      "observe": "看看哪兩位紅線玩家被幻象衝選中。他們會拿到穿刺耐性降低，之後再吃同種攻擊會更痛。",
+      "why": "剛被撞的換成藍線回中間，新的紅線兩人去接下一次。順序是補師 H、坦克 T、第一輪曾被打的輸出職。讓易傷者先休息，才不會短時間吃兩次。第四輪後不用再換。"
     },
     "en": {
       "observe": "Each Mirage Dive hits two red tether holders and applies piercing vulnerability.",
@@ -1044,8 +1044,8 @@
       ]
     },
     "tc": {
-      "observe": "四輪幻象衝已經處理完了；看看暗影侵蝕量表，還在往上升。",
-      "why": "先削紅眼再集中打藍眼，至少要在憤怒波動前擊破一顆。兩顆都留太久會滅團。"
+      "observe": "四次幻象衝都結束了，可是暗影侵蝕量表還在往上升，升滿就危險。",
+      "why": "先把紅眼血量壓低，再一起打藍眼。至少要在憤怒波動前擊破一顆眼睛；兩顆都活太久，整團就會失敗。"
     },
     "en": {
       "observe": "Four Mirage Dives are complete, but the corruption gauge continues rising.",
@@ -1070,8 +1070,8 @@
       ]
     },
     "tc": {
-      "observe": "注意回溯之後的奧爾什方，他會被長槍打到，起初還不能像普通隊友一樣補血。",
-      "why": "這次用坦 LB3，他才能接受治療；跟第一次 P1 門神不同，我們這回必須讓他活下來。"
+      "observe": "回溯後，奧爾什方會被長槍打到。他起初不能像普通隊友一樣被補血救回來。",
+      "why": "這次要用坦克的三級極限技（LB3）讓他可以接受治療。跟第一次 P1 不同，我們現在必須救活他。"
     },
     "en": {
       "observe": "After the rewind, Haurchefant suffers spear damage and initially cannot be healed normally.",
@@ -1116,8 +1116,8 @@
       ]
     },
     "tc": {
-      "observe": "西側小圓環裡，光翼閃找離它最近的兩位，蒼天刻印跟著你們實際引導的位置落地。",
-      "why": "還是 H→M→R→T 接力，H/R 真東、M/T 真西放圈再離開。留出空間讓大家補血，也讓下一組接引導。"
+      "observe": "在西側小圓環內，光翼閃找最近的兩人。蒼天刻印留下的圈會落在那兩人實際站的位置。",
+      "why": "順序是補師 H、近戰 M、遠程 R、坦克 T。補師、遠程放圈在場地真東，近戰、坦克放真西。放完離開，為全隊補血和下一組引導留下空間。"
     },
     "en": {
       "observe": "Inside the western circle, Brightwing targets the closest two and the seals fall at actual baiter positions.",
@@ -1151,8 +1151,8 @@
       ]
     },
     "tc": {
-      "observe": "注意長槍持續打的團傷。這裡純潔心靈也會重擊奧爾什方，他要撐住。",
-      "why": "補師優先把奧爾什方的血抬起來，全團接著安排減傷、擊破長槍，才能真的救到他。"
+      "observe": "長槍還在持續打全隊；純潔心靈也會打奧爾什方很重的一下，不能讓他倒下。",
+      "why": "補師先把奧爾什方的血量補上去；全隊用減輕傷害的技能撐住並擊破長槍。這樣才能讓他活過去。"
     },
     "en": {
       "observe": "The spear deals persistent raidwide damage; Pure of Heart is a heavy hit Haurchefant must survive.",
@@ -1177,8 +1177,8 @@
       ]
     },
     "tc": {
-      "observe": "先找白龍，把它當相對北！再檢查藍點、連線、騎士衝鋒跟留下的旋風。",
-      "why": "點名跟衝鋒先分開處理，連線消失後從外側繞旋風。最後八人扇形也要分開，別互相撞到。"
+      "observe": "先找白龍！它在哪邊，就把哪邊當成相對北。再找自己身上的藍點或連線、騎士衝來的方向，以及留下的旋風。",
+      "why": "先各自處理點名和衝鋒，等連線消失才從外側繞開旋風。最後每個人會引一個扇形，八個方向都要彼此分開，別讓兩道扇形掃到同一個人。"
     },
     "en": {
       "observe": "Wrath uses the white dragon as relative north; read blue markers, tethers, dives and lingering twisters.",
@@ -1222,8 +1222,8 @@
       ]
     },
     "tc": {
-      "observe": "注意地火會一路落在引導者走過的位置。到後段的月環，斧騎腳下才是安區。",
-      "why": "沿自己的路線引火，千萬別把地火帶到斧騎腳下要集合的地方。俯衝跟火圈都判定完再去集合。"
+      "observe": "地火會落在引導者實際走過的路上。留意後段月環，像甜甜圈一樣，斧騎腳下才是安全區。",
+      "why": "把地火留在自己指定的路線，不要帶進斧騎腳下之後的集合點。等俯衝和火圈判定都結束，才一起回安全區。"
     },
     "en": {
       "observe": "Successive puddles follow baiters’ positions; the axe knight’s feet become the donut safe area.",
@@ -1252,8 +1252,8 @@
       ]
     },
     "tc": {
-      "observe": "這次先找斧騎，他是相對北。看看身上有沒有死宣：四人有、四人沒有，照原本橫排優先序分組。",
-      "why": "有無死宣進圈的時間不同。先讀俯衝的缺口及重踏環，分組準備；也不要跨過留在場上的旋風。"
+      "observe": "先找斧騎作相對北。看看有沒有死宣（死亡宣告，倒數完之前要解除）：四名有、四名沒有。依原本橫排站位的優先順序分開。",
+      "why": "有死宣和沒死宣的人進圈時間不同。先跟各自組準備，找俯衝的缺口、看一圈圈重踏範圍；別跨到場上還沒有消失的旋風。"
     },
     "en": {
       "observe": "Death uses the axe knight as relative north. Four Doom and four non-Doom players retain their relative queue order.",
@@ -1291,8 +1291,8 @@
       ]
     },
     "tc": {
-      "observe": "留意第二、第三環哪個已經炸過了。有死宣的人會比沒死宣的早進，外側的死宣要引圈。",
-      "why": "先走剛清掉的區域來躲旋風跟衝鋒，把外側引導空間留給死宣組，白圈也要留著等下解死宣。"
+      "observe": "看第二和第三道環，哪一道已經爆完？有死宣（死亡宣告）的人比較早進圈，站外側的死宣者還要引攻擊圈。",
+      "why": "等地板確定清掉才進去，才不會撞上旋風或騎士衝鋒。外側留給負責引圈的人；白圈是稍後用來解除死宣的，別浪費掉。"
     },
     "en": {
       "observe": "The second and third rings resolve in order; Doom enters earlier, and outer Doom players bait circles.",
@@ -1328,8 +1328,8 @@
       ]
     },
     "tc": {
-      "observe": "先看自己的 PS 符號跟死宣，再找雙視線的方向。這輪還會擊退、放個人天火；有死宣要進白圈。",
-      "why": "死宣的人固定，沒死宣的找對面同符號搭檔。背對兩個視線、別防擊退，借擊退拉斷線再分散，落地後死宣靠白圈解掉。"
+      "observe": "看自己的 PS 符號和死宣。再找兩個視線朝哪兒。這輪會有擊退和個人天火圈，有死亡宣告的人要用白圈解除狀態。",
+      "why": "有死宣的人站固定位置，沒有的人找對面的同符號搭檔。背對兩個視線，別開防擊退，讓擊退把你們分開拉斷線。落地後各自散開，死宣的人進白圈解除。"
     },
     "en": {
       "observe": "Matching-symbol chains, two gazes, knockback and individual Skyblind overlap; Doom must reach cleansing circles.",
@@ -1363,8 +1363,8 @@
       ]
     },
     "tc": {
-      "observe": "場上有八顆隕石聖星，得趕快清掉。",
-      "why": "法系 LB2 打北邊隕石，同時蓋到左右相鄰兩顆。其他人把剩下的補完，一顆都別留。"
+      "observe": "場上有八顆隕石聖星，是必須很快消滅的目標。",
+      "why": "法系使用二級極限技（LB2）打北側隕石，範圍同時蓋到旁邊兩顆。其他玩家一起擊破剩餘隕石，不能漏掉任何一顆。"
     },
     "en": {
       "observe": "Eight meteor stars must be destroyed quickly.",
@@ -1385,8 +1385,8 @@
       ]
     },
     "tc": {
-      "observe": "留意騎神低血量時的求饒。這裡不是像平常一樣把王直接打死的輸出檢定。",
-      "why": "這時停手讓他活著！殺掉他會讓後面的雙龍滅團，進不了 P7。"
+      "observe": "等等！騎神血量很低時會求饒，這次不是要把王直接打死。",
+      "why": "這時停止攻擊，讓他活著。殺掉他會讓後面的雙龍階段走向團滅，最後進不了 P7。"
     },
     "en": {
       "observe": "Thordan begs for mercy at low HP instead of requiring an ordinary kill.",
@@ -1409,8 +1409,8 @@
       ]
     },
     "tc": {
-      "observe": "看古代地震讀條，這次是全體傷害；後面還有坦克重擊。",
-      "why": "先集合，讓團減跟補血覆蓋所有人。坦克記得額外留自己的減傷給接下來的死刑。"
+      "observe": "看古代地震讀條。這招全隊都會受到傷害，後面另有專打坦克的重擊。",
+      "why": "先集合，讓全團吃到保護技能（團減）和補血。兩個坦克另外保留個人減傷給下一次坦克重擊。"
     },
     "en": {
       "observe": "Ancient Quaga is raidwide damage before the next tankbuster.",
@@ -1445,8 +1445,8 @@
       ]
     },
     "tc": {
-      "observe": "注意誰現在拿主仇恨！天踵會打那位坦克，接下來阿斯卡隆之威三刀會朝當前主仇恨。",
-      "why": "雙坦照分工交接，讓王一直面向外；其他人待在背後，坦重擊跟扇形才不會一起掃過隊友。"
+      "observe": "確認現在王主要攻擊哪個坦克（主仇恨）。天踵重擊他，接著阿斯卡隆之威三刀會追著當前主仇恨的方向打。",
+      "why": "兩個坦克照分工交接仇恨，讓王始終面朝隊伍外面。其他人留在王背後，坦克受傷與扇形才不會一起掃進隊伍。"
     },
     "en": {
       "observe": "Heavenly Heel hits top enmity, followed by repeated cleaves toward current top enmity.",
@@ -1467,8 +1467,8 @@
       ]
     },
     "tc": {
-      "observe": "先看看你們的冰火線！兩條龍各牽三名非坦；第一輪要讓每對都有冰跟火，雙坦另外看龍嘴。",
-      "why": "南三角兩組如果是同色，才交換各自的機動位，讓每對冰火互消；本來異色就不用換。線要拉長，避開亮嘴吐息；坦克再看龍嘴分開吃或合吃。"
+      "observe": "找自己連到哪一隻龍。每隻龍牽三個非坦克；第一輪每一對搭檔要各有一種元素，也就是一冰一火。坦克另外看龍嘴。",
+      "why": "南三角裡若有兩組同色，才互換各自可移動的人，讓每對變成一冰一火，互相消掉元素。其他位置不亂換。線拉長並避開亮嘴吐息；兩坦依龍嘴判斷要分開吃傷還是一起吃。"
     },
     "en": {
       "observe": "Each dragon tethers three non-tanks. The first breath requires mixed elements in each pair; tanks read the mouths.",
@@ -1520,8 +1520,8 @@
       ]
     },
     "tc": {
-      "observe": "看誰帶著滅殺的誓言，倒數到期就會以他站的位置爆炸，下一位接手者要在圈裡。",
-      "why": "照 DTTMR 交接：前三次中間，最後一次北側。其他人離開；如果圈裡沒有接手者，黑龍會狂暴。"
+      "observe": "看誰身上有滅殺的誓言（傳毒）。倒數到 0 時會以這人當下的位置爆炸，另一位指定接手者要站到爆炸圈裡。",
+      "why": "按 DTTMR 順序接：輸出職 → 主坦 → 副坦 → D1 近戰（若起手毒在 D1 就改 D2）→ D3 遠程。前三次在場中央，最後在北邊傳。其餘玩家別靠近；沒有人接到，黑龍就會狂暴。"
     },
     "en": {
       "observe": "Mortal Vow expires in an explosion centered on the holder that must reach the next recipient.",
@@ -1542,8 +1542,8 @@
       ]
     },
     "tc": {
-      "observe": "看一下雙龍現在的血量、有沒有紫／白線，再確認兩位補師的四人分攤點名。",
-      "why": "先把血差控好，再照 H1 北、H2 南各四人分攤。別把平常輸出東西兩組當成現在的站位。"
+      "observe": "看看兩隻龍血量有沒有差很多，以及紫／白線。再看兩位補師的分攤點名，每一個需要四個人一起承受。",
+      "why": "先讓兩隻龍血量接近，再照 H1 北側、H2 南側各四人分攤。這次依補師位置分組，不是平常打東龍、西龍的輸出位置。"
     },
     "en": {
       "observe": "Watch both dragons’ HP and purple/white links; each healer receives a four-person stack.",
@@ -1566,8 +1566,8 @@
       ]
     },
     "tc": {
-      "observe": "第一輪注意黑龍衝鋒和白龍亮翼；第二輪則看 Hot Wing／Hot Tail 和亮翼。再看白龍頭抬高還是放低，決定近遠爆坦。",
-      "why": "只有兩招安區重疊的地方安全。白龍頭部高低會決定近遠爆坦，讓雙坦和另外六人保持相反距離，坦重擊才不會波及人群。"
+      "observe": "第一輪看黑龍衝鋒哪半場；第二輪看牠的 Hot Wing／Hot Tail（翼、尾）範圍。兩輪還要看白龍哪側翼亮，以及牠的頭抬高或放低。",
+      "why": "同時不被兩種攻擊打到的地方才安全。白龍抬頭打最遠兩位、低頭打最近兩位。兩個坦克去成為對應的最遠或最近者，六名其他玩家站相反距離，避免被坦克傷害波及。"
     },
     "en": {
       "observe": "Read Nidhogg’s dive or Hot Wing/Tail and Hraesvelgr’s glowing wing; his head position selects nearest or farthest tank hits.",
@@ -1596,8 +1596,8 @@
       ]
     },
     "tc": {
-      "observe": "先找白龍俯衝的半場，再留意依序出現的三組眼。每組會放十字，四次分攤也會在實際落點留下地火。",
-      "why": "從安全半場離第二組眼較遠的角落起跑，每次離開舊地火，第四次後轉方向避第三組十字。已經放過的火還不能踩喔。"
+      "observe": "找白龍俯衝打的是哪半場，再看依序出現的三組眼，每組會射十字。四次全隊分攤也會把地火留在各次實際的站位。",
+      "why": "從沒有被俯衝打到的半場中，離第二組眼較遠的角落起跑。每次分攤完離開剛放下的地火；第四次之後往中間轉彎，躲第三組十字。舊火還在就不能踩。"
     },
     "en": {
       "observe": "Hraesvelgr dives across half the arena, three eye groups appear sequentially and four stacks leave puddles.",
@@ -1631,8 +1631,8 @@
       ]
     },
     "tc": {
-      "observe": "看自己的火屬性：四名紫火要散，兩名白火要各找一個沒狀態的同伴。還要看黑龍翼或尾的讀條！",
-      "why": "先照西散、東分保持角色分工，再依 Hot Wing／Tail 取安全帶，才會有足夠空間分開個人圈和兩人分攤。"
+      "observe": "看看自己有哪種火：四位紫火要各自分開，兩位白火要各找一個沒有火狀態的隊友，兩人一起吃傷害。也要看黑龍的翼／尾讀條。",
+      "why": "先依照西邊散開、東邊分攤的規則分兩側；再按照黑龍的 Hot Wing／Tail 選不會被攻擊打到的安全帶。這樣單人圈和兩人分攤才不會互撞。"
     },
     "en": {
       "observe": "Four purple-fire players spread; two white-fire players each pair with an unmarked player, alongside Hot Wing/Tail.",
@@ -1655,8 +1655,8 @@
       ]
     },
     "tc": {
-      "observe": "這是第二輪冰火線，和剛才不同！要保留自己的元素，看龍嘴並確認現在用的是固定法還是 5-1。",
-      "why": "現在不要互消元素，也別把兩套站位混在一起。固定法六名非坦位置不隨線色變動；5-1 則按各人的分配隔開六條線。"
+      "observe": "這次是第二輪冰火線，和第一輪不同，要保留你拿到的冰或火。先讀龍嘴，再確認這場練的是固定打法還是 5-1。",
+      "why": "先別跟隊友互相消掉元素。固定法的六名非坦克不因線色改站位；5-1 則依分配讓六人的線分開。兩套方法站法不同，不要臨時混用。"
     },
     "en": {
       "observe": "Second Wyrmsbreath differs from the first: keep your element while reading mouths and the selected fixed/5-1 variant.",
@@ -1690,8 +1690,8 @@
       ]
     },
     "tc": {
-      "observe": "快看北側哪隻是黑龍、哪隻是白龍！這次有機會換邊。冰會凍結人、火接下來會變灼熱。",
-      "why": "要提早找反色龍：冰去黑龍、火去白龍，灼熱時停止動作。雙坦站各自半場最前，無敵用還是留要跟這場選的 P7 變體走。"
+      "observe": "看北側現在是黑龍還是白龍在左，它們可能換邊。冰接下來會把人凍住，火會讓人進入灼熱。",
+      "why": "所以提早去反色的龍：冰找黑龍，火找白龍。灼熱時停止任何動作。兩坦到自己半場最前面；現在要不要用無敵技能，要看這場選的是哪一種 P7 打法。"
     },
     "en": {
       "observe": "Dragons randomly take north-side halves; ice freezes and fire becomes Pyretic.",
@@ -1725,8 +1725,8 @@
       ]
     },
     "tc": {
-      "observe": "雙龍衝後還有龍落地判定，緊接著要傳最後一次毒。",
-      "why": "先到北側集合避開落地位置，但記得給最後兩個傳毒人留空間，其餘六人離他們遠一點。"
+      "observe": "雙龍俯衝結束後還會有落地攻擊。再接最後一次滅殺的誓言（傳毒）。",
+      "why": "先到北側集合躲兩龍落地，再讓兩位傳毒者有空間接近。其他六人保持距離，才不會一起吃到毒圈爆炸。"
     },
     "en": {
       "observe": "Following Cauterize, Touchdown resolves before the final Vow pass.",
@@ -1747,8 +1747,8 @@
       ]
     },
     "tc": {
-      "observe": "看兩條龍的剩餘血量，都要在這裡打掉。結束後還有兩次流血傷害跟轉場大團傷。",
-      "why": "別先打完一條才發現另一條血量太高。最後的團減跟護盾也得排好，覆蓋轉場的傷害。"
+      "observe": "看看兩隻龍的剩餘血量，都必須擊破。牠們倒下後還有兩次流血傷害，跟轉場的大範圍全隊傷害。",
+      "why": "如果先打死一隻，另一隻還有太多血，會來不及一起擊破。安排全隊減傷與護盾也要照顧到後面的兩次流血和轉場。"
     },
     "en": {
       "observe": "Both dragons must die, and the transition still contains bleed damage and a heavy raidwide.",
@@ -1783,8 +1783,8 @@
       ]
     },
     "tc": {
-      "observe": "注意王現在是在跟著主仇恨玩家站的位置轉喔，不是跟著那個玩家角色的面向。",
-      "why": "地火前維持王正北或正南，指定換坦要在讀條鎖定前完成。最後時間切前兩刀之後不要再換坦，其他人按王當下的前後判斷，才不會站錯側。"
+      "observe": "王頭朝哪邊？牠會朝主仇恨所在的位置轉，不是照那位玩家的角色自己面朝哪裡。",
+      "why": "地火前讓王朝正北或正南，需要換坦就在讀條方向固定前完成。最後時間切前兩刀之後保持現在主坦，不再換。其他人依王真正的前方、後方判斷方向。"
     },
     "en": {
       "observe": "The boss follows top enmity’s position, not that player’s character facing.",
@@ -1811,8 +1811,8 @@
       ]
     },
     "tc": {
-      "observe": "刀是哪個顏色？紅刀出、藍刀進。再找三處地火的首炸位置跟箭頭。",
-      "why": "等王背後那個首炸點炸完才進去，接著往背後外側撤。這樣就不用賭前方地火箭頭的組合。"
+      "observe": "看王手上的刀是什麼顏色：紅刀要出外圈、藍刀要進內圈。再找三處地火首炸點和箭頭。",
+      "why": "先等王背後那處火真的炸完，再走進剛炸過的區域，然後沿王背後往外退。這樣不必猜王前方所有地火箭頭的組合。"
     },
     "en": {
       "observe": "Red sword means out, blue means in. Three initial exaflare origins show subsequent travel.",
@@ -1856,8 +1856,8 @@
       ]
     },
     "tc": {
-      "observe": "先確認主仇恨、第二仇恨，以及離王最近的非坦。這三位會吃到不同攻擊和易傷。",
-      "why": "非坦照順序進去接最近刀，前一位退出才讓下一位進；雙坦每兩刀交接主仇，讓王面向維持穩定。"
+      "observe": "這三種攻擊會選主仇恨、第二仇恨、離王最近的非坦克，分別造成不同的傷害和易傷（下次被打更痛）。",
+      "why": "非坦克照分工一個個進去接最近的刀，上一位先退出，下一位才能進。兩坦每兩刀交換主仇恨，讓王面向不亂轉。"
     },
     "en": {
       "observe": "The top two enmity holders and closest non-tank receive distinct attacks and vulnerabilities.",
@@ -1918,8 +1918,8 @@
       ]
     },
     "tc": {
-      "observe": "先找場上三座塔，再看紅刀還是藍刀！第一擊幾乎跟刀一起，後續塔會一直打。第二、三輪可能用 116。",
-      "why": "首擊要同時站在自己的塔及火冰刀安區內，之後才留在塔中。332 跟 116 人數不同；116 兩坦分別全減跟無敵，不能混用兩套配置。"
+      "observe": "找三座塔，再看紅刀還是藍刀。第一下塔傷害與刀幾乎同時到；塔之後會繼續打。第二、三輪可能採 116。",
+      "why": "第一下要站在自己塔內、同時是刀打不到的地方。之後留在塔內。332 是 3、3、2 人，116 是 1、1、6 人；116 兩個坦克各單吃一塔，一位開足減傷、一位開無敵。兩套不能混用。"
     },
     "en": {
       "observe": "Three towers receive repeated hits, and the first overlaps the red/blue sword. Later cycles may use 116.",
@@ -1968,8 +1968,8 @@
       ]
     },
     "tc": {
-      "observe": "看三顆隕石先從哪裡爆，第一顆還要一起躲火冰刀。",
-      "why": "先遠離第一顆爆心又符合刀的安全範圍。之後每次等上一顆炸完，再向已炸的一側走，離下一顆遠一點。"
+      "observe": "找三顆隕石，確認先從哪顆爆炸。第一顆爆炸還會同時出火冰刀。",
+      "why": "先站得離第一顆爆心夠遠、同時符合刀的安全區。等第一顆炸完，往已炸過的一側走，離第二顆更遠；後面同樣依實際爆炸順序走。"
     },
     "en": {
       "observe": "Three proximity meteors explode sequentially; the first overlaps the fire/ice sword.",
@@ -2005,8 +2005,8 @@
       ]
     },
     "tc": {
-      "observe": "這裡是時間切的三座塔。每輪進塔的人會被處決，正常是撐不到第三波。",
-      "why": "照預先約好的犧牲順序踩塔，把近戰輸出保留到最後。沒分配到的人別進塔，太早倒下會少掉輸出。"
+      "observe": "三座塔是時間切（最後倒數）。每輪進塔的玩家會被處決，照正常站位不可能活過第三波。",
+      "why": "按照預先講好的犧牲順序，指定玩家進塔，其他人留著攻擊王，近戰輸出保留到最後。沒輪到你就不要進塔，不然會太早少一份輸出。"
     },
     "en": {
       "observe": "Enrage towers execute their occupants, with no normal survival through the third wave.",
@@ -2041,8 +2041,8 @@
       ]
     },
     "tc": {
-      "observe": "看看自己是 1～4 號的哪一個，再找場上的兩塔跟兩線。這輪踩塔的人和接線的人，號碼相差兩位。",
-      "why": "同號玩家照優先序從 A 順時針依次取位置，接線人要去沒塔的方向，線爆才不會掃進塔。原本帶線的等線被接走，其他人也不要穿線。"
+      "observe": "看自己身上是哪個數字，1 到 4 之間。場上兩座塔要人站進去，另有兩條線要人接住。每輪踩塔和接線的數字相差兩位。",
+      "why": "同號按團隊優先序，從 A 順時針找位置。拿線的兩位去沒有塔的方向，才不會讓爆炸打到塔。舊線持有人等線被下一個人接走再離開，其他人不要穿線。"
     },
     "en": {
       "observe": "Read your 1–4 order, two towers and two tethers; tether and tower numbers differ by two.",
@@ -2132,8 +2132,8 @@
       ]
     },
     "tc": {
-      "observe": "看第一個火扇往哪邊，決定兩組的起位；同號按順位分高低，再讀實際旋轉方向。注意腳下地火跟依數字到期的追蹤飛彈是不同判定。",
-      "why": "跟著旋轉安全帶走，輪到你接飛彈才往內出隊、從外回來；另外三位維持從王出發的線形分攤。地火會留下，不能回頭踩剛走過的路。"
+      "observe": "同數字的兩人依順位分兩組。先看第一個火扇朝哪邊，決定兩組起點；再看這輪順逆時針。腳下地火和依數字到期的飛彈是不同攻擊。",
+      "why": "跟著沒被扇形打到的安全帶轉。輪到自己飛彈時往內離隊，處理完從外回，另三人留在王到隊伍的直線上一起吃分攤。地火會留在剛才位置，不要從原路折返。"
     },
     "en": {
       "observe": "Same-number players split by priority. The first flame cone sets group sides and rotation is random. Floor puddles differ from numbered guided missiles.",
@@ -2175,8 +2175,8 @@
       ]
     },
     "tc": {
-      "observe": "這五次擴散波動砲會找最遠的兩位，非坦的波動砲則有兩批點名。",
-      "why": "所以雙坦一起去北外最遠的位置開無敵，六名非坦保留各自散開角度。兩種攻擊要分開，個人直線也別重疊。"
+      "observe": "五次擴散波動砲會打離王最遠的兩個人。非坦克也會在兩批內受到自己的直線波動砲。",
+      "why": "所以兩個坦克一起站北側最外圈，開無敵技能來承受傷害。其他六人各站自己的角度，把個人直線與坦克的攻擊分開，不讓它們重疊打人。"
     },
     "en": {
       "observe": "Five diffuse cannons aim at the farthest two, while non-tank lasers target two successive batches.",
@@ -2210,8 +2210,8 @@
       ]
     },
     "tc": {
-      "observe": "看兩隻王的防禦程式！它們會對最近四人賦予不能打另一王的狀態。",
-      "why": "分成各有一位坦克的兩組，王的仇恨和大家能打的目標才會穩定。坦克別讓自己接的傷害波及隊友。"
+      "observe": "防禦程式會讓每隻王對離自己最近的四人加上狀態。得到狀態的人不能傷害另一隻王。",
+      "why": "分成兩組，每邊有一坦克拉住一隻王，其餘打能被自己傷害的目標。兩個坦克也要把重擊朝隊伍外面引，不掃到同伴。"
     },
     "en": {
       "observe": "Firewall marks the four closest players to each boss, preventing them from damaging the other.",
@@ -2232,8 +2232,8 @@
       ]
     },
     "tc": {
-      "observe": "看看你的符號是 ○、×、△ 還是 □？每個都有另一位搭檔，身上的故障狀態也會影響之後你們要離多遠。",
-      "why": "同符號照團隊優先序找位置，高左低右。這樣每邊各有四種符號，稍後需要交換搭檔才容易找得到。"
+      "observe": "看看自己的符號是圓、叉、三角還是方框？每種符號有兩個人，你會有一位搭檔。身上的故障狀態決定之後你們要保持的距離。",
+      "why": "跟同符號的人比較隊伍約好的優先序，順位高站左，低站右。左右兩邊就會各有四種不同符號，後面需要換位時才能找到對面的搭檔。"
     },
     "en": {
       "observe": "Each symbol appears on two players; glitch type determines later distance requirements.",
@@ -2267,8 +2267,8 @@
       ]
     },
     "tc": {
-      "observe": "別只看其中一個分身！M 手上是劍還是盾？F 是杖還是腿？他們的攻擊會疊在一起。",
-      "why": "M 看劍就遠離、盾就靠近；F 杖避十字、腿找前後窄帶。兩個安區的交集才安全，這裡還不用找眼睛。"
+      "observe": "要同時看兩個分身喔。男歐米茄 M 手上是劍還是盾？女歐米茄 F 是杖還是腿？兩種攻擊都會打。",
+      "why": "M：劍要遠離、盾要靠近。F：杖要避開十字、腿要找前後窄帶。找到同時避開這兩招的一塊地方，就可以進去。這一段還不用找眼睛。"
     },
     "en": {
       "observe": "Read M sword/shield and F staff/blades; their areas overlap.",
@@ -2289,8 +2289,8 @@
       ]
     },
     "tc": {
-      "observe": "先找眼睛當新北，再看自己是中故障還是遠故障，還有個人圈跟光束。",
-      "why": "中故障用兩側同順序，遠故障的右組要倒過來拉長線。站對內外環或牆邊，既能避開光束，也不讓自己跟其他人的圈重疊。"
+      "observe": "先找場邊眼睛，把它的方向當新北。看看自己是中故障還是遠故障，這會限制你與同符號搭檔的距離；還有個人圈、光束要避。",
+      "why": "中故障兩側順序相同；遠故障右邊整組倒序，讓同符號搭檔距離變長。按狀態去對應的環或牆邊，既要避開光束，也要讓每個人的圈分開。"
     },
     "en": {
       "observe": "Use the eye as new north, with personal AoEs and Mid/Remote Glitch distances.",
@@ -2326,8 +2326,8 @@
       ]
     },
     "tc": {
-      "observe": "找找那三隻靠一起的男分身，這才是新北！再確認兩個聚光燈點名在哪邊，外面劍連擊只留下缺口。",
-      "why": "兩個人如果都在同一側，較南的點名者要跟對側同符號的人交換，讓兩邊都能四人分攤。接著用擊退進正確缺口，同時保持故障要求的距離。"
+      "observe": "找三個靠在一起的男分身，它們是這次的新北。看看兩個聚光燈點名在哪一側，外圍劍連擊會只留下安全缺口。",
+      "why": "如果點名一左一右，就能各四人分攤。如果都在一側，較南的點名者和對面同符號的人交換，讓兩邊各一個點名。借擊退去缺口，還要保持中／遠故障要求的距離。"
     },
     "en": {
       "observe": "Two Spotlight targets appear; three clustered M clones define new north and outer blade circles leave gaps.",
@@ -2365,8 +2365,8 @@
       ]
     },
     "tc": {
-      "observe": "觀察天箭會朝一個隨機玩家方向射出，對角的分身也會伸出給坦克的連線。",
-      "why": "先疊引天箭，MT 截上半線、ST 截下半線，把大扇形引到場外。其他人留在安區，不要太早散開亂帶天箭方向。"
+      "observe": "天箭會朝隨機玩家方向射出；對角分身還會伸出兩條連線，要由坦克走進連線接走。",
+      "why": "大家先站在一起，讓天箭朝同一處瞄準，等鎖定再躲。主坦 MT 截上半線、副坦 ST 截下半線，帶著扇形朝場外；其他人留安全區，不要太早散開把天箭引歪。"
     },
     "en": {
       "observe": "Sagittarius Arrow aims at a random player; diagonal clones produce tank tethers.",
@@ -2402,8 +2402,8 @@
       ]
     },
     "tc": {
-      "observe": "盾連擊會在最近兩人中挑一位，之後的能量投射要由最近者引分攤。看這次到底是哪個坦克被盾打到。",
-      "why": "雙坦先分開引盾，吃到盾擊的有易傷要離隊，另一坦進七人分攤。隕石要靠全隊一起減傷撐下來。"
+      "observe": "盾連擊會從最近兩位中選一位。之後能量投射會找最近的人分攤。確認哪位坦克吃到盾擊。",
+      "why": "兩個坦克先分開讓盾選。被盾打到的人身上的易傷會讓下一次傷害變痛，所以離隊；另一個坦克和其餘六人一起吃七人分攤。隕石靠全隊減傷一起撐過去。"
     },
     "en": {
       "observe": "Beyond Defense selects one of the two nearest; Pile Pitch then stacks on the nearest.",
@@ -2438,8 +2438,8 @@
       ]
     },
     "tc": {
-      "observe": "看看擴張環從中心往外推的順序，兩批手臂不會一起炸。最後要看身上是紫圈、白圈還是無狀態。",
-      "why": "先等第一批炸掉才進原本它的範圍躲第二批，別抄近路穿持續傷害的中心。白圈找無狀態搭檔一起移動，紫圈保持分散，最後判定會一起來。"
+      "observe": "看中心往外炸的一圈圈環，兩批手臂會先後炸，不是一次全炸。最後認身上的狀態：紫圈、白圈，或沒有圈。",
+      "why": "等第一批手臂爆完再到它原本的地方躲第二批，不要經過仍會打人的中心。白圈是兩人分攤，找沒狀態的人一起走；紫圈是單人圈，要彼此分開。這些最後會一起判定。"
     },
     "en": {
       "observe": "Expanding rings and two staggered arm waves overlap with final purple spreads and white pairs.",
@@ -2473,8 +2473,8 @@
       ]
     },
     "tc": {
-      "observe": "兩王運動會後的宇宙記憶，是團傷跟輸出檢查，這次不是個人分散點名。",
-      "why": "集中方便吃盾和補血，也準備轉場後重新看身上的隨機狀態。團傷不要誤當成要散開躲的攻擊。"
+      "observe": "兩王運動會之後，宇宙記憶是全隊都會受傷的團傷，也要檢查輸出是否足夠。這時沒有個人散開點名。",
+      "why": "先集合同時拿到補血、盾和團減。準備轉場後重新看自己身上的隨機狀態，不要把這次團傷誤當成要散開來躲的攻擊。"
     },
     "en": {
       "observe": "Cosmo Memory follows the synergy mechanics as raidwide damage and a damage check.",
@@ -2511,8 +2511,8 @@
       ]
     },
     "tc": {
-      "observe": "先看你拿到的是大圈、藍線、分攤還是紅綠線！再看看毒是紅是藍，這輪同色的塔在哪裡？",
-      "why": "大圈去同色塔外側、分攤去同色塔內側，連線的人照身份去承傷。第四輪紅綠線例外，要改吃小圈分攤，才能保留免疫應付最後的嚴重錯誤。"
+      "observe": "先讀自己的身份：大圈、藍線、分攤、紅綠線。再看毒的顏色是紅或藍，現在同色的塔在哪邊？塔不一定每次都在原地。",
+      "why": "拿大圈者去同色塔外側，紅綠線去吃大圈；拿分攤者去同色塔內側，藍線去一起吃小圈。第四輪例外：紅綠線改吃小圈，才會保留能擋最後嚴重錯誤傷害的修復免疫。"
     },
     "en": {
       "observe": "Four roles rotate: defamation, remote tether, stack and local tether. Read rot color; tower locations can change.",
@@ -2550,8 +2550,8 @@
       ]
     },
     "tc": {
-      "observe": "塔打完之後，先確認自己要找哪個同伴傳毒！毒是碰到正確的人才傳走，碰錯顏色還會被覆蓋。",
-      "why": "紅綠線要接大圈的毒、藍線接分攤的毒，接完就分開。這樣會輪到你做下一種身份；如果已是第四輪，就不再傳毒了。"
+      "observe": "塔打完後，確認該找誰傳毒。毒是一個能靠接觸交換的狀態，不是自動給你；摸錯另一種顏色，還會把毒改掉。",
+      "why": "紅綠線的人去碰大圈毒持有人，藍線的人去碰分攤毒持有人。傳完就分開，下一輪你會換一種身份。第四輪已經不用再傳了。"
     },
     "en": {
       "observe": "Rot transfers by touching the correct holder after towers, not automatically; touching the other color can overwrite it.",
@@ -2607,8 +2607,8 @@
       ]
     },
     "tc": {
-      "observe": "看你的線是哪一種：藍線要拉遠才斷，紅綠線卻要靠近才斷。每次斷線會有團傷，舊毒到期也會爆。",
-      "why": "前三輪先斷藍再斷紅綠，第四輪把順序反過來。這樣會分開兩次團傷；有舊毒的人再和隊友拉開，別讓毒爆撞到其他人。"
+      "observe": "看看你身上的線是哪種。藍線要和搭檔距離夠遠才會斷；紅綠線剛好相反，要靠近才會斷。斷線全隊會受傷，舊毒到期還會炸。",
+      "why": "前三輪先斷藍線、再斷紅綠線。第四輪順序倒過來。兩次傷害要分開，補血才來得及；舊毒還在的人和隊友保持距離，別把爆炸帶到他們身上。"
     },
     "en": {
       "observe": "Stretch remote tethers; bring local tethers close. Each break deals raidwide damage, and expired rot explodes.",
@@ -2629,8 +2629,8 @@
       ]
     },
     "tc": {
-      "observe": "看王往哪半邊射，還要留意哪三人有小電視！你身上如果有電視，亮的那側才是射擊方向。",
-      "why": "莫古力鏡像換邊是根據這次安區分配，讓王和三台小電視各掃兩個人。個人圈之間要留距離，角色面朝哪裡不等於電視的亮側。"
+      "observe": "王會射半個場地，另外有三位玩家身上亮小電視。自己如果有電視，看看亮的是哪一側，那一側才會射光。",
+      "why": "莫古力鏡像法會根據王這輪打哪半邊，讓大家左右換到對應位置。王和三台小電視都要各打中兩個人，而且每個人身上的圓要分隔。不要只用角色面向判斷電視亮側。"
     },
     "en": {
       "observe": "The boss and three players each fire a half-plane; a player’s lit monitor side determines the shot.",
@@ -2664,8 +2664,8 @@
       ]
     },
     "tc": {
-      "observe": "現在王會再放一次溢位大圈，要靠 Hello World 留下的修復免疫擋掉。",
-      "why": "還記得第四輪紅綠線為什麼要改吃分攤嗎？就是為了這時候還有免疫，避免小電視前先失去保護。"
+      "observe": "現在王會再放一次溢位大圈，類似 Hello World 的大圈傷害。要靠前面留下、能抵抗這一下的修復免疫。",
+      "why": "所以第四輪紅綠線不能再吃大圈，要改吃小圈分攤，才不會先消耗修復免疫。這樣到這裡還有免疫，才能活著接小電視。"
     },
     "en": {
       "observe": "Critical Error repeats defamation damage using the repair immunity from Hello World.",
@@ -2686,8 +2686,8 @@
       ]
     },
     "tc": {
-      "observe": "看離子流出的讀條！是小電視後這階段最後的輸出檢定。",
-      "why": "王得在讀條完以前倒下。模擬器可以練跑位，不代表實戰的輸出已經達標了喔。"
+      "observe": "看離子流出讀條。這是小電視後本階段最後一個輸出檢查。",
+      "why": "需要在讀條結束前把王的血打完。模擬器只能確認你練習過站位，不會真的測試你實戰的攻擊傷害是否達標。"
     },
     "en": {
       "observe": "Ion Efflux is the phase’s terminal damage check.",
@@ -2718,8 +2718,8 @@
       ]
     },
     "tc": {
-      "observe": "看每個人的八方位置，波動砲會從王朝你們當下站的位置射八條線，還會記住那個方向再射一次。",
-      "why": "八方分開得夠遠，射線才不會互撞。等首擊方向鎖定就離開原來那條線，不要原地等延遲的第二發。"
+      "observe": "王的波動砲會對你們八個人當下站的位置各射一條直線，記住這八個方向，等一下還會朝原方向再射一次。",
+      "why": "先在各自八方分開，別把兩條射線引到太近的方向。第一下引導方向鎖定後移開原本的直線，不要原地等第二發打過來。"
     },
     "en": {
       "observe": "Wave Cannon fires eight lines at actual player positions, then remembers those directions for delayed repeats.",
@@ -2763,8 +2763,8 @@
       ]
     },
     "tc": {
-      "observe": "留意延遲波動砲會朝前面引導的方向再射，再看這次兩個隨機的分攤點名在哪兩邊。",
-      "why": "C 左右的缺口各留四人分攤。如果兩個點名在同一側，就讓較南的點名者跟對面組的末位換位，每條線仍然四人，不能互撞。"
+      "observe": "剛才引出的八條波動砲還會延遲重射；現在再看兩個隨機的分攤點名分別在哪。",
+      "why": "在南 C 點左右的缺口，各有四人一起承受一條分攤。如果兩點都同側，較南的點名者和對側最後一位換位置。確保每條線各四人，也不要讓兩條分攤互撞。"
     },
     "en": {
       "observe": "Delayed cannons reuse prior bait lanes; two random stack targets require separate groups.",
@@ -2804,8 +2804,8 @@
       ]
     },
     "tc": {
-      "observe": "看擴散環現在炸到哪一圈？它會由內往外一圈圈炸，當中也有波動砲引導跟分攤。",
-      "why": "只有已經炸過的帶才可以穿回去。第二輪在外側先引導再往內，第三輪分攤完才進已炸的中央，別踩太早。"
+      "observe": "擴散環像一圈一圈從裡向外爆炸，中間還會穿插波動砲的引導直線和分攤。先確認哪一圈已經爆完，再決定要走哪。",
+      "why": "只有剛炸完的地板才安全走回去。第二輪要先在外側引導再往內走；第三輪先完成分攤，再走到剛炸完的中心。不要太早踩仍會爆的環。"
     },
     "en": {
       "observe": "Expanding rings resolve from inside to outside, overlapping Wave Cannon baits and stacks.",
@@ -2826,8 +2826,8 @@
       ]
     },
     "tc": {
-      "observe": "三輪波動砲結束後，注意王的藍屏讀條會檢查剩餘血量。",
-      "why": "跑位正確只是第一步，還要完成實戰輸出目標。模擬器沒有真的算你打出的傷害量。"
+      "observe": "三輪波動砲後王會讀藍屏，檢查自己的血量剩多少。",
+      "why": "如果站位都對，但沒在實戰讀條完前把血量打到要求，還是不會過關。這個模擬器沒計算玩家真的打了多少傷害。"
     },
     "en": {
       "observe": "Blue Screen checks boss HP after three Wave Cannon rounds.",
@@ -2852,8 +2852,8 @@
       ]
     },
     "tc": {
-      "observe": "先把眼睛當成北方；看看自己是綠線還是藍線，拳頭又是什麼顏色。綠線靠甲蟲，藍線靠 Final。",
-      "why": "藍線拉遠會斷、綠線要靠近才斷，內藍線先斷。拳頭同色才讓外組換位，異色才能互撞。別一次斷太多線，易傷會重疊。"
+      "observe": "先把眼睛方向當相對北，綠線玩家往甲蟲形態，藍線往 Final 形態。再看自己的拳頭什麼顏色。",
+      "why": "藍線拉遠會斷，綠線靠近才會斷；內側藍線先斷。兩拳頭同色才讓靠外組互換位置，目標是讓異色拳相撞。斷線會讓人帶易傷，也就是下一擊更痛，所以不能一次斷太多。"
     },
     "en": {
       "observe": "Use the eye as north, green tethers toward Beetle and blue toward Final, and inspect fist colors.",
@@ -2899,8 +2899,8 @@
       ]
     },
     "tc": {
-      "observe": "留意六支手臂朝誰瞄準，它們取當下離自己最近的人引導，再沿箭頭方向旋轉。",
-      "why": "按組別把手臂引朝外，等方向固定才跟著旋轉方向躲雷射。路上還得避開拳頭的爆炸點，不要穿過去。"
+      "observe": "看六支手臂的攻擊要朝哪邊射。每支手臂會瞄準離自己最近的玩家，然後按照箭頭方向旋轉。",
+      "why": "照自己組別站外側，讓攻擊瞄向場外。等瞄準方向固定，才沿旋轉方向走來閃雷射。也要避開拳頭爆炸所在的位置，不要穿過去。"
     },
     "en": {
       "observe": "Six arms snapshot their nearest baiter and then rotate along their arrows.",
@@ -2925,8 +2925,8 @@
       ]
     },
     "tc": {
-      "observe": "看 M 附近誰被盾連擊打到，接著還有三人分攤跟兩道依面向打出的半面小電視。",
-      "why": "被盾打到的離群，身上有易傷不適合再吃一次；另外三位藍線去分攤。小電視要確認亮側，對準指定的兩位綠線承傷。"
+      "observe": "先看男分身 M 的盾連擊打到誰，後面還有三人分攤以及兩道會打半個區域的小電視。",
+      "why": "挨盾擊的人身上有易傷，下次受傷會更痛，所以先離隊。其他三位藍線玩家聚在一起吃分攤。電視則要看亮的那半邊，讓它射向指定的兩個綠線玩家。"
     },
     "en": {
       "observe": "Beyond Defense selects a nearby player, followed by a three-player stack and two directional monitor shots.",
@@ -2951,8 +2951,8 @@
       ]
     },
     "tc": {
-      "observe": "如果你身上是綠線，這裡要注意：靠近就會斷。斷線跟世界傳遞都可能讓人帶易傷。",
-      "why": "內綠線照時序靠近斷掉；長綠線要等世界傳完、易傷也消掉才靠近。不要讓同一個人在易傷時重複承受傷害。"
+      "observe": "如果你身上是綠線，記住和對方靠近才會斷。每次斷線、世界傳遞的爆炸都可能讓人帶易傷（下次挨打更痛）。",
+      "why": "內側綠線先照順序靠近斷掉。長綠線等世界兩次傳遞都完成、易傷消失之後才靠近。這樣同一個人就不會帶著易傷連續吃兩次攻擊。"
     },
     "en": {
       "observe": "Green tethers break through proximity and both breaks and world bounces can leave vulnerabilities.",
@@ -2973,8 +2973,8 @@
       ]
     },
     "tc": {
-      "observe": "看甲蟲是往哪一側掃射，另一半才安全！再認清近遠世界，距離每跳都是根據上一個被打的人重新算。",
-      "why": "把六個承接角色排成符合最近／最遠的接力順序，還有兩位要保持不吃世界。這樣下一運的層數分配才會成立。"
+      "observe": "先看甲蟲身形的王往哪半邊掃射，另一半才安全。近／遠世界是會在人與人之間傳兩次的傷害：每次從上一位挨打的人計算新的最近或最遠。",
+      "why": "安排要接世界的六人，讓距離順序符合兩條接力線：近世界找最近，遠世界找最遠。還有兩位故意不吃世界，下一運才會有正確的潛能量層數分配。"
     },
     "en": {
       "observe": "Beetle’s Swivel Cannon determines the safe half; each Near/Distant World bounce measures from the previous victim.",
@@ -3010,8 +3010,8 @@
       ]
     },
     "tc": {
-      "observe": "看看你的符號跟點名狀態，在六個點名中會有兩組雙點、兩組單點；再讀自己的中／遠故障。",
-      "why": "照符號行跟這次點名分配八個角度，保持故障該有的距離。雷射才能分開，也讓大家之後有固定的塔位參考。"
+      "observe": "看自己的符號和點名。每種符號有兩人，六個點名形成兩組雙點（兩人都被點），兩組單點（一人被點）。再看看中／遠故障，決定要離搭檔多遠。",
+      "why": "按照符號所在行和點名分到八個角度。這樣每條雷射才會朝不同方向，也會讓每個人有固定的參考位置找後面的塔。距離要符合自己的故障狀態。"
     },
     "en": {
       "observe": "Two players share each symbol; six markers create two double-marked and two single-marked pairs, with Mid/Remote Glitch.",
@@ -3036,8 +3036,8 @@
       ]
     },
     "tc": {
-      "observe": "還記得自己剛才的八方位置嗎？轉到兩個場標之間，再找附近的單人、雙人塔，有的塔會在半格位置。",
-      "why": "先看相鄰兩標附近、雙人塔優先，再借強制擊退落進塔。你後面的塔不一定是假塔，可能是別人需要的。"
+      "observe": "找自己剛才八方的位置。順時針轉 22.5 度，到兩個場標中間，再看看附近的塔要求一人還是兩人；有些塔就在兩標之間。",
+      "why": "先找相鄰兩個場標附近的塔，優先選需要兩人的。借強制擊退落進選好的塔。你正後方的塔是你不用去的，不表示它是假塔，可能正是隊友要踩的。"
     },
     "en": {
       "observe": "Rotate from the original eight-way spot between markers. Towers require one or two players and some sit between markers.",
@@ -3099,8 +3099,8 @@
       ]
     },
     "tc": {
-      "observe": "先確認你身上的潛能量幾層、是不是世界點名，再找 F 在哪以及背環雷射往哪轉。",
-      "why": "一層又沒世界的人按標記分工，其中兩人引臂但不接世界，把接力留給需要補層的人。邊轉也要邊看 F 是腿還是杖。"
+      "observe": "看你身上的潛能量（層數）是多少，有沒有近／遠世界點名。再找女分身 F 的位置、背環雷射的旋轉方向。",
+      "why": "一層、沒有世界點名的人照各自標記分工。其中兩位專門把手臂雷射朝外引，不接世界；把傳遞攻擊留給真正需要補層的人。轉動時還要同時躲女分身的腿或杖攻擊。"
     },
     "en": {
       "observe": "Read Dynamis stacks, worlds, F position and rear laser rotation.",
@@ -3136,8 +3136,8 @@
       ]
     },
     "tc": {
-      "observe": "別只讀最先出來的男女分身！第二組在第一組判定前就已經看得到，還有中央 Final 的擴散砲。",
-      "why": "先記好兩組安區，等第一組真的判定完才換去第二組。每次都得同時符合男女分身和中央砲的安全交集。"
+      "observe": "兩組對角的男女分身會接著攻擊。第一組還沒判定前，第二組就看得見；最後型態 Final 的中央擴散砲也要躲。",
+      "why": "先準備好兩次的安全位置。不要提早走第二個，等第一組打完才換過去。每次都要站在男、女分身和中央砲都打不到的共同安全區。"
     },
     "en": {
       "observe": "Two diagonal M/F sets appear in sequence, with the second visible before the first resolves, plus Final’s diffuse cannon.",
@@ -3162,8 +3162,8 @@
       ]
     },
     "tc": {
-      "observe": "三傳要看麻將 1／2 跟自己潛能量幾層。到四傳時未滿三層的才承接世界，兩名滿層的去接甲蟲線。",
-      "why": "未來要帶世界點名的人不能提早補滿第三層。四傳滿三層的人把甲蟲線拉到兩側，其餘六位照距離接力，不能再讓已滿層的多吃一次。"
+      "observe": "三傳時看看自己有沒有麻將 1／2 和潛能量層數。四傳要讓未滿三層的人接世界（每跳能補層數的爆炸），兩名已三層的人去接甲蟲連線。",
+      "why": "還沒輪到擔任世界點名的人不能太早拿滿三層。四傳已滿層者把線接走往兩側拉開，另外六人按照近／遠世界要求的距離接力，才不會讓已滿的人再吃一次。"
     },
     "en": {
       "observe": "Third pass reads first/second world order and Dynamis; fourth reserves worlds for players below three stacks while two three-stack players take Beetle tethers.",
@@ -3230,8 +3230,8 @@
       ]
     },
     "tc": {
-      "observe": "注意世界的第一個大圈會在原點名人身上爆。接著兩次傳遞是重新從上一位被打的人算最近或最遠。",
-      "why": "每個接力點都得保持正確距離順序，站定又不撞圈。讓需要補層的人只吃一次，別提前靠近或誤接另一條世界。"
+      "observe": "世界先在最初點名的人身上炸一個大圈。下一次從剛被打的人再選最近或最遠者，總共傳兩跳，不是一直從最初點名的人計算。",
+      "why": "讓指定接手的玩家維持正確的遠近順序，站定彼此不要撞圈。應該補層的人每人只吃一下，不要提前靠近傳遞者，也別搶走另一條世界的攻擊。"
     },
     "en": {
       "observe": "Worlds first explode at their marked starters, then bounce twice to the nearest or farthest from the previous victim.",
@@ -3252,8 +3252,8 @@
       ]
     },
     "tc": {
-      "observe": "四傳結束後看看自己的潛能量，也看看隊友：八個人都應該剛好三層。",
-      "why": "P6 需要每個人的增益跟 LB 回復能力，這時候如果有人漏層，進 P6 再怎麼跑位都補不回來。"
+      "observe": "第四次世界傳遞結束後，看看你自己的潛能量，再看其他人的：八個人應該剛好都是三層。",
+      "why": "P6 要用這些狀態轉化成增益，使用極限技（LB）時還需要它提供回復能力。如果有人少一層，進下一階段後再跑位也補不回來。"
     },
     "en": {
       "observe": "After four passes, all eight should have exactly three Dynamis stacks.",
@@ -3274,8 +3274,8 @@
       ]
     },
     "tc": {
-      "observe": "注意宇宙記憶的讀條，這一下是致命級團傷；P5 累積的三層潛能會在這時轉化。",
-      "why": "坦克 LB3 跟護盾一起保護隊伍。後面首次使用 LB 的回復能力來自前面三層都拿對了，不是想按就能一直有 LB。"
+      "observe": "注意宇宙記憶讀條，這招會打全隊很重的傷害。P5 存好的三層潛能量在這裡會轉成增益。",
+      "why": "用坦克三級極限技（LB3）和護盾一起保護大家。後面每位玩家首次使用 LB 的回復能力，來自自己前一階段拿滿三層，而不是按完 LB 就一定會一直有 LB。"
     },
     "en": {
       "observe": "Cosmo Memory is lethal raidwide damage, and P5’s three stacks transform.",
@@ -3298,8 +3298,8 @@
       ]
     },
     "tc": {
-      "observe": "看閃光風現在會打誰：主仇恨與離王最遠的玩家各吃一個小圈，兩圈不要重疊。",
-      "why": "ST 到外側成為最遠的人；其他人比 ST 靠近王又避開兩坦。閃光風可是無視坦克無敵的，記得個人減傷跟補滿血。"
+      "observe": "閃光風會選兩位：現在王主要攻擊的人（主仇恨）和離王最遠的人，各會吃到一個小傷害圈。兩圈不能重疊。",
+      "why": "副坦 ST 站外側成為最遠的人。其他六人比 ST 更靠近王，又別貼兩坦。這招就算開坦克無敵也會受傷，所以要用減傷技能、補滿血。"
     },
     "en": {
       "observe": "Flash Gale targets top enmity and the player farthest from the boss with separate small AoEs.",
@@ -3342,8 +3342,8 @@
       ]
     },
     "tc": {
-      "observe": "注意最先出現的天箭預兆！十字從裡往外、外圈從外往裡，二者會交錯；第一套決定你的起始安全帶。",
-      "why": "等真正首擊判定才穿進剛炸的帶，依實際先後穿、停。第二次天箭途中還有八方雷射，別照搬第一次的全隊集合路線。"
+      "observe": "仔細看第一個出現的天箭預兆。十字形的地火會由中間向外走，外圈形的會由外面往內走；兩套交錯爆，最先出現的是起始安全區依據。",
+      "why": "等第一發真的炸完，才穿進剛才炸過的地方，照實際爆炸順序穿、停。第一輪除主坦外一起走，第二輪同時要八方分開引雷射，不能照搬第一輪的集合路線。"
     },
     "en": {
       "observe": "Cosmo Arrow alternates two patterns: cross outward and perimeter inward. The first telegraph sets the starting safe lane.",
@@ -3379,8 +3379,8 @@
       ]
     },
     "tc": {
-      "observe": "留意宇宙龍炎的距離判定：離王最近的兩位各吃爆坦，最遠的人會引六人分攤。",
-      "why": "雙坦進王圈內互相拉開，六人留外側集合。這招是按當下實際距離選人，站錯遠近就會換人被打。"
+      "observe": "宇宙龍炎依距離選人。最近的兩位會各吃一個重坦克攻擊，離王最遠的人會引六人一起吃的分攤。",
+      "why": "所以兩坦進王圈而且互相拉開，另外六人在外側集合。它不是依你的職業選誰受傷，而是實際站的位置；如果非坦克比兩坦更近，就可能被重擊打到。"
     },
     "en": {
       "observe": "Cosmo Dive targets the two closest with separate tankbusters and the farthest with a six-person stack.",
@@ -3429,8 +3429,8 @@
       ]
     },
     "tc": {
-      "observe": "先找場邊第一個箭頭，看看接下來哪方向旋轉。地火跟玩家無關會自己往內推進，黃圈則記下你們當時的位置再炸。",
-      "why": "全隊先往反旋轉方向放前兩圈，再轉方向跟地火移動。每次等黃圈落點確定才離開，提前散開可能把後面的路封住。"
+      "observe": "先看場邊出現的第一個箭頭、之後往哪邊旋轉。地火會自己往內推；黃圈則記下實際玩家的位置，延遲爆炸，不是一路追著人。",
+      "why": "全隊先朝旋轉的反方向放好前兩圈，再轉方向跟地火走。每次黃圈落點確認才搬離，才不會把黃圈放在下一個要走的安全位置，堵住隊友的路。"
     },
     "en": {
       "observe": "Identify the first outer arrow and rotation. Exaflares advance independently, while yellow puddles snapshot player positions and detonate later.",
@@ -3466,8 +3466,8 @@
       ]
     },
     "tc": {
-      "observe": "看波動砲的兩批點名，每次四個。王會朝該批玩家當下的方向發射線。",
-      "why": "兩批都留在自己的八方。就算第一批已經打到你，也要等第二批判定完再回集合，別穿進別人的射線。"
+      "observe": "波動砲分兩批，每批四人；王會射向被點的人當時站的方向。",
+      "why": "兩批都守各自的八方位置。第一批就算已經射到你，也要等第二批判定結束才集合，不然可能跑進別人的射線。"
     },
     "en": {
       "observe": "Wave Cannon picks four targets in each of two batches and shoots from the boss toward their actual directions.",
@@ -3488,8 +3488,8 @@
       ]
     },
     "tc": {
-      "observe": "這次波動砲是直線分攤，最前面的兩個人會吃特別重的傷害。",
-      "why": "我們去南 C 排成一直線，兩坦擋在最前面，六位非坦在後。先減傷、把血補滿，千萬不要讓非坦比坦克更前。"
+      "observe": "這次波動砲是排一直線共同承受的分攤。離王最近、排最前面兩個人會受到特別重的傷害。",
+      "why": "到南側 C 點排成一條線，兩位坦克在最前、另外六人在後面。坦克先開減傷，全隊補滿血。不要讓非坦克排到兩坦前面，會被更重的傷害打到。"
     },
     "en": {
       "observe": "The first two players in the Wave Cannon line stack take heavier hits.",
@@ -3533,8 +3533,8 @@
       ]
     },
     "tc": {
-      "observe": "中央黃圈落下後還有兩輪個人隕石，每輪分兩批點名；看看場上的南北大隕石跟小隕石。",
-      "why": "中央一起引黃圈後散回八方，記得 MT 和 D3 要交換。每批都保持分散，不要第一批沒點到自己就提早回中心。"
+      "observe": "中央黃圈落下後，還有兩輪個人隕石點名；每輪分兩批四人。也會有場上的南北兩顆大隕石和小隕石。",
+      "why": "先在中央集合引黃圈，再八方散開。這個機制 MT 和 D3 的位置要交換。每批點名都要維持分散，不管第一批有沒有點你，都別太早回人群。"
     },
     "en": {
       "observe": "After central puddles, two rounds of personal meteors each mark two batches, alongside two large meteors and smaller ones.",
@@ -3568,8 +3568,8 @@
       ]
     },
     "tc": {
-      "observe": "看看小隕石分布跟南北兩顆大隕石的位置，這次需要 LB 的範圍來一起處理。",
-      "why": "法系 LB3 轟中央蓋到小隕石；D3 從 A 朝 C 用遠敏 LB3，射線才會貫穿南北兩顆大隕石。別亂換到打不到兩顆的位置。"
+      "observe": "看小隕石聚在一起，而且南北各有一顆大隕石。需要利用極限技（LB）的形狀一起打擊。",
+      "why": "法系輸出用三級 LB 打中央，範圍能同時打到小隕石。D3 用遠敏三級 LB，從 A 點朝 C 點射，直線才會同時穿過南北兩顆大隕石。不要改角度而打漏其中一顆。"
     },
     "en": {
       "observe": "Small meteors need area damage while two large meteors lie north/south.",
@@ -3603,8 +3603,8 @@
       ]
     },
     "tc": {
-      "observe": "確認 D3 身上有沒有距離衰減點名。這一輪有三個隨機距離衰減和五人分攤，D3 可能還在遠敏 LB 動畫裡不能馬上走。",
-      "why": "D3 有點就留 A，另外兩個去 B／D，五人去 C；D3 沒點就五人去 A，其餘去 B／C／D。三個衰減點彼此要拉遠。"
+      "observe": "看看 D3 有沒有距離衰減點名（離開爆心越遠、傷害越小）。本輪隨機三個衰減和一個五人一起吃的分攤。D3 可能還在遠敏 LB 動畫中，來不及移動。",
+      "why": "D3 有衰減點名：留在 A，另外兩個去 B、D，其他五人去 C 分攤。D3 無點名：五人改在 A，另外三位去 B、C、D。三個個人距離衰減互相拉遠，降低彼此承受的傷害。"
     },
     "en": {
       "observe": "Three proximity markers overlap a five-person stack while D3 may be animation-locked after ranged LB.",
@@ -3644,8 +3644,8 @@
       ]
     },
     "tc": {
-      "observe": "看魔數讀條，這招先打致命級團傷，打完身上才會出現即死狀態！",
-      "why": "先用坦克 LB3 撐住；確定即死狀態出現才由補師按治療 LB3 解掉。莫古力順序 MT→H1→ST→H2，避免同時把 LB 浪費掉。"
+      "observe": "看魔數的讀條！先打一次可能致死的全隊傷害，真正打完後身上才會出現即死狀態。",
+      "why": "先由坦克開LB3（三級極限技） 撐過傷害。等即死狀態出現，才由補師開治療LB3（三級極限技） 清除。莫古力順序是 MT 主坦→H1→ST 副坦→H2，不要兩人一起花掉 LB。"
     },
     "en": {
       "observe": "Magic Number first deals lethal raidwide damage and then applies a Doom-like status.",
@@ -3666,8 +3666,8 @@
       ]
     },
     "tc": {
-      "observe": "兩次魔數都處理完後，王就會進最後的輸出檢定。",
-      "why": "把剩下的 LB 跟減傷照分工用好，狂暴前把王打倒。跑位通關並不等同實戰的輸出一定達標。"
+      "observe": "兩次魔數（大團傷加即死狀態）都處理完，就剩最後的輸出關卡。",
+      "why": "把剩下的極限技（LB）和減傷照分工用完，狂暴前擊倒王。跑位全都正確是必要條件，但實戰還需要足夠的輸出傷害。"
     },
     "en": {
       "observe": "The final damage check follows both Magic Numbers.",

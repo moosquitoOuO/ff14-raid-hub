@@ -2,7 +2,7 @@
 // movement, targets, decisions, mode, and the Continue handler.
 const families={tea:'tea-uwu',uwu:'tea-uwu',fru:'fru',dsr:'dsr-top',top:'dsr-top',m5s:'mmw',m6s:'mmw',m7s:'mmw',m8s:'mmw'};
 const loaders=new Map(),cards=new WeakMap();
-const labels={observe:'先看什麼',why:'為什麼這樣處理',action:'現在怎麼走',previous:'上一步',next:'下一步',pause:'時間已暫停',loading:'正在載入機制解說…',unavailable:'機制詳解暫時無法載入，以下仍是原有走位提示。',unmatched:'這個提示暫未配對到機制詳解，以下保留原有走位提示。',diagram:'攻略圖例',schematic:'攻略示意圖，並非本次隨機點名或實際畫面。',enlarge:'放大圖例',closeDiagram:'返回機制解說',diagramFailed:'圖例暫時無法載入，文字解說仍可使用。',scrollDiagram:'放大圖例，可捲動查看'};
+const labels={observe:'先看什麼',why:'為什麼這樣處理',action:'現在怎麼走',previous:'上一步',next:'下一步',pause:'時間已暫停',loading:'正在載入機制解說…',unavailable:'機制詳解暫時無法載入，以下仍是原有走位提示。',unmatched:'這個提示暫未配對到機制詳解，以下保留原有走位提示。',diagram:'攻略圖例',schematic:'攻略示意圖，並非本次隨機點名或實際畫面。',enlarge:'放大圖例',closeDiagram:'返回機制解說',diagramFailed:'圖例暫時無法載入，文字解說仍可使用。',scrollDiagram:'放大圖例，可捲動查看',scrollMore:'往下捲動查看更多'};
 export function lessonRoute(path,phase=''){
  const parts=path.split('/').filter(Boolean),i=parts.lastIndexOf('sims'),w=parts.lastIndexOf('workshop');
  let raid,id;
@@ -68,6 +68,28 @@ export function liveLessonLine(route,locale,context){
   return '看頭上！你是 '+context.number+' 號欸，這次要按自己的骰號分工，不是按職能喔。';
  return '';
 }
+// Compose a natural greeting from the exact already-displayed mechanic title,
+// not from hidden engine details. This never changes the title identity used
+// to select a lesson and does not infer a marker, assignment, or random state.
+export function spokenObservation(title,voice,observe,locale){
+ const lines=[voice,observe].filter(Boolean),body=lines.join('\n\n');
+ if(locale!=='tc'||typeof title!=='string'||!title.trim())return body;
+ let name=title.trim().replace(/^第\s*\d+\s*\/\s*\d+\s*段\s*[｜|]\s*/,'');
+ const roleMatch=name.match(/^(MT|ST|H[12]|D[1-4])\s*[·・｜|：:]\s*/i);
+ const role=roleMatch?.[1]?.toUpperCase()||'';
+ if(roleMatch)name=name.slice(roleMatch[0].length);
+ name=name.replace(/[。！？!?]+$/,'').trim();
+ // Generic movement prompts already have their current, specific reason in
+ // the actual spoken copy. No fake mechanic name or extra filler.
+ if(!name||['下一個站位','準備就緒'].includes(name))return role&&!body.startsWith(role)?role+'，'+body:body;
+ const compact=s=>s.toLowerCase().replace(/[\s·・：:｜|、，。！？!?「」的]+/g,'');
+ const familiar=compact(body.slice(0,110)).includes(compact(name));
+ const alreadyRole=role&&body.trimStart().toUpperCase().startsWith(role);
+ if(familiar)return role&&!alreadyRole?role+'，'+body:body;
+ const mechanic=name.replace(/\s*[·・]\s*/,'的').replace(/\s*[·・]\s*/g,'、');
+ const intro=role?role+'，現在我們來看'+mechanic+'。':'現在來看「'+name+'」這一步。';
+ return intro+(body?'\n'+body:'');
+}
 function currentRoute(){
  const phase=document.querySelector('select#phase')?.value||new URLSearchParams(location.search).get('phase')||'';
  return lessonRoute(location.pathname,phase);
@@ -84,14 +106,21 @@ export function mountLessonPages(card,pose){
  if(cards.has(card))return;
  const caption=card.querySelector('.lina-mentor-caption');if(caption&&!caption.querySelector('.lina-mentor-pause'))caption.append(buildNode('span','lina-mentor-pause',labels.pause));
  const title=card.querySelector('#mentor2d-title,#p1-coach-title,#p2-tutorial-heading,#coachTitle,#lessonTitle,h2,.p4-coach-title')||card.querySelector(':scope > strong:not(.lina-mentor-pause)');
+ title?.classList.add('lina-lesson-original-heading');
  const original=[...card.children].filter(node=>!node.classList.contains('lina-mentor'));
  for(const node of original)if(node.classList.contains('p2-tutorial-controls')){for(const child of node.children)if(child.id!=='p2-tutorial-exit')child.classList.add('lina-lesson-action');}else node.classList.add('lina-lesson-action');
+ const actionSpeech=card.querySelector('#mentor2d-copy,#coachText,.p1-coach-copy,.p2-tutorial-copy')||card.querySelector(':scope > p');
+ actionSpeech?.classList.add('lina-lesson-action-speech');
  const resume=card.querySelector('#mentor2d-continue,#p1-tutorial-continue,#p2-tutorial-continue,#continue,#coachContinue,.p4-coach-card button')||card.querySelector('button');
  const detail=buildNode('div','lina-lesson-detail');detail.hidden=true;
  const detailTitle=buildNode('strong','lina-lesson-heading'),detailBody=buildNode('div','lina-lesson-body');
  // Focusable region permits keyboard scrolling without leaking game inputs.
  detailTitle.id='lina-lesson-heading';detailBody.id='lina-lesson-body';
- detailBody.tabIndex=0;detail.append(detailTitle,detailBody);
+ detailBody.tabIndex=0;const scrollHint=buildNode('span','lina-lesson-scroll-hint',labels.scrollMore+' ↓');scrollHint.hidden=true;scrollHint.setAttribute('aria-hidden','true');
+ detail.append(detailTitle,detailBody,scrollHint);
+ function updateScrollHint(){scrollHint.hidden=card.hidden||!card.hasAttribute('data-lesson-illustrated')||detailBody.scrollHeight-detailBody.scrollTop-detailBody.clientHeight<=6;}
+ detailBody.addEventListener('scroll',updateScrollHint,{passive:true});
+ new ResizeObserver(updateScrollHint).observe(detailBody);
  const originalAria={labelled:card.getAttribute('aria-labelledby'),described:card.getAttribute('aria-describedby')};
  function restoreAria(){for(const [attr,key] of [['aria-labelledby','labelled'],['aria-describedby','described']]){if(originalAria[key]==null)card.removeAttribute(attr);else card.setAttribute(attr,originalAria[key]);}}
  const nav=buildNode('div','lina-lesson-nav');nav.hidden=true;
@@ -140,7 +169,8 @@ export function mountLessonPages(card,pose){
    preview.append(image,buildNode('span','lina-diagram-preview-label',labels.enlarge));
    const figcaption=buildNode('figcaption','lina-diagram-caption',d.caption);
    figure.append(preview,figcaption);section.append(figure);
-   image.addEventListener('error',()=>{if(image.isConnected)preview.replaceWith(buildNode('div','lina-diagram-failure',labels.diagramFailed));},{once:true});
+   image.addEventListener('load',updateScrollHint,{once:true});
+   image.addEventListener('error',()=>{if(image.isConnected)preview.replaceWith(buildNode('div','lina-diagram-failure',labels.diagramFailed));updateScrollHint();},{once:true});
    preview.addEventListener('click',()=>openDiagram(d,preview));
    image.src=d.url;
   }
@@ -157,17 +187,21 @@ export function mountLessonPages(card,pose){
  }
  function render(focus=false){
   closeDiagram(false);
-  if(!record){delete card.dataset.lessonPage;delete card.dataset.lessonId;detail.hidden=nav.hidden=true;detailBody.replaceChildren();restoreAria();return;}
+  if(!record){delete card.dataset.lessonPage;delete card.dataset.lessonId;delete card.dataset.lessonIllustrated;updateScrollHint();detail.hidden=nav.hidden=true;detailBody.replaceChildren();restoreAria();return;}
   const locale=document.documentElement.lang.toLowerCase().startsWith('en')?'en':'tc',action=page===2;
   card.dataset.lessonPage=String(page+1);card.dataset.lessonId=record.id;
   detail.hidden=action;nav.hidden=false;prev.hidden=page===0;next.hidden=action;
   detailTitle.textContent=(title?.textContent?title.textContent+' · ':'')+(page===0?labels.observe:labels.why);
   if(action)restoreAria();else{card.setAttribute('aria-labelledby',detailTitle.id);card.setAttribute('aria-describedby',detailBody.id);}
-  detailBody.textContent=page===0?[voiceLine,record[locale].observe].filter(Boolean).join('\n\n'):record[locale].why;
+  const spoken=page===0?spokenObservation(title?.textContent,voiceLine,record[locale].observe,locale):record[locale].why;
+  detailBody.replaceChildren(buildNode('div','lina-lesson-speech',spoken));
   if(page===1)appendDiagrams(locale);
   counter.textContent=(page+1)+'/3';counter.setAttribute('aria-label',action?labels.action:detailTitle.textContent);
   detailBody.scrollTop=0;card.scrollTop=0;
   const mappedDiagrams=lessonDiagrams(record,locale);
+  // Only an actual matched Why step needs the illustration-first layout.
+  card.toggleAttribute('data-lesson-illustrated',page===1&&mappedDiagrams.length>0);
+  requestAnimationFrame(updateScrollHint);
   pose((mappedDiagrams.length?['listen',mappedDiagrams.length===2?'divide':'explain','notice']:['guide','think','careful'])[page]);
   if(focus)(action?resume:next)?.focus({preventScroll:true});
  }
