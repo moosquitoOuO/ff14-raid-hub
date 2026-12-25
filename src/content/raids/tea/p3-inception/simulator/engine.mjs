@@ -48,13 +48,16 @@ function setup(g){
 }
 function stasis(g){
   const left=g.pattern%2===0,k=Math.floor(g.pattern/2)%4;
-  const bj=boss(g,[left?28:72,50],'正義號'),cc=boss(g,[left?72:28,50],'飛機');boss(g,[50,13],'本體');
+  const bj=boss(g,[left?28:72,50],'正義號'),cc=boss(g,[left?72:28,50],'飛機');boss(g,[...C],'本體');
   const near=[],blue=[],light=[],plain=[];
   for(const a of g.actors){
     const b=perm([0,1,2,3],a.i>=4?Math.floor(g.seed/24)%24:g.seed%24)[a.i%4];a.status=['無標','綠線','藍線','雷'][b];
     const top=a.i<4,y=top?36:64;
     const p=b===0?[28,y]:b===1?[72,y]:b===2?[top?(left?10:16):(left?84:90),50]:[left?13:87,top?57:63];
-    [plain,near,blue,light][b].push(a);waypoint(a,0,p);waypoint(a,12,[50+(a.i-3.5)*2,32]);if(a.i===0)waypoint(a,12,[50,22]);
+    [plain,near,blue,light][b].push(a);waypoint(a,0,p);
+    // Map north (A side) is the default MT bait; keep the other seven behind Prime.
+    waypoint(a,13,a.i===0?[50,32]:[50+(a.i-4)*1.7,62]);
+    waypoint(a,34.6,[50+(a.i-3.5)*1.3,53]);
   }
   g.links=[{a:near[0],b:near[1],color:'#7ee8a0'},{a:blue[0],b:blue[1],color:'#82c9ff'}];
   event(g,5,'時間停止：凍結',()=>{g.locked=true;});
@@ -62,8 +65,17 @@ function stasis(g){
   const expectedCC=[...(left?near:plain),blue[left?1:0]],expectedBJ=left?plain:near;
   [10.1,11.1,12.2].forEach((t,i)=>event(g,t,'飛機扇形 '+(i+1),()=>{const a=rank(g,cc)[i];if(!expectedCC.includes(a))fail(g,'飛機最近三人誘導錯誤',a);aoe(g,cone(cc,a.p,22),'被飛機扇掃到',[a])}));
   [10.2,12.4].forEach((t,i)=>event(g,t,'正義號噴火 '+(i+1),()=>{const a=rank(g,bj)[i];if(!expectedBJ.includes(a))fail(g,"正義號最近兩人誘導錯誤",a);aoe(g,cone(bj,a.p,20),'被正義號扇掃到',[a])}));
-  event(g,13,'時間恢復：加重罰解除',()=>{g.locked=false;g.links=[];for(const a of g.actors)a.status='';g.bosses=[{p:[50,13],name:'本體'}]});
-  [26.5,29.6,31.7,33.8].forEach((t,i)=>event(g,t,i?'三連槍 '+i:'神罰熱線',()=>{const a=g.actors[0];aoe(g,cone([50,13],a.p,24,13),'坦重擊／槍擊波及',[a])}));
+  event(g,13,'時間恢復：加重罰解除',()=>{g.locked=false;g.links=[];for(const a of g.actors)a.status='';g.bosses=[{p:[...C],name:'本體'}]});
+  // Lodestone MT POV: Prime returns in the middle; the tank turns it north.
+  // Keep the central visual through the freeze. Post-resume facing activation
+  // approximates the player's roughly one-second reappearance note, not targetability.
+  event(g,14,'本體回到場中',()=>{g.bosses=[{p:[...C],name:'本體',face:Math.PI/2}]});
+  // Chastening Heat targets first enmity (small AoE); three Divine Spears are frontal.
+  // BossMod TEA.cs approximates 5y radius and 24.2y frontal length, 45° half-angle
+  // (angle explicitly marked unverified). Normalize to RAD=44 for a 20y arena.
+  // Retain the existing log-relative damage times; no future hit telegraph.
+  event(g,26.5,'神罰熱線',()=>{const a=g.actors[0];aoe(g,circle([...a.p],5*RAD/20),'坦重擊／槍擊波及',[a])});
+  [29.6,31.7,33.8].forEach((t,i)=>event(g,t,'三連槍 '+(i+1),()=>{const a=g.actors[0],b=g.bosses[0];const aim=dist(C,a.p)>.001?a.p:add(C,[Math.cos(b.face),Math.sin(b.face)],1);aoe(g,cone(b.p,[...aim],45,24.2*RAD/20),'坦重擊／槍擊波及',[a])}));
 }
 function inception(g){
   const k=2*(Math.floor(g.pattern/2)%2),left=g.pattern%2===0,base=p=>rot(p,k);
@@ -187,6 +199,7 @@ export function tick(g,dt,input={}){
     if(!auto&&dist(a.p,target(a))<.7&&a.wp<(a.route[a.cmd]?.ps.length??1)-1)a.wp++;
     if(dist(a.p,C)>RAD+.1){fail(g,'越出白線',a);a.p=clamp(a.p)}
   }
+  if(g.current==='stasis'&&g.t>=14&&g.bosses[0]?.face!==undefined){const a=g.actors[0];if(dist(C,a.p)>.001)g.bosses[0].face=Math.atan2(a.p[1]-C[1],a.p[0]-C[0]);}
   if(g.current==='inception'){
     for(const o of g.orbs)if(!o.done&&g.t>=3.6){let d=dist(o.p,o.a.p);o.p=add(o.p,unit(o.p,o.a.p),Math.min(d,dt*7.0));o.r=Math.max(4.5,9-dist(o.start,o.p)*.075);const contact=g.actors.find(a=>dist(a.p,o.p)<2.2);if(contact){o.done=true;if(contact!==o.a)fail(g,'綠球被非連線玩家提前碰撞',contact);if(dist(o.start,o.p)<45)fail(g,'綠球接得太早',o.a);if(g.orbs.some(x=>x!==o&&x.done&&dist(x.p,o.p)<x.r+o.r))fail(g,'綠球殘圈重疊');hazard(g,circle(o.p,o.r),7)}}
     if(g.heartObj&&g.t>=36&&g.t<43.1){const h=g.heartObj;h.p=add(h.p,unit(h.p,g.heartDest),Math.min(dist(h.p,g.heartDest),dt*15));}

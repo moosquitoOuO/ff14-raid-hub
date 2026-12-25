@@ -5,3 +5,15 @@ const run=(g,c,until=Infinity)=>{const ids=new Set();let count=0;while(!g.done&&
 test('all eight selected numbers across eight Wormhole variants: same input engine passes even with read-only coach',()=>{for(let n=1;n<=8;n++)for(let pattern=0;pattern<8;pattern++){const g=makeGame({phase:'wormhole',role:(n-1)%8,number:n,pattern,seed:n*17+pattern,mode:'guided'}),{ids}=run(g,createCoach());assert.equal(g.passed,true,`number ${n} pattern ${pattern}: ${g.logs.filter(x=>x.bad).map(x=>x.text)}`);assert.ok([...ids].some(k=>k.includes('route:')));assert.ok([...ids].some(k=>k.includes('face:')));}});
 test('coach stays completely hidden in challenge/demo; clones own lesson target',()=>{for(const mode of ['challenge','demo']){const g=makeGame({mode}),c=createCoach();for(let i=0;i<12;i++){tick(g,1/60);assert.equal(c.update(g),null);assert.equal(c.marker(g),null)}}const g=makeGame(),c=createCoach();tick(g,1/60);const h=c.update(g);const p=[...target(g.actors[g.role])];h.p[0]+=1;assert.deepEqual(target(g.actors[g.role]),p);assert.equal(c.update(g),null);c.reset();assert.ok(c.update(g));});
 test('actual generated stage/ability anchors: stasis frozen, Wormhole timing; refuse fictitious full clear on segment',()=>{const g=makeGame({phase:'wormhole'}),e=g.events;const en=e.find(e=>e.name==='末世宣言連續判定');assert.equal(en.t,24);assert.equal(e.filter(e=>e.name==='末世宣言連續判定').length,5);const st=makeGame({phase:'stasis',mode:'guided'});while(st.t<5.1)tick(st,1/60);assert.equal(st.locked,true);const p=[...st.actors[0].p];tick(st,.1,{vector:[1,0]});assert.deepEqual(st.actors[0].p,p);});
+
+test('Temporal Stasis coaching gives role-specific north/south positions and regroup, without mutating game',()=>{
+ for(const role of [0,1,4]){
+  const g=makeGame({phase:'stasis',role,mode:'guided',seed:23}),c=createCoach(),hints=[];
+  while(!g.done){tick(g,1/60,{point:target(g.actors[role])});const before=JSON.stringify(g),h=c.update(g);assert.equal(JSON.stringify(g),before);if(h)hints.push(h);}
+  assert.equal(g.passed,true);
+  assert.deepEqual(hints.map(h=>h.id),['stasis:route:0','stasis:route:1','stasis:route:2']);
+  assert.match(hints[1].reason,role===0?/A 北側/:/本體南側/);
+  assert.match(hints[2].reason,/回中央/);
+  assert.equal(hints[1].p[1],role===0?32:62);
+ }
+});
