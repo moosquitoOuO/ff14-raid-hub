@@ -14,8 +14,8 @@
       ]
     },
     "tc": {
-      "observe": "先看看活水和手各自朝哪邊，再看死刑開始詠唱了沒有。",
-      "why": "這兩道扇形都是朝仇恨目標打的。坦克要從外側接招，別讓王的正面掃過大隊。"
+      "observe": "先看活水和那隻手，各自朝哪個方向？再看王的讀條，有沒有開始詠唱「死刑」（對坦克打出的大傷害）。",
+      "why": "兩隻王會各自朝仇恨目標，也就是正在接王的坦克，打出一片扇形。坦克往外側接招，王的正面就不會掃過其他人。"
     },
     "en": {
       "observe": "Watch the Living Liquid and Liquid Hand facings and tankbuster casts.",
@@ -36,8 +36,8 @@
       ]
     },
     "tc": {
-      "observe": "瀑布後先找那三根水柱：哪一邊是空的？那邊就是這輪的相對南。手和本體也會分開。",
-      "why": "把兩隻先拉開，才能引出張掌。全團以空缺當南，不管水柱轉到哪個方向，我們都能用同一套誘導站位！"
+      "observe": "瀑布後找三根水柱。看看哪一邊沒有柱子，那一側就是這輪的「相對南」。手和本體也會分開。",
+      "why": "先把兩隻王拉遠，才能讓手張開。水柱每輪方向不同，但八個人都把空缺當成南，就能照同一套方向站，不必死背地圖的正南。"
     },
     "en": {
       "observe": "After Cascade, use the missing Liquid Rage as relative south; Liquid Hand separates from Living Liquid.",
@@ -71,8 +71,8 @@
       ]
     },
     "tc": {
-      "observe": "來，仔細看那隻手，是張開還是握拳？我們這套打法會引出張掌。",
-      "why": "張掌要兩王距離夠近才過判定。坦克先別急著把它們再拉開，等距離檢查過了再動。"
+      "observe": "看那隻手：張開手掌，還是握成拳頭？我們這套打法的目標是讓它張掌。",
+      "why": "張掌要兩隻王靠近才算成功。坦克要等遊戲檢查完兩王的距離，才能重新拉開；提前走，這一步就可能失敗。"
     },
     "en": {
       "observe": "Look for the hand opening rather than closing; this strategy sets up the open hand.",
@@ -106,8 +106,8 @@
       ]
     },
     "tc": {
-      "observe": "剛才無預兆的水扇結算後，注意接下來的苦痛之手。",
-      "why": "現在靠攏是為了接得到補血和盾，下一下是全體傷害。坦克開無敵可不是全隊都無敵喔。"
+      "observe": "先確認剛才地板沒有警示圖案的水扇已經打完。接下來是「苦痛之手」，打的是整隊。",
+      "why": "這時靠近隊友，才能一起接到補師的補血和護盾。坦克開無敵只保護自己，其他人還是需要護盾和降低傷害的技能。"
     },
     "en": {
       "observe": "After the invisible Rage Waves, Hand of Pain approaches.",
@@ -128,8 +128,8 @@
       ]
     },
     "tc": {
-      "observe": "看水柱，第一扇有預兆，第二扇沒有喔！而且第二次還是會找最近的人。",
-      "why": "第一輪要躲，同時保留各自誘導的距離順位。不然第二扇找錯人，就會掃到隊友，甚至讓人重複吃水傷。"
+      "observe": "看水柱。第一下扇形有地板提示，第二下沒有，但它仍然會朝離水柱最近的人出招。",
+      "why": "如果你要誘導（也就是讓水柱朝你指定的位置攻擊），躲第一扇時仍得保持該有的距離。讓別人變最近，就可能把第二扇引向隊友，還可能有人重複吃水傷。"
     },
     "en": {
       "observe": "Liquid Rages use a telegraphed cone followed by an untelegraphed closest-player cone.",
@@ -174,8 +174,8 @@
       ]
     },
     "tc": {
-      "observe": "注意水球出現的那一刻，王在哪裡？它已經鎖定那個位置，接下來會沿直線飛過去。",
-      "why": "所以別抄近路穿過球線。王、你和未削弱的小怪都不能碰球；沿外圈走才能繼續和球保持距離。"
+      "observe": "水球出現時先記住王在哪裡：它已經選好那個位置，接下來會直直飛向那裡。",
+      "why": "球線就像一條已經選定的路。你、王和還未削弱（血量較高）的小怪都不能碰球，所以繞外圈走，不抄近路跨過它會飛經的那條線。"
     },
     "en": {
       "observe": "Embolus fixes its trajectory toward the boss's recorded position when it appears.",
@@ -212,8 +212,8 @@
       ]
     },
     "tc": {
-      "observe": "看看頭上的骰號，1 到 8 是飛機攻擊你的順序，不是地板炸了幾次。兩種數字不要混在一起。",
-      "why": "先和隊友等首炸，選大家約定的那一端，這樣才會從同一個起點出發，不會跑成兩群。"
+      "observe": "先看頭上有沒有 1～8 的號碼，這就是骰號。它決定飛機（巡航驅逐者）第幾個攻擊你，跟地板爆炸次數是兩回事。",
+      "why": "八個人先等第一次爆炸打完，再從約定的那一端起跑。全部從同一點出發才不會跑散；先別看到自己的號碼就急著去站最後的位置。"
     },
     "en": {
       "observe": "The numbers 1–8 determine Cruise Chaser's attack order, not the floor explosion count.",
@@ -255,8 +255,8 @@
       ]
     },
     "tc": {
-      "observe": "第 10 炸在中央，但先別急著收中。看看飛機最後那次直線過了沒。",
-      "why": "8 號的直線結算後再集合，不然大家很容易剛好穿過最後那一擊。"
+      "observe": "中央那顆是第 10 次爆炸，但這不代表飛機的攻擊也結束了。再看看飛機最後的直線攻擊。",
+      "why": "要等 8 號的直線實際打完，大家才能收回中央。太早跑進去，隊友可能正好穿過最後一道傷害。"
     },
     "en": {
       "observe": "The tenth explosion is at the center, but the final Cruise Chaser charge may still be pending.",
@@ -281,8 +281,8 @@
       ]
     },
     "tc": {
-      "observe": "數一下爆炸：中央的第 5 炸也算一拍，但還不能過線！第 6 炸才輪到後半組跨第 3 線。",
-      "why": "我們這樣等是為了避開 4 號直線。如果你拿 6 號，記得第 7 炸後還要小跨一下，不能一直站在下一顆炸彈的位置。"
+      "observe": "先一起數爆炸。第 5 炸在中央，也算一次，但還不能過線！第 6 炸才輪到後半組跨第 3 條地板線。",
+      "why": "這樣等是為了躲避 4 號的直線攻擊。若你拿 6 號，第 7 炸打完還要小跨一步，因為你原本站的地方會有下一次爆炸。"
     },
     "en": {
       "observe": "Blast five occurs in the center and counts as a beat, not a signal to cross. Blast six releases the later pairs across line three.",
@@ -322,8 +322,8 @@
       ]
     },
     "tc": {
-      "observe": "看外圈對面的兩顆炸彈，同時爆只算一拍。第 5、10 炸才會在中間。",
-      "why": "跑進已經炸過的區域，不要追還沒炸的下一點。若方向轉了，先認首炸和場上的固定地板線，再照相對位置跑。"
+      "observe": "看到外圈兩顆對著的炸彈同時爆？那兩顆只算一次。第 5 次和第 10 次則在中央。",
+      "why": "跟著「剛炸完」的地方沿外圈走，它已經不會再打這一下了。如果首炸方向不同，先認首炸和固定地板線，再把整條路線跟著轉，不要追下一顆還沒炸的炸彈。"
     },
     "en": {
       "observe": "Opposite outer blasts are one beat; the fifth and tenth are central.",
@@ -357,8 +357,8 @@
       ]
     },
     "tc": {
-      "observe": "飛機照頭上的骰號依序攻擊，還會有擊退。先確認哪一拍才輪到你。",
-      "why": "防擊退要蓋住自己的命中才有用。奇數朝外引扇必須開；偶數面朝飛機本來就能免掉正向擊退，開技能更保險。"
+      "observe": "先找自己的骰號，看飛機攻擊到第幾號。它的攻擊還會擊退，也就是把你推離原來的位置。",
+      "why": "防擊退就是讓自己不被推走的技能，效果必須撐到你實際被打。奇數號朝場外引扇形時必須開；偶數號正面朝飛機可免除正向擊退，開技能也更保險。"
     },
     "en": {
       "observe": "Cruise Chaser attacks in number order and applies knockback.",
@@ -397,8 +397,8 @@
       ]
     },
     "tc": {
-      "observe": "如果你拿的是奇數，注意飛機會出現在你背後，扇形要往你面朝的方向打。",
-      "why": "所以去外側、面朝場外，把扇形送離隊友。防擊退別在開場浪費，要讓它持續到你的攻擊命中。"
+      "observe": "如果你拿到的是 1、3、5、7 這些奇數，飛機就會在你背後出現，朝你面向的方向打扇形。",
+      "why": "站外側、面朝外面，這道扇形就會離隊友比較遠。防擊退不要開場就用掉，要讓防止被推走的效果維持到扇形打中你。"
     },
     "en": {
       "observe": "On an odd number, Cruise Chaser appears behind that character and aims the cone in the character's facing direction.",
@@ -436,8 +436,8 @@
       ]
     },
     "tc": {
-      "observe": "如果拿偶數，先看前一個奇數把飛機放在哪裡。接下來它會從那裡朝你打直線。",
-      "why": "靠自己那顆燈泡，但別走太深，這樣直線就不會切過還在追地板的隊友。等它打完才離開。"
+      "observe": "如果你拿到的是 2、4、6、8 這些偶數，注意上一個奇數讓飛機出現在哪。飛機會從那裡沿直線衝向你。",
+      "why": "站靠近你那組的燈泡點位，不要往場內走太深，直線才不會穿過仍在追爆炸的隊友。等飛機實際衝完再離開。"
     },
     "en": {
       "observe": "For an even number, Cruise Chaser charges from the previous odd number's placement toward the even player.",
@@ -472,8 +472,8 @@
       ]
     },
     "tc": {
-      "observe": "注意自己的狀態欄，等非最終審判出了毒色再確認是哪一種。還沒點名不要先猜自己拿哪個顏色。",
-      "why": "先留一點距離，碰到人就可能不小心傳毒。之後需要交接時，再按這輪真正拿到的狀態去找搭檔。"
+      "observe": "先看自己的狀態欄。「非最終審判」稍後會隨機選四位坦補或四位輸出，每人一種顏色的毒。等標記真的出現，再看自己有沒有毒、是哪種顏色。",
+      "why": "毒會在玩家接觸時轉移給別人，所以先跟隊友留點距離。等到指定的傳毒時機，再根據你這輪真正拿到的顏色找搭檔，別提早碰人。"
     },
     "en": {
       "observe": "Judgment Nisi assigns four colours; do not assume your colour before it appears.",
@@ -511,8 +511,8 @@
       ]
     },
     "tc": {
-      "observe": "看看場外的兩個飛輪本體，想像它們連起來會穿過哪條軸。待會制導還會鎖定玩家的腳下。",
-      "why": "避開那條飛輪路線後，先在外面引光圈，落點鎖住再收內圈。這樣才不會把下一輪分攤的地方先炸掉。"
+      "observe": "找場外兩個飛輪本體，想像兩個輪子連成哪條穿場直線。之後的「制導」則會選玩家當時站的位置打地面圈。",
+      "why": "先避開輪子會經過的路，在外面讓制導選好落點。等它不會再改位置，才回內圈。否則你先回去，下一輪大家要站的地方就會被地面圈打到。"
     },
     "en": {
       "observe": "Read the actual chakram bodies to identify their line; Optical Sight later targets player locations.",
@@ -550,8 +550,8 @@
       ]
     },
     "tc": {
-      "observe": "留意飛機的面向，它會追著坦克轉，直到迴旋碎踢鎖定才不再追。另外，第一傳的搭檔是固定的。",
-      "why": "先把飛機正面帶離隊友，不然扇形會擊退人。傳毒時只接觸自己的指定搭檔，別擦到其他顏色。"
+      "observe": "看飛機朝哪裡，它會跟著接王的坦克轉身，等「迴旋碎踢」鎖定方向才停。第一傳則是第一次把毒交給固定搭檔。",
+      "why": "坦克把飛機正面轉離隊友，才不會讓扇形把人推走（擊退）。傳毒時只碰指定搭檔，毒會因接觸傳遞，別擦到別組、混到不同顏色。"
     },
     "en": {
       "observe": "Cruise Chaser tracks its tank until Spin Crusher locks. The first Nisi exchange uses fixed partners.",
@@ -589,8 +589,8 @@
       ]
     },
     "tc": {
-      "observe": "看看身上的壓縮水、壓縮雷，或是你有沒有被點名。別急著跟著別人走，兩邊要的人數不一樣。",
-      "why": "水組要湊足人數，雷就必須恰好兩人。分完組也別貼太近，異色毒還是不能碰。"
+      "observe": "看自己的狀態欄，是「壓縮水」、「壓縮雷」，還是沒有點名？這兩個圈的分攤（指定幾個人一起承受傷害）人數不同。",
+      "why": "水組要依點名湊夠三到四人，雷組只能剛好兩個人。先認清這次的分工再靠近；有不同顏色毒的人還是不要直接碰在一起。"
     },
     "en": {
       "observe": "Compressed Water and Compressed Lightning have visible targets and different player-count requirements.",
@@ -627,8 +627,8 @@
       ]
     },
     "tc": {
-      "observe": "注意正義號，前後會兩次找離它最遠的兩個人，後面才看得到計數圈和冰圈。",
-      "why": "飛彈、地雷落點要分次固定，ST 才有路清雷。等真正的計數點名出來再湊三人；冰圈則要留給水龍捲。"
+      "observe": "注意正義號。它會分兩次選離它最遠的兩人，後面才會看到計數圈和冰圈。計數圈的意思是圈裡要有指定人數。",
+      "why": "依序在指定位置引出飛彈、地雷，ST（副坦）待會才有路去清雷。計數真的點名後再湊三個人，別提前猜人選。冰圈要留著凍水龍捲，不是隨便放在空地。"
     },
     "en": {
       "observe": "Brute Justice selects the two farthest players for successive attacks; Enumeration and the Ice marker appear later.",
@@ -665,8 +665,8 @@
       ]
     },
     "tc": {
-      "observe": "地雷已經落下了，但它們不會自己消失喔。再看看毒的倒數，還在走。",
-      "why": "如果你是 ST，先開減傷去清雷，免得之後隊友踩爆；大家也得找指定的搭檔交接，才不會在終審之前斷毒。"
+      "observe": "地雷已落地了，看看它們還在不在，再看毒的倒數：時間還在走。",
+      "why": "若你是 ST（副坦），先開減傷（把受到的傷害降低），按分工清地雷，別讓其他隊友踩爆。傳毒的人也要按規定找搭檔，讓毒在終審檢查前一直維持著。"
     },
     "en": {
       "observe": "The mines remain after deployment while Nisi timers continue running.",
@@ -703,8 +703,8 @@
       ]
     },
     "tc": {
-      "observe": "再看看自己身上的狀態欄，如果有水弱或雷弱標記，這輪就不能照第一次那樣分組了。也要看新一輪是誰被點。",
-      "why": "如果你是水弱，就別再吃水；雷弱同理。這次要同時看新點名與身上的弱點，再決定分到哪一邊，才不會因同屬性再命中直接倒下。"
+      "observe": "再看你身上的狀態欄。有「水弱」或「雷弱」嗎？那代表先前吃過對應傷害，留下了怕水或怕雷的狀態。再確認這輪的新點名。",
+      "why": "有水弱就不能再接水，有雷弱就不能再接雷。同一種傷害再打中有弱點的人，很可能直接倒下。所以不能照搬第一次的分組，要用新點名和這輪身上的弱點一起判斷。"
     },
     "en": {
       "observe": "The second Water/Lightning set uses the current marks and earlier resistance-down debuffs.",
@@ -740,8 +740,8 @@
       ]
     },
     "tc": {
-      "observe": "看正義號身邊，誰離它最近？噴火會找那個人。另一邊的飛機要從正面打電漿護盾。",
-      "why": "讓 MT 把火引去消掉 B 點水龍捲，D 點冰塊要留著擋之後的強風。如果你負責破盾，就去飛機正面打。"
+      "observe": "看正義號，哪一位玩家離它最近？它的噴火會朝那個人打。另一邊飛機的「電漿護盾」，要從正面攻擊才能處理。",
+      "why": "讓 MT（主坦）當最近的人，把火引去燒掉 B 點的水龍捲。D 點冰塊不能燒，之後大家還要靠它擋強風。若你負責破盾，就去飛機正面打護盾。"
     },
     "en": {
       "observe": "Brute Justice's Flamethrower targets the closest player, while Plasma Shield is vulnerable from the front.",
@@ -777,8 +777,8 @@
       ]
     },
     "tc": {
-      "observe": "先別照第一傳的搭檔跑。看看自己現在的毒色和疫苗色，再找隊友身上對應的顏色。",
-      "why": "第三傳是同色配對。D 找 TH 只是在約定誰要主動走過去，決定配對的是這輪顏色，不是你是哪個職業。"
+      "observe": "第三傳（第三次交接毒）先別照第一傳找人。看看自己現在的毒色及疫苗色，再確認隊友身上對得上的顏色。",
+      "why": "這次要配對的是「毒和疫苗同色的人」，不是固定職業搭檔。D 找 TH 的意思是讓輸出職主動走去坦克或補師旁邊，誰跟誰配對仍由實際顏色決定。"
     },
     "en": {
       "observe": "Read each actual Nisi and Judgment colour rather than memorizing job slots.",
@@ -802,8 +802,8 @@
       ]
     },
     "tc": {
-      "observe": "看看狀態欄：本輪雷點在哪位補師？誰有水弱、雷弱？再找場上 D 點那顆已凍好的冰塊。",
-      "why": "雷補和水弱 DPS 到冰塊右側剛好兩人吃雷；雷弱補跟另兩個指定 DPS 去 B 點三人分水。ST 把飛機拉到冰塊南側，這是為了接下來的螺旋槳強風。"
+      "observe": "先找這次「壓縮雷」點到哪位補師，再看自己有沒有水弱、雷弱（上一輪同種傷害留下的弱點）。找到 D 點已凍成的冰塊。",
+      "why": "雷補＋水弱 DPS（輸出職），在冰塊右側二人吃雷。雷弱補＋另兩名指定 DPS，到 B 點三人吃水。這樣避開自己怕的元素；ST（副坦）再把飛機拉到冰塊南側，讓冰塊能擋之後的螺旋槳強風。"
     },
     "en": {
       "observe": "For the third set, read the current Lightning healer and existing Water/Lightning Resistance Down; the D tornado is already frozen.",
@@ -827,8 +827,8 @@
       ]
     },
     "tc": {
-      "observe": "確認一下，現在你的疫苗色跟毒色相同嗎？終審就要檢查這件事。另外，場上有冰塊可以擋強風。",
-      "why": "身上有毒的先到指定位置，讓同色搭檔來找。這樣路線比較不會撞在一起，也能讓全團待在冰塊掩護內，直到判定結束。"
+      "observe": "看看自己的疫苗和毒，是不是同一種顏色？「終審」就是要檢查兩者相不相符。場上冰塊則可以擋住強風。",
+      "why": "帶毒的人先各自站好，另一個同色搭檔再過去。大家分開找對顏色，就不會途中撞到別人的毒。位置確認後全隊留在冰塊遮擋的地方，等終審實際結算。"
     },
     "en": {
       "observe": "Gavel checks that each player's Nisi matches their Judgment, and Propeller Wind can be blocked by ice.",
@@ -864,8 +864,8 @@
       ]
     },
     "tc": {
-      "observe": "注意這兩招找人的方式不一樣：雙重火箭拳擊是雙坦接，超級跳躍是找最遠的人。",
-      "why": "坦克先處理兩人分攤的死刑，再讓遠距離誘導者把跳躍落點帶離大隊。不要兩組人一起站。"
+      "observe": "先認這兩招的目標不一樣。「雙重火箭拳擊」要兩個坦克接；「超級跳躍」則找離它最遠的那個玩家。",
+      "why": "兩坦承受重傷害時靠在指定位置分攤；負責誘導跳躍的人要讓王跳去遠離隊友的地方。別將兩組人放在一起，才不會兩道攻擊同時打中隊伍。"
     },
     "en": {
       "observe": "Double Rocket Punch and Super Jump have different targets: the tank pair and the farthest player.",
@@ -899,8 +899,8 @@
       ]
     },
     "tc": {
-      "observe": "看正義號面朝哪裡，末世宣言會朝最遠玩家鎖定方向。",
-      "why": "等它鎖好，誘導的人再往旁邊閃；其他人繼續離正面遠一點，別為了收隊穿過大扇形。"
+      "observe": "看正義號的正面朝哪。它會選離它最遠的玩家，讓「末世宣言」朝那個方向出招。",
+      "why": "等王不再改變攻擊方向，負責誘導的人才往側邊躲。這招是一大片扇形，其他人也別為了集合就穿過王的正面。"
     },
     "en": {
       "observe": "Brute Justice locks Apocalyptic Ray toward the farthest player.",
@@ -943,8 +943,8 @@
       ]
     },
     "tc": {
-      "observe": "時間停住前先看看自己頭上和身上的狀態：是親近／疏遠連線、加重罰，還是什麼標記都沒有？",
-      "why": "真正時停後就不能再補位啦。先把連線需要的距離站對，也要讓引出的扇形避開不能再吃傷害的人。"
+      "observe": "時間停止前先看自己身上：親近是要接近對方的線，疏遠是要拉遠的線；加重罰則是不能再亂吃傷害的標記。也可能什麼都沒有。",
+      "why": "時停一發動就不能再移動，先讓連線距離正確。負責引扇形的人，要讓王的正面傷害離加重罰的人遠一點，這樣時間停住時才不會發現自己站錯。"
     },
     "en": {
       "observe": "Identify close/far tethers, Aggravated Assault, and unmarked players before Temporal Stasis.",
@@ -967,8 +967,8 @@
       ]
     },
     "tc": {
-      "observe": "時間恢復了，看看王在哪裡：亞歷山大本體會回場中，接著是一仇神罰熱線和三連槍。",
-      "why": "接招坦克往北單獨引正面，其他七人留南。這樣王的死刑和接續三扇都不會掃到大隊。"
+      "observe": "時停恢復後，亞歷山大本體會回到中央。接著注意「神罰熱線」（打一仇坦克）和三連槍。",
+      "why": "目前接王的坦克獨自到北側，其他七個人留南側。這樣坦克把王的正面朝外，死刑和後續三道扇形都不會掃進大家站的地方。"
     },
     "en": {
       "observe": "When time resumes, Alexander Prime returns to center and follows with Chastening Heat and Divine Spears.",
@@ -989,8 +989,8 @@
       ]
     },
     "tc": {
-      "observe": "數一下三連槍，三道真的都打完了嗎？全部結算才代表這輪正面死刑危險解除。",
-      "why": "現在可以收中央接補血和盾，準備時空潛行。別急著在最後一道仍會命中時跑去坦克旁邊。"
+      "observe": "數數三連槍，三下真的都打完了嗎？第三下過了才代表這段正面死刑危險消失。",
+      "why": "這時大家可以回中央，一起吃補血和護盾，再準備時空潛行。別在第三下還沒打出來之前跑去坦克旁邊。"
     },
     "en": {
       "observe": "All three Divine Spears have resolved, ending the frontal tankbuster sequence.",
@@ -1017,8 +1017,8 @@
       ]
     },
     "tc": {
-      "observe": "看看自己有沒有綠球連線，還是審判結晶點名。球會追連線，四顆結晶得沿真心的直線排成兩排兩列。",
-      "why": "有球的到對岸接它；放結晶時互相留一點縫，但別太開，讓真心剛好一起擦到四顆。它變金心，全團才會拿到之後未來觀測需要的能力。"
+      "observe": "看看自己是被綠球連線，還是拿到「審判結晶」點名。綠球會追它連著的人，四顆結晶則要沿真心的直線放成 2×2。",
+      "why": "有球連線的人到對岸接球；放結晶的人排成兩排兩列。每顆留一點空隙不互疊，但別放太開。真心必須擦到四顆才會變金心，這樣全團才有後面「未來觀測」需要的能力。"
     },
     "en": {
       "observe": "Plasma Spheres pursue tethered players; Judgment Crystals are arranged in two rows of two along True Heart’s straight path.",
@@ -1056,8 +1056,8 @@
       ]
     },
     "tc": {
-      "observe": "正義號在哪一邊？再看看負責噴火的隊友站在哪。那三道扇形會跟著玩家位置引導。",
-      "why": "照約定分組，各自帶開扇形，不能三組擠一條路。不然一個人就可能同時吃到兩道火。"
+      "observe": "找找正義號的位置。等它噴火前先看三個誘導組站的方向，扇形會依玩家所在位置打出去。",
+      "why": "誘導就是讓王朝我們希望的方向出招。三組各走各的方向，不能擠成一條線，不然同一個人可能會同時被兩個火扇打中。"
     },
     "en": {
       "observe": "Brute Justice's Flamethrower cones are baited by player positions.",
@@ -1084,8 +1084,8 @@
       ]
     },
     "tc": {
-      "observe": "等金心指向外圈，先用那個方向當相對北。接著看自己連線和兩隻機體的位置。",
-      "why": "連線要滿足該有的距離；飛機扇形找最近三人，超跳找最遠的那個。別把這兩組混在一起，傷害就不會重疊。"
+      "observe": "先看金心最後指向外圈的哪一側，把那邊當這一步的「相對北」。再觀察自己的連線和兩隻機體的位置。",
+      "why": "連線先滿足規定的遠近。飛機扇形找最近三人；超級跳躍找最遠一人。兩組要分開站，不能讓跳躍和扇形一起打到同個人。"
     },
     "en": {
       "observe": "Use True Heart's direction as relative north, then read tethers and robot positions.",
@@ -1111,8 +1111,8 @@
       ]
     },
     "tc": {
-      "observe": "斷絕來了，先認頭上的骰號。拿到號碼就有對應的工作，但先別往自己的紅點跑，飛輪會根據玩家位置鎖定穿場方向。",
-      "why": "大家先在場中集合，飛輪才能被引到預期的路線。確認它之後再照骰號分邊；有人太早跑開，整團的飛輪方向都可能歪掉。"
+      "observe": "斷絕開始，先看頭上的骰號，也就是決定你做哪個工作的 1～8 號。還不要跑自己的紅點；飛輪會依現在玩家位置決定穿場的方向。",
+      "why": "大家先在正中央集合，才能讓飛輪往預計的路線走。路線確定後再照號碼分邊；3、4 仍要等飛輪實際通過才去紅點。太早分散可能害其他人的路也被掃到。"
     },
     "en": {
       "observe": "Wormhole reveals numbers before chakrams lock from player positions.",
@@ -1148,8 +1148,8 @@
       ]
     },
     "tc": {
-      "observe": "看骰號之外，還得留意懺悔圈和場上其他機體攻擊。你是不是輪到踩圈的那一組？",
-      "why": "3、4 固定南側；踩圈順序是 5、6，再 7、8，最後 1、2。別看到圈就衝進去，太早踩會搶掉上一組的判定喔。"
+      "observe": "除了頭上號碼，還要找「懺悔圈」和其他王的攻擊。懺悔圈不能誰看到就誰踩，要等輪到自己的那組。",
+      "why": "骰號 3、4 固定在南側，不踩懺悔圈；兩邊踩圈的組別依次是 5、6 → 7、8 → 1、2。還沒輪到你就先待在自己等候的位置，太早進圈會搶掉上一組的判定。"
     },
     "en": {
       "observe": "Wormhole combines numbered attacks, Repentance circles, and other robot attacks.",
@@ -1191,8 +1191,8 @@
       ]
     },
     "tc": {
-      "observe": "確認你是奇數還是偶數。奇數時飛機會朝你面向打扇形，偶數的直線則從前一隻飛機所在處衝向你。",
-      "why": "奇數朝外引扇並開防擊退，偶數準備面對飛機接直線。這樣兩道攻擊都不會被引進隊友的路線。"
+      "observe": "先確認頭上是奇數（1、3、5、7）還是偶數（2、4、6、8）。奇數的飛機朝你面向打扇形；偶數則從前一隻飛機所在處直衝向你。",
+      "why": "奇數面朝場外讓扇形打出去，並開防擊退防止自己被推走。偶數準備面朝飛機接直線。這兩個人的方向要正確，才能把兩道攻擊都引離隊友。"
     },
     "en": {
       "observe": "Cruise Chaser's odd-number cone follows character facing, then charges toward the even number.",
@@ -1215,8 +1215,8 @@
       ]
     },
     "tc": {
-      "observe": "看清楚是哪兩位 DPS 頭上有計數圈，這次要照真正的點名配人。",
-      "why": "一圈剛好三人就好。如果你不是這圈安排的人，就不要為了幫忙擠進去，多一個也會讓判定失敗。"
+      "observe": "看哪兩個 DPS（輸出職）頭上實際出現了計數圈。計數就是遊戲會檢查圈裡有多少人，所以必須照這次點名找人。",
+      "why": "每個圈要剛好三個人，多一個或少一個都會判定失敗。若你沒有被分到那圈，就待在圈外，不要好心擠進去幫忙。"
     },
     "en": {
       "observe": "Enumeration markers form around the actual marked DPS.",
@@ -1239,8 +1239,8 @@
       ]
     },
     "tc": {
-      "observe": "轉場注意神聖審判的讀條。這可不是看地板找個安全區就能躲掉的招。",
-      "why": "坦 LB3 必須蓋住傷害實際結算那一刻。大家靠攏，其他減傷、盾和治療也比較容易完整吃到。"
+      "observe": "轉場注意「神聖審判」讀條。這次打整隊，不是站去沒地板預兆的空位就能閃開。",
+      "why": "坦 LB3 是坦克的三級極限技，能讓全隊減傷。要讓它的效果持續到神聖審判傷害打出來那一刻；大家集合也比較容易吃到其他盾和補血。"
     },
     "en": {
       "observe": "Divine Judgment is not an ordinary avoidable ground attack.",
@@ -1261,8 +1261,8 @@
       ]
     },
     "tc": {
-      "observe": "現在看讀條是哪一道劍。若顯示行動命令，跟靜止命令完全相反，命中時得有動作。",
-      "why": "已經站在安全點的話，可以連跳，不必亂跑改站位。這樣既滿足行動判定，又不會離開自己的位置。"
+      "observe": "看分身讀的劍是哪一種。行動命令就是遊戲要求你在傷害判定時有動作，跟叫你不動的靜止命令相反。",
+      "why": "如果你已站對位置，就一直原地跳，直到這把劍實際判定。只跳一下就停住可能還會失敗；一直跳也不用離開安全位置。"
     },
     "en": {
       "observe": "Read Ordained Motion rather than Ordained Stillness.",
@@ -1283,8 +1283,8 @@
       ]
     },
     "tc": {
-      "observe": "注意靜止命令不是只看你有沒有換座標，轉方向、跳、出招都可能算你在行動。",
-      "why": "收刀可以避免普攻，也別移動、轉身或跳躍。真正安靜停在原位，才不會觸發靜止處罰。"
+      "observe": "看到「靜止命令」就要知道，遊戲不只看你移不移動，轉身、跳躍、攻擊也算動作。",
+      "why": "收起武器可以避免自動普攻，接著手停下來，別移動、轉身或跳躍。這樣在檢查那刻才是真的靜止，不會受到處罰。"
     },
     "en": {
       "observe": "Ordained Stillness checks actual actions, not merely position.",
@@ -1313,8 +1313,8 @@
       ]
     },
     "tc": {
-      "observe": "β 觀測時，別只記光或暗，也看看連線是近還是遠，分身預演了哪些攻擊。",
-      "why": "這裡起跑位置會決定強移後落在哪。近線靠在一起、遠線拉遠，並分開引最遠跳躍的人，才能保住後面的分攤位。"
+      "observe": "β 的觀測階段先記自己是光還是暗，並看連線要求兩端靠近或遠離。接著觀察分身演示了哪些攻擊。",
+      "why": "強制移動就是遊戲自己把你拉走或推走，起跑位置會影響最後落點。近線靠在一起、遠線拉遠；讓負責引最遠跳躍的人單獨站開，分攤點才不會一起挨打。"
     },
     "en": {
       "observe": "Beta combines Light/Dark, close/far tethers, and clone previews.",
@@ -1363,8 +1363,8 @@
       ]
     },
     "tc": {
-      "observe": "先認自己的光暗身分。小光會被大光拉過去，碰到親會死；小暗被大暗推開，離親太遠也會死。",
-      "why": "所以小光起手要留距離，小暗則靠近暗親。不過先處理動靜劍，親死了整組都會死；第一劍過了再調好強移之前的位置。"
+      "observe": "先看光暗身分。小光是會被大光拉過去的人，碰到大光就會死；小暗會被大暗推離，離太遠也會死。",
+      "why": "所以小光起手離大光遠一點，小暗起手靠近大暗。不過動靜劍要先處理，因為大光或大暗一死，跟著他的人也會死。第一劍結算後再調整強制移動前的站位。"
     },
     "en": {
       "observe": "Light and Dark determine Forced March: Light followers move toward their parent and die on contact; Dark followers move away and die if too far from theirs.",
@@ -1410,8 +1410,8 @@
       ]
     },
     "tc": {
-      "observe": "注意這輪制導點名，究竟是分攤還是要大家各自分開？別看到圈就習慣性收隊。",
-      "why": "如果是分攤，就分成兩組恰好四人；如果各有範圍，就拉開距離，免得自己的圈疊到隊友。"
+      "observe": "先看「制導」這次顯示的是分攤（大家一起承傷）還是每人各有一個傷害圈。不要一看到圈就往隊友身邊跑。",
+      "why": "若是分攤，要剛好分成兩組、每組四人；若人人有自己的圈，就各自拉開，別讓自己的傷害圈重疊到別人的。"
     },
     "en": {
       "observe": "Read the actual Optical Sight stack or spread markers.",
@@ -1460,8 +1460,8 @@
       ]
     },
     "tc": {
-      "observe": "觀測時先記自己影子的罪罰特效和兩次動靜劍，再看北側兩個分身，哪一個翅膀亮金色？",
-      "why": "如果你是大圈，去金翅分身前單獨接；其他七人去對角五邊形，還要把加重罪和四人集團罪隔開。兩次劍各看各的，別以為必定一動一靜。"
+      "observe": "觀測時先記自己影子顯示哪個罪罰特效，還有兩次劍分別叫你動還是不動。再看北側兩個分身，哪一個的翅膀亮金色？",
+      "why": "如果你拿大圈，就獨自到金翅分身前；其他七人去對角的五邊形安全區，把加重罪的傷害和四人集團罪（四人一起吃）分開。兩把劍各自看讀條，不是必然一動一靜。"
     },
     "en": {
       "observe": "During the projection, remember your clone’s sentence effect and both sword casts, then identify which of the two northern clones has glowing golden wings.",
@@ -1508,8 +1508,8 @@
       ]
     },
     "tc": {
-      "observe": "看看分身出來的綠球，大小不同會告訴我們下一拍是按光暗分攤，還是八人分散。",
-      "why": "分攤就留好兩組距離；如果是分散，別急著全團往月環擠，不然八個個人圈會疊在一起。"
+      "observe": "看看分身放出的綠球大小。這個提示是在告訴我們下一步按光暗分組承傷，還是八個人每人要躲開別人的圈。",
+      "why": "如果分攤，兩組之間要留距離。若是八人分散，就別急著全團擠進月環內，否則八個獨立傷害圈會打到彼此。"
     },
     "en": {
       "observe": "Orb size signals the next Light/Dark stack or eight-person spread.",
@@ -1555,8 +1555,8 @@
       ]
     },
     "tc": {
-      "observe": "回想剛才分身跳到了什麼位置。鋼鐵和月環實際會從那些落點放出來。",
-      "why": "月環的內側才安全，其他鋼鐵圓都不能進。找到這輪真正放月環的分身，比背哪個場標永遠安全更可靠。"
+      "observe": "想想分身剛跳到哪個位置。月環和鋼鐵的傷害都會以各自分身落點為中心。",
+      "why": "鋼鐵是從中心打出的圓形傷害，要離開圓的範圍；月環像甜甜圈，反而中心安全。所以看這一輪的分身，不要以為某個固定場標一定安全。"
     },
     "en": {
       "observe": "The point-blank and donut attack centers depend on prior clone jumps.",
@@ -1603,8 +1603,8 @@
       ]
     },
     "tc": {
-      "observe": "看場上三組圓形地火的先後。它們的位置是固定的幾組，但每輪顯示的順序會變。",
-      "why": "第一波真正炸完，才穿進它打過的地方，在那邊等剩下兩波結算。提早跨過去或繞到另一波都可能吃炸。"
+      "observe": "先看三組圓形地火依什麼順序出現。每組位置是固定的，可是這次先炸哪一組，是會改變的。",
+      "why": "第一波真的打完才能走進它剛炸過的位置。在那裡等第二、第三波全部打完。太早跨過去，或繞到另一個還沒炸的地方，都可能被打中。"
     },
     "en": {
       "observe": "Three sets of fixed circle locations are shown in random order.",
@@ -1638,8 +1638,8 @@
       ]
     },
     "tc": {
-      "observe": "數完三波神聖大審判了嗎？全部結束之後才輪到株連全員分攤。",
-      "why": "確定最後一波炸完再回中央，八個人一起承受株連。現在還有地火的話，為了搶集合跑進去反而危險。"
+      "observe": "數數神聖大審判的三波地火，都打完了嗎？全部結束才接「株連」，那是一個全隊分攤。",
+      "why": "等第三波爆炸消失再回中央，八個人一起承受株連。想趕快集合也別提前走進還有地火的中央範圍。"
     },
     "en": {
       "observe": "After all three Almighty Judgment waves resolve, Irresistible Grace requires the party to stack.",
@@ -1673,8 +1673,8 @@
       ]
     },
     "tc": {
-      "observe": "看東北開始陸續冒出的牢籠，接下來會順時針出，一共有七座，不是八座。",
-      "why": "按照約定順位，一座牢給一人。別提前搶走上一位的牢；第八個人得留在外面。"
+      "observe": "看牢籠先從東北那邊出現，再沿順時針一個個生成。一共有七座，並不是每人都有一座。",
+      "why": "按約定次序一人分到一座牢，別先搶掉上一位要進的牢。七個人占好七座後，第八個人留在外面。"
     },
     "en": {
       "observe": "Temporal Prisons appear sequentially clockwise from northeast, seven in total.",
@@ -1719,8 +1719,8 @@
       ]
     },
     "tc": {
-      "observe": "入場看看沒有炎柱的兩個缺口。其中一個正好在火神直衝要到的終點，你覺得那裡真的安全嗎？",
-      "why": "衝鋒比炎柱先判定，所以終點只是看起來沒火，還是會被衝到。找另一個側邊缺口，才能兩招一起閃掉。"
+      "observe": "找入場兩個沒被炎柱蓋住的缺口。其中一個剛好是火神直衝的位置終點，看起來沒火，真的安全嗎？",
+      "why": "地板沒火不代表一定不會被別的招打到。火神先衝，之後炎柱才炸，所以直衝終點仍然危險；選另一個側邊沒火的缺口，才能避開兩招。"
     },
     "en": {
       "observe": "Two gaps lack Radiant Plumes; one lies directly at Ifrit's charge destination.",
@@ -1754,8 +1754,8 @@
       ]
     },
     "tc": {
-      "observe": "地獄火焰之後還要注意爆炎，這招會把人往外擊退。人在場邊就有被推出去的危險。",
-      "why": "靠王一點比較有空間容錯。盾夠厚，或開防擊退都可以擋位移，不過要顧好 ST 之後三連焚燬的既定減傷安排。"
+      "observe": "地獄火焰過後，注意接下來的爆炎。這招會擊退，也就是把你往外推；被推到場外會死。",
+      "why": "靠近王，多留一些往外被推的空間。夠厚的盾或防擊退技能也可以阻止位移。不過 ST（副坦）之後還有三連焚燬，要保留約定的減傷技能，別先用掉。"
     },
     "en": {
       "observe": "Hellfire is followed by Vulcan Burst, whose knockback can push players out at the arena edge.",
@@ -1776,8 +1776,8 @@
       ]
     },
     "tc": {
-      "observe": "剛才那條直衝和炎柱都結算了嗎？確認兩招過了，接著要準備火神的地獄火焰。",
-      "why": "等兩招都過了再靠王收隊，大家能一起吃補血和盾，也給下一個擊退留出空間。"
+      "observe": "確認剛才火神的直衝和炎柱是不是都打完了。接下來「地獄火焰」會打整隊。",
+      "why": "兩招都過了才回王附近。集合能一起吃到補血和盾，也為接下來會把人往外推的擊退留出空間。"
     },
     "en": {
       "observe": "The charge and Radiant Plumes have both resolved; Ifrit follows with Hellfire.",
@@ -1804,8 +1804,8 @@
       ]
     },
     "tc": {
-      "observe": "注意焚燬，這不是打一下一仇就完事，而是連續三次朝王正面的死刑。",
-      "why": "如果你是指定接招坦克，就接仇、朝團外帶面向。減傷必須蓋住三次，不能只擋住第一下。"
+      "observe": "看火神讀條「焚燬」，這不是一次攻擊，而是連打三次正面死刑（對坦克的大傷害）。",
+      "why": "如果你是接招的指定坦克，先取得仇恨，讓王朝隊伍外面。減傷要持續到三次都打完，不是第一下掉血過了就沒事。"
     },
     "en": {
       "observe": "Incinerate is a three-hit frontal tankbuster.",
@@ -1832,8 +1832,8 @@
       ]
     },
     "tc": {
-      "observe": "這裡每輪地火找離王最遠的兩個人。再看看火柱，養成一根要吃到兩次地火。",
-      "why": "D3、D4 讓圈心覆蓋該養的柱，鎖完再往前走、離開舊圈。其他人別跑得比他們還遠，不然點名會跑錯人。"
+      "observe": "每次地火會找離王最遠的兩個人。火柱要每根被地火打到兩次，才算養成。",
+      "why": "D3、D4 是兩個指定的輸出職：讓地火圈中心落在這次該養的柱上，等落點鎖定再往前離開舊圈。其他人別比他們離王更遠，王才不會把地火給錯人。"
     },
     "en": {
       "observe": "Violent Eruption targets the two farthest players. Each Infernal Nail needs two Eruption hits.",
@@ -1870,8 +1870,8 @@
       ]
     },
     "tc": {
-      "observe": "看看補師身上有沒有熱風。如果中了，它不只點名一下，靠近的人還會一直被打和擊退。",
-      "why": "帶熱風的補師要與大隊和另一名帶熱風補師留距離，這樣剩下的六個人才有辦法好好集合。"
+      "observe": "先看補師身上有沒有「熱風」。有這個狀態的人會一直傷害並推開身邊的玩家，不只是中標記那一下。",
+      "why": "有熱風的補師要遠離大隊。如果另一名補師也中了熱風，兩人也要彼此留距離。雙熱風時，這樣其他六人才可以安全集合，不會一直被推開。"
     },
     "en": {
       "observe": "Searing Wind repeatedly damages and knocks back players near the marked healer, not just when applied.",
@@ -1905,8 +1905,8 @@
       ]
     },
     "tc": {
-      "observe": "覺醒後兩位補師會暫時都帶熱風，接著看 DPS 中的火球分攤點名。",
-      "why": "這次雙坦加四 DPS 共六人一起吃，才能攤短詛咒之炎時間。兩個熱風補別進分攤，否則隊伍反覆被擊退就站不穩啦。"
+      "observe": "覺醒後兩名補師暫時都會有熱風，再看是哪一位 DPS（輸出職）中了火球分攤。",
+      "why": "分攤就是大家一起承傷。這次由兩位坦克加四名 DPS 共六人一起接，才能縮短詛咒之炎的時間。兩個熱風補師不能進來，否則會一直把分攤的人推散。"
     },
     "en": {
       "observe": "Both healers briefly have Searing Wind while a DPS receives Flaming Crush.",
@@ -1944,8 +1944,8 @@
       ]
     },
     "tc": {
-      "observe": "四根柱都吃夠地火了嗎？養好之後，才照大家約定的逆 Z 順序開始拆柱。",
-      "why": "每根柱死掉都會炸全隊，別一起拆。按順序一根根打，確認團血再接下一根，既完成覺醒也不會讓連爆壓力太大。"
+      "observe": "看四根火柱，每根都有吃夠地火嗎？養成以後，才照約定的逆 Z 編號順序一根根擊破。",
+      "why": "每根柱子被打掉都會傷害整隊。如果四根一起爆，補師很難救。按順序逐根拆柱，看團血安全再打下一根，也能正確讓火神覺醒。"
     },
     "en": {
       "observe": "After all four nails receive enough Eruptions, destroy them in the agreed reverse-Z order.",
@@ -1981,8 +1981,8 @@
       ]
     },
     "tc": {
-      "observe": "留意火神的覺醒層數：每拆一根養好的柱，火神加一層，隊伍也要吃一次全體傷害。",
-      "why": "自己的柱打完就回補師範圍，不用搶拆下一根。四根都拆對，疊到四層覺醒才會接上我們需要的後續流程。"
+      "observe": "看看火神的覺醒層數。一根有養好的柱被拆掉，就會增加一層，並讓全隊吃一次傷害。",
+      "why": "打完自己負責的柱，先回補師能補到的範圍，下一根留給指定玩家。四根都成功拆、疊到四層覺醒，後面的流程才是我們要練的那一種。"
     },
     "en": {
       "observe": "Each correctly grown nail destroyed adds one awakening stack to Ifrit and damages the party.",
@@ -2005,8 +2005,8 @@
       ]
     },
     "tc": {
-      "observe": "火神覺醒後有些追加招式不會在地板提前畫出來；正點還要小心十字衝的路線。",
-      "why": "先找第四柱方向附近的斜角，作為大家共同站位。把引地火和有熱風的人留在外側，其他人就不會被他們的攻擊掃到。"
+      "observe": "火神覺醒後有追加攻擊，地板並不一定先畫出提示。還要看正點（東南西北）上的十字衝會經過哪裡。",
+      "why": "先以第四根柱的方向，找附近斜角當大隊的站位。誘導地火的人和身上有熱風的人在外側，這樣他們的圈和擊退才不會打進大隊。"
     },
     "en": {
       "observe": "Awoken Ifrit gains untelegraphed follow-up attacks, while cardinal charges restrict safe positions.",
@@ -2048,8 +2048,8 @@
       ]
     },
     "tc": {
-      "observe": "四隻火神會按逆 Z 拆柱順序出來，看看哪隻身上亮的是覺醒藍光。",
-      "why": "那隻直衝後還會追加斜向十字。把藍火所在方向與起點比較，同類方向要共轉 90°、不同類轉 45°。"
+      "observe": "四隻火神會照逆 Z 拆柱順序衝出。看看哪一隻有藍光，那就是覺醒的火神。",
+      "why": "那隻衝完還會多打一次斜向十字。比較藍火的位置和起點：如果同是正點或同是斜角，就總共轉 90°；如果一個正點、一個斜角，就轉 45°。"
     },
     "en": {
       "observe": "The four Ifrits charge in reverse-Z nail order; the actual Awoken one glows blue.",
@@ -2083,8 +2083,8 @@
       ]
     },
     "tc": {
-      "observe": "四隻火神衝完了嗎？還要確認最後藍火那個無預兆追加十字也打過了。",
-      "why": "再看身上熱風消失了沒，等追加和熱風都過了才能全團回中，免得最後被燒或把隊友推出去。"
+      "observe": "先確認四隻火神都衝完，再認最後藍火的追加十字有沒有打完。追加攻擊不會先畫地板提示。",
+      "why": "等追加攻擊真的結束，而且熱風狀態也消失，才全團回中。否則仍可能被燒到，或者因熱風把旁邊隊友推出安全區。"
     },
     "en": {
       "observe": "All four charges and the awakened Ifrit’s extra cross have resolved.",
@@ -2109,8 +2109,8 @@
       ]
     },
     "tc": {
-      "observe": "火神退場時要留意覺醒光，它不是裝飾，是後面 LB 轉場要用的。泰坦落地先判定距離衰減。",
-      "why": "先遠離泰坦落地，等傷害判定過後，再留這團光給法系 D4 拾取，其他人別先碰走。"
+      "observe": "火神退場的覺醒光是後面 LB（極限技）轉場所需的效果。不過泰坦先跳下來，離落地點越近會越痛。",
+      "why": "先遠離泰坦的落地點，等傷害打完，再把火神那團覺醒光留給法系 D4 拾取。其他角色不要先碰光，後面要靠指定的人用極限技。"
     },
     "en": {
       "observe": "Ifrit's Beyond Limits light is needed for the later LB transition; Titan's Geocrush is proximity damage.",
@@ -2136,8 +2136,8 @@
       ]
     },
     "tc": {
-      "observe": "看看地火鎖在哪裡，鎖定就是以誘導者腳下為準。之前的圓圈沒那麼快變安全。",
-      "why": "保持沿同一方向向前引，才會一直是最遠的人，別折返踩上上一個已鎖定的地火落點。"
+      "observe": "看地火的圈：它鎖的是誘導者那一刻站的地板位置。人走了，之前的圈仍會在原地打出傷害。",
+      "why": "沿同一方向接著走，保持自己是離王最遠的人，後面的地火才會照分工點到你。別折返踩回前一顆已經鎖定的圈。"
     },
     "en": {
       "observe": "Eruptions fix their locations under the baiters, leaving previous circles dangerous.",
@@ -2158,8 +2158,8 @@
       ]
     },
     "tc": {
-      "observe": "最後四輪地火引完之後，注意接下來的火球分攤。",
-      "why": "遠隔誘導者確認舊圈已安全，再回王腳下跟大隊集合，這次要大家一起承受分攤。"
+      "observe": "數完最後四輪地火了嗎？接下來是火球分攤，也就是指定角色要和隊友一起承傷。",
+      "why": "負責外側誘導的人先確認舊地火圈安全，再回火神腳下和大隊集合。不要為了趕分攤穿過仍然會爆的圈。"
     },
     "en": {
       "observe": "After the final Eruptions, Ifrit uses a Flaming Crush stack.",
@@ -2186,8 +2186,8 @@
       ]
     },
     "tc": {
-      "observe": "泰坦跳起時，先看看他要落地的位置，離那邊越近就會越痛。",
-      "why": "先往距離遠的地方走，不是追著王跑，這樣才能減少落地的距離衰減傷害。"
+      "observe": "泰坦跳起時，先找他會落在哪裡。他落地那下是距離衰減傷害，也就是離落點越近，傷害越高。",
+      "why": "往離落點遠的地方走，不要跟著王跑。拉開距離才能讓這一下落地傷害變少。"
     },
     "en": {
       "observe": "Titan jumps to a new location and deals proximity damage on landing.",
@@ -2208,8 +2208,8 @@
       ]
     },
     "tc": {
-      "observe": "泰坦要在擊殺前疊好四層覺醒，才會留下那團覺醒光，注意有沒有達成。",
-      "why": "留給 D1 拾取超越極限，之後近戰 LB3 才能把極限槽補滿；其他人不要搶走。"
+      "observe": "看泰坦是否在被擊殺前真的疊到四層覺醒。四層達成才會留下那團覺醒光。",
+      "why": "指定 D1 去碰光，取得「超越極限」效果。這樣後面近戰 LB3 用完才能把極限槽補滿；別的角色不要先拿走。"
     },
     "en": {
       "observe": "Titan leaves the awakening light only if he gained his four required stacks before defeat.",
@@ -2234,8 +2234,8 @@
       ]
     },
     "tc": {
-      "observe": "注意泰坦的面向和一仇，順劈、山崩會朝仇恨目標那邊打很痛的傷害。",
-      "why": "指定接招坦克開預排減傷，把正面帶離隊友。後段換另一個坦接也一樣，王正面不能有其他人。"
+      "observe": "看泰坦現在面朝誰，也就是仇恨最高、正在接王的玩家。「順劈」和「山崩」會朝這個方向造成重傷害。",
+      "why": "指定坦克先開能降低傷害的技能，再把王的正面朝隊伍外面。後面輪到另一個坦克接招也一樣，其他人不能跟著站王正面。"
     },
     "en": {
       "observe": "Titan’s cleaves and Mountain Buster deal heavy damage toward the enmity target.",
@@ -2256,8 +2256,8 @@
       ]
     },
     "tc": {
-      "observe": "泰坦落地傷害過了嗎？接著就輪到 D4 拾取火神的覺醒光，以及泰坦的開場攻擊。",
-      "why": "光留給約定的法系。MT 回王正面，其他人留背後閃開順劈，別剛轉場就一起被掃到。"
+      "observe": "泰坦落地的距離傷害打完沒？確認之後，接著是 D4 拾取火神覺醒光，還有泰坦的開場攻擊。",
+      "why": "光留給約定好的法系 D4。MT（主坦）到泰坦正面接王，其餘人去王背後，才不會剛轉場就被同一個正面順劈掃中。"
     },
     "en": {
       "observe": "Titan’s landing has resolved. D4 collects Ifrit’s awakening light before Titan’s opening attacks.",
@@ -2286,8 +2286,8 @@
       ]
     },
     "tc": {
-      "observe": "我們這套自殺三連桶有特別分工：第二輪大地重壓，ST 和 D1、D2、D3 是刻意犧牲的那四個。",
-      "why": "這樣剩下能被石牢點名的人才符合固定三桶的分工。復活別擅自提早接受，本站的約定是等連爆過後再起身。"
+      "observe": "自殺三連桶不是八個人一起倒地。第二輪大地重壓時，只有我們約定的四位：ST、D1、D2、D3，會刻意吃招倒下。",
+      "why": "石牢會從仍活著的人中選目標；讓這四位先倒下，才有固定的三桶分工。收到復活也不要自行提早接受，本站約定等三桶連爆結算後再起身。"
     },
     "en": {
       "observe": "The sacrifice strategy deliberately lets ST and D1–D3 die to the second Weight of the Land.",
@@ -2314,8 +2314,8 @@
       ]
     },
     "tc": {
-      "observe": "看外排落石的缺口，哪邊少了一顆？注意擊退方向取決於你和泰坦的位置，不是看場標固定站。",
-      "why": "先對準缺口吃擊退，落到那邊立刻斜走引衝拳、準備放牢。原地待太久，最後補下來的落石就來不及躲。"
+      "observe": "找泰坦對側外排的落石：哪一邊有缺一顆的空隙？擊退方向是由你和泰坦的相對位置決定，不是固定看場標。",
+      "why": "對準空隙站好讓王把你推過去。落地後立即斜走，引衝拳到指定方向、準備放石牢。因為最後一顆落石會補在缺口，你原地等太久就可能被它炸中。"
     },
     "en": {
       "observe": "The outer bomb formation leaves a gap; knockback direction depends on position relative to Titan.",
@@ -2351,8 +2351,8 @@
       ]
     },
     "tc": {
-      "observe": "封桶後注意場上的可見衝拳，接著還有連爆。這次被關住的三個人才免疫這輪衝拳。",
-      "why": "末顆落石先炸 H2 的牢，再一路傳到 H1、D4；紫泥要覆蓋泰坦直到四層覺醒。如果你沒被關，就避開這輪衝拳和連爆範圍。"
+      "observe": "石牢出現並把三人關住後，還會有地板紅線的衝拳和三桶接連爆炸。只有這次被關住的人免疫這輪衝拳。",
+      "why": "末顆落石先炸開最遠的 H2 石牢，接著炸 H1，最後 D4。連爆留下的紫泥要蓋住泰坦，直到它疊滿四層覺醒。若你沒被關，就躲開紅線和爆炸，不要跟著進去吃傷害。"
     },
     "en": {
       "observe": "A telegraphed Landslide overlaps the chain explosion after the three gaols form. Imprisoned players are immune to this Landslide.",
@@ -2386,8 +2386,8 @@
       ]
     },
     "tc": {
-      "observe": "三桶炸完還不能放鬆，泰坦馬上會連踩八下全體傷害，剛復活的隊友可能還很低血。",
-      "why": "收在補師能補到的地方，兩位補師按節奏接續治療、團減，別把所有防護一次就用掉。"
+      "observe": "三個石牢連爆完之後，泰坦還會連續踩八下。這些都是打全隊的傷害，剛起身的人可能血很少。",
+      "why": "大家集合到補師能補到的位置。兩位補師按順序補血和使用全隊減傷，因為總共有八下，要保留技能持續保護隊伍。"
     },
     "en": {
       "observe": "Eight consecutive Tumults follow the gaol chain; recently raised players may still have low HP.",
@@ -2408,8 +2408,8 @@
       ]
     },
     "tc": {
-      "observe": "可見的衝拳已經鎖定了，現在還要顧最後一顆落石，並找待會自己的石牢位置。",
-      "why": "如果你還存活，就繞開紅線與落石，再去三連桶的分工點。為了搶放牢直穿衝拳，反而會害這一組失敗。"
+      "observe": "看泰坦已選好方向的衝拳紅線。還有最後一顆落石和等等石牢放在哪裡也要顧到。",
+      "why": "如果你仍活著，先繞開紅線和落石，再到自己分到的三連桶位置。為了趕著放牢直接穿過衝拳，可能會先被打死，沒辦法完成分工。"
     },
     "en": {
       "observe": "Titan’s visible Landslide is locked, while the last bomb and gaol placements still need attention.",
@@ -2432,8 +2432,8 @@
       ]
     },
     "tc": {
-      "observe": "連爆過後看看地板，紫色泥地還沒消失，玩家站上去還可能持續扣血。",
-      "why": "隊伍離開泥地收隊補血，但王要繼續留在泥上，確認疊滿四層覺醒才拉走，別太早移動泰坦。"
+      "observe": "三桶爆完看看地上的紫泥，它留下來還會一直傷害站在上面的人。",
+      "why": "玩家先離開泥地集合補血，但不要把王也拉走。泰坦得留在紫泥上直到它疊滿四層覺醒，才算完成這一步。"
     },
     "en": {
       "observe": "After the gaol chain resolves, purple sludge remains and can damage players.",
@@ -2473,8 +2473,8 @@
       ]
     },
     "tc": {
-      "observe": "這輪覺醒衝拳第一波看得到紅線，第二波可沒有地板預兆，記住剛才打了哪幾條。",
-      "why": "第一波結算後，進它剛打過的地方躲第二波。別卡在兩波交界，踩一點進去才不會同時被掃。"
+      "observe": "覺醒泰坦會連打兩波衝拳。第一波可以看到紅線，第二波沒有預兆，所以先記住第一波的紅線位置。",
+      "why": "等第一波真的打完，再回到第一波已打過的位置避第二波。別停在兩波範圍交界，以免仍被掃到。"
     },
     "en": {
       "observe": "Awoken Landslide has a visible first set and an untelegraphed second set.",
@@ -2519,8 +2519,8 @@
       ]
     },
     "tc": {
-      "observe": "看大地重壓的橙圈，鎖定的是玩家腳下。另外後段要留意中央還有落石。",
-      "why": "大家先把落點集中，再照約定方向移動，才能留出一段段安全地板。看見中央有落石，就別抄捷徑穿場中。"
+      "observe": "看「大地重壓」的橙圈，它會鎖定玩家腳下的位置。後半段場中央還會有落石，注意別把跑位路線切到中央。",
+      "why": "大家先站近一點，讓地火圈集中在一起，鎖好再往指定方向跑。後面才會有空地可走；中間有落石的時候，繞外圈，不抄中央的近路。"
     },
     "en": {
       "observe": "Weight of the Land targets player positions; the later sequence includes central bombs.",
@@ -2545,8 +2545,8 @@
       ]
     },
     "tc": {
-      "observe": "注意喔，這次是一個補師被石牢點名，不是剛才安排好的自殺三連桶。",
-      "why": "隊友要及時轉火破牢，讓被關的補師出來，才來得及躲接下來的衝拳。"
+      "observe": "這次是單獨一個補師被石牢點名，不是先前故意讓桶連爆的自殺三連桶。",
+      "why": "這位補師被關住了，不能自己走開。隊友要先攻擊石牢把它打碎救人，才讓他來得及躲後續衝拳。"
     },
     "en": {
       "observe": "This single healer Granite Gaol is not the planned three-gaol chain.",
@@ -2575,8 +2575,8 @@
       ]
     },
     "tc": {
-      "observe": "注意前三位擊殺覺醒蠻神後拿的超越極限，這會讓前三次 LB 用完再補滿槽。",
-      "why": "分工順序是法系打浮游砲、補師解即死、近戰打拉哈布雷亞，最後坦克擋究極。別搶按或交換順序，四個職能各有指定工作。"
+      "observe": "前三位拿了覺醒蠻神的「超越極限」效果。前三次 LB（極限技）各用一次後，這效果會把槽補滿。",
+      "why": "有固定的四步：法系 LB 打浮游砲、補師 LB 解除即死、近戰 LB 打拉哈布雷亞、最後坦克 LB 擋究極。因為每種 LB 的功能不同，不要交換工作或搶先使用。"
     },
     "en": {
       "observe": "The awakened primals' Beyond Limits effects refill the Limit Break gauge after the first three uses.",
@@ -2610,8 +2610,8 @@
       ]
     },
     "tc": {
-      "observe": "看外圈四面這些距離衰減的標記，會同時落下，不是只有其中一個要躲。",
-      "why": "場中央離四個落點都比較遠，所以能減輕傷害。大家一起收中接盾和補血，也為下一步浮游砲做好準備。"
+      "observe": "看外圈四面同時出來的標記，都是距離衰減（離落點越遠越不痛）的攻擊，不能只躲其中一個。",
+      "why": "中央位置距離四個落點都比較遠，能一起減少傷害。全隊在這裡集合補血、上護盾，準備下一步的浮游砲。"
     },
     "en": {
       "observe": "The transition places four proximity markers near the outside of the arena.",
@@ -2638,8 +2638,8 @@
       ]
     },
     "tc": {
-      "observe": "看仇恨順位，吸附式爆彈會掛一仇 MT，誘導射線找二仇 ST。掛上爆彈不代表它立刻引爆。",
-      "why": "開場這次不用換坦。兩坦分開開減傷，ST 先接射線，MT 再吃自己的爆炸，讓掛彈和兩個範圍都遠離大隊。"
+      "observe": "先看仇恨順位。開場吸附式爆彈會掛到一仇 MT（王目前的攻擊目標）；誘導射線則找二仇 ST。掛彈跟爆炸是兩次不同時機。",
+      "why": "這輪開場不要交換兩坦仇恨。ST 先離團開減傷接射線，MT 分開等自己爆彈引爆。兩個人的傷害不要重疊，其他隊友也別碰到掛彈及範圍傷害。"
     },
     "en": {
       "observe": "At the opening, Viscous Aetheroplasm attaches to first enmity (MT), while Homing Lasers target second enmity (ST). Application and detonation are separate.",
@@ -2660,8 +2660,8 @@
       ]
     },
     "tc": {
-      "observe": "魔導火光會打全隊，接下來還有按一仇分配的吸附彈和按二仇判定的射線，兩招要分開看。",
-      "why": "先把團血補起來，再讓兩坦各自離團接招。其他人不要跟坦克一起走進死刑範圍。"
+      "observe": "「魔導火光」會打全隊。之後掛吸附彈和射線不會找同一個坦克：前者找仇恨第一，後者找仇恨第二。",
+      "why": "先補起團血，再讓兩個坦克各自帶著自己的攻擊遠離隊伍。沒負責承接的人不要跟上去，避免也被坦克死刑掃到。"
     },
     "en": {
       "observe": "Tank Purge damages the party. Viscous Aetheroplasm and Homing Lasers subsequently target first and second enmity separately.",
@@ -2690,8 +2690,8 @@
       ]
     },
     "tc": {
-      "observe": "一運後這幾段團傷要留意 MT 的狀態欄，吸附式爆彈真的掛上了才換坦。",
-      "why": "原 MT 變二仇，單獨開減傷吃二仇射線和自己原本的彈，新一仇別靠近他。兩道都過了才換回原先的一、二仇。"
+      "observe": "一運後會連續打幾次團傷。看 MT 身上吸附式爆彈的標記，是不是真的掛上了？確認有彈才進行換坦。",
+      "why": "換坦就是讓原 ST 接王，原 MT 變成二仇。原 MT 去團外開減傷，單獨吃二仇射線和自己的爆彈；新一仇不要靠近。兩個攻擊都打完後，兩坦才換回原本順位。"
     },
     "en": {
       "observe": "After Predation, MT receives Aetheroplasm during repeated raidwides. Confirm the debuff before swapping.",
@@ -2725,8 +2725,8 @@
       ]
     },
     "tc": {
-      "observe": "一運過門的吸附彈、二仇射線跟兩次羽雨，全都過了嗎？",
-      "why": "確認結算後回到 MT 一仇、ST 二仇的正常配置，再集合準備二運。接下來綠球和中高壓會有另外的分工。"
+      "observe": "一運後吸附彈、二仇射線，以及兩次羽雨，都已經實際結算了嗎？",
+      "why": "都過了才讓 MT 恢復仇恨第一、ST 第二，再集合準備二運。下一段綠球和中高壓會有新分工，別直接照上一步站位。"
     },
     "en": {
       "observe": "The post-Predation Aetheroplasm, second-enmity lasers, and two Feather Rains have resolved.",
@@ -2751,8 +2751,8 @@
       ]
     },
     "tc": {
-      "observe": "一運有兩拍蠻神攻擊，先看看風神和泰坦在哪兩邊，找出它們的相對位置。",
-      "why": "第一拍全躲。第二拍照十字無視打法，只吃事先安排減傷的火神追加十字；不能以為有盾就連地裂和月環也一起硬吃。"
+      "observe": "一運會有兩輪蠻神攻擊，先找風神和泰坦的位置，看它們相對在哪兩個方向。",
+      "why": "第一輪全部避開。第二輪的十字無視打法，是只有火神追加十字這招按約定使用減傷來承受。地裂和月環還是要閃，不能覺得有盾就全部硬吃。"
     },
     "en": {
       "observe": "Ultimate Predation combines two sets of primal attacks; identify Garuda and Titan's relative positions first.",
@@ -2786,8 +2786,8 @@
       ]
     },
     "tc": {
-      "observe": "開場兩種坦克傷害都打完了嗎？接下來場上會重新出現四個敵人。",
-      "why": "先收中才能和隊友一起看風神相對泰坦的位置，再往正確的正點跑，不用背哪個場標一定安全。"
+      "observe": "開場兩個坦克的傷害都打完了嗎？下一步重新出現四個敵人，先看它們在哪裡。",
+      "why": "先回中央，全團從同一方向看風神相對泰坦的位置，接著一起去正確的正點（東南西北）缺口。不必記某一個絕對場標永遠安全。"
     },
     "en": {
       "observe": "The opening tank hits are finished and four enemies are about to appear.",
@@ -2811,8 +2811,8 @@
       ]
     },
     "tc": {
-      "observe": "留意鳥叫，那是羽雨鎖定並該移動的重要提示，傷害會落在剛剛玩家所在處。",
-      "why": "先把落點聚在一起，鎖定後整團離開原位置，避免下一次羽雨分散到隊友預計要走的路。"
+      "observe": "注意有沒有聽到鳥叫聲，這是羽雨記下玩家當時位置、提醒你可以開始移動的訊號。",
+      "why": "先讓全團靠在一起誘導羽雨，等落點確定後再一起離開。這樣地板只會在集中那一處下雨，不會到處分散堵住大家要走的路。"
     },
     "en": {
       "observe": "Feather Rain targets recorded player positions; the chirp is the key movement cue.",
@@ -2833,8 +2833,8 @@
       ]
     },
     "tc": {
-      "observe": "一運最後一輪羽雨已經結算了嗎？準備接著處理南側四輪地火。",
-      "why": "先回中央安排站位，只有 D3、D4 去南外側找最遠順位，其餘人留在內側，這樣大家的安全區才有空間。"
+      "observe": "確認一運最後一次羽雨打完了，再準備接下來要從南邊引的四輪地火。",
+      "why": "先回中央分工。只有 D3 和 D4（兩名指定輸出職）去南外側站成離王最遠的人，其他人留在內側，別搶到他們的誘導順位；這樣大家才有安全空地。"
     },
     "en": {
       "observe": "Predation’s last Feather Rain has resolved; the next four Eruptions will be baited from the south.",
@@ -2871,8 +2871,8 @@
       ]
     },
     "tc": {
-      "observe": "四輪地火會按離王距離找誘導者，等腳下位置鎖定之後才會留下攻擊圈。",
-      "why": "D3、D4 沿外側連續向前帶，其他人留在裡面，才不會搶到遠隔誘導，也不會重新踩進舊圈。"
+      "observe": "注意四輪地火都會選離王遠的誘導者，記下他們當時的腳下位置，之後就在那裡打地火圈。",
+      "why": "D3、D4 沿外側一直往前引，別回頭踩舊圈。沒這個工作的人留內側，不能站比誘導者更遠搶到點名。"
     },
     "en": {
       "observe": "Four Eruption rounds target the distant baiters, leaving hazards once positions are locked.",
@@ -2910,8 +2910,8 @@
       ]
     },
     "tc": {
-      "observe": "看看神兵在哪邊，泰坦會出在它對面，兩隻會一起打地裂。",
-      "why": "東北牽引是為了先固定相對位置。等第一拍真正結算，再切回它打過的位置躲覺醒泰坦的第二拍，不要提早走。"
+      "observe": "先找神兵的位置，泰坦出現在相反那一邊。兩隻會一起打地裂（直線攻擊）。",
+      "why": "先把神兵引去東北，是為了讓兩隻的相對位置固定。看第一輪地裂已經打完，才進剛才打過的安全跡地，避開泰坦第二輪追加地裂。"
     },
     "en": {
       "observe": "Ultima and Titan use overlapping Landslides; Titan spawns opposite Ultima.",
@@ -2951,8 +2951,8 @@
       ]
     },
     "tc": {
-      "observe": "3111 不是頭割喔：看四顆綠球爆炸分別碰到多少人，要的是 3、1、1、1 人。",
-      "why": "每多打到一人會增加神兵乙太，但也讓對應紫球離得更遠。第一顆三人接對應 AD，所以 MT 才有時間先拆 AB 再去 AD。"
+      "observe": "「3111」是在說四顆綠球爆炸要分別打到 3、1、1、1 個人。這不是普通大家一起分掉傷害的分攤。",
+      "why": "每多打一人會增加神兵的乙太值，但讓對應的紫球起始距離更遠。第一顆三人接對應後來 AD 的紫球，所以 MT 有時間按序先處理 AB，再跑去 AD。"
     },
     "en": {
       "observe": "3111 means the four green orb explosions hit 3, 1, 1, and 1 players respectively; the damage is not a shared stack.",
@@ -2988,8 +2988,8 @@
       ]
     },
     "tc": {
-      "observe": "看二運羽雨會鎖在大家站的地方，先確認有沒有熱風點名，因為那位補師要走另一邊。",
-      "why": "先在王西側集中落點，聽到鳥叫再往北 2。如果你是熱風補，改往南，別把羽雨和擊退帶進北團。"
+      "observe": "二運羽雨會打玩家當時站的位置。同時確認有沒有補師中了「熱風」，那會推開附近的玩家。",
+      "why": "隊伍先在王西側集合誘導羽雨。聽鳥叫後，大隊往北面的 2 號場標走；若你是熱風補就走南邊。這樣不會把自己的羽雨和擊退帶進北團。"
     },
     "en": {
       "observe": "In Annihilation, Feather Rain targets player positions while the Searing Wind healer must split away.",
@@ -3023,8 +3023,8 @@
       ]
     },
     "tc": {
-      "observe": "注意二運第一條中高壓線，這條交給 D3。其他人在處理另一側的綠球。",
-      "why": "線打到承接者附近還會造成範圍傷害，所以如果你是 D3 就單獨帶走，別讓線傷害疊上綠球爆炸的那一組。"
+      "observe": "看二運第一條「中高壓」連線要交給 D3，而另一側的隊友正在處理綠球。",
+      "why": "這條線會打到接線人附近的玩家。所以如果你是 D3，就把線單獨帶開，別讓爆炸打中另一側接綠球的人，兩道傷害疊在一起會更危險。"
     },
     "en": {
       "observe": "D3 handles the first Annihilation Mesohigh tether while the green-orb group is elsewhere.",
@@ -3060,8 +3060,8 @@
       ]
     },
     "tc": {
-      "observe": "第二條中高壓先別急著去搶。看看誰這輪中了熱風，等線真正掛出來才由那位補師接。",
-      "why": "熱風補留在南邊接線，跟北方大隊分開，才不會讓線的爆炸和反覆的熱風擊退打進綠球組。"
+      "observe": "先確認是哪位補師實際中了熱風。第二條中高壓要等線真的出現，才讓這位熱風補師去接。",
+      "why": "熱風補在南側接線，和北方的大隊分開。中高壓的爆炸與熱風反覆推人就不會一起打到北側正在接綠球的玩家。"
     },
     "en": {
       "observe": "The second Mesohigh tether belongs to the Searing Wind healer; wait for the actual tether to appear.",
@@ -3096,8 +3096,8 @@
       ]
     },
     "tc": {
-      "observe": "看看補師身上的熱風狀態還在嗎？它只要沒解除，附近的玩家就可能再被打和擊退。",
-      "why": "有熱風的留南，綠球與分攤北團保持距離。回中前一定要確定熱風沒了，別讓隊友被你推開。"
+      "observe": "看看補師身上的熱風標記還在不在。它沒解除時，站附近的人就仍然可能被打中和向外推走。",
+      "why": "有熱風的補師留南側，綠球和分攤的大隊留北側。等標記真的消失才能回中，別提早靠近隊友。"
     },
     "en": {
       "observe": "Searing Wind repeatedly damages and knocks back players around the marked healer until the debuff expires.",
@@ -3120,8 +3120,8 @@
       ]
     },
     "tc": {
-      "observe": "二運末段注意誘導雷射，是以二仇為中心的範圍傷害，不只打二仇本人。",
-      "why": "如果你是 ST，單獨去團外開減傷接射線；其他人先別跟過去，否則就會一起吃到死刑。"
+      "observe": "二運尾段的「誘導雷射」會朝仇恨第二的坦克為中心，打出一個範圍，不是只傷害這位坦克。",
+      "why": "若你是 ST（副坦），走到團外開減傷接射線；其餘人離他遠一點。不然即使你不是被點名的坦克，也會被同一個死刑範圍打中。"
     },
     "en": {
       "observe": "Homing Lasers at the end of Annihilation target second enmity with an AoE.",
@@ -3142,8 +3142,8 @@
       ]
     },
     "tc": {
-      "observe": "二運尾段神兵的魔導核爆是全體攻擊，還要看看熱風有沒有真的解除，這時可能仍然在。",
-      "why": "全隊補血、盾和團減都要顧，但中熱風的補師還是留在南側；等狀態消失，才能跟北團合流。"
+      "observe": "二運尾段「魔導核爆」打的是整隊，還要看熱風補身上的狀態欄。有時熱風此刻仍在。",
+      "why": "全隊還是需要補血、盾和團體減傷；若補師熱風仍在，就繼續站南側別進北團。等狀態真正解除再一起集合。"
     },
     "en": {
       "observe": "Magitek Flare deals raidwide damage near the end of Annihilation while Searing Wind may still persist.",
@@ -3172,8 +3172,8 @@
       ]
     },
     "tc": {
-      "observe": "看重量會在玩家當下的腳底鎖住，位置鎖住之後就不會再追著人跑。",
-      "why": "所以先聚在一起帶出地板，再整團同步走，不要散得到處都是，害下一個機制沒地方站。"
+      "observe": "看大地重壓的地板圈，它會記住玩家當下的腳底位置，鎖定後便不跟著玩家移動。",
+      "why": "所以先跟隊友靠近，把傷害圈集中在同一區，再一起移到旁邊。大家散得到處都是才走，就會到處留地火，讓後面的機制沒地方站。"
     },
     "en": {
       "observe": "Weight of the Land locks onto players' current positions and does not follow after targeting.",
@@ -3196,8 +3196,8 @@
       ]
     },
     "tc": {
-      "observe": "注意火神、泰坦覺醒後都會有追加掃擊，接著風神還有外側月環。",
-      "why": "先看這輪出怪的方向，把兩拍都躲過才能往內收躲月環。第一個預兆消失不等於所有攻擊結束。"
+      "observe": "看這輪火神、泰坦在哪裡出現。它們覺醒後都有追加攻擊，風神接著還會放月環（外側有傷害的圓環）。",
+      "why": "兩輪攻擊要都閃過，之後才往內側集合躲月環。看到第一個地板警示消失不代表所有攻擊都結束，還要等第二輪過了再走。"
     },
     "en": {
       "observe": "Awoken Ifrit and Titan have follow-up attacks, and Garuda adds an outer donut.",
@@ -3220,8 +3220,8 @@
       ]
     },
     "tc": {
-      "observe": "亂擊最後看看神兵是不是在讀究極，這是獨立的一次大傷害，不是前面 MT 二連坦 LB3 的效果還在就好。",
-      "why": "我們採新 Minto 分工，這一發是 ST 開坦 LB3，必須蓋到究極實際命中；其他人回隊吃盾、團減和補血。"
+      "observe": "亂擊最後看看神兵是否開始讀「究極」。前面 MT 開的兩次坦 LB3 已處理其他傷害，究極還有獨立的一次重傷害。",
+      "why": "新 Minto 的約定是這一發由 ST（副坦）用三級坦克極限技保護全隊。技能效果要持續到究極實際命中；其餘人集合，吃護盾、團減和補血。"
     },
     "en": {
       "observe": "At the end of Suppression, Ultima Weapon casts Ultima, a separate hit from the earlier two MT Tank LB3 windows.",
@@ -3242,8 +3242,8 @@
       ]
     },
     "tc": {
-      "observe": "最後一次羽雨過了沒？後面還有全體傷害和究極，前兩次坦 LB3 已經用過了。",
-      "why": "回中央把團血補滿、上盾，ST 的坦 LB3 要留給究極讀條。太散會吃不到治療或團減，不用再各自往外跑。"
+      "observe": "最後一輪羽雨過了嗎？後面還要打全隊並詠唱究極，先前兩次坦克三級極限技已經用完了。",
+      "why": "回到中央補滿血量、上盾。ST（副坦）的坦 LB3（三級極限技）留給究極讀條，不要提早花掉。大家太散也可能吃不到補師的技能。"
     },
     "en": {
       "observe": "After the final Feather Rain, raidwide damage and Ultima remain; the earlier two Tank LB3s have already been used.",
@@ -3272,8 +3272,8 @@
       ]
     },
     "tc": {
-      "observe": "亂擊這段看地火、風槍和其他範圍，很多傷害會堆在一起，不能只躲其中一招就當安全。",
-      "why": "照打法讓坦克接續開 LB3，大家保持指定分組；減傷之間可能有空窗，靠預排團減和盾填補。"
+      "observe": "亂擊會同時有地火、風槍和其他大傷害。不能看到腳下某個圈已躲開，就認為不會被其餘攻擊打中。",
+      "why": "坦克按約定接續開 LB3（全隊減傷的三級坦極限技），其他人維持分組。兩次保護不一定每秒都連接到，要靠事先分配的團體減傷與護盾補上空缺。"
     },
     "en": {
       "observe": "Suppression overlaps Eruptions, wind spears, and other heavy damage.",
@@ -3307,8 +3307,8 @@
       ]
     },
     "tc": {
-      "observe": "二運結束後就接亂擊，待會開場地火、風槍和全體傷害會擠在一起。",
-      "why": "先集合把血補起來，對一下分工：MT 連兩發坦 LB3，ST 那發留給結尾究極。這時不要先把 LB 槽花掉。"
+      "observe": "二運結束就接亂擊，開場有重疊的地火、風槍和打全隊的技能，所以我們先把下一段的保護分工確認好。",
+      "why": "先集合補滿血。MT 開兩次坦 LB3，ST 那次留給最後的究極；坦 LB3 是保護全隊的三級極限技。極限槽不要先花在其他地方。"
     },
     "en": {
       "observe": "Annihilation ends before Suppression’s overlapping Eruptions, wind spears, and heavy damage.",
@@ -3345,8 +3345,8 @@
       ]
     },
     "tc": {
-      "observe": "誰身上中了石牢？被關的玩家沒辦法自己走，不能只留一句叫他閃就算了。",
-      "why": "大隊要沿安全動線順便轉火破牢救人，讓那位隊友能出來參與接下來的分攤，也來得及躲羽雨。"
+      "observe": "看誰被石牢關住了？中了石牢的玩家不能正常移動，所以他沒辦法自己跑去躲後面的招。",
+      "why": "大家沿安全路線走時，順便把攻擊目標轉去石牢，打碎牢救隊友。他出來之後才能跟著分攤，也能自己躲羽雨。"
     },
     "en": {
       "observe": "A player in Granite Gaol cannot reposition without help.",
@@ -3382,8 +3382,8 @@
       ]
     },
     "tc": {
-      "observe": "鳥叫就是亂擊羽雨鎖定的時候。移動前也看看石牢、雷射和隊友在哪，別只看腳下那圈。",
-      "why": "沿內側走開已鎖定的位置，過牢後集合，不把下一次隊伍目的地染上羽雨；最後一輪過後再回中央。"
+      "observe": "注意鳥叫，亂擊的羽雨這時會記住玩家的腳下位置。移動時也看石牢、雷射和隊友在哪裡。",
+      "why": "沿內側安全路線離開已鎖定的羽雨落點，經過石牢後再收隊，不要把羽雨帶去大家下一個集合的位置。最後一輪羽雨打完才回中央。"
     },
     "en": {
       "observe": "Suppression’s Feather Rain cue fixes the targets; gaols, lasers and the group’s positions remain relevant while moving.",
@@ -3419,8 +3419,8 @@
       ]
     },
     "tc": {
-      "observe": "看亂擊後段這次，同時有中高壓線、隊伍分攤，還有泰坦的兩拍衝拳。",
-      "why": "ST 單獨承線，其餘人按約定分攤。先讓兩拍衝拳都判定過才移動，別把線帶進分攤團又吃衝拳。"
+      "observe": "亂擊後段有三件事同時要看：中高壓連線、隊伍分攤，以及泰坦兩輪的直線衝拳。",
+      "why": "ST 單獨帶走連線的傷害，其餘按約定分攤。等兩輪衝拳真的打完才移動，別把中高壓線的爆炸帶進大家共同承傷的範圍。"
     },
     "en": {
       "observe": "The later Suppression set combines Mesohigh, a stack, and Titan's Landslides.",
@@ -3466,8 +3466,8 @@
       ]
     },
     "tc": {
-      "observe": "乙太波動會先把大家擊退，再出四組正在互相靠近的紫球。看看你被分去的是哪一組。",
-      "why": "球與球撞上就會滅團。MT 先 AB 再 AD，ST 拆 BC，其餘大隊拆 CD；前後接球間要留時間讓傷害補回來。"
+      "observe": "乙太波動先把玩家往外推，之後會出四組每組兩顆、互相靠近的紫球。辨認你分配到的是哪一組。",
+      "why": "兩顆紫球相撞會讓整團失敗。MT 按 AB、AD 的順序處理兩組；ST 負責 BC；其餘人一起去 CD。前後接球間留治療時間，別讓隊友滿身傷害再撞下一顆。"
     },
     "en": {
       "observe": "Aetheric Boom knocks players back, then four pairs of purple orbs move toward each other.",
@@ -3501,8 +3501,8 @@
       ]
     },
     "tc": {
-      "observe": "你這一組指定的紫球都拆掉了嗎？確認接球判定完成，就要準備家長會了。",
-      "why": "收隊集合就好，其他區還沒拆掉的球交給那一組，別順便過去撞，會讓自己多吃傷害。"
+      "observe": "看你指定那區的紫球：兩顆都拆完了嗎？確認這次接球傷害已經打完，才準備家長會。",
+      "why": "自己的工作完成就回去集合。還剩在其他區的球，讓原分工的隊伍去接，不要順手跑去撞，否則自己會多吃不必要的傷害。"
     },
     "en": {
       "observe": "The assigned purple orbs have been intercepted and their checks are complete.",
@@ -3526,8 +3526,8 @@
       ]
     },
     "tc": {
-      "observe": "看家長會的風神，第一下是貼身鋼鐵，接著那個外環沒有預兆，最後還要看羽雨。",
-      "why": "先往外躲鋼鐵，結算後回內側避外環，再依羽雨鎖定移動，這三拍要分開做。"
+      "observe": "家長會的風神先放「鋼鐵」（貼身圓形傷害），接著是沒有地板提示的外側月環。最後還有羽雨。",
+      "why": "先到圓外面躲鋼鐵。它打完之後回裡面躲外環，再依羽雨鎖定提示往新的位置移動。三招各有時間，不要一次提前跑完。"
     },
     "en": {
       "observe": "In Primal Roulette, Garuda uses a point-blank attack followed by an untelegraphed donut and Feather Rain.",
@@ -3549,8 +3549,8 @@
       ]
     },
     "tc": {
-      "observe": "家長會輪到火神時，要注意它先找玩家附近引地火，接著會衝鋒還有追加攻擊。",
-      "why": "先集中把地火落點引好，確認鎖定後才開疾跑離開，免得一路散著引把自己的後續路線堵住。"
+      "observe": "家長會出火神時注意地火先選玩家位置，後面還會衝鋒和打追加攻擊。",
+      "why": "大家先一起誘導地火集中一處，等位置確定才開疾跑離開。如果各自散著跑，地火可能沿途到處炸，把之後需要躲直衝的位置堵住。"
     },
     "en": {
       "observe": "During Primal Roulette, Ifrit baits Eruptions before charges and follow-up attacks.",
@@ -3574,8 +3574,8 @@
       ]
     },
     "tc": {
-      "observe": "看看這輪分攤標記點的是誰。它雖然掛在一個人身上，傷害卻是要指定群組一起分的。",
-      "why": "照分工集合湊足人數，也讓補師補得到你，不要讓被點名的人自己吃整下分攤。"
+      "observe": "找這次是誰頭上有分攤標記，雖然標記只在一人身上，但這一下要由指定群組一起承受。",
+      "why": "按分工湊到足夠人數並保持補師補得到你。不要讓那個被點名的人孤零零自己吃掉整次傷害。"
     },
     "en": {
       "observe": "The stack marker selects a player, but the designated group must share the damage.",
@@ -3596,8 +3596,8 @@
       ]
     },
     "tc": {
-      "observe": "三蠻神都結束後，神兵回到北邊。注意乙太到 100 時，才會開始依序抓人，再放最後的硬狂暴。",
-      "why": "抓人的動畫不是停手訊號！還能輸出的就在安全攻擊距離繼續打，務必在硬狂暴前擊破。"
+      "observe": "三蠻神都結束後神兵回北側。看乙太累積量，到 100 時它才會陸續抓人，再放最後不能躲避的硬狂暴。",
+      "why": "抓人的動畫不等於攻擊時間已經結束。仍然能動的玩家保持安全攻擊距離繼續輸出，必須在硬狂暴發動前打倒神兵。"
     },
     "en": {
       "observe": "Ultima Weapon returns north after Primal Roulette. At 100 Aether it starts removing players before the hard enrage.",

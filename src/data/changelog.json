@@ -1,5 +1,12 @@
 [
   {
+    "id": "lina-easy-dialogue-large-figures",
+    "date": "2026-12-25",
+    "category": "interface",
+    "tc": "繁中教學改為適合零基礎玩家的逐步白話解說。璃娜以對話泡泡自然說出角色與當前機制；攻略圖預設以原比例大圖閱讀，圖說獨立，仍可點擊放大，保留暫停和原有走位。",
+    "en": "Make Traditional Chinese lessons beginner-friendly; give Lina speech bubbles, naturally spoken context in TC, and larger uncropped guide illustrations with captions and optional zoom. Preserve pause and the original movement decisions."
+  },
+  {
     "id": "simulator-editorial-practice-desk",
     "date": "2026-12-25",
     "category": "interface",
