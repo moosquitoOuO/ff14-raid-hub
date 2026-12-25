@@ -1,5 +1,12 @@
 [
   {
+    "id": "tea-p3-specific-live-coaching",
+    "date": "2026-12-25",
+    "category": "fix",
+    "tc": "絕亞 P3 繁中 2D、3D 教學依當下角色、實際點名、骰號與走位節點逐步說明，指出場地 A/B/C/D 方位、下一個站位與原因；修正斷絕提示時機並保留必要轉向、技能及踩圈提示。未公布的點名不提前揭露。",
+    "en": "Improve Traditional Chinese TEA P3 coaching in both 2D and 3D: explain the actual assignment, next waypoint relative to arena markers, and why each movement matters. Correct Wormhole coaching cue timing; preserve facing, skills, tower cues and existing encounter mechanics."
+  },
+  {
     "id": "lina-repeat-aware-lessons",
     "date": "2026-12-25",
     "category": "fix",

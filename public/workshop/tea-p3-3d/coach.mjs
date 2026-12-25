@@ -1,4 +1,5 @@
 import {dist,lcFacing,target} from '../../sims/tea/p3-inception/engine.mjs';
+import {tcRouteCue,tcSkillCue} from './coach-tc.mjs';
 // Coach reads the authoritative engine's timed route and live marks. It never
 // mutates actors, clocks, skills or outcome; the player must resume and move.
 function routeReason(g,a){const t=g.t,n=a.num;
@@ -7,11 +8,26 @@ function routeReason(g,a){const t=g.t,n=a.num;
  if(g.current==='wormhole'){if(t<16.1)return '骰號公布後先留在中央，讓兩道飛輪鎖定；過早離開會讓飛輪偏離。';if(t<20)return '依奇西偶東分散：1、2 北側，3、4 南側，5～8 外側等候。先避開從北與東穿過的飛輪。';if(n<=2){if(t<23)return '1、2 號北側引導飛機，奇數面向場外；偶數可面向飛機或防擊退。等待末世宣言鎖定。';if(t<31)return '等廣扇鎖定後沿外圈離開，避免後續五次連續判定；不要提前吃懺悔。';return '第三次懺悔由 1、2 號踩；完成後回中央避開後續衝鋒。'}if(n<=4){if(t<24)return '3、4 固定南側引導，遠離正義號的一人承擔超級跳；跳後走外圈，避開廣扇。';if(t<34)return '接完自己的飛機後向外圈折走，避開十字聖禮與其他骰號的扇形／衝鋒。';return '第三次懺悔過後回中央集合。'}if(n<=6){if(t<26.4)return '5、6 號負責第一次懺悔，踩一次就離開，避開早期飛機與廣扇。';if(t<34)return '先沿外圈避十字，按奇數面向場外、偶數面向飛機或防擊退原則接自己的骰號。';return '自己的飛機判定結束後繞開懺悔圈，回中央。'}if(t<30.5)return '7、8 號等第一踩結束，負責第二次懺悔；靠圈邊減少被末世宣言及飛機誤掃。';if(t<35.9)return '沿外圈向南側引導自己的飛機，避開十字聖禮與提前踩第三圈。';return '7、8 號完成後回中央，準備全員分攤與三人圈。'}
  if(t<5.1)return g.enumMarks?.includes(a)?'DPS 人數圈依 D1→D4 優先序分北南；北組 MT/ST，南組 H1/H2，各三人；沒標 DPS 離圈。':a.i<4?'坦克北組、補師南組，與該側被標記的 DPS 三人一起站；不要混到另一個圈。':'未被標記的 DPS 離開兩個三人圈，避免多一人。';return '三體轉場集合補盾、減傷。輸出依飛機、正義號、本體順序以隊伍腳本示意；坦克需在神聖審判時使用 LB3。';
 }
-export function createCoach(){let seen=new Set();return {reset(){seen.clear()},update(g){if(g.done||g.mode!=='guided')return null;const a=g.actors[g.role],prefix=g.current+':',face=lcFacing(g,a),choices=[];const push=(id,title,reason)=>choices.push({id:prefix+id,title,reason,p:[...target(a)],face:Number.isFinite(face)?face:null});
- if(g.current==='finish'&&a.i<2&&g.t>=113.5&&g.lbAt==null)push('lb','坦克 LB3','神聖審判即將判定，繼續後按 F 施放坦克 LB3，太早會在判定前失效。');
- if(a.armAt!=null&&g.t>=a.armAt&&a.armCd<=g.total)push('arm:'+a.armAt,'防擊退時機','繼續後按 Q，讓防擊退覆蓋自己的飛機判定；奇數仍要朝場外引導。');
- if(a.sprintAt!=null&&g.t>=a.sprintAt&&a.sprintCd<=g.total)push('sprint:'+a.sprintAt,'疾跑時機','繼續後按 E 疾跑，沿外周移動，避免來不及躲避後續直線。');
- if(Number.isFinite(face))push('face:'+a.num,'確認面向',a.num%2?'奇數號請向場外，飛機出現在身後並朝外引導扇形；錯方向會誤掃隊友。':'偶數號請面向飛機，或確認防擊退仍生效；衝鋒會從前一位奇數的飛機位置而來。');
- if(a.cmd>=0&&!g.locked)push('route:'+a.cmd,'下一個站位',routeReason(g,a));
+export function createCoach({locale=typeof document==='undefined'?'tc':document.documentElement.lang.toLowerCase().startsWith('en')?'en':'tc'}={}){let seen=new Set();const tc=locale==='tc';return {reset(){seen.clear()},update(g){if(g.done||g.mode!=='guided')return null;const a=g.actors[g.role],prefix=g.current+':',face=lcFacing(g,a),choices=[];const push=(id,title,reason,context=null,p=target(a))=>choices.push({id:prefix+id,title,reason:context?.action??reason,p:[...p],face:Number.isFinite(face)?face:null,...(context?{voiceContext:context}:{})});
+ const skillCue=k=>tc?tcSkillCue(g,a,target(a),k):null;
+ if(g.current==='finish'&&a.i<2&&g.t>=113.5&&g.lbAt==null)push('lb','坦克 LB3','神聖審判即將判定，繼續後按 F 施放坦克 LB3，太早會在判定前失效。',skillCue('lb'));
+ if(a.armAt!=null&&g.t>=a.armAt&&a.armCd<=g.total)push('arm:'+a.armAt,'防擊退時機','繼續後按 Q，讓防擊退覆蓋自己的飛機判定；奇數仍要朝場外引導。',skillCue('arm'));
+ if(a.sprintAt!=null&&g.t>=a.sprintAt&&a.sprintCd<=g.total)push('sprint:'+a.sprintAt,'疾跑時機','繼續後按 E 疾跑，沿外周移動，避免來不及躲避後續直線。',skillCue('sprint'));
+ if(Number.isFinite(face))push('face:'+a.num,'確認面向',a.num%2?'奇數號請向場外，飛機出現在身後並朝外引導扇形；錯方向會誤掃隊友。':'偶數號請面向飛機，或確認防擊退仍生效；衝鋒會從前一位奇數的飛機位置而來。',skillCue('face'));
+ if(tc){
+  const waitingDice=g.current==='wormhole'&&g.t<8.4;
+  const hiddenHeart=g.current==='inception'&&g.t>=36.1&&g.t<43.1;
+  const staleHeart=g.current==='inception'&&a.cmd===4;
+  // A numbered route command can contain several successive points. Each
+  // current waypoint is a distinct walk, and the next cue is given only
+  // once it actually becomes the engine's active waypoint.
+  const sameHold=g.current==='wormhole'&&a.num<=2&&a.cmd===4;
+  if(waitingDice)push('prepare','下一個站位','',tcRouteCue(g,a,[50,50]),[50,50]);
+  else if(a.cmd>=0&&!g.locked&&!staleHeart&&!sameHold){
+   const id='route:'+a.cmd+(a.wp?':'+a.wp:'')+(g.current==='inception'&&a.cmd===3?(hiddenHeart?':look':':marked'):'');
+   const p=hiddenHeart?[...a.p]:target(a);
+   push(id,'下一個站位','',tcRouteCue(g,a,p),p);
+  }
+ }else if(a.cmd>=0&&!g.locked)push('route:'+a.cmd,'下一個站位',routeReason(g,a));
  const choice=choices.find(x=>!seen.has(x.id));if(!choice)return null;seen.add(choice.id);return choice;
- },marker(g){if(g.mode!=='guided'||g.done||g.locked)return null;const a=g.actors[g.role];return {p:[...target(a)],face:lcFacing(g,a)}}}}
+ },marker(g){if(g.mode!=='guided'||g.done||g.locked)return null;const a=g.actors[g.role];if(tc&&g.current==='inception'&&g.t>=36.1&&g.t<43.1)return null;return {p:[...target(a)],face:lcFacing(g,a)}}}}

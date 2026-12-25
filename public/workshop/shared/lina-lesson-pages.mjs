@@ -109,6 +109,17 @@ export function splitLessonSpeech(text,locale){
  if(start<text.length)chunks.push(text.slice(start));
  return chunks.filter(Boolean);
 }
+// A P3 TC coach provides a bounded, explicit cue from its read-only current
+// mechanic/role/waypoint. Generic substring matching is unsuitable here: many
+// distinct actions used to match the same static explanation. The catalog
+// still supplies an exact, approved schematic only when the coach requests it.
+const p3RecordIds=new Set(['tea-p3-tether','tea-p3-resume','tea-p3-resume-done','tea-p3-crystal','tea-p3-flame','tea-p3-heart','tea-p3-wormhole','tea-p3-repent','tea-p3-face','tea-p3-enum','tea-p3-lb']);
+export function teaP3DecisionRecord(rows,route,locale,context){
+ if(route?.raid!=='tea'||route.phase!=='p3'||locale!=='tc'||context?.kind!=='tea-p3-coaching'||!p3RecordIds.has(context.recordId))return null;
+ if(!['observe','why','action'].every(k=>typeof context[k]==='string'&&context[k].trim().length>0&&context[k].length<=500))return null;
+ const approved=rows.find(row=>row.raid==='tea'&&row.phase==='p3'&&row.id===context.recordId);
+ return {...(approved??{raid:'tea',phase:'p3',id:context.recordId,match:{tc:[]},source:'TEA P3 local coach and guide'}),tc:{observe:context.observe,why:context.why},diagrams:context.diagram===true?approved?.diagrams??[]:[],dynamicP3:true};
+}
 export function buildLessonSequence(record,locale,title,voiceLine,base=import.meta.url){
  const diagrams=lessonDiagrams(record,locale);
  const mapped=diagrams.length>0,whyPose=mapped?(diagrams.length===2?'divide':'explain'):'think';
@@ -137,7 +148,7 @@ export function buildLessonSequence(record,locale,title,voiceLine,base=import.me
 // even if it shares the same source-backed explanation.
 export function createLessonHistory(){
  const read=new Set(),live=new Set();
- const key=(record,locale)=>JSON.stringify([record.raid,record.phase,record.id,locale]);
+ const key=(record,locale)=>JSON.stringify([record.raid,record.phase,record.id,locale,record.dynamicP3?record[locale]?.observe:null,record.dynamicP3?record[locale]?.why:null]);
  const voiceKey=(record,locale,line,context)=>JSON.stringify([key(record,locale),line,context?.kind,context?.stage,context?.number]);
  return {
   sequence(record,locale,title,line,context){
@@ -285,7 +296,7 @@ export function mountLessonPages(card,pose){
    if(!open||card.hidden||request!==requestId)return;
    setPending(false);const primaryBody=card.querySelector('#mentor2d-copy');
    const firstLine=route.raid==='tea'&&route.phase==='p15'?primaryBody?.textContent.split('\n')[0]:'';
-   record=selectLesson(rows,route,locale,[title?.textContent,identity,firstLine,visibleText]);
+   record=teaP3DecisionRecord(rows,route,locale,voiceContext)??selectLesson(rows,route,locale,[title?.textContent,identity,firstLine,visibleText]);
    sequence=record?history.sequence(record,locale,title?.textContent,voiceLine,voiceContext):[];page=0;render(!!record);if(!record){fallback(available?'unmatched':'unavailable');resume?.focus({preventScroll:true});}card.dataset.lessonReady='true';
   });
  }
