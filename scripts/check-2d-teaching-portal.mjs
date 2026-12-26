@@ -161,6 +161,11 @@ try{
    await f.waitForSelector(start,{visible:true});assert.ok(!(await f.$eval(start,b=>b.disabled)),tag+' cannot start');
    await f.click(start);await visibleCard(f,card);const explanationPages=await reachLessonAction(f,card);if(process.env.TEACH2D_REQUIRE_PAGES==='1'){assert(explanationPages>=2,tag+' missing enriched explanation');assert.equal(explanationPages+1,Number(await f.$eval(card,c=>c.dataset.lessonTotal)),tag+' incorrect total');}
    const geom=await geometry(page,f,locale,tag);
+   if(route.key==='tea/p2'&&locale==='tc'){
+    assert.match(geom.body,/場中央小圓圈上的八方點/,tag+' opening must keep the existing guide position');
+    assert.match(geom.body,/等毒真的發下來，再看看自己有沒有毒、是什麼顏色/,tag+' opening should teach observation naturally');
+    assert.doesNotMatch(geom.body,/不預告未出現的隨機點名/,tag+' internal wording leaked into tutorial');
+   }
    if(process.env.TEACH2D_FIRST_ONLY==='1'){assert.deepEqual(errors,[]);passes++;console.log('PASS',tag,JSON.stringify({asset:actual.pathname,board:[geom.width,geom.height],title:geom.title,body:geom.body}));continue;}
    const paused=await snapshotReady(f);
    // Real input while paused must not alter actual position/time; synthetic

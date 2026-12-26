@@ -732,7 +732,7 @@ export const raids: RaidDefinition[] = [
     englishName: "Dragonsong's Reprise",
     category: "ultimate",
     status: "live",
-    summary: "TUUF Elemental：HMRT、DRK 相對方向、Easthogg、T/H 紅 DPS 藍、死宣固定、Δ 吐息／DTTMR、原版 5-1／三輪 332；另收錄繁中 PF 固定冰火二、332/116/116 參考變體。圖文攻略與即時走位練習。",
+    summary: "TUUF 繁中 PF 預設：HMRT、DRK 相對方向、Easthogg、T/H 紅 DPS 藍、死宣固定、Δ 吐息／DTTMR、冰火二固定、332/116/116；可另選 Elemental 原版（5-1／三輪 332）。「黑黑白白」具體分配仍待核實。圖文攻略與即時走位練習。",
     phases: [
       {
         id: "p1",
@@ -860,7 +860,7 @@ export const raids: RaidDefinition[] = [
         code: "P6",
         name: "雙龍",
         subtitle: "Double Dragons",
-        summary: "雙龍吐息、傳毒、十字火、雙龍 HP 差與第二輪吐息（TUUF 5-1／繁中 PF 固定）。",
+        summary: "雙龍吐息、傳毒、十字火、雙龍 HP 差與第二輪吐息（預設繁中 PF 固定／可選 Elemental 5-1）。",
         status: "live",
         guide: {
           title: "P6 雙龍・TUUF 圖文攻略",
@@ -880,7 +880,7 @@ export const raids: RaidDefinition[] = [
         code: "P7",
         name: "龍威騎神托爾丹",
         subtitle: "Dragonking Thordan",
-        summary: "三次循環：連續地火、分攤與距離衰減，TUUF 332×3 或繁中 PF 332/116/116。",
+        summary: "三次循環：連續地火、分攤與距離衰減，預設繁中 PF 332/116/116，可選 Elemental 原版 332×3。",
         status: "live",
         guide: {
           title: "P7 龍威騎神托爾丹・TUUF 圖文攻略",

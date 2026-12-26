@@ -566,6 +566,21 @@ select {
   border-radius: 12px;
 }
 
+.guide-table {
+  margin: 1rem 0 1.4rem;
+  min-width: 0;
+}
+
+.guide-table .table-wrap {
+  margin: 0;
+}
+
+.guide-table-hint {
+  margin-bottom: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
 .guide-body table {
   width: 100%;
   border-collapse: collapse;
