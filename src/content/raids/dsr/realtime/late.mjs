@@ -149,7 +149,7 @@ function p6(r,variant){
  pass2.propsAt=mem=>[...dragons,...(mem.wrothPuddles?[]:assumedPuddles.map(p=>prop(p,'地火','#cf633f80',6)))];
  pass2.custom=(pos,mem)=>roles.flatMap(k=>(mem.wrothPuddles??assumedPuddles).filter(p=>dist(pos[k],p)<=6).map(()=>fail(k,'傳毒時仍踩在死亡輪迴地火')));pass2.tickCheck=pass2.custom;pass2.effects=(pos,mem)=>{delete mem.wrothPuddles;};
  const touchdown=motionStep('龍落地・北側集合',7,team([0,-18]),{props:dragons,cue:'Touchdown',checks:[point([0,-18],roles,4)]});
- return {id:'p6',title:'P6 · 雙龍',brief:(variant==='tw-pf'?'繁中 PF 範例：冰火一南三角、DTTMR、冰火二固定；雙龍衝全減保留無敵。':'TUUF Elemental：冰火一南三角、DTTMR、冰火二 5-1。')+'HP 均衡和輸出非此站位練習之判定；部分圖形尺寸為近似。',sections:[['冰火線一、均血及翼斬',first,poison,a,b,pass1],['十字火',...w],['十字火後・傳毒／均血及翼斬二',pass2,c,d,pass3],['冰火線二、雙龍衝',wb.step,dive(r,wb.red,variant),touchdown,pass4],['轉場',{...motionStep('雙龍狂暴・重傷轉場',22.7,team([0,0]),{cue:'復仇之龍吼；轉場流血、最後全體傷害',props:dragons,checks:[point(C,roles,4)]}),initial:pass4.targets}]]};
+ return {id:'p6',title:'P6 · 雙龍',brief:(variant==='tw-pf'?'繁中 PF 預設：冰火一南三角、DTTMR、冰火二固定；雙龍衝全減保留無敵。':'TUUF Elemental：冰火一南三角、DTTMR、冰火二 5-1。')+'HP 均衡和輸出非此站位練習之判定；部分圖形尺寸為近似。',sections:[['冰火線一、均血及翼斬',first,poison,a,b,pass1],['十字火',...w],['十字火後・傳毒／均血及翼斬二',pass2,c,d,pass3],['冰火線二、雙龍衝',wb.step,dive(r,wb.red,variant),touchdown,pass4],['轉場',{...motionStep('雙龍狂暴・重傷轉場',22.7,team([0,0]),{cue:'復仇之龍吼；轉場流血、最後全體傷害',props:dragons,checks:[point(C,roles,4)]}),initial:pass4.targets}]]};
 }
 const p7group=[['H1','D1','D3'],['H2','D2','D4'],T];
 const trinityRoles=[['D1','D2'],['D3','D4'],['H1','H2']];
@@ -241,6 +241,6 @@ function p7(r,variant){
   if(n<3){const next=n%2?'MT':'ST',last=a.at(-1).targets,gface=headingFrom(last[next]);const g=giga(r,gface,9);g.unshift(castSetup('隕石前・換坦面向準備',1.9,last,next,gface,'確定鎖定方向後再處理隕石'));g.push(trinity('H1',face,9,1),trinity('H2',face,4,2));sections.push(['第 '+n+' 輪・隕石',...g]);face=(face+180)%360;}
   else {const last=a.at(-1).targets,endActive=n%2?'ST':'MT',endFace=headingFrom(last[endActive]),towerLoc=p7TowerPoints.map(p=>rotate(p,endFace));const enrage=(n,rs,sec)=>{const dead=n===2?['H1','H2','MT']:[];const p=place([[roles.filter(k=>!rs.includes(k)),rotate([0,17],endFace)],...rs.map((k,i)=>[[k],towerLoc[i]])]);return motionStep('無盡頓悟劍・獻祭 '+n,sec,p,{props:towerLoc.map((x,i)=>prop(x,'塔'+(i+1),'#f3c1d6',1)),cue:'時間切獻祭站位練習（不模擬死亡）',status:Object.fromEntries(rs.map(k=>[k,'本輪踩塔'])),checks:rs.map((k,i)=>point(towerLoc[i],[k],4)),custom:(pos)=>rs.flatMap((want,i)=>roles.filter(k=>k!==want&&dist(pos[k],towerLoc[i])<=4).map(k=>fail(k,'時間切塔只能由指定獻祭者進入')))});};const x=enrage(1,['H1','H2','MT'],10.7);sections.push(['時間切',castSetup('時間切前・面向準備',1.9,last,endActive,endFace,'確定時間切塔方向',false),x,enrage(2,['D3','D4','ST'],3.2)]);}
  }
- return {id:'p7',title:'P7 · 龍威騎神托爾丹',brief:(variant==='tw-pf'?'繁中 PF 範例 332 → 116 → 116（第 2 輪 MT 無敵、第 3 輪 ST 無敵；本站約定）；':'TUUF 332；')+'火冰刀、地火前主坦面向、最近接刀、死亡輪迴、隕石。練習以本站指定北／南面向為固定情境，檢查主坦站位；不模擬實時仇恨驅動的王轉向。練習的是移動與站位，傷害與減傷非完整職業模擬；視覺尺寸、部分事件間隔近似。',sections};
+ return {id:'p7',title:'P7 · 龍威騎神托爾丹',brief:(variant==='tw-pf'?'繁中 PF 預設 332 → 116 → 116（第 2 輪 MT 無敵、第 3 輪 ST 無敵；本站約定）；':'TUUF 332；')+'火冰刀、地火前主坦面向、最近接刀、死亡輪迴、隕石。練習以本站指定北／南面向為固定情境，檢查主坦站位；不模擬實時仇恨驅動的王轉向。練習的是移動與站位，傷害與減傷非完整職業模擬；視覺尺寸、部分事件間隔近似。',sections};
 }
 export default function(random,variant='elemental'){return [p6(random,variant),p7(random,variant)];}

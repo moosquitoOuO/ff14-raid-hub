@@ -706,3 +706,38 @@ html[data-theme="light"] .sim-editorial-shell :is(.sim-toolbar-group:last-child,
 @media (max-width:420px) {
   .sim-editorial-shell .sim-toolbar .tab-row a { padding-inline:5px; }
 }
+
+/* A short landscape viewport must not squeeze the 2D board into the small
+   remainder under the portal controls. Let the outer document scroll, with
+   the same minimum play height as the workshop (normal mode only). The
+   fullscreen shell retains its viewport-sized flex layout. */
+@media (orientation:landscape) and (max-height:519px) and (max-width:1100px) {
+  .app-shell.sim-mode {
+    height:auto;
+    min-height:100vh;
+    min-height:100dvh;
+    overflow:visible;
+    overscroll-behavior:auto;
+  }
+  .sim-editorial-shell .sim-shell:not(:fullscreen) { flex:none; }
+  .sim-editorial-shell .sim-shell:not(:fullscreen) .sim-frame-wrap {
+    flex:0 0 auto;
+    height:540px;
+  }
+  /* Workshop already has a minimum playable frame; reduce its reading
+     chrome so more of that frame appears before the first outer scroll. */
+  .sim-editorial-shell .workshop-trainer { padding-block-start:8px; }
+  .sim-editorial-shell .workshop-trainer .back-link { margin-bottom:4px; }
+  .sim-editorial-shell .workshop-trainer .workshop-tool-heading {
+    margin-bottom:6px; padding-bottom:6px;
+  }
+  .sim-editorial-shell .workshop-trainer .workshop-tool-heading h1 {
+    font-size:1.3rem; margin-block:2px;
+  }
+  .sim-editorial-shell .workshop-trainer .workshop-tool-heading .workshop-strategy {
+    margin-block:2px;
+  }
+  .sim-editorial-shell .workshop-trainer .workshop-tool-heading .lede {
+    font-size:.84rem; line-height:1.4;
+  }
+}

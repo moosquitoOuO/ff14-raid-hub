@@ -38,6 +38,37 @@ import {
 } from "../lib/markdown";
 import { Lightbox, type LightboxImage } from "./Lightbox";
 
+// Table sizing depends on the actual rendered guide, not the viewport alone.
+function GuideTable({ children }: { children: ReactNode }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const tableRef = useRef<HTMLTableElement>(null);
+  const [overflow, setOverflow] = useState(false);
+
+  useLayoutEffect(() => {
+    const scroll = scrollRef.current;
+    const table = tableRef.current;
+    if (!scroll || !table) return;
+    const measure = () => setOverflow(scroll.scrollWidth > scroll.clientWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(scroll);
+    observer.observe(table);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="guide-table">
+      {overflow && <div className="guide-table-hint">↔ 左右滑動或使用方向鍵查看更多</div>}
+      <div ref={scrollRef} className="table-wrap"
+        tabIndex={overflow ? 0 : undefined}
+        role={overflow ? "region" : undefined}
+        aria-label={overflow ? "可橫向捲動的攻略表格" : undefined}>
+        <table ref={tableRef}>{children}</table>
+      </div>
+    </div>
+  );
+}
+
 // Present an immediately following short paragraph next to its standalone
 // diagram. Preserve DOM reading order, headings, text and all original assets;
 // complex or multi-image blocks, tables and code remain full-width.
@@ -343,11 +374,7 @@ export function GuideReader({ markdown, imageBase, feedbackHref, onSectionChange
     h3: ({ id, children }) => renderHeading(3, children, typeof id === "string" ? id : undefined),
     p: ({ node, children }) => node?.children.some((child) => child.type === "element" && child.tagName === "img")
       ? <div>{children}</div> : <p>{children}</p>,
-    table: ({ children }) => (
-      <div className="table-wrap">
-        <table>{children}</table>
-      </div>
-    ),
+    table: ({ children }) => <GuideTable>{children}</GuideTable>,
     a: ({ href, children }) => {
       if (href?.startsWith("#")) {
         const id = decodeURIComponent(href.slice(1));

@@ -15,6 +15,7 @@ export function slugifyHeading(text: string): string {
 // Keep the original public section IDs even after TC terminology edits.
 // The corrected spelling can also be supplied as a section query.
 const LEGACY_GUIDE_ANCHORS: Record<string, string> = {
+  "六-繁中-pf-預設-冰火二固定": "六-繁中-pf-範例-冰火二固定",
   "阿卡狄亞夜狂熱-鋼鐵-月環與重播扇形": "登天夜狂熱-鋼鐵-月環與重播扇形",
   "第二組青蛙-畫線與引導疊在一起": "第二組青蛙-划線與引導疊在一起",
   "2-兩輪水扇與第一次苦痛之手": "2-兩輪水扇與第一次痛苦之手",

@@ -1,5 +1,12 @@
 [
   {
+    "id": "dsr-default-guide-table-scroll-20261226",
+    "date": "2026-12-26",
+    "category": "fix",
+    "tc": "絕龍詩預設繁中 PF TUUF（冰火二固定、332/116/116）標示更正，保留 Elemental 選項及未核實說明；P5 雷點與騎士按原攻略時序一併出現，挑戰模式不提前提示走法。攻略超寬表格新增滑動提示與鍵盤捲動，手機橫向一般模式保留可用練習畫面；絕亞 P2 開場教學語句更自然。",
+    "en": "Clarify DSR’s Taiwan PF TUUF default (fixed Wyrmsbreath 2 and 332/116/116), retain optional Elemental and verification caveats. P5 Lightning and knights appear together at the documented cue, and challenge mode hides strategy instructions. Add scroll hints and keyboard support for wide guide tables, improve short-landscape normal simulator layout, and use more natural opening TEA P2 coaching."
+  },
+  {
     "id": "uwu-hud-observed-cues-20261225",
     "date": "2026-12-25",
     "category": "fix",

@@ -29,7 +29,7 @@ export function p2Lessons(bridge){
   function build(s,id,roles){const r=s.playerRole,p=s.players[r],n=s.stageIdx,c=bridge.coach(),t=c.targets[r],partner=c.partner,partnerTarget=partner?c.targets[partner]:null;let goal=t, title=c.stageTitle, move='', reason='', action='';
     const label=g=>g?c.compass(g.x,g.y):'依場地標記';const stack=(name,position)=>`${name}：前往${label(position)}，留在分攤圈內，和不同毒色隊友保持距離。`;
     switch(n){
-      case 0:move='先散開到場中央小圓圈上的八方點，不是場邊或較大的內圈。';reason='非最終審判稍後才發放四色毒；分開避免不同色或有毒／無毒玩家接觸。此時尚未點毒，不預告未出現的隨機點名。';break;
+      case 0:move='先散開到場中央小圓圈上的八方點，不是場邊或較大的內圈。';reason='非最終審判稍後才發放四色毒；分開避免不同色或有毒／無毒玩家接觸。現在先站好就好，等毒真的發下來，再看看自己有沒有毒、是什麼顏色。';break;
       case 1:if(id==='return'){goal=t;move='飛輪及制導已鎖定：離開腳下圓圈，回安全扇區的場中八方位。';reason='制導已在實際腳下留下圓形攻擊，繼續留在場邊會被命中。';}else{goal=c.edge;const axes={0:'東西',45:'西北—東南',90:'南北',135:'東北—西南'};title=id==='water-mark'?'壓縮水／雷已點名，先完成飛輪引導':'飛輪／制導：先辨認軸線';move=`本輪飛輪軸為 ${axes[s.chakramAngleDeg]}，走到自己的安全扇區場邊；不要提前回中。`;reason=id==='water-mark'?'水雷點名已實際出現，但本段先處理飛輪與制導；先完成一傳，之後才進行第一次水雷分攤。':'兩輪沿同一條直線穿場，兩側 90° 扇區安全；必須在場邊引導制導，鎖定後才能返回。';}break;
       case 2:if(r==='ST'&&!s.spinLocked){goal=t;move='把飛機拉到 C 點，站在南側讓飛機朝場外，等迴旋碎踢鎖定再繞到背後。';reason='飛機會跟著 ST 移動並轉向，技能鎖定後才停下，正面扇形會擊退。';}else if(id==='retreat'){goal=t;move='已完成一傳，退回飛機側面西南。';reason='留在飛機正面會吃迴旋碎踢；傳完不可再碰其他毒。';}else{goal=c.active?partnerTarget:t;move=c.active?`主動找 ${partner} 交接毒；${r==='ST'?'沿飛機側面繞至背後，傳完退回側面。':'繞開其他隊友，只碰指定搭檔。'}`:`移至${label(t)}等待 ${partner} 來傳毒。`;reason='一傳固定 D1↔MT、D3↔H1、D4↔H2、ST↔D2。按固定搭檔交接，避免誤碰其他毒或提前接觸；避開飛機正面扇形。';}break;
       case 3:if(t.x<-.5)move=stack('第一次水分攤',t);else if(p.lightning||r.startsWith('H'))move=stack('第一次雷分攤',t);else move=`前往${label(t)}，避開水雷分攤。`;reason='水在 D 點，按實際水雷點名安排 3–4 人水及精準 2 人雷；其他人不能多吃雷，異色毒不可接觸。';break;

@@ -34,3 +34,23 @@ test('P6 only two dragons are visible during wings and Wroth, not an extra stati
   }
  }
 });
+test('P5 Wrath shows actual opening marks; thunder and two knights appear together at existing 9.5s guide event, regardless of hints',()=>{
+ for(const variant of ['tw-pf','elemental'])for(const seed of [1,2,3,4,5,6,7,8,1228]){
+  const p=getPhases(seed,variant).find(p=>p.id==='p5'),first=p.steps.find(s=>s.name==='風槍・白龍相對北');
+  assert.equal(first.sec,11.9);
+  const show=t=>Object.fromEntries(roles.map(k=>[k,first.statusAt({},k,first,t)]));
+  const before=show(9.499),after=show(9.5),at0=show(0);
+  assert.deepEqual(at0,before);
+  assert.equal(roles.filter(k=>before[k].includes('藍點')).length,1);
+  assert.equal(roles.filter(k=>before[k].includes('連線')).length,2);
+  assert.equal(roles.filter(k=>before[k].includes('雷點')).length,0);
+  assert.equal(roles.filter(k=>after[k].includes('雷點')).length,2);
+  assert.deepEqual(after,first.status);
+  for(const k of roles)assert.equal(after[k].split('・').filter(x=>x!=='雷點').join('・'),at0[k]);
+  assert.deepEqual(first.propsAt({},first,9.499),first.props);
+  assert.equal(first.propsAt({},first,9.5).filter(p=>p.label==='斧騎'||p.label==='黑魔騎士').length,2);
+  assert.equal(first.propsAt({},first,0).length,3);
+  assert.ok(first.cueTeachOnly);
+  for(const s of p.steps.filter(s=>s.name==='俯衝與旋風'||s.name==='阿斯卡隆之仁・揭示'||s.name.startsWith('蒼天火液')||s.name==='月環、雷光鏈與雙龍衝'||s.name==='古代地震・團傷'))assert.ok(s.cueTeachOnly,s.name);
+ }
+});
