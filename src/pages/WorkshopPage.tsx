@@ -8,6 +8,14 @@ import { assetUrl } from "../lib/assetUrl";
 import { logAnalysisHref } from "./LogAnalysisPage";
 import { workshopFeedbackPath } from "./FeedbackPage";
 
+function jumpToWorkshopHeading(id: string) {
+  const heading = document.getElementById(id);
+  if (!heading) return;
+  // HashRouter owns the fragment. Scroll and focus in-page without navigation.
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: "start", behavior: "instant" });
+}
+
 export function WorkshopPage() {
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -24,6 +32,12 @@ export function WorkshopPage() {
         <img className="editorial-workshop-portrait" src={assetUrl("workshop/shared/lina-encourage.webp")} alt="" width="480" height="536" />
       </section>
 
+      <nav className="workshop-jump-nav" aria-label="工作坊快速跳轉">
+        <button className="ghost-btn" type="button" aria-controls="workshop-kind-ultimate" onClick={() => jumpToWorkshopHeading("workshop-kind-ultimate")}>絕本</button>
+        <button className="ghost-btn" type="button" aria-controls="workshop-kind-savage" onClick={() => jumpToWorkshopHeading("workshop-kind-savage")}>零式</button>
+        <button className="ghost-btn" type="button" aria-controls="workshop-wish-title" onClick={() => jumpToWorkshopHeading("workshop-wish-title")}>許願池</button>
+      </nav>
+
       <section className="log-workshop-section" aria-labelledby="log-section">
         <div className="section-head workshop-section-heading"><div><h2 id="log-section" className="section-title">戰鬥復盤</h2><p className="workshop-section-description">把練習帶回實戰，從自己的紀錄找出值得重看的時刻。</p></div></div>
         <div className="workshop-list"><a className="card workshop-card" href={logAnalysisHref()}>
@@ -38,7 +52,7 @@ export function WorkshopPage() {
         </div>
         {workshopCatalogGroups.map(group => (
           <section className="workshop-kind" key={group.id} data-workshop-kind={group.id} aria-labelledby={`workshop-kind-${group.id}`}>
-            <h3 className="workshop-kind-title" id={`workshop-kind-${group.id}`}>{group.id === "ultimate" ? "絕本" : "零式"}</h3>
+            <h3 className="workshop-kind-title" id={`workshop-kind-${group.id}`} tabIndex={-1}>{group.id === "ultimate" ? "絕本" : "零式"}</h3>
               {group.sections.map(section => (
         <section className="workshop-section" key={section.id} aria-labelledby={`workshop-section-${section.id}`} data-workshop-section={section.id}>
           <div className="section-head workshop-section-heading">

@@ -74,7 +74,7 @@ export function WorkshopWish() {
           width={480} height={536} decoding="async" alt="" />
         <div className="workshop-wish-copy">
           <p className="section-kicker">WISHING WELL</p>
-          <h2 id="workshop-wish-title" className="section-title">璃娜的許願池</h2>
+          <h2 id="workshop-wish-title" className="section-title" tabIndex={-1}>璃娜的許願池</h2>
           <p>想練習哪個機制？有什麼小工具想加入工作坊？把你的想法告訴璃娜吧。</p>
           <div className="workshop-wish-actions">
             <span className="workshop-wish-badge">早八健康步道 · 固團專屬</span>

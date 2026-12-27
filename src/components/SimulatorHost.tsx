@@ -264,7 +264,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   if (!phase.simulator) return null;
 
   return (
-    <div className="sim-shell" ref={shellRef}>
+    <div className="sim-shell" ref={shellRef} data-compact-1211={raid.id === "tea" && phase.id === "p15" ? "true" : undefined}>
       <div className="sim-toolbar">
         <div className="sim-toolbar-group">
           <Link className="ghost-btn sim-desktop-back" to={`/raid/${raid.id}`}>

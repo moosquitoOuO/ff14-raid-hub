@@ -1,5 +1,12 @@
 [
   {
+    "id": "daily-guide-catalog-navigation-20261227",
+    "date": "2026-12-27",
+    "category": "fix",
+    "tc": "更正 M11S 大劍圖文攻略的分攤說明：以王面向判定 MT 左側、ST 右側安全斜角。工坊新增絕本／零式／許願池快速跳轉，保留 3D 分組與許願池底部位置。1211 2D 短橫向全螢幕保留退出按鈕並收起外層階段導覽，增加場地可視高度。新增絕巴哈 P3 進軍開場相對北、旋風與散開分工的圖示教學。",
+    "en": "Clarify M11S Sword guide stacks: safe diagonals on the boss-facing-relative MT left and ST right. Add Workshop quick navigation for Ultimate, Savage, and the wishing well while retaining grouped 3D drills and the well at the bottom. Compact 1211 2D short-landscape fullscreen navigation to reclaim arena height while keeping the exit control. Add UCoB P3 Quickmarch opening teaching for relative north, Twisters and role-specific movement with the guide diagram."
+  },
+  {
     "id": "workshop-grouped-catalog-20261227",
     "date": "2026-12-27",
     "category": "fix",
