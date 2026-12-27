@@ -25,12 +25,28 @@
     <meta name="twitter:image" content="https://moosquitoouo.github.io/ff14-raid-hub/social-preview.jpg" />
     <meta name="twitter:image:alt" content="早八健康步道固定團的 FF14 遊戲合照與早八羅盤團徽" />
     <link rel="icon" href="./favicon.svg?v=compass-1" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      (function () {
+        // The log document must never load third-party fonts: unicode-range
+        // font files can leak glyph ranges of locally imported actor names.
+        var privateLog = new URLSearchParams(location.search).get("local-log") === "1" ||
+          /^#\/workshop\/log-analysis(?:\/|\?|$)/.test(location.hash);
+        if (privateLog) {
+          document.documentElement.dataset.privateLog = "true";
+          return;
+        }
+        [
+          ["preconnect","https://fonts.googleapis.com"],
+          ["preconnect","https://fonts.gstatic.com","anonymous"],
+          ["stylesheet","https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"]
+        ].forEach(function (entry) {
+          var link = document.createElement("link");
+          link.rel = entry[0]; link.href = entry[1];
+          if (entry[2]) link.crossOrigin = entry[2];
+          document.head.appendChild(link);
+        });
+      })();
+    </script>
     <script>
       (function () {
         try {
@@ -61,7 +77,7 @@
       (function () {
         // Restrict this public beacon to the two production portal documents.
         // Embedded trainers, previews, automation and direct form links are out of scope.
-        if (window.self !== window.top || navigator.webdriver === true) return;
+        if (document.documentElement.dataset.privateLog === "true" || window.self !== window.top || navigator.webdriver === true) return;
         if (location.origin !== "https://moosquitoouo.github.io") return;
         if (!["/ff14-raid-hub/", "/ff14-raid-hub/en/"].includes(location.pathname)) return;
         const publicRoute = /^(?:#\/)?$|^#\/(?:gallery|category\/(?:ultimate|savage(?:\/(?:arcadion|other))?)|raid\/(?:tea|uwu|dsr|top|fru|m[5-8]s)(?:\/p[1-7][0-9ab]?(?:\/(?:guide|sim))?)?|workshop\/(?:tea1211|tea-p[1-4]|uwu-p[2-5]|fru-p(?:[1-5]|25))-3d)\/?$/;

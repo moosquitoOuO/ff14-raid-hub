@@ -1,0 +1,11 @@
+{
+  "translations": {
+    "戰鬥復盤": "Combat review",
+    "把練習帶回實戰，從自己的紀錄找出值得重看的時刻。": "Bring practice into real encounters by finding moments worth reviewing in your own logs.",
+    "本機分析 · 不上傳": "Local analysis · No uploads",
+    "戰鬥紀錄分析": "Combat log analysis",
+    "匯入自己的 ACT 原始紀錄，重看死亡前的技能、HP 與狀態。": "Import your own raw ACT logs to review actions, HP and statuses before a death.",
+    "開始分析": "Start analysis"
+  },
+  "keep": {}
+}

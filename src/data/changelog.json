@@ -1,5 +1,12 @@
 [
   {
+    "id": "workshop-local-combat-log-review-20261226",
+    "date": "2026-12-26",
+    "category": "feature",
+    "tc": "璃娜的工作坊新增本機戰鬥紀錄分析：匯入 ACT 原始紀錄，選擇戰鬥片段與角色，檢視死亡前技能、HP、護盾及狀態；不傳送或儲存紀錄，不自動判定責任。",
+    "en": "Add local combat log review to Lina’s Workshop: import raw ACT logs, select a segment and character, and review actions, HP, shields and statuses preceding deaths. No log uploads, storage or automated blame."
+  },
+  {
     "id": "dsr-default-guide-table-scroll-20261226",
     "date": "2026-12-26",
     "category": "fix",
