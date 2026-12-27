@@ -2363,3 +2363,10 @@ html:has(.workshop-game-shell) { scroll-padding-top: 80px; }
   .workshop-game-shell[data-touch-workshop="true"]:fullscreen .workshop-game-toolbar{justify-content:flex-end}
   .workshop-game-shell[data-touch-workshop="true"]:fullscreen .workshop-game-toolbar .muted{display:none}
 }
+
+/* Private log documents use only installed system fonts; no remote font CSS. */
+html[data-private-log="true"] body,
+html[data-private-log="true"] .log-analysis-page,
+html[data-private-log="true"] .log-analysis-page * {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
