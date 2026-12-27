@@ -1,14 +1,16 @@
 // Read-only lesson explanations. The existing trainer exclusively owns time,
 // movement, targets, decisions, mode, and the Continue handler.
-const families={tea:'tea-uwu',uwu:'tea-uwu',fru:'fru',dsr:'dsr-top',top:'dsr-top',m5s:'mmw',m6s:'mmw',m7s:'mmw',m8s:'mmw'};
+const families={ucob:'ucob',tea:'tea-uwu',uwu:'tea-uwu',fru:'fru',dsr:'dsr-top',top:'dsr-top',m5s:'mmw',m6s:'mmw',m7s:'mmw',m8s:'mmw',m9s:'heavyweight',m10s:'heavyweight',m11s:'heavyweight',m12s:'heavyweight'};
+const heavyweightPackets={"m9-deadly":"p3","m12b-replication2":"p6","m12b-blood":"p7","m10-finale":"p5","m11-stampede":"p3","m11-towers":"p3","m10-split":"p4","m12a-coil":"p2","m12a-act3":"p3","m12a-act4":"p4","m12b-gray-green":"p8","m9-half":"p1","m9-saws":"p2","m9-aether":"p2","m9-cage":"p4","m10-fire":"p1","m10-wave":"p1","m10-water":"p1","m10-air":"p2","m10-jail":"p3","m11-weapons":"p1","m11-orbital":"p2","m12a-orbs":"p1","m12a-act1":"p1","m12b-replication1":"p5","m12b-kick":"p5"};
+const heavyweightWorkshop={"m9s-deadly-3d":["m9s","p3"],"m12s-m12b-replication2-3d":["m12s","p6"],"m12s-m12b-blood-3d":["m12s","p7"],"m10s-finale-3d":["m10s","p5"],"m11s-stampede-3d":["m11s","p3"],"m11s-towers-3d":["m11s","p3"],"m10s-split-3d":["m10s","p4"],"m12s-m12a-coil-3d":["m12s","p2"],"m12s-m12a-act3-3d":["m12s","p3"],"m12s-m12a-act4-3d":["m12s","p4"],"m12s-m12b-gray-green-3d":["m12s","p8"],"m9s-half-3d":["m9s","p1"],"m9s-saws-3d":["m9s","p2"],"m9s-aether-3d":["m9s","p2"],"m9s-cage-3d":["m9s","p4"],"m10s-fire-3d":["m10s","p1"],"m10s-wave-3d":["m10s","p1"],"m10s-water-3d":["m10s","p1"],"m10s-air-3d":["m10s","p2"],"m10s-jail-3d":["m10s","p3"],"m11s-weapons-3d":["m11s","p1"],"m11s-orbital-3d":["m11s","p2"],"m12s-m12a-orbs-3d":["m12s","p1"],"m12s-m12a-act1-3d":["m12s","p1"],"m12s-m12b-replication1-3d":["m12s","p5"],"m12s-m12b-kick-3d":["m12s","p5"]};
 const loaders=new Map(),cards=new WeakMap();
 const labels={observe:'先看什麼',why:'為什麼這樣處理',action:'現在怎麼走',previous:'上一步',next:'下一步',pause:'時間已暫停',loading:'正在載入機制解說…',unavailable:'機制詳解暫時無法載入，以下仍是原有走位提示。',unmatched:'這個提示暫未配對到機制詳解，以下保留原有走位提示。',diagram:'攻略圖例',schematic:'攻略示意圖，並非本次隨機點名或實際畫面。',enlarge:'放大圖例',closeDiagram:'返回機制解說',diagramFailed:'圖例暫時無法載入，文字解說仍可使用。',scrollDiagram:'放大圖例，可捲動查看',scrollMore:'往下捲動查看更多'};
 export function lessonRoute(path,phase=''){
  const parts=path.split('/').filter(Boolean),i=parts.lastIndexOf('sims'),w=parts.lastIndexOf('workshop');
  let raid,id;
- if(i>=0){raid=parts[i+1];id=parts[i+2]?.match(/^p\d+/)?.[0]||phase;}
- else if(w>=0){const name=parts[w+1];const match=name?.match(/^(tea|uwu|fru|dsr|top)-(p\d+)-3d$/);
-  if(match){raid=match[1];id=match[2];}else if(name==='tea1211-3d'){raid='tea';id='p15';}}
+ if(i>=0){raid=parts[i+1];id=parts[i+2]?.match(/^p\d+/)?.[0]||phase;if(families[raid]==='heavyweight')id=heavyweightPackets[phase]||'';}
+ else if(w>=0){const name=parts[w+1];const match=name?.match(/^(tea|uwu|fru|dsr|top|ucob)-(p\d+)-3d$/);
+  if(heavyweightWorkshop[name]){[raid,id]=heavyweightWorkshop[name];}else if(match){raid=match[1];id=match[2];}else if(name==='tea1211-3d'){raid='tea';id='p15';}}
  if(raid==='uwu')id=({p4:'p4a',p5:'p4b'})[id]||id;
  return families[raid]&&/^p\d+[ab]?$/.test(id||'')?{raid,phase:id,family:families[raid]}:null;
 }

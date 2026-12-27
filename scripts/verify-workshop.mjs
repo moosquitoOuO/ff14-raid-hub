@@ -31,7 +31,7 @@ const existingTools = [
 // keep all legacy contracts explicitly asserted below.
 const registry=await viteServer({server:{middlewareMode:true,hmr:false,watch:null},appType:"custom"});
 let sections;
-try{({workshopSections:sections}=await registry.ssrLoadModule("/src/data/workshop.ts"));}finally{await registry.close();}
+try{sections=(await registry.ssrLoadModule("/src/data/workshop.ts")).workshopCatalogGroups.flatMap(g=>g.sections);}finally{await registry.close();}
 const tools=sections.flatMap(s=>s.tools.map(t=>({id:t.id,phase:t.phase,guide:"#"+t.guidePath,asset:t.asset})));
 for(const tool of existingTools){const t=tools.find(t=>t.id===tool.id);assert(t);assert.deepEqual({id:t.id,phase:t.phase,guide:t.guide},tool,"existing route contract");assert.equal(t.asset,"workshop/"+tool.id+"/index.html");}
 const wanted = process.env.WORKSHOP_TOOL_FILTER?.split(",");
@@ -95,15 +95,15 @@ try {
       assert.equal(await page.$eval(".workshop-page h1", el => el.textContent), "璃娜的工作坊");
       assert.equal(await page.$eval(".header-nav a[href='#/workshop']", el => el.getAttribute("aria-current")), "page");
       assert.equal(await page.$(".raid-category,.raid-card,.raid-carousel"), null);
-      assert.equal(await page.$eval('[data-workshop-section="tea"] h2', el => el.textContent), "絕亞歷山大");
+      assert.equal(await page.$eval('[data-workshop-section="tea"] h4', el => el.textContent), "絕亞歷山大");
       assert.deepEqual(await page.$$eval(".workshop-section", sections => sections.map(s=>s.dataset.workshopSection)), sections.map(s=>s.id));
-      assert.equal(await page.$eval('[data-workshop-section="uwu"] h2', el => el.textContent), "絕 究極武器破壞作戰");
-      assert.equal(await page.$eval('[data-workshop-section="fru"] h2', el => el.textContent), "絕 光暗未來殲滅戰");
+      assert.equal(await page.$eval('[data-workshop-section="uwu"] h4', el => el.textContent), "絕 究極武器破壞作戰");
+      assert.equal(await page.$eval('[data-workshop-section="fru"] h4', el => el.textContent), "絕 光暗未來殲滅戰");
       for(const raid of sections.map(s=>s.id)){
         assert.deepEqual(await page.$$eval(`[data-workshop-section="${raid}"] [data-workshop-tool]`, cards=>cards.map(card=>card.dataset.workshopTool)),sections.find(s=>s.id===raid).tools.map(t=>t.id));
       }
       await fits(label + " catalog");
-      const columns = await page.$$eval(".workshop-list", els=>els.map(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length));
+      const columns = await page.$$eval("#workshop-3d .workshop-list", els=>els.map(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length));
       assert.deepEqual(columns, Array(sections.length).fill(width > 1000 ? 3 : width > 620 ? 2 : 1), "workshop cards must remain compact and responsive");
       if (screenshotDir && [1440,390].includes(width)) await page.screenshot({ path: join(screenshotDir, `workshop-${width}-${theme}.png`), fullPage: true });
       for (const tool of filteredTools) {

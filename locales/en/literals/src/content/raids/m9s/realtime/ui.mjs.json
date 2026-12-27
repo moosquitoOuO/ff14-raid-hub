@@ -1,0 +1,18 @@
+{
+  "translations": {
+    "本段結束，請查看失誤紀錄。": "Packet ended; review the mistake log.",
+    "本段所有機制判定通過。": "All mechanic checks in this packet passed.",
+    "本輪判定通過。": "This resolution passed.",
+    "本輪有失誤，繼續練習。": "Mistake this wave; continue practicing.",
+    "判定通過": "Passed",
+    "準備": "Ready",
+    "進行中": "Running",
+    "教學暫停": "Tutorial paused",
+    "練習結束": "Practice ended",
+    "分段挑戰（無走位提示）": "Checkpoint challenge (no movement hints)",
+    "分段教學": "Checkpoint teaching",
+    "MMW 順位建議：此球應由 ": "MMW priority: this orb should be baited by ",
+    "踩塔失誤後，後續牢籠仍按攻略指定角色近似續練，不會重現實際錯誤踩塔後的牢籠狀態；建議用同配置重練。": "After a tower mistake, later cage movement continues with the planned strategy roles, not the actual wrong-tower cage state. Retry the same configuration for faithful practice.",
+    "MMW 順位建議：": "MMW priority"
+  }
+}

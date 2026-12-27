@@ -2,7 +2,7 @@ import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { WorkshopGlyph } from "../components/WorkshopGlyph";
 import { WorkshopWish } from "../components/WorkshopWish";
-import { workshopSections, workshopTools, type WorkshopTool } from "../data/workshop";
+import { workshopCatalogGroups, workshopTools, type WorkshopTool } from "../data/workshop";
 import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 import { assetUrl } from "../lib/assetUrl";
 import { logAnalysisHref } from "./LogAnalysisPage";
@@ -31,13 +31,19 @@ export function WorkshopPage() {
           <div className="workshop-card-copy"><div className="workshop-card-tags"><span className="badge workshop-phase-badge">本機分析 · 不上傳</span></div><h3>戰鬥紀錄分析</h3><p>匯入自己的 ACT 原始紀錄，重看死亡前的技能、HP 與狀態。</p><span className="workshop-card-action">開始分析 <span aria-hidden="true">›</span></span></div>
         </a></div>
       </section>
-      <WorkshopWish />
-
-      {workshopSections.map(section => (
+      <section className="workshop-catalog" id="workshop-3d" aria-labelledby="workshop-3d-title">
+        <div className="section-head workshop-section-heading">
+          <div><h2 id="workshop-3d-title" className="section-title">3D 模擬器</h2>
+            <p className="workshop-section-description">依副本類型與副本選擇走位練習。</p></div>
+        </div>
+        {workshopCatalogGroups.map(group => (
+          <section className="workshop-kind" key={group.id} data-workshop-kind={group.id} aria-labelledby={`workshop-kind-${group.id}`}>
+            <h3 className="workshop-kind-title" id={`workshop-kind-${group.id}`}>{group.id === "ultimate" ? "絕本" : "零式"}</h3>
+              {group.sections.map(section => (
         <section className="workshop-section" key={section.id} aria-labelledby={`workshop-section-${section.id}`} data-workshop-section={section.id}>
           <div className="section-head workshop-section-heading">
             <div>
-              <h2 id={`workshop-section-${section.id}`} className="section-title">{section.title}</h2>
+              <h4 id={`workshop-section-${section.id}`} className="section-title">{section.title}</h4>
               <p className="workshop-section-description">{section.description}</p>
             </div>
           </div>
@@ -49,7 +55,7 @@ export function WorkshopPage() {
                   <div className="workshop-card-tags">
                     <span className="badge workshop-phase-badge">{tool.phase} · {tool.strategy}</span>
                   </div>
-                  <h3>{tool.name}</h3>
+                  <h5 className="workshop-card-title">{tool.name}</h5>
                   <p>{tool.description}</p>
                   <span className="workshop-card-action">開始練習 <span aria-hidden="true">›</span></span>
                 </div>
@@ -58,7 +64,11 @@ export function WorkshopPage() {
           </div>
         </section>
       ))}
+          </section>
+        ))}
+      </section>
       <p className="workshop-note">非官方 AI 輔助製作工具，僅供走位練習；遊戲實際判定請以實戰為準。</p>
+      <WorkshopWish />
     </main>
   );
 }
@@ -154,7 +164,7 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
   };
 
   return (
-    <div className="workshop-game-shell" ref={shellRef} data-p2-workshop={isP2 ? "true" : undefined} data-touch-workshop={isP2 || tool.id === "tea1211-3d" || /^(fru|uwu|dsr|top|m[5-8]s)-/.test(tool.id) ? "true" : undefined} data-responsive-workshop={responsiveFullscreen ? "true" : undefined}>
+    <div className="workshop-game-shell" ref={shellRef} data-p2-workshop={isP2 ? "true" : undefined} data-touch-workshop={isP2 || tool.id === "tea1211-3d" || /^(fru|uwu|dsr|top|ucob|m(?:[5-9]|1[012])s)-/.test(tool.id) ? "true" : undefined} data-responsive-workshop={responsiveFullscreen ? "true" : undefined}>
       <div className="workshop-game-toolbar">
         <span className="muted">{responsiveFullscreen && isFullscreen ? <>{tool.name} · WASD／觸控走位 · 右鍵轉向 · V 俯視</> : "點一下遊戲畫面即可操控"}</span>
         <div className="card-actions">

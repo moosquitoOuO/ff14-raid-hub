@@ -2,7 +2,8 @@ const origin = "https://moosquitoouo.github.io";
 const route = "/api/feedback";
 const publicRoot = origin + "/ff14-raid-hub/#";
 const maxBytes = 24 * 1024;
-const phases = { dsr: ["p1","p2","p3","p4","p45","p5","p6","p7"], fru: ["p1","p2","p25","p3","p4","p5"], top: ["p1","p2","p3","p4","p5","p6"], tea: ["p1","p15","p2","p3","p4"], uwu: ["p1","p2","p3","p4a","p4b"], m5s: ["p1","p2","p3"], m6s: ["p1","p2","p3","p4","p5"], m7s: ["p1","p2","p3"], m8s: ["p1","p2","p3","p4","p5","p6","p7"] };
+const phases = { ucob: ["p1","p2","p3","p4","p5"], dsr: ["p1","p2","p3","p4","p45","p5","p6","p7"], fru: ["p1","p2","p25","p3","p4","p5"], top: ["p1","p2","p3","p4","p5","p6"], tea: ["p1","p15","p2","p3","p4"], uwu: ["p1","p2","p3","p4a","p4b"], m5s: ["p1","p2","p3"], m6s: ["p1","p2","p3","p4","p5"], m7s: ["p1","p2","p3"], m8s: ["p1","p2","p3","p4","p5","p6","p7"], m9s: ["p1","p2","p3","p4"], m10s: ["p1","p2","p3","p4","p5"], m11s: ["p1","p2","p3"], m12s: ["p1","p2","p3","p4","p5","p6","p7","p8"] };
+const heavyweightSimPhases = {"m9s":["p1","p2","p3","p4"],"m10s":["p1","p2","p3","p4","p5"],"m11s":["p1","p2","p3"],"m12s":["p1","p2","p3","p4","p5","p6","p7","p8"]};
 const names = ["id","kind","raid","phase","view","title","body","seed","website"];
 // The limits are checked within the write, not in separate racy read requests.
 const insert = "INSERT INTO feedback (id,kind,raid,phase,view,page,title,body,seed) " +
@@ -26,7 +27,8 @@ function parse(data) {
   let page = "";
   if (raid || phase || view) {
     if (!Object.hasOwn(phases, raid) || !phases[raid].includes(phase) || !["guide","sim"].includes(view) ||
-        (raid === "uwu" && phase === "p1" && view === "sim")) return null;
+        (raid === "uwu" && phase === "p1" && view === "sim") ||
+        (view === "sim" && Object.hasOwn(heavyweightSimPhases, raid) && !heavyweightSimPhases[raid].includes(phase))) return null;
     page = publicRoot + "/raid/" + raid + "/" + phase + "/" + view;
   }
   const title = (data.title ?? "").trim().normalize("NFC");

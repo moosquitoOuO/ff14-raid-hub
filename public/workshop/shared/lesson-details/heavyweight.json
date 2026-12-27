@@ -1,0 +1,652 @@
+[
+  {
+    "raid": "m9s",
+    "phase": "p1",
+    "id": "m9-half",
+    "source": "https://docs.qq.com/doc/DS21mcXZ2Q0x3b0J6",
+    "match": {
+      "tc": [
+        "m9-half:"
+      ],
+      "en": [
+        "m9-half:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "玩法重點：蝙蝠、圓環、易傷與王偏向。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Read bats, expanding ring, vulnerability and boss offset."
+    }
+  },
+  {
+    "raid": "m9s",
+    "phase": "p2",
+    "id": "m9-saws",
+    "source": "https://docs.qq.com/doc/DS21mcXZ2Q0x3b0J6",
+    "match": {
+      "tc": [
+        "m9-saws:"
+      ],
+      "en": [
+        "m9-saws:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "電鋸縮場，外圈放點名，留中間安全區。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Shrinking saw arena; bait marked drops outside to preserve center."
+    }
+  },
+  {
+    "raid": "m9s",
+    "phase": "p2",
+    "id": "m9-aether",
+    "source": "https://docs.qq.com/doc/DS21mcXZ2Q0x3b0J6",
+    "match": {
+      "tc": [
+        "m9-aether:"
+      ],
+      "en": [
+        "m9-aether:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "電鋸縮場，外圈放點名，留中間安全區。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Shrinking saw arena; bait marked drops outside to preserve center."
+    }
+  },
+  {
+    "raid": "m9s",
+    "phase": "p4",
+    "id": "m9-cage",
+    "source": "https://docs.qq.com/doc/DS21mcXZ2Q0x3b0J6",
+    "match": {
+      "tc": [
+        "m9-cage:"
+      ],
+      "en": [
+        "m9-cage:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "踩塔後不要搶跑；找閒人空隙定十二點。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Wait in cages and derive twelve o’clock from the empty gap."
+    },
+    "diagrams": [
+      {
+        "path": "guides/m9s/images/p4.svg",
+        "tc": {
+          "alt": "作者場標與自製攻略示意",
+          "caption": "踩塔後不要搶跑；找閒人空隙定十二點。"
+        },
+        "en": {
+          "alt": "Author waymarks and original strategy schematic",
+          "caption": "Wait in cages and derive twelve o’clock from the empty gap."
+        }
+      }
+    ]
+  },
+  {
+    "raid": "m10s",
+    "phase": "p1",
+    "id": "m10-fire",
+    "source": "https://docs.qq.com/doc/DS0dtUm96a1RtdUdV",
+    "match": {
+      "tc": [
+        "m10-fire:"
+      ],
+      "en": [
+        "m10-fire:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "四連衝鋒、火地板、巨浪、交錯扇。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Sequential charges, fire puddles, surf and proteans."
+    }
+  },
+  {
+    "raid": "m10s",
+    "phase": "p1",
+    "id": "m10-wave",
+    "source": "https://docs.qq.com/doc/DS0dtUm96a1RtdUdV",
+    "match": {
+      "tc": [
+        "m10-wave:"
+      ],
+      "en": [
+        "m10-wave:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "四連衝鋒、火地板、巨浪、交錯扇。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Sequential charges, fire puddles, surf and proteans."
+    }
+  },
+  {
+    "raid": "m10s",
+    "phase": "p1",
+    "id": "m10-water",
+    "source": "https://docs.qq.com/doc/DS0dtUm96a1RtdUdV",
+    "match": {
+      "tc": [
+        "m10-water:"
+      ],
+      "en": [
+        "m10-water:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "四連衝鋒、火地板、巨浪、交錯扇。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Sequential charges, fire puddles, surf and proteans."
+    },
+    "diagrams": [
+      {
+        "path": "guides/m10s/images/p1.svg",
+        "tc": {
+          "alt": "作者場標與自製攻略示意",
+          "caption": "四連衝鋒、火地板、巨浪、交錯扇。"
+        },
+        "en": {
+          "alt": "Author waymarks and original strategy schematic",
+          "caption": "Sequential charges, fire puddles, surf and proteans."
+        }
+      }
+    ]
+  },
+  {
+    "raid": "m10s",
+    "phase": "p2",
+    "id": "m10-air",
+    "source": "https://docs.qq.com/doc/DS0dtUm96a1RtdUdV",
+    "match": {
+      "tc": [
+        "m10-air:"
+      ],
+      "en": [
+        "m10-air:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "跟王與圖示；同色分組。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Read boss and icon; group by elemental debuff."
+    }
+  },
+  {
+    "raid": "m10s",
+    "phase": "p3",
+    "id": "m10-jail",
+    "source": "https://docs.qq.com/doc/DS0dtUm96a1RtdUdV",
+    "match": {
+      "tc": [
+        "m10-jail:"
+      ],
+      "en": [
+        "m10-jail:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "火線穿牢、水線避牢、其他人避兩線。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Fire through the prison, water away, others dodge both."
+    },
+    "diagrams": [
+      {
+        "path": "guides/m10s/images/p3.svg",
+        "tc": {
+          "alt": "作者場標與自製攻略示意",
+          "caption": "火線穿牢、水線避牢、其他人避兩線。"
+        },
+        "en": {
+          "alt": "Author waymarks and original strategy schematic",
+          "caption": "Fire through the prison, water away, others dodge both."
+        }
+      }
+    ]
+  },
+  {
+    "raid": "m11s",
+    "phase": "p1",
+    "id": "m11-weapons",
+    "source": "https://docs.qq.com/doc/DS2pXVk5PZnR3ZEJx",
+    "match": {
+      "tc": [
+        "m11-weapons:"
+      ],
+      "en": [
+        "m11-weapons:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "依武器與王落地面向選解法。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Read the weapon and boss’s incoming facing."
+    },
+    "diagrams": [
+      {
+        "path": "guides/m11s/images/p1.svg",
+        "tc": {
+          "alt": "作者場標與自製攻略示意",
+          "caption": "依武器與王落地面向選解法。"
+        },
+        "en": {
+          "alt": "Author waymarks and original strategy schematic",
+          "caption": "Read the weapon and boss’s incoming facing."
+        }
+      }
+    ]
+  },
+  {
+    "raid": "m11s",
+    "phase": "p2",
+    "id": "m11-orbital",
+    "source": "https://docs.qq.com/doc/DS2pXVk5PZnR3ZEJx",
+    "match": {
+      "tc": [
+        "m11-orbital:"
+      ],
+      "en": [
+        "m11-orbital:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "固定王朝 A，奶遠近隕石順序。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Boss faces A; healer–ranged–melee meteor order."
+    }
+  },
+  {
+    "raid": "m12s",
+    "phase": "p1",
+    "id": "m12a-orbs",
+    "source": "https://docs.qq.com/doc/DS3NWWXBVTWdEeXBD",
+    "match": {
+      "tc": [
+        "m12a-orbs:"
+      ],
+      "en": [
+        "m12a-orbs:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "紫綠球按職能分半場，一運腳下圈與面向。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Role halves for orb baits; Act 1 puddles and facing."
+    },
+    "diagrams": [
+      {
+        "path": "guides/m12s/images/p1.svg",
+        "tc": {
+          "alt": "作者場標與自製攻略示意",
+          "caption": "紫綠球按職能分半場，一運腳下圈與面向。"
+        },
+        "en": {
+          "alt": "Author waymarks and original strategy schematic",
+          "caption": "Role halves for orb baits; Act 1 puddles and facing."
+        }
+      }
+    ]
+  },
+  {
+    "raid": "m12s",
+    "phase": "p1",
+    "id": "m12a-act1",
+    "source": "https://docs.qq.com/doc/DS3NWWXBVTWdEeXBD",
+    "match": {
+      "tc": [
+        "m12a-act1:"
+      ],
+      "en": [
+        "m12a-act1:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "紫綠球按職能分半場，一運腳下圈與面向。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Role halves for orb baits; Act 1 puddles and facing."
+    }
+  },
+  {
+    "raid": "m12s",
+    "phase": "p5",
+    "id": "m12b-replication1",
+    "source": "https://docs.qq.com/doc/DS0VmaWdZSVpNb3hh",
+    "match": {
+      "tc": [
+        "m12b-replication1:"
+      ],
+      "en": [
+        "m12b-replication1:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "先記四分身類型，再找相反屬性。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Read four clone types, then switch to opposite element."
+    },
+    "diagrams": [
+      {
+        "path": "guides/m12s/images/p5.svg",
+        "tc": {
+          "alt": "作者場標與自製攻略示意",
+          "caption": "先記四分身類型，再找相反屬性。"
+        },
+        "en": {
+          "alt": "Author waymarks and original strategy schematic",
+          "caption": "Read four clone types, then switch to opposite element."
+        }
+      }
+    ]
+  },
+  {
+    "raid": "m12s",
+    "phase": "p5",
+    "id": "m12b-kick",
+    "source": "https://docs.qq.com/doc/DS0VmaWdZSVpNb3hh",
+    "match": {
+      "tc": [
+        "m12b-kick:"
+      ],
+      "en": [
+        "m12b-kick:"
+      ]
+    },
+    "tc": {
+      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
+      "why": "先記四分身類型，再找相反屬性。"
+    },
+    "en": {
+      "observe": "Read the live cue for this particular resolution before moving.",
+      "why": "Read four clone types, then switch to opposite element."
+    }
+  },
+  {
+    "raid": "m10s",
+    "phase": "p4",
+    "id": "m10-split",
+    "source": "https://docs.qq.com/doc/DS0dtUm96a1RtdUdV",
+    "match": {
+      "tc": [
+        "m10-split:"
+      ],
+      "en": [
+        "m10-split:"
+      ]
+    },
+    "tc": {
+      "observe": "兩組保持自己的半場。先把火放在最外側，才有靠中間的安全空間。",
+      "why": "依照順序處理，切勿把後續預兆當作當前判定。"
+    },
+    "en": {
+      "observe": "Keep your own half. Fire goes outside to preserve central safe space.",
+      "why": "Follow the actual order without mistaking later cues for a current hit."
+    }
+  },
+  {
+    "raid": "m12s",
+    "phase": "p2",
+    "id": "m12a-coil",
+    "source": "https://docs.qq.com/doc/DS3NWWXBVTWdEeXBD",
+    "match": {
+      "tc": [
+        "m12a-coil:"
+      ],
+      "en": [
+        "m12a-coil:"
+      ]
+    },
+    "tc": {
+      "observe": "看蛇身缺口及你身上的 α／β 號碼。",
+      "why": "依照順序處理，切勿把後續預兆當作當前判定。"
+    },
+    "en": {
+      "observe": "Read the actual coil opening and your alpha/beta number.",
+      "why": "Follow the actual order without mistaking later cues for a current hit."
+    }
+  },
+  {
+    "raid": "m11s",
+    "phase": "p3",
+    "id": "m11-stampede",
+    "source": "https://docs.qq.com/doc/DS2pXVk5PZnR3ZEJx",
+    "match": {
+      "tc": [
+        "m11-stampede:"
+      ],
+      "en": [
+        "m11-stampede:"
+      ]
+    },
+    "tc": {
+      "observe": "留出兩個場邊角落。紅圈留外，黃圈跟隊伍順時針。",
+      "why": "先分組，才有足夠空間處理後續。"
+    },
+    "en": {
+      "observe": "Leave corners clear. Red markers stay outside, yellow puddles follow clockwise route.",
+      "why": "Separating roles preserves space for the following mechanic."
+    }
+  },
+  {
+    "raid": "m11s",
+    "phase": "p3",
+    "id": "m11-towers",
+    "source": "https://docs.qq.com/doc/DS2pXVk5PZnR3ZEJx",
+    "match": {
+      "tc": [
+        "m11-towers:"
+      ],
+      "en": [
+        "m11-towers:"
+      ]
+    },
+    "tc": {
+      "observe": "先看自己有沒有紅點名，再數塔的順序。",
+      "why": "先分組，才有足夠空間處理後續。"
+    },
+    "en": {
+      "observe": "Check whether you have red prey, then count tower order.",
+      "why": "Separating roles preserves space for the following mechanic."
+    }
+  },
+  {
+    "raid": "m10s",
+    "phase": "p5",
+    "id": "m10-finale",
+    "source": "https://docs.qq.com/doc/DS0dtUm96a1RtdUdV",
+    "match": {
+      "tc": [
+        "m10-finale:"
+      ],
+      "en": [
+        "m10-finale:"
+      ]
+    },
+    "tc": {
+      "observe": "水扇、火分散、三次分攤與最遠死刑；不含換色。",
+      "why": "判斷當前機制時要觀察真正的預兆。"
+    },
+    "en": {
+      "observe": "Water cones, fire spreads, triple stacks and farthest buster; no elemental swaps.",
+      "why": "Use the real tell for the current mechanic."
+    }
+  },
+  {
+    "raid": "m12s",
+    "phase": "p7",
+    "id": "m12b-blood",
+    "source": "https://docs.qq.com/doc/DS0VmaWdZSVpNb3hh",
+    "match": {
+      "tc": [
+        "m12b-blood:"
+      ],
+      "en": [
+        "m12b-blood:"
+      ]
+    },
+    "tc": {
+      "observe": "依實際黑洞吞球順序練習兩輪範圍，未含撞球。",
+      "why": "判斷當前機制時要觀察真正的預兆。"
+    },
+    "en": {
+      "observe": "Practice two real black-hole AoE rounds from observed absorption order; no crystal contacts.",
+      "why": "Use the real tell for the current mechanic."
+    }
+  },
+  {
+    "raid": "m12s",
+    "phase": "p3",
+    "id": "m12a-act3",
+    "source": "https://docs.qq.com/doc/DS3NWWXBVTWdEeXBD",
+    "match": {
+      "tc": [
+        "m12a-act3:"
+      ],
+      "en": [
+        "m12a-act3:"
+      ]
+    },
+    "tc": {
+      "observe": "先看左上黃圈，再看自己觸手箭頭方向。",
+      "why": "十字／斜角小島和固定方向投影塔，必須在定身前對角就位。"
+    },
+    "en": {
+      "observe": "Read the upper-left marker and your fixed arrow.",
+      "why": "Cardinal/intercardinal islands require diagonal placement before bind."
+    }
+  },
+  {
+    "raid": "m12s",
+    "phase": "p4",
+    "id": "m12a-act4",
+    "source": "https://docs.qq.com/doc/DS3NWWXBVTWdEeXBD",
+    "match": {
+      "tc": [
+        "m12a-act4:"
+      ],
+      "en": [
+        "m12a-act4:"
+      ]
+    },
+    "tc": {
+      "observe": "先團隊一起放 L 型黃圈，再讀紫黃細胞。",
+      "why": "頭部扇形、六米分散、二十米連線距離與四米爆炸分別判定。"
+    },
+    "en": {
+      "observe": "Drop the L-shaped puddles together, then read purple/yellow cells.",
+      "why": "Head cone, 6y spreads, 20y chain break and 4y explosions resolve separately."
+    }
+  },
+  {
+    "raid": "m12s",
+    "phase": "p8",
+    "id": "m12b-gray-green",
+    "source": "https://docs.qq.com/doc/DS3NWWXBVTWdEeXBD",
+    "match": {
+      "tc": [
+        "m12b-gray-green:"
+      ],
+      "en": [
+        "m12b-gray-green:"
+      ]
+    },
+    "tc": {
+      "observe": "記住投影分組及大圈／分攤順序。",
+      "why": "灰九第四次投影四輪交替，分攤五米、大圈二十米。"
+    },
+    "en": {
+      "observe": "Remember clone party and stack/defam order.",
+      "why": "Gray Nine staging four alternates four rounds, 5y stacks and 20y defams."
+    }
+  },
+  {
+    "raid": "m9s",
+    "phase": "p3",
+    "id": "m9-deadly",
+    "source": "https://docs.qq.com/doc/DS21mcXZ2Q0x3b0J6",
+    "match": {
+      "tc": [
+        "m9-deadly:"
+      ],
+      "en": [
+        "m9-deadly:"
+      ]
+    },
+    "tc": {
+      "observe": "北塔 MT、南塔 ST；注意移動鋸與黑圈。",
+      "why": "第一輪示意樣本，輸出未演算。"
+    },
+    "en": {
+      "observe": "MT north tower, ST south tower; watch moving saws and black circles.",
+      "why": "First wave sample; DPS is not simulated."
+    }
+  },
+  {
+    "raid": "m12s",
+    "phase": "p6",
+    "id": "m12b-replication2",
+    "source": "https://docs.qq.com/doc/DS0VmaWdZSVpNb3hh",
+    "match": {
+      "tc": [
+        "m12b-replication2:"
+      ],
+      "en": [
+        "m12b-replication2:"
+      ]
+    },
+    "tc": {
+      "observe": "記住自己的玩家投影，依標點找正確連線。",
+      "why": "第一次引導的四扇會在重現階段鎖定原點名。"
+    },
+    "en": {
+      "observe": "Remember your player clone and find the matching tether.",
+      "why": "Replay cones target the same four players as the first bait."
+    }
+  }
+]
