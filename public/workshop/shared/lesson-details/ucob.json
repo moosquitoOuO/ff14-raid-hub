@@ -2,6 +2,43 @@
   {
     "raid": "ucob",
     "phase": "p3",
+    "id": "ucob-quickmarch-opening",
+    "match": {
+      "tc": [
+        "進軍・三王俯衝",
+        "進軍的三重奏"
+      ],
+      "en": [
+        "Quickmarch · Three dives",
+        "Quickmarch Trio"
+      ]
+    },
+    "tc": {
+      "observe": "看場邊那三隻王！把他們所在的一側當成新的十二點，不一定是場地 A。面向他們，左邊從北到南是 H1、MT、ST、H2；右邊是 D1、D2、D3、H3。先到你自己那一格。",
+      "why": "三王會沿場地中間俯衝，所以先讓左右兩列避開中央。別急著轉身：旋風會在讀條完成時記住你的位置。等這一拍結算才離開原位，H1／D1 向北、MT／ST 向右內、D2／D3 向左內、H2／H3 向南，就不會把隊友帶進自己的旋風。"
+    },
+    "en": {
+      "observe": "See the three bosses at the edge? Treat their side as twelve o’clock, not necessarily waymark A. Face them. From north to south, the left column is H1, MT, ST, H2; the right is D1, D2, D3, H3. Find your own spot first.",
+      "why": "The three dives sweep through the middle, so both columns start outside that path. Twisters remember where you are when the cast completes. Wait for that beat, then leave your old spot: H1/D1 north, MT/ST inward right, D2/D3 inward left, H2/H3 south. This keeps you from leading teammates into your Twister."
+    },
+    "source": "src/content/raids/ucob/guide/p3.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/ (進軍の三重奏・ツイスターダイブ)",
+    "diagrams": [
+      {
+        "path": "guides/ucob/images/quickmarch.svg",
+        "tc": {
+          "alt": "新敏都 H3 進軍十字的相對北與八職能左右排列",
+          "caption": "現在只看左圖：三王所在為相對北、左右各四人，箭頭是讀條結束後才走的方向。圖為固定打法示意，並非本次隨機角度。"
+        },
+        "en": {
+          "alt": "New Minto H3 Quickmarch cross: relative north and two columns of four roles",
+          "caption": "Look at the left panel now: three bosses define relative north, four players per side. Move along the arrows only once the cast resolves. This is a strategy schematic, not this pull’s random rotation."
+        }
+      }
+    ]
+  },
+  {
+    "raid": "ucob",
+    "phase": "p3",
     "id": "ucob-extra-4",
     "match": {
       "tc": [

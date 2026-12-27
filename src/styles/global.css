@@ -2379,3 +2379,13 @@ html[data-private-log="true"] .log-analysis-page * {
 .workshop-kind-title { margin: 0 0 18px; font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 650; }
 .workshop-kind .workshop-section-heading .section-title { font-size: clamp(1rem, 1.7vw, 1.25rem); }
 .workshop-page > .workshop-wish { margin-top: 30px; }
+
+/* Fast in-page access to the long Workshop catalog, without changing its route. */
+.workshop-jump-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.workshop-jump-nav .ghost-btn { min-height: 44px; cursor: pointer; }
+.workshop-kind-title, #workshop-wish-title { scroll-margin-top: 100px; }
+.workshop-jump-nav .ghost-btn:focus-visible,
+.workshop-kind-title:focus-visible, #workshop-wish-title:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 4px;
+}
