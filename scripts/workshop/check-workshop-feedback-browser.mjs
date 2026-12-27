@@ -13,6 +13,9 @@ const mappings = {
   "fru-p1-3d": ["fru","p1"], "fru-p2-3d": ["fru","p2"], "fru-p25-3d": ["fru","p25"],
   "fru-p3-3d": ["fru","p3"], "fru-p4-3d": ["fru","p4"], "fru-p5-3d": ["fru","p5"]
 };
+for(const [raid,phases] of Object.entries({dsr:["p1","p2","p3","p4","p45","p5","p6","p7"],top:["p1","p2","p3","p4","p5","p6"],m5s:["p1","p2","p3"],m6s:["p1","p2","p3","p4","p5"],m7s:["p1","p2","p3"],m8s:["p1","p2","p3","p4","p5","p6","p7"]})){
+  for(const phase of phases)mappings[raid+"-"+phase+"-3d"]=[raid,phase];
+}
 const browser = await puppeteer.launch({executablePath:process.env.CHROME_PATH||"/usr/bin/chromium",headless:true,
   args:["--no-sandbox","--disable-dev-shm-usage","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 let networkAttempts = 0;
@@ -24,7 +27,7 @@ async function intercept(p, skipGame = false) {
   p.on("request", r => {
     const url = r.url();
     if (url.includes("/api/feedback")) { networkAttempts++; return r.abort(); }
-    if (skipGame && /\/workshop\/[^/]+\/index\.html/.test(url)) return r.respond({status:200,contentType:"text/html",body:"<!doctype html><title>Toolbar-only mapping test</title>"});
+    if (skipGame && (/\/workshop\/[^/]+\/index\.html/.test(url)||(/\/sims\/m[5-8]s\/index\.html/.test(url)&&new URL(url).searchParams.get("view")==="3d"))) return r.respond({status:200,contentType:"text/html",body:"<!doctype html><title>Toolbar-only mapping test</title>"});
     if (!url.startsWith(new URL(base).origin) && !url.startsWith("data:") && !url.startsWith("about:")) return r.abort();
     return r.continue();
   });
@@ -99,7 +102,7 @@ async function mapAll(locale) {
   assert.equal(await p.$(".feedback-source"),null);assert.equal(await p.$eval(".feedback-page .back-link",a=>a.getAttribute("href")),"#/raid/tea/p15/sim");
   assert.equal(await p.$eval("#feedback-body",e=>e.maxLength),4000);
   await p.close();
-  console.log("PASS mapping and source/return/unknown-context checks, "+(locale?"EN":"TC")+", 15/15");
+  console.log("PASS mapping and source/return/unknown-context checks, "+(locale?"EN":"TC")+", "+Object.keys(mappings).length+"/"+Object.keys(mappings).length);
 }
 async function detail(locale,width,id) {
   const p=await browser.newPage();await intercept(p);
@@ -150,7 +153,7 @@ async function detail(locale,width,id) {
 }
 try{
   for(const locale of ["","en/"])await mapAll(locale);
-  for(const locale of ["","en/"])for(const width of [390,1366])for(const id of ["tea1211-3d","uwu-p5-3d"])await detail(locale,width,id);
+  if(process.env.WORKSHOP_FEEDBACK_MAPPING_ONLY!=="1")for(const locale of ["","en/"])for(const width of [390,1366])for(const id of ["tea1211-3d","uwu-p5-3d"])await detail(locale,width,id);
   assert.equal(networkAttempts,0,"no real feedback requests");
-  console.log("PASS 30 route mappings and 8 real TC/EN mobile/desktop gameplay-state/report round trips; zero network submissions");
+  console.log("PASS "+(Object.keys(mappings).length*2)+" route mappings"+(process.env.WORKSHOP_FEEDBACK_MAPPING_ONLY!=="1"?" and 8 real TC/EN mobile/desktop gameplay-state/report round trips":" (mapping-only run)")+"; zero network submissions");
 }finally{await browser.close()}

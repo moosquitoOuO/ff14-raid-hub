@@ -239,7 +239,8 @@
     "黏黏點名波及隊友": "Sticky marker clipped teammate",
     "點名傳遍島，未點名的人去橋上": "Marker spreads across island; unmarked to bridge",
     "點名：DPS 在右下島": "Marked: DPS on lower-right island",
-    "點名：坦補在左下島": "Marked: T/H on lower-left island"
+    "點名：坦補在左下島": "Marked: T/H on lower-left island",
+    "判定失敗": "Judgment failed"
   },
   "keep": {}
 }

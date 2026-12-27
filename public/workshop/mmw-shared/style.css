@@ -1,0 +1,27 @@
+/* Preserve the installed editorial shell. Only query=3d hosts opt in. */
+html[data-mmw3d=true] #arena[hidden]{display:none!important}
+#mmw-3d-mount{position:relative;aspect-ratio:1;isolation:isolate;overflow:hidden;border:1px solid var(--border);border-radius:12px;min-width:0}
+#mmw-3d-mount canvas{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;border-radius:0;touch-action:none}
+.mmw-camera{display:flex;justify-content:center;gap:.35rem;flex-wrap:wrap;margin:.35rem 0}
+.mmw-camera button{padding:.3rem .5rem;min-height:38px}
+.mmw-view-label{position:absolute;top:.4rem;left:.45rem;pointer-events:none;background:#131a25b8;color:#edf4fc;border-radius:5px;padding:.2rem .35rem}
+.mmw-fallback{margin:.4rem 0;font-size:.9rem}
+html[data-mmw3d=true] .layout>div{min-width:0;position:relative}
+@media(min-width:880px) and (min-height:520px){
+ html[data-mmw3d=true][data-full=true] main{width:100%;max-width:none;margin:auto}
+ html[data-mmw3d=true][data-full=true] .layout{grid-template-columns:minmax(0,var(--board-side,560px)) minmax(0,var(--sidebar-size,28vw));justify-content:center}
+}
+@media(max-width:879px),(max-height:519px){
+ html[data-mmw3d=true][data-full=true] .layout{grid-template-columns:minmax(0,1fr)}
+ html[data-mmw3d=true][data-full=true] #mmw-3d-mount{width:min(100%,640px,100dvh);margin-inline:auto}
+}
+@media(max-width:420px){#mmw-3d-mount{aspect-ratio:3/4}}
+@media(pointer:coarse){html[data-mmw3d=true] .mobile{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem}}
+@media(pointer:coarse) and (max-height:519px){
+ html[data-mmw3d=true][data-touch-fullscreen-play=true] .layout{display:grid;grid-template-columns:1fr 230px;gap:.35rem;align-items:start}
+ html[data-mmw3d=true][data-touch-fullscreen-play=true] header,
+ html[data-mmw3d=true][data-touch-fullscreen-play=true] main>.controls,
+ html[data-mmw3d=true][data-touch-fullscreen-play=true] footer{display:none}
+ html[data-mmw3d=true][data-touch-fullscreen-play=true] #mmw-3d-mount{width:min(100%,calc(100dvh - 62px));margin:auto}
+ html[data-mmw3d=true][data-touch-fullscreen-play=true] .mmw-camera button{min-height:30px}
+}

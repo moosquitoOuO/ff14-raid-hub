@@ -164,7 +164,8 @@
     "／10 次地火": "/10 puddle wave",
     "｜準備 ": " | setup ",
     "｜讀條 ": " | cast ",
-    "｜音頻炸彈配對": " | bomb pairs"
+    "｜音頻炸彈配對": " | bomb pairs",
+    "判定失敗": "Judgment failed"
   },
   "keep": {}
 }

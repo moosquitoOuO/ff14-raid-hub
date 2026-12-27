@@ -1,4 +1,5 @@
-import {drawWaymarks} from '../m5s/waymarks.mjs';
+import {nativeCue,nativeRoleStatus,nativeLiveStatus,nativeProp,challengeTitle,syncChallengeControls} from '../../workshop/mmw-shared/challenge.mjs';
+import {drawWaymarks,waymarks} from '../m5s/waymarks.mjs';
 import {create2DCoach} from '../../workshop/shared/mentor-2d.mjs';
 import {lessonBody,pointOK,direction} from '../m5s/coach.mjs';
 import {m6Guide} from './coach.mjs';
@@ -25,6 +26,14 @@ addEventListener('storage',event=>{if(event.key===themeKey||event.key===null)set
 let phases, phase, index, t, elapsed, state, pos, fails, hero, mem, flash, mistakes, frozen, facing, paths, lost;
 const keys=new Set(), clicks=new Map(), DT=1/120;
 let lessonOutcome=null, lastCoachAt=-Infinity;
+const wants3D=q.get('view')==='3d';
+const three=wants3D?(await import('../../workshop/mmw-shared/arena.mjs')).mountMMW3D({canvas,raid:'m6s',onFace:a=>{if(state==='running'&&!phase.steps[index].flight&&!(phase.steps[index].hold?.includes(hero)||phase.steps[index].isHeld?.(hero,mem))&&(frozen[hero]??0)<=elapsed)facing[hero]=[Math.cos(a),Math.sin(a)]},active:()=>state==='running'}):null;
+const display=three?.display||canvas;
+if(three){document.querySelector('h1').textContent+=' · 3D';document.title+=' · 3D';}
+const nativeChallenge=()=>wants3D&&!coach.enabled;
+const hintsEnabled=()=>!nativeChallenge()&&$('hints').checked;
+const stepTitle=(s)=>nativeChallenge()?challengeTitle(index):s.name;
+const stepCue=(s)=>nativeChallenge()?nativeCue(s):s.cue;
 const movement={KeyW:[0,-1],ArrowUp:[0,-1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyS:[0,1],ArrowDown:[0,1],KeyD:[1,0],ArrowRight:[1,0]};
 const home=(k)=>{const i=roles.indexOf(k);return [(i%4-1.5)*3,i<4?-4:5];};
 function setPhases(want){
@@ -45,26 +54,27 @@ function reset(){
  hero=$('role').value; facing=Object.fromEntries(roles.map(k=>[k,[0,-1]])); paths=null; lost={};
  const init=phase.steps[index].initial||phase.steps[index].spawn;
  pos=Object.fromEntries(roles.map(k=>[k,[...(init?.[k]||home(k))]]));
- keys.clear();clicks.clear();$('log').replaceChildren();$('result').textContent='';
- lessonOutcome=null;lastCoachAt=-Infinity;coach.reset();
+ keys.clear();clicks.clear();three?.clear();$('log').replaceChildren();$('result').textContent='';
+ lessonOutcome=null;lastCoachAt=-Infinity;coach.reset();three?.reset();
  $('brief').textContent=phase.checkpoints?.find(x=>x.index===index)?.brief||phase.brief||'';ss();
 }
 function ss(){
  const step=phase.steps[index];
  choose.hidden=stun.hidden=!step.zoo;ability.hidden=!step.action;ability.textContent=step.action||'';ability.disabled=step.actor!==hero&&!step.anyAction;
- $('mechanic').textContent=step.name;
- $('status').textContent=(mem[hero]?'身上：'+mem[hero]+'色　':'')+visibleRoleStatus(step,hero,$('hints').checked)+(step.cue?'　'+step.cue:'');
+ if(wants3D)syncChallengeControls(document,nativeChallenge());
+ $('mechanic').textContent=stepTitle(step);
+ $('status').textContent=nativeChallenge()?(mem[hero]?'身上：'+mem[hero]+'色　':'')+[nativeRoleStatus('m6s',step,hero,mem,phase.steps[index-1]),nativeCue(step)].filter(Boolean).join('　'):(mem[hero]?'身上：'+mem[hero]+'色　':'')+visibleRoleStatus(step,hero,$('hints').checked)+(step.cue?'　'+step.cue:'');
  $('start').disabled=state==='running';
  $('pause').disabled=!['running','paused'].includes(state);
  $('pause').textContent=state==='paused'?'繼續':'暫停';
 }
 function start(){
- reset();state='running';ss();canvas.focus({preventScroll:true});
+ reset();state='running';ss();display.focus({preventScroll:true});
 }
 function toggle(){
  if(coach.paused)return;
  if(state==='running')state='paused';else if(state==='paused')state='running';else return;
- keys.clear();clicks.clear();ss();canvas.focus({preventScroll:true});
+ keys.clear();clicks.clear();three?.clear();ss();display.focus({preventScroll:true});
 }
 $('start').onclick=$('restart').onclick=start;$('pause').onclick=toggle;
 $('role').onchange=$('checkpoint').onchange=reset;$('phase').onchange=changePhase;
@@ -81,7 +91,7 @@ addEventListener('keydown',e=>{
  if(e.code==='Escape'&&!e.repeat)toggle();
 });
 addEventListener('keyup',e=>keys.delete(e.code));
-function blur(){keys.clear();clicks.clear();if(state==='running') {state='paused';ss();}}
+function blur(){keys.clear();clicks.clear();three?.clear();if(state==='running') {state='paused';ss();}}
 addEventListener('blur',blur);document.addEventListener('visibilitychange',()=>{if(document.hidden)blur();});
 for(const b of document.querySelectorAll('button[data-key]')){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);clicks.set(e.pointerId,b.dataset.key);};
@@ -89,7 +99,7 @@ for(const b of document.querySelectorAll('button[data-key]')){
 }
 const ability=$('action'),choose=$('choose'),stun=$('stun');
 for(const [button,kind] of [[ability,'attack'],[choose,'choose'],[stun,'stun']])button.onclick=()=>{
- action(kind);canvas.focus({preventScroll:true});
+ action(kind);display.focus({preventScroll:true});
 };
 function action(kind){
  const current=phase.steps[index];
@@ -107,7 +117,7 @@ canvas.addEventListener('pointerdown',e=>{
  const b=canvas.getBoundingClientRect(),aim=[((e.clientX-b.left)*600/b.width-300)*40/floorSize,((e.clientY-b.top)*600/b.height-300)*40/floorSize];
  const v=aim.map((x,i)=>x-pos[hero][i]),n=Math.hypot(...v);
  if(n>.1)facing[hero]=v.map(x=>x/n);
- canvas.focus({preventScroll:true});
+ display.focus({preventScroll:true});
 });
 function motion(p,v,len){
  if(!len) return;
@@ -117,7 +127,7 @@ function motion(p,v,len){
 function tick(){
  const s=phase.steps[index];elapsed+=DT;t+=DT;
  let v=[0,0];for(const k of new Set([...keys,...clicks.values()])) {const a=movement[k];v=[v[0]+a[0],v[1]+a[1]];}
- v=v.map(x=>Math.sign(x)*6.4*DT);
+ v=three?three.movement(v,pos[hero],phase.id).map(x=>x*6.4*DT):v.map(x=>Math.sign(x)*6.4*DT);
  if(s.flight){
    if(!paths)paths=Object.fromEntries(roles.map(k=>[k,[...pos[k]]]));
    for(const k of roles){
@@ -126,7 +136,7 @@ function tick(){
    }
  }else{
    const n=Math.hypot(...v);
-   if(n&&((frozen[hero]??0)<=elapsed))facing[hero]=v.map(x=>x/n);
+   if(n&&!three?.isRight()&&((frozen[hero]??0)<=elapsed))facing[hero]=v.map(x=>x/n);
    for(const k of roles){
      if((frozen[k]??0)>elapsed||s.hold?.includes(k)||s.isHeld?.(k,mem))continue;
      const rawTarget=s.targetAt?.(k,t,pos,mem)||s.targets?.[k];
@@ -143,7 +153,7 @@ function tick(){
  if(s.zoo&&mem.zoo?.events.length){
    const result=mem.zoo.events.splice(0),involved=result.filter(f=>f.who===hero);
    if(involved.length)mistakes++;fails++;
-   const li=document.createElement('li');li.textContent=[...new Set((involved.length?involved:result).map(f=>f.msg))].join('、')+(involved.length?'（你）':'（隊友）');
+   const li=document.createElement('li');li.textContent=(nativeChallenge()?'判定失敗':[...new Set((involved.length?involved:result).map(f=>f.msg))].join('、'))+(involved.length?'（你）':'（隊友）');
    $('log').prepend(li);lessonOutcome='fail';coach.updateOutcome();
  }
  markLavaExposure(s,pos,mem);
@@ -160,10 +170,10 @@ const result=resolve(s,pos,mem,facing,lost);
  lessonOutcome=result.length?'fail':s.enrage?null:'pass';
  if(involved.length||result.length){
    if(involved.length)mistakes++;fails++;
-   const li=document.createElement('li');li.textContent=s.name+'：'+[...new Set((involved.length?involved:result).map(f=>f.msg))].join('、')+(involved.length?'（你）':'（隊友）');
+   const li=document.createElement('li');li.textContent=stepTitle(s)+'：'+(nativeChallenge()?'判定失敗':[...new Set((involved.length?involved:result).map(f=>f.msg))].join('、'))+(involved.length?'（你）':'（隊友）');
    $('log').prepend(li);
    $('result').textContent=involved.length?'本次判定失敗，可繼續練後續。':'隊伍判定失敗，可繼續練後續。';
- } else $('result').textContent=s.name+'：判定通過';
+ } else $('result').textContent=stepTitle(s)+'：判定通過';
  if(index===phase.steps.length-1){
    state='done';lessonOutcome=fails?'fail':s.enrage?null:'pass';ss();
    const score=fails?'隊伍有 '+fails+' 次失誤，其中 '+mistakes+' 次涉及你。':'本段走位判定全部通過。';
@@ -184,7 +194,7 @@ function shape(o,color){
 }
 function label(str,x,y,color='#eaf5ff',size=1.05){c.fillStyle=color;c.font='bold '+size+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y);}
 function draw(){
- c.setTransform(1,0,0,1,0,0);c.fillStyle='#131d31';c.fillRect(0,0,600,600);project();
+ three?.begin();c.setTransform(1,0,0,1,0,0);if(three)c.clearRect(0,0,600,600);else{c.fillStyle='#131d31';c.fillRect(0,0,600,600);}project();
  const s=phase.steps[index];const f=Math.min(1,t/s.sec);
  c.save();c.beginPath();c.rect(-20,-20,40,40);c.clip();
  for(let x=0;x<8;x++)for(let y=0;y<8;y++){c.fillStyle=(x+y)%2?'#283958':'#34486a';c.fillRect(x*5-20,y*5-20,5,5);}
@@ -196,23 +206,24 @@ function draw(){
    for(const bridge of s.terrain.bridges)shape(bridge,s.terrain.lava?'#a63c4a':'#8e7357');
  }
  drawWaymarks(c,'m6s',phase.id);
- const hints=$('hints').checked;
+ const hints=hintsEnabled();
  if(state!=='done'){
    for(const h of s.persistent?.(mem)||[])shape(h,'#5bb9ce73');
    for(const h of s.area||[])shape(h,s.quicksand?'#975032a5':'#c99a4470');
    for(const h of s.hazards||[])if(hints||s.showHazards||h.show)shape(h,'#e8605550');
-   for(const [x,y,txt] of s.creatures?.(t,pos,mem)||[]){circle(x,y,1.3);c.fillStyle='#fbbf76';c.fill();label(txt,x,y+1.9);}
-   for(const p of [...(s.props||[]),...(s.liveProps?.(mem,t)||[])]){
+   for(const [x,y,txt] of s.creatures?.(t,pos,mem)||[]){circle(x,y,1.3);c.fillStyle='#fbbf76';c.fill();label(txt,x,y+1.9);three?.prop({kind:'add',x,y,r:1.3,label:txt,color:'#fbbf76'});}
+   for(const p of [...(s.props||[]),...(s.liveProps?.(mem,t)||[])].filter(p=>!nativeChallenge()||nativeProp(p))){
      const turn=p.viaFraction??.75;
      const [from,to,u]=p.via?(f<turn?[[p.x,p.y],p.via,f/turn]:[p.via,p.to,(f-turn)/(1-turn)]):[[p.x,p.y],p.to,f];
      const x=to?from[0]+(to[0]-from[0])*u:from[0],y=to?from[1]+(to[1]-from[1])*u:from[1];
      shape({...p,x,y,r:p.grows?p.r*(.68+f*.55):p.r},p.kind==='spotlight'?'#ffe87595':p.kind==='fire'?'#ff8e47e0':p.active?'#dcff73':'#77d2a7');
+     three?.prop({...p,x,y,r:p.grows?p.r*(.68+f*.55):p.r,sourceLabel:p.label,label:hints&&p.hintLabel?p.hintLabel:p.label});
      if(p.label)label(hints&&p.hintLabel?p.hintLabel:p.label,x,y,'#10333b');
      if(p.kind==='frog')label('蛙',x,y+1.4,'#c3f4db',.7);
    }
  }
  const base=s.boss||[0,0], bossMotion=Math.min(1,f*1.65);
- const [bx,by]=s.bossTo?base.map((v,i)=>v+(s.bossTo[i]-v)*bossMotion):base;circle(bx,by,5);c.strokeStyle='#d0bcff';c.lineWidth=.13;c.stroke();circle(bx,by,1.25);c.fillStyle='#9b79da';c.fill();label(s.cue||'王',bx,by);
+ const [bx,by]=s.bossTo?base.map((v,i)=>v+(s.bossTo[i]-v)*bossMotion):base;circle(bx,by,5);c.strokeStyle='#d0bcff';c.lineWidth=.13;c.stroke();if(!three){circle(bx,by,1.25);c.fillStyle='#9b79da';c.fill();label(s.cue||'王',bx,by);}
  const dir=s.bossFace||[0,-1];
  c.beginPath();c.moveTo(bx+dir[0]*1.3,by+dir[1]*1.3);c.lineTo(bx+dir[0]*3.4,by+dir[1]*3.4);c.strokeStyle='#d0bcff';c.lineWidth=.19;c.stroke();
  if(hints&&s.targets?.[hero]){const [x,y]=s.targets[hero];circle(x,y,1.15);c.strokeStyle='#e3ff84';c.lineWidth=.19;c.stroke();}
@@ -220,12 +231,13 @@ function draw(){
  if(coach.enabled&&state!=='done')drawFlightArrow(s);
  for(const k of [...roles.filter(k=>k!==hero),hero]){
    const [x,y]=pos[k],focus=k===hero;
-   circle(x,y,.64);c.fillStyle=focus?'#f3ef89':k[0]==='H'?'#82d9b8':k[0]==='D'?'#ff9e9e':'#80c2ff';c.fill();
+   circle(x,y,.64);c.fillStyle=focus?'#f3ef89':k[0]==='H'?'#82d9b8':k[0]==='D'?'#ff9e9e':'#80c2ff';if(three){c.strokeStyle=c.fillStyle;c.lineWidth=.12;c.stroke();continue;}c.fill();
    if(focus){const [dx,dy]=facing[k];c.beginPath();c.moveTo(x,y);c.lineTo(x+dx*1.6,y+dy*1.6);c.strokeStyle='#f3ef89';c.lineWidth=.17;c.stroke();}
    label(k,x,y-1.22,focus?'#f3ef89':'#fff',.93);
    if(s.marks?.includes(k))label('◆',x,y-2.35,'#ffcb58',1.15);
  }
  c.restore();
+ three?.render({phaseId:phase.id,pos,hero,step:index,t,elapsed,state,seed:$('seed').value,mode:coach.enabled?'teach':'challenge',hints,boss:{p:[bx,by],label:stepCue(s)||'王',face:dir},marks:s.marks,waymarks:waymarks('m6s',phase.id),half:[20,20],island:false,removed:[],facing});
 }
 let prev=performance.now(),acc=0,hud=-1;
 function frame(now){
@@ -234,9 +246,10 @@ function frame(now){
  prev=now;
  if(hud!==Math.floor(now/70)){
    hud=Math.floor(now/70);const s=phase.steps[index];
-   if(s.liveStatus)$('status').textContent=s.liveStatus(mem);
-   $('progress').value=Math.min(1,t/s.sec);
+   if(s.liveStatus)$('status').textContent=nativeChallenge()?nativeLiveStatus(s.liveStatus(mem)):s.liveStatus(mem);
+   $('progress').hidden=nativeChallenge();$('progress').value=Math.min(1,t/s.sec);
    $('count').textContent=state==='ready'?'尚未開始':state==='paused'?'已暫停':state==='done'?'練習完畢':'距判定 '+Math.max(0,s.sec-t).toFixed(1)+' 秒';
+   $('count').hidden=nativeChallenge();
    Object.assign(document.documentElement.dataset,{running:String(state==='running'),elapsed:elapsed.toFixed(3),phase:phase.id,step:String(index),x:pos[hero][0].toFixed(3),y:pos[hero][1].toFixed(3)});
  }
  draw();requestAnimationFrame(frame);
@@ -263,12 +276,13 @@ function beforeCoachTick(){
  lastCoachAt=elapsed;
  const s=phase.steps[index],lesson=coaching(s);
  const show=coach.consider({key:phase.id+':'+index+':'+(lesson.key||''),title:s.name,body:lessonBody({step:s,hero,at:pos[hero],target:lesson.target,status:lesson.status??s.status?.[hero],extra:lesson.extra||[],held:lesson.held,route:lesson.route}),target:lesson.target});
- if(show){state='paused';keys.clear();clicks.clear();ss();return true;}
+ if(show){state='paused';keys.clear();clicks.clear();three?.clear();ss();return true;}
  return false;
 }
-const coach=create2DCoach({arena:canvas,controls:document.querySelector('.controls'),onResume:()=>{
+const coach=create2DCoach({arena:display,controls:document.querySelector('.controls'),onResume:()=>{
  if(state!=='paused')return;
- state='running';keys.clear();clicks.clear();ss();canvas.focus({preventScroll:true});
+ state='running';keys.clear();clicks.clear();three?.clear();ss();display.focus({preventScroll:true});
 },onMode:()=>reset(),result:()=>$('result'),outcome:()=>lessonOutcome});
 
+if(three)window.__MMW_3D__=Object.freeze({snapshot:()=>three.snapshot(),project:(x,y)=>three.project(x,y)});
 setPhases(q.get('phase'));requestAnimationFrame(frame);

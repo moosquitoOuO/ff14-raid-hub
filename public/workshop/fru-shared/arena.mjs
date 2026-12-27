@@ -92,7 +92,7 @@ export function visibleFrame(f){
    const [from,to,u]=p.via?(progress<turn?[[p.x,p.y],p.via,progress/turn]:[p.via,p.to,(progress-turn)/(1-turn)]):[[p.x,p.y],p.to,progress];
    const x=to?from[0]+(to[0]-from[0])*u:from[0],y=to?from[1]+(to[1]-from[1])*u:from[1];
    if(!(f.propHints??hints)&&Number.isFinite(p.visibilityRadius)&&distance([x,y],pos[hero])>p.visibilityRadius)continue;
-   props.push({...p,x,y,model:propKind(p)});
+   props.push({...p,x,y,model:f.externalSurface?p.renderModel??propKind(p):propKind(p)});
   }
  }
  const base=s.bossAt?.(mem,s,t)||s.boss||[0,0],motion=Math.min(1,progress*1.65);
@@ -278,8 +278,8 @@ export class Arena3D{
   this.slab=mesh(this.scene,new THREE.BoxGeometry(40,.72,40),mat('#504c61'),0,-.42,0);
   this.floor=tex(1024);this.overlay=tex(1024,true);const geo=new THREE.PlaneGeometry(GRID,GRID).rotateX(-Math.PI/2);
   // Transparent floor has the exact same circle/square clip as hazards.
-  mesh(this.scene,geo,new THREE.MeshBasicMaterial({map:this.floor.t,transparent:true,side:THREE.DoubleSide,depthWrite:false}),0,.022,0).renderOrder=1;
-  mesh(this.scene,geo,new THREE.MeshBasicMaterial({map:this.overlay.t,transparent:true,depthWrite:false,side:THREE.DoubleSide}),0,.086,0).renderOrder=2;
+  this.floorPlane=mesh(this.scene,geo,new THREE.MeshBasicMaterial({map:this.floor.t,transparent:true,side:THREE.DoubleSide,depthWrite:false}),0,.022,0);this.floorPlane.renderOrder=1;
+  this.overlayPlane=mesh(this.scene,geo,new THREE.MeshBasicMaterial({map:this.overlay.t,transparent:true,depthWrite:false,side:THREE.DoubleSide}),0,.086,0);this.overlayPlane.renderOrder=2;
   this.actors=Object.fromEntries(CARD.map(k=>[k,actor(this.scene,k)]));
   this.labels=CARD.map(()=>tag(this.scene));this.boss=centralBoss(this.scene);this.models=new Map();this.tethers=[];
   this.camera=new THREE.PerspectiveCamera(53,1,.1,190);
@@ -334,7 +334,7 @@ export class Arena3D{
   if(!f?.phase||!f?.step||!valid(f?.pos?.[f.hero]))return;
   const {phase,step:s,pos,mem,hero,t,state}=f,v=visibleFrame(f),now=performance.now();
   const key=JSON.stringify([phase.id,v.radius,v.square,phase.waymarks]);
-  if(key!==this.floorKey){
+  if(!this.externalSurface&&key!==this.floorKey){
    this.floorKey=key;this.disc.visible=!v.square;this.slab.visible=v.square;this.disc.scale.set(v.radius/20,1,v.radius/20);this.slab.scale.copy(this.disc.scale);
    norm(this.floor.c,c=>floor(c,f));this.floor.t.needsUpdate=true;this.lastPaint=-Infinity;
   }
@@ -343,7 +343,7 @@ export class Arena3D{
   // until a later scheduled repaint. Dynamic ground paint otherwise runs at
   // ~30 Hz to avoid expensive texture copies at unstable browser frame rates.
   const signature=JSON.stringify([phase.id,s.name,state,!!f.hints,f.propHints??null,f.lesson?.target,f.lesson?.facing,v.flash.length,v.boss?.wingCue,v.props.map(p=>[p.kind,p.label,p.color,p.model,!!p.rotationCue,p.wingGlow])]);
-  if(this.lastFrame!==s||signature!==this.lastSignature||now-this.lastPaint>=32||t<(this.lastT??0)){
+  if(!this.externalSurface&&(this.lastFrame!==s||signature!==this.lastSignature||now-this.lastPaint>=32||t<(this.lastT??0))){
    this.lastSignature=signature;this.lastFrame=s;this.lastPaint=now;norm(this.overlay.c,c=>cues(c,f,v));this.overlay.t.needsUpdate=true;
   }this.lastT=t;this.visible=v;
   for(const k of CARD){const o=this.actors[k];o.g.visible=valid(pos[k]);if(!o.g.visible)continue;o.g.position.set(pos[k][0],0,pos[k][1]);o.body.rotation.y=-(mem.facing?.[k]??0);o.ring.visible=k===hero}
@@ -361,6 +361,9 @@ export class Arena3D{
    updateTag(this.boss.plate,v.boss.label,'#cdb7ed',false,1.18);
   }
   this.updateModels(v.props);this.updateTethers(v.links);
+  // Optional raid-specific surface. Only visual adapters supply this hook;
+  // mechanic state, visibility and all player/world coordinates stay with the host.
+  this.externalSurface?.(this,f);
   const p=vec(pos[hero],1.25),d=this.distance;
   this.camera.position.copy(p).add(new THREE.Vector3(Math.sin(this.orbit)*Math.cos(this.pitch)*d,Math.sin(this.pitch)*d,Math.cos(this.orbit)*Math.cos(this.pitch)*d));
   this.camera.lookAt(p.clone().add(new THREE.Vector3(-Math.sin(this.orbit)*2.1,0,-Math.cos(this.orbit)*2.1)));

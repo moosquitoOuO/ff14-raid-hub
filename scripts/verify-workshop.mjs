@@ -3,13 +3,14 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import puppeteer from "puppeteer-core";
+import {createServer as viteServer} from "vite";
 
 const base = (process.env.PREVIEW_URL || "http://127.0.0.1:4173").replace(/\/+$/, "");
 const executablePath = process.env.CHROME_PATH ||
   ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
 if (!executablePath) throw new Error("Set CHROME_PATH to Chrome/Chromium.");
 const screenshotDir = process.env.WORKSHOP_SCREENSHOT_DIR;
-const tools = [
+const existingTools = [
   {id:"tea-p1-3d", phase:"P1", guide:"#/raid/tea/p1/guide"},
   {id:"tea1211-3d", phase:"P1.5", guide:"#/raid/tea/p15/guide"},
   {id:"tea-p2-3d", phase:"P2", guide:"#/raid/tea/p2/guide"},
@@ -26,6 +27,13 @@ const tools = [
   {id:"fru-p4-3d", phase:"P4", guide:"#/raid/fru/p4/guide"},
   {id:"fru-p5-3d", phase:"P5", guide:"#/raid/fru/p5/guide"},
 ];
+// Load expected sections and routes from the same typed data used by the portal;
+// keep all legacy contracts explicitly asserted below.
+const registry=await viteServer({server:{middlewareMode:true,hmr:false,watch:null},appType:"custom"});
+let sections;
+try{({workshopSections:sections}=await registry.ssrLoadModule("/src/data/workshop.ts"));}finally{await registry.close();}
+const tools=sections.flatMap(s=>s.tools.map(t=>({id:t.id,phase:t.phase,guide:"#"+t.guidePath,asset:t.asset})));
+for(const tool of existingTools){const t=tools.find(t=>t.id===tool.id);assert(t);assert.deepEqual({id:t.id,phase:t.phase,guide:t.guide},tool,"existing route contract");assert.equal(t.asset,"workshop/"+tool.id+"/index.html");}
 const wanted = process.env.WORKSHOP_TOOL_FILTER?.split(",");
 const filteredTools = wanted ? tools.filter(tool => wanted.includes(tool.id)) : tools;
 assert(filteredTools.length > 0 && (!wanted || filteredTools.length === new Set(wanted).size), "Unknown workshop test tool filter");
@@ -88,15 +96,15 @@ try {
       assert.equal(await page.$eval(".header-nav a[href='#/workshop']", el => el.getAttribute("aria-current")), "page");
       assert.equal(await page.$(".raid-category,.raid-card,.raid-carousel"), null);
       assert.equal(await page.$eval('[data-workshop-section="tea"] h2', el => el.textContent), "絕亞歷山大");
-      assert.deepEqual(await page.$$eval(".workshop-section", sections => sections.map(s=>s.dataset.workshopSection)), ["tea","uwu","fru"]);
+      assert.deepEqual(await page.$$eval(".workshop-section", sections => sections.map(s=>s.dataset.workshopSection)), sections.map(s=>s.id));
       assert.equal(await page.$eval('[data-workshop-section="uwu"] h2', el => el.textContent), "絕 究極武器破壞作戰");
       assert.equal(await page.$eval('[data-workshop-section="fru"] h2', el => el.textContent), "絕 光暗未來殲滅戰");
-      for(const raid of ["tea","uwu","fru"]){
-        assert.deepEqual(await page.$$eval(`[data-workshop-section="${raid}"] [data-workshop-tool]`, cards=>cards.map(card=>card.dataset.workshopTool)),tools.filter(t=>t.id.startsWith(raid)).map(t=>t.id));
+      for(const raid of sections.map(s=>s.id)){
+        assert.deepEqual(await page.$$eval(`[data-workshop-section="${raid}"] [data-workshop-tool]`, cards=>cards.map(card=>card.dataset.workshopTool)),sections.find(s=>s.id===raid).tools.map(t=>t.id));
       }
       await fits(label + " catalog");
       const columns = await page.$$eval(".workshop-list", els=>els.map(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length));
-      assert.deepEqual(columns, Array(3).fill(width > 1000 ? 3 : width > 620 ? 2 : 1), "workshop cards must remain compact and responsive");
+      assert.deepEqual(columns, Array(sections.length).fill(width > 1000 ? 3 : width > 620 ? 2 : 1), "workshop cards must remain compact and responsive");
       if (screenshotDir && [1440,390].includes(width)) await page.screenshot({ path: join(screenshotDir, `workshop-${width}-${theme}.png`), fullPage: true });
       for (const tool of filteredTools) {
         const card = `[data-workshop-tool="${tool.id}"]`;
@@ -111,7 +119,9 @@ try {
         await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>c.clientWidth>0&&c.clientHeight>0&&getComputedStyle(c).visibility!=="hidden"&&getComputedStyle(c).display!=="none"),{timeout:30000});
         const frameUrl = new URL(frame.url());
         assert.equal(frameUrl.origin, new URL(base).origin);
-        assert(frameUrl.pathname.endsWith(`/workshop/${tool.id}/index.html`));
+        const expectedAsset=new URL(tool.asset,base+"/");
+        assert.equal(frameUrl.pathname,expectedAsset.pathname);
+        for(const [k,v] of expectedAsset.searchParams)assert.equal(frameUrl.searchParams.get(k),v);
         assert.equal(frameUrl.searchParams.get("theme"), theme);
         assert.equal(await page.$eval(".header-nav a[href='#/workshop']", el => el.getAttribute("aria-current")), "page");
         assert.equal(await page.$eval(".workshop-instructions > a", el => el.getAttribute("href")), tool.guide);
@@ -153,6 +163,27 @@ try {
           assert.equal(ready.lesson, null);
           await new Promise(r=>setTimeout(r,120));
           assert.equal(await frame.evaluate(()=>window.__FRU_3D__.snapshot().elapsed),ready.elapsed);
+        }
+        if(/^m[5-8]s-/.test(tool.id)){
+          await frame.waitForFunction(()=>window.__MMW_3D__?.snapshot()?.webgl===true,{timeout:60000});
+          const ready=await frame.evaluate(()=>window.__MMW_3D__.snapshot());
+          assert.equal(ready.state,"ready");assert.equal(ready.elapsed,0);
+          assert(ready.triangles>100&&ready.renderCalls>0);
+          assert(await frame.$eval("#arena",el=>el.hidden));
+          assert(await frame.$eval("#hints",el=>!el.checked));
+          assert(await frame.$eval("#mentor2d-card",el=>el.hidden));
+          await new Promise(r=>setTimeout(r,120));
+          assert.equal(await frame.evaluate(()=>window.__MMW_3D__.snapshot().elapsed),0);
+        }
+        if(tool.id.startsWith("dsr-")||tool.id.startsWith("top-")){
+          await frame.waitForFunction(()=>window.__REALTIME_3D__?.snapshot()?.view.webgl===true,{timeout:30000});
+          const ready=await frame.evaluate(()=>window.__REALTIME_3D__.snapshot());
+          assert.equal(ready.phase,tool.id.split("-")[1]);
+          assert.equal(ready.variant,tool.id.startsWith("dsr-")?"tw-pf":"moogle");
+          assert.equal(ready.state,"ready");assert.equal(ready.mode,"challenge");assert.equal(ready.elapsed,0);
+          assert.equal(ready.lesson,null);
+          await new Promise(r=>setTimeout(r,120));
+          assert.equal(await frame.evaluate(()=>window.__REALTIME_3D__.snapshot().elapsed),0);
         }
         const embeddedSource = await frameElement.evaluate(el => el.getAttribute("src"));
         await toggleTheme(theme === "dark" ? "light" : "dark");

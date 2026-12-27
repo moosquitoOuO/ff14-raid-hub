@@ -1,0 +1,10 @@
+{
+  "translations": {
+    "原地向北／西／南／東轉向": "Face north / west / south / east without moving",
+    "使用當前機制指定技能": "Use the assigned action for the current mechanic",
+    "TUUF・繁中 PF": "TUUF · TC PF",
+    "莫古力": "Moogle",
+    "沿用既有 2D 規則和隨機種子，保留攻略中標示的近似。挑戰不顯示教學提示；教學可暫停、分頁解說。支援手機觸控，並不模擬完整副本傷害、輸出或治療。": "Uses the existing 2D rules and seeded random patterns, preserving approximations noted in the guides. Challenge hides tutorials; tutorial mode pauses for multi-page explanations. Touch controls are supported. Full encounter damage, rotations and healing are not simulated."
+  },
+  "keep": {}
+}

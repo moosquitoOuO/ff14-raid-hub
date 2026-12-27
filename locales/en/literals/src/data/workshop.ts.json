@@ -26,6 +26,17 @@
     "絕伊甸 P5 潘朵拉・米特隆 3D 模擬器": "FRU P5: Pandora 3D Simulator",
     "日野・ぬけまる": "Hino · Nukemaru",
     "練習光塵之劍、死亡輪迴、覆樂園、星靈之劍，以及潘朵拉魔盒與失樂園收尾。": "Practice Fulgent Blade, Akh Morn, Paradise Regained, Polarizing Strikes, Pandora's Box and Paradise Lost.",
-    "查看 P5 潘朵拉・米特隆・日野圖文攻略": "Read the P5 Pandora Hino illustrated guide"
+    "查看 P5 潘朵拉・米特隆・日野圖文攻略": "Read the P5 Pandora Hino illustrated guide",
+    " 3D 模擬器": " 3D simulator",
+    "沿用既有 MMW 即時走位引擎、隨機機制與分步教學。": "MMW real-time movement, randomized mechanics and step-by-step teaching, using the existing engine.",
+    "查看 ": "Read ",
+    " 圖文攻略": " illustrated guide",
+    "依當前機制選擇目標／攻擊／暈眩": "Select target / attack / stun when the mechanic requires it",
+    "指定坦克挑釁": "Provoke when assigned as tank",
+    "預設挑戰不顯示站位答案。選擇教學模式，可在判定前暫停閱讀璃娜講解。支援種子及分段練習；沿用既有 2D 判定與近似練習時序，不模擬完整職業輸出或補血。": "Challenge mode hides positioning answers. Choose teaching mode to pause at decision points for Lina’s explanations. Seeds and checkpoints are supported. Uses the existing 2D checks and approximate practice timing; full job damage and healing are not simulated.",
+    "阿卡狄亞零式・次重量級": "AAC Cruiserweight (Savage)",
+    "MMW M5S–M8S 的 18 階段 3D 走位練習。": "18 real-time 3D movement practice phases across MMW M5S–M8S.",
+    "面向畫面前方": "Face screen-forward",
+    "飛行前可先轉鏡頭，再按此鍵調整角色面向": "Before launching, orbit the camera then use this button to adjust character facing."
   }
 }
