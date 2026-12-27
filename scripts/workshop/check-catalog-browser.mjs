@@ -28,7 +28,7 @@ const legacySections=[
 // locale registries, keeping the old explicit section/title/route contracts.
 async function registryAt(root){
  const vite=await viteServer({root,server:{middlewareMode:true,hmr:false,watch:null},appType:"custom"});
- try{return (await vite.ssrLoadModule("/src/data/workshop.ts")).workshopSections;}finally{await vite.close();}
+ try{const mod=await vite.ssrLoadModule("/src/data/workshop.ts"), grouped=mod.workshopCatalogGroups.flatMap(g=>g.sections);assert.deepEqual(grouped.flatMap(s=>s.tools.map(t=>t.id)),mod.workshopTools.map(t=>t.id));assert.equal(new Set(mod.workshopTools.map(t=>t.id)).size,mod.workshopTools.length);return grouped;}finally{await vite.close();}
 }
 const tcSections=await registryAt(resolve("."));
 const enSections=await registryAt(resolve(".locale-build/en"));
@@ -66,13 +66,15 @@ for(const width of process.env.WORKSHOP_WIDTHS?process.env.WORKSHOP_WIDTHS.split
  const cardState=await page.evaluate(()=>{
   return {title:document.querySelector(".workshop-intro h1").textContent,
    scroll:document.documentElement.scrollWidth,inner:innerWidth,
+   hierarchy:{heading:document.querySelector("#workshop-3d-title")?.textContent,kinds:[...document.querySelectorAll("[data-workshop-kind]")].map(e=>[e.dataset.workshopKind,e.querySelector("h3").textContent]),allSimulators:[...document.querySelectorAll("[data-workshop-tool]")].every(e=>e.closest("#workshop-3d")),wishLast:document.querySelector(".workshop-page").lastElementChild.matches(".workshop-wish"),logSeparate:!!document.querySelector(".log-workshop-section")&&!document.querySelector("#workshop-3d").contains(document.querySelector(".log-workshop-section"))},
    sections:[...document.querySelectorAll("[data-workshop-section]")].map(section=>{
     const list=section.querySelector(".workshop-list");
-    return {id:section.dataset.workshopSection,title:section.querySelector("h2").textContent,
+    return {id:section.dataset.workshopSection,title:section.querySelector("h4").textContent,
      columns:getComputedStyle(list).gridTemplateColumns.split(" ").length,
-     cards:[...list.querySelectorAll(".workshop-card")].map(c=>{const r=c.getBoundingClientRect();return {id:c.dataset.workshopTool,href:c.getAttribute("href"),title:c.querySelector("h3").textContent,bounds:[r.left,r.right,r.height],text:c.innerText};})};
+     cards:[...list.querySelectorAll(".workshop-card")].map(c=>{const r=c.getBoundingClientRect();return {id:c.dataset.workshopTool,href:c.getAttribute("href"),title:c.querySelector(".workshop-card-title").textContent,bounds:[r.left,r.right,r.height],text:c.innerText};})};
    })};
  });
+ assert.deepEqual(cardState.hierarchy,{heading:locale==="en"?"3D Simulators":"3D 模擬器",kinds:[["ultimate",locale==="en"?"Ultimate":"絕本"],["savage",locale==="en"?"Savage":"零式"]],allSimulators:true,wishLast:true,logSeparate:true});
  assert.equal(cardState.title,locale==="en"?"Lina's Workshop":"璃娜的工作坊");
  assert(cardState.scroll<=cardState.inner+1,JSON.stringify(cardState));
  assert.deepEqual(cardState.sections.map(s=>s.id),sections.map(s=>s.id));

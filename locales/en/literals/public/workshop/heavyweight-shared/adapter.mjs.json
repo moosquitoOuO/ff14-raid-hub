@@ -1,0 +1,8 @@
+{
+  "translations": {
+    "MMW 先行練習，只有明列的機制封包；不同於實機全程通關。未核實的機制與輸出／回復不演算。": "Early MMW movement packets only; not a verified live clear. Unsupported mechanics, damage and healing are not simulated.",
+    "分段挑戰（無走位提示）": "Checkpoint challenge (no movement hints)",
+    "分段教學": "Checkpoint teaching",
+    " 踩塔失誤後，後續牢籠仍按攻略指定角色近似續練，不會重現實際錯誤踩塔後的牢籠狀態；建議用同配置重練。": " After a tower mistake, later cage movement continues with the planned strategy roles, not the actual wrong-tower cage state. Retry the same configuration for faithful practice."
+  }
+}

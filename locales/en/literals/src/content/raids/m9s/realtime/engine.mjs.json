@@ -1,0 +1,26 @@
+{
+  "translations": {
+    "與攻略建議站位不同": "Different from suggested strategy position",
+    "被其他球爆炸波及": "Hit by another orb's explosion",
+    "毒易傷期間不可再次引導球": "Cannot bait again during poison vulnerability",
+    "紫球死刑需要坦克引導": "Purple orb must be baited by a tank",
+    "沒有玩家引導球": "No player baited the orb",
+    "距離衰減連線太短": "Tether too short",
+    "被引導範圍波及": "Hit by another bait",
+    "引導目標錯誤": "Incorrect bait target",
+    "直線分攤人員錯誤": "Wrong line stack membership",
+    "扇形引導或分攤錯誤": "Wrong cone bait or stack",
+    "被其他扇形命中": "Hit by another cone",
+    "扇形引導重疊": "Overlapping proteans",
+    "尚有易傷，不能連續踩塔": "Cannot soak again with vulnerability",
+    "踩塔人數或分工錯誤": "Wrong tower count or assignments",
+    "分攤人員錯誤": "Wrong stack membership",
+    "被別人的分散命中": "Hit by another player's spread",
+    "分散重疊": "Overlapping spreads",
+    "被範圍攻擊命中": "Hit by avoidable AoE",
+    "碰到蛇身": "Hit the coil body",
+    "MMW 順位建議：此球應由 ": "MMW priority: this orb should be baited by ",
+    " 引導（攻略提醒，不計機制失誤）": " (strategy advisory, not a mechanic failure)",
+    "走出小島地板": "Stepped off the island"
+  }
+}

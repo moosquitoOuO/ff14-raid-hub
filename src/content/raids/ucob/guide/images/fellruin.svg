@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" role="img" aria-labelledby="tit"><title id="tit">災厄：以巴哈與雙塔中點為北，小散後兩坦各進一圈，其餘六人南圈，立即大散</title>
+<rect width="800" height="410" rx="12" fill="#222a30"/><g font-family="system-ui,sans-serif" text-anchor="middle" fill="#f2e8d6">
+<text x="200" y="28" font-size="20">① 看台詞、相對小散</text><text x="600" y="28" font-size="20">② 兩坦接線、三圈保護</text>
+<g fill="#303e47" stroke="#abb4ad" stroke-width="2"><circle cx="200" cy="213" r="165"/><circle cx="600" cy="213" r="165"/></g>
+<g stroke="#d2bd79" stroke-width="2" stroke-dasharray="6 4"><path d="M200 47V375M600 47V375"/></g>
+<text x="200" y="64" font-size="15">相對北</text><text x="600" y="64" font-size="15">相對北</text>
+<g fill="#7d8f9d" stroke="#c1d1db" stroke-width="1.7"><circle cx="120" cy="169" r="22"/><circle cx="280" cy="169" r="22"/><circle cx="200" cy="303" r="22"/><circle cx="520" cy="169" r="22"/><circle cx="680" cy="169" r="22"/><circle cx="600" cy="303" r="22"/></g>
+<g fill="#e2b579"><circle cx="127" cy="168" r="14"/><circle cx="273" cy="168" r="14"/><circle cx="201" cy="287" r="14"/><circle cx="527" cy="168" r="14"/><circle cx="673" cy="168" r="14"/><circle cx="601" cy="287" r="14"/></g>
+<g fill="#253039" font-size="12"><text x="127" y="173">巴</text><text x="273" y="173">雙</text><text x="201" y="292">奈</text><text x="527" y="173">巴</text><text x="673" y="173">雙</text><text x="601" y="292">奈</text></g>
+<g font-size="16"><text x="172" y="207">MT</text><text x="228" y="207">ST</text><text x="150" y="249">D1</text><text x="200" y="249">H2</text><text x="250" y="249">D2</text><text x="150" y="310">D3</text><text x="200" y="322">H1</text><text x="250" y="310">H3</text></g>
+<g fill="#81bde0"><circle cx="519" cy="169" r="13"/><circle cx="681" cy="169" r="13"/></g>
+<g font-size="12" fill="#243039"><text x="519" y="173">MT</text><text x="681" y="173">ST</text></g>
+<g fill="#addeb4"><circle cx="589" cy="300" r="5"/><circle cx="600" cy="299" r="5"/><circle cx="611" cy="300" r="5"/><circle cx="589" cy="310" r="5"/><circle cx="600" cy="310" r="5"/><circle cx="611" cy="310" r="5"/></g>
+<path d="M527 156L519 169M527 156L681 169" stroke="#e8c96b" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="600" y="340" font-size="15">其他六人</text><text x="400" y="402" font-size="14">相對角色示意；轉向取決於實際三王位置，拘束器不會跟著移動</text></g></svg>

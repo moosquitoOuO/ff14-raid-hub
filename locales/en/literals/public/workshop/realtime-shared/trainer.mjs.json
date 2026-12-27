@@ -56,7 +56,8 @@
     "攻略站位提醒（不計滅團）": "Strategy positioning notes (not failures)",
     "沿用本站 2D 規則的單人 3D 走位練習，時間、場標及部分幾何仍是攻略練習近似；非完整副本或職業輸出演算。": "Solo 3D movement practice using this site’s existing 2D rules. Timing, waymarks and some geometry are training approximations; not a complete encounter or job rotation simulator.",
     "判定": "Mechanic",
-    "練習事件時間 ": "Practice event timing "
+    "練習事件時間 ": "Practice event timing ",
+    "MMW 順位建議": "MMW priority"
   },
   "keep": {}
 }

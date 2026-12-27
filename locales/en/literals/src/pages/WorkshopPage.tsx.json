@@ -5,7 +5,11 @@
     "本機分析 · 不上傳": "Local analysis · No uploads",
     "戰鬥紀錄分析": "Combat log analysis",
     "匯入自己的 ACT 原始紀錄，重看死亡前的技能、HP 與狀態。": "Import your own raw ACT logs to review actions, HP and statuses before a death.",
-    "開始分析": "Start analysis"
+    "開始分析": "Start analysis",
+    "3D 模擬器": "3D Simulators",
+    "依副本類型與副本選擇走位練習。": "Choose movement practice by encounter type and raid.",
+    "絕本": "Ultimate",
+    "零式": "Savage"
   },
   "keep": {}
 }

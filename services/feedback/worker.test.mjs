@@ -175,3 +175,27 @@ test("Workshop wish payload requires both fields, validates bounds and preserves
   const maximal = workshopWishPayload("名".repeat(NAME_LIMIT), "\\".repeat(WISH_LIMIT), "");
   assert.ok(maximal.body.length <= 4000);
 });
+
+test("UCoB feedback accepts only five released phase routes", async () => {
+ const {send}=setup(); for(const phase of ["p1","p2","p3","p4","p5"]) for(const view of ["guide","sim"]){
+ const payload={...valid(),raid:"ucob",phase,view,kind:view,seed:view==="sim"?"ucob-seed":""};
+ assert.equal((await send(payload)).status,201);
+ } assert.equal((await send({...valid(),raid:"ucob",phase:"p6"})).status,400);
+});
+
+test("Heavyweight allows only actual live guides and movement packets", async () => {
+  const guide = {"m9s": ["p1", "p2", "p3", "p4"], "m10s": ["p1", "p2", "p3", "p4", "p5"], "m11s": ["p1", "p2", "p3"], "m12s": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"]};
+  const sim = {"m9s": ["p1", "p2", "p3", "p4"], "m10s": ["p1", "p2", "p3", "p4", "p5"], "m11s": ["p1", "p2", "p3"], "m12s": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"]};
+  for (const [raid, ids] of Object.entries(guide)) {
+    const {db,send}=setup();let accepted=0;
+    for (const phase of ids) {
+      assert.equal((await send({ ...valid(), raid, phase, view: "guide", kind: "guide", seed: "" })).status, 201);
+      accepted++;
+      const available = sim[raid].includes(phase);
+      assert.equal((await send({ ...valid(), raid, phase, view: "sim", kind: "sim", seed: "" })).status, available ? 201 : 400);
+      if (available) accepted++;
+    }
+    assert.equal((await send({ ...valid(), raid, phase: "p99" })).status, 400);
+    assert.equal(db.prepare("SELECT count(*) AS n FROM feedback").get().n, accepted);
+  }
+});

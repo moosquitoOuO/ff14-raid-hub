@@ -1,0 +1,483 @@
+[
+  {
+    "raid": "ucob",
+    "phase": "p3",
+    "id": "ucob-extra-4",
+    "match": {
+      "tc": [
+        "群龍"
+      ],
+      "en": [
+        "Grand Octet"
+      ]
+    },
+    "tc": {
+      "observe": "找外圈巴哈，是正點還是斜點？再看看奈爾在哪。",
+      "why": "正點逆、斜點順；初始往巴哈對面，若奈爾佔位則偏一格。這段只練開始，之後還需連續處理五龍與塔。"
+    },
+    "en": {
+      "observe": "Find outer Bahamut on cardinal/intercardinal and locate Nael.",
+      "why": "Cardinal anticlockwise, intercardinal clockwise. Start opposite Bahamut, offset one slot if Nael is there. Later dragons/towers are not included."
+    },
+    "source": "src/content/raids/ucob/guide/p3.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/; https://note.com/mimichoco_33/n/n1d5a37c5ff5a"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p3",
+    "id": "ucob-extra-3",
+    "match": {
+      "tc": [
+        "連擊・黑球"
+      ],
+      "en": [
+        "Tenstrike · Hatch"
+      ]
+    },
+    "tc": {
+      "observe": "看你這一側 V 字四人，哪三個人中黑球？",
+      "why": "一人用北、兩人用北南、三人中間借對面北圈。第二球由未點名者截，原點名者往外退，不能連吃。"
+    },
+    "en": {
+      "observe": "Look at your V side; who has a Hatch marker?",
+      "why": "One uses north, two north/south, three send middle opposite north. Unmarked backup intercepts second orb while marked retreats out."
+    },
+    "source": "src/content/raids/ucob/guide/p3.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/; https://note.com/mimichoco_33/n/n1d5a37c5ff5a"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p3",
+    "id": "ucob-extra-2",
+    "match": {
+      "tc": [
+        "黑炎"
+      ],
+      "en": [
+        "Blackfire"
+      ]
+    },
+    "tc": {
+      "observe": "先看外圈奈爾，整隊往她方向跑，五圈地火排成一條線。",
+      "why": "地火留在場上，所以最後分左右後沿側邊走。四名分攤點名在南側集合，其他四個各踩一塔。"
+    },
+    "en": {
+      "observe": "Find outer Nael; all players move toward her, leaving five puddles in a line.",
+      "why": "Puddles persist, so split to sides then move along them. Four marks stack south; four others take one tower each."
+    },
+    "source": "src/content/raids/ucob/guide/p3.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/; https://note.com/mimichoco_33/n/n1d5a37c5ff5a"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p2",
+    "id": "ucob-extra-1",
+    "match": {
+      "tc": [
+        "俯衝",
+        "黑洞"
+      ],
+      "en": [
+        "Cauterize",
+        "Hypernova"
+      ]
+    },
+    "tc": {
+      "observe": "看看頭上的俯衝標記，是第一、第二還是第三批？",
+      "why": "第一位到 B，第二位先在南端放黑洞再到 C。直線方向鎖定後才能回場中。第三批採坦 LB3，這段只練已知分配和時機。"
+    },
+    "en": {
+      "observe": "Is the dive marker first, second or third?",
+      "why": "First B, second south for Hypernova then C. Return once line is locked. Final wave uses tank LB3; drill checks assignments/timing."
+    },
+    "source": "src/content/raids/ucob/guide/p2.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/; https://note.com/mimichoco_33/n/n1d5a37c5ff5a"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p2",
+    "id": "ucob-extra-0",
+    "match": {
+      "tc": [
+        "救贖之翼",
+        "白圈解除",
+        "檢查死之宣告"
+      ],
+      "en": [
+        "Wings of Salvation",
+        "Cleanse puddle",
+        "Check Doom"
+      ]
+    },
+    "tc": {
+      "observe": "你看自己身上的死宣還有幾秒？與隊友比一下，誰先到期。",
+      "why": "白圈只能用一次。先讓大白圈炸掉，再由最短的人踩小白圈。其他人應離開白圈，避免搶走。"
+    },
+    "en": {
+      "observe": "Check your remaining Doom duration compared to teammates.",
+      "why": "Each white puddle has one use. Leave the large hit first; shortest Doom takes the small puddle after the explosion."
+    },
+    "source": "src/content/raids/ucob/guide/p2.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/; https://note.com/mimichoco_33/n/n1d5a37c5ff5a"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p1",
+    "id": "ucob-0",
+    "match": {
+      "tc": [
+        "旋風"
+      ],
+      "en": [
+        "Twister"
+      ]
+    },
+    "tc": {
+      "observe": "你看王在讀旋風。每個人先留一點空間，不要疊在一起。",
+      "why": "旋風會留在剛才的位置；最後離開，再繞過已落下的圈。"
+    },
+    "en": {
+      "observe": "Watch the Twister cast; leave room around each player.",
+      "why": "Twisters appear where you were standing. Leave late and move around placed twisters."
+    },
+    "source": "src/content/raids/ucob/guide/p1.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p1",
+    "id": "ucob-1",
+    "match": {
+      "tc": [
+        "火球"
+      ],
+      "en": [
+        "Fireball"
+      ]
+    },
+    "tc": {
+      "observe": "先看火球點名是誰，H1 有沒有被選中。",
+      "why": "前兩次五人分攤可累積 LB；H1 點名時 D3 才替補出隊。"
+    },
+    "en": {
+      "observe": "Look at the Fireball marker, particularly whether H1 has it.",
+      "why": "Five-player stacks help LB generation; D3 leaves instead if H1 is marked."
+    },
+    "source": "src/content/raids/ucob/guide/p1.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/",
+    "diagrams": [
+      {
+        "path": "guides/ucob/images/p1.svg",
+        "tc": {
+          "alt": "分工示意圖",
+          "caption": "按相對方位理解分工，圖中的點位為示意。"
+        },
+        "en": {
+          "alt": "Assignment diagram",
+          "caption": "Relative layout; positions are illustrative."
+        }
+      }
+    ]
+  },
+  {
+    "raid": "ucob",
+    "phase": "p1",
+    "id": "ucob-2",
+    "match": {
+      "tc": [
+        "液體地獄"
+      ],
+      "en": [
+        "Liquid Hell"
+      ]
+    },
+    "tc": {
+      "observe": "看看 H2 有沒有離開其他人。",
+      "why": "五次地火會留在實際落點，不可站回去。"
+    },
+    "en": {
+      "observe": "Check that H2 is apart from the group.",
+      "why": "Five puddles persist where placed; do not backtrack."
+    },
+    "source": "src/content/raids/ucob/guide/p1.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p1",
+    "id": "ucob-3",
+    "match": {
+      "tc": [
+        "黑球"
+      ],
+      "en": [
+        "Hatch"
+      ]
+    },
+    "tc": {
+      "observe": "看到黑球被點名了嗎？找左到右的 DPS 順位。",
+      "why": "黑球要在拘束器內被承受，隊友還得離開爆炸範圍。"
+    },
+    "en": {
+      "observe": "Which DPS got the Hatch marker? Find priority left to right.",
+      "why": "Hatch must resolve inside a neurolink; others avoid splash."
+    },
+    "source": "src/content/raids/ucob/guide/p1.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p2",
+    "id": "ucob-4",
+    "match": {
+      "tc": [
+        "月環・連鎖雷",
+        "Lunar Dynamo · Chain Lightning"
+      ],
+      "en": [
+        "月環・連鎖雷",
+        "Lunar Dynamo · Chain Lightning"
+      ]
+    },
+    "tc": {
+      "observe": "看雷點名！兩個人比順位，其他人看王下方。",
+      "why": "月環逼大家靠近，但雷圈彼此會傷害，所以分成 Y 字三股。"
+    },
+    "en": {
+      "observe": "Check two Lightning marks and priority. Others stay below boss.",
+      "why": "Dynamo forces players inward, but Lightning splashes, so the Y separates them."
+    },
+    "source": "src/content/raids/ucob/guide/p2.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/",
+    "diagrams": [
+      {
+        "path": "guides/ucob/images/p2.svg",
+        "tc": {
+          "alt": "分工示意圖",
+          "caption": "按相對方位理解分工，圖中的點位為示意。"
+        },
+        "en": {
+          "alt": "Assignment diagram",
+          "caption": "Relative layout; positions are illustrative."
+        }
+      }
+    ]
+  },
+  {
+    "raid": "ucob",
+    "phase": "p2",
+    "id": "ucob-5",
+    "match": {
+      "tc": [
+        "月環",
+        "熱離子光束",
+        "鋼鐵戰車"
+      ],
+      "en": [
+        "Lunar Dynamo",
+        "Thermionic Beam",
+        "Iron Chariot"
+      ]
+    },
+    "tc": {
+      "observe": "看奈爾的台詞關鍵字。先按第一個，再根據第二個調整。",
+      "why": "月環中間安全，鋼鐵近身危險，火需要分攤；台詞不是固定一個答案。"
+    },
+    "en": {
+      "observe": "Read Nael’s quote keywords in order.",
+      "why": "Dynamo is safe inward; Iron Chariot is dangerous close; Beam needs a stack. Read both cues."
+    },
+    "source": "src/content/raids/ucob/guide/p2.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p2",
+    "id": "ucob-6",
+    "match": {
+      "tc": [
+        "火龍連線"
+      ],
+      "en": [
+        "Fire tether"
+      ]
+    },
+    "tc": {
+      "observe": "看到火龍連誰了嗎？記住上次誰吃火。",
+      "why": "火能解除冰，但連續吃火危險。這段只練四次分配，沒有完整冰狀態。"
+    },
+    "en": {
+      "observe": "Watch the fire tether and remember who took the last fire.",
+      "why": "Fire removes ice, but repeated fire is dangerous. This drill only practises assignments."
+    },
+    "source": "src/content/raids/ucob/guide/p2.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p3",
+    "id": "ucob-7",
+    "match": {
+      "tc": [
+        "以太失控"
+      ],
+      "en": [
+        "Aetheric Profusion"
+      ]
+    },
+    "tc": {
+      "observe": "找地上的三個拘束器！按職位分配。",
+      "why": "全場傷害必須在拘束器內承受；雙坦分左右，另外六人集中南方。"
+    },
+    "en": {
+      "observe": "Find three neurolinks and your role assignment.",
+      "why": "Profusion covers the arena; tanks split west/east and six use south link."
+    },
+    "source": "src/content/raids/ucob/guide/p3.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p3",
+    "id": "ucob-8",
+    "match": {
+      "tc": [
+        "天崩地裂",
+        "百萬核爆塔"
+      ],
+      "en": [
+        "Heavensfall",
+        "Megaflare towers"
+      ]
+    },
+    "tc": {
+      "observe": "奈爾在哪？把她當成十二點，沿正確方向數自己的塔。",
+      "why": "中心擊退十一米；向分配塔的方向站，落地後修正成每塔一人。"
+    },
+    "en": {
+      "observe": "Where is Nael? Count your tower from her direction.",
+      "why": "The center knocks back 11y. Align to the assigned tower, then adjust one per tower."
+    },
+    "source": "src/content/raids/ucob/guide/p3.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/",
+    "diagrams": [
+      {
+        "path": "guides/ucob/images/p3.svg",
+        "tc": {
+          "alt": "分工示意圖",
+          "caption": "按相對方位理解分工，圖中的點位為示意。"
+        },
+        "en": {
+          "alt": "Assignment diagram",
+          "caption": "Relative layout; positions are illustrative."
+        }
+      }
+    ]
+  },
+  {
+    "raid": "ucob",
+    "phase": "p3",
+    "id": "ucob-9",
+    "match": {
+      "tc": [
+        "大地搖動"
+      ],
+      "en": [
+        "Earthshaker"
+      ]
+    },
+    "tc": {
+      "observe": "四個人頭上有點名，你是第一波還是第二波？",
+      "why": "扇形瞄準玩家，所以第一批向北、第二批向南，其他人離開點名扇形。"
+    },
+    "en": {
+      "observe": "Four players are marked: first or second wave?",
+      "why": "Cones target players; first north, second south, others clear their path."
+    },
+    "source": "src/content/raids/ucob/guide/p3.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p4",
+    "id": "ucob-10",
+    "match": {
+      "tc": [
+        "魔力煉成",
+        "黑球",
+        "旋風"
+      ],
+      "en": [
+        "Generate",
+        "Hatch",
+        "Twister"
+      ]
+    },
+    "tc": {
+      "observe": "D1、D2、D3 的順序跟一般點名不同，找自己的拘束器。",
+      "why": "D1/D2 先吃黑球再走；D3 先放旋風在南圈外，才進圈。"
+    },
+    "en": {
+      "observe": "D1, D2, D3 use distinct links; check your assignment.",
+      "why": "D1/D2 Hatch before moving; D3 leaves Twister outside south before Hatch."
+    },
+    "source": "src/content/raids/ucob/guide/p4.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/",
+    "diagrams": [
+      {
+        "path": "guides/ucob/images/p4.svg",
+        "tc": {
+          "alt": "分工示意圖",
+          "caption": "按相對方位理解分工，圖中的點位為示意。"
+        },
+        "en": {
+          "alt": "Assignment diagram",
+          "caption": "Relative layout; positions are illustrative."
+        }
+      }
+    ]
+  },
+  {
+    "raid": "ucob",
+    "phase": "p5",
+    "id": "ucob-11",
+    "match": {
+      "tc": [
+        "Morn Afah",
+        "Akh Morn"
+      ],
+      "en": [
+        "Morn Afah",
+        "Akh Morn"
+      ]
+    },
+    "tc": {
+      "observe": "先看這一擊是全員分攤還是死刑。",
+      "why": "全員分攤把傷害分散；死刑時隊友與雙坦保持距離。"
+    },
+    "en": {
+      "observe": "Check whether the next attack is a party stack or tankbuster.",
+      "why": "Party shares divide damage; for tankbusters, everyone stays away from tanks."
+    },
+    "source": "src/content/raids/ucob/guide/p5.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/"
+  },
+  {
+    "raid": "ucob",
+    "phase": "p5",
+    "id": "ucob-12",
+    "match": {
+      "tc": [
+        "地火"
+      ],
+      "en": [
+        "Exaflares"
+      ]
+    },
+    "tc": {
+      "observe": "地上的方向標出現了！注意哪一列先炸、哪一列才剛開始。",
+      "why": "每次前進八米；等較早的圈爆炸過去才橫移，別踩正在爆的圈。"
+    },
+    "en": {
+      "observe": "Watch visible direction markers. Which lane exploded first?",
+      "why": "Each train advances eight yalms; cross into the earlier lane after its explosion."
+    },
+    "source": "src/content/raids/ucob/guide/p5.md; https://jp.finalfantasyxiv.com/lodestone/character/48995158/blog/5388500/",
+    "diagrams": [
+      {
+        "path": "guides/ucob/images/p5.svg",
+        "tc": {
+          "alt": "分工示意圖",
+          "caption": "按相對方位理解分工，圖中的點位為示意。"
+        },
+        "en": {
+          "alt": "Assignment diagram",
+          "caption": "Relative layout; positions are illustrative."
+        }
+      }
+    ]
+  }
+]

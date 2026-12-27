@@ -1799,7 +1799,7 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
 .workshop-card-copy { padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .workshop-card-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .workshop-version { color: var(--text-muted); font-size: .78rem; }
-.workshop-card-copy h3 { font-size: 1.3rem; margin: 0; }
+.workshop-card-copy h3, .workshop-card-title { font-size: 1.3rem; margin: 0; }
 .workshop-card-copy p { color: var(--text-muted); margin: 0; }
 .workshop-card-action { align-self: flex-start; min-height: 44px; margin-top: 4px; }
 .workshop-note { color: var(--text-muted); font-size: .82rem; margin: 14px 0 0; }
@@ -1837,7 +1837,7 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
  .workshop-card { grid-template-columns: minmax(76px, 25%) minmax(0, 1fr); }
  .workshop-card-art { padding: 10px; }
  .workshop-card-copy { padding: 16px 14px; }
- .workshop-card-copy h3 { font-size: 1.1rem; }
+ .workshop-card-copy h3, .workshop-card-title { font-size: 1.1rem; }
  .workshop-card-copy p { font-size: .88rem; }
  .workshop-game-frame { height: clamp(540px, 78vh, 660px); }
  .workshop-instructions dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -2178,7 +2178,7 @@ html[data-theme="light"] .cinematic-home .party-slide::after { background:linear
 .workshop-card-art .workshop-glyph { max-width:48px; opacity:.82; }
 .workshop-phase-art { position:static; font-size:1.65rem; font-weight:700; letter-spacing:.08em; }
 .workshop-card-copy { padding:16px 18px; gap:8px; }
-.workshop-card-copy h3 { font-size:1.05rem; }
+.workshop-card-copy h3, .workshop-card-title { font-size:1.05rem; }
 .workshop-card-copy p { font-size:.88rem; line-height:1.6; }
 .workshop-card-action { display:flex; align-items:center; gap:8px; color:var(--brass-bright); font-weight:650; min-height:0; margin-top:auto; padding-top:8px; }
 .workshop-card-action > span { font-size:1.2em; transition:transform .18s ease; }
@@ -2370,3 +2370,12 @@ html[data-private-log="true"] .log-analysis-page,
 html[data-private-log="true"] .log-analysis-page * {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
+
+
+/* One continuous 3D catalog: category, raid, stage cards. */
+.workshop-catalog { min-width: 0; }
+.workshop-kind { min-width: 0; margin-top: 22px; }
+.workshop-kind + .workshop-kind { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+.workshop-kind-title { margin: 0 0 18px; font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 650; }
+.workshop-kind .workshop-section-heading .section-title { font-size: clamp(1rem, 1.7vw, 1.25rem); }
+.workshop-page > .workshop-wish { margin-top: 30px; }

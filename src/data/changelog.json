@@ -1,12 +1,74 @@
 [
   {
+    "id": "workshop-grouped-catalog-20261227",
+    "date": "2026-12-27",
+    "category": "fix",
+    "tc": "璃娜工坊將 3D 模擬器集中，依絕本／零式與副本分組；戰鬥復盤獨立，許願池移到底部。修正 M11S 大劍左右分工，明示 M10S 狂浪騰空同步樣本的時序限制。",
+    "en": "Group all Workshop 3D simulators by Ultimate/Savage and raid, keep combat review separate and move wishes to the bottom. Correct M11S Sword light-party sides and label M10S Insane Air synchronized timing limits."
+  },
+  {
+    "id": "mmw-rep2-cue-checks-20261226",
+    "date": "2026-12-26",
+    "category": "fix",
+    "tc": "修正 M12S 二運本體跳落點、蛇踢與遠近讀條預兆、投影面向及分攤實際人數判定；投影朝向仍為示意樣本。 依原攻略允許同組遠程搭檔引導遠近分攤。",
+    "en": "Correct M12S Replication 2 boss landing, Snaking Kick and Near/Far cast cues, visible clone facing and actual stack membership checks; clone facing remains a representative sample. Allow original-strategy ranged-partner Near/Far bait swaps."
+  },
+  {
+    "id": "mmw-deadly-weapons-first-wave-20261226",
+    "date": "2026-12-26",
+    "category": "feature",
+    "tc": "新增 M9S 凶器第一輪移動電鋸、雙坦踩塔、電杖落地及擴大地面 2D／3D 樣本練習；後兩輪、輸出與回復仍未模擬。",
+    "en": "Add first-wave M9S deadly-weapons 2D/3D movement practice for moving saws, tank towers, nail impacts and expanding ground; later waves, DPS and healing remain unsimulated."
+  },
+  {
+    "id": "mmw-replication2-20261226",
+    "date": "2026-12-26",
+    "category": "feature",
+    "tc": "新增 M12S 本體二運模仿細胞 2D／3D 分段練習，包含四輪時空重現；截線碰撞與分身座標為示意。",
+    "en": "Add M12S Replication 2 segmented 2D/3D practice with four replay waves; tether interception and clone coordinates are schematic."
+  },
+  {
+    "id": "mmw-gray-nine-green-20261226",
+    "date": "2026-12-26",
+    "category": "feature",
+    "tc": "新增 M12S 灰九第四次心象投影綠場四輪分攤／大圈 2D／3D 記憶練習，原場接線、藍場及塔仍未完整驗證。",
+    "en": "Add M12S Gray Nine staging-four green stack/defam memory drills in 2D and 3D; native interception, blue fields and towers remain unverified."
+  },
+  {
+    "id": "mmw-act4-curtain-call-20261226",
+    "date": "2026-12-26",
+    "category": "feature",
+    "tc": "新增 M12S 四運五個重疊讀條黃圈、紫黃細胞、實際拉斷連線及肉塊爆炸的 2D／3D 樣本練習；喋血三輪仍只供圖文。",
+    "en": "Add an M12S Act 4 sample drill for overlapping puddle casts, purple/yellow cells, dynamic tether breaking and flesh bursts in 2D and 3D; the three Slaughtershed waves remain guide-only."
+  },
+  {
+    "id": "mmw-act3-dynamic-tower-20261226",
+    "date": "2026-12-26",
+    "category": "feature",
+    "tc": "新增 M12S 三運十字／斜角小島、定身及實際玩家位置投影塔的 2D／3D 練習；蛇頭後續仍只供圖文預習。",
+    "en": "Add M12S Act 3 cardinal/intercardinal islands, bind and position-driven projected towers in 2D and 3D; the subsequent dragon sequence remains guide-only."
+  },
+  {
+    "id": "mmw-heavyweight-partial-drills-20261226",
+    "date": "2026-12-26",
+    "category": "feature",
+    "tc": "新增 MMW 重量級 M9S–M12S 共 20 個圖文攻略分段，以及涵蓋其中 15 段的 21 個 2D／3D 走位練習。其餘 5 段只提供攻略；依原 MMW 資料整理，繁中服實機版本及完整通關尚未驗證。",
+    "en": "Add 20 MMW Heavyweight M9S–M12S illustrated guide sections and 21 isolated 2D/3D drills across 15 sections. Five sections remain guide-only; based on original MMW sources, not a TC live-patch or full-clear validation."
+  },
+  {
+    "id": "ucob-new-minto-h3-drills-20261226",
+    "date": "2026-12-26",
+    "category": "feature",
+    "tc": "新增絕巴哈五階段新敏都 H3 圖文與分段走位練習；進軍加入三王俯衝、旋風、散開、三人分攤、三補地震及雙坦順／逆時針接線演練，災厄加入雙台詞、實際俯衝變位、接線、拘束器與星降。註明未核實座標、POV 與完整時間軸限制。",
+    "en": "Add five UCoB phase guides and isolated New Minto H3 movement drills, including Quickmarch dives, twisters, spread, DPS stack, healer shakers and opposing clockwise/counterclockwise tank tether interception, plus both Fellruin quote orders, dive relocation, tethers, neurolinks and Meteor Stream. Explicit waymark, POV and full-timeline limitations remain."
+  },
+  {
     "id": "workshop-dsr-top-mmw-native-3d-20261226",
     "date": "2026-12-26",
     "category": "feature",
     "tc": "璃娜的工作坊新增絕龍詩 8 個、絕歐 6 個及 MMW M5S–M8S 18 個原生 3D 階段練習入口，沿用既有 2D 機制判定與原攻略；支援鏡頭相對走位與璃娜教學，挑戰模式不顯示走位解法。不支援 WebGL 時明示回退 2D。既有模擬的近似時序與範圍仍然適用，並非實戰完整通關驗證。",
     "en": "Lina’s Workshop adds 32 native 3D practice entries: 8 DSR, 6 TOP and 18 MMW M5S–M8S phases. They reuse existing 2D mechanic checks and guides, support camera-relative movement and Lina coaching, and hide movement solutions in challenge mode. An explicit 2D fallback appears if WebGL is unavailable. Existing approximate practice timing and ranges still apply; this is not full live-encounter validation."
   },
-
   {
     "id": "workshop-local-combat-log-review-20261226",
     "date": "2026-12-26",

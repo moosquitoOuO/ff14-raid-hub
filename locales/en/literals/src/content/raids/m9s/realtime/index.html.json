@@ -1,0 +1,10 @@
+{
+  "translations": {
+    "暖身與機制原型；無提示挑戰只見實際機制訊號。IJKL 原地轉面向，Q 使用當前機制技能。不是通關證明，也不模擬輸出、治療與減傷。": "Practice prototypes; Challenge shows actual cues only. IJKL turns your character in place, Q uses the current mechanic's supported action. Not proof of a clear; no simulated DPS, healing or mitigation.",
+    "角色面向": "Character facing",
+    "戰鬥場地，WASD 或方向鍵走位": "Battle arena; WASD or arrow keys to move",
+    "機制": "Mechanic",
+    "分段實戰走位：選角色與種子，用鍵盤或觸控親自走位。未完整驗證的機制不宣稱全程還原。": "Select a role and seed, then practice real-time movement with keyboard or touch. Unverified mechanics are not represented as a complete recreation.",
+    "MMW 重量級走位練習": "MMW Heavyweight movement practice"
+  }
+}

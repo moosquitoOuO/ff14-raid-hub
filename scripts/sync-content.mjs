@@ -97,6 +97,12 @@ for (const raid of ["m5s", "m6s", "m7s", "m8s"]) {
   copyDir(join(root, "src/content/raids", raid, "guide/images"), join(root, "public/guides", raid, "images"));
 }
 
+// Heavyweight drills use one authored engine with per-raid entry hosts.
+for (const raid of ["m9s", "m10s", "m11s", "m12s"]) {
+  copyDir(join(root, "src/content/raids/m9s/realtime"), join(root, "public/sims", raid));
+  copyDir(join(root, "src/content/raids", raid, "guide/images"), join(root, "public/guides", raid, "images"));
+}
+
 // DSR shares one real-time engine with phase query routes.
 copyDir(join(root, "src/content/raids/dsr/realtime"), join(root, "public/sims/dsr"));
 copyDir(join(root, "src/content/raids/dsr/guide/images"), join(root, "public/guides/dsr/images"));
@@ -108,5 +114,8 @@ copyDir(join(root, "src/content/raids/fru/guide/images"), join(root, "public/gui
 // TOP 莫古力 uses one real-time host and original phase illustrations.
 copyDir(join(root, "src/content/raids/top/realtime"), join(root, "public/sims/top"));
 copyDir(join(root, "src/content/raids/top/guide/images"), join(root, "public/guides/top/images"));
+
+copyDir(join(root, "src/content/raids/ucob/realtime"), join(root, "public/sims/ucob"));
+copyDir(join(root, "src/content/raids/ucob/guide/images"), join(root, "public/guides/ucob/images"));
 
 console.log("Synced simulator hosts and guide diagrams into public/.");

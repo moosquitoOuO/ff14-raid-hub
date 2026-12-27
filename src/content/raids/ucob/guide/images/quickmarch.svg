@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" role="img" aria-labelledby="tit">
+<title id="tit">進軍十字：先看外圈三王，俯衝散開，三補外圈、三輸出東側、雙坦接線</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="none" stroke="#e7d7a6"/></marker></defs>
+<rect width="800" height="410" rx="12" fill="#20272d"/><g font-family="system-ui,sans-serif" font-size="20" text-anchor="middle" fill="#f3ead8">
+<text x="200" y="30">① 以三王為相對北</text><text x="600" y="30">② 地震、三人分攤、接線</text>
+<circle cx="200" cy="220" r="160" fill="#2d3941" stroke="#bdc2b1" stroke-width="2"/><circle cx="600" cy="220" r="160" fill="#2d3941" stroke="#bdc2b1" stroke-width="2"/>
+<g fill="#b76669" opacity=".40"><rect x="145" y="80" width="110" height="278" rx="15"/></g>
+<g fill="#d6ac72"><circle cx="146" cy="79" r="16"/><circle cx="200" cy="62" r="16"/><circle cx="254" cy="79" r="16"/></g>
+<g stroke="#e7d7a6" stroke-width="2" marker-end="url(#a)"><path d="M83 147v-28M57 190h35M57 250h35M83 295v28M317 147v-28M343 190h-35M343 250h-35M317 295v28"/></g>
+<text x="83" y="153">H1</text><text x="57" y="195">MT</text><text x="57" y="255">ST</text><text x="83" y="300">H2</text>
+<text x="317" y="153">D1</text><text x="343" y="195">D2</text><text x="343" y="255">D3</text><text x="317" y="300">H3</text>
+<path d="M600 220L495 115 A148 148 0 0 1 705 115Z M600 220L495 115 A148 148 0 0 0 495 325Z M600 220L495 325 A148 148 0 0 0 705 325Z" fill="#bb6a70" opacity=".3"/>
+<g fill="#9ee5b7"><circle cx="600" cy="88" r="19"/><circle cx="468" cy="220" r="19"/><circle cx="600" cy="352" r="19"/></g>
+<g font-size="16" fill="#20272d"><text x="600" y="94">H1</text><text x="468" y="226">H2</text><text x="600" y="358">H3</text></g>
+<g fill="#82bde4"><circle cx="540" cy="220" r="16"/><circle cx="600" cy="280" r="16"/></g><g font-size="13" fill="#20272d"><text x="540" y="225">MT</text><text x="600" y="285">ST</text></g>
+<circle cx="681" cy="220" r="35" fill="#e3a0a2" opacity=".65"/><text x="681" y="225" font-size="16">D1–D3</text>
+<g stroke="#f4d37a" stroke-width="3" stroke-dasharray="6 4"><path d="M600 220H540M600 220V280"/></g>
+<circle cx="600" cy="220" r="10" fill="#d6ac72"/>
+<text x="400" y="400" font-size="15">方位示意，非實測座標；接線以實際點名為準</text>
+</g></svg>

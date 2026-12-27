@@ -13,7 +13,7 @@ const L={
  fallback:'此瀏覽器無法初始化 WebGL 2，已切換為同一機制引擎的 2D 俯視圖。',
  view3d:'第三人稱 3D',view2d:'2D 俯視',top:'戰術俯視（V）',full:'全螢幕',closeFull:'退出全螢幕',reset:'重置視角',zoomIn:'拉近',zoomOut:'拉遠',
  up:'前',left:'左',down:'後',right:'右',seconds:'秒',you:'你',team:'隊友',north:'北',south:'南',east:'東',west:'西',ne:'東北',nw:'西北',se:'東南',sw:'西南',
- facing:'面向',frozen:'凍結・無法移動',marked:'點名',skill:'機制技能',judgment:'判定',used:'已使用 ',failure:'本次判定失敗，可繼續練後續。',
+ facing:'面向',frozen:'凍結・無法移動',marked:'點名',skill:'機制技能',strategyOrderTag:'MMW 順位建議',judgment:'判定',used:'已使用 ',failure:'本次判定失敗，可繼續練後續。',
  teamFailure:'隊伍判定失敗，可繼續練後續。',passed:'判定通過',advice:'攻略站位提醒（非滅團判定） ',warn:'實戰判定通過，攻略站位有偏差。',
  complete:'練習完成，本段實戰判定全部通過。',errors:'隊伍失誤',yourErrors:'涉及你',deviations:'攻略站位提醒（不計滅團）',
  arena:'戰鬥場地，按 WASD 或方向鍵走位。',readyCue:'選擇職能與段落，按開始後所有機制將即時結算。',
@@ -30,7 +30,7 @@ const randomSeed=()=>String(globalThis.crypto?.getRandomValues?crypto.getRandomV
 const opt=(v,label)=>new Option(label,v);
 export function mountRealtime({raid,phaseId,engineModule,config={}}){
  const {createEngine,DT,getPhases,roles}=engineModule;
- const {variants=[],defaultVariant=raid,lessonFor,frameAdapter=d=>d,extraNote='',challengeName,challengeStatus,challengeCue,hideChallengeAction=false,hideChallengeClock=false,challengeActionClock=()=>false,hideChallengeDetails=false}=config;
+ const {variants=[],defaultVariant=raid,lessonFor,frameAdapter=d=>d,extraNote='',challengeName,challengeStatus,challengeCue,hideChallengeAction=false,alwaysChallengeAction=false,hideChallengeClock=false,challengeActionClock=()=>false,hideChallengeDetails=false,showPostHitGuidance=false}=config;
  if(typeof lessonFor!=='function')throw Error('Missing lesson adapter');
  const root=$('fru-root'),q=new URLSearchParams(location.search);
  if(!root)throw Error('Missing realtime workshop mount');
@@ -115,7 +115,8 @@ export function mountRealtime({raid,phaseId,engineModule,config={}}){
   const nativeOnly=hideChallengeDetails&&modeRun==='challenge',name=nativeOnly?L.judgment+' '+(r.index+1):r.name;
   if(r.result.length){result.dataset.result='fail';result.textContent=r.involved.length?L.failure:L.teamFailure;li(name+'：'+(nativeOnly?L.failure:[...new Set((r.involved.length?r.involved:r.result).map(f=>f.msg))].join('、'))+'（'+(r.involved.length?L.you:L.team)+'）');}
   else{result.dataset.result='pass';result.textContent=name+'：'+L.passed;}
-  if(!nativeOnly&&r.guidance.length){const mine=r.guidance.filter(g=>g.who===d.hero);li(r.name+'：'+L.advice+[...new Set((mine.length?mine:r.guidance).map(g=>g.msg))].join('、')+'（'+(mine.length?L.you:L.team)+'）','strategy-advice');
+  const feedbackGuidance=nativeOnly&&showPostHitGuidance?r.guidance.filter(g=>g.msg.includes(L.strategyOrderTag)):r.guidance;
+  if((!nativeOnly||showPostHitGuidance)&&feedbackGuidance.length){const mine=feedbackGuidance.filter(g=>g.who===d.hero);li(r.name+'：'+L.advice+[...new Set((mine.length?mine:feedbackGuidance).map(g=>g.msg))].join('、')+'（'+(mine.length?L.you:L.team)+'）','strategy-advice');
    if(!r.result.length){result.dataset.result='warn';result.textContent=r.name+'：'+L.warn;}}
   if(d.state==='done'){
    result.dataset.result=d.fails?'fail':d.deviations?'warn':'pass';
@@ -135,8 +136,8 @@ export function mountRealtime({raid,phaseId,engineModule,config={}}){
   if(actionTiming){$('clock').textContent=L.practiceTime+$('clock').textContent;$('progress').setAttribute('aria-label',L.practiceTime);}
   else $('progress').setAttribute('aria-label',L.mechanic);$('progress').value=Math.min(1,d.t/d.step.sec);$('mechanic').textContent=modeRun==='teach'?d.step.name:(challengeName?challengeName(d,L):d.step.nameLive??d.step.name);
   $('cue').textContent=d.state==='ready'?L.readyCue:(modeRun==='teach'?[d.step.cue,d.step.slideDistance&&(!d.step.slideRoles||d.step.slideRoles.includes(d.hero))?L.ice:null].filter(Boolean).join(' · '):(challengeCue?.(d)||L.liveCue));
-  const a=d.step.action,enabled=a?.roles?.includes(d.hero);
-  $('action').hidden=!enabled;$('action').disabled=!running||Number.isFinite(d.mem.action[d.hero]);if(enabled)$('action').textContent='Q '+(modeRun==='challenge'&&hideChallengeAction?L.skill:a.label||L.skill);
+  const a=d.step.action,enabled=a?.roles?.includes(d.hero),neutral=alwaysChallengeAction&&modeRun==='challenge';
+  $('action').hidden=!(enabled||neutral);$('action').disabled=!running||(Number.isFinite(d.mem.action[d.hero])||d.mem.action[d.hero]===true);if(enabled||neutral)$('action').textContent='Q '+(neutral||modeRun==='challenge'&&hideChallengeAction?L.skill:a.label||L.skill);
   $('facing').textContent=L.facing+'：'+directions[((Math.round((d.mem.facing[d.hero]??0)/(Math.PI/4))%8)+8)%8];
   root.querySelectorAll('[data-face]').forEach(b=>b.disabled=!running);
   const values=engine.status(modeRun==='teach').map((v,i)=>modeRun==='teach'&&d.step.teachStatus?.[roles[i]]?[v==='—'?'':v,d.step.teachStatus[roles[i]]].filter(Boolean).join(' · '):v);
