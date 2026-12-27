@@ -245,7 +245,9 @@
     "種彈炸裂：第 4 輪偶數放花": "Strange Seeds: wave 4 even flower placement",
     "閃過第 1 輪花線，同時準備下一點名": "Dodge no. 1 flower lines while preparing next markers",
     "閃過第 2 輪花線，同時準備下一點名": "Dodge no. 2 flower lines while preparing next markers",
-    "閃過第 3 輪花線，同時準備下一點名": "Dodge no. 3 flower lines while preparing next markers"
+    "閃過第 3 輪花線，同時準備下一點名": "Dodge no. 3 flower lines while preparing next markers",
+    "判定失敗": "Judgment failed",
+    "技能": "Action"
   },
   "keep": {}
 }

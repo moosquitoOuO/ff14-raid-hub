@@ -1,3 +1,4 @@
+import { dsrTopWorkshopSections } from "./dsrTopWorkshop";
 export type WorkshopControl = {
   keys?: readonly string[];
   label?: string;
@@ -49,6 +50,28 @@ const fruCommonControls: readonly WorkshopControl[] = [
   { keys: ["P", "R"], action: "暫停或繼續／重試" },
 ];
 const fruControlNote = "預設全程挑戰（無提示）。全程教學會在需要判斷時暫停，說明日野走位與原因；按「繼續演練」後須自己操作。可選職能、練習段及種子，重現同一組隨機機制；手機可用觸控按鍵。沿用圖文攻略與 2D 練習的機制判定，不模擬完整職業輸出及傷害。";
+
+const mmwControls: readonly WorkshopControl[] = [
+  { keys: ["WASD", "方向鍵"], action: "依鏡頭走位；按住右鍵 W／S 前後、A／D 側移；V 俯視固定北向" },
+  { label: "左鍵拖曳・右鍵按住", action: "左鍵只轉鏡頭；右鍵鎖定並轉角色面向，鬆開解鎖；滾輪縮放" },
+  { keys: ["V"], action: "切換第三人稱／戰術俯視" },
+  { keys: ["Esc", "R"], action: "暫停或繼續／重試" },
+];
+const mmwTools: readonly WorkshopTool[] = ([["m5s",3],["m6s",5],["m7s",3],["m8s",7]] as const).flatMap(([raid,count]) =>
+  Array.from({length:count},(_,i)=>{
+    const phase="p"+(i+1), name=raid.toUpperCase()+" "+phase.toUpperCase();
+    return {
+      id: raid+"-"+phase+"-3d",name:name+" 3D 模擬器",phase:name,strategy:"MMW",version:"v0.1",
+      description:"沿用既有 MMW 即時走位引擎、隨機機制與分步教學。",
+      asset:"sims/"+raid+"/index.html?phase="+phase+"&view=3d",
+      guidePath:"/raid/"+raid+"/"+phase+"/guide",guideLabel:"查看 "+name+" 圖文攻略",
+      controls: [...mmwControls,
+        ...(raid==="m6s"?[{keys:["I","J","K","L"],action:"原地向北／西／南／東轉向"},{label:"面向畫面前方",action:"飛行前可先轉鏡頭，再按此鍵調整角色面向"},{keys:["E","F","Space"],action:"依當前機制選擇目標／攻擊／暈眩"}]:raid==="m7s"?[{keys:["E"],action:"使用當前機制指定技能"}]:raid==="m8s"?[{keys:["Q"],action:"指定坦克挑釁"}]:[])
+      ],
+      controlNote:"預設挑戰不顯示站位答案。選擇教學模式，可在判定前暫停閱讀璃娜講解。支援種子及分段練習；沿用既有 2D 判定與近似練習時序，不模擬完整職業輸出或補血。",
+    };
+  })
+);
 
 // Workshop groups are independent of the raid registry. Each tool preserves a
 // stable direct route, so grouping the catalog never breaks existing bookmarks.
@@ -321,6 +344,14 @@ export const workshopSections: readonly WorkshopSection[] = [
         controlNote: fruControlNote,
       },
     ],
+  },
+  ...dsrTopWorkshopSections,
+  {
+    id:"mmw",
+    title:"阿卡狄亞零式・次重量級",
+    englishTitle:"AAC CRUISERWEIGHT (SAVAGE)",
+    description:"MMW M5S–M8S 的 18 階段 3D 走位練習。",
+    tools:mmwTools,
   },
 ];
 

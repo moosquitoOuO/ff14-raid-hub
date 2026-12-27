@@ -7,7 +7,7 @@ export function lessonRoute(path,phase=''){
  const parts=path.split('/').filter(Boolean),i=parts.lastIndexOf('sims'),w=parts.lastIndexOf('workshop');
  let raid,id;
  if(i>=0){raid=parts[i+1];id=parts[i+2]?.match(/^p\d+/)?.[0]||phase;}
- else if(w>=0){const name=parts[w+1];const match=name?.match(/^(tea|uwu|fru)-(p\d+)-3d$/);
+ else if(w>=0){const name=parts[w+1];const match=name?.match(/^(tea|uwu|fru|dsr|top)-(p\d+)-3d$/);
   if(match){raid=match[1];id=match[2];}else if(name==='tea1211-3d'){raid='tea';id='p15';}}
  if(raid==='uwu')id=({p4:'p4a',p5:'p4b'})[id]||id;
  return families[raid]&&/^p\d+[ab]?$/.test(id||'')?{raid,phase:id,family:families[raid]}:null;

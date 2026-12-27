@@ -3,6 +3,7 @@ import {existsSync,mkdirSync,statSync,createReadStream} from "node:fs";
 import {join,resolve,extname} from "node:path";
 import {createServer} from "node:http";
 import puppeteer from "puppeteer-core";
+import {createServer as viteServer} from "vite";
 
 const dist=resolve("dist"), prefix="/ff14-raid-hub/";
 const types={".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",".css":"text/css",".svg":"image/svg+xml",".json":"application/json",".webp":"image/webp",".jpg":"image/jpeg",".png":"image/png"};
@@ -18,12 +19,30 @@ const server=createServer((req,res)=>{
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port+prefix;
 const executablePath=process.env.CHROME_PATH||["/usr/bin/google-chrome","/usr/bin/chromium","/usr/bin/chromium-browser"].find(existsSync);
-const sections=[
+const legacySections=[
  {id:"tea",title:{tc:"絕亞歷山大",en:"The Epic of Alexander"},ids:["tea-p1-3d","tea1211-3d","tea-p2-3d","tea-p3-3d","tea-p4-3d"],phases:["p1","p15","p2","p3","p4"]},
  {id:"uwu",title:{tc:"絕 究極武器破壞作戰",en:"The Weapon's Refrain (Ultimate)"},ids:["uwu-p2-3d","uwu-p3-3d","uwu-p4-3d","uwu-p5-3d"],phases:["p2","p3","p4a","p4b"]},
  {id:"fru",title:{tc:"絕 光暗未來殲滅戰",en:"Futures Rewritten (Ultimate)"},ids:["fru-p1-3d","fru-p2-3d","fru-p25-3d","fru-p3-3d","fru-p4-3d","fru-p5-3d"],phases:["p1","p2","p25","p3","p4","p5"]},
 ];
-const tools=sections.flatMap(s=>s.ids.map((id,i)=>({id,guide:`/raid/${s.id}/${s.phases[i]}/guide`})));
+// Expected catalog data is loaded from both authored and strict staged
+// locale registries, keeping the old explicit section/title/route contracts.
+async function registryAt(root){
+ const vite=await viteServer({root,server:{middlewareMode:true,hmr:false,watch:null},appType:"custom"});
+ try{return (await vite.ssrLoadModule("/src/data/workshop.ts")).workshopSections;}finally{await vite.close();}
+}
+const tcSections=await registryAt(resolve("."));
+const enSections=await registryAt(resolve(".locale-build/en"));
+const sections=tcSections.map((s,i)=>{
+ const en=enSections[i];assert.equal(en.id,s.id);
+ assert.deepEqual(en.tools.map(t=>[t.id,t.guidePath,t.asset]),s.tools.map(t=>[t.id,t.guidePath,t.asset]),s.id+" EN route drift");
+ return {id:s.id,title:{tc:s.title,en:en.title},ids:s.tools.map(t=>t.id),tools:s.tools};
+});
+for(const old of legacySections){
+ const s=sections.find(s=>s.id===old.id);assert(s);
+ assert.deepEqual(s.title,old.title);assert.deepEqual(s.ids,old.ids);
+ assert.deepEqual(s.tools.map(t=>t.guidePath),old.phases.map(p=>`/raid/${old.id}/${p}/guide`));
+}
+const tools=sections.flatMap(s=>s.tools.map(t=>({id:t.id,guide:t.guidePath,asset:t.asset})));
 const ids=tools.map(t=>t.id);
 const screenshots=process.env.WORKSHOP_SCREENSHOT_DIR;
 const selected = new Set(process.env.WORKSHOP_TOOL_FILTER?.split(",") ?? ids);
@@ -100,9 +119,29 @@ for(const width of process.env.WORKSHOP_WIDTHS?process.env.WORKSHOP_WIDTHS.split
    await new Promise(r=>setTimeout(r,120));
    assert.equal(await frame.evaluate(()=>window.__FRU_3D__.snapshot().elapsed),ready.elapsed,"FRU clock started autonomously");
   }
+  if(/^m[5-8]s-/.test(id)){
+    await frame.waitForFunction(()=>window.__MMW_3D__?.snapshot()?.webgl===true,{timeout:60000});
+    const ready=await frame.evaluate(()=>window.__MMW_3D__.snapshot());
+    assert.equal(ready.state,"ready");assert.equal(ready.elapsed,0);
+    assert(ready.triangles>100&&ready.renderCalls>0);
+    assert(await frame.$eval("#arena",el=>el.hidden));
+    assert(await frame.$eval("#hints",el=>!el.checked));
+    assert(await frame.$eval("#mentor2d-card",el=>el.hidden));
+    await new Promise(r=>setTimeout(r,120));
+    assert.equal(await frame.evaluate(()=>window.__MMW_3D__.snapshot().elapsed),0);
+  }
+  if(id.startsWith("dsr-")||id.startsWith("top-")){
+   await frame.waitForFunction(()=>window.__REALTIME_3D__?.snapshot()?.view?.webgl===true,{timeout:30000});
+   const ready=await frame.evaluate(()=>window.__REALTIME_3D__.snapshot());
+   assert.equal(ready.phase,id.split("-")[1]);assert.equal(ready.variant,id.startsWith("dsr-")?"tw-pf":"moogle");
+   assert.equal(ready.state,"ready");assert.equal(ready.mode,"challenge");assert.equal(ready.elapsed,0);assert.equal(ready.lesson,null);
+   await new Promise(r=>setTimeout(r,120));assert.equal(await frame.evaluate(()=>window.__REALTIME_3D__.snapshot().elapsed),0);
+  }
   assert(await frame.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), id+" iframe horizontal overflow");
   const actual=new URL(frame.url());
-  assert.equal(actual.pathname,new URL(url+"workshop/"+id+"/index.html").pathname);
+  const expectedAsset=new URL(tools[i].asset,url);
+  assert.equal(actual.pathname,expectedAsset.pathname);
+  for(const [k,v] of expectedAsset.searchParams)assert.equal(actual.searchParams.get(k),v);
   assert.equal(actual.searchParams.get("theme"),theme);
   assert.equal(await page.$eval(".workshop-instructions>a",e=>e.getAttribute("href")),"#"+tools[i].guide);
   await frame.waitForFunction(theme=>document.documentElement.dataset.theme===theme,{},theme);
@@ -114,7 +153,7 @@ for(const width of process.env.WORKSHOP_WIDTHS?process.env.WORKSHOP_WIDTHS.split
   await frame.waitForFunction(t=>document.documentElement.dataset.theme===t,{},theme);
   if(width===1440&&theme==="dark"&&id!=="tea1211-3d"){
    const btn=".workshop-game-toolbar button";
-   const viewKind=id.startsWith("fru-")?"__FRU_3D__":id.startsWith("uwu-")?"__UWU_3D__":null;
+   const viewKind=id.startsWith("fru-")?"__FRU_3D__":id.startsWith("uwu-")?"__UWU_3D__":id.startsWith("dsr-")||id.startsWith("top-")?"__REALTIME_3D__":null;
    const drawBefore=viewKind?await frame.evaluate(key=>window[key].snapshot().view.drawBuffer,viewKind):null;
    await page.click(btn);
    await page.waitForFunction(()=>document.fullscreenElement?.classList.contains("workshop-game-shell")&&document.querySelector(".workshop-game-toolbar button").getAttribute("aria-pressed")==="true");

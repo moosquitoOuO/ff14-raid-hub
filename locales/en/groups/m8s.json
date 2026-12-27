@@ -319,7 +319,8 @@
     "魔法易傷未消失": "Magic vulnerability still active",
     "（你觸發）": " (you triggered)",
     "＋光牙": "+ fangs",
-    "｜傳送冷卻 ": " | Teleport cooldown "
+    "｜傳送冷卻 ": " | Teleport cooldown ",
+    "判定失敗": "Judgment failed"
   },
   "keep": {}
 }

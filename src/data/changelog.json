@@ -1,5 +1,13 @@
 [
   {
+    "id": "workshop-dsr-top-mmw-native-3d-20261226",
+    "date": "2026-12-26",
+    "category": "feature",
+    "tc": "璃娜的工作坊新增絕龍詩 8 個、絕歐 6 個及 MMW M5S–M8S 18 個原生 3D 階段練習入口，沿用既有 2D 機制判定與原攻略；支援鏡頭相對走位與璃娜教學，挑戰模式不顯示走位解法。不支援 WebGL 時明示回退 2D。既有模擬的近似時序與範圍仍然適用，並非實戰完整通關驗證。",
+    "en": "Lina’s Workshop adds 32 native 3D practice entries: 8 DSR, 6 TOP and 18 MMW M5S–M8S phases. They reuse existing 2D mechanic checks and guides, support camera-relative movement and Lina coaching, and hide movement solutions in challenge mode. An explicit 2D fallback appears if WebGL is unavailable. Existing approximate practice timing and ranges still apply; this is not full live-encounter validation."
+  },
+
+  {
     "id": "workshop-local-combat-log-review-20261226",
     "date": "2026-12-26",
     "category": "feature",

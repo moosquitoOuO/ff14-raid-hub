@@ -1,0 +1,20 @@
+{
+  "translations": {
+    "此瀏覽器無法初始化 WebGL 2，已切換為同一機制引擎的 2D 俯視圖。": "WebGL 2 is unavailable in this browser. The same mechanics engine is running in the 2D overhead view.",
+    "第三人稱 3D 戰鬥場地，按 WASD 或方向鍵走位。": "Third-person 3D arena. Move with WASD or the arrow keys.",
+    "戰術俯視（V）": "Tactical overhead (V)",
+    "拉近": "Zoom in",
+    "拉遠": "Zoom out",
+    "重置視角": "Reset camera",
+    "戰術俯視": "Tactical overhead",
+    "第三人稱 3D": "Third-person 3D",
+    "面向畫面前方": "Face screen-forward"
+  },
+  "keep": {
+    "塔|tower": "Native prop label classifier supports canonical TC and generated EN.",
+    "狼|蛙|殘影|幻影|分身|芽|花|wolf|frog|shadow|clone|sprout|flower|add": "Native display prop classifier supports canonical TC and generated EN.",
+    "石柱|仙人掌|pillar|cactus": "Native display prop classifier supports canonical TC and generated EN.",
+    "光牙|fang|蔓|vine": "Native display prop classifier supports canonical TC and generated EN.",
+    "乙太|爆彈|炸彈|雷雲|aether|bomb|cloud|spore|孢": "Native display prop classifier supports canonical TC and generated EN."
+  }
+}

@@ -99,7 +99,7 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
       cancelAnimationFrame(revealFrame);
       const child = frame.contentWindow;
       const card = frame.contentDocument?.querySelector<HTMLElement>(
-        "#p1-tutorial,#p2-tutorial-card,#coach,.p4-coach-card,#lessonCard"
+        "#p1-tutorial,#p2-tutorial-card,#coach,.p4-coach-card,#lessonCard,#mentor2d-card"
       );
       if (!child || !card) return;
       let wasVisible = false;
@@ -154,7 +154,7 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
   };
 
   return (
-    <div className="workshop-game-shell" ref={shellRef} data-p2-workshop={isP2 ? "true" : undefined} data-touch-workshop={isP2 || tool.id === "tea1211-3d" || /^(fru|uwu)-/.test(tool.id) ? "true" : undefined} data-responsive-workshop={responsiveFullscreen ? "true" : undefined}>
+    <div className="workshop-game-shell" ref={shellRef} data-p2-workshop={isP2 ? "true" : undefined} data-touch-workshop={isP2 || tool.id === "tea1211-3d" || /^(fru|uwu|dsr|top|m[5-8]s)-/.test(tool.id) ? "true" : undefined} data-responsive-workshop={responsiveFullscreen ? "true" : undefined}>
       <div className="workshop-game-toolbar">
         <span className="muted">{responsiveFullscreen && isFullscreen ? <>{tool.name} · WASD／觸控走位 · 右鍵轉向 · V 俯視</> : "點一下遊戲畫面即可操控"}</span>
         <div className="card-actions">
