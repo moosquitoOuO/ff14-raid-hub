@@ -5,6 +5,7 @@ import { WorkshopWish } from "../components/WorkshopWish";
 import { workshopSections, workshopTools, type WorkshopTool } from "../data/workshop";
 import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 import { assetUrl } from "../lib/assetUrl";
+import { logAnalysisHref } from "./LogAnalysisPage";
 import { workshopFeedbackPath } from "./FeedbackPage";
 
 export function WorkshopPage() {
@@ -23,6 +24,13 @@ export function WorkshopPage() {
         <img className="editorial-workshop-portrait" src={assetUrl("workshop/shared/lina-encourage.webp")} alt="" width="480" height="536" />
       </section>
 
+      <section className="log-workshop-section" aria-labelledby="log-section">
+        <div className="section-head workshop-section-heading"><div><h2 id="log-section" className="section-title">戰鬥復盤</h2><p className="workshop-section-description">把練習帶回實戰，從自己的紀錄找出值得重看的時刻。</p></div></div>
+        <div className="workshop-list"><a className="card workshop-card" href={logAnalysisHref()}>
+          <div className="workshop-card-art"><span className="workshop-phase-art" aria-hidden="true">LOG</span><span className="log-card-icon" aria-hidden="true">▤</span></div>
+          <div className="workshop-card-copy"><div className="workshop-card-tags"><span className="badge workshop-phase-badge">本機分析 · 不上傳</span></div><h3>戰鬥紀錄分析</h3><p>匯入自己的 ACT 原始紀錄，重看死亡前的技能、HP 與狀態。</p><span className="workshop-card-action">開始分析 <span aria-hidden="true">›</span></span></div>
+        </a></div>
+      </section>
       <WorkshopWish />
 
       {workshopSections.map(section => (
