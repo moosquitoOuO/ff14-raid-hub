@@ -1,5 +1,12 @@
 [
   {
+    "id": "daily-guide-fullscreen-20261228",
+    "date": "2026-12-28",
+    "category": "fix",
+    "tc": "修正絕亞 P3 斷絕 3／4 號攻略：不踩懺悔圈，等隊友第三次懺悔判定再回中。2D 模擬器外層全螢幕按鈕會依實際狀態顯示退出全螢幕或全螢幕；1211 短橫向全螢幕進入、開始或重試時會讓整個場地回到可見範圍。絕巴哈 P3 進軍圖補上八條走位線各自的箭頭；絕伊甸 P3 時間壓縮・絕關閉提示的挑戰模式不再預先顯示解法。圖解教學的捲動提示另佔一行，不再遮住手機畫面的圖說。細化 M9S 基本半場刀及 M12S 三運教學，讓玩家先辨識實際訊號再判斷。修正 M10S 切場 2D／3D 練習未載入場標而無法啟動的問題，保留原攻略場標及判定。",
+    "en": "Clarify TEA P3 Wormhole numbers 3 and 4: do not soak Repentance; regroup after teammates’ third soak resolves. The 2D simulator fullscreen control now displays the correct enter or exit action for its actual state; short-landscape 1211 fullscreen now reveals the whole arena on entry, Start, and Retry. Restore all eight movement arrows in UCoB P3 Quickmarch’s diagram. In FRU P3 Ultimate Relativity challenge with hints off, keep advance solution text out of the status display. Move the diagram scroll hint into its own row so it no longer covers the caption on mobile. Clarify the M9S basic half-arena slashes and M12S Act 3 lessons so players identify the actual visual tells before deciding. Fix the M10S Split Arena 2D/3D startup failure caused by missing waymarks; keep the original strategy waymarks and mechanics."
+  },
+  {
     "id": "daily-guide-catalog-navigation-20261227",
     "date": "2026-12-27",
     "category": "fix",

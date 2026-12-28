@@ -159,6 +159,7 @@ function relativitySteps(random){
     if(t===45||t===46){title='等待暈眩結束';cue='光束仍有尾段，待結束再集合。';}
     const held=t>40&&t<=44,checkpts=t===10?{initial:center}:{};
     return step(title,duration,held?finalReturn:targets,{...checkpts,propsAt:visProps,
+      cueTeachOnly:true,cueLive:'',
       ...(t===10?{links:roles.filter(k=>data[k].wave!==2).map(k=>[[0,0],relClock(data[k]),data[k].wave===1?'#f5d758':'#b68cff'])}:{}),
       status:byRole(relStatus(p,start)),statusAt(mem,k,s,time){const t=start+time,remaining=(mem.p3FireResist?.[k]??0)-t;return relStatus(p,t)(k)+(remaining>0?'・火耐低下 '+Math.ceil(remaining)+'s':'');},cue,
       ...(t===40?{facing:gazeFace,freeze:roles,freezeSeconds:4}:{}),

@@ -36,8 +36,10 @@ tick=once(tick,tail,` const involved=result.filter(f=>f.who===hero);
  index++;t=0;slide=carrySlides(slide);mem.action={};mem.arenaFaults=new Set();mem.liveFaults=new Map();syncStatus();return last;
 }
 `);
-const status=between('function renderStatus(step){',' const sign=JSON.stringify');
-const statusFn=once(status,'function renderStatus(step){','function syncStatus(){const step=phase.steps[index];')+' return values; }\n';
+// Only mirror the pure role status calculation, not DOM-only cast labels or
+// coaching/hint controls that may precede it in renderStatus.
+const statusValues=between(' const values=roles.map(',' const sign=JSON.stringify');
+const statusFn='function syncStatus(){const step=phase.steps[index];\n'+statusValues+' return values; }\n';
 const hash=createHash('sha256').update(original).digest('hex');
 const generated=`// Generated from canonical FRU 2D ui.mjs SHA256 ${hash}
 // Run node scripts/workshop/generate-fru-3d-engine.mjs [--check].
