@@ -333,9 +333,9 @@ function m10split(r){
   viable.sort((a,b)=>Math.hypot(p[0]-a[0],p[1]-a[1])-Math.hypot(p[0]-b[0],p[1]-b[1]));
   return viable[0]||p;
  });
- const marks=[['MT','D3'],['ST','D4'],['H1','D1'],['H2','D2']];
+ const pairGroups=[['MT','D3'],['ST','D4'],['H1','D1'],['H2','D2']];
  const positions=[[ -8,-18],[8,-18],[-8,18],[8,18]];
- const pairs=Object.assign({},...marks.map((g,i)=>cluster(positions[i],g)));
+ const pairs=Object.assign({},...pairGroups.map((g,i)=>cluster(positions[i],g)));
  const bossProps=[prop('clone',red,'Red Hot',{r:2.2,color:'#ea6e58'}),prop('clone',blue,'Deep Blue',{r:2.2,color:'#7ac7fc'}),prop('rect',[0,0],'',{w:8,h:40,a:0,color:'#ba432e'})];
  const puddles=m=>m.dropped.map(p=>prop('circle',p,'',{r:5,color:'#b75c3a'}));
  const lane=rect([0,0],0,8,40);
@@ -345,7 +345,7 @@ function m10split(r){
  {name:'Alley-oop Inferno',sec:9.3,targets:firePos,boss:red,hideBoss:true,props:bossProps,hazards:[lane],checks:[{kind:'spread',r:5}],after:(p,m)=>m.dropped.push(...roles.map(k=>[...p[k]])),lesson:lesson('現在是切場！MT 組永遠西、ST 組永遠東。由北到南沿外側排遠程、坦、近戰、補師。','八個火圈放到最外側，可以保留中間靠近紅王的走位區。'),advisory:3},
  {name:reverse?'Reverse Alley-oop':'Alley-oop Double-dip',sec:5.6,targets:first,boss:red,hideBoss:true,propsAt,hazards:[lane],checks:[{kind:'coneSpread',origin:blue,arc:Math.PI/6}],after:(p,m)=>m.data.splitCones=roles.map(k=>Math.atan2(p[k][1]-blue[1],p[k][0]-blue[0])),lesson:lesson('看深藍在左邊還是右邊！靠深藍那組在王旁排扇，另外一組沿中央火線的內側排開。遠側的坦和近戰要對準紅王目標圈兩端。','八個水扇從深藍實際位置朝向八人；遠側站位需要更準確，避免引導重疊。'),advisory:2},
  {name:reverse?'Reverse Alley-oop · 2':'Alley-oop Double-dip · 2',sec:2.6,targets:after,boss:red,hideBoss:true,propsAt,hazards:[lane],checks:[{kind:'custom',resolve:(p,m,fail,flash)=>{for(const a of m.data.splitCones||angles)for(const sh of reverse?[-Math.PI/8,Math.PI/8]:[0]){const h=cone(blue,a+sh,reverse?Math.PI/12:Math.PI/6);flash.push(h);for(const k of roles)if(Math.abs(wrap(Math.atan2(p[k][1]-blue[1],p[k][0]-blue[0])-h.a))<=h.arc/2)fail(k,'第二輪水扇命中')}}}],lesson:lesson(reverse?'交錯旋水！留意兩個舊扇的夾角，遠側坦和近戰向場地中線移一小步，其他位置依安全空隙調整。':'雙重旋水！第二輪回到先前扇形方向，從各自位置移入空隙。','第二輪以先前的角度產生，不會重新跟著玩家。'),advisory:3},
- {name:'Freaky Pyrotation',sec:4.9,targets:pairs,boss:red,hideBoss:true,propsAt,hazards:[lane],status:Object.fromEntries(busters.map(k=>[k,'Pair stack'])),checks:marks.map((g,i)=>stack(g,positions[i],6,g.find(k=>busters.includes(k)))),lesson:lesson('四個雙人火分攤！各半場北側由坦跟遠程，南側由補跟近戰，同組靠一起。','每個點名需要兩人分攤，不能跨中央火線或串到其他對。'),advisory:3}
+ {name:'Freaky Pyrotation',sec:4.9,targets:pairs,boss:red,hideBoss:true,propsAt,hazards:[lane],status:Object.fromEntries(busters.map(k=>[k,'Pair stack'])),checks:pairGroups.map((g,i)=>stack(g,positions[i],6,g.find(k=>busters.includes(k)))),lesson:lesson('四個雙人火分攤！各半場北側由坦跟遠程，南側由補跟近戰，同組靠一起。','每個點名需要兩人分攤，不能跨中央火線或串到其他對。'),advisory:3}
  ];
  return phase('m10-split','Split arena','切場：外圈火分散、依水王側鏡像雙重／交錯扇以及四個雙人火分攤。此段未模擬火水反應與最後巨浪，屬分段練習。',marks.m10,cluster([0,8],roles),steps);
 }

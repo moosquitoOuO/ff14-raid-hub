@@ -60,6 +60,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const [focused, setFocused] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const navigate = useNavigate();
   const phases = livePhases(raid).filter((item) => item.simulator || item.guide);
   const simulatorSrc = phase.simulator?.src ?? "";
@@ -250,10 +251,65 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
     };
   }, [iframeSrc]);
 
+  useEffect(() => {
+    // Fullscreen can be exited by browser controls as well as this button.
+    const sync = () => setIsFullscreen(document.fullscreenElement === shellRef.current);
+    sync();
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+
+  useEffect(() => {
+    // The compact 1211 wrapper has just enough height for the whole square
+    // arena. Browser scroll-to-click on its original Start/Retry can leave
+    // the north or south edge outside the frame. Reveal only on fullscreen
+    // entry and those explicit actions, never during movement.
+    if (raid.id !== "tea" || phase.id !== "p15") return;
+    const frame = iframeRef.current;
+    if (!frame) return;
+    let childDocument: Document | null = null;
+    let raf = 0;
+    const reveal = () => {
+      if (document.fullscreenElement !== shellRef.current ||
+          !window.matchMedia("(orientation:landscape) and (max-height:519px) and (max-width:1100px)").matches) return;
+      try {
+        const child = frame.contentWindow;
+        const canvas = frame.contentDocument?.querySelector("canvas");
+        if (!child || !canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.height <= 0 || rect.height > child.innerHeight + 1) return;
+        const y = rect.top < -1 ? rect.top : rect.bottom > child.innerHeight + 1 ? rect.bottom - child.innerHeight : 0;
+        if (Math.abs(y) > 1) child.scrollBy({ top: y, behavior: "instant" });
+      } catch { /* same-origin guard */ }
+    };
+    const scheduleReveal = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(reveal); });
+    };
+    const onAction = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      if (target?.closest?.(".ready-overlay button, #tea-start, #tea-retry")) scheduleReveal();
+    };
+    const connect = () => {
+      childDocument?.removeEventListener("click", onAction, true);
+      try { childDocument = frame.contentDocument; } catch { childDocument = null; }
+      childDocument?.addEventListener("click", onAction, true);
+    };
+    frame.addEventListener("load", connect);
+    document.addEventListener("fullscreenchange", scheduleReveal);
+    connect();
+    return () => {
+      cancelAnimationFrame(raf);
+      childDocument?.removeEventListener("click", onAction, true);
+      frame.removeEventListener("load", connect);
+      document.removeEventListener("fullscreenchange", scheduleReveal);
+    };
+  }, [raid.id, phase.id, iframeSrc]);
+
   const toggleFullscreen = async () => {
     const node = shellRef.current;
     if (!node) return;
-    if (document.fullscreenElement) {
+    if (document.fullscreenElement === node) {
       await document.exitFullscreen();
     } else {
       await node.requestFullscreen();
@@ -310,8 +366,8 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
             rel="noopener noreferrer" aria-label="回報問題（新分頁）">
             回報問題
           </Link>
-          <button type="button" className="ghost-btn" onClick={toggleFullscreen}>
-            全螢幕
+          <button type="button" className="ghost-btn" onClick={toggleFullscreen} aria-pressed={isFullscreen}>
+            {isFullscreen ? "退出全螢幕" : "全螢幕"}
           </button>
         </div>
       </div>

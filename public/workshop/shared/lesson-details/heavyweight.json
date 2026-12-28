@@ -13,12 +13,12 @@
       ]
     },
     "tc": {
-      "observe": "先看看這一輪實際出現的訊號，再決定自己的站位。",
-      "why": "玩法重點：蝙蝠、圓環、易傷與王偏向。"
+      "observe": "看看王偏在哪邊！第一刀靠王那側安全；判定後再穿去另一側。",
+      "why": "第一刀掃另一半，第二刀反過來；這段練習未強化的基本半場刀。"
     },
     "en": {
-      "observe": "Read the live cue for this particular resolution before moving.",
-      "why": "Read bats, expanding ring, vulnerability and boss offset."
+      "observe": "Look which side the boss is offset toward! That side is safe for the first slash; cross to the other side after it resolves.",
+      "why": "The first slash hits the opposite half and the second reverses it. This drill practices the basic, unenhanced half-arena slashes."
     }
   },
   {
@@ -553,11 +553,11 @@
       ]
     },
     "tc": {
-      "observe": "先看左上黃圈，再看自己觸手箭頭方向。",
+      "observe": "黃圈預兆還沒出現時先不要猜；看到黃圈後才判斷：左上有圈是十字小島，左上沒有圈是斜角小島。觸手箭頭固定，不跟角色面向。",
       "why": "十字／斜角小島和固定方向投影塔，必須在定身前對角就位。"
     },
     "en": {
-      "observe": "Read the upper-left marker and your fixed arrow.",
+      "observe": "Do not guess before the yellow circle tell appears. Once it appears: a circle at upper left means cardinal islands, no circle there means intercardinal islands. The tentacle arrows are fixed, regardless of which way your character faces.",
       "why": "Cardinal/intercardinal islands require diagonal placement before bind."
     }
   },

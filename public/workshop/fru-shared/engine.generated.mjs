@@ -1,4 +1,4 @@
-// Generated from canonical FRU 2D ui.mjs SHA256 0324a947bfda98267c338afea6d81f09b601cde8d2fac8e117d51e9f5779a5b5
+// Generated from canonical FRU 2D ui.mjs SHA256 dbd1fe997c318b2554588489758ef5e641ba4a7f472bbd6515ed0a3afd934ba4
 // Run node scripts/workshop/generate-fru-3d-engine.mjs [--check].
 import {roles,dist,resolve,actorSlide,carrySlides,slideActive} from '../../sims/fru/rules.mjs';
 import {getPhases} from '../../sims/fru/phases.mjs';
