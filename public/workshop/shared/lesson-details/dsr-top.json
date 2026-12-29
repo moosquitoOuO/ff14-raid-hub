@@ -1763,32 +1763,92 @@
     "match": {
       "tc": [
         "地火前・面向準備 1",
-        "死亡輪迴劍 1・換坦面向準備",
-        "隕石前・換坦面向準備",
         "地火前・面向準備 2",
-        "死亡輪迴劍 2・換坦面向準備",
-        "地火前・面向準備 3",
-        "死亡輪迴劍 3・換坦面向準備",
-        "時間切前・面向準備"
+        "地火前・面向準備 3"
       ],
       "en": [
         "Pre-exaflare · facing setup 1",
-        "Akh Morn's Edge 1 · Tank swap and facing setup",
-        "Pre-Gigaflare · tank swap and facing setup",
         "Pre-exaflare · facing setup 2",
+        "Pre-exaflare · facing setup 3"
+      ]
+    },
+    "tc": {
+      "observe": "看王頭朝哪裡！牠會跟著主仇恨坦克的位置轉向，不是跟著坦克角色自己面朝的方向。",
+      "why": "主仇恨坦克先站在本輪提示的王正北或正南，需要換坦時才按提示挑釁；大家等讀條鎖定方向。這樣背後的第一發地火就在正南或正北，等它炸完進去，再沿王背後向外退，就不用猜前方地火的箭頭。"
+    },
+    "en": {
+      "observe": "Look where the boss is facing! He turns toward the position of the tank with top enmity, not the direction that tank’s character faces.",
+      "why": "The active tank stands due north or south as indicated for this round, using Provoke if prompted. Wait for the cast to lock the facing. This puts the first rear exaflare directly south or north: enter its origin after it explodes, then retreat farther behind the boss without guessing all the front arrows."
+    },
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p7",
+    "id": "dsr-p7-pre-towers",
+    "match": {
+      "tc": [
+        "死亡輪迴劍 1・換坦面向準備",
+        "死亡輪迴劍 2・換坦面向準備",
+        "死亡輪迴劍 3・換坦面向準備"
+      ],
+      "en": [
+        "Akh Morn's Edge 1 · Tank swap and facing setup",
         "Akh Morn's Edge 2 · Tank swap and facing setup",
-        "Pre-exaflare · facing setup 3",
-        "Akh Morn's Edge 3 · Tank swap and facing setup",
+        "Akh Morn's Edge 3 · Tank swap and facing setup"
+      ]
+    },
+    "tc": {
+      "observe": "地火後接完兩刀了，看這輪指定換坦的人和目前王頭的位置。",
+      "why": "雙坦先留在王正面的同一方向，指定坦克按 Q 換仇恨，等讀條鎖定面向才去各自的塔。三座塔會依王的前後左右出現；如果現在就跑到背後，可能讓王轉向，塔的位置便不是你原本預期的方向。"
+    },
+    "en": {
+      "observe": "The two Trinity hits after exaflares are done. Identify the tank assigned to swap and where the boss is facing now.",
+      "why": "Both tanks stay on the current front axis; the assigned tank uses Q to swap enmity before the cast locks facing. Only then move to your assigned tower. The three towers are placed relative to the boss, so moving behind too early can turn him and shift their expected positions."
+    },
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p7",
+    "id": "dsr-p7-pre-giga",
+    "match": {
+      "tc": [
+        "隕石前・換坦面向準備"
+      ],
+      "en": [
+        "Pre-Gigaflare · tank swap and facing setup"
+      ]
+    },
+    "tc": {
+      "observe": "死亡輪迴後接完兩刀了！確認下一位主仇恨和牠現在的位置，這次的面向跟隕石有關。",
+      "why": "指定坦克保持目前的方位，按 Q 換坦，等讀條鎖定王頭方向；不必特地拉正北或正南。隕石出現後才看第一顆爆心和火冰刀，往離首顆爆心遠又躲得到刀的位置走。"
+    },
+    "en": {
+      "observe": "The two Trinity hits after Akh Morn are done. Identify the next tank with top enmity and that tank’s current position. This facing determines the meteor layout.",
+      "why": "The assigned tank holds the current position and uses Q to swap before facing locks; there is no need to reposition to north or south. Once the meteors appear, identify the first impact and the fire/ice sword, then move far from that impact while remaining sword-safe."
+    },
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
+  },
+  {
+    "raid": "dsr",
+    "phase": "p7",
+    "id": "dsr-p7-pre-enrage",
+    "match": {
+      "tc": [
+        "時間切前・面向準備"
+      ],
+      "en": [
         "Pre-enrage · facing setup"
       ]
     },
     "tc": {
-      "observe": "王頭朝哪邊？牠會朝主仇恨所在的位置轉，不是照那位玩家的角色自己面朝哪裡。",
-      "why": "地火前讓王朝正北或正南，需要換坦就在讀條方向固定前完成。最後時間切前兩刀之後保持現在主坦，不再換。其他人依王真正的前方、後方判斷方向。"
+      "observe": "第三輪死亡輪迴後的兩刀已經結束，接下來是時間切，不是隕石。看現任主坦的位置和王頭。",
+      "why": "這次不用換坦，讓現任主坦保持方位直到讀條開始。三座獻祭塔會依鎖定的王面向出現；等塔出現後才按照本輪分工進塔，沒有輪到你就留在塔外輸出。"
     },
     "en": {
-      "observe": "The boss follows top enmity’s position, not that player’s character facing.",
-      "why": "Establish north/south facing before exaflares and complete assigned swaps before the cast locks. After the final two Trinity hits, retain current top enmity for the enrage towers; navigate relative to boss facing."
+      "observe": "The final two Trinity hits after the third Akh Morn are over. Enrage comes next, not meteors. Look at the current active tank’s position and boss facing.",
+      "why": "Do not swap tanks this time. Keep the active tank in position until the cast begins. Sacrifice towers follow that locked facing; once they appear, only enter your assigned tower if it is your turn, otherwise stay out and keep attacking."
     },
     "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide."
   },
@@ -1918,12 +1978,12 @@
       ]
     },
     "tc": {
-      "observe": "找三座塔，再看紅刀還是藍刀。第一下塔傷害與刀幾乎同時到；塔之後會繼續打。第二、三輪可能採 116。",
-      "why": "第一下要站在自己塔內、同時是刀打不到的地方。之後留在塔內。332 是 3、3、2 人，116 是 1、1、6 人；116 兩個坦克各單吃一塔，一位開足減傷、一位開無敵。兩套不能混用。 332：王左前紅塔 H1/D1/D3，右前紅塔 H2/D2/D4，王背後藍塔雙坦。本站繁中 116：六非坦左前紅塔；第二輪 ST 右前全減、MT 後塔無敵，第三輪反過來。這是本站約定，不是所有野團通用。"
+      "observe": "看三座塔，這輪是 332：前方各三人、後方兩坦。再看紅刀還是藍刀；第一下塔傷害與刀幾乎同時到，塔之後會繼續打。",
+      "why": "第一下要站進自己塔內、同時待在刀打不到的地方。首擊後仍留在塔內。王左前紅塔 H1/D1/D3，右前紅塔 H2/D2/D4，王背後藍塔雙坦；後塔傷害更重，所以由兩坦分攤。按王實際面向找塔，不是固定看場地北。"
     },
     "en": {
-      "observe": "Three towers receive repeated hits, and the first overlaps the red/blue sword. Later cycles may use 116.",
-      "why": "Start in the intersection of your tower and sword-safe area, then stay in the tower. 332 and 116 have different counts; in 116 tanks take separate towers with mitigation/invulnerability."
+      "observe": "This round uses 3-3-2: three players in each front tower and two tanks in the rear. Check the red or blue sword too; the first tower hit overlaps the sword, and the towers keep hitting afterward.",
+      "why": "Start inside both your assigned tower and the sword-safe area; stay in your tower afterward. Boss-relative front-left: H1/D1/D3; front-right: H2/D2/D4; rear blue tower: both tanks, because it deals heavier damage. Use the actual boss facing, not fixed arena north."
     },
     "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide.",
     "diagrams": [
@@ -1931,24 +1991,115 @@
         "path": "guides/dsr/images/p7-towers.svg",
         "tc": {
           "alt": "死亡輪迴劍 332：前側兩座紅塔各三人、後方藍塔雙坦",
-          "caption": "【332】依王實際面向分前後；圖僅畫王面北的三組。若此輪採 116，應使用另一張圖，兩套人數不可混。"
+          "caption": "【本輪 332】王面北的範例；左右前紅塔各三人，後方藍塔雙坦。依王實際面向旋轉。"
         },
         "en": {
           "alt": "Akh Morn’s Edge 3-3-2: two forward red towers and rear two-tank blue tower",
-          "caption": "3-3-2 ONLY. Follow the actual boss facing; the shown layout faces north. If this round uses 1-1-6, use that diagram instead; do not mix tower counts."
+          "caption": "THIS ROUND: 3-3-2. The example faces north: three per front red tower, both tanks in the rear blue tower. Rotate with the actual boss facing."
         }
-      },
+      }
+    ]
+  },
+  {
+    "raid": "dsr",
+    "phase": "p7",
+    "id": "dsr-p7-towers-116-2",
+    "match": {
+      "tc": [
+        "死亡輪迴劍 2・準備",
+        "死亡輪迴劍 2・第 1 擊與火冰刀",
+        "死亡輪迴劍 2・第 2 擊",
+        "死亡輪迴劍 2・第 3 擊",
+        "死亡輪迴劍 2・第 4 擊",
+        "死亡輪迴劍 2・第 5 擊",
+        "死亡輪迴劍 2・第 6 擊"
+      ],
+      "en": [
+        "Akh Morn's Edge 2 · Setup",
+        "Akh Morn's Edge 2 · First hit and fire/ice sword",
+        "Akh Morn's Edge 2 · No. 2 hit",
+        "Akh Morn's Edge 2 · No. 3 hit",
+        "Akh Morn's Edge 2 · No. 4 hit",
+        "Akh Morn's Edge 2 · No. 5 hit",
+        "Akh Morn's Edge 2 · No. 6 hit"
+      ]
+    },
+    "tc": {
+      "observe": "這是第 2 輪 116，三座塔分成六人、一人、一人，不是第一輪的 332。第一下塔傷害和火冰刀幾乎同時到，注意紅刀出、藍刀進。",
+      "why": "六名非坦同去王左前紅塔；ST 到王右前紅塔全減，MT 到王背後藍塔開無敵。第一下站在自己塔內又躲得到刀的位置，之後留在塔中。後塔傷害較重，所以交給無敵坦；本站這輪約定不是所有野團通用。"
+    },
+    "en": {
+      "observe": "This is round 2 using 1-1-6: six players share one tower and one player takes each other tower, not the first round’s 3-3-2. The first tower hit and sword overlap: red out, blue in.",
+      "why": "All six non-tanks share the boss-relative front-left red tower; ST takes front-right with full mitigation; MT takes the rear blue tower with invulnerability. Start inside your tower and the sword-safe area, then stay inside. The rear tower hits harder, which is why the invulnerable tank takes it. This is this trainer’s convention, not universal."
+    },
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
       {
         "path": "guides/dsr/images/p7-116.svg",
         "tc": {
           "alt": "死亡輪迴劍 116：六非坦、全減坦、無敵坦示意",
-          "caption": "【116】六非坦同塔、另一前塔全減坦、後藍塔無敵坦；依當前王面向調整。只有本輪選 116 才參照這張。"
+          "caption": "【第 2 輪 116】王左前紅塔六非坦、右前紅塔 ST 全減、後藍塔 MT 無敵。依實際王面向旋轉；這是本站約定。"
         },
         "en": {
           "alt": "Akh Morn’s Edge 1-1-6: six non-tanks, full-mitigation tank and invulnerability tank",
-          "caption": "1-1-6 ONLY. Six non-tanks share one forward tower, the full-mitigation tank takes the other, and the invulnerability tank takes the rear tower. Rotate with the actual facing."
+          "caption": "ROUND 2 (1-1-6): six non-tanks front-left, ST front-right with full mitigation, MT rear blue tower with invulnerability. Rotate with actual facing. This is this trainer’s convention."
         }
       }
+    ],
+    "variants": [
+      "tw-pf"
+    ]
+  },
+  {
+    "raid": "dsr",
+    "phase": "p7",
+    "id": "dsr-p7-towers-116-3",
+    "match": {
+      "tc": [
+        "死亡輪迴劍 3・準備",
+        "死亡輪迴劍 3・第 1 擊與火冰刀",
+        "死亡輪迴劍 3・第 2 擊",
+        "死亡輪迴劍 3・第 3 擊",
+        "死亡輪迴劍 3・第 4 擊",
+        "死亡輪迴劍 3・第 5 擊",
+        "死亡輪迴劍 3・第 6 擊",
+        "死亡輪迴劍 3・第 7 擊"
+      ],
+      "en": [
+        "Akh Morn's Edge 3 · Setup",
+        "Akh Morn's Edge 3 · First hit and fire/ice sword",
+        "Akh Morn's Edge 3 · No. 2 hit",
+        "Akh Morn's Edge 3 · No. 3 hit",
+        "Akh Morn's Edge 3 · No. 4 hit",
+        "Akh Morn's Edge 3 · No. 5 hit",
+        "Akh Morn's Edge 3 · No. 6 hit",
+        "Akh Morn's Edge 3 · No. 7 hit"
+      ]
+    },
+    "tc": {
+      "observe": "這是第 3 輪 116，三座塔分成六人、一人、一人，不是第一輪的 332。第一下塔傷害和火冰刀幾乎同時到，注意紅刀出、藍刀進。",
+      "why": "六名非坦同去王左前紅塔；MT 到王右前紅塔全減，ST 到王背後藍塔開無敵。第一下站在自己塔內又躲得到刀的位置，之後留在塔中。後塔傷害較重，所以交給無敵坦；本站這輪約定不是所有野團通用。"
+    },
+    "en": {
+      "observe": "This is round 3 using 1-1-6: six players share one tower and one player takes each other tower, not the first round’s 3-3-2. The first tower hit and sword overlap: red out, blue in.",
+      "why": "All six non-tanks share the boss-relative front-left red tower; MT takes front-right with full mitigation; ST takes the rear blue tower with invulnerability. Start inside your tower and the sword-safe area, then stay inside. The rear tower hits harder, which is why the invulnerable tank takes it. This is this trainer’s convention, not universal."
+    },
+    "source": "src/content/raids/dsr/guide/p7.md; https://ffxiv.tuufless.com/elemental/dsr/07_dragonking_thordan; cactbot/BossMod source links in guide.",
+    "diagrams": [
+      {
+        "path": "guides/dsr/images/p7-116.svg",
+        "tc": {
+          "alt": "死亡輪迴劍 116：六非坦、全減坦、無敵坦示意",
+          "caption": "【第 3 輪 116】王左前紅塔六非坦、右前紅塔 MT 全減、後藍塔 ST 無敵。依實際王面向旋轉；這是本站約定。"
+        },
+        "en": {
+          "alt": "Akh Morn’s Edge 1-1-6: six non-tanks, full-mitigation tank and invulnerability tank",
+          "caption": "ROUND 3 (1-1-6): six non-tanks front-left, MT front-right with full mitigation, ST rear blue tower with invulnerability. Rotate with actual facing. This is this trainer’s convention."
+        }
+      }
+    ],
+    "variants": [
+      "tw-pf"
     ]
   },
   {

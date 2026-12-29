@@ -260,25 +260,44 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   }, []);
 
   useEffect(() => {
-    // The compact 1211 wrapper has just enough height for the whole square
-    // arena. Browser scroll-to-click on its original Start/Retry can leave
-    // the north or south edge outside the frame. Reveal only on fullscreen
-    // entry and those explicit actions, never during movement.
+    // Browser scroll-to-click on the original 1211 Start/Retry can leave
+    // the arena edges or touch controls outside the compact fullscreen frame.
+    // Reveal only on fullscreen entry and those explicit actions, never during movement.
     if (raid.id !== "tea" || phase.id !== "p15") return;
     const frame = iframeRef.current;
     if (!frame) return;
     let childDocument: Document | null = null;
     let raf = 0;
     const reveal = () => {
-      if (document.fullscreenElement !== shellRef.current ||
-          !window.matchMedia("(orientation:landscape) and (max-height:519px) and (max-width:1100px)").matches) return;
+      if (document.fullscreenElement !== shellRef.current) return;
+      const portrait = window.matchMedia("(orientation:portrait) and (max-width:360px) and (max-height:650px)").matches;
+      if (!portrait && !window.matchMedia("(orientation:landscape) and (max-height:519px) and (max-width:1100px)").matches) return;
       try {
         const child = frame.contentWindow;
         const canvas = frame.contentDocument?.querySelector("canvas");
         if (!child || !canvas) return;
         const rect = canvas.getBoundingClientRect();
         if (rect.height <= 0 || rect.height > child.innerHeight + 1) return;
-        const y = rect.top < -1 ? rect.top : rect.bottom > child.innerHeight + 1 ? rect.bottom - child.innerHeight : 0;
+        let bottom = rect.bottom;
+        if (portrait) {
+          for (const controls of frame.contentDocument?.querySelectorAll(".tea-touch, .tea-touch-skills") ?? []) {
+            const bounds = controls.getBoundingClientRect();
+            if (bounds.height > 0) bottom = Math.max(bottom, bounds.bottom);
+          }
+          // Do not sacrifice the board on an unusually tiny viewport if the
+          // board and both rows cannot fit together.
+          const span = bottom - rect.top;
+          if (span <= child.innerHeight + 1) {
+            // Leave room for the status line to wrap once the first mechanic
+            // is displayed, rather than pinning skill buttons to the bottom.
+            const targetTop = Math.max(0, Math.min(24, child.innerHeight - span - 24));
+            const y = rect.top - targetTop;
+            if (Math.abs(y) > 1) child.scrollBy({ top: y, behavior: "instant" });
+            return;
+          }
+          bottom = rect.bottom;
+        }
+        const y = rect.top < -1 ? rect.top : bottom > child.innerHeight + 1 ? bottom - child.innerHeight : 0;
         if (Math.abs(y) > 1) child.scrollBy({ top: y, behavior: "instant" });
       } catch { /* same-origin guard */ }
     };

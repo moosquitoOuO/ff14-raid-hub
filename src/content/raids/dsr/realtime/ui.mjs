@@ -52,13 +52,14 @@ function renderStatus(step){
  const assistance=coach.enabled||$('hints').checked;
  const values=roles.map(k=>Number.isFinite(step.lockAt?.[k])&&t>=step.lockAt[k]?'凍結・無法移動':(!assistance?step.challengeStatus?.[k]:undefined)??step.statusAt?.(mem,k,step,t)??step.status?.[k]??(step.marks?.includes(k)?'點名':'—'));
  const sign=JSON.stringify([hero,...values]);
+ const title=assistance?step.name:(step.challengeName??step.name);
+ if($('mechanic').textContent!==title)$('mechanic').textContent=title;
  if(sign!==partyStatusSignature){partyStatusSignature=sign;$('partyStatus').replaceChildren(...roles.map((k,i)=>{const chip=document.createElement('span');chip.className='actor'+(k===hero?' is-you':'');const b=document.createElement('b');b.textContent=k+(k===hero?' · 你':'');chip.append(b,document.createTextNode(String(values[i])));return chip;}));}
  $('status').textContent=(values[roles.indexOf(hero)]==='—'?'':String(values[roles.indexOf(hero)]))+(step.cue&&(!step.cueTeachOnly||assistance)?'　'+step.cue:'');
 }
 function ss(){
  if(state==='ready'){coach.reset();lastCoachIndex=-1;lastCoachTime=-Infinity;}
  const step=phase.steps[index];
- $('mechanic').textContent=step.name;
  renderStatus(step);
  $('start').disabled=state==='running'||coach.paused;$('readyOverlay').hidden=state!=='ready';
  const a=step.action,enabled=step.action?.roles?.includes(hero);

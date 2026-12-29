@@ -783,9 +783,10 @@ html[data-theme="light"] .sim-editorial-shell :is(.sim-toolbar-group:last-child,
 @media(max-width:600px){.log-select-grid{grid-template-columns:1fr;}.log-event{grid-template-columns:3.5rem minmax(0,1fr) 3rem; gap:5px; padding-inline:0;}.log-event small{font-size:.65rem;}.log-metrics div{padding:9px;}.log-private{padding:12px;}}
 .log-workshop-section {margin-block:30px;}
 
-/* In short-landscape 1211 fullscreen, keep the exit control but reclaim the
-   phase-navigation rows. They remain available immediately on exiting. */
-@media (orientation:landscape) and (max-height:519px) and (max-width:1100px) {
+/* In short-landscape or small portrait 1211 fullscreen, keep the exit control
+   but reclaim phase-navigation rows. They remain available on exiting. */
+@media (orientation:landscape) and (max-height:519px) and (max-width:1100px),
+       (orientation:portrait) and (max-width:360px) and (max-height:650px) {
   .sim-editorial-shell .sim-shell[data-compact-1211="true"]:fullscreen .phase-navigation--simulator,
   .sim-editorial-shell .sim-shell[data-compact-1211="true"]:fullscreen .sim-toolbar-group:first-child > :not(.sim-phase-title),
   .sim-editorial-shell .sim-shell[data-compact-1211="true"]:fullscreen .sim-toolbar-group:last-child > :not(button) {
@@ -795,4 +796,14 @@ html[data-theme="light"] .sim-editorial-shell :is(.sim-toolbar-group:last-child,
     padding: 3px 10px; gap: 4px; flex-wrap: nowrap;
   }
   .sim-editorial-shell .sim-shell[data-compact-1211="true"]:fullscreen .sim-toolbar-group:last-child { flex: none; }
+}
+
+/* Keep the small-portrait title and exit action on one accessible row. */
+@media (orientation:portrait) and (max-width:360px) and (max-height:650px) {
+  .sim-editorial-shell .sim-shell[data-compact-1211="true"]:fullscreen .sim-toolbar-group:first-child {
+    width: auto; flex: 1 1 auto;
+  }
+  .sim-editorial-shell .sim-shell[data-compact-1211="true"]:fullscreen .sim-toolbar-group:last-child {
+    width: auto;
+  }
 }
