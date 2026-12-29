@@ -82,7 +82,7 @@ export function realtimeLesson({raid,phase,step,index=0,t=0,elapsed=0,pos,mem={}
  if(!sliding&&!locked&&Number.isFinite(step.facing?.[hero]))lines.push('面向'+direction(step.facing[hero])+'，用原地轉向按鍵調整。');
  if(step.action?.roles?.includes(hero)&&!Number.isFinite(mem.action?.[hero])){
   const a=step.action;
-  lines.push((Number.isFinite(a.window)?'距判定 '+a.window+' 秒內':'依當次讀條時機')+'使用 Q：'+(a.label||'機制技能')+'。');
+  lines.push((Number.isFinite(a.window)?'距判定 '+Number(a.window.toFixed(2))+' 秒內':'依當次讀條時機')+'使用 Q：'+(a.label||'機制技能')+'。');
  }
  if(step.cue)lines.push(step.cue);
  else{

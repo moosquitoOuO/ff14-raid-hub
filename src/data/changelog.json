@@ -1,5 +1,12 @@
 [
   {
+    "id": "daily-dsr-p7-lesson-1211-small-mobile-20261229",
+    "date": "2026-12-29",
+    "category": "fix",
+    "tc": "絕龍詩 P7 教學依地火、死亡輪迴劍、隕石與時間切的當前判定分開講解，讓玩家理解面向、站位及原因；繁中 PF 第二、三輪塔使用實際 116 分工與圖解，Elemental 和第一輪仍使用 332。教學技能時間顯示去除浮點尾數。2D 挑戰模式三劍一體不再提前顯示指定接刀者，保留教學提示及判定結果。1211 2D 小型直向手機全螢幕精簡外層操作列，讓完整場地與觸控按鍵同時可見；退出後恢復階段導覽，不變更原有機制。",
+    "en": "Separate DSR P7 coaching for Exaflare’s Edge, Akh Morn’s Edge, Gigaflare’s Edge and enrage to explain the current facing, positioning and rationale. Show the applicable 116 diagram and role assignments for Taiwan PF rounds two and three; retain 332 for Elemental and round one. Format displayed action-window decimals without changing timing. Hide advance Trinity soaker assignments in 2D challenge mode while preserving teaching and resolved feedback. Compact 1211 2D fullscreen on small portrait phones so the entire arena and touch controls remain visible, with navigation restored on exit and original mechanics unchanged."
+  },
+  {
     "id": "daily-guide-fullscreen-20261228",
     "date": "2026-12-28",
     "category": "fix",

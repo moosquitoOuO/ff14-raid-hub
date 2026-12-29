@@ -161,7 +161,7 @@ function trinity(who,face,sec,order,frontTank=null){
  if(frontTank){const other=frontTank==='MT'?'ST':'MT';p[frontTank]=[0,order===1?-2.4:-10];if(order===1)p[who]=[0,1.3];else p[other]=[0,-5.5];}
  const targets=byRole(k=>rotate(p[k],face));
  const nearest=(pos)=>N.slice().sort((a,b)=>dist(pos[a],C)-dist(pos[b],C))[0];
- return motionStep('三劍一體・'+who,sec,targets,{cue:`第 ${order} 次 Trinity`,status:{[who]:'本次最近接刀'},props:[prop(rotate([0,-4],face),'面向','#bed6fa')],custom:(pos)=>{
+ return motionStep('三劍一體・'+who,sec,targets,{challengeName:'三劍一體',cue:`第 ${order} 次 Trinity`,status:{[who]:'本次最近接刀'},challengeStatus:{[who]:'—'},props:[prop(rotate([0,-4],face),'面向','#bed6fa')],custom:(pos)=>{
  const n=nearest(pos);let result=n===who?[]:[fail(n,'最近接刀者錯誤'),fail(who,'未接到指定普攻')];
  if(frontTank){const frontRoles=order===1?[frontTank]:T;for(const k of frontRoles){const [x,y]=rotate(pos[k],-face),depth=-y;if(depth<(order===1?1.6:4.2)||Math.abs(x)>depth*Math.tan(Math.PI/15))result.push(fail(k,'地火後接刀須維持王朝正北／正南，準備下一輪三塔'));}}
  for(const k of [...T,n])for(const j of roles)if(j!==k&&dist(pos[j],pos[k])<3)result.push(fail(j,'三重普攻範圍重疊'));

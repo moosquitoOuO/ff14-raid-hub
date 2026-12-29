@@ -1,4 +1,4 @@
-// Generated from canonical dsr 2D ui.mjs SHA256 53d951f30bf20d6fd1381f23d7f1c740ca70bd8b1491023a0a74204c5dfef670
+// Generated from canonical dsr 2D ui.mjs SHA256 2aa7b0b355802f50200be66620f7592ff1ebb9ab2f51a2eaeb7a15c958edf918
 // Run node scripts/workshop/generate-dsr-top-3d-engines.mjs [--check].
 import {roles,dist,resolve} from '../../sims/dsr/rules.mjs';
 import {getPhases} from '../../sims/dsr/phases.mjs';

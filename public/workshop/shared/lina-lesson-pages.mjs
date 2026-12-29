@@ -17,8 +17,11 @@ export function lessonRoute(path,phase=''){
 const normalize=s=>String(s??'').normalize('NFKC').toLocaleLowerCase();
 export function selectLesson(rows,route,locale,identity){
  if(!route||!Array.isArray(rows))return null;
- const fields=(Array.isArray(identity)?identity:[identity]).map(normalize),candidates=rows.filter(row=>row?.raid===route.raid&&row?.phase===route.phase&&row[locale]?.observe&&row[locale]?.why&&row.source);
- for(const text of fields){const specific=candidates.find(row=>Array.isArray(row.match?.[locale])&&row.match[locale].some(s=>s&&text.includes(normalize(s))));if(specific)return specific;}
+ const fields=(Array.isArray(identity)?identity:[identity]).map(normalize),candidates=rows.filter(row=>row?.raid===route.raid&&row?.phase===route.phase&&row[locale]?.observe&&row[locale]?.why&&row.source&&(!row.variants||row.variants.includes(route.variant)));
+ for(const text of fields){
+  const matches=candidates.filter(row=>Array.isArray(row.match?.[locale])&&row.match[locale].some(s=>s&&text.includes(normalize(s))));
+  const specific=matches.find(row=>row.variants)||matches[0];if(specific)return specific;
+ }
  return candidates.find(row=>Array.isArray(row.match?.[locale])&&row.match[locale].length===0)||null;
 }
 // Only canonical, bundled guide assets under the matched raid/phase. Resolve
@@ -170,7 +173,10 @@ export function createLessonHistory(){
 }
 function currentRoute(){
  const phase=document.querySelector('select#phase')?.value||new URLSearchParams(location.search).get('phase')||'';
- return lessonRoute(location.pathname,phase);
+ const route=lessonRoute(location.pathname,phase);
+ // Read the trainer's actual selected strategy; never infer it from locale.
+ if(route?.raid==='dsr'&&route.phase==='p7')return {...route,variant:document.querySelector('select#variant')?.value};
+ return route;
 }
 function fetchFamily(family){
  if(!loaders.has(family)){
