@@ -1,0 +1,74 @@
+/* Portal fullscreen only: preserve the original arena's square canvas and
+   engine-backed touch targets. Settings and status remain scrollable. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 519px) and (min-width: 480px) and (max-width: 1100px) {
+  body[data-tea-native="ready"][data-tea-shell="p15"] .sim-main {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body[data-tea-native="ready"][data-tea-shell="p15"] .arena-col {
+    display: grid !important;
+    grid-template-columns: minmax(0, min(calc(100dvh - 16px), 52%)) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  body[data-tea-native="ready"][data-tea-shell="p15"] .arena-stage {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+  body[data-tea-native="ready"][data-tea-shell="p15"] .arena-box {
+    width: 100% !important;
+  }
+  body[data-tea-native="ready"][data-tea-shell="p15"] .side-dock {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+  body[data-tea-native="ready"][data-tea-shell="p15"] .tea-mobile-current {
+    display: block !important;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin: 0 !important;
+    color: var(--tea-accent);
+    font-size: .8rem;
+    line-height: 1.35;
+  }
+  body[data-tea-native="ready"][data-tea-shell="p15"] .tea-touch {
+    grid-column: 2;
+    grid-row: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-self: center;
+    max-width: none;
+  }
+  body[data-tea-native="ready"][data-tea-shell="p15"] .tea-touch button:nth-last-child(-n+2) {
+    grid-column: span 2;
+  }
+  body[data-tea-native="ready"][data-tea-shell="p15"] .tea-touch-skills {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .4rem;
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+  }
+  body[data-tea-native="ready"][data-tea-shell="p15"] .tea-touch-skills button {
+    min-height: 44px;
+    padding: .3rem;
+    color: var(--tea-ink);
+    background: var(--tea-panel);
+    border: 1px solid var(--tea-border);
+  }
+  /* The setup/settings are above the arena; the ready card must fit the
+     smaller board without hiding its Start action. */
+  body[data-tea-native="ready"][data-tea-shell="p15"] .ready-overlay {
+    padding: .45rem !important;
+    gap: .25rem !important;
+  }
+  body[data-tea-native="ready"][data-tea-shell="p15"] .ready-overlay .keys {
+    display: none;
+  }
+}
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 600px) {
+  body[data-tea-native="ready"][data-tea-shell="p15"] .arena-box {
+    width: min(100%, 560px, max(220px, calc(100dvh - 190px))) !important;
+  }
+}

@@ -5,6 +5,7 @@ import { phaseFeedbackPath } from "../pages/FeedbackPage";
 import { livePhases, type PhaseDefinition, type RaidDefinition } from "../data/raids";
 import { PhaseNavigation, phaseDestination } from "./PhaseNavigation";
 import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
+import tea1211TouchFullscreen from "../styles/tea-1211-touch-fullscreen.css?raw";
 
 type SimulatorHostProps = {
   raid: RaidDefinition;
@@ -267,10 +268,21 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
     const frame = iframeRef.current;
     if (!frame) return;
     let childDocument: Document | null = null;
+    let touchStyle: HTMLStyleElement | null = null;
     let raf = 0;
+    const syncTouchStyle = () => {
+      touchStyle?.remove();
+      touchStyle = null;
+      if (!childDocument || document.fullscreenElement !== shellRef.current) return;
+      touchStyle = childDocument.createElement("style");
+      touchStyle.textContent = tea1211TouchFullscreen;
+      childDocument.head.append(touchStyle);
+    };
     const reveal = () => {
       if (document.fullscreenElement !== shellRef.current) return;
-      const portrait = window.matchMedia("(orientation:portrait) and (max-width:360px) and (max-height:650px)").matches;
+      const touch = window.matchMedia("(pointer:coarse)").matches;
+      const portrait = window.matchMedia("(orientation:portrait) and (max-width:360px) and (max-height:650px)").matches ||
+        (touch && window.matchMedia("(orientation:portrait) and (max-width:600px)").matches);
       if (!portrait && !window.matchMedia("(orientation:landscape) and (max-height:519px) and (max-width:1100px)").matches) return;
       try {
         const child = frame.contentWindow;
@@ -279,7 +291,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
         const rect = canvas.getBoundingClientRect();
         if (rect.height <= 0 || rect.height > child.innerHeight + 1) return;
         let bottom = rect.bottom;
-        if (portrait) {
+        if (portrait || touch) {
           for (const controls of frame.contentDocument?.querySelectorAll(".tea-touch, .tea-touch-skills") ?? []) {
             const bounds = controls.getBoundingClientRect();
             if (bounds.height > 0) bottom = Math.max(bottom, bounds.bottom);
@@ -290,7 +302,8 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
           if (span <= child.innerHeight + 1) {
             // Leave room for the status line to wrap once the first mechanic
             // is displayed, rather than pinning skill buttons to the bottom.
-            const targetTop = Math.max(0, Math.min(24, child.innerHeight - span - 24));
+            const margin = portrait ? 24 : 4;
+            const targetTop = Math.max(0, Math.min(margin, child.innerHeight - span - margin));
             const y = rect.top - targetTop;
             if (Math.abs(y) > 1) child.scrollBy({ top: y, behavior: "instant" });
             return;
@@ -305,6 +318,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => { raf = requestAnimationFrame(reveal); });
     };
+    const onFullscreen = () => { syncTouchStyle(); scheduleReveal(); };
     const onAction = (event: MouseEvent) => {
       const target = event.target as Element | null;
       if (target?.closest?.(".ready-overlay button, #tea-start, #tea-retry")) scheduleReveal();
@@ -313,15 +327,20 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
       childDocument?.removeEventListener("click", onAction, true);
       try { childDocument = frame.contentDocument; } catch { childDocument = null; }
       childDocument?.addEventListener("click", onAction, true);
+      syncTouchStyle();
     };
     frame.addEventListener("load", connect);
-    document.addEventListener("fullscreenchange", scheduleReveal);
+    document.addEventListener("fullscreenchange", onFullscreen);
+    const onResize = () => { if (window.matchMedia("(pointer:coarse)").matches) scheduleReveal(); };
+    window.addEventListener("resize", onResize);
     connect();
     return () => {
       cancelAnimationFrame(raf);
       childDocument?.removeEventListener("click", onAction, true);
       frame.removeEventListener("load", connect);
-      document.removeEventListener("fullscreenchange", scheduleReveal);
+      document.removeEventListener("fullscreenchange", onFullscreen);
+      window.removeEventListener("resize", onResize);
+      touchStyle?.remove();
     };
   }, [raid.id, phase.id, iframeSrc]);
 

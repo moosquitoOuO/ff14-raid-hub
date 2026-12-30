@@ -1,5 +1,12 @@
 [
   {
+    "id": "1211-touch-fullscreen-landscape-20261230",
+    "date": "2026-12-30",
+    "category": "fix",
+    "tc": "1211 2D 手機全螢幕橫向調整為場地與觸控操作並排，直向也會調整場地大小，讓移動、轉身、防擊退和疾跑八個按鈕同時可用；設定與詳細紀錄仍可捲動，退出後恢復階段導覽。原始機制與桌面鍵盤操作維持不變。",
+    "en": "Lay out the 1211 2D arena and touch pad side by side in phone landscape fullscreen; adapt the portrait arena size so all eight movement, turning, knockback immunity and sprint controls remain reachable together. Settings and detailed logs remain scrollable, and exit restores phase navigation. Original mechanics and desktop keyboard controls are unchanged."
+  },
+  {
     "id": "daily-dsr-p7-lesson-1211-small-mobile-20261229",
     "date": "2026-12-29",
     "category": "fix",
