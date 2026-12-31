@@ -6,6 +6,7 @@ import { livePhases, type PhaseDefinition, type RaidDefinition } from "../data/r
 import { PhaseNavigation, phaseDestination } from "./PhaseNavigation";
 import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 import tea1211TouchFullscreen from "../styles/tea-1211-touch-fullscreen.css?raw";
+import realtimeTouchFullscreen from "../styles/realtime-touch-fullscreen.css?raw";
 
 type SimulatorHostProps = {
   raid: RaidDefinition;
@@ -63,6 +64,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   const [focused, setFocused] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const navigate = useNavigate();
+  const compactRealtime = (raid.id === "dsr" && phase.id === "p7") || (raid.id === "m9s" && phase.id === "p1");
   const phases = livePhases(raid).filter((item) => item.simulator || item.guide);
   const simulatorSrc = phase.simulator?.src ?? "";
   const themeForSrcRef = useRef(theme);
@@ -344,6 +346,61 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
     };
   }, [raid.id, phase.id, iframeSrc]);
 
+  useEffect(() => {
+    // These two portal entries share the original real-time canvas controls.
+    // Scope presentation to their touch fullscreen, leaving standalone and
+    // desktop play, other phases, and all mechanic handlers untouched.
+    if (!compactRealtime) return;
+    const frame = iframeRef.current;
+    if (!frame) return;
+    const compact = window.matchMedia("(pointer:coarse) and (orientation:portrait) and (max-width:600px), (pointer:coarse) and (orientation:landscape) and (max-height:519px) and (min-width:480px) and (max-width:1100px)");
+    let doc: Document | null = null;
+    let style: HTMLStyleElement | null = null;
+    let raf = 0;
+    const scheduleReveal = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        raf = requestAnimationFrame(() => {
+          if (!style?.isConnected || doc?.querySelector<HTMLElement>("#mentor2d-card")?.hidden === false) return;
+          frame.contentWindow?.scrollTo({ top: 0, behavior: "instant" });
+        });
+      });
+    };
+    const sync = () => {
+      style?.remove();
+      style = null;
+      if (!doc || document.fullscreenElement !== shellRef.current || !compact.matches) return;
+      style = doc.createElement("style");
+      style.textContent = realtimeTouchFullscreen;
+      doc.head.append(style);
+      // The play area now precedes setup; browser scroll-to-click must not
+      // strand it offscreen. Let a newly opened teaching card take priority.
+      scheduleReveal();
+    };
+    const onAction = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      if (target?.closest?.("#start, #restart, #overlayStart")) scheduleReveal();
+    };
+    const connect = () => {
+      doc?.removeEventListener("click", onAction, true);
+      try { doc = frame.contentDocument; } catch { doc = null; }
+      doc?.addEventListener("click", onAction, true);
+      sync();
+    };
+    connect();
+    frame.addEventListener("load", connect);
+    document.addEventListener("fullscreenchange", sync);
+    compact.addEventListener("change", sync);
+    return () => {
+      cancelAnimationFrame(raf);
+      style?.remove();
+      doc?.removeEventListener("click", onAction, true);
+      frame.removeEventListener("load", connect);
+      document.removeEventListener("fullscreenchange", sync);
+      compact.removeEventListener("change", sync);
+    };
+  }, [compactRealtime, iframeSrc]);
+
   const toggleFullscreen = async () => {
     const node = shellRef.current;
     if (!node) return;
@@ -358,7 +415,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   if (!phase.simulator) return null;
 
   return (
-    <div className="sim-shell" ref={shellRef} data-compact-1211={raid.id === "tea" && phase.id === "p15" ? "true" : undefined}>
+    <div className="sim-shell" ref={shellRef} data-compact-1211={raid.id === "tea" && phase.id === "p15" ? "true" : undefined} data-compact-realtime={compactRealtime ? "true" : undefined}>
       <div className="sim-toolbar">
         <div className="sim-toolbar-group">
           <Link className="ghost-btn sim-desktop-back" to={`/raid/${raid.id}`}>

@@ -1,0 +1,74 @@
+/* Injected only for the DSR P7 and M9S P1 portal's compact touch fullscreen.
+   Keep existing canvases, overlays, buttons and their native event handlers.
+   The complete settings, party state and log remain below the play controls. */
+body > main {
+  display:flex;
+  flex-direction:column;
+  padding:4px;
+  gap:4px;
+}
+body > main > .layout {
+  order:-1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:4px;
+  align-items:start;
+}
+body > main > .layout > div:first-child {
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+}
+body > main .layout > .readout { display:contents; }
+body > main .layout .readout > * {
+  grid-column:1;
+  min-width:0;
+}
+body > main .layout .readout > :is(.face-controls,#face-controls) {
+  order:-3;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+  margin:0;
+  padding:0;
+  border:0;
+}
+body > main .layout .readout > .controls:not(#face-controls) {
+  order:-2;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:stretch;
+  gap:4px;
+  margin:0;
+  padding:0;
+  border:0;
+}
+body > main .layout .readout > #action { order:-1; }
+body > main .layout :is(.mobile,.face-controls,#face-controls,.controls) button,
+body > main .layout #action {
+  min-height:44px;
+  min-width:44px;
+  padding:4px;
+  font-size:.82rem;
+}
+body > main .layout .readout > .controls:not(#face-controls) button { flex:1; }
+body > main .layout .mobile { margin-top:4px; gap:4px; }
+body > main .layout :is(.arena-stage,#arena) {
+  width:min(100%,max(180px,calc(100dvh - 260px)));
+  margin-inline:auto;
+}
+body > main .layout .arena-stage #arena { width:100%; }
+body > main .layout .ready-overlay { padding:.3rem; gap:.3rem; }
+body > main .layout .ready-overlay button { min-height:44px; }
+@media (orientation:landscape) {
+  body > main > .layout {
+    grid-template-columns:minmax(0,min(48%,max(180px,calc(100dvh - 58px)))) minmax(0,1fr);
+  }
+  body > main > .layout > div:first-child { grid-row:1 / span 3; }
+  body > main .layout :is(.arena-stage,#arena) { width:100%; }
+  body > main .layout .readout > :is(.face-controls,#face-controls,.controls,#action) { grid-column:2; }
+  body > main .layout .readout > :is(.face-controls,#face-controls) { grid-row:1; }
+  body > main .layout .readout > .controls:not(#face-controls) { grid-row:2; }
+  body > main .layout .readout > #action { grid-row:3; }
+  body > main .layout .readout > :not(.controls,.face-controls,#action) { grid-column:1 / -1; }
+}
