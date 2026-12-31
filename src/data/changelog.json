@@ -1,5 +1,12 @@
 [
   {
+    "id": "daily-dsr-p7-m9s-p1-mobile-fullscreen-20261231",
+    "date": "2026-12-31",
+    "category": "fix",
+    "tc": "修正絕龍詩 P7 與 M9S P1 的 2D 手機全螢幕：開始或重試時優先顯示完整場地、觸控移動及面向按鈕；橫向將操作並列，設定及詳細紀錄仍可捲動。退出後恢復階段導覽，不變更機制或桌面鍵盤操作。",
+    "en": "Fix DSR P7 and M9S P1 2D phone fullscreen: keep the entire arena, movement and facing controls visible on Start and Retry, with controls beside the arena in landscape. Settings and detailed logs remain scrollable; exiting restores phase navigation. Mechanics and desktop keyboard controls are unchanged."
+  },
+  {
     "id": "tea-p3-3d-phone-mode-label-20261231",
     "date": "2026-12-31",
     "category": "fix",

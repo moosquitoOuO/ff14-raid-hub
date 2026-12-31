@@ -816,3 +816,26 @@ html[data-theme="light"] .sim-editorial-shell :is(.sim-toolbar-group:last-child,
     min-height:44px;
   }
 }
+
+/* Compact only the two confirmed real-time 2D drill entries on touch
+   fullscreen; restore phase navigation automatically on exit. */
+@media (pointer:coarse) and (orientation:portrait) and (max-width:600px),
+       (pointer:coarse) and (orientation:landscape) and (max-height:519px) and (min-width:480px) and (max-width:1100px) {
+  .sim-editorial-shell .sim-shell[data-compact-realtime="true"]:fullscreen .phase-navigation--simulator,
+  .sim-editorial-shell .sim-shell[data-compact-realtime="true"]:fullscreen .sim-toolbar-group:first-child > :not(.sim-phase-title),
+  .sim-editorial-shell .sim-shell[data-compact-realtime="true"]:fullscreen .sim-toolbar-group:last-child > :not(button) {
+    display:none;
+  }
+  .sim-editorial-shell .sim-shell[data-compact-realtime="true"]:fullscreen .sim-toolbar {
+    padding:3px 10px; gap:4px; flex-wrap:nowrap;
+  }
+  .sim-editorial-shell .sim-shell[data-compact-realtime="true"]:fullscreen .sim-toolbar-group:first-child {
+    width:auto; flex:1 1 auto; min-width:0;
+  }
+  .sim-editorial-shell .sim-shell[data-compact-realtime="true"]:fullscreen .sim-toolbar-group:last-child {
+    width:auto; flex:none;
+  }
+  .sim-editorial-shell .sim-shell[data-compact-realtime="true"]:fullscreen .sim-toolbar-group:last-child button {
+    min-height:44px;
+  }
+}
