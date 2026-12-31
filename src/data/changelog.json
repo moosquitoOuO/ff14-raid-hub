@@ -1,5 +1,12 @@
 [
   {
+    "id": "tea-p3-3d-phone-mode-label-20261231",
+    "date": "2026-12-31",
+    "category": "fix",
+    "tc": "絕亞 P3 3D 手機練習設定將模式選單獨立成一列，完整顯示挑戰無提示或教學暫停提示的設定，保留其餘操作及原有機制。",
+    "en": "Give the TEA P3 3D mode selector its own row on phones so challenge (no hints) and tutorial (paused tips) remain fully readable. Other controls and original mechanics remain unchanged."
+  },
+  {
     "id": "1211-touch-fullscreen-landscape-20261230",
     "date": "2026-12-30",
     "category": "fix",
