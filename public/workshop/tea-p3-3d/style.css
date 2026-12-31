@@ -16,3 +16,13 @@ html[data-full=true] .stage-head{font-size:1.15em}html[data-full=true] .coach{fo
   html[data-full=true] .arena-box{width:min(100%,640px,100dvh);margin-inline:auto}
   html[data-full=true] aside{max-height:none;overflow:visible}
 }
+
+/* Keep the selected mode (including its hint policy) legible on phones. */
+@media (max-width:480px) {
+  body[data-tea-editorial="p3-workshop"] > .controls {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  body[data-tea-editorial="p3-workshop"] > .controls > label:has(#mode) { grid-column:1/-1; }
+  body[data-tea-editorial="p3-workshop"] > .controls > label :is(input,select) { width:100%; min-width:0; }
+}
