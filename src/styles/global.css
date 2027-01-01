@@ -2405,3 +2405,11 @@ html[data-private-log="true"] .log-analysis-page * {
   .workshop-game-shell[data-p3-workshop="true"]:fullscreen .workshop-game-toolbar .muted,
   .workshop-game-shell[data-p3-workshop="true"]:fullscreen .workshop-game-toolbar .card-actions>a{display:none!important}
 }
+
+/* FRU P1 portrait touch fullscreen: keep the native facing panel and board
+ * in one viewport; other FRU and landscape/desktop layouts are unchanged. */
+@media(pointer:coarse) and (orientation:portrait) and (max-width:600px){
+  .workshop-game-shell[data-fru-p1-workshop="true"]:fullscreen .workshop-game-toolbar{justify-content:flex-end}
+  .workshop-game-shell[data-fru-p1-workshop="true"]:fullscreen .workshop-game-toolbar .muted,
+  .workshop-game-shell[data-fru-p1-workshop="true"]:fullscreen .workshop-game-toolbar .card-actions>a{display:none!important}
+}

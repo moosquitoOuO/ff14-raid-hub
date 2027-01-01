@@ -1,4 +1,4 @@
-/* Injected only for the DSR P7 and M9S P1 portal's compact touch fullscreen.
+/* Injected only for the DSR P7, M9S P1 and TOP P5 portal's compact touch fullscreen.
    Keep existing canvases, overlays, buttons and their native event handlers.
    The complete settings, party state and log remain below the play controls. */
 body > main {

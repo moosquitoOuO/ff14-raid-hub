@@ -1,5 +1,26 @@
 [
   {
+    "id": "fru-p1-portrait-facing-20270101",
+    "date": "2027-01-01",
+    "category": "fix",
+    "tc": "絕伊甸 P1 3D 在手機直向觸控全螢幕，將原地面向與機制技能面板移到鏡頭工具之前，並縮短外層工具列；完整場地、方向鍵、面向可同時操作，橫向及桌面樣式、判定與職能限制不變。",
+    "en": "FRU P1 3D portrait touch fullscreen now puts the existing facing/mechanic action controls before optional camera tools and compacts the portal toolbar. The arena, movement and facing remain together; landscape, desktop, encounter logic and role gates are unchanged."
+  },
+  {
+    "id": "top-p5-touch-fullscreen-20270101",
+    "date": "2027-01-01",
+    "category": "fix",
+    "tc": "絕歐 P5 2D 手機觸控全螢幕採用既有緊湊即時模擬器版面，將完整場地、方向鍵、面向、暫停與重跑同種子放在同一操作區；設定和隊伍紀錄仍可捲動查看，不改莫古力打法或判定。",
+    "en": "TOP P5 2D opts into the existing compact real-time touch fullscreen layout, keeping the complete arena, movement, facing, pause and retry-same-seed together. Configuration and party records remain scrollable; Moogle encounter logic is unchanged."
+  },
+  {
+    "id": "uwu-p4b-touch-fullscreen-20270101",
+    "date": "2027-01-01",
+    "category": "fix",
+    "tc": "絕神兵 P4B 2D 手機觸控全螢幕開始後將完整方形場地和原本技能（含限時坦克 LB）放在同一操作區；橫向並排顯示，設定及詳細提示仍可捲動查看。原本職能、判定與技能時機不變。",
+    "en": "UWU P4B 2D touch fullscreen keeps the complete square arena and native actions, including timed tank LB, together after Start. Landscape uses a side-by-side play surface; settings and detailed cues remain scrollable. Role availability, rules and action timings are unchanged."
+  },
+  {
     "id": "guide-section-feedback-context-20270101",
     "date": "2027-01-01",
     "category": "fix",

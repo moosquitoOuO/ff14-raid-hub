@@ -33,6 +33,7 @@ const opt=(v,label)=>new Option(label,v);
 export function mountFRU({phaseId}){
  const root=$('fru-root'),q=new URLSearchParams(location.search);
  if(!root)throw Error('Missing FRU workshop mount');
+ root.dataset.fruPhase=phaseId;
  root.innerHTML=`<header><h1 id="title"></h1><p>${L.intro}</p></header>
  <div class="controls">
  <label>${L.role}<select id="role"></select></label><label class="chapter">${L.checkpoint}<select id="checkpoint"></select></label>
