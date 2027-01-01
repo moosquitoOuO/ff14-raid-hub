@@ -26,7 +26,18 @@
     "的": " of ",
     "現在來看「": "Now let’s look at “",
     "」這一步。": "”.",
-    "，現在我們來看": ", now let’s look at "
+    "，現在我們來看": ", now let’s look at ",
+    "北方": "north",
+    "東北方": "northeast",
+    "東方": "east",
+    "東南方": "southeast",
+    "南方": "south",
+    "西南方": "southwest",
+    "西方": "west",
+    "西北方": "northwest",
+    "，請先到場中央小圓圈的": ", please spread to the ",
+    "定位點散開，不是場邊或較大的內圈。": " position on the small central ring, not the outer edge or the larger inner ring.",
+    "請先到場中央小圓圈上的八方點散開，不是場邊或較大的內圈。": "Please spread to your assigned position on the small central ring, not the outer edge or the larger inner ring."
   },
   "keep": {
     "[\\s·・：:｜|、，。！？!?「」的]+": "Chinese-only punctuation/grammar comparison inside the Traditional Chinese spoken observation function, skipped entirely in English.",

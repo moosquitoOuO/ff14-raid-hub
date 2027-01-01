@@ -7,6 +7,7 @@ import { PhaseNavigation, phaseDestination } from "./PhaseNavigation";
 import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 import tea1211TouchFullscreen from "../styles/tea-1211-touch-fullscreen.css?raw";
 import realtimeTouchFullscreen from "../styles/realtime-touch-fullscreen.css?raw";
+import teaP3TouchFullscreen from "../styles/tea-p3-touch-fullscreen.css?raw";
 
 type SimulatorHostProps = {
   raid: RaidDefinition;
@@ -64,6 +65,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   const [focused, setFocused] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const navigate = useNavigate();
+  const compactTeaP3 = raid.id === "tea" && phase.id === "p3";
   const compactRealtime = (raid.id === "dsr" && phase.id === "p7") || (raid.id === "m9s" && phase.id === "p1");
   const phases = livePhases(raid).filter((item) => item.simulator || item.guide);
   const simulatorSrc = phase.simulator?.src ?? "";
@@ -347,6 +349,56 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   }, [raid.id, phase.id, iframeSrc]);
 
   useEffect(() => {
+    // P3 has its own six-button movement/turning pad and role-dependent LB.
+    // Only in its active touch fullscreen, bring the play surface above settings.
+    if (!compactTeaP3) return;
+    const frame = iframeRef.current;
+    if (!frame) return;
+    const compact = window.matchMedia("(pointer:coarse) and (orientation:portrait) and (max-width:600px), (pointer:coarse) and (orientation:landscape) and (max-height:519px) and (min-width:480px) and (max-width:1100px)");
+    let doc: Document | null = null;
+    let style: HTMLStyleElement | null = null;
+    let observer: MutationObserver | null = null;
+    let active = false;
+    let raf = 0;
+    const reveal = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => {
+        if (style?.isConnected && active) frame.contentWindow?.scrollTo({ top: 0, behavior: "instant" });
+      }); });
+    };
+    const readActive = () => {
+      const next = ["running", "paused", "ended"].includes(doc?.body.dataset.teaRun ?? "");
+      if (next && !active) { active = next; reveal(); }
+      else active = next;
+    };
+    const sync = () => {
+      style?.remove(); style = null;
+      if (!doc || document.fullscreenElement !== shellRef.current || !compact.matches) return;
+      style = doc.createElement("style"); style.textContent = teaP3TouchFullscreen; doc.head.append(style);
+      if (active) reveal();
+    };
+    const onAction = (event: MouseEvent) => {
+      if ((event.target as Element | null)?.closest?.("#start, #retry, #tea-start, #tea-retry")) reveal();
+    };
+    const connect = () => {
+      observer?.disconnect(); doc?.removeEventListener("click", onAction, true);
+      try { doc = frame.contentDocument; } catch { doc = null; }
+      active = false;
+      if (doc?.body) {
+        observer = new MutationObserver(readActive);
+        observer.observe(doc.body, {attributes:true, attributeFilter:["data-tea-run"]});
+        doc.addEventListener("click", onAction, true); readActive();
+      }
+      sync();
+    };
+    connect(); frame.addEventListener("load", connect);
+    document.addEventListener("fullscreenchange", sync); compact.addEventListener("change", sync);
+    return () => { cancelAnimationFrame(raf); observer?.disconnect(); doc?.removeEventListener("click", onAction, true);
+      frame.removeEventListener("load", connect); document.removeEventListener("fullscreenchange", sync);
+      compact.removeEventListener("change", sync); style?.remove(); };
+  }, [compactTeaP3, iframeSrc]);
+
+  useEffect(() => {
     // These two portal entries share the original real-time canvas controls.
     // Scope presentation to their touch fullscreen, leaving standalone and
     // desktop play, other phases, and all mechanic handlers untouched.
@@ -415,7 +467,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   if (!phase.simulator) return null;
 
   return (
-    <div className="sim-shell" ref={shellRef} data-compact-1211={raid.id === "tea" && phase.id === "p15" ? "true" : undefined} data-compact-realtime={compactRealtime ? "true" : undefined}>
+    <div className="sim-shell" ref={shellRef} data-compact-1211={raid.id === "tea" && phase.id === "p15" ? "true" : undefined} data-compact-realtime={compactRealtime || compactTeaP3 ? "true" : undefined}>
       <div className="sim-toolbar">
         <div className="sim-toolbar-group">
           <Link className="ghost-btn sim-desktop-back" to={`/raid/${raid.id}`}>

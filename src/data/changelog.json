@@ -1,5 +1,26 @@
 [
   {
+    "id": "guide-section-feedback-context-20270101",
+    "date": "2027-01-01",
+    "category": "fix",
+    "tc": "從攻略小節回報問題時，會將畫面中已確認的小節名稱自動附在問題說明，保留原文與返回該節的功能。",
+    "en": "Reports from a guide section now include the verified heading in the description, preserving the player’s text and the link back to that section."
+  },
+  {
+    "id": "tea-p2-opening-role-coach-20270101",
+    "date": "2027-01-01",
+    "category": "fix",
+    "tc": "絕亞 P2 2D／3D 開場教學按目前職能指出場中央小圓圈上的固定八方定位，例如 D3 西北、MT 北；保留傳毒原理解說，不變更挑戰模式、走位或判定。",
+    "en": "TEA P2 opening lessons in 2D and 3D name the selected role’s assigned direction on the small central ring (e.g. D3 northwest, MT north). Keep the Nisi explanation and preserve challenge mode, movement and mechanics."
+  },
+  {
+    "id": "tea-p3-touch-fullscreen-20270101",
+    "date": "2027-01-01",
+    "category": "fix",
+    "tc": "絕亞 P3 2D／3D 手機觸控全螢幕縮短外層工具列，開始後將完整場地、移動、轉身及現有機制技能（含符合職能與時機的坦克 LB3）放在同一操作區。設定、鏡頭及完整狀態仍可捲動查看；不改原本走位或判定。",
+    "en": "TEA P3 2D and 3D touch fullscreen keeps the complete arena, movement, turning and existing mechanic actions (including Tank LB3 when eligible) together after Start. Settings, camera controls and detailed status remain scrollable; encounter rules and inputs are unchanged."
+  },
+  {
     "id": "tea-p3-inception-tankbuster-20270101",
     "date": "2027-01-01",
     "category": "fix",

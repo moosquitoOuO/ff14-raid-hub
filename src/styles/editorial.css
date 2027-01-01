@@ -817,8 +817,8 @@ html[data-theme="light"] .sim-editorial-shell :is(.sim-toolbar-group:last-child,
   }
 }
 
-/* Compact only the two confirmed real-time 2D drill entries on touch
-   fullscreen; restore phase navigation automatically on exit. */
+/* Compact only the explicitly opted-in real-time drills (DSR P7, M9S P1
+   and TEA P3) on touch fullscreen; restore phase navigation on exit. */
 @media (pointer:coarse) and (orientation:portrait) and (max-width:600px),
        (pointer:coarse) and (orientation:landscape) and (max-height:519px) and (min-width:480px) and (max-width:1100px) {
   .sim-editorial-shell .sim-shell[data-compact-realtime="true"]:fullscreen .phase-navigation--simulator,

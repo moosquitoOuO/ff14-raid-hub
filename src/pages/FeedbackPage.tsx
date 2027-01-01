@@ -49,7 +49,7 @@ export function FeedbackPage() {
     ? workshop && normalContext?.raid === workshop.raid && normalContext.phase === workshop.phase
       && normalContext.view === "sim" ? workshop : null
     : normalContext;
-  // The section only controls navigation; it is not part of the report payload.
+  // Resolve a bundled guide heading, never trust the raw query as report text.
   const sectionId = canonicalGuideAnchor(params.get("section") ?? "");
   const section = sectionId && context?.view === "guide" && phase?.guide
     ? extractToc(playerFacingMarkdown(phase.guide.markdown)).find(({ id }) => id === sectionId)
@@ -75,12 +75,12 @@ export function FeedbackPage() {
       <p className="feedback-notice">
         無需登入，回報內容不會公開。請勿填寫電郵、帳號資料或未公開連結。
       </p>
-      <FeedbackForm key={returnTo} context={context} />
+      <FeedbackForm key={returnTo} context={context} sectionLabel={section?.text} />
     </main>
   );
 }
 
-function FeedbackForm({ context }: { context: ReportContext | null }) {
+function FeedbackForm({ context, sectionLabel }: { context: ReportContext | null; sectionLabel?: string }) {
   const [kind, setKind] = useState<Kind | "">(context?.view ?? "");
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [message, setMessage] = useState("");
@@ -99,8 +99,10 @@ function FeedbackForm({ context }: { context: ReportContext | null }) {
   const retry = useRef<{ payload: string; id: string } | null>(null);
   const chosen = categories.find((category) => category.id === kind);
   // The existing server accepts only a canonical raid/phase/view; retain that
-  // classification and include a stable, non-localized source in the body.
-  const sourcePrefix = context?.workshopId ? `[Workshop 3D: ${context.workshopId}]\n` : "";
+  // classification and include source labels in the existing description.
+  // The heading comes from the same validated, localized TOC as the visible context.
+  const sourcePrefix = context?.workshopId ? `[Workshop 3D: ${context.workshopId}]\n`
+    : sectionLabel ? `[攻略小節：${sectionLabel}]\n` : "";
   const bodyLimit = 4000 - sourcePrefix.length;
 
   async function submit(event: FormEvent<HTMLFormElement>) {

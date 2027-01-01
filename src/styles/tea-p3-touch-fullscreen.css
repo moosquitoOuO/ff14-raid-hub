@@ -1,0 +1,41 @@
+/* Only injected into the P3 portal's active touch fullscreen document.
+ * Keep the original square board, native controls and skill callbacks; setup
+ * and detailed readout remain in the natural scroll flow after the play area. */
+body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]){
+  display:flex!important;flex-direction:column!important;gap:6px!important;padding:4px!important;
+}
+body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) > main{
+  order:-1;display:flex!important;flex-direction:column!important;gap:6px!important;
+}
+body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) .arena-col{
+  order:-1;width:100%!important;display:flex!important;flex-direction:column;align-items:center!important;gap:4px!important;
+}
+body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) #tea-mobile-current{
+  color:var(--tea-accent);display:block!important;margin:0!important;line-height:1.2;font-size:.8rem;
+}
+body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) .tea-touch{
+  display:grid!important;width:100%;max-width:none!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px!important;
+}
+body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) .tea-touch button:nth-last-child(-n+2){grid-column:span 2}
+body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) #tea-touch-skills{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;width:100%;
+}
+body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) #tea-touch-skills button{
+  min-width:0;min-height:44px;padding:3px!important;font-size:.8rem;line-height:1.2;overflow-wrap:anywhere;
+}
+body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) #tea-skills{display:none!important}
+@media (orientation:portrait){
+  body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) .board{
+    width:min(100%,560px,max(180px,calc(100dvh - 188px)))!important;
+  }
+}
+@media (orientation:landscape){
+  body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) .arena-col{
+    display:grid!important;grid-template-columns:minmax(0,min(calc(100dvh - 10px),52%)) minmax(0,1fr);grid-template-rows:auto auto auto;align-items:start!important;
+  }
+  body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) .arena-stage{grid-column:1;grid-row:1 / span 3;}
+  body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) .board{width:100%!important;}
+  body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) #tea-mobile-current{grid-column:2;grid-row:1;}
+  body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) .tea-touch{grid-column:2;grid-row:2;}
+  body[data-tea-shell="p3"][data-tea-native="ready"]:is([data-tea-run="running"],[data-tea-run="paused"],[data-tea-run="ended"]) #tea-touch-skills{grid-column:2;grid-row:3;}
+}

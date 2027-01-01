@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,stat} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+import puppeteer from 'puppeteer-core';
+
+// Read-only browser regression against the built, unmodified TC/EN assets.
+// Check that the compact play surface does not displace the existing lesson
+// card or break its pagination, clock freeze, resume, or fullscreen exit.
+const dist=resolve('dist'),prefix='/ff14-raid-hub/';
+const mime={'.html':'text/html;charset=utf-8','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg'};
+const serve=createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');if(!url.pathname.startsWith(prefix))throw Error();let f=resolve(dist,url.pathname.slice(prefix.length));if(f!==dist&&!f.startsWith(dist+'/'))throw Error();if((await stat(f)).isDirectory())f+='/index.html';res.setHeader('Content-Type',mime[extname(f)]||'application/octet-stream');res.end(await readFile(f));}catch{res.writeHead(404).end();}});
+await new Promise(r=>serve.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+serve.address().port+prefix;
+const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));let pass=0,fail=0;
+async function touchAt(p,handle){const b=await handle.boundingBox();assert.ok(b&&b.x>=0&&b.y>=0);await p.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);}
+try{for(const locale of ['', 'en/'])for(const three of [false,true])for(const [width,height,touch] of [[320,568,true],[1280,800,false]]){let p=await browser.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));const tag=[locale||'TC',width,height,three?'3D':'2D'].join(' ');try{
+ await p.setViewport({width,height,hasTouch:touch,isMobile:touch});await p.setRequestInterception(true);p.on('request',r=>r.method()==='GET'&&r.url().startsWith(base)?r.continue():r.abort());
+ await p.goto(base+locale+'?audit=1#/'+(three?'workshop/tea-p3-3d':'raid/tea/p3/sim'),{waitUntil:'domcontentloaded',timeout:40000}); const f=await (await p.waitForSelector('iframe')).contentFrame();await f.waitForFunction(three=>three?window.__TEA_P3_3D__?.snapshot().camera:window.__TEA_P3__&&document.querySelector('#mentor2d-mode'),{timeout:30000},three);
+ await p[touch?'tap':'click'](three?'.workshop-game-toolbar button':'.sim-toolbar-group:last-child button');await p.waitForFunction(()=>!!document.fullscreenElement);
+ if(three){await f.select('#phase','stasis');await f.select('#role','0');await f.select('#mode','teaching');}else{await f.select('#tea-role','0');let more=await f.$('.tea-more');if(await more.isVisible()&&await more.evaluate(e=>e.getAttribute('aria-expanded')==='false'))await more[touch?'tap':'click']();await f.select('#tea-checkpoint','stasis');if(await more.isVisible()&&await more.evaluate(e=>e.getAttribute('aria-expanded')==='true'))await more[touch?'tap':'click']();await f.select('#mentor2d-mode','teach');}
+ await f[touch?'tap':'click']('#start');const card=three?'#coach':'#mentor2d-card',resume=three?'#continue':'#mentor2d-continue';
+ await f.waitForFunction(card=>{let e=document.querySelector(card);return e&&!e.hidden&&e.dataset.lessonReady==='true'},{timeout:20000},card);await sleep(200);
+ let pages=0;while(await f.$eval(card,c=>c.dataset.lessonKind&&c.dataset.lessonKind!=='action')){if(++pages>30)throw Error('pagination did not converge');await f[touch?'tap':'click'](card+' .lina-lesson-next');}
+ const geom=await f.evaluate((card,resume,three)=>{const a=document.querySelector(three?'#arena3d':'#arena').getBoundingClientRect(),c=document.querySelector(card).getBoundingClientRect(),r=document.querySelector(resume).getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {viewport:[innerWidth,innerHeight],board:a.toJSON(),card:c.toJSON(),resume:r.toJSON(),hit:hit===document.querySelector(resume),paused:three?window.__TEA_P3_3D__.snapshot().paused:window.__TEA_P3__.snapshot().teachingPaused,t:three?window.__TEA_P3_3D__.snapshot().t:window.__TEA_P3__.snapshot().time}},card,resume,three);
+ console.log('LESSON',tag,JSON.stringify(geom));assert.ok(geom.paused);assert.ok(Math.abs(geom.card.width-geom.board.width)<3&&Math.abs(geom.card.height-geom.board.height)<3,'lesson no longer covers board');if(touch)assert.ok(geom.hit&&geom.resume.height>=44,'touch resume clipped');await sleep(200);assert.equal(await f.evaluate(three=>three?window.__TEA_P3_3D__.snapshot().t:window.__TEA_P3__.snapshot().time,three),geom.t,'teaching clock advanced');if(touch)await touchAt(p,await f.$(resume));else await f.click(resume);await f.waitForFunction(three=>three?!window.__TEA_P3_3D__.snapshot().paused:!window.__TEA_P3__.snapshot().teachingPaused,{timeout:5000},three);await p[touch?'tap':'click'](three?'.workshop-game-toolbar button':'.sim-toolbar-group:last-child button');await p.waitForFunction(()=>!document.fullscreenElement);assert.deepEqual(errs,[]);pass++;console.log('PASS',tag,'lesson pagination, freeze/resume, exit');
+ }catch(e){fail++;console.log('FAIL',tag,e.stack||e.message);}finally{await p.close();}}}finally{await browser.close();serve.close();console.log({pass,fail});if(fail)process.exitCode=1;}

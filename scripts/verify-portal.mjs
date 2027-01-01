@@ -370,13 +370,15 @@ try {
       return Response.json({ ok: true, id: feedback.id }, { status: 201 });
     };
   });
+  const guideSource = await polishPage.$eval(".feedback-source code", el => el.textContent);
+  if (!guideSource.startsWith("[攻略小節：")) fail("guide feedback missing verified section label");
   await polishPage.type("#feedback-title", "測試回報後返回攻略");
   await polishPage.type("#feedback-body", "這是本機測試，確認送出回報後可以回到同一個小節。");
   await polishPage.tap('.feedback-form button[type="submit"]');
   await polishPage.waitForSelector(".feedback-success");
   const guidePayload = await polishPage.evaluate(() => window.previewFeedback);
   if (guidePayload?.raid !== "tea" || guidePayload?.phase !== "p4" || guidePayload?.view !== "guide" ||
-      Object.hasOwn(guidePayload, "section")) fail("guide feedback leaked section metadata or had wrong context");
+      Object.hasOwn(guidePayload, "section") || guidePayload.body !== guideSource + "\n這是本機測試，確認送出回報後可以回到同一個小節。") fail("guide feedback lost section label or had wrong context");
   await polishPage.tap(".feedback-page .back-link");
   await polishPage.waitForFunction((id) => {
     const h = document.getElementById(id), top = h?.getBoundingClientRect().top;

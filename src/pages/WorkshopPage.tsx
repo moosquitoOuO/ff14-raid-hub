@@ -178,7 +178,7 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
   };
 
   return (
-    <div className="workshop-game-shell" ref={shellRef} data-p2-workshop={isP2 ? "true" : undefined} data-touch-workshop={isP2 || tool.id === "tea1211-3d" || /^(fru|uwu|dsr|top|ucob|m(?:[5-9]|1[012])s)-/.test(tool.id) ? "true" : undefined} data-responsive-workshop={responsiveFullscreen ? "true" : undefined}>
+    <div className="workshop-game-shell" ref={shellRef} data-p2-workshop={isP2 ? "true" : undefined} data-p3-workshop={tool.id === "tea-p3-3d" ? "true" : undefined} data-touch-workshop={isP2 || tool.id === "tea1211-3d" || /^(fru|uwu|dsr|top|ucob|m(?:[5-9]|1[012])s)-/.test(tool.id) ? "true" : undefined} data-responsive-workshop={responsiveFullscreen ? "true" : undefined}>
       <div className="workshop-game-toolbar">
         <span className="muted">{responsiveFullscreen && isFullscreen ? <>{tool.name} · WASD／觸控走位 · 右鍵轉向 · V 俯視</> : "點一下遊戲畫面即可操控"}</span>
         <div className="card-actions">
