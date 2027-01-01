@@ -8,6 +8,7 @@ import { withThemeQuery, type ThemeKind } from "../hooks/useTheme";
 import tea1211TouchFullscreen from "../styles/tea-1211-touch-fullscreen.css?raw";
 import realtimeTouchFullscreen from "../styles/realtime-touch-fullscreen.css?raw";
 import teaP3TouchFullscreen from "../styles/tea-p3-touch-fullscreen.css?raw";
+import uwuP4BTouchFullscreen from "../styles/uwu-p4b-touch-fullscreen.css?raw";
 
 type SimulatorHostProps = {
   raid: RaidDefinition;
@@ -66,7 +67,8 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const navigate = useNavigate();
   const compactTeaP3 = raid.id === "tea" && phase.id === "p3";
-  const compactRealtime = (raid.id === "dsr" && phase.id === "p7") || (raid.id === "m9s" && phase.id === "p1");
+  const compactUwuP4B = raid.id === "uwu" && phase.id === "p4b";
+  const compactRealtime = (raid.id === "dsr" && phase.id === "p7") || (raid.id === "m9s" && phase.id === "p1") || (raid.id === "top" && phase.id === "p5");
   const phases = livePhases(raid).filter((item) => item.simulator || item.guide);
   const simulatorSrc = phase.simulator?.src ?? "";
   const themeForSrcRef = useRef(theme);
@@ -399,10 +401,10 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   }, [compactTeaP3, iframeSrc]);
 
   useEffect(() => {
-    // These two portal entries share the original real-time canvas controls.
-    // Scope presentation to their touch fullscreen, leaving standalone and
+    // The real-time drill entries have an opt-in compact touch layout.
+    // UWU P4B uses its own field/action structure. Leave standalone and
     // desktop play, other phases, and all mechanic handlers untouched.
-    if (!compactRealtime) return;
+    if (!compactRealtime && !compactUwuP4B) return;
     const frame = iframeRef.current;
     if (!frame) return;
     const compact = window.matchMedia("(pointer:coarse) and (orientation:portrait) and (max-width:600px), (pointer:coarse) and (orientation:landscape) and (max-height:519px) and (min-width:480px) and (max-width:1100px)");
@@ -413,7 +415,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         raf = requestAnimationFrame(() => {
-          if (!style?.isConnected || doc?.querySelector<HTMLElement>("#mentor2d-card")?.hidden === false) return;
+          if (!style?.isConnected || (!compactUwuP4B && doc?.querySelector<HTMLElement>("#mentor2d-card")?.hidden === false)) return;
           frame.contentWindow?.scrollTo({ top: 0, behavior: "instant" });
         });
       });
@@ -423,7 +425,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
       style = null;
       if (!doc || document.fullscreenElement !== shellRef.current || !compact.matches) return;
       style = doc.createElement("style");
-      style.textContent = realtimeTouchFullscreen;
+      style.textContent = compactUwuP4B ? uwuP4BTouchFullscreen : realtimeTouchFullscreen;
       doc.head.append(style);
       // The play area now precedes setup; browser scroll-to-click must not
       // strand it offscreen. Let a newly opened teaching card take priority.
@@ -431,7 +433,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
     };
     const onAction = (event: MouseEvent) => {
       const target = event.target as Element | null;
-      if (target?.closest?.("#start, #restart, #overlayStart")) scheduleReveal();
+      if (target?.closest?.(compactUwuP4B ? "#start, #retry" : "#start, #restart, #overlayStart")) scheduleReveal();
     };
     const connect = () => {
       doc?.removeEventListener("click", onAction, true);
@@ -451,7 +453,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
       document.removeEventListener("fullscreenchange", sync);
       compact.removeEventListener("change", sync);
     };
-  }, [compactRealtime, iframeSrc]);
+  }, [compactRealtime, compactUwuP4B, iframeSrc]);
 
   const toggleFullscreen = async () => {
     const node = shellRef.current;
@@ -467,7 +469,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
   if (!phase.simulator) return null;
 
   return (
-    <div className="sim-shell" ref={shellRef} data-compact-1211={raid.id === "tea" && phase.id === "p15" ? "true" : undefined} data-compact-realtime={compactRealtime || compactTeaP3 ? "true" : undefined}>
+    <div className="sim-shell" ref={shellRef} data-compact-1211={raid.id === "tea" && phase.id === "p15" ? "true" : undefined} data-compact-realtime={compactRealtime || compactTeaP3 || compactUwuP4B ? "true" : undefined}>
       <div className="sim-toolbar">
         <div className="sim-toolbar-group">
           <Link className="ghost-btn sim-desktop-back" to={`/raid/${raid.id}`}>

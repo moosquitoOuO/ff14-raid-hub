@@ -1,0 +1,25 @@
+/* Injected only in the UWU P4B portal's touch fullscreen. The active
+ * simulator's own native controls remain in the DOM; this moves its field and
+ * action row ahead of settings and detailed readout without touching rules. */
+body:has(#role:disabled,#result:not([hidden])){padding:4px!important}
+body:has(#role:disabled,#result:not([hidden])) > main{display:flex;flex-direction:column;gap:4px;width:100%;max-width:none}
+body:has(#role:disabled,#result:not([hidden])) > main > .screen{order:-1;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:start}
+/* Keep the field's actual box: the existing mentor overlay is positioned
+ * against the canvas parent, so that parent must not become display:contents. */
+body:has(#role:disabled,#result:not([hidden])) .screen > .field{display:flex;flex-direction:column;gap:3px;min-width:0;padding:2px!important;order:-6}
+body:has(#role:disabled,#result:not([hidden])) .screen > .info{display:contents}
+body:has(#role:disabled,#result:not([hidden])) .screen .cast{order:-5;height:5px}
+body:has(#role:disabled,#result:not([hidden])) .screen .indicators{order:-4;margin:0;padding:0;line-height:1.2;font-size:.8rem;min-width:0}
+body:has(#role:disabled,#result:not([hidden])) .screen #arena{order:-3;width:min(100%,560px,max(180px,calc(100dvh - 160px)))!important;max-height:none!important;height:auto!important;aspect-ratio:1/1!important;margin-inline:auto}
+body:has(#role:disabled,#result:not([hidden])) .screen #actions{order:-2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0!important}
+body:has(#role:disabled,#result:not([hidden])) .screen #actions button{min-width:0;min-height:44px;font-size:.82rem;line-height:1.2;padding:3px!important;white-space:normal;overflow-wrap:anywhere}
+body:has(#role:disabled,#result:not([hidden])) .screen #buff{order:-1;margin:0;min-height:0;line-height:1.2}
+/* Keep contextual labels/roles exactly as the native engine decides. */
+body:has(#role:disabled,#result:not([hidden])) .screen #actions button[hidden]{display:none!important}
+@media(orientation:landscape){
+ body:has(#role:disabled,#result:not([hidden])) > main > .screen{grid-template-columns:minmax(0,min(48%,max(180px,calc(100dvh - 54px)))) minmax(0,1fr)}
+ body:has(#role:disabled,#result:not([hidden])) .screen > .field{grid-column:1;grid-row:1;}
+ body:has(#role:disabled,#result:not([hidden])) .screen #arena{width:100%!important}
+ body:has(#role:disabled,#result:not([hidden])) .screen #actions{grid-column:2;grid-row:1;align-self:start}
+ body:has(#role:disabled,#result:not([hidden])) .screen :is(.info>p){grid-column:1 / -1}
+}

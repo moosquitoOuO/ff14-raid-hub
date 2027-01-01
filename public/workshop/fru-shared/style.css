@@ -45,3 +45,12 @@ html[data-full=true] #fru-root main{grid-template-columns:minmax(0,var(--board-s
  html[data-full=true] #fru-root main{grid-template-columns:minmax(0,1fr)}
  html[data-full=true] #fru-root .arena-box{width:min(100%,640px,100dvh);max-width:none;margin-inline:auto}
 }
+
+/* Confirmed P1 portrait clipping: place the existing action/facing card
+ * before the optional camera tools, without altering the role-gated Q or
+ * facing handlers. The shared compact landscape grid is already sufficient. */
+@media(pointer:coarse) and (orientation:portrait) and (max-width:600px){
+ html[data-touch-fullscreen-play=true] #fru-root[data-fru-phase=p1] .card:has(#action){grid-row:5}
+ html[data-touch-fullscreen-play=true] #fru-root[data-fru-phase=p1] .camera{grid-row:6}
+ html[data-touch-fullscreen-play=true] #fru-root[data-fru-phase=p1]:has(#action:not([hidden])) .arena-box{width:min(100%,max(160px,calc(100dvh - 300px)),43dvh)!important}
+}
