@@ -73,9 +73,42 @@ try {
     assert.equal(await page.$eval(".feedback-success code",el=>el.textContent),posts[2].id);
     assert.equal(await page.$eval(".feedback-success",el=>el===document.activeElement),true);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-    assert.equal(productionAttempts,0);
     if(screens)await page.screenshot({path:`${screens}/${tag}-feedback-receipt.png`,fullPage:true});
+    // Guide section label is trusted from the bundled localized TOC, not from
+    // the query string. The existing backend body schema remains unchanged.
+    await page.goto(home+"#/feedback?raid=tea&phase=p2&view=guide&section=stage-1");
+    await page.waitForSelector(".feedback-source");
+    const section=locale==="tc"?"階段 1：開場八方站位":"Stage 1: Opening clock spots";
+    const sectionPrefix=locale==="tc"?`[攻略小節：${section}]`:`[Guide section: ${section}]`;
+    assert.ok((await page.$eval(".feedback-context",el=>el.textContent)).endsWith(section));
+    assert.equal(await page.$eval(".feedback-source code",el=>el.textContent),sectionPrefix);
+    assert.equal(await page.$eval("#feedback-body",el=>el.maxLength),4000-sectionPrefix.length-1);
+    await page.evaluate(()=>{
+      window.__sectionPosts=[];
+      window.fetch=async(url,options)=>{
+        if(!String(url).endsWith("/api/feedback"))throw Error("unexpected request");
+        const payload=JSON.parse(options.body);window.__sectionPosts.push(payload);
+        return window.__sectionPosts.length===1?new Response("",{status:429}):Response.json({ok:true,id:payload.id},{status:201});
+      };
+    });
+    await page.type("#feedback-title",title);await page.type("#feedback-body",body);
+    await page.click('button[type="submit"]');await page.waitForSelector(".feedback-error");
+    assert.equal(await page.$eval("#feedback-body",el=>el.value),body);
+    await page.click('button[type="submit"]');await page.waitForSelector(".feedback-success");
+    const sectionPosts=await page.evaluate(()=>window.__sectionPosts);
+    assert.equal(sectionPosts.length,2);assert.deepEqual(sectionPosts[0],sectionPosts[1]);
+    assert.equal(sectionPosts[1].body,sectionPrefix+"\n"+body);
+    assert.equal(sectionPosts[1].raid,"tea");assert.equal(sectionPosts[1].phase,"p2");assert.equal(sectionPosts[1].view,"guide");
+    assert.equal(Object.hasOwn(sectionPosts[1],"section"),false);
+    assert.equal(await page.$eval(".feedback-page .back-link",el=>el.getAttribute("href")),"#/raid/tea/p2/guide?section=stage-1");
+    // A forged section must not appear in either displayed context or payload.
+    await page.goto(home+"#/feedback?raid=tea&phase=p2&view=guide&section=%3Cscript%3Ebad%3C%2Fscript%3E");
+    await page.waitForSelector(".feedback-form");
+    assert.equal(await page.$(".feedback-source"),null);
+    assert.equal(await page.$eval("#feedback-body",el=>el.maxLength),4000);
+    assert.equal(await page.$eval(".feedback-page .back-link",el=>el.getAttribute("href")),"#/raid/tea/p2/guide");
+    assert.equal(productionAttempts,0);
     await page.close();
-    console.log("PASS "+tag+" footer entry, no overflow, workshop context, invalid form blocked, 429 and wrong receipt retried with same ID, zero network submits");
+    console.log("PASS "+tag+" footer entry, no overflow, workshop and guide section context, invalid form blocked, 429 and wrong receipt retried with same ID, zero network submits");
   }
 }finally{await browser.close();}

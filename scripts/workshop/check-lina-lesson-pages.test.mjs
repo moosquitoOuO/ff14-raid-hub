@@ -47,3 +47,13 @@ test('all 47 existing 2D phase routes have bilingual source-backed catalog entri
  }
  assert.deepEqual([...new Set(rows.map(r=>r.raid+':'+r.phase))].sort(),expected.sort());
 });
+
+test('P2 opening title matches the original bilingual illustrated catalog independently of action prose',()=>{
+ const rows=JSON.parse(fs.readFileSync(new URL('../../public/workshop/shared/lesson-details/tea-uwu.json',import.meta.url),'utf8'));
+ for(const path of ['/sims/tea/p2-sep/index.html','/workshop/tea-p2-3d/index.html']){
+  const route=lessonRoute(path);
+  assert.equal(selectLesson(rows,route,'tc','開場八方站位')?.id,'tea-p2-open');
+  const en=selectLesson(rows,route,'en','Opening Clock Spots');
+  assert.equal(en?.id,'tea-p2-open');assert.ok(en.diagrams?.length>0);
+ }
+});

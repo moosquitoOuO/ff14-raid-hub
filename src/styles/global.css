@@ -2397,3 +2397,11 @@ html[data-private-log="true"] .log-analysis-page * {
   .workshop-game-shell[data-p2-workshop="true"]:fullscreen .workshop-game-toolbar .muted,
   .workshop-game-shell[data-p2-workshop="true"]:fullscreen .workshop-game-toolbar .card-actions>a{display:none!important}
 }
+
+/* P3's touch play surface needs both movement and role skills on screen. */
+@media(pointer:coarse) and (orientation:portrait) and (max-width:600px),
+      (pointer:coarse) and (orientation:landscape) and (max-height:519px){
+  .workshop-game-shell[data-p3-workshop="true"]:fullscreen .workshop-game-toolbar{justify-content:flex-end}
+  .workshop-game-shell[data-p3-workshop="true"]:fullscreen .workshop-game-toolbar .muted,
+  .workshop-game-shell[data-p3-workshop="true"]:fullscreen .workshop-game-toolbar .card-actions>a{display:none!important}
+}

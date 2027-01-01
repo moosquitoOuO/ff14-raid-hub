@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {teaP2VoiceContext,teaP3VoiceContext,liveLessonLine} from '../../public/workshop/shared/lina-lesson-pages.mjs';
+import {teaP2OpeningMove,teaP2VoiceContext,teaP3VoiceContext,liveLessonLine} from '../../public/workshop/shared/lina-lesson-pages.mjs';
 const p2={raid:'tea',phase:'p2'},p3={raid:'tea',phase:'p3'};
 test('P2 coaching uses only own displayed weakness during second or third split',()=>{
  const state={stageIdx:6,playerRole:'H1',players:{H1:{waterVuln:true,lightVuln:false,_futureVaccine:1},H2:{lightVuln:true}}};
@@ -25,4 +25,15 @@ test('P3 dice are not announced until visible in current wormhole',()=>{
  assert.equal(teaP3VoiceContext({...g,t:20}),null);assert.equal(teaP3VoiceContext({...g,current:'stasis'}),null);
  g.actors[3].num=9;assert.equal(teaP3VoiceContext(g),null);
  assert.equal(liveLessonLine(p3,'tc',{kind:'tea-p3-dice',number:'4'}),'');
+});
+
+test('P2 opening coaching names all eight fixed role directions on the central ring',()=>{
+ const roles={MT:'北方',D1:'東北方',H2:'東方',D4:'東南方',ST:'南方',D2:'西南方',H1:'西方',D3:'西北方'};
+ for(const [role,direction] of Object.entries(roles)){
+  const line=teaP2OpeningMove(role);
+  assert.ok(line.startsWith(role+'，'));
+  assert.ok(line.includes('場中央小圓圈的'+direction+'定位點'));
+  assert.ok(line.includes('不是場邊或較大的內圈'));
+ }
+ assert.ok(teaP2OpeningMove('__proto__').includes('八方點'));
 });

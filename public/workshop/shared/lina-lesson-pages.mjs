@@ -45,6 +45,14 @@ export function lessonDiagrams(record,locale,base=import.meta.url){
   return url&&typeof copy?.alt==='string'&&copy.alt.trim()&&typeof copy?.caption==='string'&&copy.caption.trim()?[{url,alt:copy.alt,caption:copy.caption}]:[];
  });
 }
+// TEA P2 opening is a fixed role assignment, independent of random Nisi.
+// Both 2D and 3D coaches call this only when building their paused lesson.
+const p2OpeningDirections=Object.freeze({MT:'北方',D1:'東北方',H2:'東方',D4:'東南方',ST:'南方',D2:'西南方',H1:'西方',D3:'西北方'});
+export function teaP2OpeningMove(role){
+ return Object.hasOwn(p2OpeningDirections,role)
+  ? `${role}，請先到場中央小圓圈的${p2OpeningDirections[role]}定位點散開，不是場邊或較大的內圈。`
+  : '請先到場中央小圓圈上的八方點散開，不是場邊或較大的內圈。';
+}
 // Snapshot only status fields already rendered in the simulator HUD. Stage 6
 // and 9 are the actual second and third water/lightning split decisions; the
 // encounter engine rejects repeat same-element vulnerability there.

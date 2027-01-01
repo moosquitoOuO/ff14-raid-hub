@@ -26,3 +26,31 @@ html[data-full=true] .stage-head{font-size:1.15em}html[data-full=true] .coach{fo
   body[data-tea-editorial="p3-workshop"] > .controls > label:has(#mode) { grid-column:1/-1; }
   body[data-tea-editorial="p3-workshop"] > .controls > label :is(input,select) { width:100%; min-width:0; }
 }
+
+/* Only the P3 active touch fullscreen surface is compact. Preserve the
+ * original square field and touch handlers; camera/settings/readout can scroll. */
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop]{display:flex!important;flex-direction:column!important;gap:4px!important;padding:4px!important}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] main{order:-1;display:flex!important;flex-direction:column!important;gap:4px!important}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] .arena-col{width:100%;display:flex!important;flex-direction:column;align-items:center;gap:4px!important}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] .stage-head{order:-1;width:100%;font-size:.8rem!important;padding:0!important;line-height:1.2;gap:3px}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] .arena-box{order:0;width:min(100%,560px,max(180px,calc(100dvh - 200px)))!important;max-width:none!important;margin:0 auto!important}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] .touch{order:1;display:grid!important;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));margin:0!important;gap:4px}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] .skills{order:2;display:grid!important;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0!important}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] .skills button{min-height:44px;min-width:0;line-height:1.2;font-size:.8rem!important;padding:3px!important;white-space:normal;overflow-wrap:anywhere}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] #arm{grid-column:1;grid-row:1}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] #sprint{grid-column:2;grid-row:1}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] #lb{grid-column:3;grid-row:1}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] #turnLeft{grid-column:1;grid-row:2}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] #turnRight{grid-column:2;grid-row:2}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] #restart{grid-column:3;grid-row:2}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] #cameraControls{order:3;justify-content:center;margin:4px 0!important}
+html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] :is(.arena-col>small,#fallbackNote){order:4}
+@media(orientation:landscape){
+ html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] .arena-col{display:grid!important;grid-template-columns:minmax(0,min(calc(100dvh - 10px),52%)) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;align-items:start!important}
+ html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] .arena-box{grid-column:1;grid-row:1 / span 4;width:100%!important}
+ html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] .stage-head{grid-column:2;grid-row:1}
+ html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] .touch{grid-column:2;grid-row:2}
+ html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] .skills{grid-column:2;grid-row:3}
+ html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] #cameraControls{grid-column:2;grid-row:4}
+ html[data-touch-fullscreen-play=true] body[data-tea-editorial=p3-workshop] :is(.arena-col>small,#fallbackNote){grid-column:1 / -1}
+}
