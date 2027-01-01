@@ -14,7 +14,6 @@
     "主坦到遠處引導超級跳，避免落點波及其他人。": "MT moves far from Brute Justice to bait Super Jump away from the party.",
     "補師與藍線 DPS 照固定方位靠近飛機，分開引導三扇。": "Healers and Restraining Order DPS move to their fixed Cruise Chaser positions, baiting three separate cones.",
     "結束狀態判定後按固定分區移動，避開飛機最近三扇與超跳。": "After debuffs resolve, move to fixed sectors to avoid the three nearest Cruise Chaser cones and Super Jump.",
-    "回到本體側，副坦引導後續重擊，其他人不要站在坦克方向。": "Regroup near Alexander Prime. ST takes the coming tankbusters; others stay away from the tank’s direction.",
     "骰號公布後先留在中央，讓兩道飛輪鎖定；過早離開會讓飛輪偏離。": "After numbers appear, wait in the center to lock the two Chakrams. Leaving early changes their paths.",
     "依奇西偶東分散：1、2 北側，3、4 南側，5～8 外側等候。先避開從北與東穿過的飛輪。": "Spread odds west, evens east: 1/2 north, 3/4 south, 5–8 outer edge. Avoid Chakrams crossing from north and east.",
     "1、2 號北側引導飛機，奇數面向場外；偶數可面向飛機或防擊退。等待末世宣言鎖定。": "Numbers 1 and 2 bait Cruise Chaser north. Odd faces outward; even faces Cruise Chaser or uses knockback immunity. Wait for Apocalyptic Ray to lock.",
@@ -45,7 +44,10 @@
     "下一個站位": "Next position",
     "三連槍結束，回中央集合補盾，準備時空潛行。": "After the three Divine Spears, regroup in the center for shields and Inception Formation.",
     "本體在場中重現，MT 獨自到 A 北側接神罰熱線與三連槍，讓本體朝北。": "Alexander Prime returns to center. MT goes alone to the north (A) side for Chastening Heat and Divine Spears, facing the boss north.",
-    "本體在場中重現，副坦與補師、DPS 到本體南側集合，遠離 MT 的神罰熱線與三連槍。": "Alexander Prime returns to center. ST, healers and DPS gather on its south side, away from MT’s Chastening Heat and Divine Spears."
+    "本體在場中重現，副坦與補師、DPS 到本體南側集合，遠離 MT 的神罰熱線與三連槍。": "Alexander Prime returns to center. ST, healers and DPS gather on its south side, away from MT’s Chastening Heat and Divine Spears.",
+    "超級跳後本體在中央，ST 獨自到 A 北側接第二次神罰熱線與三連槍，讓本體朝北。": "After Super Jump, Prime is centered. ST goes alone to the north (A) side for the second Chastening Heat and Divine Spears, facing the boss north.",
+    "超級跳後本體在中央，留在本體南側，遠離 ST 的神罰熱線及正面三連槍。": "After Super Jump, Prime is centered. Gather south of the boss, far from ST’s Chastening Heat and frontal Divine Spears.",
+    "第二次三連槍結束，回中央集合補盾，準備次元斷絕。": "After the second set of Divine Spears, regroup at center for shields and Wormhole Formation."
   },
   "keep": {}
 }

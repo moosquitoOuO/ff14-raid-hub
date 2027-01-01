@@ -24,11 +24,26 @@ function event(g,t,name,fn,preview){g.events.push({t,name,fn,preview,done:false}
 const boss=(g,p,name,type='boss')=>{g.bosses.push({p,name,type});return p};
 function hazard(g,shape,life=.5){g.hazards.push({...shape,end:g.t+life})}
 const circle=(p,r)=>({kind:'circle',p,r}), line=(a,b,w)=>({kind:'line',a,b,w}), cone=(a,b,half,len=90)=>({kind:'cone',a,b,half,len});
-function hit(shape,p){return shape.kind==='circle'?dist(shape.p,p)<shape.r:shape.kind==='line'?lineHit(p,shape.a,shape.b,shape.w):coneHit(p,shape.a,shape.b,shape.half,shape.len)}
+function hit(shape,p){return shape.kind==='circle'?dist(shape.p,p)<shape.r:shape.kind==='line'?lineHit(p,shape.a,shape.b,shape.w):((shape.includeApex&&dist(p,shape.a)<=.001)||coneHit(p,shape.a,shape.b,shape.half,shape.len))}
 function aoe(g,shape,name,allowed=[],life=.5){hazard(g,shape,life);for(const a of g.actors)if(!allowed.includes(a)&&hit(shape,a.p))fail(g,name,a)}
 function group(g,a,p,r,name){if(dist(a.p,p)>r)fail(g,name,a)}
 function rank(g,p,far=false){return [...g.actors].sort((a,b)=>(dist(a.p,p)-dist(b.p,p))*(far?-1:1))}
 function raidwide(g,name,power){g.raidwide={name,power,end:g.t+.65};note(g,name+'（全場團傷；補盾／減傷腳本，示意強度 '+power+'）')}
+// Both P3 tankbuster sequences use the same actions (4A80 / 4A82).
+// BossMod TEA.cs / TEAEnums.cs: radius 5y, frontal range 24.2y incl. boss
+// radius, 45-degree half-angle explicitly estimated. Normalize radius 20y
+// to RAD=44; no future ground telegraph. The tank is the scripted enmity
+// holder, not a complete tank-swap / invulnerability simulation.
+function primeTankbuster(g,tank,heatAt,spearAt){
+  event(g,heatAt,'神罰熱線',()=>{const a=g.actors[tank];aoe(g,circle([...a.p],5*RAD/20),'坦重擊／槍擊波及',[a])});
+  spearAt.forEach((t,i)=>event(g,t,'三連槍 '+(i+1),()=>{
+    const a=g.actors[tank],b=g.bosses[0],aim=dist(b.p,a.p)>.001?a.p:add(b.p,[Math.cos(b.face),Math.sin(b.face)],1);
+    aoe(g,{...cone(b.p,[...aim],45,24.2*RAD/20),includeApex:true},'坦重擊／槍擊波及',[a]);
+  }));
+}
+function primeBaitRoute(a,t,tank){
+  waypoint(a,t,a.i===tank?[50,32]:[50+(a.i-4)*1.7,62]);
+}
 function stack(g,p,need,r,name,expected){const occupants=g.actors.filter(a=>dist(a.p,p)<=r);hazard(g,circle(p,r));if(occupants.length!==need||expected&&expected.some(a=>!occupants.includes(a)))fail(g,name+'：'+occupants.length+'/'+need+' 人，或人員錯誤')}
 function arm(a,t){if(a.armCd<=t){a.armUntil=t+6;a.armCd=t+120;return true}return false}
 function sprint(a,t){if(a.sprintCd<=t){a.sprintUntil=t+10;a.sprintCd=t+60;return true}return false}
@@ -56,7 +71,7 @@ function stasis(g){
     const p=b===0?[28,y]:b===1?[72,y]:b===2?[top?(left?10:16):(left?84:90),50]:[left?13:87,top?57:63];
     [plain,near,blue,light][b].push(a);waypoint(a,0,p);
     // Map north (A side) is the default MT bait; keep the other seven behind Prime.
-    waypoint(a,13,a.i===0?[50,32]:[50+(a.i-4)*1.7,62]);
+    primeBaitRoute(a,13,0);
     waypoint(a,34.6,[50+(a.i-3.5)*1.3,53]);
   }
   g.links=[{a:near[0],b:near[1],color:'#7ee8a0'},{a:blue[0],b:blue[1],color:'#82c9ff'}];
@@ -70,12 +85,7 @@ function stasis(g){
   // Keep the central visual through the freeze. Post-resume facing activation
   // approximates the player's roughly one-second reappearance note, not targetability.
   event(g,14,'本體回到場中',()=>{g.bosses=[{p:[...C],name:'本體',face:Math.PI/2}]});
-  // Chastening Heat targets first enmity (small AoE); three Divine Spears are frontal.
-  // BossMod TEA.cs approximates 5y radius and 24.2y frontal length, 45° half-angle
-  // (angle explicitly marked unverified). Normalize to RAD=44 for a 20y arena.
-  // Retain the existing log-relative damage times; no future hit telegraph.
-  event(g,26.5,'神罰熱線',()=>{const a=g.actors[0];aoe(g,circle([...a.p],5*RAD/20),'坦重擊／槍擊波及',[a])});
-  [29.6,31.7,33.8].forEach((t,i)=>event(g,t,'三連槍 '+(i+1),()=>{const a=g.actors[0],b=g.bosses[0];const aim=dist(C,a.p)>.001?a.p:add(C,[Math.cos(b.face),Math.sin(b.face)],1);aoe(g,cone(b.p,[...aim],45,24.2*RAD/20),'坦重擊／槍擊波及',[a])}));
+  primeTankbuster(g,0,26.5,[29.6,31.7,33.8]);
 }
 function inception(g){
   const k=2*(Math.floor(g.pattern/2)%2),left=g.pattern%2===0,base=p=>rot(p,k);
@@ -101,7 +111,9 @@ function inception(g){
     waypoint(a,36.1,newBase(west.includes(a)?[15,50]:[85,50]));
     waypoint(a,52,newBase(west.includes(a)?[15,50]:[85,50]));
     const p=a.i===0?[90,50]:a.i===2?[39,50]:a.i===3?[50,61]:a===blueD?[50,39]:[70+(a.i%2)*3,46+(a.i%3)*3];waypoint(a,52.2,p);
-    waypoint(a,61,[50+(a.i-3.5)*2,32]);if(a.i===1)waypoint(a,61,[50,22]);
+    // In this rehearsal ST takes the second set, opposite the seven other players.
+    primeBaitRoute(a,61,1);
+    waypoint(a,83.2,[50+(a.i-3.5)*1.3,53]);
   }
   event(g,43.1,'金心指路：狀態點名',()=>{g.bosses=[{p:newBase([50,10]),name:'本體'},{p:newBase([50,10]),name:'金心',type:'heart'}];g.links=[{a:blueD,b:blueT,color:'#82c9ff'}];for(const a of g.actors)a.status=a===shared?'集團罰':a===blueD||a===blueT?'藍線':light.includes(a)?'雷':'無標'});
   event(g,51.2,'集團罰／接近禁止',()=>{stack(g,shared.p,3,8,'三人集團罰',west);if(dist(blueD.p,blueT.p)<49)fail(g,'藍線未拉遠');for(const a of light)if(dist(a.p,shared.p)<9)fail(g,'雷波及集團罰',a)});
@@ -109,8 +121,9 @@ function inception(g){
   event(g,52,'飛機及正義號出現：加重罰解除',()=>{g.links=[];for(const a of g.actors)a.status='';g.bosses=[{p:C,name:'飛機'},{p:[15,50],name:'正義號'}]});
   const aim=[blueD,g.actors[2],g.actors[3]];
   [57.4,58.5,59.6].forEach((t,i)=>event(g,t,'飛機三扇 '+(i+1),()=>{const a=rank(g,C)[i];if(!aim.includes(a))fail(g,'錯誤引導飛機',a);aoe(g,cone(C,a.p,22),'飛機扇形誤掃',[a])}));
-  event(g,60.4,'超級跳',()=>{const a=rank(g,[15,50],true)[0];if(a.i!==0)fail(g,'MT 並非離正義號最遠的人',a);aoe(g,circle(a.p,11),'超跳落點誤掃',[a]);g.bosses=[{p:[50,13],name:'本體'}]});
-  [73,78.1,80.2,82.3].forEach((t,i)=>event(g,t,i?'三連槍 '+i:'神罰熱線',()=>aoe(g,cone([50,13],g.actors[1].p,24,13),'坦重擊／槍擊波及',[g.actors[1]])));
+  event(g,60.4,'超級跳',()=>{const a=rank(g,[15,50],true)[0];if(a.i!==0)fail(g,'MT 並非離正義號最遠的人',a);aoe(g,circle(a.p,11),'超跳落點誤掃',[a]);g.bosses=[{p:[...C],name:'本體',face:Math.PI/2}]});
+  // Same actions as post-Stasis; the hit spacing is unchanged.
+  primeTankbuster(g,1,73,[78.1,80.2,82.3]);
 }
 function wormhole(g){
   const left=g.pattern%2===0,alt=Math.floor(g.pattern/2)%2;
@@ -199,7 +212,7 @@ export function tick(g,dt,input={}){
     if(!auto&&dist(a.p,target(a))<.7&&a.wp<(a.route[a.cmd]?.ps.length??1)-1)a.wp++;
     if(dist(a.p,C)>RAD+.1){fail(g,'越出白線',a);a.p=clamp(a.p)}
   }
-  if(g.current==='stasis'&&g.t>=14&&g.bosses[0]?.face!==undefined){const a=g.actors[0];if(dist(C,a.p)>.001)g.bosses[0].face=Math.atan2(a.p[1]-C[1],a.p[0]-C[0]);}
+  if(((g.current==='stasis'&&g.t>=14)||(g.current==='inception'&&g.t>=60.4))&&g.bosses[0]?.face!==undefined){const b=g.bosses[0],a=g.actors[g.current==='stasis'?0:1];if(dist(b.p,a.p)>.001)b.face=Math.atan2(a.p[1]-b.p[1],a.p[0]-b.p[0]);}
   if(g.current==='inception'){
     for(const o of g.orbs)if(!o.done&&g.t>=3.6){let d=dist(o.p,o.a.p);o.p=add(o.p,unit(o.p,o.a.p),Math.min(d,dt*7.0));o.r=Math.max(4.5,9-dist(o.start,o.p)*.075);const contact=g.actors.find(a=>dist(a.p,o.p)<2.2);if(contact){o.done=true;if(contact!==o.a)fail(g,'綠球被非連線玩家提前碰撞',contact);if(dist(o.start,o.p)<45)fail(g,'綠球接得太早',o.a);if(g.orbs.some(x=>x!==o&&x.done&&dist(x.p,o.p)<x.r+o.r))fail(g,'綠球殘圈重疊');hazard(g,circle(o.p,o.r),7)}}
     if(g.heartObj&&g.t>=36&&g.t<43.1){const h=g.heartObj;h.p=add(h.p,unit(h.p,g.heartDest),Math.min(dist(h.p,g.heartDest),dt*15));}

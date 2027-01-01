@@ -76,6 +76,8 @@ Take **Alexander Prime's initial position** as up. Green orb players move to the
 > [!NOTE]
 > Other strategies interchange the tanks' Flarethrower assignments, MT/ST Super Jump bait, and H1/blue-tether DPS cone directions. The table follows the [Japanese reference macro](https://note.com/haduki1017/n/n4b3e2c6b68b7), not every TC party. Regardless of assigned role, Cruise Chaser targets three nearest players while Brute Justice jumps to the farthest; everyone avoids the landing.
 
+**Second tankbuster after Super Jump:** Alexander Prime returns to the arena center. In this rehearsal ST is alone on the north (A) side, facing the boss north, and the other seven gather to its south. Avoid the small Chastening Heat AoE centered on first enmity and the three subsequent frontal Divine Spears. These are the same actions as after Temporal Stasis, but the gap before the spears is longer. Regroup only after the third spear. North/south facing and the tank assignment are safe demonstration positions, not mandatory for every group; actual enmity swaps, mitigation, invulnerability and HP damage are not reproduced. [Japanese player's ST assignment notes](https://note.com/siro_nuko/n/n39e75e9494c2) · [Shared mechanic cross-check: central boss and same actions](https://materiaraiding.com/ultimate/tea) (not its other strategy assignments).
+
 ## 4. Wormhole Formation: Bait center first, then resolve your number
 
 ![3/4 fixed opening: bait chakrams in mid, odd west/even east, 5–8 wait towards north](images/wormhole.svg)

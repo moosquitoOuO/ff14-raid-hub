@@ -1,5 +1,19 @@
 [
   {
+    "id": "tea-p3-inception-tankbuster-20270101",
+    "date": "2027-01-01",
+    "category": "fix",
+    "tc": "修正絕亞 P3 時空潛行超跳後的第二次坦克重擊：本體在場中央重現，神罰熱線以接王坦克為中心，三連槍使用與時停後相同的正面扇形判定。2D／3D 攻略、教學同步示範 ST 北側、隊伍南側，第三槍後集合；保留原時間軸及斷絕判定。",
+    "en": "Correct TEA P3 Inception’s second tankbuster after Super Jump: Prime returns at center, Chastening Heat is centered on its active tank, and Divine Spears use the same frontal cleave checks as after Temporal Stasis. Both 2D and 3D guides and lessons demonstrate ST north, party south, then regroup after the third spear; timing and Wormhole checks are unchanged."
+  },
+  {
+    "id": "tea-p2-3d-context-actions-20270101",
+    "date": "2027-01-01",
+    "category": "fix",
+    "tc": "絕亞 P2 3D 的機制技能（打破護盾、踩雷減傷與疾跑、分攤死刑減傷）移到容易看到的位置：桌面在機制資訊頂端，手機在場地前方；觸控全螢幕縮短工具列，縱向將場地、方向鍵和技能一起顯示，橫向保留並排操作。按鈕仍依原本職能與機制啟用，不改走位或判定。",
+    "en": "Keep TEA P2 3D contextual mechanic actions reachable: shield break, mine mitigation and Sprint, and shared tankbuster mitigation appear at the top of the desktop readout or before the touch arena. Compact touch fullscreen keeps the arena, movement and contextual skill controls together in portrait or landscape. Preserve the original role/stage availability, action handlers and mechanics."
+  },
+  {
     "id": "daily-dsr-p7-m9s-p1-mobile-fullscreen-20261231",
     "date": "2026-12-31",
     "category": "fix",

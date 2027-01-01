@@ -1001,6 +1001,50 @@
   {
     "raid": "tea",
     "phase": "p3",
+    "id": "tea-p3-inception-resume",
+    "match": {
+      "tc": [
+        "超級跳後本體在中央"
+      ],
+      "en": [
+        "After Super Jump, Prime is centered"
+      ]
+    },
+    "tc": {
+      "observe": "超級跳之後，亞歷山大本體會回到場中央，準備第二次神罰熱線與三連槍。",
+      "why": "本模擬由 ST 接第二次重擊，獨自到北側；其他人到南側，遠離坦身上的小圈和正面三道扇形。"
+    },
+    "en": {
+      "observe": "After the Super Jump, Alexander Prime returns to the arena center and prepares the second Chastening Heat and Divine Spears.",
+      "why": "In this rehearsal ST baits north while the other seven stay south. Keep the tank-centered hit and the subsequent frontal cleaves off teammates."
+    },
+    "source": "P3 local guide; https://neko14.com/?p=7895 ; https://materiaraiding.com/ultimate/tea (shared mechanics); https://github.com/awgil/ffxiv_bossmod/blob/master/BossMod.Ultimate/Shadowbringers/Ultimate/TEA/TEA.cs (estimated geometry)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
+    "id": "tea-p3-inception-done",
+    "match": {
+      "tc": [
+        "第二次三連槍結束"
+      ],
+      "en": [
+        "After the second set of Divine Spears"
+      ]
+    },
+    "tc": {
+      "observe": "第二次三連槍已全部打完。",
+      "why": "重擊結束才回中央集合，準備次元斷絕開場的中央飛輪誘導。"
+    },
+    "en": {
+      "observe": "The second set of three Divine Spears has resolved.",
+      "why": "Regroup at center for heals, shields and the central chakram bait in Wormhole Formation."
+    },
+    "source": "P3 local guide; https://neko14.com/?p=7895 ; https://materiaraiding.com/ultimate/tea (shared mechanics); https://github.com/awgil/ffxiv_bossmod/blob/master/BossMod.Ultimate/Shadowbringers/Ultimate/TEA/TEA.cs (estimated geometry)"
+  },
+  {
+    "raid": "tea",
+    "phase": "p3",
     "id": "tea-p3-crystal",
     "match": {
       "tc": [
