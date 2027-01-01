@@ -17,3 +17,26 @@ test('Temporal Stasis coaching gives role-specific north/south positions and reg
   assert.equal(hints[1].p[1],role===0?32:62);
  }
 });
+
+test('Inception second tankbuster lessons use ST north, party south and post-Spear regroup in both coach locales',()=>{
+ for(const locale of ['tc','en'])for(const role of [0,1,4]){
+  const g=makeGame({phase:'inception',role,pattern:2,seed:124,mode:'guided'}),c=createCoach({locale}),hints=[];
+  while(!g.done){
+   tick(g,1/60,{point:target(g.actors[role])});
+   const before=JSON.stringify(g),h=c.update(g);
+   assert.equal(JSON.stringify(g),before);
+   if(h&&g.t>=61)hints.push(h);
+  }
+  assert.equal(g.passed,true);
+  assert.deepEqual(hints.map(h=>h.id),['inception:route:6','inception:route:7']);
+  assert.equal(hints[0].p[1],role===1?32:62);assert.equal(hints[1].p[1],53);
+  assert.match(hints[0].reason,role===1?/北側/:/南側/);
+  assert.match(hints[1].reason,/中央/);
+  if(locale==='tc'){
+   assert.equal(hints[0].voiceContext.recordId,'tea-p3-inception-resume');
+   assert.equal(hints[1].voiceContext.recordId,'tea-p3-inception-done');
+   assert.match(hints[0].voiceContext.why,/ST/);
+   assert.match(hints[1].voiceContext.why,/次元斷絕/);
+  }
+ }
+});

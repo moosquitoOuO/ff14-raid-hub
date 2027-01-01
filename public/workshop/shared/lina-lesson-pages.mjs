@@ -118,7 +118,7 @@ export function splitLessonSpeech(text,locale){
 // mechanic/role/waypoint. Generic substring matching is unsuitable here: many
 // distinct actions used to match the same static explanation. The catalog
 // still supplies an exact, approved schematic only when the coach requests it.
-const p3RecordIds=new Set(['tea-p3-tether','tea-p3-resume','tea-p3-resume-done','tea-p3-crystal','tea-p3-flame','tea-p3-heart','tea-p3-wormhole','tea-p3-repent','tea-p3-face','tea-p3-enum','tea-p3-lb']);
+const p3RecordIds=new Set(['tea-p3-tether','tea-p3-resume','tea-p3-resume-done','tea-p3-inception-resume','tea-p3-inception-done','tea-p3-crystal','tea-p3-flame','tea-p3-heart','tea-p3-wormhole','tea-p3-repent','tea-p3-face','tea-p3-enum','tea-p3-lb']);
 export function teaP3DecisionRecord(rows,route,locale,context){
  if(route?.raid!=='tea'||route.phase!=='p3'||locale!=='tc'||context?.kind!=='tea-p3-coaching'||!p3RecordIds.has(context.recordId))return null;
  if(!['observe','why','action'].every(k=>typeof context[k]==='string'&&context[k].trim().length>0&&context[k].length<=500))return null;

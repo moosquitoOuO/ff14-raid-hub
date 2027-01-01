@@ -89,12 +89,6 @@
     "飛機在場中，正義號在 D 西。你不負責最近三扇，也不引跳。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
     "要比飛機的三位引導者遠，但不能比 B 東的 MT 更遠，這樣不會搶到飛機扇或超級跳。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
     "到 B 東中圈，離 MT 遠點。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
-    "飛機扇形與超級跳已處理完，本體回來了，你是 ST。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
-    "這輪換 ST 接神罰熱線和三連槍。在本體側與其他人拉開，扇形不要掃到身後隊友。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
-    "站在本體與中央隊伍之間，接坦克重擊。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
-    "飛機與超級跳結束，本體回來了。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
-    "接下來是 ST 的坦克重擊，不能站到接王坦克的方向或與他重疊。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
-    "與 ST 分開，到本體靠場中這側集合。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
     "西北（D 與 A 之間）": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
     "東北（A 與 B 之間）": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
     "次元斷絕開始了，先看地上的 A、B、C、D。A 就是北。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
@@ -220,6 +214,15 @@
     "面向決定扇形方向，把扇形朝白線外打，才不會掃進場中。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
     "面向飛機或開防擊退，才能避免被撞離。直線的方向也不要掃過隊友。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
     "用 J/L 轉身，面朝場外（綠色方向線），確認防擊退。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
-    "用 J/L 轉身，面朝飛機（綠色方向線），或確認防擊退有效。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English."
+    "用 J/L 轉身，面朝飛機（綠色方向線），或確認防擊退有效。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
+    "飛機扇形與超級跳已處理完，本體回到場中央，你是 ST。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
+    "這輪換 ST 接神罰熱線與三連槍。第一下在你身旁爆炸，接著三下是王的正面扇形。獨自向北接王，讓其他七人在南側。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
+    "到 A 北側接坦克重擊，讓王朝北。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
+    "飛機與超級跳結束，本體回到場中央。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
+    "接下來是 ST 的神罰熱線小圈與三道正面扇形。不要與接王坦克重疊，也不要站在王朝向 ST 的正面。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
+    "與 ST 分開，到本體南側集合。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
+    "第二次三連槍第三下已經結束了。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
+    "現在可以回中集合補血與護盾，準備次元斷絕，不用繼續留在原本的南北兩側。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English.",
+    "回場中央集合補盾。": "Traditional Chinese-only decision copy in tcRouteCue / tcSkillCue; neither function is invoked in English."
   }
 }

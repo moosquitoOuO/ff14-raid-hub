@@ -67,3 +67,42 @@ test('Wormhole challenge displays outer-edge/moving wheel bodies only; tutorial 
   run(g);assert.equal(g.passed,true);
  }
 });
+
+test('Inception second Heat and Spears use the same geometry and original timing as after Stasis',()=>{
+ for(let pattern=0;pattern<8;pattern++){
+  const g=makeGame({phase:'inception',pattern,seed:pattern*31,mode:'demo'});
+  run(g,60.5);assert.equal(g.bosses.length,1);assert.deepEqual(g.bosses[0].p,C);
+  run(g,70);assert.deepEqual(g.actors[1].p,[50,32]);assert.ok(g.actors.filter(a=>a.i!==1).every(a=>a.p[1]>50));
+  assert.ok(Math.abs(g.bosses[0].face+Math.PI/2)<1e-6);assert.equal(g.hazards.length,0);
+  run(g,73.1);const heat=g.hazards.find(h=>h.kind==='circle');
+  assert.deepEqual(heat.p,g.actors[1].p);assert.equal(heat.r,11);assert.equal(g.failed,false);
+  for(const at of [78.1,80.2,82.3]){
+   run(g,at+.1);const spear=g.hazards.find(h=>h.kind==='cone');
+   assert.deepEqual(spear.a,C);assert.deepEqual(spear.b,g.actors[1].p);
+   assert.equal(spear.half,45);assert.ok(Math.abs(spear.len-53.24)<1e-8);assert.equal(g.failed,false);
+  }
+  assert.deepEqual(g.events.filter(e=>e.name.startsWith('三連槍')||e.name==='神罰熱線').map(e=>e.t),[73,78.1,80.2,82.3]);
+  run(g);assert.equal(g.passed,true);assert.ok(g.actors.every(a=>dist(a.p,C)<6));
+ }
+});
+
+test('Inception: manual tank and party geometry rejects Heat splash and each frontal Spear; safe facing is not a fixed coordinate',()=>{
+ const drive=(role,dest,start=61,pattern=0)=>{
+  const g=makeGame({phase:'inception',mode:'challenge',role,pattern,seed:124});
+  run(g,Infinity,x=>({point:x.t>=start&&x.t<83.2?dest:target(x.actors[role])}));return g;
+ };
+ // Close to ST but outside the former short cone: target-centered Heat must hit.
+ let g=drive(4,[59,32]);assert.equal(g.passed,false);assert.ok(g.actors[4].issues.includes('坦重擊／槍擊波及'));assert.equal(g.logs[1].text,'神罰熱線');assert.ok(g.hazards.some(h=>h.kind==='circle'));
+ // North of Prime beyond the Heat radius, but in the actual frontal Spear.
+ for(const [start,expected] of [[73.1,'三連槍 1'],[78.7,'三連槍 2'],[80.8,'三連槍 3']]){
+  // Last two cases approach from the safe lateral lane until the requested time.
+  g=makeGame({phase:'inception',mode:'challenge',role:4,pattern:1,seed:124});
+  run(g,Infinity,x=>({point:x.t>=start?[50,12]:x.t>=61?[27,35]:target(x.actors[4])}));
+  assert.equal(g.passed,false);assert.ok(g.actors[4].issues.includes('坦重擊／槍擊波及'));assert.ok(g.logs.some(l=>l.text===expected));assert.ok(g.hazards.some(h=>h.kind==='cone'));
+ }
+ g=drive(1,[50,76]);assert.equal(g.passed,false);assert.ok(g.logs.some(l=>l.text==='三連槍 1'));assert.ok(g.hazards.some(h=>h.kind==='cone'));
+ g=drive(4,[50,50]);assert.equal(g.passed,false);assert.ok(g.logs.some(l=>l.text==='三連槍 1'));
+ g=drive(4,[50,50.01]);assert.equal(g.passed,true);
+ g=drive(4,[55,64]);assert.equal(g.passed,true);
+ g=drive(1,[30,50]);assert.equal(g.passed,true);
+});

@@ -103,3 +103,49 @@ html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=re
 html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-touch-skills button{min-height:44px;min-width:44px}
 
 html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-mobile-current{grid-column:2;grid-row:4;display:block!important;margin:0!important;align-self:start;color:var(--tea-accent)}
+
+/* Keep context-dependent mechanic actions reachable when the roster grows.
+ * These are the existing mirrored native buttons; their visibility, disabled
+ * state and original engine callbacks are unchanged. Display only one set. */
+body[data-tea-shell=p2][data-tea-native=ready] .tea-readout{
+  display:flex!important;flex-direction:column;
+}
+body[data-tea-shell=p2][data-tea-native=ready] #tea-skills{
+  order:-1;position:sticky;top:0;z-index:2;background:var(--tea-panel);margin:0 0 .55rem!important;padding:.25rem 0;
+}
+body[data-tea-shell=p2][data-tea-native=ready] :is(#tea-skills,#tea-touch-skills):not(:has(button:not([hidden]))){
+  display:none!important;
+}
+@media(max-width:760px){
+  body[data-tea-shell=p2][data-tea-native=ready] #tea-skills{display:none!important}
+  body[data-tea-shell=p2][data-tea-native=ready] #tea-touch-skills:has(button:not([hidden])){
+    display:flex!important;order:-1;position:sticky;top:0;z-index:4;justify-content:center;gap:.35rem;flex-wrap:wrap;
+    width:100%;background:var(--tea-bg);padding:.25rem 0;
+  }
+  body[data-tea-shell=p2][data-tea-native=ready] #tea-touch-skills button{min-height:44px}
+}
+/* During touch fullscreen, show only the arena copy of contextual skills,
+ * with a stable location beside/below the field. The inactive controls remain
+ * in their original DOM and the original action handlers still own visibility. */
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] #tea-skills{display:none!important}
+html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] #tea-touch-skills{
+  position:static;order:0;padding:0;
+}
+@media(orientation:portrait){
+  html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .center-stage{
+    display:flex!important;flex-direction:column;align-items:center!important;min-height:0!important;
+  }
+  html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .arena-box.p2-webgl{
+    order:0;width:min(100%,560px,max(180px,calc((100dvh - 112px)*.667)))!important;
+    aspect-ratio:2/3!important;height:auto!important;
+  }
+  html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-touch{order:1;}
+  html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] #tea-touch-skills{order:2;}
+  html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .p2-camera{order:3;}
+  html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .tea-mobile-current{order:4;}
+}
+@media(orientation:portrait) and (min-width:361px){
+  html[data-touch-fullscreen-play=true] body[data-tea-shell=p2][data-tea-native=ready] .arena-box.p2-webgl{
+    width:min(100%,560px,max(220px,calc((100dvh - 112px)*.8)))!important;aspect-ratio:4/5!important;
+  }
+}
