@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useGameWorkspace } from "../hooks/useGameWorkspace";
 import { siteConfig } from "../data/siteConfig";
 import { phaseFeedbackPath } from "../pages/FeedbackPage";
 import { livePhases, type PhaseDefinition, type RaidDefinition } from "../data/raids";
@@ -81,6 +82,8 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
     [simulatorSrc],
   );
 
+  useGameWorkspace(iframeRef, raid.shortName + " " + phase.code + " · " + phase.name + " 2D", iframeSrc);
+
   const syncFocusedState = () => {
     const frame = iframeRef.current;
     setFocused(Boolean(frame && document.activeElement === frame));
@@ -141,7 +144,7 @@ export function SimulatorHost({ raid, phase, theme }: SimulatorHostProps) {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (!GAME_KEYS.has(event.key) && !GAME_KEYS.has(event.code)) return;
-      if (isTypingTarget(event.target)) return;
+      if (isTypingTarget(event.target) || document.querySelector("dialog.search-dialog[open]")) return;
       const frame = iframeRef.current;
       if (frame && document.activeElement === frame) return;
       // Keep Space/Enter activation for focused chrome buttons and links.

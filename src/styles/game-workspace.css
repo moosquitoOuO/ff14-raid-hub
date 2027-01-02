@@ -1,0 +1,79 @@
+/* Presentation only: loaded into same-origin portal frames, never standalone
+   trainer documents. Do not replace or resize canvas backing stores, call
+   engine functions, change hitboxes or alter timing. Native fullscreen
+   styles remain authoritative. */
+html[data-portal-workspace] body { scrollbar-width:thin; }
+html[data-portal-workspace] body[data-tea-shell] > .tea-shell-heading h1,
+html[data-portal-workspace] body[data-tea-shell] > .tea-shell-heading p { display:none!important; }
+html[data-portal-workspace] body[data-tea-shell] > .tea-shell-heading:not(:has(.tea-settings-switch)) { display:none!important; }
+html[data-portal-workspace] :is(body > header,main > header,#fru-root > header,#uwu-root > header):has(h1):not(:has(button,input,select,label,a)) { display:none!important; }
+html[data-portal-workspace] .workspace-setup-toggle {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font:600 .88rem/1.35 system-ui,sans-serif;color:inherit;min-height:38px;
+  margin:0 0 .35rem;padding:.35rem .7rem;max-width:100%;border-radius:5px;
+}
+html[data-portal-workspace][data-workspace-setup="collapsed"] .workspace-settings:not(:has(:focus-within)) > [data-workspace-setting] { display:none!important; }
+html[data-portal-workspace] .workspace-settings:has([data-workspace-setting]) { margin-block:.2rem .45rem; }
+html[data-portal-workspace][data-workspace-setup="collapsed"] .workspace-settings:not(:has(:focus-within)):not(:has(> :not([data-workspace-setting]))) { display:none!important; }
+
+@media(min-width:880px) and (min-height:570px) {
+  /* Square field and bottom controls in a large centre/right readout layout.
+     Only selectors with known native layout contracts are adjusted. */
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] {
+    max-width:1400px!important;padding:8px 14px!important;
+  }
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] > main {
+    grid-template-columns:minmax(0,min(67%,max(390px,calc(100dvh - 194px)))) minmax(250px,1fr)!important;
+    align-items:start;gap:16px!important;max-width:100%;
+  }
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] .arena-box {max-width:none!important;width:100%!important;margin-inline:auto}
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] .arena-col {display:flex;flex-direction:column}
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] .skills {order:2;justify-content:center;margin:.35rem 0}
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] #cameraControls {order:3;justify-content:center;margin:0 0 .35rem}
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] .arena-col>small {order:4;}
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] aside {
+    max-height:calc(100dvh - 87px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;
+  }
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] section.controls {
+    align-items:center;margin:.3rem 0 .35rem;gap:7px
+  }
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] .controls label {flex-direction:row;align-items:center}
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] .controls :is(select,input,button) {min-height:38px;}
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-shell=p3] {
+    max-width:1400px!important;padding:8px 14px!important;
+  }
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-shell=p3] main {
+    grid-template-columns:minmax(0,min(67%,max(380px,calc(100dvh - 160px)))) minmax(245px,1fr)!important;
+    gap:16px!important;
+  }
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body[data-tea-shell=p3] .sidebar {max-height:calc(100dvh - 90px);overflow:auto;scrollbar-width:thin}
+}
+@media(max-width:879px) {
+  html[data-portal-workspace]:not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] .arena-col {display:flex;flex-direction:column}
+  html[data-portal-workspace]:not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] .touch {order:1}
+  html[data-portal-workspace]:not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] .skills {order:2}
+  html[data-portal-workspace]:not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] #cameraControls {order:3}
+  html[data-portal-workspace]:not([data-touch-fullscreen-play=true]) body[data-tea-editorial=p3-workshop] .arena-col>small {order:4}
+}
+html[data-portal-motion=reduce] :is(header,button,.card,.controls,.cover,.coach,#mentor2d-card,.workspace-settings,.workspace-setup-toggle) {
+  scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important;
+}
+
+@media(min-width:880px) and (min-height:570px){
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) body:has(#fru-root,#uwu-root) {
+    max-width:1400px!important;padding:8px 14px!important;
+  }
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) :is(#fru-root,#uwu-root)>main {
+    grid-template-columns:minmax(0,min(67%,max(390px,calc(100dvh - 170px)))) minmax(250px,1fr)!important;
+    align-items:start;gap:16px!important;
+  }
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) :is(#fru-root,#uwu-root) aside {
+    min-width:0;max-height:calc(100dvh - 90px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;
+  }
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) :is(#fru-root,#uwu-root) .arena-box {width:100%;max-width:none;margin-inline:auto}
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) main:has(> .layout > .readout) {max-width:1400px;padding:8px 14px;}
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) main > .layout:has(> .readout) {
+    grid-template-columns:minmax(0,min(67%,max(390px,calc(100dvh - 145px)))) minmax(235px,1fr);gap:16px;
+  }
+  html[data-portal-workspace]:not([data-full=true]):not([data-touch-fullscreen-play=true]) main > .layout > .readout {max-height:calc(100dvh - 90px);overflow:auto;scrollbar-width:thin}
+}

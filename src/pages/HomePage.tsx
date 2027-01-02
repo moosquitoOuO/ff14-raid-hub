@@ -1,6 +1,7 @@
 import { useLayoutEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { raidCategories } from "../data/raidCategories";
+import { RecentPracticeCard } from "../components/RecentPractice";
 import { PartyHero } from "../components/PartyHero";
 import { HomeChangelog } from "../components/HomeChangelog";
 import { RaidCarousel } from "../components/RaidCarousel";
@@ -42,6 +43,7 @@ export function HomePage() {
         <p className="cinematic-desc">{siteConfig.tagline}</p>
       </PartyHero>}
 
+      {!category && <RecentPracticeCard />}
       {!category && <div className="cinematic-archive"><h2>副本攻略</h2><p>圖文攻略 · 即時走位練習</p></div>}
       <div className={category ? undefined : "cinematic-categories"}>
       {visibleCategories.map(({ id, name }) => (

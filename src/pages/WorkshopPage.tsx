@@ -1,5 +1,6 @@
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { useGameWorkspace } from "../hooks/useGameWorkspace";
 import { WorkshopGlyph } from "../components/WorkshopGlyph";
 import { WorkshopWish } from "../components/WorkshopWish";
 import { workshopCatalogGroups, workshopTools, type WorkshopTool } from "../data/workshop";
@@ -96,6 +97,7 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
   const source = assetUrl(tool.asset);
   const iframeSrc = withThemeQuery(source, initialTheme);
   const newTabHref = withThemeQuery(source, theme);
+  useGameWorkspace(frameRef, tool.name, iframeSrc);
   const feedbackHref = workshopFeedbackPath(tool.id);
   const [fullscreenNote, setFullscreenNote] = useState("");
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -182,6 +184,7 @@ function WorkshopFrame({ tool, theme }: { tool: WorkshopTool; theme: ThemeKind }
       <div className="workshop-game-toolbar">
         <span className="muted">{responsiveFullscreen && isFullscreen ? <>{tool.name} · WASD／觸控走位 · 右鍵轉向 · V 俯視</> : "點一下遊戲畫面即可操控"}</span>
         <div className="card-actions">
+          <Link to={tool.guidePath} className="ghost-btn workspace-guide-link">攻略</Link>
           <a className="ghost-btn" href={newTabHref} target="_blank" rel="noopener noreferrer">新分頁</a>
           {feedbackHref && <Link className="ghost-btn workshop-feedback-btn" to={feedbackHref} target="_blank"
             rel="noopener noreferrer" aria-label="回報問題（新分頁）">回報問題</Link>}
@@ -219,18 +222,19 @@ export function WorkshopTrainerPage({ theme }: { theme: ThemeKind }) {
 
   return (
     <main className="page workshop-trainer">
-      <Link className="back-link" to="/workshop">返回璃娜的工作坊</Link>
-      <section className="phase-hero workshop-tool-heading">
+      <section className="phase-hero workshop-tool-heading workspace-heading">
         <div>
           <span className="eyebrow">工作坊 · {tool.phase} · {tool.version} 測試版</span>
           <h1>{tool.name}</h1>
           <p className="workshop-strategy">{tool.strategy}</p>
-          <p className="lede">即時 3D 走位練習，需支援 WebGL 的瀏覽器，建議使用電腦、鍵盤與滑鼠；手機可用畫面上的觸控按鍵。</p>
+          <p className="lede">即時 3D 走位練習 · 鍵鼠／觸控</p>
         </div>
+        <Link className="back-link workspace-back" to="/workshop">返回璃娜的工作坊</Link>
       </section>
       <WorkshopFrame key={tool.id} tool={tool} theme={theme} />
-      <section className="card workshop-instructions" aria-labelledby="workshop-controls-title">
-        <h2 id="workshop-controls-title">操作方式</h2>
+      <details className="card workshop-instructions" aria-labelledby="workshop-controls-title">
+        <summary id="workshop-controls-title">操作方式與練習範圍</summary>
+        <div className="workspace-instruction-body">
         <dl>
           {tool.controls.map((control, index) => (
             <div key={index}>
@@ -241,7 +245,8 @@ export function WorkshopTrainerPage({ theme }: { theme: ThemeKind }) {
         </dl>
         <p className="workshop-note">{tool.controlNote}{" "}本模擬器為非官方 AI 輔助編輯的練習原型，機制與碰撞屬於近似模擬，不代表遊戲精確判定。</p>
         <Link className="ghost-btn" to={tool.guidePath}>{tool.guideLabel}</Link>
-      </section>
+        </div>
+      </details>
     </main>
   );
 }

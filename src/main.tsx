@@ -17,3 +17,4 @@ createRoot(root).render(
     </HashRouter>
   </StrictMode>,
 );
+import "./styles/ui-preview.css";

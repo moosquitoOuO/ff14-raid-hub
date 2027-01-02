@@ -36,6 +36,7 @@ import {
   slugifyHeading,
   stripHeadingVersionSuffix,
 } from "../lib/markdown";
+import { prefersReducedMotion } from "../hooks/useMotionPreference";
 import { Lightbox, type LightboxImage } from "./Lightbox";
 
 // Table sizing depends on the actual rendered guide, not the viewport alone.
@@ -340,7 +341,7 @@ export function GuideReader({ markdown, imageBase, feedbackHref, onSectionChange
         heading.focus({ preventScroll: true });
       });
     }
-    const motion = updateUrl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = updateUrl && !prefersReducedMotion();
     target?.scrollIntoView({ behavior: motion ? "smooth" : "auto", block: "start" });
     setActiveId(id);
     setTocOpen(false);

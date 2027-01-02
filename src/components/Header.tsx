@@ -5,6 +5,8 @@ import { raidCategories } from "../data/raidCategories";
 import { siteConfig, siteFullTitle } from "../data/siteConfig";
 import type { ThemeKind } from "../hooks/useTheme";
 import { assetUrl } from "../lib/assetUrl";
+import { QuickSearch } from "./QuickSearch";
+import { useMotionPreference } from "../hooks/useMotionPreference";
 
 type HeaderProps = {
   theme: ThemeKind;
@@ -12,6 +14,7 @@ type HeaderProps = {
 };
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
+  const { explicit, reduced, toggleMotion } = useMotionPreference();
   const isHome = useMatch("/");
   const { pathname } = useLocation();
   const [raidMenuMode, setRaidMenuMode] = useState<"closed" | "hover" | "pinned">("closed");
@@ -147,6 +150,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           )}
         </nav>
         <div className="header-tools">
+          <QuickSearch />
           {isHome && <Link className="home-feedback header-icon-link" to="/feedback" aria-label="回報問題" title="回報問題">
             <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20.5 11.3a7.8 7.8 0 0 1-8.1 7.7 9.4 9.4 0 0 1-2.8-.4L5 21l.9-4.7a7.3 7.3 0 0 1-1.7-5A7.8 7.8 0 0 1 12.4 3.5a7.8 7.8 0 0 1 8.1 7.8Z"/>
@@ -160,6 +164,9 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
               {isEnglish ? "繁中" : "EN"}
             </a>
           )}
+          <button type="button" className="motion-toggle" aria-label="減少動態效果" title={reduced ? "減少動態效果：開啟（包含系統偏好）" : "減少動態效果：關閉"} aria-pressed={explicit} onClick={toggleMotion}>
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M4 6h10m-6 6h12M4 18h10"/><path d="m17 4 3 2-3 2m-9 8 3 2-3 2"/></svg>
+          </button>
           <button type="button" className="theme-toggle theme-icon-toggle" onClick={onToggleTheme}
             aria-label={themeLabel} title={themeLabel}>
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

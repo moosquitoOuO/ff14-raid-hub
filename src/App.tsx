@@ -20,7 +20,7 @@ export function App() {
   const editorial = logAnalysis || location.pathname === "/" || location.pathname === "/gallery" || location.pathname === "/feedback" || /^(?:\/category(?:\/|$)|\/raid(?:\/|$)|\/workshop\/?$)/.test(location.pathname);
 
   return (
-    <div className={`app-shell${simMode ? " sim-mode sim-editorial-shell" : workshopTrainer ? " sim-editorial-shell" : location.pathname === "/" ? " cinematic-shell editorial-shell" : editorial ? " editorial-shell" : ""}`}>
+    <div className={`app-shell${simMode ? " sim-mode sim-editorial-shell" : workshopTrainer ? " sim-editorial-shell game-workspace" : location.pathname === "/" ? " cinematic-shell editorial-shell" : editorial ? " editorial-shell" : ""}`}>
       <Header theme={theme} onToggleTheme={toggleTheme} />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -36,7 +36,7 @@ export function App() {
         <Route path="/raid/:raidId/:phaseId/:view" element={<PhasePage theme={theme} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      {simMode ? null : <Footer />}
+      {simMode || workshopTrainer ? null : <Footer />}
     </div>
   );
 }

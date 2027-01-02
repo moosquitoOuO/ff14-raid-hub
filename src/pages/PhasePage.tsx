@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { phaseFeedbackPath } from "./FeedbackPage";
+import { RoleFocus } from "../components/RoleFocus";
 import { GuideReader } from "../components/GuideReader";
 import { PhaseNavigation, phaseDestination } from "../components/PhaseNavigation";
 import { SimulatorHost } from "../components/SimulatorHost";
@@ -107,6 +108,7 @@ export function PhasePage({ theme }: PhasePageProps) {
         <Link className="ghost-btn" to={feedbackHref}>回報問題</Link>
       </div>
     </section>
+    <RoleFocus key={guideKey} markdown={phase.guide!.markdown} strategy={workshop?.strategy ?? phase.guide!.title} />
     <PhaseNavigation raid={raid} phase={phase} view="guide" position="top" />
   </>;
   return (

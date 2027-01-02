@@ -1,0 +1,130 @@
+/* UI preview tokens are scoped to the portal. Existing editorial hero,
+   encounter art and simulation rules are retained. */
+:is(.editorial-shell,.sim-editorial-shell) {
+  --ui-space-1:4px; --ui-space-2:8px; --ui-space-3:12px; --ui-space-4:16px; --ui-space-6:24px;
+  --ui-radius:6px; --desk-muted:#bec5c9; --desk-rule:#ffffff30;
+}
+html[data-theme="light"] :is(.editorial-shell,.sim-editorial-shell) {
+  --desk-muted:#514c42; --desk-rule:#28282438;
+}
+.editorial-shell .guide-body { font-size:clamp(.98rem,1.05vw,1.075rem); line-height:1.78; }
+.editorial-shell .guide-body h1 { font-size:clamp(1.2rem,2vw,1.5rem); line-height:1.35; }
+.editorial-shell .guide-body h2 { line-height:1.4; }
+.editorial-shell .guide-body :is(th,td) { padding-block:10px; }
+.site-header :is(.header-search,.motion-toggle) {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:600 .82rem/1.2 inherit; color:var(--desk-muted,var(--text-muted));
+  background:none; border:0; border-radius:var(--ui-radius,5px);min-height:44px;padding-inline:9px;
+  flex:none;cursor:pointer;
+}
+.site-header .motion-toggle { min-width:44px; padding-inline:0; }
+.site-header :is(.header-search,.motion-toggle):hover,
+.site-header .motion-toggle[aria-pressed=true] { color:var(--desk-ink,var(--text));background:var(--desk-hover,#ffffff0e); }
+.site-header .header-search kbd { font:11px/1.2 system-ui; border:1px solid var(--desk-rule);border-radius:3px;padding:3px 5px; }
+.search-dialog {
+  margin: min(13vh,90px) auto auto; padding:0; border:1px solid var(--desk-rule); border-radius:10px;
+  background:var(--desk-panel);color:var(--desk-ink);width:min(680px,calc(100vw - 24px));max-height:min(80dvh,700px);
+  box-shadow:0 24px 80px #0005;overflow:hidden;z-index:100;
+}
+.search-dialog::backdrop { background:#0d1117b0; }
+.search-inner {display:flex;flex-direction:column;padding:16px;gap:8px;max-height:inherit;}
+.search-top {display:flex;justify-content:space-between;align-items:center;gap:10px}
+.search-top h2 {margin:0;font-size:1.2rem} .search-top button{min-height:44px}
+.search-input-label {color:var(--desk-muted);font-size:.85rem}
+.search-inner input {width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--desk-rule);border-radius:5px;color:var(--desk-ink);background:var(--desk-bg);}
+.search-results {overflow:auto;overscroll-behavior:contain;min-height:0}
+.search-results ul,.role-focus-results ul {list-style:none;margin:0;padding:0}
+.search-results li {border-bottom:1px solid var(--desk-rule)}
+.search-results li a {display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 10px;color:var(--desk-ink);text-decoration:none}
+.search-results li a span:first-child {min-width:0;overflow-wrap:anywhere;}
+.search-results li :is(strong,small) {display:block;line-height:1.5}
+.search-results li strong {font-size:.98rem}
+.search-results li small {font-size:.8rem;color:var(--desk-muted)}
+.search-results li.active,.search-results li:focus-within {background:var(--desk-selected)}
+.result-kind {white-space:nowrap;font-size:.75rem;color:var(--desk-muted)}
+.search-empty,.search-results>p {padding:12px 8px;color:var(--desk-muted)}
+.recent-result {display:block;min-height:44px;color:var(--desk-ink);font-weight:650;text-decoration:none;}
+.practice-continue {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0 18px;margin:0 0 24px;border-block:1px solid var(--desk-rule)}
+.practice-continue >div {min-width:0}
+.practice-continue span{display:block;color:var(--desk-muted);font-size:.8rem}
+.practice-continue strong{display:block;font-weight:750;font-size:1.05rem;overflow-wrap:anywhere}
+.practice-continue p{margin:3px 0 0;color:var(--desk-muted);font-size:.85rem;line-height:1.55}
+.practice-continue .solid-btn{flex:none;min-height:44px}
+.practice-continue.empty{display:block;padding-block:10px}
+.practice-continue.empty strong {font-size:.96rem}
+.role-focus {margin:0 0 16px;padding:14px 16px;border:1px solid var(--desk-rule);border-radius:var(--ui-radius);background:var(--desk-panel)}
+.role-focus-heading {display:flex;gap:16px;align-items:start;justify-content:space-between;border-bottom:1px solid var(--desk-rule);padding-bottom:10px;margin-bottom:10px}
+.role-focus-kicker {display:block;font-size:.78rem;color:var(--desk-muted)}
+.role-focus-heading strong {display:block;font-size:clamp(1rem,1.6vw,1.2rem);color:var(--desk-ink);line-height:1.45}
+.role-focus-badge {font-size:.75rem;color:var(--desk-muted);white-space:nowrap;border:1px solid var(--desk-rule);padding:2px 6px;border-radius:4px}
+.role-focus h2{font-size:1rem;margin:0 0 8px}
+.role-focus-options {display:flex;flex-wrap:wrap;gap:5px}
+.role-focus-options button {border:1px solid var(--desk-rule);border-radius:4px;background:transparent;color:var(--desk-ink);min-height:44px;min-width:44px;padding:7px 10px;cursor:pointer;font-weight:650;}
+.role-focus-options button.selected {background:var(--desk-selected);box-shadow:inset 0 -2px var(--desk-accent);}
+.role-focus-help,.role-focus-results p {font-size:.86rem;line-height:1.65;color:var(--desk-muted);margin:9px 0 0}
+.role-focus-results ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:8px}
+.role-focus-results a {display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--desk-ink);font-size:.86rem;min-height:44px;border-top:1px solid var(--desk-rule);text-decoration:none;padding:5px 0}
+.role-focus-results a:hover {color:var(--desk-accent)}
+/* One viewport shell for both 2D/3D. Keep instructions reachable without
+   stacking two competing page scrolling surfaces. */
+.game-workspace {height:100dvh;min-height:0;overflow:hidden;}
+.game-workspace .site-header {flex:none}
+.game-workspace .workshop-trainer.page {
+  display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:min(1680px,100%);
+  padding:0 12px 6px;margin:0 auto;gap:0;
+}
+.game-workspace .workshop-tool-heading.workspace-heading {
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 2px;margin:0 0 5px;border-bottom:1px solid var(--desk-rule);
+}
+.game-workspace .workspace-heading .eyebrow {display:none}
+.game-workspace .workspace-heading h1 {font-size:clamp(1rem,1.7vw,1.45rem);margin:0 0 2px!important}
+.game-workspace .workspace-heading .workshop-strategy {font-size:.83rem;margin:0}
+.game-workspace .workspace-heading .lede {display:none}
+.game-workspace .workspace-heading .workspace-back {font-size:.82rem;flex:none;margin:0;min-height:44px;display:flex;align-items:center}
+.game-workspace .workshop-game-shell {flex:1 1 0;min-height:0;}
+.game-workspace .workshop-game-frame {height:0;flex:1 1 0;min-height:0;}
+.game-workspace .workshop-game-toolbar {flex:none;padding:4px 8px}
+.game-workspace .workshop-game-toolbar .ghost-btn {min-height:40px;padding-inline:8px;}
+.game-workspace .workshop-instructions {flex:0 0 auto;margin:3px 0 0;padding:6px 2px;border:0;max-height:38vh;overflow:auto}
+.game-workspace .workshop-instructions summary {font-size:.85rem;font-weight:700;cursor:pointer;min-height:36px;display:list-item;padding:6px 0}
+.game-workspace .workspace-instruction-body {padding:4px 0;}
+.game-workspace .workshop-game-shell:fullscreen {max-width:none;width:100%;height:100%;}
+html[data-motion="reduce"] {scroll-behavior:auto!important}
+html[data-motion="reduce"] :is(.party-slide,.party-ambient-shot,.party-copy,.carousel-panel,.carousel-dots span,.raid-dropdown-trigger svg,.raid-card,.ghost-btn,.solid-btn,.header-search,.motion-toggle) {
+ animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important;
+}
+html[data-motion="reduce"] .carousel-panel--active {transform:none!important}
+@media(max-width:900px){
+  .site-header .header-search :is(span,kbd) {display:none}
+  .site-header .header-search {min-width:44px;padding-inline:0}
+}
+@media(max-width:560px){
+  /* Header actions keep 44px hit targets; two rows instead of shrinking
+     controls to add search and motion preferences. */
+  .site-header,.cinematic-shell .site-header,.app-shell.sim-mode .site-header {
+    display:grid;grid-template-columns:minmax(44px,1fr) auto;grid-template-rows:auto auto;gap:0;padding:4px 8px;
+  }
+  .site-header .header-actions,.cinematic-shell .site-header .header-actions {display:contents}
+  .site-header .header-tools {grid-area:1/2}
+  .site-header .header-nav,.cinematic-shell .site-header .header-nav {grid-area:2/1/3/-1;justify-content:center;min-height:34px;border-top:1px solid var(--desk-rule)}
+  .site-header .brand-lockup,.cinematic-shell .site-header .brand-lockup {justify-content:start}
+  .role-focus {padding:12px}
+  .role-focus-results ul{grid-template-columns:1fr}
+  .practice-continue{align-items:flex-start}
+  .practice-continue .solid-btn{font-size:.83rem;padding-inline:9px}
+  .game-workspace .workshop-trainer.page{padding-inline:5px;}
+  .game-workspace .workspace-heading .workspace-back{font-size:0;min-width:36px;}
+  .game-workspace .workspace-heading .workspace-back::after{content:"←";font-size:22px;}
+  .game-workspace .workshop-game-toolbar .muted {display:none}
+  .game-workspace .workshop-game-toolbar {justify-content:flex-end}
+  .game-workspace .workshop-game-toolbar .card-actions {gap:3px;}
+  .game-workspace .workshop-game-toolbar .ghost-btn {font-size:.77rem;padding-inline:7px}
+  .game-workspace .workshop-instructions {max-height:28vh}
+}
+@media(orientation:landscape) and (max-height:519px) and (max-width:1100px){
+  .game-workspace {height:auto;min-height:100dvh;overflow:visible}
+  .game-workspace .workshop-trainer.page {flex:none}
+  .game-workspace .workshop-game-shell:not(:fullscreen) {flex:none;min-height:540px;}
+  .game-workspace .workshop-game-shell:not(:fullscreen) .workshop-game-frame{flex:none;height:540px;}
+}

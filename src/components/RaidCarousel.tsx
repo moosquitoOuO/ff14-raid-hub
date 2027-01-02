@@ -1,23 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useReducedMotion } from "../hooks/useMotionPreference";
 import { categoryCardEntries, RaidCard, type RaidCardProps } from "./RaidCards";
 
 const AUTO_ADVANCE_MS = 6800;
 const SLIDE_MS = 560;
 type SlideMotion = { from: number; direction: 1 | -1 };
 type CarouselState = { index: number; motion: SlideMotion | null };
-
-function useReducedMotion() {
-  const query = "(prefers-reduced-motion: reduce)";
-  const [reduced, setReduced] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
-  useEffect(() => {
-    const media = window.matchMedia(query);
-    const update = () => setReduced(media.matches);
-    media.addEventListener("change", update);
-    update();
-    return () => media.removeEventListener("change", update);
-  }, []);
-  return reduced;
-}
 
 export function RaidCarousel({ category, raids }: RaidCardProps) {
   const slides = categoryCardEntries({ category, raids });

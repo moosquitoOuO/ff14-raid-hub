@@ -2,17 +2,16 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { galleryAsset, galleryPhotos } from "../data/gallery";
 import { assetUrl } from "../lib/assetUrl";
+import { useReducedMotion } from "../hooks/useMotionPreference";
 
 const DWELL_MS = 4600;
 const FADE_MS = 1150;
-const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
-const getReducedMotion = () => typeof window !== "undefined" && window.matchMedia(reducedMotionQuery).matches;
 
 export function PartyHero({ children }: { children: ReactNode }) {
   const [current, setCurrent] = useState(0);
   const [fading, setFading] = useState(false);
   const [ready, setReady] = useState<Set<string>>(() => new Set());
-  const [reducedMotion, setReducedMotion] = useState(getReducedMotion);
+  const reducedMotion = useReducedMotion();
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(() => typeof document !== "undefined" && document.hidden);
@@ -22,12 +21,9 @@ export function PartyHero({ children }: { children: ReactNode }) {
   const paused = reducedMotion || hovered || focused || hidden;
 
   useEffect(() => {
-    const mq = window.matchMedia(reducedMotionQuery);
-    const motion = () => setReducedMotion(mq.matches);
     const visibility = () => setHidden(document.hidden);
-    mq.addEventListener("change", motion);
     document.addEventListener("visibilitychange", visibility);
-    return () => { mq.removeEventListener("change", motion); document.removeEventListener("visibilitychange", visibility); };
+    return () => { document.removeEventListener("visibilitychange", visibility); };
   }, []);
 
   useEffect(() => {
@@ -38,9 +34,10 @@ export function PartyHero({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!fading) return;
+    if (reducedMotion) { setFading(false); return; }
     const timer = window.setTimeout(() => { setCurrent(next); setFading(false); }, FADE_MS);
     return () => window.clearTimeout(timer);
-  }, [fading, next]);
+  }, [fading, next, reducedMotion]);
 
   if (!count) return <section className="hero-panel home-hero">{children}</section>;
 
