@@ -21,3 +21,31 @@ Expanded to 25 of 73 live guide routes, 200 role selections and 467 authored bil
 - MMW pre-study Heavyweight: M9S P1/P3/P4, M10S P1/P2/P4, M11S P2, M12S P1/P4. Original guide diagrams and linked source evidence, including role-specific duties where explicitly defined. TC 7.4 has not been independently established in those guides; pre-study scope is retained. Missing precise DPS subpositions or variant-specific conditions explicitly marked rather than invented.
 
 The 48 remaining routes now show "Assignments pending" / 未整理分工 immediately, even before a role is chosen. Existing optional source indices never use a verified-role label.
+
+## Third preview batch
+- DSR: all eight guide phases; P4 explicitly identifies current Elemental eyes color assignment, not unverified TC “black black white white” macro. DSR P6 default fixed second breath positions differ from selectable Elemental 5-1, and P7 default 332/116/116 differs from original 332×3.
+- FRU: all six Hino phases; original role/clock assignments and actual per-marker condition tables, including Hino N/S 4+4 return inward at P1, role-group-specific Ultimate Relativity assignment pool, and real P4 red/blue identity and Y positions.
+- TOP: P1–4 and P6 source-backed assignments; P5 not compiled as a fixed role guide because actual world/marker/potential energy states drive assignments and there is no verified full-role fixed route. The original random-state guide remains available; avoid fabricated slot assignments.
+- MMW M6S P1–5, M8S P1–7: source-backed fixed pairings and role priorities, directional and random identity/marker branches. Do not assign arbitrary DPS numbers to random roles.
+- UCoB all five New Minto H3 guides: actual three-healer/three-DPS schema MT/ST/H1/H2/H3/D1/D2/D3; H3 is not D4, and no D4 button is shown for this composition. TC recruitment evidence does not establish universal PF use. D2 is caster, D3 physical ranged in this composition. Unverified precise disaster tether tank sides and tower seats remain explicitly unspecified.
+
+Third batch total: 61/73 live phase-guide routes with source-backed partial role cards, 488 role selections, 1299 authored bilingual cards, and additional reviewed source-table branches. Remaining 12 routes are not compiled as role guidance. A lazy-loaded role panel keeps the new data out of the homepage's initial bundle.
+
+## Final coverage classification and unresolved phase inventory
+
+**61 source-backed core role guidance routes (including the explicitly role-independent 1211 number route) + 10 limited identity/condition routes = 71 of 73.** The 10 conditions pages have their own badge and caveat, and count separately; they do not pretend random role identity is a fixed role assignment. Two pages retain a pending badge with exact gaps before and after selection.
+
+| Route | What is available | What is missing / why not counted as role-backed |
+|---|---|---|
+| TOP P5 | Actual Delta, Sigma, Omega tether/world/stack/self-mark conditions and tank buster reminder | No fixed role-to-world/marker route; exact conditions follow actual status and previous hits. Not a fixed role page. |
+| M9S P2 | Shared saw and rotating cone guide | Complete role-specific compass map and each marker position absent; no same-strategy combat confirmation. Pending. |
+| M10S P3 | D1/D2 example prison and conditional six fire/water lines | Exact selected tank/healer/melee prison variant and role positions are not verified; not a fixed assignment. |
+| M10S P5 | Shared elemental swapping guide | Icon-to-role swap mapping and fixed red-boss tank assignment absent. Pending. |
+| M11S P1 | Tank busters, melee/ranged second comet route, weapon branches | Full MT/ST group membership and eight-role cone/pair geometry unconfirmed. |
+| M11S P3 | Explicit tank and melee towers, red marker branch, general transfer | Actual near/near etc. vs TN/DD and L vs no-cchh team macro/platform exact positions unconfirmed. |
+| M12S P2 | Eight α/β identity rotation branches and 3412 flesh tower order | No fixed role number; simulator lacks flesh/player towers, not complete same-strategy validation. |
+| M12S P3 | TH/DPS island side, actual tentacles and tank/non-tank snake duties | Actual per-island tentacle placements and same-strategy snake coordinates unverified. |
+| M12S P5 | Fire/dark status and inner/outer branches, double kick | Only N/S example + mirror in current guide; all random split layouts not verified. |
+| M12S P6 | Eight random projection markers, tether/44, replay and melee/ranged | Projection is random, no fixed job assignment, unresolved exact duplicate replay route evidence. |
+| M12S P7 | Actual red/blue group state, blue-tank swap, orb matching | Roles receive random red/blue; solo tank alternative needs confirmation. |
+| M12S P8 | Actual five memories, random tower element aftereffects, H1/H2 Doom cleanse | Missing verified same-strategy POV, exact clone areas, and near/far thunder role distribution. |

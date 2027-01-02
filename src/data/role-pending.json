@@ -1,0 +1,10 @@
+{
+  "m9s/p2": {
+    "tc": "原攻略只確認電鋸縮場、可見旋轉扇及每輪一坦補／一輸出靠邊放點名；缺完整八方原圖對應 MT/ST/H1/H2/D1–D4 的位置、每輪點名落點及同打法實戰證據。先照共通圖文，不另造逐職路線。",
+    "en": "The guide documents saw shrink, visible rotating cones and one TH plus one DPS marker at the edge each round. The complete role-to-clock diagram, per-round marker placements and same-strategy combat evidence are missing. Use the shared guide; individual role routes are not invented."
+  },
+  "m10s/p5": {
+    "tc": "原攻略只確認每輪依圖示交換一職、清一火一水且換組不返回；未有圖示如何對應八職與同色王組別的完整表，不能確定每一角色何時交換、最遠死刑由哪位固定坦克引。保留原文與圖解，暫不填假分工。",
+    "en": "The guide documents switching one role per displayed icon, clearing one fire and one water each round, and staying in the new group. The full icon-to-eight-role mapping and boss-group assignments are missing, so each role’s swap timing and the fixed farthest-tank bait cannot be established. Keep original diagrams; no fabricated roles."
+  }
+}

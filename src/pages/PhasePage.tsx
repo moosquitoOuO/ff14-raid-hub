@@ -1,7 +1,7 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { phaseFeedbackPath } from "./FeedbackPage";
-import { RoleFocus } from "../components/RoleFocus";
+const RoleFocus = lazy(() => import("../components/RoleFocus").then(module => ({ default: module.RoleFocus })));
 import { GuideReader } from "../components/GuideReader";
 import { PhaseNavigation, phaseDestination } from "../components/PhaseNavigation";
 import { SimulatorHost } from "../components/SimulatorHost";
@@ -108,7 +108,7 @@ export function PhasePage({ theme }: PhasePageProps) {
         <Link className="ghost-btn" to={feedbackHref}>回報問題</Link>
       </div>
     </section>
-    <RoleFocus key={guideKey} guideKey={guideKey} markdown={phase.guide!.markdown} strategy={workshop?.strategy ?? phase.guide!.title} />
+    <Suspense fallback={<section className="role-focus" aria-busy="true">正在載入職能指南…</section>}><RoleFocus key={guideKey} guideKey={guideKey} markdown={phase.guide!.markdown} strategy={workshop?.strategy ?? phase.guide!.title} /></Suspense>
     <PhaseNavigation raid={raid} phase={phase} view="guide" position="top" />
   </>;
   return (

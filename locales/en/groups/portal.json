@@ -531,7 +531,11 @@
     "先選擇職能，查看已整理分工、站位與隨機分支；完整攻略仍保留於下方。": "Choose your role to see documented duties, positions and random branches. The full guide remains below.",
     "已整理分工": "Documented assignments",
     "未整理分工": "Assignments pending",
-    "此階段尚未整理逐職能分工。可先選職能查閱相關原攻略，全隊機制仍在下方。": "Role duties for this phase are not yet compiled. Select a role for original guide sections; all shared mechanics remain below."
+    "此階段尚未整理逐職能分工。可先選職能查閱相關原攻略，全隊機制仍在下方。": "Role duties for this phase are not yet compiled. Select a role for original guide sections; all shared mechanics remain below.",
+    "正在載入職能指南…": "Loading role guide…",
+    "身份／條件指南": "Identity / condition guide",
+    "按實際身份與條件處理": "Resolve actual identity and conditions",
+    "本階段主要依隨機身份或部分已知角色分組，尚非完整固定職能路線。選擇職能查看有來源的條件。": "This phase mainly uses random identities or partially documented role groups, not a complete fixed-role route. Choose a role to view source-backed conditions."
   },
   "keep": {
     "霜璃娜": "Original credited character/player name, deliberately preserved",

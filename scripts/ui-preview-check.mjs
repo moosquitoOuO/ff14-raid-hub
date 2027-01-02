@@ -55,7 +55,7 @@ try {
  check("FRU fire lightning alias deep link",rows.some(x=>x.href.includes("/raid/fru/p1/guide?section=")));
  await p.keyboard.press("Escape");
  await p.goto(origin+"/?audit=1#/raid/tea/p3/guide");
- await p.waitForSelector(".role-focus");
+ await p.waitForSelector(".role-focus-options");
  check("P3 verified strategy label",/34\s*固定/.test(await p.$eval(".role-focus-heading",e=>e.innerText)));
  await p.evaluate(()=>[...document.querySelectorAll(".role-focus-options button")].find(el=>el.textContent==="D3").click());
  await p.waitForSelector(".role-duty a");
@@ -114,7 +114,7 @@ try {
  rows=await search(m,"1211");
  check("Phone search and working results",rows.some(x=>x.href.includes("/raid/tea/p15/guide")));
  await m.click(".search-results li a");
- await m.waitForSelector(".role-focus");
+ await m.waitForSelector(".role-focus-options");
  check("Phone guide no horizontal overflow",await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await m.goto(origin+"/?audit=1#/workshop/tea-p3-3d");
  await m.waitForSelector(".workshop-game-frame");
@@ -127,7 +127,7 @@ try {
  const narrow=await openPage(320,640,true);await narrow.goto(origin+"/?audit=1#/");await narrow.waitForSelector(".party-carousel");
  check("320px header controls fit",await narrow.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1 && [...document.querySelectorAll(".header-search,.motion-toggle,.theme-toggle,.locale-toggle")].every(el=>{let r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1})));
  const en=await openPage(1280,900);
- await en.goto(origin+"/test-prefix/en/?audit=1#/raid/tea/p3/guide");await en.waitForSelector(".role-focus");
+ await en.goto(origin+"/test-prefix/en/?audit=1#/raid/tea/p3/guide");await en.waitForSelector(".role-focus-options");
  check("English prefixed build and role focus",await en.evaluate(()=>document.documentElement.lang==="en"&&/Focus on your role/.test(document.querySelector(".role-focus").textContent)));
  rows=await search(en,"Wormhole");check("English search real anchor",rows.some(x=>x.href.includes("/raid/tea/p3/guide?section=")));
  await en.keyboard.press("Escape");

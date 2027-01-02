@@ -1,10 +1,11 @@
 import { guideSections, type GuideRole, type GuideSection } from './guideSections';
 import curated from '../data/role-briefs.json';
+import pending from '../data/role-pending.json';
 
 export type BriefCard = { title:string; text:string; anchor:string; condition?:string };
 export type BranchChoice = { key:string; label:string; cards:BriefCard[] };
 export type BranchGroup = { title:string; choices:BranchChoice[] };
-export type RoleBrief = { cards:BriefCard[]; branches:BranchGroup[]; scope:string; caveat:string; };
+export type RoleBrief = { cards:BriefCard[]; branches:BranchGroup[]; scope:string; caveat:string; kind:'role'|'conditions'; };
 type Table = { section:GuideSection; headers:string[]; rows:string[][] };
 const plain=(s:string)=>s.replace(/\*\*/g,'').replace(/<br\s*\/?>/gi,' / ').replace(/`/g,'').trim();
 function tables(sections:GuideSection[]):Table[] {
@@ -35,8 +36,10 @@ function resolveRoleCell(t:Table, row:string[], index:number, fallback?:string):
   if (/^(同\s*MT|Same as MT)$/i.test(val))return fallback||'';
   return val;
 }
-const data=curated as Record<string,{scope:{tc:string;en:string};caveat:{tc:string;en:string};branchAnchors?:string[];roles?:Partial<Record<GuideRole,Array<{title:{tc:string;en:string};text:{tc:string;en:string};anchor:string}>>>}>;
+const data=curated as Record<string,{scope:{tc:string;en:string};caveat:{tc:string;en:string};kind?:"conditions";manualBranches?:Array<{title:{tc:string;en:string};choices:Array<{key:string;label:{tc:string;en:string};text:{tc:string;en:string};anchor:string}>}>;branchAnchors?:string[];roles?:Partial<Record<GuideRole,Array<{title:{tc:string;en:string};text:{tc:string;en:string};anchor:string}>>>}>;
 export const hasRoleBrief=(key:string)=>Object.hasOwn(data,key);
+export const roleGuideStatus=(key:string)=>!hasRoleBrief(key)?"pending":data[key].kind==="conditions"?"conditions":"role";
+export const pendingRoleReason=(key:string,english:boolean)=>(pending as Record<string,{tc:string;en:string}>)[key]?.[english?"en":"tc"]||"";
 export function roleBrief(key:string, markdown:string,role:GuideRole,english:boolean):RoleBrief|null {
   const meta=data[key];if(!meta)return null;
   const locale=english?'en':'tc';const ss=guideSections(markdown),tt=tables(ss);
@@ -65,12 +68,21 @@ export function roleBrief(key:string, markdown:string,role:GuideRole,english:boo
     if(inception)branches.push({title:inception.section.text,choices:inception.rows.slice(0,2).map(r=>({key:r[0],label:r[0],cards:[{title:r[0],text:textRow(r),anchor:inception.section.id}]}))});
     const numbers=selectTable(tt,x=>x.headers.length===3&&x.rows.length===8&&x.rows.every((r,i)=>Number(r[0])===i+1));
     const b=numberBranch(numbers?.section.text||'',numbers);if(b)branches.push(b);
-  } else if(key==='tea/p4') {
-    for(const t of tt.filter(t=>meta.branchAnchors?.includes(t.section.id))) {
-      branches.push({title:t.section.text,choices:t.rows.map((r,i)=>({key:String(i),label:r[0],cards:[{title:r[0],text:textRow(r),anchor:t.section.id}]}))});
-    }
+  }
+  // Explicit source-backed condition tables, shared only where the mechanic really
+  // is random by identity. FRU P3 filters out the other role group's impossible slots.
+  for(const t of tt.filter(t=>meta.branchAnchors?.includes(t.section.id))) {
+    const rr=key==='fru/p3'&&t.headers.length===7
+      ? t.rows.filter(r=>role.startsWith('D') ? /^DPS/.test(r[0]) : !/^DPS/.test(r[0]))
+      : t.rows;
+    if(!rr.length)continue;
+    const uniqueTitle=branches.some(b=>b.title===t.section.text)?t.section.text+' · '+t.headers[0]:t.section.text;
+    branches.push({title:uniqueTitle,choices:rr.map((r,i)=>({key:String(i),label:r[0],cards:[{title:r[0],text:r.slice(1).map((cell,j)=>t.headers[j+1]+': '+cell).join(' · '),anchor:t.section.id}]}))});
+  }
+  for(const group of meta.manualBranches||[]){
+    branches.push({title:group.title[locale],choices:group.choices.map(c=>({key:c.key,label:c.label[locale],cards:[{title:c.label[locale],text:c.text[locale],anchor:c.anchor}]}))});
   }
   // A card must resolve to a real section; never invent a target on stale input.
   const valid=(c:BriefCard)=>ss.some(s=>s.id===c.anchor)&&Boolean(c.text);
-  return {scope:meta.scope[locale],caveat:meta.caveat[locale],cards:cards.filter(valid),branches:branches.filter(b=>b.choices.length>0&&b.choices.every(c=>c.cards.every(valid)))};
+  return {scope:meta.scope[locale],caveat:meta.caveat[locale],kind:meta.kind==="conditions"?"conditions":"role",cards:cards.filter(valid),branches:branches.filter(b=>b.choices.length>0&&b.choices.every(c=>c.cards.every(valid)))};
 }

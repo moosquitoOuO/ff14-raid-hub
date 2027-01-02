@@ -11,7 +11,9 @@ export function guideSections(markdown: string): GuideSection[] {
   return toc.map((section, i) => ({ ...section, content: lines.slice(positions[i] + 1, positions[i + 1] ?? lines.length).join("\n") }));
 }
 export const roles = ["MT", "ST", "H1", "H2", "D1", "D2", "D3", "D4"] as const;
-export type GuideRole = typeof roles[number];
+export type GuideRole = typeof roles[number] | "H3";
+// New Minto H3 composition has three healers and three DPS, not a D4 alias.
+export const rolesForGuide=(key:string):readonly GuideRole[]=>key.startsWith("ucob/") ? ["MT","ST","H1","H2","H3","D1","D2","D3"] : roles;
 
 // Exact role tokens and broad, explicitly labelled role groups only; do not
 // infer duties from arena geometry or assign generic instructions to a role.
