@@ -58,10 +58,10 @@ try {
  await p.waitForSelector(".role-focus");
  check("P3 verified strategy label",/34\s*固定/.test(await p.$eval(".role-focus-heading",e=>e.innerText)));
  await p.evaluate(()=>[...document.querySelectorAll(".role-focus-options button")].find(el=>el.textContent==="D3").click());
- await p.waitForSelector(".role-focus-results a");
+ await p.waitForSelector(".role-duty a");
  check("D3 role-specific index links actual headings",await p.$$eval(".role-focus-results a",links=>links.length>0&&links.every(a=>new URLSearchParams(new URL(a.href).hash.split("?")[1]).get("section")&&document.getElementById(new URLSearchParams(new URL(a.href).hash.split("?")[1]).get("section")))));
  check("Role focus retains whole guide", (await p.$$eval(".guide-body h2",els=>els.length))>=5);
- await p.click(".role-focus-results a");await p.waitForFunction(()=>location.hash.includes("section="));
+ await p.click(".role-duty a");await p.waitForFunction(()=>location.hash.includes("section="));
  check("Role selection deep-link navigation",await p.evaluate(()=>location.hash.includes("section=")));
  await p.screenshot({path:"/tmp/early8-preview-guide.png"});
  await p.goto(origin+"/?audit=1#/workshop/tea-p3-3d");

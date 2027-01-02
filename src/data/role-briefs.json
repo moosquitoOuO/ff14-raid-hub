@@ -1,0 +1,1349 @@
+{
+  "tea/p1": {
+    "scope": {
+      "tc": "小怪無視｜本站原攻略職能表",
+      "en": "Ignore dolls | documented role assignments"
+    },
+    "caveat": {
+      "tc": "依缺柱定相對南，不能直接用 A。不同團的 H1 東柱變體不混用；減傷由團內時間軸指定。",
+      "en": "Relative south is the missing pillar, not marker A. The H1 east-pillar variant is separate; mitigation follows your team plan."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "分裂與雙死刑",
+            "en": "Split and double tankbuster"
+          },
+          "text": {
+            "tc": "本體拉相對南朝外；手張掌才挑釁。雙扇形死刑開無敵，苦痛之手前補滿（無敵不擋）；結算後約 1 GCD 沿相對西南外側帶王避球。",
+            "en": "Pull Liquid to relative south, facing out. Provoke the Hand only on open palm. Invuln both cleaves; heal for Hand of Pain (invuln will not prevent it). About one GCD after resolution lead the group along the outer SW gap."
+          },
+          "anchor": "1-分裂與接手"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "接手與合流",
+            "en": "Hand and regroup"
+          },
+          "text": {
+            "tc": "手留中央附近、與本體分開引張掌；MT 挑走後合流交指定團減，後續按團規接手分吃死刑、朝外。",
+            "en": "Hold Hand near center, apart from Liquid to trigger palm. Regroup after MT provokes, use assigned mitigation. Take Hand for the later tankbuster if assigned, facing out."
+          },
+          "anchor": "1-分裂與接手"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "水球與小怪",
+            "en": "Orbs and doll"
+          },
+          "text": {
+            "tc": "跟本體組補盾團減。水球亮相立刻單點相對西南小怪，引離球線及蒸氣；不用等苦痛之手結算，其他三隻不碰。",
+            "en": "Heal and mitigate for Liquid group. On orb spawn tag only the relative SW doll, lead it away from orb paths and steam; do not wait for Hand of Pain. Ignore the other three dolls."
+          },
+          "anchor": "3-水球-小怪與收尾"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "東柱兩輪水扇",
+            "en": "East pillar cones"
+          },
+          "text": {
+            "tc": "看得到扇預兆才躲；留東柱自己的相對南／外側引不可見第二扇，判定後收南補盾，再跟團西南。",
+            "en": "Wait for the visible cone before dodging; stay on the south/outer side of the east pillar for invisible second cone. Regroup south, shield, then follow SW."
+          },
+          "anchor": "2-兩輪水扇與第一次痛苦之手"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "近戰分工",
+            "en": "Melee assignment"
+          },
+          "text": {
+            "tc": "分裂後南側打本體；指定牽制才暫切手，彼此不能重複交。避開雙坦扇形，跟 MT 西南外圈避球。",
+            "en": "Attack Liquid from south after split; switch to Hand only for assigned Feint and coordinate with other melee. Avoid tank cones, follow MT around outer SW."
+          },
+          "anchor": "1-分裂與接手"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "近戰分工",
+            "en": "Melee assignment"
+          },
+          "text": {
+            "tc": "分裂後南側打本體；指定牽制才暫切手，彼此不能重複交。避開雙坦扇形，跟 MT 西南外圈避球。",
+            "en": "Attack Liquid from south after split; switch to Hand only for assigned Feint and coordinate with other melee. Avoid tank cones, follow MT around outer SW."
+          },
+          "anchor": "1-分裂與接手"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "北柱兩輪水扇",
+            "en": "North pillar cones"
+          },
+          "text": {
+            "tc": "北柱第一輪預兆亮才走到本體組前緣（南）；不可見第二扇沿中路朝南引。收南交團減，跟團避球。",
+            "en": "Wait for northern telegraph before dodging south to the front edge of Liquid group. Bait invisible second cone south through mid; regroup, mitigate as assigned and avoid orbs."
+          },
+          "anchor": "2-兩輪水扇與第一次痛苦之手"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "西柱兩輪水扇",
+            "en": "West pillar cones"
+          },
+          "text": {
+            "tc": "西柱預兆出現才躲、第二扇在柱南／外側誘導。指定昏亂給手，回隊進盾，跟團西南外圈避球。",
+            "en": "Wait for west pillar telegraph, then bait the invisible cone from south/outer side. Use assigned Addle on Hand, enter shields, follow outer SW gap."
+          },
+          "anchor": "2-兩輪水扇與第一次痛苦之手"
+        }
+      ]
+    }
+  },
+  "tea/p15": {
+    "scope": {
+      "tc": "1211｜骰號分支（八職同樣）",
+      "en": "1211 | random number branches for every role"
+    },
+    "caveat": {
+      "tc": "這一段不按固定職能分配骰號，每個職能都有 1–8 的可能；請依實際頭頂號碼與首炸選擇。",
+      "en": "Numbers 1–8 are random for every role. Select the actual overhead number and first explosion pattern."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "共同追爆節奏",
+            "en": "Shared explosion rhythm"
+          },
+          "text": {
+            "tc": "中央集合等首炸，沿燈泡順時針追；2／4／6／7 炸後各組就位，第 5、10 炸中央仍算一拍。第 4 炸後 5–8 留在線前，第 6 炸後才過線；最後 8 號直線結束再收中。",
+            "en": "Stack center until first explosion; follow the lights clockwise. Pairs leave after explosions 2/4/6/7. Central explosions 5/10 still count. Numbers 5–8 wait before line 3 after explosion 4, cross after 6; regroup center after 8’s dash resolves."
+          },
+          "anchor": "二-追爆炸-起點不算第-1-條線"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "共同追爆節奏",
+            "en": "Shared explosion rhythm"
+          },
+          "text": {
+            "tc": "中央集合等首炸，沿燈泡順時針追；2／4／6／7 炸後各組就位，第 5、10 炸中央仍算一拍。第 4 炸後 5–8 留在線前，第 6 炸後才過線；最後 8 號直線結束再收中。",
+            "en": "Stack center until first explosion; follow the lights clockwise. Pairs leave after explosions 2/4/6/7. Central explosions 5/10 still count. Numbers 5–8 wait before line 3 after explosion 4, cross after 6; regroup center after 8’s dash resolves."
+          },
+          "anchor": "二-追爆炸-起點不算第-1-條線"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "共同追爆節奏",
+            "en": "Shared explosion rhythm"
+          },
+          "text": {
+            "tc": "中央集合等首炸，沿燈泡順時針追；2／4／6／7 炸後各組就位，第 5、10 炸中央仍算一拍。第 4 炸後 5–8 留在線前，第 6 炸後才過線；最後 8 號直線結束再收中。",
+            "en": "Stack center until first explosion; follow the lights clockwise. Pairs leave after explosions 2/4/6/7. Central explosions 5/10 still count. Numbers 5–8 wait before line 3 after explosion 4, cross after 6; regroup center after 8’s dash resolves."
+          },
+          "anchor": "二-追爆炸-起點不算第-1-條線"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "共同追爆節奏",
+            "en": "Shared explosion rhythm"
+          },
+          "text": {
+            "tc": "中央集合等首炸，沿燈泡順時針追；2／4／6／7 炸後各組就位，第 5、10 炸中央仍算一拍。第 4 炸後 5–8 留在線前，第 6 炸後才過線；最後 8 號直線結束再收中。",
+            "en": "Stack center until first explosion; follow the lights clockwise. Pairs leave after explosions 2/4/6/7. Central explosions 5/10 still count. Numbers 5–8 wait before line 3 after explosion 4, cross after 6; regroup center after 8’s dash resolves."
+          },
+          "anchor": "二-追爆炸-起點不算第-1-條線"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "共同追爆節奏",
+            "en": "Shared explosion rhythm"
+          },
+          "text": {
+            "tc": "中央集合等首炸，沿燈泡順時針追；2／4／6／7 炸後各組就位，第 5、10 炸中央仍算一拍。第 4 炸後 5–8 留在線前，第 6 炸後才過線；最後 8 號直線結束再收中。",
+            "en": "Stack center until first explosion; follow the lights clockwise. Pairs leave after explosions 2/4/6/7. Central explosions 5/10 still count. Numbers 5–8 wait before line 3 after explosion 4, cross after 6; regroup center after 8’s dash resolves."
+          },
+          "anchor": "二-追爆炸-起點不算第-1-條線"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "共同追爆節奏",
+            "en": "Shared explosion rhythm"
+          },
+          "text": {
+            "tc": "中央集合等首炸，沿燈泡順時針追；2／4／6／7 炸後各組就位，第 5、10 炸中央仍算一拍。第 4 炸後 5–8 留在線前，第 6 炸後才過線；最後 8 號直線結束再收中。",
+            "en": "Stack center until first explosion; follow the lights clockwise. Pairs leave after explosions 2/4/6/7. Central explosions 5/10 still count. Numbers 5–8 wait before line 3 after explosion 4, cross after 6; regroup center after 8’s dash resolves."
+          },
+          "anchor": "二-追爆炸-起點不算第-1-條線"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "共同追爆節奏",
+            "en": "Shared explosion rhythm"
+          },
+          "text": {
+            "tc": "中央集合等首炸，沿燈泡順時針追；2／4／6／7 炸後各組就位，第 5、10 炸中央仍算一拍。第 4 炸後 5–8 留在線前，第 6 炸後才過線；最後 8 號直線結束再收中。",
+            "en": "Stack center until first explosion; follow the lights clockwise. Pairs leave after explosions 2/4/6/7. Central explosions 5/10 still count. Numbers 5–8 wait before line 3 after explosion 4, cross after 6; regroup center after 8’s dash resolves."
+          },
+          "anchor": "二-追爆炸-起點不算第-1-條線"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "共同追爆節奏",
+            "en": "Shared explosion rhythm"
+          },
+          "text": {
+            "tc": "中央集合等首炸，沿燈泡順時針追；2／4／6／7 炸後各組就位，第 5、10 炸中央仍算一拍。第 4 炸後 5–8 留在線前，第 6 炸後才過線；最後 8 號直線結束再收中。",
+            "en": "Stack center until first explosion; follow the lights clockwise. Pairs leave after explosions 2/4/6/7. Central explosions 5/10 still count. Numbers 5–8 wait before line 3 after explosion 4, cross after 6; regroup center after 8’s dash resolves."
+          },
+          "anchor": "二-追爆炸-起點不算第-1-條線"
+        }
+      ]
+    }
+  },
+  "tea/p2": {
+    "scope": {
+      "tc": "sep改・D找TH｜固定 H1 上 H2 下",
+      "en": "SEP revised | DPS finds TH; fixed H1 upper/H2 lower"
+    },
+    "caveat": {
+      "tc": "依本站固定配對與速查表；原片國服，三傳/三雷繁中變體按團規，未宣稱重新逐幀驗證。染毒、疫苗與水雷依實際點名。",
+      "en": "Documented fixed assignment and quick-reference table. The original video is CN; follow your team’s TC variant for third pass/stack. No new frame-by-frame confirmation. Read actual Nisi, vaccine and water/lightning markers."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "四傳共通判斷",
+            "en": "Shared Nisi rules"
+          },
+          "text": {
+            "tc": "有毒碰無毒才傳；舊毒保留到期，異色相碰即死。同色安全。前三次傳毒按對位，第 4 傳同色貼緊；終審由南往北藍橙綠紫。",
+            "en": "Nisi passes only from holder to non-holder; old Nisi persists until expiry, different colors are lethal, same color safe. Follow assigned pairs for passes, match colors tightly for fourth. Gavel order south to north: blue, orange, green, purple."
+          },
+          "anchor": "2-四色毒與疫苗"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "四傳共通判斷",
+            "en": "Shared Nisi rules"
+          },
+          "text": {
+            "tc": "有毒碰無毒才傳；舊毒保留到期，異色相碰即死。同色安全。前三次傳毒按對位，第 4 傳同色貼緊；終審由南往北藍橙綠紫。",
+            "en": "Nisi passes only from holder to non-holder; old Nisi persists until expiry, different colors are lethal, same color safe. Follow assigned pairs for passes, match colors tightly for fourth. Gavel order south to north: blue, orange, green, purple."
+          },
+          "anchor": "2-四色毒與疫苗"
+        },
+        {
+          "title": {
+            "tc": "二傳踩雷路線",
+            "en": "Second pass mine route"
+          },
+          "text": {
+            "tc": "生命計算術結束即可開始，先全減＋疾跑繞開東南橙區，踩爆兩顆紫雷，再去南側找 D2。",
+            "en": "Begin after Enumeration. Full mitigation + Sprint around SE orange zones, detonate both purple mines, then find D2 on south side."
+          },
+          "anchor": "stage-6"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "四傳共通判斷",
+            "en": "Shared Nisi rules"
+          },
+          "text": {
+            "tc": "有毒碰無毒才傳；舊毒保留到期，異色相碰即死。同色安全。前三次傳毒按對位，第 4 傳同色貼緊；終審由南往北藍橙綠紫。",
+            "en": "Nisi passes only from holder to non-holder; old Nisi persists until expiry, different colors are lethal, same color safe. Follow assigned pairs for passes, match colors tightly for fourth. Gavel order south to north: blue, orange, green, purple."
+          },
+          "anchor": "2-四色毒與疫苗"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "四傳共通判斷",
+            "en": "Shared Nisi rules"
+          },
+          "text": {
+            "tc": "有毒碰無毒才傳；舊毒保留到期，異色相碰即死。同色安全。前三次傳毒按對位，第 4 傳同色貼緊；終審由南往北藍橙綠紫。",
+            "en": "Nisi passes only from holder to non-holder; old Nisi persists until expiry, different colors are lethal, same color safe. Follow assigned pairs for passes, match colors tightly for fourth. Gavel order south to north: blue, orange, green, purple."
+          },
+          "anchor": "2-四色毒與疫苗"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "四傳共通判斷",
+            "en": "Shared Nisi rules"
+          },
+          "text": {
+            "tc": "有毒碰無毒才傳；舊毒保留到期，異色相碰即死。同色安全。前三次傳毒按對位，第 4 傳同色貼緊；終審由南往北藍橙綠紫。",
+            "en": "Nisi passes only from holder to non-holder; old Nisi persists until expiry, different colors are lethal, same color safe. Follow assigned pairs for passes, match colors tightly for fourth. Gavel order south to north: blue, orange, green, purple."
+          },
+          "anchor": "2-四色毒與疫苗"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "四傳共通判斷",
+            "en": "Shared Nisi rules"
+          },
+          "text": {
+            "tc": "有毒碰無毒才傳；舊毒保留到期，異色相碰即死。同色安全。前三次傳毒按對位，第 4 傳同色貼緊；終審由南往北藍橙綠紫。",
+            "en": "Nisi passes only from holder to non-holder; old Nisi persists until expiry, different colors are lethal, same color safe. Follow assigned pairs for passes, match colors tightly for fourth. Gavel order south to north: blue, orange, green, purple."
+          },
+          "anchor": "2-四色毒與疫苗"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "四傳共通判斷",
+            "en": "Shared Nisi rules"
+          },
+          "text": {
+            "tc": "有毒碰無毒才傳；舊毒保留到期，異色相碰即死。同色安全。前三次傳毒按對位，第 4 傳同色貼緊；終審由南往北藍橙綠紫。",
+            "en": "Nisi passes only from holder to non-holder; old Nisi persists until expiry, different colors are lethal, same color safe. Follow assigned pairs for passes, match colors tightly for fourth. Gavel order south to north: blue, orange, green, purple."
+          },
+          "anchor": "2-四色毒與疫苗"
+        },
+        {
+          "title": {
+            "tc": "飛彈補位條件",
+            "en": "Missile fill branches"
+          },
+          "text": {
+            "tc": "若 D1+D3 或 D2+D4 被點名，D4 先上組、D3 再下組；其餘維持 D3 上 H1、D4 下 H2。等地雷鎖定才向北，不搶先。",
+            "en": "If D1+D3 or D2+D4 are marked, D4 moves to upper first, then D3 lower. Otherwise D3 fills H1 upper, D4 fills H2 lower. Wait for mine lock before moving north."
+          },
+          "anchor": "stage-5"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "四傳共通判斷",
+            "en": "Shared Nisi rules"
+          },
+          "text": {
+            "tc": "有毒碰無毒才傳；舊毒保留到期，異色相碰即死。同色安全。前三次傳毒按對位，第 4 傳同色貼緊；終審由南往北藍橙綠紫。",
+            "en": "Nisi passes only from holder to non-holder; old Nisi persists until expiry, different colors are lethal, same color safe. Follow assigned pairs for passes, match colors tightly for fourth. Gavel order south to north: blue, orange, green, purple."
+          },
+          "anchor": "2-四色毒與疫苗"
+        },
+        {
+          "title": {
+            "tc": "飛彈補位條件",
+            "en": "Missile fill branches"
+          },
+          "text": {
+            "tc": "若 D1+D3 或 D2+D4 被點名，D4 先上組、D3 再下組；其餘維持 D3 上 H1、D4 下 H2。等地雷鎖定才向北，不搶先。",
+            "en": "If D1+D3 or D2+D4 are marked, D4 moves to upper first, then D3 lower. Otherwise D3 fills H1 upper, D4 fills H2 lower. Wait for mine lock before moving north."
+          },
+          "anchor": "stage-5"
+        }
+      ]
+    }
+  },
+  "tea/p3": {
+    "scope": {
+      "tc": "ぬけまる式・斷絕 34 固定｜原攻略對照",
+      "en": "Nukemaru-style, fixed 3/4 | documented guide"
+    },
+    "caveat": {
+      "tc": "34 固定可確認；時停、潛行與超跳的本站分工依日版參考宏，當隊繁中巨集不同時必須另確認；不宣稱這些都是 TC 唯一打法。",
+      "en": "Fixed 3/4 is documented. Stasis, Inception and Super Jump use the site’s Japanese reference macro; confirm your TC party macro if different. Not a universal TC claim."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "時停後坦重擊",
+            "en": "Tankbuster after Stasis"
+          },
+          "text": {
+            "tc": "本站 MT 獨自 A 北接神罰熱線與三連槍，其他七人在南；三槍後回中。團規若換 ST 或朝南另確認。",
+            "en": "Site example: MT alone north at A for tankbuster and three Divine Spears, seven south. Regroup after third. Confirm if your party swaps tank or direction."
+          },
+          "anchor": "二-時間停止-無左-綠右-藍分開-雷躲正義號側面"
+        },
+        {
+          "title": {
+            "tc": "潛行後半的坦位",
+            "en": "Inception: MT"
+          },
+          "text": {
+            "tc": "日版參考宏：正義號三扇時 MT 中段；以金心指向為 12 點，兩坦＋集團罰 D 去 9 點。回地圖北，MT 去正東遠點引超級跳。",
+            "en": "JP reference macro: middle Flarethrower lane. With True Heart’s final direction as 12, both tanks + Shared Sentence DPS at 9. Return to map north; MT goes far east to bait Super Jump."
+          },
+          "anchor": "2-分三路誘導噴火-再處理真心與狀態"
+        },
+        {
+          "title": {
+            "tc": "斷絕後三人圈",
+            "en": "Post-Wormhole trio stacks"
+          },
+          "text": {
+            "tc": "先全員中央分攤；按日版巨集，兩坦 A 北＋較高順位被點 D。依團內分工準備轉場坦 LB3。",
+            "en": "Stack center first. JP macro: both tanks at A north + higher-priority marked DPS. Prepare tank LB3 according to team plan."
+          },
+          "anchor": "五-斷絕後分攤-人數圈-三體"
+        },
+        {
+          "title": {
+            "tc": "斷絕共同條件",
+            "en": "Wormhole shared cues"
+          },
+          "text": {
+            "tc": "地圖 A 北，中央誘北東雙飛輪；正義號西北→跳 4、1 引廣扇；東北→跳 3、2 引廣扇。3/4 固定西南/東南，等飛輪通過後踩紅點；3/4 看正義號起跳才開防擊退並貼外一步。懺悔左 5→7→1，右 6→8→2；3/4 不踩。",
+            "en": "Map north A; bait north/east chakrams at center. BJ NW → jumps 4, 1 baits wide cone; BJ NE → jumps 3, 2 baits cone. 3/4 remain SW/SE; enter red dots after chakrams pass. On BJ jump, 3/4 use knockback immunity and step outward. West soaks 5→7→1, east 6→8→2; 3/4 do not soak."
+          },
+          "anchor": "四-次元斷絕-先集中央-才跑自己的骰號"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "時停後回位",
+            "en": "After Stasis"
+          },
+          "text": {
+            "tc": "本站 MT A 北接重擊及正面三連槍，你留本體南側，不碰一仇小圈；第三槍完回中。",
+            "en": "Site example: MT north at A takes tankbuster and frontal Spears. Stay south, away from MT splash; regroup after third."
+          },
+          "anchor": "二-時間停止-無左-綠右-藍分開-雷躲正義號側面"
+        },
+        {
+          "title": {
+            "tc": "潛行後半的坦位",
+            "en": "Inception: ST"
+          },
+          "text": {
+            "tc": "日版參考宏：三扇取真心側；金心指向為 12 點，兩坦＋集團罰 D 去 9 點。回地圖 A 北後與非藍線 D 偏東但不比 MT 更遠；本站超跳後 ST 北接重擊與三連槍。",
+            "en": "JP reference macro: True Heart-side Flarethrower. Both tanks + Shared Sentence DPS at 9 relative to Heart. Return to map north, stand east with non-blue DPS, not farther than MT. Site example: ST takes the next tankbuster and Spears north after Super Jump."
+          },
+          "anchor": "2-分三路誘導噴火-再處理真心與狀態"
+        },
+        {
+          "title": {
+            "tc": "斷絕後三人圈",
+            "en": "Post-Wormhole trio stacks"
+          },
+          "text": {
+            "tc": "先全員中央分攤；按日版巨集，兩坦 A 北＋較高順位被點 D。依團內分工準備轉場坦 LB3。",
+            "en": "Stack center first. JP macro: both tanks at A north + higher-priority marked DPS. Prepare tank LB3 according to team plan."
+          },
+          "anchor": "五-斷絕後分攤-人數圈-三體"
+        },
+        {
+          "title": {
+            "tc": "斷絕共同條件",
+            "en": "Wormhole shared cues"
+          },
+          "text": {
+            "tc": "地圖 A 北，中央誘北東雙飛輪；正義號西北→跳 4、1 引廣扇；東北→跳 3、2 引廣扇。3/4 固定西南/東南，等飛輪通過後踩紅點；3/4 看正義號起跳才開防擊退並貼外一步。懺悔左 5→7→1，右 6→8→2；3/4 不踩。",
+            "en": "Map north A; bait north/east chakrams at center. BJ NW → jumps 4, 1 baits wide cone; BJ NE → jumps 3, 2 baits cone. 3/4 remain SW/SE; enter red dots after chakrams pass. On BJ jump, 3/4 use knockback immunity and step outward. West soaks 5→7→1, east 6→8→2; 3/4 do not soak."
+          },
+          "anchor": "四-次元斷絕-先集中央-才跑自己的骰號"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "時停後回位",
+            "en": "After Stasis"
+          },
+          "text": {
+            "tc": "本站 MT A 北接重擊及正面三連槍，你留本體南側，不碰一仇小圈；第三槍完回中。",
+            "en": "Site example: MT north at A takes tankbuster and frontal Spears. Stay south, away from MT splash; regroup after third."
+          },
+          "anchor": "二-時間停止-無左-綠右-藍分開-雷躲正義號側面"
+        },
+        {
+          "title": {
+            "tc": "潛行後半的補師位",
+            "en": "Inception: H1"
+          },
+          "text": {
+            "tc": "正義號三扇與六人本體側；以金心指向為 12 點去 3 點組。回地圖 A 北後貼小飛機西側誘扇，不能被東側隊友搶最近。",
+            "en": "Bait Flarethrower with six on Prime side. With Heart’s direction as 12, join 3 o’clock group. Return to map north, bait close on Cruise Chaser west; others stay farther."
+          },
+          "anchor": "2-分三路誘導噴火-再處理真心與狀態"
+        },
+        {
+          "title": {
+            "tc": "斷絕後三人圈",
+            "en": "Post-Wormhole trio stacks"
+          },
+          "text": {
+            "tc": "先全員中央分攤，留盾及瞬發給晚回來的 7/8。日版巨集：雙補 C 南＋較低順位被點 D。",
+            "en": "Stack center; save shields/instant heals for late 7/8. JP macro: both healers at C south + lower-priority marked DPS."
+          },
+          "anchor": "五-斷絕後分攤-人數圈-三體"
+        },
+        {
+          "title": {
+            "tc": "斷絕共同條件",
+            "en": "Wormhole shared cues"
+          },
+          "text": {
+            "tc": "地圖 A 北，中央誘北東雙飛輪；正義號西北→跳 4、1 引廣扇；東北→跳 3、2 引廣扇。3/4 固定西南/東南，等飛輪通過後踩紅點；3/4 看正義號起跳才開防擊退並貼外一步。懺悔左 5→7→1，右 6→8→2；3/4 不踩。",
+            "en": "Map north A; bait north/east chakrams at center. BJ NW → jumps 4, 1 baits wide cone; BJ NE → jumps 3, 2 baits cone. 3/4 remain SW/SE; enter red dots after chakrams pass. On BJ jump, 3/4 use knockback immunity and step outward. West soaks 5→7→1, east 6→8→2; 3/4 do not soak."
+          },
+          "anchor": "四-次元斷絕-先集中央-才跑自己的骰號"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "時停後回位",
+            "en": "After Stasis"
+          },
+          "text": {
+            "tc": "本站 MT A 北接重擊及正面三連槍，你留本體南側，不碰一仇小圈；第三槍完回中。",
+            "en": "Site example: MT north at A takes tankbuster and frontal Spears. Stay south, away from MT splash; regroup after third."
+          },
+          "anchor": "二-時間停止-無左-綠右-藍分開-雷躲正義號側面"
+        },
+        {
+          "title": {
+            "tc": "潛行後半的補師位",
+            "en": "Inception: H2"
+          },
+          "text": {
+            "tc": "正義號三扇與六人本體側；以金心指向為 12 點去 3 點組。回地圖 A 北後貼小飛機南側誘扇，不能被東側隊友搶最近。",
+            "en": "Bait Flarethrower with six on Prime side. With Heart’s direction as 12, join 3 o’clock group. Return to map north, bait close on Cruise Chaser south; others stay farther."
+          },
+          "anchor": "2-分三路誘導噴火-再處理真心與狀態"
+        },
+        {
+          "title": {
+            "tc": "斷絕後三人圈",
+            "en": "Post-Wormhole trio stacks"
+          },
+          "text": {
+            "tc": "先全員中央分攤，留盾及瞬發給晚回來的 7/8。日版巨集：雙補 C 南＋較低順位被點 D。",
+            "en": "Stack center; save shields/instant heals for late 7/8. JP macro: both healers at C south + lower-priority marked DPS."
+          },
+          "anchor": "五-斷絕後分攤-人數圈-三體"
+        },
+        {
+          "title": {
+            "tc": "斷絕共同條件",
+            "en": "Wormhole shared cues"
+          },
+          "text": {
+            "tc": "地圖 A 北，中央誘北東雙飛輪；正義號西北→跳 4、1 引廣扇；東北→跳 3、2 引廣扇。3/4 固定西南/東南，等飛輪通過後踩紅點；3/4 看正義號起跳才開防擊退並貼外一步。懺悔左 5→7→1，右 6→8→2；3/4 不踩。",
+            "en": "Map north A; bait north/east chakrams at center. BJ NW → jumps 4, 1 baits wide cone; BJ NE → jumps 3, 2 baits cone. 3/4 remain SW/SE; enter red dots after chakrams pass. On BJ jump, 3/4 use knockback immunity and step outward. West soaks 5→7→1, east 6→8→2; 3/4 do not soak."
+          },
+          "anchor": "四-次元斷絕-先集中央-才跑自己的骰號"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "時停後回位",
+            "en": "After Stasis"
+          },
+          "text": {
+            "tc": "本站 MT A 北接重擊及正面三連槍，你留本體南側，不碰一仇小圈；第三槍完回中。",
+            "en": "Site example: MT north at A takes tankbuster and frontal Spears. Stay south, away from MT splash; regroup after third."
+          },
+          "anchor": "二-時間停止-無左-綠右-藍分開-雷躲正義號側面"
+        },
+        {
+          "title": {
+            "tc": "潛行後半的 DPS 按點名",
+            "en": "Inception: DPS markers"
+          },
+          "text": {
+            "tc": "三扇在本體側六人組。以金心最後指向為 12 點：集團罰去 9 點跟雙坦；其他去 3 點，藍線拉遠、雷別蹭集團罰。回地圖 A 北：先前藍線 D 近飛機北誘扇；其餘 D 偏東且比誘導者遠。",
+            "en": "Flarethrower with six on Prime side. Heart final direction = 12: Shared Sentence joins tanks at 9; others at 3, blue tether far, Assault away from stack. Return to map north: prior blue DPS baits near CC north; other DPS east and farther."
+          },
+          "anchor": "2-分三路誘導噴火-再處理真心與狀態"
+        },
+        {
+          "title": {
+            "tc": "斷絕後三人圈",
+            "en": "Post-Wormhole trio stacks"
+          },
+          "text": {
+            "tc": "先回中分攤，只有兩名被點的 D 入三人圈：D1→D2→D3→D4 優先，較高順位去 A 北雙坦、較低去 C 南雙補；未點退出。",
+            "en": "Center stack first. Only two marked DPS enter trio stacks: priority D1→D2→D3→D4, earlier marked DPS joins tanks at A north; later joins healers at C south. Unmarked stay out."
+          },
+          "anchor": "五-斷絕後分攤-人數圈-三體"
+        },
+        {
+          "title": {
+            "tc": "斷絕共同條件",
+            "en": "Wormhole shared cues"
+          },
+          "text": {
+            "tc": "地圖 A 北，中央誘北東雙飛輪；正義號西北→跳 4、1 引廣扇；東北→跳 3、2 引廣扇。3/4 固定西南/東南，等飛輪通過後踩紅點；3/4 看正義號起跳才開防擊退並貼外一步。懺悔左 5→7→1，右 6→8→2；3/4 不踩。",
+            "en": "Map north A; bait north/east chakrams at center. BJ NW → jumps 4, 1 baits wide cone; BJ NE → jumps 3, 2 baits cone. 3/4 remain SW/SE; enter red dots after chakrams pass. On BJ jump, 3/4 use knockback immunity and step outward. West soaks 5→7→1, east 6→8→2; 3/4 do not soak."
+          },
+          "anchor": "四-次元斷絕-先集中央-才跑自己的骰號"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "時停後回位",
+            "en": "After Stasis"
+          },
+          "text": {
+            "tc": "本站 MT A 北接重擊及正面三連槍，你留本體南側，不碰一仇小圈；第三槍完回中。",
+            "en": "Site example: MT north at A takes tankbuster and frontal Spears. Stay south, away from MT splash; regroup after third."
+          },
+          "anchor": "二-時間停止-無左-綠右-藍分開-雷躲正義號側面"
+        },
+        {
+          "title": {
+            "tc": "潛行後半的 DPS 按點名",
+            "en": "Inception: DPS markers"
+          },
+          "text": {
+            "tc": "三扇在本體側六人組。以金心最後指向為 12 點：集團罰去 9 點跟雙坦；其他去 3 點，藍線拉遠、雷別蹭集團罰。回地圖 A 北：先前藍線 D 近飛機北誘扇；其餘 D 偏東且比誘導者遠。",
+            "en": "Flarethrower with six on Prime side. Heart final direction = 12: Shared Sentence joins tanks at 9; others at 3, blue tether far, Assault away from stack. Return to map north: prior blue DPS baits near CC north; other DPS east and farther."
+          },
+          "anchor": "2-分三路誘導噴火-再處理真心與狀態"
+        },
+        {
+          "title": {
+            "tc": "斷絕後三人圈",
+            "en": "Post-Wormhole trio stacks"
+          },
+          "text": {
+            "tc": "先回中分攤，只有兩名被點的 D 入三人圈：D1→D2→D3→D4 優先，較高順位去 A 北雙坦、較低去 C 南雙補；未點退出。",
+            "en": "Center stack first. Only two marked DPS enter trio stacks: priority D1→D2→D3→D4, earlier marked DPS joins tanks at A north; later joins healers at C south. Unmarked stay out."
+          },
+          "anchor": "五-斷絕後分攤-人數圈-三體"
+        },
+        {
+          "title": {
+            "tc": "斷絕共同條件",
+            "en": "Wormhole shared cues"
+          },
+          "text": {
+            "tc": "地圖 A 北，中央誘北東雙飛輪；正義號西北→跳 4、1 引廣扇；東北→跳 3、2 引廣扇。3/4 固定西南/東南，等飛輪通過後踩紅點；3/4 看正義號起跳才開防擊退並貼外一步。懺悔左 5→7→1，右 6→8→2；3/4 不踩。",
+            "en": "Map north A; bait north/east chakrams at center. BJ NW → jumps 4, 1 baits wide cone; BJ NE → jumps 3, 2 baits cone. 3/4 remain SW/SE; enter red dots after chakrams pass. On BJ jump, 3/4 use knockback immunity and step outward. West soaks 5→7→1, east 6→8→2; 3/4 do not soak."
+          },
+          "anchor": "四-次元斷絕-先集中央-才跑自己的骰號"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "時停後回位",
+            "en": "After Stasis"
+          },
+          "text": {
+            "tc": "本站 MT A 北接重擊及正面三連槍，你留本體南側，不碰一仇小圈；第三槍完回中。",
+            "en": "Site example: MT north at A takes tankbuster and frontal Spears. Stay south, away from MT splash; regroup after third."
+          },
+          "anchor": "二-時間停止-無左-綠右-藍分開-雷躲正義號側面"
+        },
+        {
+          "title": {
+            "tc": "潛行後半的 DPS 按點名",
+            "en": "Inception: DPS markers"
+          },
+          "text": {
+            "tc": "三扇在本體側六人組。以金心最後指向為 12 點：集團罰去 9 點跟雙坦；其他去 3 點，藍線拉遠、雷別蹭集團罰。回地圖 A 北：先前藍線 D 近飛機北誘扇；其餘 D 偏東且比誘導者遠。",
+            "en": "Flarethrower with six on Prime side. Heart final direction = 12: Shared Sentence joins tanks at 9; others at 3, blue tether far, Assault away from stack. Return to map north: prior blue DPS baits near CC north; other DPS east and farther."
+          },
+          "anchor": "2-分三路誘導噴火-再處理真心與狀態"
+        },
+        {
+          "title": {
+            "tc": "斷絕後三人圈",
+            "en": "Post-Wormhole trio stacks"
+          },
+          "text": {
+            "tc": "先回中分攤，只有兩名被點的 D 入三人圈：D1→D2→D3→D4 優先，較高順位去 A 北雙坦、較低去 C 南雙補；未點退出。",
+            "en": "Center stack first. Only two marked DPS enter trio stacks: priority D1→D2→D3→D4, earlier marked DPS joins tanks at A north; later joins healers at C south. Unmarked stay out."
+          },
+          "anchor": "五-斷絕後分攤-人數圈-三體"
+        },
+        {
+          "title": {
+            "tc": "斷絕共同條件",
+            "en": "Wormhole shared cues"
+          },
+          "text": {
+            "tc": "地圖 A 北，中央誘北東雙飛輪；正義號西北→跳 4、1 引廣扇；東北→跳 3、2 引廣扇。3/4 固定西南/東南，等飛輪通過後踩紅點；3/4 看正義號起跳才開防擊退並貼外一步。懺悔左 5→7→1，右 6→8→2；3/4 不踩。",
+            "en": "Map north A; bait north/east chakrams at center. BJ NW → jumps 4, 1 baits wide cone; BJ NE → jumps 3, 2 baits cone. 3/4 remain SW/SE; enter red dots after chakrams pass. On BJ jump, 3/4 use knockback immunity and step outward. West soaks 5→7→1, east 6→8→2; 3/4 do not soak."
+          },
+          "anchor": "四-次元斷絕-先集中央-才跑自己的骰號"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "時停後回位",
+            "en": "After Stasis"
+          },
+          "text": {
+            "tc": "本站 MT A 北接重擊及正面三連槍，你留本體南側，不碰一仇小圈；第三槍完回中。",
+            "en": "Site example: MT north at A takes tankbuster and frontal Spears. Stay south, away from MT splash; regroup after third."
+          },
+          "anchor": "二-時間停止-無左-綠右-藍分開-雷躲正義號側面"
+        },
+        {
+          "title": {
+            "tc": "潛行後半的 DPS 按點名",
+            "en": "Inception: DPS markers"
+          },
+          "text": {
+            "tc": "三扇在本體側六人組。以金心最後指向為 12 點：集團罰去 9 點跟雙坦；其他去 3 點，藍線拉遠、雷別蹭集團罰。回地圖 A 北：先前藍線 D 近飛機北誘扇；其餘 D 偏東且比誘導者遠。",
+            "en": "Flarethrower with six on Prime side. Heart final direction = 12: Shared Sentence joins tanks at 9; others at 3, blue tether far, Assault away from stack. Return to map north: prior blue DPS baits near CC north; other DPS east and farther."
+          },
+          "anchor": "2-分三路誘導噴火-再處理真心與狀態"
+        },
+        {
+          "title": {
+            "tc": "斷絕後三人圈",
+            "en": "Post-Wormhole trio stacks"
+          },
+          "text": {
+            "tc": "先回中分攤，只有兩名被點的 D 入三人圈：D1→D2→D3→D4 優先，較高順位去 A 北雙坦、較低去 C 南雙補；未點退出。",
+            "en": "Center stack first. Only two marked DPS enter trio stacks: priority D1→D2→D3→D4, earlier marked DPS joins tanks at A north; later joins healers at C south. Unmarked stay out."
+          },
+          "anchor": "五-斷絕後分攤-人數圈-三體"
+        },
+        {
+          "title": {
+            "tc": "斷絕共同條件",
+            "en": "Wormhole shared cues"
+          },
+          "text": {
+            "tc": "地圖 A 北，中央誘北東雙飛輪；正義號西北→跳 4、1 引廣扇；東北→跳 3、2 引廣扇。3/4 固定西南/東南，等飛輪通過後踩紅點；3/4 看正義號起跳才開防擊退並貼外一步。懺悔左 5→7→1，右 6→8→2；3/4 不踩。",
+            "en": "Map north A; bait north/east chakrams at center. BJ NW → jumps 4, 1 baits wide cone; BJ NE → jumps 3, 2 baits cone. 3/4 remain SW/SE; enter red dots after chakrams pass. On BJ jump, 3/4 use knockback immunity and step outward. West soaks 5→7→1, east 6→8→2; 3/4 do not soak."
+          },
+          "anchor": "四-次元斷絕-先集中央-才跑自己的骰號"
+        }
+      ]
+    }
+  },
+  "tea/p4": {
+    "scope": {
+      "tc": "魚子醬｜本站分散編組與身分分支",
+      "en": "Yuzijiang | site spread layout and identity branches"
+    },
+    "caveat": {
+      "tc": "原片暫未重新逐幀驗證。固定角色分散為本站站位；其他隨機判定按光暗與影子，交換者及牢籠順序依團規，不把示例硬當規則。",
+      "en": "Original video not revalidated frame-by-frame. Fixed role spread is site layout; random Light/Dark and clone cues drive mechanics. Swaps and prison priority follow team plan, not mandatory role order."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "0.5 測制導",
+            "en": "0.5 test Ordained Guidance"
+          },
+          "text": {
+            "tc": "分散：北（本站固定編組）；4/4：A 北 TH 組。兩隨機點名若同組，交換一人使每組一標記、四人；指定交換者須團內確認。",
+            "en": "Spread: north (site layout). 4/4: A north TH group. If both random marks are same group, swap one so each has one mark and four players; agree who swaps."
+          },
+          "anchor": "1-6-制導"
+        },
+        {
+          "title": {
+            "tc": "第一死刑",
+            "en": "First tankbuster"
+          },
+          "text": {
+            "tc": "開場拉王向 A 保一仇；α 後雙 T 重疊大減傷分攤三段加重誅罰，ST 挑走接單體。",
+            "en": "Pull toward A, hold aggro. After α, stack both tanks with strong mitigation for three Ordained Capital Punishment hits; ST provokes for the single buster."
+          },
+          "anchor": "2-5-第一次死刑-加重誅罰-誅罰"
+        },
+        {
+          "title": {
+            "tc": "第三死刑",
+            "en": "Third tankbuster"
+          },
+          "text": {
+            "tc": "第一次地火後 MT 開無敵接整套二連招（按團隊時間軸）。",
+            "en": "After first Exatrine sequence, MT invulns the full pair according to team plan."
+          },
+          "anchor": "4-4-株連與第三次死刑-加重誅罰-誅罰"
+        },
+        {
+          "title": {
+            "tc": "β 光暗分組不看職位",
+            "en": "β Light/Dark groups"
+          },
+          "text": {
+            "tc": "β 若 4/4：光組 A、暗組 C，按實際光暗而不是 TH/DPS。若分散依原攻略遠離其他圈。",
+            "en": "β 4/4: Light at A, Dark at C, based on actual Light/Dark identity, not TH/DPS. For spread, avoid overlap as in guide."
+          },
+          "anchor": "3-5-分攤-分散"
+        },
+        {
+          "title": {
+            "tc": "牢籠依團隊輸出順位",
+            "en": "Prison priority"
+          },
+          "text": {
+            "tc": "七籠順時針逐個、低輸出先進，最高輸出留場內。不是固定職能規則。",
+            "en": "Seven prisons clockwise: lower-DPS players enter first, highest stays in arena. Not a fixed role assignment."
+          },
+          "anchor": "5-2-進籠規則與優先順序"
+        },
+        {
+          "title": {
+            "tc": "β 強制移動後：五人分攤／引跳",
+            "en": "β after forced movement: five-stack and jumps"
+          },
+          "text": {
+            "tc": "大光、三小光、小暗近線到 A，以無線小光實際位置為圓心五人分攤。大暗 B、小暗遠線 C、小暗無線 D，各貼場邊引最遠超級跳，不可吃五人圈。",
+            "en": "Big Light, three Small Lights and near-tether Small Dark at A; stack five centered on the actual untethered Small Light. Big Dark B, far-tether Small Dark C, untethered Small Dark D; each hugs the edge to bait a farthest J Jump, outside five-stack."
+          },
+          "anchor": "3-3-強制移動後"
+        },
+        {
+          "title": {
+            "tc": "β 綠球與月環",
+            "en": "β green orbs and donut"
+          },
+          "text": {
+            "tc": "A 分身兩大綠球＝光 A、暗 C，跟大光／大暗實際位置；多小綠球＝分散（本站 H1 場中）。再看 B/C/D 唯一月環分身，疾跑到其腳下；另外兩隻是鋼鐵。",
+            "en": "Two big green orbs at A clone: Light A and Dark C, stack on actual Big Light/Dark position. Many small orbs: spread (site H1 center). Then Sprint under the one donut clone at B/C/D; avoid the other two point-blank circles."
+          },
+          "anchor": "3-6-月環與鋼鐵"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "0.5 測制導",
+            "en": "0.5 test Ordained Guidance"
+          },
+          "text": {
+            "tc": "分散：東北（本站固定編組）；4/4：A 北 TH 組。兩隨機點名若同組，交換一人使每組一標記、四人；指定交換者須團內確認。",
+            "en": "Spread: NE (site layout). 4/4: A north TH group. If both random marks are same group, swap one so each has one mark and four players; agree who swaps."
+          },
+          "anchor": "1-6-制導"
+        },
+        {
+          "title": {
+            "tc": "第一死刑",
+            "en": "First tankbuster"
+          },
+          "text": {
+            "tc": "α 後與 MT 重疊大減傷分攤；挑走一仇接單體誅罰。",
+            "en": "After α, stack with MT using strong mitigation; Provoke for the single Ordained Punishment."
+          },
+          "anchor": "2-5-第一次死刑-加重誅罰-誅罰"
+        },
+        {
+          "title": {
+            "tc": "第二死刑",
+            "en": "Second tankbuster"
+          },
+          "text": {
+            "tc": "β 後在 A 方向，王發光時開無敵吃整套二連招。",
+            "en": "After β, at A side, invuln the full pair when the boss shines."
+          },
+          "anchor": "3-8-第二次死刑-加重誅罰-誅罰"
+        },
+        {
+          "title": {
+            "tc": "β 光暗分組不看職位",
+            "en": "β Light/Dark groups"
+          },
+          "text": {
+            "tc": "β 若 4/4：光組 A、暗組 C，按實際光暗而不是 TH/DPS。若分散依原攻略遠離其他圈。",
+            "en": "β 4/4: Light at A, Dark at C, based on actual Light/Dark identity, not TH/DPS. For spread, avoid overlap as in guide."
+          },
+          "anchor": "3-5-分攤-分散"
+        },
+        {
+          "title": {
+            "tc": "牢籠依團隊輸出順位",
+            "en": "Prison priority"
+          },
+          "text": {
+            "tc": "七籠順時針逐個、低輸出先進，最高輸出留場內。不是固定職能規則。",
+            "en": "Seven prisons clockwise: lower-DPS players enter first, highest stays in arena. Not a fixed role assignment."
+          },
+          "anchor": "5-2-進籠規則與優先順序"
+        },
+        {
+          "title": {
+            "tc": "β 強制移動後：五人分攤／引跳",
+            "en": "β after forced movement: five-stack and jumps"
+          },
+          "text": {
+            "tc": "大光、三小光、小暗近線到 A，以無線小光實際位置為圓心五人分攤。大暗 B、小暗遠線 C、小暗無線 D，各貼場邊引最遠超級跳，不可吃五人圈。",
+            "en": "Big Light, three Small Lights and near-tether Small Dark at A; stack five centered on the actual untethered Small Light. Big Dark B, far-tether Small Dark C, untethered Small Dark D; each hugs the edge to bait a farthest J Jump, outside five-stack."
+          },
+          "anchor": "3-3-強制移動後"
+        },
+        {
+          "title": {
+            "tc": "β 綠球與月環",
+            "en": "β green orbs and donut"
+          },
+          "text": {
+            "tc": "A 分身兩大綠球＝光 A、暗 C，跟大光／大暗實際位置；多小綠球＝分散（本站 H1 場中）。再看 B/C/D 唯一月環分身，疾跑到其腳下；另外兩隻是鋼鐵。",
+            "en": "Two big green orbs at A clone: Light A and Dark C, stack on actual Big Light/Dark position. Many small orbs: spread (site H1 center). Then Sprint under the one donut clone at B/C/D; avoid the other two point-blank circles."
+          },
+          "anchor": "3-6-月環與鋼鐵"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "0.5 測制導",
+            "en": "0.5 test Ordained Guidance"
+          },
+          "text": {
+            "tc": "分散：場中補血（本站固定編組）；4/4：A 北 TH 組。兩隨機點名若同組，交換一人使每組一標記、四人；指定交換者須團內確認。",
+            "en": "Spread: center to heal (site layout). 4/4: A north TH group. If both random marks are same group, swap one so each has one mark and four players; agree who swaps."
+          },
+          "anchor": "1-6-制導"
+        },
+        {
+          "title": {
+            "tc": "坦死刑時的隊友站位",
+            "en": "Non-tanks during tankbusters"
+          },
+          "text": {
+            "tc": "α 後雙坦重疊分攤加重誅罰及換仇恨；你遠離兩坦，避免死刑波及。",
+            "en": "After α, tanks stack for the shared tankbuster and swap aggro; stay away from both tanks."
+          },
+          "anchor": "2-5-第一次死刑-加重誅罰-誅罰"
+        },
+        {
+          "title": {
+            "tc": "β 光暗分組不看職位",
+            "en": "β Light/Dark groups"
+          },
+          "text": {
+            "tc": "β 若 4/4：光組 A、暗組 C，按實際光暗而不是 TH/DPS。若分散依原攻略遠離其他圈。",
+            "en": "β 4/4: Light at A, Dark at C, based on actual Light/Dark identity, not TH/DPS. For spread, avoid overlap as in guide."
+          },
+          "anchor": "3-5-分攤-分散"
+        },
+        {
+          "title": {
+            "tc": "牢籠依團隊輸出順位",
+            "en": "Prison priority"
+          },
+          "text": {
+            "tc": "七籠順時針逐個、低輸出先進，最高輸出留場內。不是固定職能規則。",
+            "en": "Seven prisons clockwise: lower-DPS players enter first, highest stays in arena. Not a fixed role assignment."
+          },
+          "anchor": "5-2-進籠規則與優先順序"
+        },
+        {
+          "title": {
+            "tc": "β 強制移動後：五人分攤／引跳",
+            "en": "β after forced movement: five-stack and jumps"
+          },
+          "text": {
+            "tc": "大光、三小光、小暗近線到 A，以無線小光實際位置為圓心五人分攤。大暗 B、小暗遠線 C、小暗無線 D，各貼場邊引最遠超級跳，不可吃五人圈。",
+            "en": "Big Light, three Small Lights and near-tether Small Dark at A; stack five centered on the actual untethered Small Light. Big Dark B, far-tether Small Dark C, untethered Small Dark D; each hugs the edge to bait a farthest J Jump, outside five-stack."
+          },
+          "anchor": "3-3-強制移動後"
+        },
+        {
+          "title": {
+            "tc": "β 綠球與月環",
+            "en": "β green orbs and donut"
+          },
+          "text": {
+            "tc": "A 分身兩大綠球＝光 A、暗 C，跟大光／大暗實際位置；多小綠球＝分散（本站 H1 場中）。再看 B/C/D 唯一月環分身，疾跑到其腳下；另外兩隻是鋼鐵。",
+            "en": "Two big green orbs at A clone: Light A and Dark C, stack on actual Big Light/Dark position. Many small orbs: spread (site H1 center). Then Sprint under the one donut clone at B/C/D; avoid the other two point-blank circles."
+          },
+          "anchor": "3-6-月環與鋼鐵"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "0.5 測制導",
+            "en": "0.5 test Ordained Guidance"
+          },
+          "text": {
+            "tc": "分散：西北（本站固定編組）；4/4：A 北 TH 組。兩隨機點名若同組，交換一人使每組一標記、四人；指定交換者須團內確認。",
+            "en": "Spread: NW (site layout). 4/4: A north TH group. If both random marks are same group, swap one so each has one mark and four players; agree who swaps."
+          },
+          "anchor": "1-6-制導"
+        },
+        {
+          "title": {
+            "tc": "坦死刑時的隊友站位",
+            "en": "Non-tanks during tankbusters"
+          },
+          "text": {
+            "tc": "α 後雙坦重疊分攤加重誅罰及換仇恨；你遠離兩坦，避免死刑波及。",
+            "en": "After α, tanks stack for the shared tankbuster and swap aggro; stay away from both tanks."
+          },
+          "anchor": "2-5-第一次死刑-加重誅罰-誅罰"
+        },
+        {
+          "title": {
+            "tc": "β 光暗分組不看職位",
+            "en": "β Light/Dark groups"
+          },
+          "text": {
+            "tc": "β 若 4/4：光組 A、暗組 C，按實際光暗而不是 TH/DPS。若分散依原攻略遠離其他圈。",
+            "en": "β 4/4: Light at A, Dark at C, based on actual Light/Dark identity, not TH/DPS. For spread, avoid overlap as in guide."
+          },
+          "anchor": "3-5-分攤-分散"
+        },
+        {
+          "title": {
+            "tc": "牢籠依團隊輸出順位",
+            "en": "Prison priority"
+          },
+          "text": {
+            "tc": "七籠順時針逐個、低輸出先進，最高輸出留場內。不是固定職能規則。",
+            "en": "Seven prisons clockwise: lower-DPS players enter first, highest stays in arena. Not a fixed role assignment."
+          },
+          "anchor": "5-2-進籠規則與優先順序"
+        },
+        {
+          "title": {
+            "tc": "β 強制移動後：五人分攤／引跳",
+            "en": "β after forced movement: five-stack and jumps"
+          },
+          "text": {
+            "tc": "大光、三小光、小暗近線到 A，以無線小光實際位置為圓心五人分攤。大暗 B、小暗遠線 C、小暗無線 D，各貼場邊引最遠超級跳，不可吃五人圈。",
+            "en": "Big Light, three Small Lights and near-tether Small Dark at A; stack five centered on the actual untethered Small Light. Big Dark B, far-tether Small Dark C, untethered Small Dark D; each hugs the edge to bait a farthest J Jump, outside five-stack."
+          },
+          "anchor": "3-3-強制移動後"
+        },
+        {
+          "title": {
+            "tc": "β 綠球與月環",
+            "en": "β green orbs and donut"
+          },
+          "text": {
+            "tc": "A 分身兩大綠球＝光 A、暗 C，跟大光／大暗實際位置；多小綠球＝分散（本站 H1 場中）。再看 B/C/D 唯一月環分身，疾跑到其腳下；另外兩隻是鋼鐵。",
+            "en": "Two big green orbs at A clone: Light A and Dark C, stack on actual Big Light/Dark position. Many small orbs: spread (site H1 center). Then Sprint under the one donut clone at B/C/D; avoid the other two point-blank circles."
+          },
+          "anchor": "3-6-月環與鋼鐵"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "0.5 測制導",
+            "en": "0.5 test Ordained Guidance"
+          },
+          "text": {
+            "tc": "分散：西南內側（本站固定編組）；4/4：C 南 DPS 組。兩隨機點名若同組，交換一人使每組一標記、四人；指定交換者須團內確認。",
+            "en": "Spread: inner SW (site layout). 4/4: C south DPS group. If both random marks are same group, swap one so each has one mark and four players; agree who swaps."
+          },
+          "anchor": "1-6-制導"
+        },
+        {
+          "title": {
+            "tc": "坦死刑時的隊友站位",
+            "en": "Non-tanks during tankbusters"
+          },
+          "text": {
+            "tc": "α 後雙坦重疊分攤加重誅罰及換仇恨；你遠離兩坦，避免死刑波及。",
+            "en": "After α, tanks stack for the shared tankbuster and swap aggro; stay away from both tanks."
+          },
+          "anchor": "2-5-第一次死刑-加重誅罰-誅罰"
+        },
+        {
+          "title": {
+            "tc": "β 光暗分組不看職位",
+            "en": "β Light/Dark groups"
+          },
+          "text": {
+            "tc": "β 若 4/4：光組 A、暗組 C，按實際光暗而不是 TH/DPS。若分散依原攻略遠離其他圈。",
+            "en": "β 4/4: Light at A, Dark at C, based on actual Light/Dark identity, not TH/DPS. For spread, avoid overlap as in guide."
+          },
+          "anchor": "3-5-分攤-分散"
+        },
+        {
+          "title": {
+            "tc": "牢籠依團隊輸出順位",
+            "en": "Prison priority"
+          },
+          "text": {
+            "tc": "七籠順時針逐個、低輸出先進，最高輸出留場內。不是固定職能規則。",
+            "en": "Seven prisons clockwise: lower-DPS players enter first, highest stays in arena. Not a fixed role assignment."
+          },
+          "anchor": "5-2-進籠規則與優先順序"
+        },
+        {
+          "title": {
+            "tc": "β 強制移動後：五人分攤／引跳",
+            "en": "β after forced movement: five-stack and jumps"
+          },
+          "text": {
+            "tc": "大光、三小光、小暗近線到 A，以無線小光實際位置為圓心五人分攤。大暗 B、小暗遠線 C、小暗無線 D，各貼場邊引最遠超級跳，不可吃五人圈。",
+            "en": "Big Light, three Small Lights and near-tether Small Dark at A; stack five centered on the actual untethered Small Light. Big Dark B, far-tether Small Dark C, untethered Small Dark D; each hugs the edge to bait a farthest J Jump, outside five-stack."
+          },
+          "anchor": "3-3-強制移動後"
+        },
+        {
+          "title": {
+            "tc": "β 綠球與月環",
+            "en": "β green orbs and donut"
+          },
+          "text": {
+            "tc": "A 分身兩大綠球＝光 A、暗 C，跟大光／大暗實際位置；多小綠球＝分散（本站 H1 場中）。再看 B/C/D 唯一月環分身，疾跑到其腳下；另外兩隻是鋼鐵。",
+            "en": "Two big green orbs at A clone: Light A and Dark C, stack on actual Big Light/Dark position. Many small orbs: spread (site H1 center). Then Sprint under the one donut clone at B/C/D; avoid the other two point-blank circles."
+          },
+          "anchor": "3-6-月環與鋼鐵"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "0.5 測制導",
+            "en": "0.5 test Ordained Guidance"
+          },
+          "text": {
+            "tc": "分散：東南內側（本站固定編組）；4/4：C 南 DPS 組。兩隨機點名若同組，交換一人使每組一標記、四人；指定交換者須團內確認。",
+            "en": "Spread: inner SE (site layout). 4/4: C south DPS group. If both random marks are same group, swap one so each has one mark and four players; agree who swaps."
+          },
+          "anchor": "1-6-制導"
+        },
+        {
+          "title": {
+            "tc": "坦死刑時的隊友站位",
+            "en": "Non-tanks during tankbusters"
+          },
+          "text": {
+            "tc": "α 後雙坦重疊分攤加重誅罰及換仇恨；你遠離兩坦，避免死刑波及。",
+            "en": "After α, tanks stack for the shared tankbuster and swap aggro; stay away from both tanks."
+          },
+          "anchor": "2-5-第一次死刑-加重誅罰-誅罰"
+        },
+        {
+          "title": {
+            "tc": "β 光暗分組不看職位",
+            "en": "β Light/Dark groups"
+          },
+          "text": {
+            "tc": "β 若 4/4：光組 A、暗組 C，按實際光暗而不是 TH/DPS。若分散依原攻略遠離其他圈。",
+            "en": "β 4/4: Light at A, Dark at C, based on actual Light/Dark identity, not TH/DPS. For spread, avoid overlap as in guide."
+          },
+          "anchor": "3-5-分攤-分散"
+        },
+        {
+          "title": {
+            "tc": "牢籠依團隊輸出順位",
+            "en": "Prison priority"
+          },
+          "text": {
+            "tc": "七籠順時針逐個、低輸出先進，最高輸出留場內。不是固定職能規則。",
+            "en": "Seven prisons clockwise: lower-DPS players enter first, highest stays in arena. Not a fixed role assignment."
+          },
+          "anchor": "5-2-進籠規則與優先順序"
+        },
+        {
+          "title": {
+            "tc": "β 強制移動後：五人分攤／引跳",
+            "en": "β after forced movement: five-stack and jumps"
+          },
+          "text": {
+            "tc": "大光、三小光、小暗近線到 A，以無線小光實際位置為圓心五人分攤。大暗 B、小暗遠線 C、小暗無線 D，各貼場邊引最遠超級跳，不可吃五人圈。",
+            "en": "Big Light, three Small Lights and near-tether Small Dark at A; stack five centered on the actual untethered Small Light. Big Dark B, far-tether Small Dark C, untethered Small Dark D; each hugs the edge to bait a farthest J Jump, outside five-stack."
+          },
+          "anchor": "3-3-強制移動後"
+        },
+        {
+          "title": {
+            "tc": "β 綠球與月環",
+            "en": "β green orbs and donut"
+          },
+          "text": {
+            "tc": "A 分身兩大綠球＝光 A、暗 C，跟大光／大暗實際位置；多小綠球＝分散（本站 H1 場中）。再看 B/C/D 唯一月環分身，疾跑到其腳下；另外兩隻是鋼鐵。",
+            "en": "Two big green orbs at A clone: Light A and Dark C, stack on actual Big Light/Dark position. Many small orbs: spread (site H1 center). Then Sprint under the one donut clone at B/C/D; avoid the other two point-blank circles."
+          },
+          "anchor": "3-6-月環與鋼鐵"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "0.5 測制導",
+            "en": "0.5 test Ordained Guidance"
+          },
+          "text": {
+            "tc": "分散：西南較外（本站固定編組）；4/4：C 南 DPS 組。兩隨機點名若同組，交換一人使每組一標記、四人；指定交換者須團內確認。",
+            "en": "Spread: outer SW (site layout). 4/4: C south DPS group. If both random marks are same group, swap one so each has one mark and four players; agree who swaps."
+          },
+          "anchor": "1-6-制導"
+        },
+        {
+          "title": {
+            "tc": "坦死刑時的隊友站位",
+            "en": "Non-tanks during tankbusters"
+          },
+          "text": {
+            "tc": "α 後雙坦重疊分攤加重誅罰及換仇恨；你遠離兩坦，避免死刑波及。",
+            "en": "After α, tanks stack for the shared tankbuster and swap aggro; stay away from both tanks."
+          },
+          "anchor": "2-5-第一次死刑-加重誅罰-誅罰"
+        },
+        {
+          "title": {
+            "tc": "β 光暗分組不看職位",
+            "en": "β Light/Dark groups"
+          },
+          "text": {
+            "tc": "β 若 4/4：光組 A、暗組 C，按實際光暗而不是 TH/DPS。若分散依原攻略遠離其他圈。",
+            "en": "β 4/4: Light at A, Dark at C, based on actual Light/Dark identity, not TH/DPS. For spread, avoid overlap as in guide."
+          },
+          "anchor": "3-5-分攤-分散"
+        },
+        {
+          "title": {
+            "tc": "牢籠依團隊輸出順位",
+            "en": "Prison priority"
+          },
+          "text": {
+            "tc": "七籠順時針逐個、低輸出先進，最高輸出留場內。不是固定職能規則。",
+            "en": "Seven prisons clockwise: lower-DPS players enter first, highest stays in arena. Not a fixed role assignment."
+          },
+          "anchor": "5-2-進籠規則與優先順序"
+        },
+        {
+          "title": {
+            "tc": "β 強制移動後：五人分攤／引跳",
+            "en": "β after forced movement: five-stack and jumps"
+          },
+          "text": {
+            "tc": "大光、三小光、小暗近線到 A，以無線小光實際位置為圓心五人分攤。大暗 B、小暗遠線 C、小暗無線 D，各貼場邊引最遠超級跳，不可吃五人圈。",
+            "en": "Big Light, three Small Lights and near-tether Small Dark at A; stack five centered on the actual untethered Small Light. Big Dark B, far-tether Small Dark C, untethered Small Dark D; each hugs the edge to bait a farthest J Jump, outside five-stack."
+          },
+          "anchor": "3-3-強制移動後"
+        },
+        {
+          "title": {
+            "tc": "β 綠球與月環",
+            "en": "β green orbs and donut"
+          },
+          "text": {
+            "tc": "A 分身兩大綠球＝光 A、暗 C，跟大光／大暗實際位置；多小綠球＝分散（本站 H1 場中）。再看 B/C/D 唯一月環分身，疾跑到其腳下；另外兩隻是鋼鐵。",
+            "en": "Two big green orbs at A clone: Light A and Dark C, stack on actual Big Light/Dark position. Many small orbs: spread (site H1 center). Then Sprint under the one donut clone at B/C/D; avoid the other two point-blank circles."
+          },
+          "anchor": "3-6-月環與鋼鐵"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "0.5 測制導",
+            "en": "0.5 test Ordained Guidance"
+          },
+          "text": {
+            "tc": "分散：東南較外（本站固定編組）；4/4：C 南 DPS 組。兩隨機點名若同組，交換一人使每組一標記、四人；指定交換者須團內確認。",
+            "en": "Spread: outer SE (site layout). 4/4: C south DPS group. If both random marks are same group, swap one so each has one mark and four players; agree who swaps."
+          },
+          "anchor": "1-6-制導"
+        },
+        {
+          "title": {
+            "tc": "坦死刑時的隊友站位",
+            "en": "Non-tanks during tankbusters"
+          },
+          "text": {
+            "tc": "α 後雙坦重疊分攤加重誅罰及換仇恨；你遠離兩坦，避免死刑波及。",
+            "en": "After α, tanks stack for the shared tankbuster and swap aggro; stay away from both tanks."
+          },
+          "anchor": "2-5-第一次死刑-加重誅罰-誅罰"
+        },
+        {
+          "title": {
+            "tc": "β 光暗分組不看職位",
+            "en": "β Light/Dark groups"
+          },
+          "text": {
+            "tc": "β 若 4/4：光組 A、暗組 C，按實際光暗而不是 TH/DPS。若分散依原攻略遠離其他圈。",
+            "en": "β 4/4: Light at A, Dark at C, based on actual Light/Dark identity, not TH/DPS. For spread, avoid overlap as in guide."
+          },
+          "anchor": "3-5-分攤-分散"
+        },
+        {
+          "title": {
+            "tc": "牢籠依團隊輸出順位",
+            "en": "Prison priority"
+          },
+          "text": {
+            "tc": "七籠順時針逐個、低輸出先進，最高輸出留場內。不是固定職能規則。",
+            "en": "Seven prisons clockwise: lower-DPS players enter first, highest stays in arena. Not a fixed role assignment."
+          },
+          "anchor": "5-2-進籠規則與優先順序"
+        },
+        {
+          "title": {
+            "tc": "β 強制移動後：五人分攤／引跳",
+            "en": "β after forced movement: five-stack and jumps"
+          },
+          "text": {
+            "tc": "大光、三小光、小暗近線到 A，以無線小光實際位置為圓心五人分攤。大暗 B、小暗遠線 C、小暗無線 D，各貼場邊引最遠超級跳，不可吃五人圈。",
+            "en": "Big Light, three Small Lights and near-tether Small Dark at A; stack five centered on the actual untethered Small Light. Big Dark B, far-tether Small Dark C, untethered Small Dark D; each hugs the edge to bait a farthest J Jump, outside five-stack."
+          },
+          "anchor": "3-3-強制移動後"
+        },
+        {
+          "title": {
+            "tc": "β 綠球與月環",
+            "en": "β green orbs and donut"
+          },
+          "text": {
+            "tc": "A 分身兩大綠球＝光 A、暗 C，跟大光／大暗實際位置；多小綠球＝分散（本站 H1 場中）。再看 B/C/D 唯一月環分身，疾跑到其腳下；另外兩隻是鋼鐵。",
+            "en": "Two big green orbs at A clone: Light A and Dark C, stack on actual Big Light/Dark position. Many small orbs: spread (site H1 center). Then Sprint under the one donut clone at B/C/D; avoid the other two point-blank circles."
+          },
+          "anchor": "3-6-月環與鋼鐵"
+        }
+      ]
+    },
+    "branchAnchors": [
+      "1-2-站位",
+      "1-3-動靜劍",
+      "2-1-四種罪罰特效",
+      "2-2-北側-4-個分身與安全區",
+      "3-2-強制移動前站位",
+      "4-3-六種順序與走法"
+    ]
+  }
+}

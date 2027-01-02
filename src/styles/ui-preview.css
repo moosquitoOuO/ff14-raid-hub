@@ -128,3 +128,24 @@ html[data-motion="reduce"] .carousel-panel--active {transform:none!important}
   .game-workspace .workshop-game-shell:not(:fullscreen) {flex:none;min-height:540px;}
   .game-workspace .workshop-game-shell:not(:fullscreen) .workshop-game-frame{flex:none;height:540px;}
 }
+
+/* Evidence-backed role timelines; the full guide remains available below. */
+.role-brief {margin-top:14px}
+.role-brief-intro{border-left:3px solid var(--desk-accent);padding:9px 12px;background:var(--desk-selected)}
+.role-brief-intro strong{color:var(--desk-ink);font-size:.94rem}
+.role-brief-intro p{margin:4px 0 0}
+.role-brief h3{font-size:.92rem;margin:14px 0 6px}
+.role-duty-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.role-duty{border:1px solid var(--desk-rule);padding:8px 10px;border-radius:5px;min-width:0}
+.role-duty h4{font-size:.9rem;margin:0;color:var(--desk-ink)}
+.role-duty p{font-size:.88rem;margin:4px 0;line-height:1.6;color:var(--desk-ink)}
+.role-duty a{border:0;min-height:35px;font-size:.79rem;display:inline-flex;gap:6px;color:var(--desk-muted)}
+.role-branches{display:grid;gap:8px}
+.role-branch{border:1px solid var(--desk-rule);border-radius:5px;padding:8px 10px}
+.role-branch label{font-weight:600;font-size:.88rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.role-branch select{max-width:100%;min-height:44px;padding:5px 8px;border:1px solid var(--desk-rule);border-radius:4px;background:var(--desk-panel);color:var(--desk-ink)}
+.role-branch .role-duty{margin-top:6px}
+.role-branch details,.role-index{font-size:.85rem;margin-top:8px}
+.role-branch summary,.role-index summary{min-height:40px;cursor:pointer;display:list-item;padding:10px 0;color:var(--desk-ink)}
+.role-unverified{border-left:3px solid var(--desk-accent);padding-left:10px}
+@media(max-width:720px){.role-duty-list{grid-template-columns:1fr}.role-branch label{align-items:start;flex-direction:column}.role-branch select{width:100%}}

@@ -518,7 +518,17 @@
     "即時 3D 走位練習 · 鍵鼠／觸控": "Real-time 3D movement · Keyboard/mouse or touch",
     "收合練習設定": "Collapse practice settings",
     "顯示練習設定": "Show practice settings",
-    " · 火雷圈": " · fire/lightning halo"
+    " · 火雷圈": " · fire/lightning halo",
+    "選擇實際點名／條件": "Select actual marker or condition",
+    "查看全部條件": "See all conditions",
+    "看原攻略與圖解": "Read original guide and diagram",
+    "職能指南": "Role guide",
+    "你的分工與路線": "Your duties and routes",
+    "依當次隨機條件判斷": "Resolve actual RNG conditions",
+    "共通機制、完整圖解與來源仍保留於下方，請一併閱讀。": "Shared mechanics, full diagrams and references remain below; read them too.",
+    "此階段的逐職能路線尚未核實整理。下列只是原攻略章節索引，並非已驗證的職能攻略。": "Role-specific routes for this phase have not been verified and compiled. These are only original-guide section links, not a verified role guide.",
+    "原攻略相關章節": "Relevant original guide sections",
+    "先選擇職能，查看已整理分工、站位與隨機分支；完整攻略仍保留於下方。": "Choose your role to see documented duties, positions and random branches. The full guide remains below."
   },
   "keep": {
     "霜璃娜": "Original credited character/player name, deliberately preserved",
@@ -529,6 +539,12 @@
     "坦克|兩坦|全坦|雙坦|\\btanks?\\b": "Bilingual role matching expression.",
     "\\bTH\\b|坦補|坦[／/]補|tank[s]?\\s*[+/&]\\s*healer[s]?": "Bilingual role matching expression.",
     "火雷圈 fire lightning halo": "Bilingual query alias, not visible text.",
-    "光輪召喚|halo": "Bilingual heading match expression."
+    "光輪召喚|halo": "Bilingual heading match expression.",
+    "^(同左|Same(?: \\(read marker\\))?)$": "Recognize both locale-specific source-table tokens.",
+    "^(同\\s*D1|Same D1)$": "Recognize both locale-specific source-table tokens.",
+    "^(同\\s*MT|Same as MT)$": "Recognize both locale-specific source-table tokens.",
+    "^(同左|Same)$": "Recognize both locale-specific source-table tokens.",
+    "球連線|Orb tether": "Recognize both locale-specific source-table tokens.",
+    "^(同左(?:（[^）]*）)?|Same(?: \\(read marker\\))?)$": "Recognize original role table cell in both locales."
   }
 }

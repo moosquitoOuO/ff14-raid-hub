@@ -108,7 +108,7 @@ export function PhasePage({ theme }: PhasePageProps) {
         <Link className="ghost-btn" to={feedbackHref}>回報問題</Link>
       </div>
     </section>
-    <RoleFocus key={guideKey} markdown={phase.guide!.markdown} strategy={workshop?.strategy ?? phase.guide!.title} />
+    <RoleFocus key={guideKey} guideKey={guideKey} markdown={phase.guide!.markdown} strategy={workshop?.strategy ?? phase.guide!.title} />
     <PhaseNavigation raid={raid} phase={phase} view="guide" position="top" />
   </>;
   return (
