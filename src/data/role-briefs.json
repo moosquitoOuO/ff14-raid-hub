@@ -1345,5 +1345,4503 @@
       "3-2-強制移動前站位",
       "4-3-六種順序與走法"
     ]
+  },
+  "uwu/p1": {
+    "scope": {
+      "tc": "新 Minto｜風神低氣壓與接線",
+      "en": "New Minto | Garuda pressure and tethers"
+    },
+    "caveat": {
+      "tc": "綠標補師隨機；低氣壓洗兩層逐人、團血回滿才下一人。場標 A北 B東 C南 D西；完整共通技能及變體請看原攻略。 此卡按本站新 Minto 原攻略整理，並未重新逐幀確認實戰。",
+      "en": "Green-marked healer is random. Cleanse two stacks one player at a time with party HP recovered. A north, B east, C south, D west; see the full guide for common mechanics and variants. These cards follow the site’s New Minto guide; no new frame-by-frame battle validation."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "開場與順劈",
+            "en": "Opening and cleaves"
+          },
+          "text": {
+            "tc": "王中間朝北，躲正面讀條後回位獨接無讀條順劈。",
+            "en": "Center boss facing north; dodge the cast frontal and return to solo the untelegraphed cleave."
+          },
+          "anchor": "1-風槍-刺羽與第一輪羽雨"
+        },
+        {
+          "title": {
+            "tc": "壓力層數",
+            "en": "Pressure stacks"
+          },
+          "text": {
+            "tc": "第一發烈風刃貼圈外，第二發全員圈外；保留兩層，不進洗圈。",
+            "en": "Stay just outside for both pressure hits; retain two stacks, do not cleanse early."
+          },
+          "anchor": "2-低氣壓-先把王疊到三層"
+        },
+        {
+          "title": {
+            "tc": "分身與第四次洗層",
+            "en": "Clones and fourth cleanse"
+          },
+          "text": {
+            "tc": "雙分身 B→A→C；後段在 B 單接中高壓洗兩層令王四層；王覺醒後分攤與團集合。",
+            "en": "Clones B→A→C; take B Mesohigh with two stacks to give Garuda her fourth stack. Join the party for the awakened share."
+          },
+          "anchor": "4-中高壓與覺醒"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "刺羽與風槍",
+            "en": "Spiny plume and tether"
+          },
+          "text": {
+            "tc": "站王與東側綠標補師之間減傷接風槍，龍捲留側邊；先打綠羽鎖仇，兩層低氣壓才擊殺，躲自爆後進圈洗兩層。",
+            "en": "Intercept east healer's tether with mitigation; keep tornadoes to side. Tag Spiny first, kill at two stacks, avoid explosion then enter cleanse circle."
+          },
+          "anchor": "1-風槍-刺羽與第一輪羽雨"
+        },
+        {
+          "title": {
+            "tc": "烈風刃和分身",
+            "en": "Pressure and clones"
+          },
+          "text": {
+            "tc": "第一發貼圈內、第二發圈外；分身 D→C→A，接完別把龍捲帶到大隊。",
+            "en": "First pressure hit just inside, second outside; clones D→C→A. Keep resulting tornadoes away from group."
+          },
+          "anchor": "3-雙分身擋風槍"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "綠標／治療",
+            "en": "Random marker and healing"
+          },
+          "text": {
+            "tc": "若綠標去東場邊、ST後方；未點名跟團偏西。第一發烈風刃貼圈內、第二發圈外；ST、D1、D2每次洗兩層後補滿全團。",
+            "en": "If green-marked, go east edge behind ST; otherwise stay west with group. First pressure hit inside, second outside; heal fully after each ST/D1/D2 cleanse."
+          },
+          "anchor": "2-低氣壓-先把王疊到三層"
+        },
+        {
+          "title": {
+            "tc": "接線支援",
+            "en": "Tether support"
+          },
+          "text": {
+            "tc": "MT在B、D4在D接線，預盾D4，其他人留中，勿代擋。",
+            "en": "MT takes B, D4 takes D; pre-shield D4, stay central and do not intercept."
+          },
+          "anchor": "4-中高壓與覺醒"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "綠標／治療",
+            "en": "Random marker and healing"
+          },
+          "text": {
+            "tc": "若綠標去東側ST後方；未點名偏西；烈風刃先內後外，每次洗兩層後補滿團血。",
+            "en": "If green-marked go east behind ST; otherwise west. First pressure hit inside, second outside; heal party between two-stack cleanses."
+          },
+          "anchor": "2-低氣壓-先把王疊到三層"
+        },
+        {
+          "title": {
+            "tc": "覺醒光柱",
+            "en": "Awakening fragment"
+          },
+          "text": {
+            "tc": "照顧MT/D4雙線；確認風神覺醒再收王，只有H2撿風神光柱，回中。",
+            "en": "Support MT/D4 tethers; confirm Garuda awoken before killing. Only H2 picks up her fragment; return center."
+          },
+          "anchor": "4-中高壓與覺醒"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "柔羽與洗層",
+            "en": "Satin plume and cleanse"
+          },
+          "text": {
+            "tc": "把追自己的紫羽帶入團，不過早打死綠羽。兩次烈風刃圈外；第二發後第一位進圈洗兩層，補滿再讓D2進。",
+            "en": "Bring purple plume to party, don't prematurely kill Spiny. Both pressure hits outside; cleanse two stacks first after second hit, heal before D2 enters."
+          },
+          "anchor": "2-低氣壓-先把王疊到三層"
+        },
+        {
+          "title": {
+            "tc": "中高壓",
+            "en": "Mesohigh"
+          },
+          "text": {
+            "tc": "後段留中，不能替MT/D4接線；躲羽雨，確認覺醒才收王。",
+            "en": "Stay central for Mesohigh, never intercept MT/D4; dodge Feather Rain and confirm awakening before killing."
+          },
+          "anchor": "4-中高壓與覺醒"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "柔羽與洗層",
+            "en": "Satin plume and cleanse"
+          },
+          "text": {
+            "tc": "帶紫羽至團，等綠羽仇恨穩。兩次烈風刃圈外；第二發之後等D1洗兩層並補滿，再進圈洗。",
+            "en": "Gather purple plume, wait for Spiny aggro. Both pressure hits outside; after second wait for D1's cleanse and full heal, then cleanse yours."
+          },
+          "anchor": "2-低氣壓-先把王疊到三層"
+        },
+        {
+          "title": {
+            "tc": "中高壓",
+            "en": "Mesohigh"
+          },
+          "text": {
+            "tc": "留中央，避MT B與D4 D線，再躲羽雨。",
+            "en": "Stay central, avoid MT's B and D4's D tethers, dodge Feather Rain."
+          },
+          "anchor": "4-中高壓與覺醒"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "柔羽與壓力",
+            "en": "Plumes and pressure"
+          },
+          "text": {
+            "tc": "拖紫羽進AOE，第一發烈風刃貼圈內、第二發全員圈外；保留一層，不代接線。",
+            "en": "Drag purple plume for AoE, first pressure hit inside, second outside; retain one stack, don't intercept tethers."
+          },
+          "anchor": "2-低氣壓-先把王疊到三層"
+        },
+        {
+          "title": {
+            "tc": "尾段",
+            "en": "Finish"
+          },
+          "text": {
+            "tc": "中高壓留中避開MT/D4接線，覺醒後跟團分攤。",
+            "en": "Stay central away from MT/D4 Mesohigh; join awakened share."
+          },
+          "anchor": "4-中高壓與覺醒"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "柔羽與壓力",
+            "en": "Plumes and pressure"
+          },
+          "text": {
+            "tc": "拖紫羽進AOE；第一發烈風刃貼圈內、第二發圈外，保留一層。",
+            "en": "Gather purple plume; first pressure hit inside, second outside, retain one stack."
+          },
+          "anchor": "2-低氣壓-先把王疊到三層"
+        },
+        {
+          "title": {
+            "tc": "西側中高壓",
+            "en": "West Mesohigh"
+          },
+          "text": {
+            "tc": "單獨去D（西）接中高壓，洗一層、不要疊MT；先確認補盾，判定後躲羽雨。",
+            "en": "Take D west Mesohigh alone with one stack; no overlap with MT. Verify shield/healing, then dodge Feather Rain."
+          },
+          "anchor": "4-中高壓與覺醒"
+        }
+      ]
+    }
+  },
+  "uwu/p2": {
+    "scope": {
+      "tc": "新 Minto｜逆 Z 火神",
+      "en": "New Minto | Reverse-Z Ifrit"
+    },
+    "caveat": {
+      "tc": "先按每次梯形旋轉認柱1–4（寬邊下、短邊上）；熱風補隨機、另一補接第二風。四衝藍火同類方向90°、不同45°，順時針。不可套其他拆法。 此卡按本站新 Minto 原攻略整理，並未重新逐幀確認實戰。",
+      "en": "Rotate to the nail trapezoid (wide side bottom), identify 1–4. Searing Wind healer is random, then the other gets wind. Blue dash matching axis type = 90°, differing = 45°, clockwise; don't mix other nail orders. These cards follow the site’s New Minto guide; no new frame-by-frame battle validation."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "一仇交接",
+            "en": "Tank handoff"
+          },
+          "text": {
+            "tc": "ST接第一輪三連焚燬，第三下後接回一仇；王朝外。④正點→先③斜角，十字衝後回④。",
+            "en": "ST takes first triple Incinerate; regain aggro after third. Face out. If nail 4 is cardinal, first go diagonal 3, return to 4 after cardinal dashes."
+          },
+          "anchor": "3-覺醒後-斜角-第二輪地火-雙熱風"
+        },
+        {
+          "title": {
+            "tc": "六人分攤及尾段",
+            "en": "Six-person stack and finish"
+          },
+          "text": {
+            "tc": "雙坦四DPS吃分攤；雙風補離團。尾段MT吃第二輪三連死刑。",
+            "en": "Both tanks and four DPS stack; both windy healers stay apart. MT takes the second triple tankbuster."
+          },
+          "anchor": "5-尾段與土神轉場"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "第一輪焚燬",
+            "en": "First Incinerate"
+          },
+          "text": {
+            "tc": "接第一輪三次扇形焚燬（可無敵），朝外；第三下後MT接回，自己保持二仇。",
+            "en": "Take first triple cone Incinerate (invuln optional), face out; MT takes back after third, remain second aggro."
+          },
+          "anchor": "1-火神入場與第一輪三連死刑"
+        },
+        {
+          "title": {
+            "tc": "連線與分攤",
+            "en": "Tether and stack"
+          },
+          "text": {
+            "tc": "炎獄鎖連二仇及隨機DPS，能靠近便靠近但別破壞地火誘導；六人分攤必到。",
+            "en": "Infernal Fetters link second aggro and random DPS; stay close without disrupting Eruption baiting. Join six-person stack."
+          },
+          "anchor": "2-地火養柱與逆-z-拆柱"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "熱風輪替",
+            "en": "Searing Wind assignment"
+          },
+          "text": {
+            "tc": "先中熱風→寬邊外側遠離隊伍，未中→補血及柱爆；覺醒後第二熱風點另一補，兩補各自順時針約90°維持三角，別進六人分攤。先中者Debuff消失才回，後中者四衝在④正對面。",
+            "en": "If first wind, move outside wide edge; if not, heal party/nails. Second wind targets other healer; both move ~90° clockwise to maintain triangle, stay out of six-person stack. First rejoins only after debuff expires, last starts opposite nail 4 for dashes."
+          },
+          "anchor": "3-覺醒後-斜角-第二輪地火-雙熱風"
+        },
+        {
+          "title": {
+            "tc": "四連衝",
+            "en": "Four dashes"
+          },
+          "text": {
+            "tc": "依藍火方向和④判45或90°，順時針等第一衝後走一步、90°等第二衝再走一步。熱風最後一跳後才回團。",
+            "en": "Match blue dash against nail 4 for 45°/90°, clockwise after first dash; second 45° step after second dash if needed. Rejoin only after wind's final tick."
+          },
+          "anchor": "4-覺醒四連火神衝-逆-z-順時針"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "熱風輪替",
+            "en": "Searing Wind assignment"
+          },
+          "text": {
+            "tc": "先中熱風→寬邊外側遠離隊伍，未中→補血及柱爆；覺醒後第二熱風點另一補，兩補各自順時針約90°維持三角，別進六人分攤。先中者Debuff消失才回，後中者四衝在④正對面。",
+            "en": "If first wind, move outside wide edge; if not, heal party/nails. Second wind targets other healer; both move ~90° clockwise to maintain triangle, stay out of six-person stack. First rejoins only after debuff expires, last starts opposite nail 4 for dashes."
+          },
+          "anchor": "3-覺醒後-斜角-第二輪地火-雙熱風"
+        },
+        {
+          "title": {
+            "tc": "四連衝",
+            "en": "Four dashes"
+          },
+          "text": {
+            "tc": "依藍火方向和④判45或90°，順時針等第一衝後走一步、90°等第二衝再走一步。熱風最後一跳後才回團。",
+            "en": "Match blue dash against nail 4 for 45°/90°, clockwise after first dash; second 45° step after second dash if needed. Rejoin only after wind's final tick."
+          },
+          "anchor": "4-覺醒四連火神衝-逆-z-順時針"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "①拆柱",
+            "en": "Nail 1"
+          },
+          "text": {
+            "tc": "認寬邊左①，等D3兩發地火養大兩次才收柱；第一根炸完補血再讓D2收。",
+            "en": "Identify near wide-side left nail 1. Kill only after D3's two Eruptions buff it twice; wait for explosion and heal before D2."
+          },
+          "anchor": "2-地火養柱與逆-z-拆柱"
+        },
+        {
+          "title": {
+            "tc": "分攤及四衝",
+            "en": "Stack and dashes"
+          },
+          "text": {
+            "tc": "雙坦四DPS六人分攤；全隊④起步，藍火同類90°、異類45°順時針，等衝過再移。",
+            "en": "Join six-person stack. Start nail 4, blue axis matching 90° else 45°, clockwise only after dash."
+          },
+          "anchor": "4-覺醒四連火神衝-逆-z-順時針"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "②拆柱",
+            "en": "Nail 2"
+          },
+          "text": {
+            "tc": "認寬邊右②，D4兩發養柱成功且①已炸、團血補滿才收②。",
+            "en": "Identify near wide-side right nail 2. Kill only after D4's two Eruptions, nail 1 explosion and heal."
+          },
+          "anchor": "2-地火養柱與逆-z-拆柱"
+        },
+        {
+          "title": {
+            "tc": "分攤及四衝",
+            "en": "Stack and dashes"
+          },
+          "text": {
+            "tc": "雙坦四DPS分攤；④起步，藍火同類90°、異類45°順時針，別切中央。",
+            "en": "Join tank+DPS stack; start nail 4, matching type 90° otherwise 45° clockwise, no cutting center."
+          },
+          "anchor": "4-覺醒四連火神衝-逆-z-順時針"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "①→③地火",
+            "en": "Eruption bait 1→3"
+          },
+          "text": {
+            "tc": "從近柱①外側一路向遠柱③；前兩圈覆①、後兩圈覆③，鎖定便前移、不折返。③在①②死亡及團血補滿之後才拆。",
+            "en": "From outside near nail 1 toward far nail 3; first two Eruptions cover 1, next two cover 3. Move after lock, no doubling back. Kill 3 after 1/2 explosions and healing."
+          },
+          "anchor": "2-地火養柱與逆-z-拆柱"
+        },
+        {
+          "title": {
+            "tc": "覺醒地火",
+            "en": "Awakened Eruptions"
+          },
+          "text": {
+            "tc": "與D4去隊伍對側順時針45°起，沿外圈帶四圈至隊伍斜角；尾段仍引地火後回腳下分攤。",
+            "en": "With D4 start opposite group plus 45° clockwise, bait four around outer ring to party diagonal; bait final set then stack."
+          },
+          "anchor": "3-覺醒後-斜角-第二輪地火-雙熱風"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "②→④地火",
+            "en": "Eruption bait 2→4"
+          },
+          "text": {
+            "tc": "從近柱②向遠柱④，前兩圈覆②、後兩圈覆④，不折返；最後一根④等前三根及團血。",
+            "en": "Lead near nail 2 to far nail 4; first two hit 2, last two hit 4, no doubling back. Kill fourth only after earlier nails and healing."
+          },
+          "anchor": "2-地火養柱與逆-z-拆柱"
+        },
+        {
+          "title": {
+            "tc": "覺醒地火及光柱",
+            "en": "Awakened Eruptions and fragment"
+          },
+          "text": {
+            "tc": "與D3沿外圈引四圈；等泰坦落地傷害完成才回火神死亡位撿光。",
+            "en": "Bait four Eruptions around outer ring with D3. Only after Titan's landing damage, collect Ifrit's fragment."
+          },
+          "anchor": "5-尾段與土神轉場"
+        }
+      ]
+    }
+  },
+  "uwu/p3": {
+    "scope": {
+      "tc": "新 Minto｜泰坦自殺三連桶",
+      "en": "New Minto | Titan suicide gaols"
+    },
+    "caveat": {
+      "tc": "以王所在邊作相對12點，外排落石缺左／右；擊退偏缺口同側，再沿同側外周斜前。桶位 D4近、H1中、H2遠（H2偏缺口）；D4須可復活，否則先重排；其他正攻打法不混用。 此卡按本站新 Minto 原攻略整理，並未重新逐幀確認實戰。",
+      "en": "Titan's side = relative 12 o'clock. Read left/right gap, get knocked toward it then run diagonally forward around same side. D4 near, H1 mid, H2 far offset toward gap. D4 must have Raise at level 70 or preassign alternatives; do not mix non-suicide variants. These cards follow the site’s New Minto guide; no new frame-by-frame battle validation."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "主仇與保命",
+            "en": "Aggro and survival"
+          },
+          "text": {
+            "tc": "接泰坦一仇朝外減傷，第二流沙閃開；跳向讀王面向的反方向。擊退走缺口同側，封桶後自己閃第二輪有預兆衝拳，不穿桶線不拉走王。",
+            "en": "Take aggro, face out and mitigate. Dodge second Weight; go opposite Titan's jump direction. Knockback toward gap and dodge telegraphed landslide after gaols lock without crossing gaol line or moving boss."
+          },
+          "anchor": "二-缺口-擊退-斜引與三連桶"
+        },
+        {
+          "title": {
+            "tc": "後半跑操場",
+            "en": "Mario Kart"
+          },
+          "text": {
+            "tc": "桶爆保留泥在王腳下等四層，山崩MT→ST→MT；四石後MT逆時針、團順時針，等第一輪可見衝拳判定才進舊線。",
+            "en": "Keep boss in mud for four stacks. Mountain Buster MT→ST→MT. After four rocks MT counterclockwise, group clockwise; enter first landslide lane only after it resolves."
+          },
+          "anchor": "三-八連踩後到階段結束"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "自殺三連桶",
+            "en": "Suicide gaol setup"
+          },
+          "text": {
+            "tc": "第一流沙跟團；第二圈留場犧牲。等H1復活邀請；採本站保守跑法，三桶連爆後才接受復活，離泥回團，勿提前破復活保護。",
+            "en": "Group bait first Weight, stay in second to sacrifice. Wait for raise from H1; site conservative approach: accept only after gaol chain explodes, leave mud and regroup without breaking raise protection early."
+          },
+          "anchor": "二-缺口-擊退-斜引與三連桶"
+        },
+        {
+          "title": {
+            "tc": "後半",
+            "en": "Later mechanics"
+          },
+          "text": {
+            "tc": "依MT→ST→MT處理山崩；跑操場跟大隊順時針。",
+            "en": "Handle Mountain Buster as MT→ST→MT, follow party clockwise for Mario Kart."
+          },
+          "anchor": "三-八連踩後到階段結束"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "中間桶與復活",
+            "en": "Middle gaol and raise"
+          },
+          "text": {
+            "tc": "第二流沙活著閃開；按缺口同側擊退、斜引後去中央1標（中桶）；負責復活ST。封桶後免疫第二輪有預兆衝拳，桶爆離泥抬團。",
+            "en": "Dodge second Weight, knock into gap and run same-side diagonal to middle marker 1; raise ST. Immune to second telegraphed landslide while gaol locked; leave mud and heal on release."
+          },
+          "anchor": "二-缺口-擊退-斜引與三連桶"
+        },
+        {
+          "title": {
+            "tc": "連踩、後段單牢",
+            "en": "Stomps and single gaol"
+          },
+          "text": {
+            "tc": "與H2接力盾、補，剛復活先顧血；若被單補牢鎖定在團可碰到處，另一補保團。",
+            "en": "Coordinate shields/heals with H2 for stomps, prioritize raised players. If single-gaol targeted, stay accessible; other healer covers party."
+          },
+          "anchor": "三-八連踩後到階段結束"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "最遠桶與復活",
+            "en": "Far gaol and raise"
+          },
+          "text": {
+            "tc": "活過第二流沙；缺口同側擊退斜跑至最遠字母標，偏缺口邊、在末顆石頭爆炸範圍內。負責復活D1。桶爆離泥抬血。",
+            "en": "Survive second Weight, same-side gap knockback and diagonal run to far letter marker offset toward gap, within final rock blast. Raise D1; leave mud and heal after release."
+          },
+          "anchor": "二-缺口-擊退-斜引與三連桶"
+        },
+        {
+          "title": {
+            "tc": "後段補血",
+            "en": "Later healing"
+          },
+          "text": {
+            "tc": "連踩分配團減；若被單補牢，團可碰到處等DPS破牢，未被關者補團。",
+            "en": "Plan mitigation across stomps; if single-gaol targeted stay accessible for DPS, other healer covers party."
+          },
+          "anchor": "三-八連踩後到階段結束"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "自殺三連桶",
+            "en": "Suicide gaol setup"
+          },
+          "text": {
+            "tc": "第一流沙跟團；第二圈留場犧牲。等H2復活邀請；採本站保守跑法，三桶連爆後才接受復活，離泥回團，勿提前破復活保護。",
+            "en": "Group bait first Weight, stay in second to sacrifice. Wait for raise from H2; site conservative approach: accept only after gaol chain explodes, leave mud and regroup without breaking raise protection early."
+          },
+          "anchor": "二-缺口-擊退-斜引與三連桶"
+        },
+        {
+          "title": {
+            "tc": "後半",
+            "en": "Later mechanics"
+          },
+          "text": {
+            "tc": "後半隨大隊，單人補師被關時DPS優先破牢；跑操場大隊順時針。",
+            "en": "Follow party; DPS prioritize single healer gaol, party runs clockwise for Mario Kart."
+          },
+          "anchor": "三-八連踩後到階段結束"
+        },
+        {
+          "title": {
+            "tc": "覺醒碎片",
+            "en": "Awakening fragment"
+          },
+          "text": {
+            "tc": "泰坦確認覺醒後擊殺，D1獨自撿土神碎片，回團準備轉場。",
+            "en": "Confirm Titan awakened before kill; only D1 takes Titan's fragment, regroup for transition."
+          },
+          "anchor": "三-八連踩後到階段結束"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "自殺三連桶",
+            "en": "Suicide gaol setup"
+          },
+          "text": {
+            "tc": "第一流沙跟團；第二圈留場犧牲。等D4復活邀請；採本站保守跑法，三桶連爆後才接受復活，離泥回團，勿提前破復活保護。",
+            "en": "Group bait first Weight, stay in second to sacrifice. Wait for raise from D4; site conservative approach: accept only after gaol chain explodes, leave mud and regroup without breaking raise protection early."
+          },
+          "anchor": "二-缺口-擊退-斜引與三連桶"
+        },
+        {
+          "title": {
+            "tc": "後半",
+            "en": "Later mechanics"
+          },
+          "text": {
+            "tc": "後半隨大隊，單人補師被關時DPS優先破牢；跑操場大隊順時針。",
+            "en": "Follow party; DPS prioritize single healer gaol, party runs clockwise for Mario Kart."
+          },
+          "anchor": "三-八連踩後到階段結束"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "自殺三連桶",
+            "en": "Suicide gaol setup"
+          },
+          "text": {
+            "tc": "第一流沙跟團；第二圈留場犧牲。等D4復活邀請；採本站保守跑法，三桶連爆後才接受復活，離泥回團，勿提前破復活保護。",
+            "en": "Group bait first Weight, stay in second to sacrifice. Wait for raise from D4; site conservative approach: accept only after gaol chain explodes, leave mud and regroup without breaking raise protection early."
+          },
+          "anchor": "二-缺口-擊退-斜引與三連桶"
+        },
+        {
+          "title": {
+            "tc": "後半",
+            "en": "Later mechanics"
+          },
+          "text": {
+            "tc": "後半隨大隊，單人補師被關時DPS優先破牢；跑操場大隊順時針。",
+            "en": "Follow party; DPS prioritize single healer gaol, party runs clockwise for Mario Kart."
+          },
+          "anchor": "三-八連踩後到階段結束"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "近王桶與復活",
+            "en": "Near gaol and raises"
+          },
+          "text": {
+            "tc": "第二流沙閃開、依缺口擊退斜引，站最近王字母標；泥必須覆王。擔任D2、D3復活，需70級能復活；封桶免疫第二輪有預兆衝拳。",
+            "en": "Dodge second Weight; knock toward gap then diagonal to near-boss letter marker; mud must cover boss. Raise D2/D3, requires Raise at level 70. Immune to telegraphed second landslide while gaol locked."
+          },
+          "anchor": "二-缺口-擊退-斜引與三連桶"
+        },
+        {
+          "title": {
+            "tc": "連踩與破單牢",
+            "en": "Stomps and single gaol"
+          },
+          "text": {
+            "tc": "桶爆離泥，協助D2/D3安全復活，後半補師單牢優先破；大隊跑操場順時針。",
+            "en": "Leave mud after gaols explode, complete D2/D3 raises safely, prioritize single healer gaol, follow group clockwise."
+          },
+          "anchor": "三-八連踩後到階段結束"
+        }
+      ]
+    }
+  },
+  "uwu/p4a": {
+    "scope": {
+      "tc": "新 Minto｜轉場與追擊十字無視",
+      "en": "New Minto | Transition and Predation cross soak"
+    },
+    "caveat": {
+      "tc": "轉場 LB 法→補→近→坦；坦LB預先指定哪一位。全隊追擊看風神位置，不背固定 A；十字硬吃仍必須盾＋團減，不是吃第一道直衝。 此卡按本站新 Minto 原攻略整理，並未重新逐幀確認實戰。",
+      "en": "Transition caster→healer→melee→tank LB; preassign which tank. Predation route depends on Garuda, not fixed A; cross soak requires shields and mitigation, not eating the first dash. These cards follow the site’s New Minto guide; no new frame-by-frame battle validation."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "吸附彈與換坦",
+            "en": "Aetheroplasm and swap"
+          },
+          "text": {
+            "tc": "拿一仇、掛彈與團分開，依預排重減傷單吃；1.5運第二次掛彈確認後換坦，原MT離隊無敵接射線及爆彈，兩招過後接回一仇。",
+            "en": "Hold first aggro, isolate Aetheroplasm and solo with planned mitigation. During 1.5 swap only after debuff; original MT invulns laser and detonation away from party, reclaims first aggro after both."
+          },
+          "anchor": "2-本體第一次可打-雙坦先看仇恨"
+        },
+        {
+          "title": {
+            "tc": "一運共通路線",
+            "en": "Predation common route"
+          },
+          "text": {
+            "tc": "找風神對角、沒有泰坦的正點外緣；避第一拍地裂與火神直衝，回安全帶偏離神兵，集合盾減吃後續十字；鳥叫後一起走。",
+            "en": "Find cardinal edge opposite Garuda without Titan; dodge first landslide/Ifrit dash, return safe strip away from Ultima, shield/mitigate cross as group; move together after Feather Rain cue."
+          },
+          "anchor": "3-一運-追擊之究極幻想-十字無視"
+        },
+        {
+          "title": {
+            "tc": "東北定位",
+            "en": "NE placement"
+          },
+          "text": {
+            "tc": "遠隔引地火時把王放場中稍東北；東北凹位第一拍判定後向場內左切，避泰坦補刀。",
+            "en": "While ranged bait Eruptions place boss slightly NE of center. At NE notch, cut left facing inward after first wave to avoid Titan follow-up."
+          },
+          "anchor": "4-一運後到二運前-俗稱-1-5-運"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "二仇與換坦",
+            "en": "Second aggro and swap"
+          },
+          "text": {
+            "tc": "一運前保持二仇，離團減傷接誘導射線（早於MT彈爆）。1.5運確認MT掛彈才接一仇，遠離原MT，雙判定後交回。",
+            "en": "Stay second aggro and isolate Homing Lasers before MT explosion. Swap to first only after confirmed MT debuff, keep party away, return aggro after both hits."
+          },
+          "anchor": "2-本體第一次可打-雙坦先看仇恨"
+        },
+        {
+          "title": {
+            "tc": "一運共通路線",
+            "en": "Predation common route"
+          },
+          "text": {
+            "tc": "找風神對角、沒有泰坦的正點外緣；避第一拍地裂與火神直衝，回安全帶偏離神兵，集合盾減吃後續十字；鳥叫後一起走。",
+            "en": "Find cardinal edge opposite Garuda without Titan; dodge first landslide/Ifrit dash, return safe strip away from Ultima, shield/mitigate cross as group; move together after Feather Rain cue."
+          },
+          "anchor": "3-一運-追擊之究極幻想-十字無視"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "轉場支援",
+            "en": "Transition support"
+          },
+          "text": {
+            "tc": "全隊中央補滿上盾，D4法LB、H2補LB、D1近戰LB後由指定坦LB；不要搶LB。",
+            "en": "Heal and shield center for D4 caster LB, H2 healer LB, D1 melee LB, then assigned tank LB. Don't take their LB."
+          },
+          "anchor": "1-轉場-法-補-近-坦"
+        },
+        {
+          "title": {
+            "tc": "一運共通路線",
+            "en": "Predation common route"
+          },
+          "text": {
+            "tc": "找風神對角、沒有泰坦的正點外緣；避第一拍地裂與火神直衝，回安全帶偏離神兵，集合盾減吃後續十字；鳥叫後一起走。",
+            "en": "Find cardinal edge opposite Garuda without Titan; dodge first landslide/Ifrit dash, return safe strip away from Ultima, shield/mitigate cross as group; move together after Feather Rain cue."
+          },
+          "anchor": "3-一運-追擊之究極幻想-十字無視"
+        },
+        {
+          "title": {
+            "tc": "減傷與補血",
+            "en": "Mitigation and healing"
+          },
+          "text": {
+            "tc": "十字按預排盾／團減，後段雙判定及羽雨持續抬血。",
+            "en": "Provide planned mitigation/shield for cross and heal through later swap/damage and Feather Rain."
+          },
+          "anchor": "4-一運後到二運前-俗稱-1-5-運"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "補師 LB3",
+            "en": "Healer LB3"
+          },
+          "text": {
+            "tc": "你已撿風神光。倒地及即死倒數後一恢復行動就補師LB3；不要先唱其他招。",
+            "en": "With Garuda's fragment, use healer LB3 as soon as able after party incapacitation and doom counter; no other cast first."
+          },
+          "anchor": "1-轉場-法-補-近-坦"
+        },
+        {
+          "title": {
+            "tc": "一運共通路線",
+            "en": "Predation common route"
+          },
+          "text": {
+            "tc": "找風神對角、沒有泰坦的正點外緣；避第一拍地裂與火神直衝，回安全帶偏離神兵，集合盾減吃後續十字；鳥叫後一起走。",
+            "en": "Find cardinal edge opposite Garuda without Titan; dodge first landslide/Ifrit dash, return safe strip away from Ultima, shield/mitigate cross as group; move together after Feather Rain cue."
+          },
+          "anchor": "3-一運-追擊之究極幻想-十字無視"
+        },
+        {
+          "title": {
+            "tc": "減傷與補血",
+            "en": "Mitigation and healing"
+          },
+          "text": {
+            "tc": "十字預排盾團減，換坦時抬團血及兩坦血量。",
+            "en": "Plan shields and mitigation for cross and cover both tanks during swap."
+          },
+          "anchor": "4-一運後到二運前-俗稱-1-5-運"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "近戰 LB3",
+            "en": "Melee LB3"
+          },
+          "text": {
+            "tc": "泰坦光柱由D1持有；拉哈布雷亞可選取並讀下一滅團技時近戰LB3，其他人補刀。",
+            "en": "D1 holds Titan fragment. Melee LB3 Lahabrea when targetable and casting wipe; rest of party finishes."
+          },
+          "anchor": "1-轉場-法-補-近-坦"
+        },
+        {
+          "title": {
+            "tc": "一運共通路線",
+            "en": "Predation common route"
+          },
+          "text": {
+            "tc": "找風神對角、沒有泰坦的正點外緣；避第一拍地裂與火神直衝，回安全帶偏離神兵，集合盾減吃後續十字；鳥叫後一起走。",
+            "en": "Find cardinal edge opposite Garuda without Titan; dodge first landslide/Ifrit dash, return safe strip away from Ultima, shield/mitigate cross as group; move together after Feather Rain cue."
+          },
+          "anchor": "3-一運-追擊之究極幻想-十字無視"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "轉場與集合",
+            "en": "Transition and stack"
+          },
+          "text": {
+            "tc": "不搶三位覺醒光或LB，法系LB3後補刀，跟團回中央，勿貼掛彈坦。",
+            "en": "Don't take assigned fragments/LBs, help finish enemies after caster LB, regroup center, stay away from marked tank."
+          },
+          "anchor": "1-轉場-法-補-近-坦"
+        },
+        {
+          "title": {
+            "tc": "一運共通路線",
+            "en": "Predation common route"
+          },
+          "text": {
+            "tc": "找風神對角、沒有泰坦的正點外緣；避第一拍地裂與火神直衝，回安全帶偏離神兵，集合盾減吃後續十字；鳥叫後一起走。",
+            "en": "Find cardinal edge opposite Garuda without Titan; dodge first landslide/Ifrit dash, return safe strip away from Ultima, shield/mitigate cross as group; move together after Feather Rain cue."
+          },
+          "anchor": "3-一運-追擊之究極幻想-十字無視"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "一運共通路線",
+            "en": "Predation common route"
+          },
+          "text": {
+            "tc": "找風神對角、沒有泰坦的正點外緣；避第一拍地裂與火神直衝，回安全帶偏離神兵，集合盾減吃後續十字；鳥叫後一起走。",
+            "en": "Find cardinal edge opposite Garuda without Titan; dodge first landslide/Ifrit dash, return safe strip away from Ultima, shield/mitigate cross as group; move together after Feather Rain cue."
+          },
+          "anchor": "3-一運-追擊之究極幻想-十字無視"
+        },
+        {
+          "title": {
+            "tc": "1.5運外帶地火",
+            "en": "1.5 Eruption baits"
+          },
+          "text": {
+            "tc": "羽雨後火神在北，與D4先去南側作最遠二人，沿外側串帶四輪地火回隊；遠敏團減按十字預排。",
+            "en": "After Feather Rain with Ifrit north, be farthest two south with D4 and bait four Eruptions along outside, then regroup; assigned ranged mitigation for cross."
+          },
+          "anchor": "4-一運後到二運前-俗稱-1-5-運"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "法系 LB3",
+            "en": "Caster LB3"
+          },
+          "text": {
+            "tc": "已有火神光，浮游砲落下打中央法系LB3蓋全部，不要先打單隻。",
+            "en": "With Ifrit fragment, use caster LB3 centered on all bits after they land."
+          },
+          "anchor": "1-轉場-法-補-近-坦"
+        },
+        {
+          "title": {
+            "tc": "一運共通路線",
+            "en": "Predation common route"
+          },
+          "text": {
+            "tc": "找風神對角、沒有泰坦的正點外緣；避第一拍地裂與火神直衝，回安全帶偏離神兵，集合盾減吃後續十字；鳥叫後一起走。",
+            "en": "Find cardinal edge opposite Garuda without Titan; dodge first landslide/Ifrit dash, return safe strip away from Ultima, shield/mitigate cross as group; move together after Feather Rain cue."
+          },
+          "anchor": "3-一運-追擊之究極幻想-十字無視"
+        },
+        {
+          "title": {
+            "tc": "1.5運外帶地火",
+            "en": "1.5 Eruption baits"
+          },
+          "text": {
+            "tc": "與D3南側作最遠二人串帶四輪地火，回中央偏北；不要搶其他人的減傷工作。",
+            "en": "With D3, start farthest south and bait four Eruptions around outside, regroup slightly north of center."
+          },
+          "anchor": "4-一運後到二運前-俗稱-1-5-運"
+        }
+      ]
+    }
+  },
+  "uwu/p4b": {
+    "scope": {
+      "tc": "新 Minto｜二運綠球3111・亂擊坦LB",
+      "en": "New Minto | Annihilation 3111 and Suppression tank LB"
+    },
+    "caveat": {
+      "tc": "二運全隊起始王西→東→西，火球分攤後第三次重量鎖定才分工。火土左右隨機；熱風補隨機。三運 MT 兩次TLB3→ST 究極TLB3、紫球每對碰一顆；別混3311/2211或相反坦LB巨集。 此卡按本站新 Minto 原攻略整理，並未重新逐幀確認實戰。",
+      "en": "Annihilation starts west→east→west; branch only after fire stack and third Weight lock. Ifrit/Titan and Searing Wind healer vary. Suppression MT twice TLB3 then ST Ultima TLB3. Touch one orb per purple pair; do not mix 3311/2211 or reversed tank LB macro. These cards follow the site’s New Minto guide; no new frame-by-frame battle validation."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "綠球3111",
+            "en": "Green orbs 3111"
+          },
+          "text": {
+            "tc": "分攤後往東南與ST/D1接綠①；②③④獨接，用預分減傷。③會往玩家飄，依實際軌跡攔截，避免熱風、地裂、十字和月環。",
+            "en": "After stack go SE with ST/D1 for green 1, solo 2/3/4 with planned cooldowns. Green 3 moves toward player, intercept actual path while avoiding wind/Landslide/cross/donut."
+          },
+          "anchor": "1-爆擊之究極幻想-二運"
+        },
+        {
+          "title": {
+            "tc": "三運坦LB",
+            "en": "Suppression tank LB"
+          },
+          "text": {
+            "tc": "站南前方，第一地火預兆TLB3，剩約2秒接第二次；回中協助王團減，ST在究極讀條前半開第三次。",
+            "en": "South front, first TLB3 on Eruption telegraph, refresh with ~2s left; back center and mitigate boss, ST LB3 early Ultima."
+          },
+          "anchor": "2-亂擊之究極幻想-三運"
+        },
+        {
+          "title": {
+            "tc": "紫球",
+            "en": "Purple orbs"
+          },
+          "text": {
+            "tc": "擊退後 AB東北→AD西北，前後兩組各碰一球，用疾跑減傷，先AB後AD。",
+            "en": "After knockback, AB northeast then AD northwest, one orb per pair; sprint and mitigate, AB first."
+          },
+          "anchor": "3-乙太波動-各撞各的紫球"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "綠球和二仇",
+            "en": "Green orb and second aggro"
+          },
+          "text": {
+            "tc": "第三重量鎖後與MT/D1往東南一起接①，之後別吃②③④；回中保二仇，離團重雷射依預排減傷。",
+            "en": "After third Weight lock go SE with MT/D1 for orb 1 only. Back center ensure second aggro, isolate Homing Lasers using assigned mitigation."
+          },
+          "anchor": "1-爆擊之究極幻想-二運"
+        },
+        {
+          "title": {
+            "tc": "亂擊中高壓及究極",
+            "en": "Suppression Mesohigh and Ultima"
+          },
+          "text": {
+            "tc": "偏西北站，前半團減；D分攤後往AD單取中高壓，避團；究極讀條前半開TLB3。",
+            "en": "NW tank position, mitigate early; after D stack isolate Mesohigh at AD; TLB3 early Ultima cast."
+          },
+          "anchor": "2-亂擊之究極幻想-三運"
+        },
+        {
+          "title": {
+            "tc": "紫球",
+            "en": "Purple orbs"
+          },
+          "text": {
+            "tc": "擊退前TLB1，之後BC（東南）只碰其中一球，開個人減傷。",
+            "en": "Use TLB1 before knockback, then BC southeast touch only one orb, use personal mitigation."
+          },
+          "anchor": "3-乙太波動-各撞各的紫球"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "二運熱風條件",
+            "en": "Searing Wind branch"
+          },
+          "text": {
+            "tc": "有熱風→南側，按火神出現東南／西南往火神那側躲，第二線出現才在南接中高壓，先補盾自身；熱風消失才北合流。無風→北2團血與MT。",
+            "en": "Wind → south, dodge toward Ifrit's SE/SW side, take second Mesohigh only when tether appears, preheal/shield self; rejoin north only after wind expires. No wind → north 2 heal party and MT."
+          },
+          "anchor": "1-爆擊之究極幻想-二運"
+        },
+        {
+          "title": {
+            "tc": "三運補師與紫球",
+            "en": "Suppression and purple orbs"
+          },
+          "text": {
+            "tc": "雙TLB期間防打斷、連補與盾；石牢若關補師另一補保血，跟團★→A→D；紫球CD與團，同時預排家長會三次團減與盾。",
+            "en": "Prevent interruption and sustain heals/shields through two TLBs; if gaol traps healer other covers team; follow ★→A→D. CD pair with group; preplan three primal mitigations/shields."
+          },
+          "anchor": "2-亂擊之究極幻想-三運"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "二運熱風條件",
+            "en": "Searing Wind branch"
+          },
+          "text": {
+            "tc": "有熱風→南側，按火神出現東南／西南往火神那側躲，第二線出現才在南接中高壓，先補盾自身；熱風消失才北合流。無風→北2團血與MT。",
+            "en": "Wind → south, dodge toward Ifrit's SE/SW side, take second Mesohigh only when tether appears, preheal/shield self; rejoin north only after wind expires. No wind → north 2 heal party and MT."
+          },
+          "anchor": "1-爆擊之究極幻想-二運"
+        },
+        {
+          "title": {
+            "tc": "三運補師與紫球",
+            "en": "Suppression and purple orbs"
+          },
+          "text": {
+            "tc": "雙TLB期間防打斷、連補與盾；石牢若關補師另一補保血，跟團★→A→D；紫球CD與團，同時預排家長會三次團減與盾。",
+            "en": "Prevent interruption and sustain heals/shields through two TLBs; if gaol traps healer other covers team; follow ★→A→D. CD pair with group; preplan three primal mitigations/shields."
+          },
+          "anchor": "2-亂擊之究極幻想-三運"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "二運綠①",
+            "en": "Annihilation green 1"
+          },
+          "text": {
+            "tc": "第三重量鎖定後與雙坦東南接綠①；②③④全讓MT。再依北團走位，避開球爆與熱風補。",
+            "en": "After third Weight lock join tanks SE for green 1 only; leave 2/3/4 to MT. Follow north group, avoid orb blasts and windy healer."
+          },
+          "anchor": "1-爆擊之究極幻想-二運"
+        },
+        {
+          "title": {
+            "tc": "三運與紫球",
+            "en": "Suppression and purple orbs"
+          },
+          "text": {
+            "tc": "跟大隊★→A→D內側，羽雨後沿路破牢，D先閃可見沖拳再回避追加分攤；紫球CD西南全隊組同撞一顆。",
+            "en": "Follow group ★→A→D inner path after Feather Rain, break gaol, dodge visible Landslide at D then return for follow-up stack; together take southwest CD purple pair by touching one orb."
+          },
+          "anchor": "3-乙太波動-各撞各的紫球"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "二運北團",
+            "en": "Annihilation north group"
+          },
+          "text": {
+            "tc": "第三重量鎖後西側稍外集合，第一個羽雨叫聲後跟北2；不接綠球、中高壓或熱風，避可見沖拳後在安全位等不可見追加。",
+            "en": "After third Weight lock gather just outside west; after first Feather Rain cue go north 2. Do not take green/tether/wind, dodge visible Landslide and wait safely for unseen follow-up."
+          },
+          "anchor": "1-爆擊之究極幻想-二運"
+        },
+        {
+          "title": {
+            "tc": "三運與紫球",
+            "en": "Suppression and purple orbs"
+          },
+          "text": {
+            "tc": "跟大隊★→A→D內側，羽雨後沿路破牢，D先閃可見沖拳再回避追加分攤；紫球CD西南全隊組同撞一顆。",
+            "en": "Follow group ★→A→D inner path after Feather Rain, break gaol, dodge visible Landslide at D then return for follow-up stack; together take southwest CD purple pair by touching one orb."
+          },
+          "anchor": "3-乙太波動-各撞各的紫球"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "二運第一中高壓",
+            "en": "First Mesohigh"
+          },
+          "text": {
+            "tc": "分攤後第三重量鎖定即從王西前退場中偏南接第一條中高壓；線判定消失後疾跑往東外緣，沿東外圈大繞回北2，不穿王前與綠球爆。",
+            "en": "After fire stack and third Weight lock retreat south from boss west front for first tether. After resolution sprint east outer edge, loop wide along east to north 2; never cut boss front or orb blasts."
+          },
+          "anchor": "1-爆擊之究極幻想-二運"
+        },
+        {
+          "title": {
+            "tc": "亂擊遠敏團減",
+            "en": "Suppression ranged mitigation"
+          },
+          "text": {
+            "tc": "前半配預排遠敏團減，跟大隊破牢和分攤；紫球CD西南團組同碰一顆。",
+            "en": "Use assigned ranged mitigation early, follow group to break gaol and stack; take one CD southwest purple orb together."
+          },
+          "anchor": "2-亂擊之究極幻想-三運"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "二運北團",
+            "en": "Annihilation north group"
+          },
+          "text": {
+            "tc": "第三重量鎖後西側稍外集合，第一羽雨叫聲往北2；不接綠球、第一／第二線或熱風。看到可見沖拳閃，原安全位等追加。",
+            "en": "After third Weight lock gather just outside west; first Feather Rain cue go north 2. Don't take green/first or second tether/wind; dodge visible Landslide and stay safe through follow-up."
+          },
+          "anchor": "1-爆擊之究極幻想-二運"
+        },
+        {
+          "title": {
+            "tc": "三運與紫球",
+            "en": "Suppression and purple orbs"
+          },
+          "text": {
+            "tc": "跟大隊★→A→D內側，羽雨後沿路破牢，D先閃可見沖拳再回避追加分攤；紫球CD西南全隊組同撞一顆。",
+            "en": "Follow group ★→A→D inner path after Feather Rain, break gaol, dodge visible Landslide at D then return for follow-up stack; together take southwest CD purple pair by touching one orb."
+          },
+          "anchor": "3-乙太波動-各撞各的紫球"
+        }
+      ]
+    }
+  },
+  "m5s/p1": {
+    "scope": {
+      "tc": "MMW｜開場至炸彈配對（原攻略分工）",
+      "en": "MMW | M5S/P1 documented assignments"
+    },
+    "caveat": {
+      "tc": "依本站現有 MMW 原文圖解及所連來源整理。隨機標記請看實際情況；不宣稱另行逐幀驗證。完整共同機制及圖解在下方。",
+      "en": "Compiled from the site’s MMW guide and linked sources. Follow actual random markers; no new frame-by-frame validation. Read shared mechanics and diagrams below."
+    },
+    "roles": {
+      "MT": [
+        {
+          "anchor": "a-b-面與連續半場刀",
+          "title": {
+            "tc": "A/B 面站位",
+            "en": "A/B side positions"
+          },
+          "text": {
+            "tc": "主坦組；最後半場刀後固定 西北。A 面同職能靠同側；B 面按北／南兩補各四人分攤（不是狂熱八方）。",
+            "en": "MT group; after last half-room cleave go NW. A: stay with role group. B: four north/four south around healers, not fever clock spots."
+          }
+        },
+        {
+          "anchor": "第一次地板-四盞安全聚光燈",
+          "title": {
+            "tc": "第一輪聚光燈",
+            "en": "First spotlight pattern"
+          },
+          "text": {
+            "tc": "西側，和 D1 分配同一個內圈區。長短秒可先後使用，不能同時踩同燈。短秒用初始危險沒燈格，長秒用初始危險有燈格。",
+            "en": "west side; share inner zone with D1, never resolve same light simultaneously. Short debuff: initially dangerous unlit tile; long: initially dangerous lit tile."
+          }
+        },
+        {
+          "anchor": "登天夜狂熱-鋼鐵-月環與重播扇形",
+          "title": {
+            "tc": "狂熱八方",
+            "en": "Fever clock position"
+          },
+          "text": {
+            "tc": "固定 北；鋼鐵外、月環內。如果剛被新扇打中，下一拍轉入自己半場相鄰隊友的位置，重播完再回。",
+            "en": "Clock position N; out for point-blank, in for donut. If just hit by new cone, next beat move to adjacent teammate’s spot on same half, return after replay."
+          }
+        },
+        {
+          "anchor": "放縱勁舞-蛙刀與-α-β-配對",
+          "title": {
+            "tc": "音頻炸彈點名",
+            "en": "Audio bomb marker"
+          },
+          "text": {
+            "tc": "按實際 8／13／18／23 秒北→南排，同秒 α、β 兩米內配對，按蛙舉手方向的反側小步跨線。",
+            "en": "Read actual 8/13/18/23s north→south. Pair matching timer opposite α/β within about 2m; step across midline to opposite side of frog’s raised arm."
+          }
+        },
+        {
+          "anchor": "開場與基本站位",
+          "title": {
+            "tc": "開場死刑",
+            "en": "Opening tankbuster"
+          },
+          "text": {
+            "tc": "仇恨第一，西北引第一扇形死刑；與 ST 分開。",
+            "en": "Hold first enmity and bait northwest cone, apart from ST."
+          }
+        }
+      ],
+      "ST": [
+        {
+          "anchor": "a-b-面與連續半場刀",
+          "title": {
+            "tc": "A/B 面站位",
+            "en": "A/B side positions"
+          },
+          "text": {
+            "tc": "副坦組；最後半場刀後固定 西南。A 面同職能靠同側；B 面按北／南兩補各四人分攤（不是狂熱八方）。",
+            "en": "ST group; after last half-room cleave go SW. A: stay with role group. B: four north/four south around healers, not fever clock spots."
+          }
+        },
+        {
+          "anchor": "第一次地板-四盞安全聚光燈",
+          "title": {
+            "tc": "第一輪聚光燈",
+            "en": "First spotlight pattern"
+          },
+          "text": {
+            "tc": "東側，和 D2 分配同一個內圈區。長短秒可先後使用，不能同時踩同燈。短秒用初始危險沒燈格，長秒用初始危險有燈格。",
+            "en": "east side; share inner zone with D2, never resolve same light simultaneously. Short debuff: initially dangerous unlit tile; long: initially dangerous lit tile."
+          }
+        },
+        {
+          "anchor": "登天夜狂熱-鋼鐵-月環與重播扇形",
+          "title": {
+            "tc": "狂熱八方",
+            "en": "Fever clock position"
+          },
+          "text": {
+            "tc": "固定 東北；鋼鐵外、月環內。如果剛被新扇打中，下一拍轉入自己半場相鄰隊友的位置，重播完再回。",
+            "en": "Clock position NE; out for point-blank, in for donut. If just hit by new cone, next beat move to adjacent teammate’s spot on same half, return after replay."
+          }
+        },
+        {
+          "anchor": "放縱勁舞-蛙刀與-α-β-配對",
+          "title": {
+            "tc": "音頻炸彈點名",
+            "en": "Audio bomb marker"
+          },
+          "text": {
+            "tc": "按實際 8／13／18／23 秒北→南排，同秒 α、β 兩米內配對，按蛙舉手方向的反側小步跨線。",
+            "en": "Read actual 8/13/18/23s north→south. Pair matching timer opposite α/β within about 2m; step across midline to opposite side of frog’s raised arm."
+          }
+        },
+        {
+          "anchor": "開場與基本站位",
+          "title": {
+            "tc": "開場死刑",
+            "en": "Opening tankbuster"
+          },
+          "text": {
+            "tc": "建立第二仇恨，東北引第二扇形死刑；與 MT 分開。",
+            "en": "Establish second enmity; bait northeast cone apart from MT."
+          }
+        }
+      ],
+      "H1": [
+        {
+          "anchor": "a-b-面與連續半場刀",
+          "title": {
+            "tc": "A/B 面站位",
+            "en": "A/B side positions"
+          },
+          "text": {
+            "tc": "主坦組；最後半場刀後固定 北。A 面同職能靠同側；B 面按北／南兩補各四人分攤（不是狂熱八方）。",
+            "en": "MT group; after last half-room cleave go N. A: stay with role group. B: four north/four south around healers, not fever clock spots."
+          }
+        },
+        {
+          "anchor": "第一次地板-四盞安全聚光燈",
+          "title": {
+            "tc": "第一輪聚光燈",
+            "en": "First spotlight pattern"
+          },
+          "text": {
+            "tc": "西側，和 D3 分配同一個外圈區。長短秒可先後使用，不能同時踩同燈。四角先亮危險者是最後安全燈：1/3 亮取自己側的 1/3；2/4 亮西 4、東 2。",
+            "en": "west side; share outer zone with D3, never resolve same light simultaneously. Initially lit dangerous corners are final safe lights: pattern 1/3 use own side, pattern 2/4 uses west 4/east 2."
+          }
+        },
+        {
+          "anchor": "登天夜狂熱-鋼鐵-月環與重播扇形",
+          "title": {
+            "tc": "狂熱八方",
+            "en": "Fever clock position"
+          },
+          "text": {
+            "tc": "固定 西北；鋼鐵外、月環內。如果剛被新扇打中，下一拍轉入自己半場相鄰隊友的位置，重播完再回。",
+            "en": "Clock position NW; out for point-blank, in for donut. If just hit by new cone, next beat move to adjacent teammate’s spot on same half, return after replay."
+          }
+        },
+        {
+          "anchor": "放縱勁舞-蛙刀與-α-β-配對",
+          "title": {
+            "tc": "音頻炸彈點名",
+            "en": "Audio bomb marker"
+          },
+          "text": {
+            "tc": "按實際 8／13／18／23 秒北→南排，同秒 α、β 兩米內配對，按蛙舉手方向的反側小步跨線。",
+            "en": "Read actual 8/13/18/23s north→south. Pair matching timer opposite α/β within about 2m; step across midline to opposite side of frog’s raised arm."
+          }
+        }
+      ],
+      "H2": [
+        {
+          "anchor": "a-b-面與連續半場刀",
+          "title": {
+            "tc": "A/B 面站位",
+            "en": "A/B side positions"
+          },
+          "text": {
+            "tc": "副坦組；最後半場刀後固定 南。A 面同職能靠同側；B 面按北／南兩補各四人分攤（不是狂熱八方）。",
+            "en": "ST group; after last half-room cleave go S. A: stay with role group. B: four north/four south around healers, not fever clock spots."
+          }
+        },
+        {
+          "anchor": "第一次地板-四盞安全聚光燈",
+          "title": {
+            "tc": "第一輪聚光燈",
+            "en": "First spotlight pattern"
+          },
+          "text": {
+            "tc": "東側，和 D4 分配同一個外圈區。長短秒可先後使用，不能同時踩同燈。四角先亮危險者是最後安全燈：1/3 亮取自己側的 1/3；2/4 亮西 4、東 2。",
+            "en": "east side; share outer zone with D4, never resolve same light simultaneously. Initially lit dangerous corners are final safe lights: pattern 1/3 use own side, pattern 2/4 uses west 4/east 2."
+          }
+        },
+        {
+          "anchor": "登天夜狂熱-鋼鐵-月環與重播扇形",
+          "title": {
+            "tc": "狂熱八方",
+            "en": "Fever clock position"
+          },
+          "text": {
+            "tc": "固定 東；鋼鐵外、月環內。如果剛被新扇打中，下一拍轉入自己半場相鄰隊友的位置，重播完再回。",
+            "en": "Clock position E; out for point-blank, in for donut. If just hit by new cone, next beat move to adjacent teammate’s spot on same half, return after replay."
+          }
+        },
+        {
+          "anchor": "放縱勁舞-蛙刀與-α-β-配對",
+          "title": {
+            "tc": "音頻炸彈點名",
+            "en": "Audio bomb marker"
+          },
+          "text": {
+            "tc": "按實際 8／13／18／23 秒北→南排，同秒 α、β 兩米內配對，按蛙舉手方向的反側小步跨線。",
+            "en": "Read actual 8/13/18/23s north→south. Pair matching timer opposite α/β within about 2m; step across midline to opposite side of frog’s raised arm."
+          }
+        }
+      ],
+      "D1": [
+        {
+          "anchor": "a-b-面與連續半場刀",
+          "title": {
+            "tc": "A/B 面站位",
+            "en": "A/B side positions"
+          },
+          "text": {
+            "tc": "主坦組；最後半場刀後固定 東南。A 面同職能靠同側；B 面按北／南兩補各四人分攤（不是狂熱八方）。",
+            "en": "MT group; after last half-room cleave go SE. A: stay with role group. B: four north/four south around healers, not fever clock spots."
+          }
+        },
+        {
+          "anchor": "第一次地板-四盞安全聚光燈",
+          "title": {
+            "tc": "第一輪聚光燈",
+            "en": "First spotlight pattern"
+          },
+          "text": {
+            "tc": "西側，和 MT 分配同一個內圈區。長短秒可先後使用，不能同時踩同燈。短秒用初始危險沒燈格，長秒用初始危險有燈格。",
+            "en": "west side; share inner zone with MT, never resolve same light simultaneously. Short debuff: initially dangerous unlit tile; long: initially dangerous lit tile."
+          }
+        },
+        {
+          "anchor": "登天夜狂熱-鋼鐵-月環與重播扇形",
+          "title": {
+            "tc": "狂熱八方",
+            "en": "Fever clock position"
+          },
+          "text": {
+            "tc": "固定 西南；鋼鐵外、月環內。如果剛被新扇打中，下一拍轉入自己半場相鄰隊友的位置，重播完再回。",
+            "en": "Clock position SW; out for point-blank, in for donut. If just hit by new cone, next beat move to adjacent teammate’s spot on same half, return after replay."
+          }
+        },
+        {
+          "anchor": "放縱勁舞-蛙刀與-α-β-配對",
+          "title": {
+            "tc": "音頻炸彈點名",
+            "en": "Audio bomb marker"
+          },
+          "text": {
+            "tc": "按實際 8／13／18／23 秒北→南排，同秒 α、β 兩米內配對，按蛙舉手方向的反側小步跨線。",
+            "en": "Read actual 8/13/18/23s north→south. Pair matching timer opposite α/β within about 2m; step across midline to opposite side of frog’s raised arm."
+          }
+        }
+      ],
+      "D2": [
+        {
+          "anchor": "a-b-面與連續半場刀",
+          "title": {
+            "tc": "A/B 面站位",
+            "en": "A/B side positions"
+          },
+          "text": {
+            "tc": "副坦組；最後半場刀後固定 東南。A 面同職能靠同側；B 面按北／南兩補各四人分攤（不是狂熱八方）。",
+            "en": "ST group; after last half-room cleave go SE. A: stay with role group. B: four north/four south around healers, not fever clock spots."
+          }
+        },
+        {
+          "anchor": "第一次地板-四盞安全聚光燈",
+          "title": {
+            "tc": "第一輪聚光燈",
+            "en": "First spotlight pattern"
+          },
+          "text": {
+            "tc": "東側，和 ST 分配同一個內圈區。長短秒可先後使用，不能同時踩同燈。短秒用初始危險沒燈格，長秒用初始危險有燈格。",
+            "en": "east side; share inner zone with ST, never resolve same light simultaneously. Short debuff: initially dangerous unlit tile; long: initially dangerous lit tile."
+          }
+        },
+        {
+          "anchor": "登天夜狂熱-鋼鐵-月環與重播扇形",
+          "title": {
+            "tc": "狂熱八方",
+            "en": "Fever clock position"
+          },
+          "text": {
+            "tc": "固定 南；鋼鐵外、月環內。如果剛被新扇打中，下一拍轉入自己半場相鄰隊友的位置，重播完再回。",
+            "en": "Clock position S; out for point-blank, in for donut. If just hit by new cone, next beat move to adjacent teammate’s spot on same half, return after replay."
+          }
+        },
+        {
+          "anchor": "放縱勁舞-蛙刀與-α-β-配對",
+          "title": {
+            "tc": "音頻炸彈點名",
+            "en": "Audio bomb marker"
+          },
+          "text": {
+            "tc": "按實際 8／13／18／23 秒北→南排，同秒 α、β 兩米內配對，按蛙舉手方向的反側小步跨線。",
+            "en": "Read actual 8/13/18/23s north→south. Pair matching timer opposite α/β within about 2m; step across midline to opposite side of frog’s raised arm."
+          }
+        }
+      ],
+      "D3": [
+        {
+          "anchor": "a-b-面與連續半場刀",
+          "title": {
+            "tc": "A/B 面站位",
+            "en": "A/B side positions"
+          },
+          "text": {
+            "tc": "主坦組；最後半場刀後固定 東北。A 面同職能靠同側；B 面按北／南兩補各四人分攤（不是狂熱八方）。",
+            "en": "MT group; after last half-room cleave go NE. A: stay with role group. B: four north/four south around healers, not fever clock spots."
+          }
+        },
+        {
+          "anchor": "第一次地板-四盞安全聚光燈",
+          "title": {
+            "tc": "第一輪聚光燈",
+            "en": "First spotlight pattern"
+          },
+          "text": {
+            "tc": "西側，和 H1 分配同一個外圈區。長短秒可先後使用，不能同時踩同燈。四角先亮危險者是最後安全燈：1/3 亮取自己側的 1/3；2/4 亮西 4、東 2。",
+            "en": "west side; share outer zone with H1, never resolve same light simultaneously. Initially lit dangerous corners are final safe lights: pattern 1/3 use own side, pattern 2/4 uses west 4/east 2."
+          }
+        },
+        {
+          "anchor": "登天夜狂熱-鋼鐵-月環與重播扇形",
+          "title": {
+            "tc": "狂熱八方",
+            "en": "Fever clock position"
+          },
+          "text": {
+            "tc": "固定 西；鋼鐵外、月環內。如果剛被新扇打中，下一拍轉入自己半場相鄰隊友的位置，重播完再回。",
+            "en": "Clock position W; out for point-blank, in for donut. If just hit by new cone, next beat move to adjacent teammate’s spot on same half, return after replay."
+          }
+        },
+        {
+          "anchor": "放縱勁舞-蛙刀與-α-β-配對",
+          "title": {
+            "tc": "音頻炸彈點名",
+            "en": "Audio bomb marker"
+          },
+          "text": {
+            "tc": "按實際 8／13／18／23 秒北→南排，同秒 α、β 兩米內配對，按蛙舉手方向的反側小步跨線。",
+            "en": "Read actual 8/13/18/23s north→south. Pair matching timer opposite α/β within about 2m; step across midline to opposite side of frog’s raised arm."
+          }
+        }
+      ],
+      "D4": [
+        {
+          "anchor": "a-b-面與連續半場刀",
+          "title": {
+            "tc": "A/B 面站位",
+            "en": "A/B side positions"
+          },
+          "text": {
+            "tc": "副坦組；最後半場刀後固定 東北。A 面同職能靠同側；B 面按北／南兩補各四人分攤（不是狂熱八方）。",
+            "en": "ST group; after last half-room cleave go NE. A: stay with role group. B: four north/four south around healers, not fever clock spots."
+          }
+        },
+        {
+          "anchor": "第一次地板-四盞安全聚光燈",
+          "title": {
+            "tc": "第一輪聚光燈",
+            "en": "First spotlight pattern"
+          },
+          "text": {
+            "tc": "東側，和 H2 分配同一個外圈區。長短秒可先後使用，不能同時踩同燈。四角先亮危險者是最後安全燈：1/3 亮取自己側的 1/3；2/4 亮西 4、東 2。",
+            "en": "east side; share outer zone with H2, never resolve same light simultaneously. Initially lit dangerous corners are final safe lights: pattern 1/3 use own side, pattern 2/4 uses west 4/east 2."
+          }
+        },
+        {
+          "anchor": "登天夜狂熱-鋼鐵-月環與重播扇形",
+          "title": {
+            "tc": "狂熱八方",
+            "en": "Fever clock position"
+          },
+          "text": {
+            "tc": "固定 東南；鋼鐵外、月環內。如果剛被新扇打中，下一拍轉入自己半場相鄰隊友的位置，重播完再回。",
+            "en": "Clock position SE; out for point-blank, in for donut. If just hit by new cone, next beat move to adjacent teammate’s spot on same half, return after replay."
+          }
+        },
+        {
+          "anchor": "放縱勁舞-蛙刀與-α-β-配對",
+          "title": {
+            "tc": "音頻炸彈點名",
+            "en": "Audio bomb marker"
+          },
+          "text": {
+            "tc": "按實際 8／13／18／23 秒北→南排，同秒 α、β 兩米內配對，按蛙舉手方向的反側小步跨線。",
+            "en": "Read actual 8/13/18/23s north→south. Pair matching timer opposite α/β within about 2m; step across midline to opposite side of frog’s raised arm."
+          }
+        }
+      ]
+    }
+  },
+  "m5s/p2": {
+    "scope": {
+      "tc": "MMW｜舞浪、龍龍鳳鳳及第二聚光燈（原攻略分工）",
+      "en": "MMW | M5S/P2 documented assignments"
+    },
+    "caveat": {
+      "tc": "依本站現有 MMW 原文圖解及所連來源整理。隨機標記請看實際情況；不宣稱另行逐幀驗證。完整共同機制及圖解在下方。",
+      "en": "Compiled from the site’s MMW guide and linked sources. Follow actual random markers; no new frame-by-frame validation. Read shared mechanics and diagrams below."
+    },
+    "roles": {
+      "MT": [
+        {
+          "anchor": "舞浪全開-兩列地火與兩次拍數",
+          "title": {
+            "tc": "地火四拍／八拍",
+            "en": "Moving floor 4/8 beats"
+          },
+          "text": {
+            "tc": "走西安全列，最南。四拍與 D1 固定兩人分攤；八拍保持至少五米，跟當次缺口（2/5 或 4/7 列）轉彎。",
+            "en": "Use west gap, southernmost. Four beats pair D1; eight spread >=5m. Follow actual gaps 2/5 or 4/7 and turn with them."
+          }
+        },
+        {
+          "anchor": "青蛙舞者-龍龍鳳鳳",
+          "title": {
+            "tc": "龍龍鳳鳳分攤",
+            "en": "Frog dancers stack"
+          },
+          "text": {
+            "tc": "蛙向外分開取 A/C：去 A 西；向內合攏取 B/D：去 D 北，與 D3 分四拍。八拍分散：A/C 安全時 A 內側；B/D 安全時 D 側內，留足距離。",
+            "en": "Frogs separate outward: A/C, go A west; converge: B/D, go D north. Pair D3 for four beats (different from floor partner). For eight: A inner when A/C safe; D inner when B/D safe. Leave enough spacing."
+          }
+        },
+        {
+          "anchor": "第二次聚光燈-短去燈-長引蛙",
+          "title": {
+            "tc": "第二聚光燈秒數",
+            "en": "Second spotlight timer"
+          },
+          "text": {
+            "tc": "固定 紅／西北 A/1。短秒第一輪外燈，長秒第一輪貼內蛙最近、扇切向外；第二輪互換。燈轉正斜點但留同色區。",
+            "en": "Fixed red/NW A/1. Short timer: outer light first; long: closest to inner frog, bait cone tangentially away. Swap second round; stay same color even if light rotates."
+          }
+        },
+        {
+          "anchor": "返場夜狂熱",
+          "title": {
+            "tc": "返場狂熱",
+            "en": "Fever reprise"
+          },
+          "text": {
+            "tc": "沿用 P1 北 八方；按鋼月與重播扇處理。這次沒 α/β 炸彈，後續蛙刀也會切南北半場。",
+            "en": "Reuse P1 N clock spot; resolve in/out and replay cone. No α/β bombs; later frogs can cut north/south halves."
+          }
+        }
+      ],
+      "ST": [
+        {
+          "anchor": "舞浪全開-兩列地火與兩次拍數",
+          "title": {
+            "tc": "地火四拍／八拍",
+            "en": "Moving floor 4/8 beats"
+          },
+          "text": {
+            "tc": "走東安全列，最南。四拍與 D2 固定兩人分攤；八拍保持至少五米，跟當次缺口（2/5 或 4/7 列）轉彎。",
+            "en": "Use east gap, southernmost. Four beats pair D2; eight spread >=5m. Follow actual gaps 2/5 or 4/7 and turn with them."
+          }
+        },
+        {
+          "anchor": "青蛙舞者-龍龍鳳鳳",
+          "title": {
+            "tc": "龍龍鳳鳳分攤",
+            "en": "Frog dancers stack"
+          },
+          "text": {
+            "tc": "蛙向外分開取 A/C：去 A 東；向內合攏取 B/D：去 B 北，與 D4 分四拍。八拍分散：A/C 安全時 A 內側；B/D 安全時 B 側內，留足距離。",
+            "en": "Frogs separate outward: A/C, go A east; converge: B/D, go B north. Pair D4 for four beats (different from floor partner). For eight: A inner when A/C safe; B inner when B/D safe. Leave enough spacing."
+          }
+        },
+        {
+          "anchor": "第二次聚光燈-短去燈-長引蛙",
+          "title": {
+            "tc": "第二聚光燈秒數",
+            "en": "Second spotlight timer"
+          },
+          "text": {
+            "tc": "固定 黃／東北 B/2。短秒第一輪外燈，長秒第一輪貼內蛙最近、扇切向外；第二輪互換。燈轉正斜點但留同色區。",
+            "en": "Fixed yellow/NE B/2. Short timer: outer light first; long: closest to inner frog, bait cone tangentially away. Swap second round; stay same color even if light rotates."
+          }
+        },
+        {
+          "anchor": "返場夜狂熱",
+          "title": {
+            "tc": "返場狂熱",
+            "en": "Fever reprise"
+          },
+          "text": {
+            "tc": "沿用 P1 東北 八方；按鋼月與重播扇處理。這次沒 α/β 炸彈，後續蛙刀也會切南北半場。",
+            "en": "Reuse P1 NE clock spot; resolve in/out and replay cone. No α/β bombs; later frogs can cut north/south halves."
+          }
+        }
+      ],
+      "H1": [
+        {
+          "anchor": "舞浪全開-兩列地火與兩次拍數",
+          "title": {
+            "tc": "地火四拍／八拍",
+            "en": "Moving floor 4/8 beats"
+          },
+          "text": {
+            "tc": "走西安全列，第二排。四拍與 D3 固定兩人分攤；八拍保持至少五米，跟當次缺口（2/5 或 4/7 列）轉彎。",
+            "en": "Use west gap, second row. Four beats pair D3; eight spread >=5m. Follow actual gaps 2/5 or 4/7 and turn with them."
+          }
+        },
+        {
+          "anchor": "青蛙舞者-龍龍鳳鳳",
+          "title": {
+            "tc": "龍龍鳳鳳分攤",
+            "en": "Frog dancers stack"
+          },
+          "text": {
+            "tc": "蛙向外分開取 A/C：去 C 西；向內合攏取 B/D：去 D 南，與 D1 分四拍。八拍分散：A/C 安全時 C 偏南；B/D 安全時 D 靠西，留足距離。",
+            "en": "Frogs separate outward: A/C, go C west; converge: B/D, go D south. Pair D1 for four beats (different from floor partner). For eight: C toward south when A/C safe; D toward west when B/D safe. Leave enough spacing."
+          }
+        },
+        {
+          "anchor": "第二次聚光燈-短去燈-長引蛙",
+          "title": {
+            "tc": "第二聚光燈秒數",
+            "en": "Second spotlight timer"
+          },
+          "text": {
+            "tc": "固定 紫／西南 D/4。短秒第一輪外燈，長秒第一輪貼內蛙最近、扇切向外；第二輪互換。燈轉正斜點但留同色區。",
+            "en": "Fixed purple/SW D/4. Short timer: outer light first; long: closest to inner frog, bait cone tangentially away. Swap second round; stay same color even if light rotates."
+          }
+        },
+        {
+          "anchor": "返場夜狂熱",
+          "title": {
+            "tc": "返場狂熱",
+            "en": "Fever reprise"
+          },
+          "text": {
+            "tc": "沿用 P1 西北 八方；按鋼月與重播扇處理。這次沒 α/β 炸彈，後續蛙刀也會切南北半場。",
+            "en": "Reuse P1 NW clock spot; resolve in/out and replay cone. No α/β bombs; later frogs can cut north/south halves."
+          }
+        }
+      ],
+      "H2": [
+        {
+          "anchor": "舞浪全開-兩列地火與兩次拍數",
+          "title": {
+            "tc": "地火四拍／八拍",
+            "en": "Moving floor 4/8 beats"
+          },
+          "text": {
+            "tc": "走東安全列，第二排。四拍與 D4 固定兩人分攤；八拍保持至少五米，跟當次缺口（2/5 或 4/7 列）轉彎。",
+            "en": "Use east gap, second row. Four beats pair D4; eight spread >=5m. Follow actual gaps 2/5 or 4/7 and turn with them."
+          }
+        },
+        {
+          "anchor": "青蛙舞者-龍龍鳳鳳",
+          "title": {
+            "tc": "龍龍鳳鳳分攤",
+            "en": "Frog dancers stack"
+          },
+          "text": {
+            "tc": "蛙向外分開取 A/C：去 C 東；向內合攏取 B/D：去 B 南，與 D2 分四拍。八拍分散：A/C 安全時 C 偏南；B/D 安全時 B 靠東，留足距離。",
+            "en": "Frogs separate outward: A/C, go C east; converge: B/D, go B south. Pair D2 for four beats (different from floor partner). For eight: C toward south when A/C safe; B toward east when B/D safe. Leave enough spacing."
+          }
+        },
+        {
+          "anchor": "第二次聚光燈-短去燈-長引蛙",
+          "title": {
+            "tc": "第二聚光燈秒數",
+            "en": "Second spotlight timer"
+          },
+          "text": {
+            "tc": "固定 藍／東南 C/3。短秒第一輪外燈，長秒第一輪貼內蛙最近、扇切向外；第二輪互換。燈轉正斜點但留同色區。",
+            "en": "Fixed blue/SE C/3. Short timer: outer light first; long: closest to inner frog, bait cone tangentially away. Swap second round; stay same color even if light rotates."
+          }
+        },
+        {
+          "anchor": "返場夜狂熱",
+          "title": {
+            "tc": "返場狂熱",
+            "en": "Fever reprise"
+          },
+          "text": {
+            "tc": "沿用 P1 東 八方；按鋼月與重播扇處理。這次沒 α/β 炸彈，後續蛙刀也會切南北半場。",
+            "en": "Reuse P1 E clock spot; resolve in/out and replay cone. No α/β bombs; later frogs can cut north/south halves."
+          }
+        }
+      ],
+      "D1": [
+        {
+          "anchor": "舞浪全開-兩列地火與兩次拍數",
+          "title": {
+            "tc": "地火四拍／八拍",
+            "en": "Moving floor 4/8 beats"
+          },
+          "text": {
+            "tc": "走西安全列，第三排。四拍與 MT 固定兩人分攤；八拍保持至少五米，跟當次缺口（2/5 或 4/7 列）轉彎。",
+            "en": "Use west gap, third row. Four beats pair MT; eight spread >=5m. Follow actual gaps 2/5 or 4/7 and turn with them."
+          }
+        },
+        {
+          "anchor": "青蛙舞者-龍龍鳳鳳",
+          "title": {
+            "tc": "龍龍鳳鳳分攤",
+            "en": "Frog dancers stack"
+          },
+          "text": {
+            "tc": "蛙向外分開取 A/C：去 C 西；向內合攏取 B/D：去 D 南，與 H1 分四拍。八拍分散：A/C 安全時 C 內側；B/D 安全時 D 側內，留足距離。",
+            "en": "Frogs separate outward: A/C, go C west; converge: B/D, go D south. Pair H1 for four beats (different from floor partner). For eight: C inner when A/C safe; D inner when B/D safe. Leave enough spacing."
+          }
+        },
+        {
+          "anchor": "第二次聚光燈-短去燈-長引蛙",
+          "title": {
+            "tc": "第二聚光燈秒數",
+            "en": "Second spotlight timer"
+          },
+          "text": {
+            "tc": "固定 紫／西南 D/4。短秒第一輪外燈，長秒第一輪貼內蛙最近、扇切向外；第二輪互換。燈轉正斜點但留同色區。",
+            "en": "Fixed purple/SW D/4. Short timer: outer light first; long: closest to inner frog, bait cone tangentially away. Swap second round; stay same color even if light rotates."
+          }
+        },
+        {
+          "anchor": "返場夜狂熱",
+          "title": {
+            "tc": "返場狂熱",
+            "en": "Fever reprise"
+          },
+          "text": {
+            "tc": "沿用 P1 西南 八方；按鋼月與重播扇處理。這次沒 α/β 炸彈，後續蛙刀也會切南北半場。",
+            "en": "Reuse P1 SW clock spot; resolve in/out and replay cone. No α/β bombs; later frogs can cut north/south halves."
+          }
+        }
+      ],
+      "D2": [
+        {
+          "anchor": "舞浪全開-兩列地火與兩次拍數",
+          "title": {
+            "tc": "地火四拍／八拍",
+            "en": "Moving floor 4/8 beats"
+          },
+          "text": {
+            "tc": "走東安全列，第三排。四拍與 ST 固定兩人分攤；八拍保持至少五米，跟當次缺口（2/5 或 4/7 列）轉彎。",
+            "en": "Use east gap, third row. Four beats pair ST; eight spread >=5m. Follow actual gaps 2/5 or 4/7 and turn with them."
+          }
+        },
+        {
+          "anchor": "青蛙舞者-龍龍鳳鳳",
+          "title": {
+            "tc": "龍龍鳳鳳分攤",
+            "en": "Frog dancers stack"
+          },
+          "text": {
+            "tc": "蛙向外分開取 A/C：去 C 東；向內合攏取 B/D：去 B 南，與 H2 分四拍。八拍分散：A/C 安全時 C 內側；B/D 安全時 B 側內，留足距離。",
+            "en": "Frogs separate outward: A/C, go C east; converge: B/D, go B south. Pair H2 for four beats (different from floor partner). For eight: C inner when A/C safe; B inner when B/D safe. Leave enough spacing."
+          }
+        },
+        {
+          "anchor": "第二次聚光燈-短去燈-長引蛙",
+          "title": {
+            "tc": "第二聚光燈秒數",
+            "en": "Second spotlight timer"
+          },
+          "text": {
+            "tc": "固定 藍／東南 C/3。短秒第一輪外燈，長秒第一輪貼內蛙最近、扇切向外；第二輪互換。燈轉正斜點但留同色區。",
+            "en": "Fixed blue/SE C/3. Short timer: outer light first; long: closest to inner frog, bait cone tangentially away. Swap second round; stay same color even if light rotates."
+          }
+        },
+        {
+          "anchor": "返場夜狂熱",
+          "title": {
+            "tc": "返場狂熱",
+            "en": "Fever reprise"
+          },
+          "text": {
+            "tc": "沿用 P1 南 八方；按鋼月與重播扇處理。這次沒 α/β 炸彈，後續蛙刀也會切南北半場。",
+            "en": "Reuse P1 S clock spot; resolve in/out and replay cone. No α/β bombs; later frogs can cut north/south halves."
+          }
+        }
+      ],
+      "D3": [
+        {
+          "anchor": "舞浪全開-兩列地火與兩次拍數",
+          "title": {
+            "tc": "地火四拍／八拍",
+            "en": "Moving floor 4/8 beats"
+          },
+          "text": {
+            "tc": "走西安全列，最北。四拍與 H1 固定兩人分攤；八拍保持至少五米，跟當次缺口（2/5 或 4/7 列）轉彎。",
+            "en": "Use west gap, northernmost. Four beats pair H1; eight spread >=5m. Follow actual gaps 2/5 or 4/7 and turn with them."
+          }
+        },
+        {
+          "anchor": "青蛙舞者-龍龍鳳鳳",
+          "title": {
+            "tc": "龍龍鳳鳳分攤",
+            "en": "Frog dancers stack"
+          },
+          "text": {
+            "tc": "蛙向外分開取 A/C：去 A 西；向內合攏取 B/D：去 D 北，與 MT 分四拍。八拍分散：A/C 安全時 A 偏北；B/D 安全時 D 靠西，留足距離。",
+            "en": "Frogs separate outward: A/C, go A west; converge: B/D, go D north. Pair MT for four beats (different from floor partner). For eight: A toward north when A/C safe; D toward west when B/D safe. Leave enough spacing."
+          }
+        },
+        {
+          "anchor": "第二次聚光燈-短去燈-長引蛙",
+          "title": {
+            "tc": "第二聚光燈秒數",
+            "en": "Second spotlight timer"
+          },
+          "text": {
+            "tc": "固定 紅／西北 A/1。短秒第一輪外燈，長秒第一輪貼內蛙最近、扇切向外；第二輪互換。燈轉正斜點但留同色區。",
+            "en": "Fixed red/NW A/1. Short timer: outer light first; long: closest to inner frog, bait cone tangentially away. Swap second round; stay same color even if light rotates."
+          }
+        },
+        {
+          "anchor": "返場夜狂熱",
+          "title": {
+            "tc": "返場狂熱",
+            "en": "Fever reprise"
+          },
+          "text": {
+            "tc": "沿用 P1 西 八方；按鋼月與重播扇處理。這次沒 α/β 炸彈，後續蛙刀也會切南北半場。",
+            "en": "Reuse P1 W clock spot; resolve in/out and replay cone. No α/β bombs; later frogs can cut north/south halves."
+          }
+        }
+      ],
+      "D4": [
+        {
+          "anchor": "舞浪全開-兩列地火與兩次拍數",
+          "title": {
+            "tc": "地火四拍／八拍",
+            "en": "Moving floor 4/8 beats"
+          },
+          "text": {
+            "tc": "走東安全列，最北。四拍與 H2 固定兩人分攤；八拍保持至少五米，跟當次缺口（2/5 或 4/7 列）轉彎。",
+            "en": "Use east gap, northernmost. Four beats pair H2; eight spread >=5m. Follow actual gaps 2/5 or 4/7 and turn with them."
+          }
+        },
+        {
+          "anchor": "青蛙舞者-龍龍鳳鳳",
+          "title": {
+            "tc": "龍龍鳳鳳分攤",
+            "en": "Frog dancers stack"
+          },
+          "text": {
+            "tc": "蛙向外分開取 A/C：去 A 東；向內合攏取 B/D：去 B 北，與 ST 分四拍。八拍分散：A/C 安全時 A 偏北；B/D 安全時 B 靠東，留足距離。",
+            "en": "Frogs separate outward: A/C, go A east; converge: B/D, go B north. Pair ST for four beats (different from floor partner). For eight: A toward north when A/C safe; B toward east when B/D safe. Leave enough spacing."
+          }
+        },
+        {
+          "anchor": "第二次聚光燈-短去燈-長引蛙",
+          "title": {
+            "tc": "第二聚光燈秒數",
+            "en": "Second spotlight timer"
+          },
+          "text": {
+            "tc": "固定 黃／東北 B/2。短秒第一輪外燈，長秒第一輪貼內蛙最近、扇切向外；第二輪互換。燈轉正斜點但留同色區。",
+            "en": "Fixed yellow/NE B/2. Short timer: outer light first; long: closest to inner frog, bait cone tangentially away. Swap second round; stay same color even if light rotates."
+          }
+        },
+        {
+          "anchor": "返場夜狂熱",
+          "title": {
+            "tc": "返場狂熱",
+            "en": "Fever reprise"
+          },
+          "text": {
+            "tc": "沿用 P1 東南 八方；按鋼月與重播扇處理。這次沒 α/β 炸彈，後續蛙刀也會切南北半場。",
+            "en": "Reuse P1 SE clock spot; resolve in/out and replay cone. No α/β bombs; later frogs can cut north/south halves."
+          }
+        }
+      ]
+    }
+  },
+  "m5s/p3": {
+    "scope": {
+      "tc": "MMW｜青蛙三輪及最後棋盤（原攻略分工）",
+      "en": "MMW | M5S/P3 documented assignments"
+    },
+    "caveat": {
+      "tc": "依本站現有 MMW 原文圖解及所連來源整理。隨機標記請看實際情況；不宣稱另行逐幀驗證。完整共同機制及圖解在下方。",
+      "en": "Compiled from the site’s MMW guide and linked sources. Follow actual random markers; no new frame-by-frame validation. Read shared mechanics and diagrams below."
+    },
+    "roles": {
+      "MT": [
+        {
+          "anchor": "第二組青蛙-划線與引導疊在一起",
+          "title": {
+            "tc": "第二組青蛙誘導",
+            "en": "Second frog group bait"
+          },
+          "text": {
+            "tc": "固定 紅／西北 A/1 斜角，搭檔 D3。第一輪引蛙、第二輪等待。兩側安全時引導者貼安全外側；中央安全時從安全帶向外引。等待者留安全帶中點或端點，不搶最近。",
+            "en": "Fixed red/NW A/1 diagonal, partner D3. Bait round one, wait round two. Side-safe: bait from nearest safe outside. Center-safe: bait outward from safe stripe. Wait at safe stripe midpoint/end, not closest to frog."
+          }
+        },
+        {
+          "anchor": "最後熱舞場地-無燈棋盤",
+          "title": {
+            "tc": "最後棋盤四拍／八拍",
+            "en": "Final floor 4/8 beats"
+          },
+          "text": {
+            "tc": "王北那排的西側左右兩格。四拍和 D3 分攤（遠隔找近戰），別跨區；八拍自己區安全格，保持遠離相鄰格邊界。",
+            "en": "Use north of boss row’s west pair of tiles. Four beats pair D3 (ranged joins melee); eight use own safe tile and keep away from adjacent boundary."
+          }
+        }
+      ],
+      "ST": [
+        {
+          "anchor": "第二組青蛙-划線與引導疊在一起",
+          "title": {
+            "tc": "第二組青蛙誘導",
+            "en": "Second frog group bait"
+          },
+          "text": {
+            "tc": "固定 黃／東北 B/2 斜角，搭檔 D4。第一輪引蛙、第二輪等待。兩側安全時引導者貼安全外側；中央安全時從安全帶向外引。等待者留安全帶中點或端點，不搶最近。",
+            "en": "Fixed yellow/NE B/2 diagonal, partner D4. Bait round one, wait round two. Side-safe: bait from nearest safe outside. Center-safe: bait outward from safe stripe. Wait at safe stripe midpoint/end, not closest to frog."
+          }
+        },
+        {
+          "anchor": "最後熱舞場地-無燈棋盤",
+          "title": {
+            "tc": "最後棋盤四拍／八拍",
+            "en": "Final floor 4/8 beats"
+          },
+          "text": {
+            "tc": "王北那排的東側左右兩格。四拍和 D4 分攤（遠隔找近戰），別跨區；八拍自己區安全格，保持遠離相鄰格邊界。",
+            "en": "Use north of boss row’s east pair of tiles. Four beats pair D4 (ranged joins melee); eight use own safe tile and keep away from adjacent boundary."
+          }
+        }
+      ],
+      "H1": [
+        {
+          "anchor": "第二組青蛙-划線與引導疊在一起",
+          "title": {
+            "tc": "第二組青蛙誘導",
+            "en": "Second frog group bait"
+          },
+          "text": {
+            "tc": "固定 紫／西南 D/4 斜角，搭檔 D1。第一輪引蛙、第二輪等待。兩側安全時引導者貼安全外側；中央安全時從安全帶向外引。等待者留安全帶中點或端點，不搶最近。",
+            "en": "Fixed purple/SW D/4 diagonal, partner D1. Bait round one, wait round two. Side-safe: bait from nearest safe outside. Center-safe: bait outward from safe stripe. Wait at safe stripe midpoint/end, not closest to frog."
+          }
+        },
+        {
+          "anchor": "最後熱舞場地-無燈棋盤",
+          "title": {
+            "tc": "最後棋盤四拍／八拍",
+            "en": "Final floor 4/8 beats"
+          },
+          "text": {
+            "tc": "最南那排的西側左右兩格。四拍和 D1 分攤（遠隔找近戰），別跨區；八拍自己區安全格，保持遠離相鄰格邊界。",
+            "en": "Use southernmost row’s west pair of tiles. Four beats pair D1 (ranged joins melee); eight use own safe tile and keep away from adjacent boundary."
+          }
+        }
+      ],
+      "H2": [
+        {
+          "anchor": "第二組青蛙-划線與引導疊在一起",
+          "title": {
+            "tc": "第二組青蛙誘導",
+            "en": "Second frog group bait"
+          },
+          "text": {
+            "tc": "固定 藍／東南 C/3 斜角，搭檔 D2。第一輪引蛙、第二輪等待。兩側安全時引導者貼安全外側；中央安全時從安全帶向外引。等待者留安全帶中點或端點，不搶最近。",
+            "en": "Fixed blue/SE C/3 diagonal, partner D2. Bait round one, wait round two. Side-safe: bait from nearest safe outside. Center-safe: bait outward from safe stripe. Wait at safe stripe midpoint/end, not closest to frog."
+          }
+        },
+        {
+          "anchor": "最後熱舞場地-無燈棋盤",
+          "title": {
+            "tc": "最後棋盤四拍／八拍",
+            "en": "Final floor 4/8 beats"
+          },
+          "text": {
+            "tc": "最南那排的東側左右兩格。四拍和 D2 分攤（遠隔找近戰），別跨區；八拍自己區安全格，保持遠離相鄰格邊界。",
+            "en": "Use southernmost row’s east pair of tiles. Four beats pair D2 (ranged joins melee); eight use own safe tile and keep away from adjacent boundary."
+          }
+        }
+      ],
+      "D1": [
+        {
+          "anchor": "第二組青蛙-划線與引導疊在一起",
+          "title": {
+            "tc": "第二組青蛙誘導",
+            "en": "Second frog group bait"
+          },
+          "text": {
+            "tc": "固定 紫／西南 D/4 斜角，搭檔 H1。第一輪等待、第二輪引蛙。兩側安全時引導者貼安全外側；中央安全時從安全帶向外引。等待者留安全帶中點或端點，不搶最近。",
+            "en": "Fixed purple/SW D/4 diagonal, partner H1. Wait round one, bait round two. Side-safe: bait from nearest safe outside. Center-safe: bait outward from safe stripe. Wait at safe stripe midpoint/end, not closest to frog."
+          }
+        },
+        {
+          "anchor": "最後熱舞場地-無燈棋盤",
+          "title": {
+            "tc": "最後棋盤四拍／八拍",
+            "en": "Final floor 4/8 beats"
+          },
+          "text": {
+            "tc": "王南那排的西側左右兩格。四拍和 H1 分攤（遠隔找近戰），別跨區；八拍自己區安全格，保持遠離相鄰格邊界。",
+            "en": "Use south of boss row’s west pair of tiles. Four beats pair H1 (ranged joins melee); eight use own safe tile and keep away from adjacent boundary."
+          }
+        }
+      ],
+      "D2": [
+        {
+          "anchor": "第二組青蛙-划線與引導疊在一起",
+          "title": {
+            "tc": "第二組青蛙誘導",
+            "en": "Second frog group bait"
+          },
+          "text": {
+            "tc": "固定 藍／東南 C/3 斜角，搭檔 H2。第一輪等待、第二輪引蛙。兩側安全時引導者貼安全外側；中央安全時從安全帶向外引。等待者留安全帶中點或端點，不搶最近。",
+            "en": "Fixed blue/SE C/3 diagonal, partner H2. Wait round one, bait round two. Side-safe: bait from nearest safe outside. Center-safe: bait outward from safe stripe. Wait at safe stripe midpoint/end, not closest to frog."
+          }
+        },
+        {
+          "anchor": "最後熱舞場地-無燈棋盤",
+          "title": {
+            "tc": "最後棋盤四拍／八拍",
+            "en": "Final floor 4/8 beats"
+          },
+          "text": {
+            "tc": "王南那排的東側左右兩格。四拍和 H2 分攤（遠隔找近戰），別跨區；八拍自己區安全格，保持遠離相鄰格邊界。",
+            "en": "Use south of boss row’s east pair of tiles. Four beats pair H2 (ranged joins melee); eight use own safe tile and keep away from adjacent boundary."
+          }
+        }
+      ],
+      "D3": [
+        {
+          "anchor": "第二組青蛙-划線與引導疊在一起",
+          "title": {
+            "tc": "第二組青蛙誘導",
+            "en": "Second frog group bait"
+          },
+          "text": {
+            "tc": "固定 紅／西北 A/1 斜角，搭檔 MT。第一輪等待、第二輪引蛙。兩側安全時引導者貼安全外側；中央安全時從安全帶向外引。等待者留安全帶中點或端點，不搶最近。",
+            "en": "Fixed red/NW A/1 diagonal, partner MT. Wait round one, bait round two. Side-safe: bait from nearest safe outside. Center-safe: bait outward from safe stripe. Wait at safe stripe midpoint/end, not closest to frog."
+          }
+        },
+        {
+          "anchor": "最後熱舞場地-無燈棋盤",
+          "title": {
+            "tc": "最後棋盤四拍／八拍",
+            "en": "Final floor 4/8 beats"
+          },
+          "text": {
+            "tc": "最北那排的西側左右兩格。四拍和 MT 分攤（遠隔找近戰），別跨區；八拍自己區安全格，保持遠離相鄰格邊界。",
+            "en": "Use northernmost row’s west pair of tiles. Four beats pair MT (ranged joins melee); eight use own safe tile and keep away from adjacent boundary."
+          }
+        }
+      ],
+      "D4": [
+        {
+          "anchor": "第二組青蛙-划線與引導疊在一起",
+          "title": {
+            "tc": "第二組青蛙誘導",
+            "en": "Second frog group bait"
+          },
+          "text": {
+            "tc": "固定 黃／東北 B/2 斜角，搭檔 ST。第一輪等待、第二輪引蛙。兩側安全時引導者貼安全外側；中央安全時從安全帶向外引。等待者留安全帶中點或端點，不搶最近。",
+            "en": "Fixed yellow/NE B/2 diagonal, partner ST. Wait round one, bait round two. Side-safe: bait from nearest safe outside. Center-safe: bait outward from safe stripe. Wait at safe stripe midpoint/end, not closest to frog."
+          }
+        },
+        {
+          "anchor": "最後熱舞場地-無燈棋盤",
+          "title": {
+            "tc": "最後棋盤四拍／八拍",
+            "en": "Final floor 4/8 beats"
+          },
+          "text": {
+            "tc": "最北那排的東側左右兩格。四拍和 ST 分攤（遠隔找近戰），別跨區；八拍自己區安全格，保持遠離相鄰格邊界。",
+            "en": "Use northernmost row’s east pair of tiles. Four beats pair ST (ranged joins melee); eight use own safe tile and keep away from adjacent boundary."
+          }
+        }
+      ]
+    }
+  },
+  "m7s/p1": {
+    "scope": {
+      "tc": "MMW｜種彈、花芽及進 P2（原攻略分工）",
+      "en": "MMW | M7S/P1 documented assignments"
+    },
+    "caveat": {
+      "tc": "依本站現有 MMW 原文圖解及所連來源整理。隨機標記請看實際情況；不宣稱另行逐幀驗證。完整共同機制及圖解在下方。",
+      "en": "Compiled from the site’s MMW guide and linked sources. Follow actual random markers; no new frame-by-frame validation. Read shared mechanics and diagrams below."
+    },
+    "roles": {
+      "MT": [
+        {
+          "anchor": "第一次種彈-把四輪追蹤圈帶走",
+          "title": {
+            "tc": "第一次種彈：點冰或黃圈",
+            "en": "First seeds: ice or yellow circles"
+          },
+          "text": {
+            "tc": "近戰組。若自己組被點冰花：西北 內場螺絲，避開上一輪黃圈。若另一組被點冰花：從安全區偏右預站，先橫移、再斜向內、最後向外留圈。第四圈後到西側四人分攤。",
+            "en": "Melee group. If own group gets ice: NW inner bolt after avoiding previous yellow AoE. Otherwise start right of safe area, move sideways, diagonally in, then out. After fourth circle stack on west."
+          }
+        },
+        {
+          "anchor": "隕石-荊棘與進-p2",
+          "title": {
+            "tc": "荊棘八方與轉場",
+            "en": "Thorn spread and transfer"
+          },
+          "text": {
+            "tc": "王跳到分攤點後退六米，以王面向為準：左側，第二位。轉場前往北站深。",
+            "en": "After stack/boss jump step outside 6m. Relative to boss: left, second. Preposition well north for transfer."
+          }
+        },
+        {
+          "anchor": "開場-石製武器與距離死刑",
+          "title": {
+            "tc": "距離死刑",
+            "en": "Proximity tankbuster"
+          },
+          "text": {
+            "tc": "第一套先你引，躲棍槌/長刀後按近遠要求引導並開無敵。",
+            "en": "You take the first tankbuster; after weapon resolve, bait close/far as required and invuln."
+          }
+        },
+        {
+          "anchor": "四花芽-先擊殺-再用屍體擋石化",
+          "title": {
+            "tc": "花芽",
+            "en": "Buds"
+          },
+          "text": {
+            "tc": "西北兩隻拉到西側，仇恨列表頂端找環形詠唱插言；擊殺後拉王至屍體，隊友借屍體擋石化。",
+            "en": "Pull west/north buds west, interrupt first donut cast from top of enmity list. Kill and pull boss near bodies to block petrify."
+          }
+        }
+      ],
+      "ST": [
+        {
+          "anchor": "第一次種彈-把四輪追蹤圈帶走",
+          "title": {
+            "tc": "第一次種彈：點冰或黃圈",
+            "en": "First seeds: ice or yellow circles"
+          },
+          "text": {
+            "tc": "近戰組。若自己組被點冰花：東北 內場螺絲，避開上一輪黃圈。若另一組被點冰花：從安全區偏右預站，先橫移、再斜向內、最後向外留圈。第四圈後到東側四人分攤。",
+            "en": "Melee group. If own group gets ice: NE inner bolt after avoiding previous yellow AoE. Otherwise start right of safe area, move sideways, diagonally in, then out. After fourth circle stack on east."
+          }
+        },
+        {
+          "anchor": "隕石-荊棘與進-p2",
+          "title": {
+            "tc": "荊棘八方與轉場",
+            "en": "Thorn spread and transfer"
+          },
+          "text": {
+            "tc": "王跳到分攤點後退六米，以王面向為準：右側，第二位。轉場前往北站深。",
+            "en": "After stack/boss jump step outside 6m. Relative to boss: right, second. Preposition well north for transfer."
+          }
+        },
+        {
+          "anchor": "開場-石製武器與距離死刑",
+          "title": {
+            "tc": "距離死刑",
+            "en": "Proximity tankbuster"
+          },
+          "text": {
+            "tc": "第二套輪到你引，按近遠要求引導並開無敵。",
+            "en": "Take second proximity tankbuster; bait close/far and invuln."
+          }
+        },
+        {
+          "anchor": "四花芽-先擊殺-再用屍體擋石化",
+          "title": {
+            "tc": "花芽",
+            "en": "Buds"
+          },
+          "text": {
+            "tc": "拉東南兩隻，東組隨你穿西。從仇恨列表底端找環形詠唱插言。",
+            "en": "Pull east/south buds, lead eastern group west; interrupt first donut cast from bottom of list."
+          }
+        }
+      ],
+      "H1": [
+        {
+          "anchor": "第一次種彈-把四輪追蹤圈帶走",
+          "title": {
+            "tc": "第一次種彈：點冰或黃圈",
+            "en": "First seeds: ice or yellow circles"
+          },
+          "text": {
+            "tc": "遠程組。若自己組被點冰花：西南 內場螺絲，避開上一輪黃圈。若另一組被點冰花：南側安全角開始，沿外牆向側邊中段再向內折。第四圈後到西側四人分攤。",
+            "en": "Ranged group. If own group gets ice: SW inner bolt after avoiding previous yellow AoE. Otherwise start south safe corner, follow wall then turn inward. After fourth circle stack on west."
+          }
+        },
+        {
+          "anchor": "隕石-荊棘與進-p2",
+          "title": {
+            "tc": "荊棘八方與轉場",
+            "en": "Thorn spread and transfer"
+          },
+          "text": {
+            "tc": "王跳到分攤點後退六米，以王面向為準：左側，第三位。轉場前往北站深。",
+            "en": "After stack/boss jump step outside 6m. Relative to boss: left, third. Preposition well north for transfer."
+          }
+        }
+      ],
+      "H2": [
+        {
+          "anchor": "第一次種彈-把四輪追蹤圈帶走",
+          "title": {
+            "tc": "第一次種彈：點冰或黃圈",
+            "en": "First seeds: ice or yellow circles"
+          },
+          "text": {
+            "tc": "遠程組。若自己組被點冰花：東南 內場螺絲，避開上一輪黃圈。若另一組被點冰花：南側安全角開始，沿外牆向側邊中段再向內折。第四圈後到東側四人分攤。",
+            "en": "Ranged group. If own group gets ice: SE inner bolt after avoiding previous yellow AoE. Otherwise start south safe corner, follow wall then turn inward. After fourth circle stack on east."
+          }
+        },
+        {
+          "anchor": "隕石-荊棘與進-p2",
+          "title": {
+            "tc": "荊棘八方與轉場",
+            "en": "Thorn spread and transfer"
+          },
+          "text": {
+            "tc": "王跳到分攤點後退六米，以王面向為準：右側，第三位。轉場前往北站深。",
+            "en": "After stack/boss jump step outside 6m. Relative to boss: right, third. Preposition well north for transfer."
+          }
+        }
+      ],
+      "D1": [
+        {
+          "anchor": "第一次種彈-把四輪追蹤圈帶走",
+          "title": {
+            "tc": "第一次種彈：點冰或黃圈",
+            "en": "First seeds: ice or yellow circles"
+          },
+          "text": {
+            "tc": "近戰組。若自己組被點冰花：西南 內場螺絲，避開上一輪黃圈。若另一組被點冰花：從安全區偏右預站，先橫移、再斜向內、最後向外留圈。第四圈後到西側四人分攤。",
+            "en": "Melee group. If own group gets ice: SW inner bolt after avoiding previous yellow AoE. Otherwise start right of safe area, move sideways, diagonally in, then out. After fourth circle stack on west."
+          }
+        },
+        {
+          "anchor": "隕石-荊棘與進-p2",
+          "title": {
+            "tc": "荊棘八方與轉場",
+            "en": "Thorn spread and transfer"
+          },
+          "text": {
+            "tc": "王跳到分攤點後退六米，以王面向為準：左側，最靠正面。轉場前往北站深。",
+            "en": "After stack/boss jump step outside 6m. Relative to boss: left, frontmost. Preposition well north for transfer."
+          }
+        }
+      ],
+      "D2": [
+        {
+          "anchor": "第一次種彈-把四輪追蹤圈帶走",
+          "title": {
+            "tc": "第一次種彈：點冰或黃圈",
+            "en": "First seeds: ice or yellow circles"
+          },
+          "text": {
+            "tc": "近戰組。若自己組被點冰花：東南 內場螺絲，避開上一輪黃圈。若另一組被點冰花：從安全區偏右預站，先橫移、再斜向內、最後向外留圈。第四圈後到東側四人分攤。",
+            "en": "Melee group. If own group gets ice: SE inner bolt after avoiding previous yellow AoE. Otherwise start right of safe area, move sideways, diagonally in, then out. After fourth circle stack on east."
+          }
+        },
+        {
+          "anchor": "隕石-荊棘與進-p2",
+          "title": {
+            "tc": "荊棘八方與轉場",
+            "en": "Thorn spread and transfer"
+          },
+          "text": {
+            "tc": "王跳到分攤點後退六米，以王面向為準：右側，最靠正面。轉場前往北站深。",
+            "en": "After stack/boss jump step outside 6m. Relative to boss: right, frontmost. Preposition well north for transfer."
+          }
+        }
+      ],
+      "D3": [
+        {
+          "anchor": "第一次種彈-把四輪追蹤圈帶走",
+          "title": {
+            "tc": "第一次種彈：點冰或黃圈",
+            "en": "First seeds: ice or yellow circles"
+          },
+          "text": {
+            "tc": "遠程組。若自己組被點冰花：西北 內場螺絲，避開上一輪黃圈。若另一組被點冰花：北側安全角開始，沿外牆向側邊中段再向內折。第四圈後到西側四人分攤。",
+            "en": "Ranged group. If own group gets ice: NW inner bolt after avoiding previous yellow AoE. Otherwise start north safe corner, follow wall then turn inward. After fourth circle stack on west."
+          }
+        },
+        {
+          "anchor": "隕石-荊棘與進-p2",
+          "title": {
+            "tc": "荊棘八方與轉場",
+            "en": "Thorn spread and transfer"
+          },
+          "text": {
+            "tc": "王跳到分攤點後退六米，以王面向為準：左側，最後。轉場前往北站深。",
+            "en": "After stack/boss jump step outside 6m. Relative to boss: left, backmost. Preposition well north for transfer."
+          }
+        },
+        {
+          "anchor": "四花芽-先擊殺-再用屍體擋石化",
+          "title": {
+            "tc": "備用打斷",
+            "en": "Backup interrupt"
+          },
+          "text": {
+            "tc": "用傷頭補漏環形詠唱，四隻都殺掉後站屍體後遮視線。",
+            "en": "Use Head Graze to cover missed donut cast; stand behind corpse after killing all four."
+          }
+        }
+      ],
+      "D4": [
+        {
+          "anchor": "第一次種彈-把四輪追蹤圈帶走",
+          "title": {
+            "tc": "第一次種彈：點冰或黃圈",
+            "en": "First seeds: ice or yellow circles"
+          },
+          "text": {
+            "tc": "遠程組。若自己組被點冰花：東北 內場螺絲，避開上一輪黃圈。若另一組被點冰花：北側安全角開始，沿外牆向側邊中段再向內折。第四圈後到東側四人分攤。",
+            "en": "Ranged group. If own group gets ice: NE inner bolt after avoiding previous yellow AoE. Otherwise start north safe corner, follow wall then turn inward. After fourth circle stack on east."
+          }
+        },
+        {
+          "anchor": "隕石-荊棘與進-p2",
+          "title": {
+            "tc": "荊棘八方與轉場",
+            "en": "Thorn spread and transfer"
+          },
+          "text": {
+            "tc": "王跳到分攤點後退六米，以王面向為準：右側，最後。轉場前往北站深。",
+            "en": "After stack/boss jump step outside 6m. Relative to boss: right, backmost. Preposition well north for transfer."
+          }
+        }
+      ]
+    }
+  },
+  "m7s/p2": {
+    "scope": {
+      "tc": "MMW｜牆線與薩利式奇偶冰花（原攻略分工）",
+      "en": "MMW | M7S/P2 documented assignments"
+    },
+    "caveat": {
+      "tc": "依本站現有 MMW 原文圖解及所連來源整理。隨機標記請看實際情況；不宣稱另行逐幀驗證。完整共同機制及圖解在下方。",
+      "en": "Compiled from the site’s MMW guide and linked sources. Follow actual random markers; no new frame-by-frame validation. Read shared mechanics and diagrams below."
+    },
+    "roles": {
+      "MT": [
+        {
+          "anchor": "薩利式奇偶冰花",
+          "title": {
+            "tc": "奇偶冰花與第五分攤",
+            "en": "Odd/even flowers and fifth pair"
+          },
+          "text": {
+            "tc": "被點才按奇偶移動，未被點不跟著走。奇數輪王近側場中軸；偶數輪近王標點。第五輪不是散開；和 D1 去近王角兩人分攤，先躲第四花米字線再移動。",
+            "en": "Move by odd/even only when marked; unmarked players do not follow. Odd: center axis near boss; even: near-boss marker. Fifth is pair stack with D1 at near boss corner. Avoid fourth flower lines before moving."
+          }
+        },
+        {
+          "anchor": "樓體接線與距離核爆",
+          "title": {
+            "tc": "樓體接線",
+            "en": "Wall tether"
+          },
+          "text": {
+            "tc": "維持一仇接王所在牆。核爆若點自己沿目標圈穿角拉遠；沒點留另一側。",
+            "en": "Hold first enmity tether on boss wall. If marked for flare go through hitbox corner away; otherwise stay opposite."
+          }
+        }
+      ],
+      "ST": [
+        {
+          "anchor": "薩利式奇偶冰花",
+          "title": {
+            "tc": "奇偶冰花與第五分攤",
+            "en": "Odd/even flowers and fifth pair"
+          },
+          "text": {
+            "tc": "被點才按奇偶移動，未被點不跟著走。奇數輪王近側場中軸；偶數輪近王標點。第五輪不是散開；和 D2 去近王中軸兩人分攤，先躲第四花米字線再移動。",
+            "en": "Move by odd/even only when marked; unmarked players do not follow. Odd: center axis near boss; even: near-boss marker. Fifth is pair stack with D2 at near boss axis. Avoid fourth flower lines before moving."
+          }
+        },
+        {
+          "anchor": "樓體接線與距離核爆",
+          "title": {
+            "tc": "核爆與支援",
+            "en": "Flare and support"
+          },
+          "text": {
+            "tc": "核爆點名則引遠，沒點在王另一側；短牆近側 D3 可額外支援減傷。不靠 D3/D4 的待分配牆。",
+            "en": "If flare marked bait far, otherwise opposite boss side; support D3 mitigation if near short wall. Stay away from D3/D4 walls before assignment."
+          }
+        }
+      ],
+      "H1": [
+        {
+          "anchor": "薩利式奇偶冰花",
+          "title": {
+            "tc": "奇偶冰花與第五分攤",
+            "en": "Odd/even flowers and fifth pair"
+          },
+          "text": {
+            "tc": "被點才按奇偶移動，未被點不跟著走。奇數輪王近側場中軸；偶數輪近王標點。第五輪不是散開；和 D3 去外角兩人分攤，先躲第四花米字線再移動。",
+            "en": "Move by odd/even only when marked; unmarked players do not follow. Odd: center axis near boss; even: near-boss marker. Fifth is pair stack with D3 at outer corner. Avoid fourth flower lines before moving."
+          }
+        }
+      ],
+      "H2": [
+        {
+          "anchor": "薩利式奇偶冰花",
+          "title": {
+            "tc": "奇偶冰花與第五分攤",
+            "en": "Odd/even flowers and fifth pair"
+          },
+          "text": {
+            "tc": "被點才按奇偶移動，未被點不跟著走。奇數輪王近側場中軸；偶數輪近王標點。第五輪不是散開；和 D4 去遠端軸線兩人分攤，先躲第四花米字線再移動。",
+            "en": "Move by odd/even only when marked; unmarked players do not follow. Odd: center axis near boss; even: near-boss marker. Fifth is pair stack with D4 at far axis. Avoid fourth flower lines before moving."
+          }
+        }
+      ],
+      "D1": [
+        {
+          "anchor": "薩利式奇偶冰花",
+          "title": {
+            "tc": "奇偶冰花與第五分攤",
+            "en": "Odd/even flowers and fifth pair"
+          },
+          "text": {
+            "tc": "被點才按奇偶移動，未被點不跟著走。奇數輪王目標圈穿過的角；偶數輪近角 a。第五輪不是散開；和 MT 去近王角兩人分攤，先躲第四花米字線再移動。",
+            "en": "Move by odd/even only when marked; unmarked players do not follow. Odd: corner crossed by boss hitbox; even: near corner a. Fifth is pair stack with MT at near boss corner. Avoid fourth flower lines before moving."
+          }
+        }
+      ],
+      "D2": [
+        {
+          "anchor": "薩利式奇偶冰花",
+          "title": {
+            "tc": "奇偶冰花與第五分攤",
+            "en": "Odd/even flowers and fifth pair"
+          },
+          "text": {
+            "tc": "被點才按奇偶移動，未被點不跟著走。奇數輪王目標圈穿過的角；偶數輪近角 a。第五輪不是散開；和 ST 去近王中軸兩人分攤，先躲第四花米字線再移動。",
+            "en": "Move by odd/even only when marked; unmarked players do not follow. Odd: corner crossed by boss hitbox; even: near corner a. Fifth is pair stack with ST at near boss axis. Avoid fourth flower lines before moving."
+          }
+        }
+      ],
+      "D3": [
+        {
+          "anchor": "薩利式奇偶冰花",
+          "title": {
+            "tc": "奇偶冰花與第五分攤",
+            "en": "Odd/even flowers and fifth pair"
+          },
+          "text": {
+            "tc": "被點才按奇偶移動，未被點不跟著走。奇數輪視角右外角，不論被點否；偶數輪接近側短邊去 a（被近戰佔用改 a 下綠點），接遠側短邊去 c。第五輪不是散開；和 H1 去外角兩人分攤，先躲第四花米字線再移動。",
+            "en": "Move by odd/even only when marked; unmarked players do not follow. Odd: outer right corner from perspective whether marked or not. Even: near short wall→a (if melee occupies a, green spot below a); far short wall→c. Fifth is pair stack with H1 at outer corner. Avoid fourth flower lines before moving."
+          }
+        },
+        {
+          "anchor": "樓體接線與距離核爆",
+          "title": {
+            "tc": "短牆接線",
+            "en": "Short-wall tether"
+          },
+          "text": {
+            "tc": "接空短牆、虛線被截時穿線拿回；線短且離核爆遠。短牆在近側時取遠核爆角。",
+            "en": "Take free short wall; reclaim dashed tether if intercepted. Keep line short and away from flare. If short wall near boss use far flare corner."
+          }
+        }
+      ],
+      "D4": [
+        {
+          "anchor": "薩利式奇偶冰花",
+          "title": {
+            "tc": "奇偶冰花與第五分攤",
+            "en": "Odd/even flowers and fifth pair"
+          },
+          "text": {
+            "tc": "被點才按奇偶移動，未被點不跟著走。奇數輪離王遠側中軸；偶數輪視角右邊螺絲正上方 e。第五輪不是散開；和 H2 去遠端軸線兩人分攤，先躲第四花米字線再移動。",
+            "en": "Move by odd/even only when marked; unmarked players do not follow. Odd: far-side center axis; even: e just above right-side bolt. Fifth is pair stack with H2 at far axis. Avoid fourth flower lines before moving."
+          }
+        },
+        {
+          "anchor": "樓體接線與距離核爆",
+          "title": {
+            "tc": "長牆接線",
+            "en": "Long-wall tether"
+          },
+          "text": {
+            "tc": "接空長牆，自己牆最近；虛線截走可拿回，實線後維持短線遠離核爆。",
+            "en": "Take free long wall; stay closest to own. Reclaim dashed tether if intercepted; keep it short and away from flare after lock."
+          }
+        }
+      ]
+    }
+  },
+  "m7s/p3": {
+    "scope": {
+      "tc": "MMW｜四面牆、種彈與雙持（原攻略分工）",
+      "en": "MMW | M7S/P3 documented assignments"
+    },
+    "caveat": {
+      "tc": "依本站現有 MMW 原文圖解及所連來源整理。隨機標記請看實際情況；不宣稱另行逐幀驗證。完整共同機制及圖解在下方。",
+      "en": "Compiled from the site’s MMW guide and linked sources. Follow actual random markers; no new frame-by-frame validation. Read shared mechanics and diagrams below."
+    },
+    "roles": {
+      "MT": [
+        {
+          "anchor": "四面牆-兩兩放花-花芽擋石化",
+          "title": {
+            "tc": "四牆與放花搭檔",
+            "en": "Four walls and flower pairs"
+          },
+          "text": {
+            "tc": "牆線不用接；躲孢子後和 D3 去北牆中點放花，避免斜線重疊。",
+            "en": "Do not take wall tether; after spores pair D3 at N wall midpoint."
+          }
+        },
+        {
+          "anchor": "第二輪種彈-按點名選起點和集合處",
+          "title": {
+            "tc": "第二輪種彈：看點名",
+            "en": "Second seeds: actual marker"
+          },
+          "text": {
+            "tc": "近戰先東北 2 點左下。若近戰點冰：到 1；若遠程點冰：全近戰逆時針帶四圈留北／東，西南內側集合。",
+            "en": "Melee preposition just SW of marker 2. If melee ice: marker 1. If ranged ice: all melee run CCW, leave four circles north/east then gather inner SW."
+          }
+        },
+        {
+          "anchor": "第二輪雙持-固定標點放花-再處理重疊危險",
+          "title": {
+            "tc": "雙持第二輪放花",
+            "en": "Second dual wield flowers"
+          },
+          "text": {
+            "tc": "自己被點才放花在 1，搭檔 D3 退出六米；未被點先躲。接著避米字線與鋼月的交集。",
+            "en": "If marked place flower at 1, partner D3 clears 6m; when unmarked stay out. Then find safe intersection of flower lines and in/out."
+          }
+        },
+        {
+          "anchor": "四面牆-兩兩放花-花芽擋石化",
+          "title": {
+            "tc": "花芽拉怪",
+            "en": "Bud positioning"
+          },
+          "text": {
+            "tc": "取得西北兩隻仇恨拉至 1，花芽擋石化後擊殺。",
+            "en": "Take west/north buds to 1; block petrify using buds, kill afterward."
+          }
+        },
+        {
+          "anchor": "雙持-兩把武器先後看",
+          "title": {
+            "tc": "雙坦塔",
+            "en": "Two-tank tower"
+          },
+          "text": {
+            "tc": "雙持後進中央塔，雙坦開減傷分攤；遠近死刑依序 MT→ST 無敵。",
+            "en": "After dual wield, both tanks enter center tower with mitigation; proximity tankbusters MT→ST with invuln."
+          }
+        }
+      ],
+      "ST": [
+        {
+          "anchor": "四面牆-兩兩放花-花芽擋石化",
+          "title": {
+            "tc": "四牆與放花搭檔",
+            "en": "Four walls and flower pairs"
+          },
+          "text": {
+            "tc": "牆線不用接；躲孢子後和 D4 去南牆中點放花，避免斜線重疊。",
+            "en": "Do not take wall tether; after spores pair D4 at S wall midpoint."
+          }
+        },
+        {
+          "anchor": "第二輪種彈-按點名選起點和集合處",
+          "title": {
+            "tc": "第二輪種彈：看點名",
+            "en": "Second seeds: actual marker"
+          },
+          "text": {
+            "tc": "近戰先東北 2 點左下。若近戰點冰：到 2；若遠程點冰：全近戰逆時針帶四圈留北／東，西南內側集合。",
+            "en": "Melee preposition just SW of marker 2. If melee ice: marker 2. If ranged ice: all melee run CCW, leave four circles north/east then gather inner SW."
+          }
+        },
+        {
+          "anchor": "第二輪雙持-固定標點放花-再處理重疊危險",
+          "title": {
+            "tc": "雙持第二輪放花",
+            "en": "Second dual wield flowers"
+          },
+          "text": {
+            "tc": "自己被點才放花在 2，搭檔 D4 退出六米；未被點先躲。接著避米字線與鋼月的交集。",
+            "en": "If marked place flower at 2, partner D4 clears 6m; when unmarked stay out. Then find safe intersection of flower lines and in/out."
+          }
+        },
+        {
+          "anchor": "四面牆-兩兩放花-花芽擋石化",
+          "title": {
+            "tc": "花芽拉怪",
+            "en": "Bud positioning"
+          },
+          "text": {
+            "tc": "取得東南兩隻仇恨拉至 3，花芽擋石化後擊殺。",
+            "en": "Take east/south buds to 3; block petrify using buds, kill afterward."
+          }
+        },
+        {
+          "anchor": "雙持-兩把武器先後看",
+          "title": {
+            "tc": "雙坦塔",
+            "en": "Two-tank tower"
+          },
+          "text": {
+            "tc": "雙持後進中央塔，雙坦開減傷分攤；遠近死刑依序 MT→ST 無敵。",
+            "en": "After dual wield, both tanks enter center tower with mitigation; proximity tankbusters MT→ST with invuln."
+          }
+        }
+      ],
+      "H1": [
+        {
+          "anchor": "四面牆-兩兩放花-花芽擋石化",
+          "title": {
+            "tc": "四牆與放花搭檔",
+            "en": "Four walls and flower pairs"
+          },
+          "text": {
+            "tc": "接西牆，虛線被攔時先拿回；躲孢子後和 D1 去西牆中點放花，避免斜線重疊。",
+            "en": "Take W wall and reclaim dashed tether if intercepted; after spores pair D1 at W wall midpoint."
+          }
+        },
+        {
+          "anchor": "第二輪種彈-按點名選起點和集合處",
+          "title": {
+            "tc": "第二輪種彈：看點名",
+            "en": "Second seeds: actual marker"
+          },
+          "text": {
+            "tc": "預站西牆偏北。若近戰點冰：沿自己牆北→南帶四圈，之後中間偏東集合；若遠程點冰：西牆中點放花，西南內側集合。",
+            "en": "Preposition west wall toward north. If melee ice: follow own wall north→south for four circles and gather slightly east of center; if ranged ice: place at W wall midpoint then gather inner SW."
+          }
+        },
+        {
+          "anchor": "第二輪雙持-固定標點放花-再處理重疊危險",
+          "title": {
+            "tc": "雙持第二輪放花",
+            "en": "Second dual wield flowers"
+          },
+          "text": {
+            "tc": "自己被點才放花在 4，搭檔 D1 退出六米；未被點先躲。接著避米字線與鋼月的交集。",
+            "en": "If marked place flower at 4, partner D1 clears 6m; when unmarked stay out. Then find safe intersection of flower lines and in/out."
+          }
+        }
+      ],
+      "H2": [
+        {
+          "anchor": "四面牆-兩兩放花-花芽擋石化",
+          "title": {
+            "tc": "四牆與放花搭檔",
+            "en": "Four walls and flower pairs"
+          },
+          "text": {
+            "tc": "接東牆，虛線被攔時先拿回；躲孢子後和 D2 去東牆中點放花，避免斜線重疊。",
+            "en": "Take E wall and reclaim dashed tether if intercepted; after spores pair D2 at E wall midpoint."
+          }
+        },
+        {
+          "anchor": "第二輪種彈-按點名選起點和集合處",
+          "title": {
+            "tc": "第二輪種彈：看點名",
+            "en": "Second seeds: actual marker"
+          },
+          "text": {
+            "tc": "預站東牆偏南。若近戰點冰：沿自己牆南→北帶四圈，之後中間偏東集合；若遠程點冰：東牆中點放花，西南內側集合。",
+            "en": "Preposition east wall toward south. If melee ice: follow own wall south→north for four circles and gather slightly east of center; if ranged ice: place at E wall midpoint then gather inner SW."
+          }
+        },
+        {
+          "anchor": "第二輪雙持-固定標點放花-再處理重疊危險",
+          "title": {
+            "tc": "雙持第二輪放花",
+            "en": "Second dual wield flowers"
+          },
+          "text": {
+            "tc": "自己被點才放花在 3，搭檔 D2 退出六米；未被點先躲。接著避米字線與鋼月的交集。",
+            "en": "If marked place flower at 3, partner D2 clears 6m; when unmarked stay out. Then find safe intersection of flower lines and in/out."
+          }
+        }
+      ],
+      "D1": [
+        {
+          "anchor": "四面牆-兩兩放花-花芽擋石化",
+          "title": {
+            "tc": "四牆與放花搭檔",
+            "en": "Four walls and flower pairs"
+          },
+          "text": {
+            "tc": "牆線不用接；躲孢子後和 H1 去西牆中點放花，避免斜線重疊。",
+            "en": "Do not take wall tether; after spores pair H1 at W wall midpoint."
+          }
+        },
+        {
+          "anchor": "第二輪種彈-按點名選起點和集合處",
+          "title": {
+            "tc": "第二輪種彈：看點名",
+            "en": "Second seeds: actual marker"
+          },
+          "text": {
+            "tc": "近戰先東北 2 點左下。若近戰點冰：到 4；若遠程點冰：全近戰逆時針帶四圈留北／東，西南內側集合。",
+            "en": "Melee preposition just SW of marker 2. If melee ice: marker 4. If ranged ice: all melee run CCW, leave four circles north/east then gather inner SW."
+          }
+        },
+        {
+          "anchor": "第二輪雙持-固定標點放花-再處理重疊危險",
+          "title": {
+            "tc": "雙持第二輪放花",
+            "en": "Second dual wield flowers"
+          },
+          "text": {
+            "tc": "自己被點才放花在 4，搭檔 H1 退出六米；未被點先躲。接著避米字線與鋼月的交集。",
+            "en": "If marked place flower at 4, partner H1 clears 6m; when unmarked stay out. Then find safe intersection of flower lines and in/out."
+          }
+        }
+      ],
+      "D2": [
+        {
+          "anchor": "四面牆-兩兩放花-花芽擋石化",
+          "title": {
+            "tc": "四牆與放花搭檔",
+            "en": "Four walls and flower pairs"
+          },
+          "text": {
+            "tc": "牆線不用接；躲孢子後和 H2 去東牆中點放花，避免斜線重疊。",
+            "en": "Do not take wall tether; after spores pair H2 at E wall midpoint."
+          }
+        },
+        {
+          "anchor": "第二輪種彈-按點名選起點和集合處",
+          "title": {
+            "tc": "第二輪種彈：看點名",
+            "en": "Second seeds: actual marker"
+          },
+          "text": {
+            "tc": "近戰先東北 2 點左下。若近戰點冰：到 3；若遠程點冰：全近戰逆時針帶四圈留北／東，西南內側集合。",
+            "en": "Melee preposition just SW of marker 2. If melee ice: marker 3. If ranged ice: all melee run CCW, leave four circles north/east then gather inner SW."
+          }
+        },
+        {
+          "anchor": "第二輪雙持-固定標點放花-再處理重疊危險",
+          "title": {
+            "tc": "雙持第二輪放花",
+            "en": "Second dual wield flowers"
+          },
+          "text": {
+            "tc": "自己被點才放花在 3，搭檔 H2 退出六米；未被點先躲。接著避米字線與鋼月的交集。",
+            "en": "If marked place flower at 3, partner H2 clears 6m; when unmarked stay out. Then find safe intersection of flower lines and in/out."
+          }
+        }
+      ],
+      "D3": [
+        {
+          "anchor": "四面牆-兩兩放花-花芽擋石化",
+          "title": {
+            "tc": "四牆與放花搭檔",
+            "en": "Four walls and flower pairs"
+          },
+          "text": {
+            "tc": "接北牆，虛線被攔時先拿回；躲孢子後和 MT 去北牆中點放花，避免斜線重疊。",
+            "en": "Take N wall and reclaim dashed tether if intercepted; after spores pair MT at N wall midpoint."
+          }
+        },
+        {
+          "anchor": "第二輪種彈-按點名選起點和集合處",
+          "title": {
+            "tc": "第二輪種彈：看點名",
+            "en": "Second seeds: actual marker"
+          },
+          "text": {
+            "tc": "預站北牆偏西。若近戰點冰：沿自己牆西→東帶四圈，之後中間偏東集合；若遠程點冰：北牆中點放花，西南內側集合。",
+            "en": "Preposition north wall toward west. If melee ice: follow own wall west→east for four circles and gather slightly east of center; if ranged ice: place at N wall midpoint then gather inner SW."
+          }
+        },
+        {
+          "anchor": "第二輪雙持-固定標點放花-再處理重疊危險",
+          "title": {
+            "tc": "雙持第二輪放花",
+            "en": "Second dual wield flowers"
+          },
+          "text": {
+            "tc": "自己被點才放花在 1，搭檔 MT 退出六米；未被點先躲。接著避米字線與鋼月的交集。",
+            "en": "If marked place flower at 1, partner MT clears 6m; when unmarked stay out. Then find safe intersection of flower lines and in/out."
+          }
+        }
+      ],
+      "D4": [
+        {
+          "anchor": "四面牆-兩兩放花-花芽擋石化",
+          "title": {
+            "tc": "四牆與放花搭檔",
+            "en": "Four walls and flower pairs"
+          },
+          "text": {
+            "tc": "接南牆，虛線被攔時先拿回；躲孢子後和 ST 去南牆中點放花，避免斜線重疊。",
+            "en": "Take S wall and reclaim dashed tether if intercepted; after spores pair ST at S wall midpoint."
+          }
+        },
+        {
+          "anchor": "第二輪種彈-按點名選起點和集合處",
+          "title": {
+            "tc": "第二輪種彈：看點名",
+            "en": "Second seeds: actual marker"
+          },
+          "text": {
+            "tc": "預站南牆偏東。若近戰點冰：沿自己牆東→西帶四圈，之後中間偏東集合；若遠程點冰：南牆中點放花，西南內側集合。",
+            "en": "Preposition south wall toward east. If melee ice: follow own wall east→west for four circles and gather slightly east of center; if ranged ice: place at S wall midpoint then gather inner SW."
+          }
+        },
+        {
+          "anchor": "第二輪雙持-固定標點放花-再處理重疊危險",
+          "title": {
+            "tc": "雙持第二輪放花",
+            "en": "Second dual wield flowers"
+          },
+          "text": {
+            "tc": "自己被點才放花在 2，搭檔 ST 退出六米；未被點先躲。接著避米字線與鋼月的交集。",
+            "en": "If marked place flower at 2, partner ST clears 6m; when unmarked stay out. Then find safe intersection of flower lines and in/out."
+          }
+        }
+      ]
+    }
+  },
+  "m9s/p1": {
+    "scope": {
+      "tc": "MMW｜血魅靴踏音分輪、雙坦死刑",
+      "en": "MMW | Vamp Stomp waves and tankbusters"
+    },
+    "caveat": {
+      "tc": "國服 MMW 原文先行預習，繁中服 7.4 開放未獨立核實，技能暫譯。以下只涵蓋有明確分工的機制；不代表同打法實錄或整階段已核實。 蝙蝠位置可變，不固定死記八方。",
+      "en": "Mainland MMW preview; TC 7.4 release has not been independently confirmed and TC names remain provisional. Only documented assignments below; not a verified matched POV or full phase. Bat placement rotates; do not memorize fixed compass spots."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "血魅靴踏音・第1輪",
+            "en": "Vamp Stomp: wave 1"
+          },
+          "text": {
+            "tc": "先避場中 10 米圓。自己優先靠內；第 1 輪按分工穿外擴環；依實際蝙蝠位置旋轉，附身／蝙蝠與環接觸會爆 8 米圈，勿重疊。",
+            "en": "Dodge initial 10y circle. Keep closer to the boss; Cross the expanding ring on assigned wave 1; rotate to actual bat positions. Contact triggers 8y bursts; avoid overlap."
+          },
+          "anchor": "血魅靴踏音"
+        },
+        {
+          "title": {
+            "tc": "Hardcore 雙坦死刑",
+            "en": "Hardcore"
+          },
+          "text": {
+            "tc": "雙坦分散圓形死刑，不可重疊；8 層強化範圍增至約 15 米，須拉開更遠。",
+            "en": "Separate both tank circles; empowered radius is about 15y at eight stacks, so increase separation."
+          },
+          "anchor": "雙坦死刑-全員分攤"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "血魅靴踏音・第2輪",
+            "en": "Vamp Stomp: wave 2"
+          },
+          "text": {
+            "tc": "先避場中 10 米圓。第 2 輪按分工穿外擴環；依實際蝙蝠位置旋轉，附身／蝙蝠與環接觸會爆 8 米圈，勿重疊。",
+            "en": "Dodge initial 10y circle. Cross the expanding ring on assigned wave 2; rotate to actual bat positions. Contact triggers 8y bursts; avoid overlap."
+          },
+          "anchor": "血魅靴踏音"
+        },
+        {
+          "title": {
+            "tc": "Hardcore 雙坦死刑",
+            "en": "Hardcore"
+          },
+          "text": {
+            "tc": "雙坦分散圓形死刑，不可重疊；8 層強化範圍增至約 15 米，須拉開更遠。",
+            "en": "Separate both tank circles; empowered radius is about 15y at eight stacks, so increase separation."
+          },
+          "anchor": "雙坦死刑-全員分攤"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "血魅靴踏音・第3輪",
+            "en": "Vamp Stomp: wave 3"
+          },
+          "text": {
+            "tc": "先避場中 10 米圓。遠程最後留外側；第 3 輪按分工穿外擴環；依實際蝙蝠位置旋轉，附身／蝙蝠與環接觸會爆 8 米圈，勿重疊。",
+            "en": "Dodge initial 10y circle. Ranged remain outside until last; Cross the expanding ring on assigned wave 3; rotate to actual bat positions. Contact triggers 8y bursts; avoid overlap."
+          },
+          "anchor": "血魅靴踏音"
+        },
+        {
+          "title": {
+            "tc": "Brutal Rain 補師隨機分攤",
+            "en": "Brutal Rain healer target"
+          },
+          "text": {
+            "tc": "補師隨機點名多段分攤，八人回場中，預備持續團減與回復。",
+            "en": "A randomly marked healer takes a multi-hit party stack; group at center for sustained healing and mitigation."
+          },
+          "anchor": "雙坦死刑-全員分攤"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "血魅靴踏音・第3輪",
+            "en": "Vamp Stomp: wave 3"
+          },
+          "text": {
+            "tc": "先避場中 10 米圓。遠程最後留外側；第 3 輪按分工穿外擴環；依實際蝙蝠位置旋轉，附身／蝙蝠與環接觸會爆 8 米圈，勿重疊。",
+            "en": "Dodge initial 10y circle. Ranged remain outside until last; Cross the expanding ring on assigned wave 3; rotate to actual bat positions. Contact triggers 8y bursts; avoid overlap."
+          },
+          "anchor": "血魅靴踏音"
+        },
+        {
+          "title": {
+            "tc": "Brutal Rain 補師隨機分攤",
+            "en": "Brutal Rain healer target"
+          },
+          "text": {
+            "tc": "補師隨機點名多段分攤，八人回場中，預備持續團減與回復。",
+            "en": "A randomly marked healer takes a multi-hit party stack; group at center for sustained healing and mitigation."
+          },
+          "anchor": "雙坦死刑-全員分攤"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "血魅靴踏音・第1輪",
+            "en": "Vamp Stomp: wave 1"
+          },
+          "text": {
+            "tc": "先避場中 10 米圓。第 1 輪按分工穿外擴環；依實際蝙蝠位置旋轉，附身／蝙蝠與環接觸會爆 8 米圈，勿重疊。",
+            "en": "Dodge initial 10y circle. Cross the expanding ring on assigned wave 1; rotate to actual bat positions. Contact triggers 8y bursts; avoid overlap."
+          },
+          "anchor": "血魅靴踏音"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "血魅靴踏音・第2輪",
+            "en": "Vamp Stomp: wave 2"
+          },
+          "text": {
+            "tc": "先避場中 10 米圓。第 2 輪按分工穿外擴環；依實際蝙蝠位置旋轉，附身／蝙蝠與環接觸會爆 8 米圈，勿重疊。",
+            "en": "Dodge initial 10y circle. Cross the expanding ring on assigned wave 2; rotate to actual bat positions. Contact triggers 8y bursts; avoid overlap."
+          },
+          "anchor": "血魅靴踏音"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "血魅靴踏音・第3輪",
+            "en": "Vamp Stomp: wave 3"
+          },
+          "text": {
+            "tc": "先避場中 10 米圓。遠程最後留外側；第 3 輪按分工穿外擴環；依實際蝙蝠位置旋轉，附身／蝙蝠與環接觸會爆 8 米圈，勿重疊。",
+            "en": "Dodge initial 10y circle. Ranged remain outside until last; Cross the expanding ring on assigned wave 3; rotate to actual bat positions. Contact triggers 8y bursts; avoid overlap."
+          },
+          "anchor": "血魅靴踏音"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "血魅靴踏音・第3輪",
+            "en": "Vamp Stomp: wave 3"
+          },
+          "text": {
+            "tc": "先避場中 10 米圓。遠程最後留外側；第 3 輪按分工穿外擴環；依實際蝙蝠位置旋轉，附身／蝙蝠與環接觸會爆 8 米圈，勿重疊。",
+            "en": "Dodge initial 10y circle. Ranged remain outside until last; Cross the expanding ring on assigned wave 3; rotate to actual bat positions. Contact triggers 8y bursts; avoid overlap."
+          },
+          "anchor": "血魅靴踏音"
+        }
+      ]
+    }
+  },
+  "m9s/p3": {
+    "scope": {
+      "tc": "MMW｜凶器：北南坦塔與集火",
+      "en": "MMW | Weapons: north/south towers and adds"
+    },
+    "caveat": {
+      "tc": "國服 MMW 原文先行預習，繁中服 7.4 開放未獨立核實，技能暫譯。以下只涵蓋有明確分工的機制；不代表同打法實錄或整階段已核實。 只第一輪樣本即時練至 16.2 秒；後兩輪、輸出及回復未演算，塔與黑圈座標並非實錄測量。",
+      "en": "Mainland MMW preview; TC 7.4 release has not been independently confirmed and TC names remain provisional. Only documented assignments below; not a verified matched POV or full phase. Only first-wave drill through +16.2s; later waves, damage output and healing are not simulated; tower and nail coordinates are diagram-derived."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "踩北塔並留位",
+            "en": "Soak north tower"
+          },
+          "text": {
+            "tc": "三輪死刑塔都去北側踩塔，成功後留在原地集火自己的刺球，D1 協助。依當前塔、外圈移動鋸或交錯鋸調走位。",
+            "en": "Soak the north tower in each of three waves; remain at the resulting Fatal Flail, assisted by D1. Adjust to actual towers and moving/crossing saws."
+          },
+          "anchor": "刺球與電杖"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "踩南塔並留位",
+            "en": "Soak south tower"
+          },
+          "text": {
+            "tc": "三輪死刑塔都去南側踩塔，成功後留在原地集火自己的刺球，D2 協助。依當前塔、外圈移動鋸或交錯鋸調走位。",
+            "en": "Soak the south tower in each of three waves; remain at the resulting Fatal Flail, assisted by D2. Adjust to actual towers and moving/crossing saws."
+          },
+          "anchor": "刺球與電杖"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "集火電杖",
+            "en": "Focus Deadly Doornails"
+          },
+          "text": {
+            "tc": "三輪黑圈落地後集火電杖；坦與 D1/D2 負責刺球。未擊破電杖使地面傷害持續擴大，走位讀實際黑圈／鋸片。",
+            "en": "Focus each wave’s Deadly Doornails after dark circles land; tanks and D1/D2 handle flails. Unhandled nails expand, so read actual circles and saws."
+          },
+          "anchor": "刺球與電杖"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "集火電杖",
+            "en": "Focus Deadly Doornails"
+          },
+          "text": {
+            "tc": "三輪黑圈落地後集火電杖；坦與 D1/D2 負責刺球。未擊破電杖使地面傷害持續擴大，走位讀實際黑圈／鋸片。",
+            "en": "Focus each wave’s Deadly Doornails after dark circles land; tanks and D1/D2 handle flails. Unhandled nails expand, so read actual circles and saws."
+          },
+          "anchor": "刺球與電杖"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "協助北側刺球",
+            "en": "Assist north flail"
+          },
+          "text": {
+            "tc": "MT 踩北塔後到該側協助打刺球；三輪都要處理。不要搶坦塔，注意移動鋸；未擊破刺球會狂暴。",
+            "en": "After MT soaks the north tower, help destroy its Fatal Flail on all three waves. Do not take the tank tower; watch saws. Unkilled flails enrage."
+          },
+          "anchor": "刺球與電杖"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "協助南側刺球",
+            "en": "Assist south flail"
+          },
+          "text": {
+            "tc": "ST 踩南塔後到該側協助打刺球；三輪都要處理。不要搶坦塔，注意移動鋸；未擊破刺球會狂暴。",
+            "en": "After ST soaks the south tower, help destroy its Fatal Flail on all three waves. Do not take the tank tower; watch saws. Unkilled flails enrage."
+          },
+          "anchor": "刺球與電杖"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "集火電杖",
+            "en": "Focus Deadly Doornails"
+          },
+          "text": {
+            "tc": "三輪黑圈落地後集火電杖；坦與 D1/D2 負責刺球。未擊破電杖使地面傷害持續擴大，走位讀實際黑圈／鋸片。",
+            "en": "Focus each wave’s Deadly Doornails after dark circles land; tanks and D1/D2 handle flails. Unhandled nails expand, so read actual circles and saws."
+          },
+          "anchor": "刺球與電杖"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "集火電杖",
+            "en": "Focus Deadly Doornails"
+          },
+          "text": {
+            "tc": "三輪黑圈落地後集火電杖；坦與 D1/D2 負責刺球。未擊破電杖使地面傷害持續擴大，走位讀實際黑圈／鋸片。",
+            "en": "Focus each wave’s Deadly Doornails after dark circles land; tanks and D1/D2 handle flails. Unhandled nails expand, so read actual circles and saws."
+          },
+          "anchor": "刺球與電杖"
+        }
+      ]
+    }
+  },
+  "m9s/p4": {
+    "scope": {
+      "tc": "MMW｜兩輪籠中地獄・閒人扇",
+      "en": "MMW | Hell in a Cell / idle cones"
+    },
+    "caveat": {
+      "tc": "國服 MMW 原文先行預習，繁中服 7.4 開放未獨立核實，技能暫譯。以下只涵蓋有明確分工的機制；不代表同打法實錄或整階段已核實。 全正點、全斜點或連續三座塔的出法仍存疑；閒人分攤原文 90°、觀察模組 100°，練習保守 100°。",
+      "en": "Mainland MMW preview; TC 7.4 release has not been independently confirmed and TC names remain provisional. Only documented assignments below; not a verified matched POV or full phase. All-cardinal/all-intercardinal/three-adjacent tower patterns are uncertain. MMW gives 90° for shared cone, observation module 100°; drill uses 100°."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "第1輪踩第1座實際塔",
+            "en": "Wave 1, present tower 1"
+          },
+          "text": {
+            "tc": "第 1 輪由你的組踩塔。從 A 順時針數實際存在的四塔，你踩第 1 座，不能再踩下輪。只能自己破牢，勿提前離籠。",
+            "en": "Your group soaks wave 1. Count the four present towers clockwise from A; take number 1. Do not repeat soak. Break only your own cage; no early exit."
+          },
+          "anchor": "兩輪籠中地獄"
+        },
+        {
+          "title": {
+            "tc": "第2輪閒人扇",
+            "en": "Wave 2 idle cones"
+          },
+          "text": {
+            "tc": "第 2 輪你沒被關，最大的相鄰空隙是新北。分散往最大空隙（坦 100°／補與輸出 45°）；若分攤四人都去新北一起吃。兩扇完畢再換組。",
+            "en": "In wave 2 you are free: largest adjacent gap is new north. For spreads use largest gap (tank 100° / healer or DPS 45°); for Amp all four share at new north. Swap after both casts."
+          },
+          "anchor": "閒人分散或分攤"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "第2輪踩第1座實際塔",
+            "en": "Wave 2, present tower 1"
+          },
+          "text": {
+            "tc": "第 2 輪由你的組踩塔。從 A 順時針數實際存在的四塔，你踩第 1 座，不能再踩下輪。只能自己破牢，勿提前離籠。",
+            "en": "Your group soaks wave 2. Count the four present towers clockwise from A; take number 1. Do not repeat soak. Break only your own cage; no early exit."
+          },
+          "anchor": "兩輪籠中地獄"
+        },
+        {
+          "title": {
+            "tc": "第1輪閒人扇",
+            "en": "Wave 1 idle cones"
+          },
+          "text": {
+            "tc": "第 1 輪你沒被關，最大的相鄰空隙是新北。分散往最大空隙（坦 100°／補與輸出 45°）；若分攤四人都去新北一起吃。兩扇完畢再換組。",
+            "en": "In wave 1 you are free: largest adjacent gap is new north. For spreads use largest gap (tank 100° / healer or DPS 45°); for Amp all four share at new north. Swap after both casts."
+          },
+          "anchor": "閒人分散或分攤"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "第1輪踩第2座實際塔",
+            "en": "Wave 1, present tower 2"
+          },
+          "text": {
+            "tc": "第 1 輪由你的組踩塔。從 A 順時針數實際存在的四塔，你踩第 2 座，不能再踩下輪。只能自己破牢，勿提前離籠。",
+            "en": "Your group soaks wave 1. Count the four present towers clockwise from A; take number 2. Do not repeat soak. Break only your own cage; no early exit."
+          },
+          "anchor": "兩輪籠中地獄"
+        },
+        {
+          "title": {
+            "tc": "第2輪閒人扇",
+            "en": "Wave 2 idle cones"
+          },
+          "text": {
+            "tc": "第 2 輪你沒被關，最大的相鄰空隙是新北。分散往左小空隙（坦 100°／補與輸出 45°）；若分攤四人都去新北一起吃。兩扇完畢再換組。",
+            "en": "In wave 2 you are free: largest adjacent gap is new north. For spreads use left small gap (tank 100° / healer or DPS 45°); for Amp all four share at new north. Swap after both casts."
+          },
+          "anchor": "閒人分散或分攤"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "第2輪踩第2座實際塔",
+            "en": "Wave 2, present tower 2"
+          },
+          "text": {
+            "tc": "第 2 輪由你的組踩塔。從 A 順時針數實際存在的四塔，你踩第 2 座，不能再踩下輪。只能自己破牢，勿提前離籠。",
+            "en": "Your group soaks wave 2. Count the four present towers clockwise from A; take number 2. Do not repeat soak. Break only your own cage; no early exit."
+          },
+          "anchor": "兩輪籠中地獄"
+        },
+        {
+          "title": {
+            "tc": "第1輪閒人扇",
+            "en": "Wave 1 idle cones"
+          },
+          "text": {
+            "tc": "第 1 輪你沒被關，最大的相鄰空隙是新北。分散往左小空隙（坦 100°／補與輸出 45°）；若分攤四人都去新北一起吃。兩扇完畢再換組。",
+            "en": "In wave 1 you are free: largest adjacent gap is new north. For spreads use left small gap (tank 100° / healer or DPS 45°); for Amp all four share at new north. Swap after both casts."
+          },
+          "anchor": "閒人分散或分攤"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "第1輪踩第3座實際塔",
+            "en": "Wave 1, present tower 3"
+          },
+          "text": {
+            "tc": "第 1 輪由你的組踩塔。從 A 順時針數實際存在的四塔，你踩第 3 座，不能再踩下輪。只能自己破牢，勿提前離籠。",
+            "en": "Your group soaks wave 1. Count the four present towers clockwise from A; take number 3. Do not repeat soak. Break only your own cage; no early exit."
+          },
+          "anchor": "兩輪籠中地獄"
+        },
+        {
+          "title": {
+            "tc": "第2輪閒人扇",
+            "en": "Wave 2 idle cones"
+          },
+          "text": {
+            "tc": "第 2 輪你沒被關，最大的相鄰空隙是新北。分散往右小空隙（坦 100°／補與輸出 45°）；若分攤四人都去新北一起吃。兩扇完畢再換組。",
+            "en": "In wave 2 you are free: largest adjacent gap is new north. For spreads use right small gap (tank 100° / healer or DPS 45°); for Amp all four share at new north. Swap after both casts."
+          },
+          "anchor": "閒人分散或分攤"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "第2輪踩第3座實際塔",
+            "en": "Wave 2, present tower 3"
+          },
+          "text": {
+            "tc": "第 2 輪由你的組踩塔。從 A 順時針數實際存在的四塔，你踩第 3 座，不能再踩下輪。只能自己破牢，勿提前離籠。",
+            "en": "Your group soaks wave 2. Count the four present towers clockwise from A; take number 3. Do not repeat soak. Break only your own cage; no early exit."
+          },
+          "anchor": "兩輪籠中地獄"
+        },
+        {
+          "title": {
+            "tc": "第1輪閒人扇",
+            "en": "Wave 1 idle cones"
+          },
+          "text": {
+            "tc": "第 1 輪你沒被關，最大的相鄰空隙是新北。分散往右小空隙（坦 100°／補與輸出 45°）；若分攤四人都去新北一起吃。兩扇完畢再換組。",
+            "en": "In wave 1 you are free: largest adjacent gap is new north. For spreads use right small gap (tank 100° / healer or DPS 45°); for Amp all four share at new north. Swap after both casts."
+          },
+          "anchor": "閒人分散或分攤"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "第1輪踩第4座實際塔",
+            "en": "Wave 1, present tower 4"
+          },
+          "text": {
+            "tc": "第 1 輪由你的組踩塔。從 A 順時針數實際存在的四塔，你踩第 4 座，不能再踩下輪。只能自己破牢，勿提前離籠。",
+            "en": "Your group soaks wave 1. Count the four present towers clockwise from A; take number 4. Do not repeat soak. Break only your own cage; no early exit."
+          },
+          "anchor": "兩輪籠中地獄"
+        },
+        {
+          "title": {
+            "tc": "第2輪閒人扇",
+            "en": "Wave 2 idle cones"
+          },
+          "text": {
+            "tc": "第 2 輪你沒被關，最大的相鄰空隙是新北。分散往右小空隙（坦 100°／補與輸出 45°）；若分攤四人都去新北一起吃。兩扇完畢再換組。",
+            "en": "In wave 2 you are free: largest adjacent gap is new north. For spreads use right small gap (tank 100° / healer or DPS 45°); for Amp all four share at new north. Swap after both casts."
+          },
+          "anchor": "閒人分散或分攤"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "第2輪踩第4座實際塔",
+            "en": "Wave 2, present tower 4"
+          },
+          "text": {
+            "tc": "第 2 輪由你的組踩塔。從 A 順時針數實際存在的四塔，你踩第 4 座，不能再踩下輪。只能自己破牢，勿提前離籠。",
+            "en": "Your group soaks wave 2. Count the four present towers clockwise from A; take number 4. Do not repeat soak. Break only your own cage; no early exit."
+          },
+          "anchor": "兩輪籠中地獄"
+        },
+        {
+          "title": {
+            "tc": "第1輪閒人扇",
+            "en": "Wave 1 idle cones"
+          },
+          "text": {
+            "tc": "第 1 輪你沒被關，最大的相鄰空隙是新北。分散往右小空隙（坦 100°／補與輸出 45°）；若分攤四人都去新北一起吃。兩扇完畢再換組。",
+            "en": "In wave 1 you are free: largest adjacent gap is new north. For spreads use right small gap (tank 100° / healer or DPS 45°); for Amp all four share at new north. Swap after both casts."
+          },
+          "anchor": "閒人分散或分攤"
+        }
+      ]
+    }
+  },
+  "m10s/p1": {
+    "scope": {
+      "tc": "MMW｜單王：衝浪辨球及旋水八方向",
+      "en": "MMW | Single bosses: surf orbs and proteans"
+    },
+    "caveat": {
+      "tc": "國服 MMW 原文先行預習，繁中服 7.4 開放未獨立核實，技能暫譯。以下只涵蓋有明確分工的機制；不代表同打法實錄或整階段已核實。 330° 火扇是否固定最遠點名未確認。",
+      "en": "Mainland MMW preview; TC 7.4 release has not been independently confirmed and TC names remain provisional. Only documented assignments below; not a verified matched POV or full phase. Whether the 330° fire cone always targets farthest is unconfirmed."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "深藍衝浪・水球兩分支",
+            "en": "Sickest Take-off / Sick Swell"
+          },
+          "text": {
+            "tc": "跳場外的一邊是新北。躲直線後處理 10 米擊退，可防擊退。兩大水球去左組四人分攤；八小球在左側自新北往南第 2 位分散。",
+            "en": "Wave source is new north. Avoid line, then handle 10y knockback (immunity works). Two large orbs: left light-party stack; eight small: left side, position 2 from new north."
+          },
+          "anchor": "深藍衝浪"
+        },
+        {
+          "title": {
+            "tc": "旋水八方・北",
+            "en": "Alley-oop: front/north"
+          },
+          "text": {
+            "tc": "以王面向為北，第一輪站北引扇。雙重重打原方向就走半格；交錯打兩側半格就留原位。最後 Deep Impact 遠離七人最遠引導。",
+            "en": "Boss facing is north: first protean at front/north. Double-dip repeats original direction, shift half-sector; Reverse hits intervening angles, remain. Bait Deep Impact away from the other seven as farthest."
+          },
+          "anchor": "雙重與交錯旋水"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "深藍衝浪・水球兩分支",
+            "en": "Sickest Take-off / Sick Swell"
+          },
+          "text": {
+            "tc": "跳場外的一邊是新北。躲直線後處理 10 米擊退，可防擊退。兩大水球去右組四人分攤；八小球在右側自新北往南第 2 位分散。",
+            "en": "Wave source is new north. Avoid line, then handle 10y knockback (immunity works). Two large orbs: right light-party stack; eight small: right side, position 2 from new north."
+          },
+          "anchor": "深藍衝浪"
+        },
+        {
+          "title": {
+            "tc": "旋水八方・南",
+            "en": "Alley-oop: back/south"
+          },
+          "text": {
+            "tc": "以王面向為北，第一輪站南引扇。雙重重打原方向就走半格；交錯打兩側半格就留原位。最後不要搶 MT 的最遠死刑。",
+            "en": "Boss facing is north: first protean at back/south. Double-dip repeats original direction, shift half-sector; Reverse hits intervening angles, remain. Leave farthest Deep Impact to MT."
+          },
+          "anchor": "雙重與交錯旋水"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "深藍衝浪・水球兩分支",
+            "en": "Sickest Take-off / Sick Swell"
+          },
+          "text": {
+            "tc": "跳場外的一邊是新北。躲直線後處理 10 米擊退，可防擊退。兩大水球去左組四人分攤；八小球在左側自新北往南第 4 位分散。",
+            "en": "Wave source is new north. Avoid line, then handle 10y knockback (immunity works). Two large orbs: left light-party stack; eight small: left side, position 4 from new north."
+          },
+          "anchor": "深藍衝浪"
+        },
+        {
+          "title": {
+            "tc": "旋水八方・西",
+            "en": "Alley-oop: west/left"
+          },
+          "text": {
+            "tc": "以王面向為北，第一輪站西引扇。雙重重打原方向就走半格；交錯打兩側半格就留原位。最後不要搶 MT 的最遠死刑。",
+            "en": "Boss facing is north: first protean at west/left. Double-dip repeats original direction, shift half-sector; Reverse hits intervening angles, remain. Leave farthest Deep Impact to MT."
+          },
+          "anchor": "雙重與交錯旋水"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "深藍衝浪・水球兩分支",
+            "en": "Sickest Take-off / Sick Swell"
+          },
+          "text": {
+            "tc": "跳場外的一邊是新北。躲直線後處理 10 米擊退，可防擊退。兩大水球去右組四人分攤；八小球在右側自新北往南第 4 位分散。",
+            "en": "Wave source is new north. Avoid line, then handle 10y knockback (immunity works). Two large orbs: right light-party stack; eight small: right side, position 4 from new north."
+          },
+          "anchor": "深藍衝浪"
+        },
+        {
+          "title": {
+            "tc": "旋水八方・東",
+            "en": "Alley-oop: east/right"
+          },
+          "text": {
+            "tc": "以王面向為北，第一輪站東引扇。雙重重打原方向就走半格；交錯打兩側半格就留原位。最後不要搶 MT 的最遠死刑。",
+            "en": "Boss facing is north: first protean at east/right. Double-dip repeats original direction, shift half-sector; Reverse hits intervening angles, remain. Leave farthest Deep Impact to MT."
+          },
+          "anchor": "雙重與交錯旋水"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "深藍衝浪・水球兩分支",
+            "en": "Sickest Take-off / Sick Swell"
+          },
+          "text": {
+            "tc": "跳場外的一邊是新北。躲直線後處理 10 米擊退，可防擊退。兩大水球去左組四人分攤；八小球在左側自新北往南第 3 位分散。",
+            "en": "Wave source is new north. Avoid line, then handle 10y knockback (immunity works). Two large orbs: left light-party stack; eight small: left side, position 3 from new north."
+          },
+          "anchor": "深藍衝浪"
+        },
+        {
+          "title": {
+            "tc": "旋水八方・西南",
+            "en": "Alley-oop: SW"
+          },
+          "text": {
+            "tc": "以王面向為北，第一輪站西南引扇。雙重重打原方向就走半格；交錯打兩側半格就留原位。最後不要搶 MT 的最遠死刑。",
+            "en": "Boss facing is north: first protean at SW. Double-dip repeats original direction, shift half-sector; Reverse hits intervening angles, remain. Leave farthest Deep Impact to MT."
+          },
+          "anchor": "雙重與交錯旋水"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "深藍衝浪・水球兩分支",
+            "en": "Sickest Take-off / Sick Swell"
+          },
+          "text": {
+            "tc": "跳場外的一邊是新北。躲直線後處理 10 米擊退，可防擊退。兩大水球去右組四人分攤；八小球在右側自新北往南第 3 位分散。",
+            "en": "Wave source is new north. Avoid line, then handle 10y knockback (immunity works). Two large orbs: right light-party stack; eight small: right side, position 3 from new north."
+          },
+          "anchor": "深藍衝浪"
+        },
+        {
+          "title": {
+            "tc": "旋水八方・東南",
+            "en": "Alley-oop: SE"
+          },
+          "text": {
+            "tc": "以王面向為北，第一輪站東南引扇。雙重重打原方向就走半格；交錯打兩側半格就留原位。最後不要搶 MT 的最遠死刑。",
+            "en": "Boss facing is north: first protean at SE. Double-dip repeats original direction, shift half-sector; Reverse hits intervening angles, remain. Leave farthest Deep Impact to MT."
+          },
+          "anchor": "雙重與交錯旋水"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "深藍衝浪・水球兩分支",
+            "en": "Sickest Take-off / Sick Swell"
+          },
+          "text": {
+            "tc": "跳場外的一邊是新北。躲直線後處理 10 米擊退，可防擊退。兩大水球去左組四人分攤；八小球在左側自新北往南第 1 位分散。",
+            "en": "Wave source is new north. Avoid line, then handle 10y knockback (immunity works). Two large orbs: left light-party stack; eight small: left side, position 1 from new north."
+          },
+          "anchor": "深藍衝浪"
+        },
+        {
+          "title": {
+            "tc": "旋水八方・西北",
+            "en": "Alley-oop: NW"
+          },
+          "text": {
+            "tc": "以王面向為北，第一輪站西北引扇。雙重重打原方向就走半格；交錯打兩側半格就留原位。最後不要搶 MT 的最遠死刑。",
+            "en": "Boss facing is north: first protean at NW. Double-dip repeats original direction, shift half-sector; Reverse hits intervening angles, remain. Leave farthest Deep Impact to MT."
+          },
+          "anchor": "雙重與交錯旋水"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "深藍衝浪・水球兩分支",
+            "en": "Sickest Take-off / Sick Swell"
+          },
+          "text": {
+            "tc": "跳場外的一邊是新北。躲直線後處理 10 米擊退，可防擊退。兩大水球去右組四人分攤；八小球在右側自新北往南第 1 位分散。",
+            "en": "Wave source is new north. Avoid line, then handle 10y knockback (immunity works). Two large orbs: right light-party stack; eight small: right side, position 1 from new north."
+          },
+          "anchor": "深藍衝浪"
+        },
+        {
+          "title": {
+            "tc": "旋水八方・東北",
+            "en": "Alley-oop: NE"
+          },
+          "text": {
+            "tc": "以王面向為北，第一輪站東北引扇。雙重重打原方向就走半格；交錯打兩側半格就留原位。最後不要搶 MT 的最遠死刑。",
+            "en": "Boss facing is north: first protean at NE. Double-dip repeats original direction, shift half-sector; Reverse hits intervening angles, remain. Leave farthest Deep Impact to MT."
+          },
+          "anchor": "雙重與交錯旋水"
+        }
+      ]
+    }
+  },
+  "m10s/p2": {
+    "scope": {
+      "tc": "MMW｜雙王騰空與火／水蛇",
+      "en": "MMW | Insane Air and fire/water snakes"
+    },
+    "caveat": {
+      "tc": "國服 MMW 原文先行預習，繁中服 7.4 開放未獨立核實，技能暫譯。以下只涵蓋有明確分工的機制；不代表同打法實錄或整階段已核實。 默認 MMW 版；鏡像水扇、近戰優化及 TC 固定東西另解不混用。火水碰撞未完整演算，騰空練習省略錯開跳躍及火地板。",
+      "en": "Mainland MMW preview; TC 7.4 release has not been independently confirmed and TC names remain provisional. Only documented assignments below; not a verified matched POV or full phase. Default MMW version; mirrored-water, melee-uptime and TC fixed-side variants are separate. Full fire/water interaction is not simulated; Insane Air drill omits staggered jumps and persistent fire."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "四輪騰空・MT組",
+            "en": "Insane Air: MT party"
+          },
+          "text": {
+            "tc": "本組跟熾紅 S→SW→W→NW，末輪其中一王改去場中。高圖示死刑：你靠外且最近，其餘三人靠內；中圖示四人同向朝外分攤；低圖示散扇你走面向場中左，近戰偏外。紅王留下火地板。",
+            "en": "Follow Red Hot S→SW→W→NW; one boss moves center on final round. High icon: you alone closest, farther outward. Middle: four-person cone together outward. Low: left looking inward; melee farther out. Red leaves fire."
+          },
+          "anchor": "四輪狂浪騰空"
+        },
+        {
+          "title": {
+            "tc": "火水狀態隨機分流",
+            "en": "Firesnaking / Watersnaking conditional route"
+          },
+          "text": {
+            "tc": "MT 組先確認整組同色，必要時兩組調換。火色：貼邊放火、後段最遠四連跳誘導後回內。水色：外引 30° 扇，讀水王箭頭與水球分攤／分散。 第二輪雙坦場中共吃死刑；末輪若你是水坦，遠離他人引最遠死刑。",
+            "en": "Confirm MT party has the same color; swap parties if required. Fire: drop at edge, later bait four farthest leaps then move inward. Water: bait 30° cones outward and read arrow/orb stack-spread. Both tanks share second buster at center; if water tank, bait final farthest buster away."
+          },
+          "anchor": "火蛇與水蛇"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "四輪騰空・ST組",
+            "en": "Insane Air: ST party"
+          },
+          "text": {
+            "tc": "本組跟深藍 N→NE→E→SE，末輪其中一王改去場中。高圖示死刑：你靠外且最近，其餘三人靠內；中圖示四人同向朝外分攤；低圖示散扇你走面向場中左，近戰偏外。紅王留下火地板。",
+            "en": "Follow Deep Blue N→NE→E→SE; one boss moves center on final round. High icon: you alone closest, farther outward. Middle: four-person cone together outward. Low: left looking inward; melee farther out. Red leaves fire."
+          },
+          "anchor": "四輪狂浪騰空"
+        },
+        {
+          "title": {
+            "tc": "火水狀態隨機分流",
+            "en": "Firesnaking / Watersnaking conditional route"
+          },
+          "text": {
+            "tc": "ST 組先確認整組同色，必要時兩組調換。火色：貼邊放火、後段最遠四連跳誘導後回內。水色：外引 30° 扇，讀水王箭頭與水球分攤／分散。 第二輪雙坦場中共吃死刑；末輪若你是水坦，遠離他人引最遠死刑。",
+            "en": "Confirm ST party has the same color; swap parties if required. Fire: drop at edge, later bait four farthest leaps then move inward. Water: bait 30° cones outward and read arrow/orb stack-spread. Both tanks share second buster at center; if water tank, bait final farthest buster away."
+          },
+          "anchor": "火蛇與水蛇"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "四輪騰空・MT組",
+            "en": "Insane Air: MT party"
+          },
+          "text": {
+            "tc": "本組跟熾紅 S→SW→W→NW，末輪其中一王改去場中。高圖示死刑：退內把最近留給坦；中圖示四人同向朝外分攤；低圖示散扇你走面向場中左，遠程偏場中。紅王留下火地板。",
+            "en": "Follow Red Hot S→SW→W→NW; one boss moves center on final round. High icon: stay inward; tank is nearest. Middle: four-person cone together outward. Low: left looking inward; ranged nearer center. Red leaves fire."
+          },
+          "anchor": "四輪狂浪騰空"
+        },
+        {
+          "title": {
+            "tc": "火水狀態隨機分流",
+            "en": "Firesnaking / Watersnaking conditional route"
+          },
+          "text": {
+            "tc": "MT 組先確認整組同色，必要時兩組調換。火色：貼邊放火、後段最遠四連跳誘導後回內。水色：外引 30° 扇，讀水王箭頭與水球分攤／分散。 第二輪離開雙坦死刑區。",
+            "en": "Confirm MT party has the same color; swap parties if required. Fire: drop at edge, later bait four farthest leaps then move inward. Water: bait 30° cones outward and read arrow/orb stack-spread. Keep clear of the second dual-tank buster."
+          },
+          "anchor": "火蛇與水蛇"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "四輪騰空・ST組",
+            "en": "Insane Air: ST party"
+          },
+          "text": {
+            "tc": "本組跟深藍 N→NE→E→SE，末輪其中一王改去場中。高圖示死刑：退內把最近留給坦；中圖示四人同向朝外分攤；低圖示散扇你走面向場中左，遠程偏場中。紅王留下火地板。",
+            "en": "Follow Deep Blue N→NE→E→SE; one boss moves center on final round. High icon: stay inward; tank is nearest. Middle: four-person cone together outward. Low: left looking inward; ranged nearer center. Red leaves fire."
+          },
+          "anchor": "四輪狂浪騰空"
+        },
+        {
+          "title": {
+            "tc": "火水狀態隨機分流",
+            "en": "Firesnaking / Watersnaking conditional route"
+          },
+          "text": {
+            "tc": "ST 組先確認整組同色，必要時兩組調換。火色：貼邊放火、後段最遠四連跳誘導後回內。水色：外引 30° 扇，讀水王箭頭與水球分攤／分散。 第二輪離開雙坦死刑區。",
+            "en": "Confirm ST party has the same color; swap parties if required. Fire: drop at edge, later bait four farthest leaps then move inward. Water: bait 30° cones outward and read arrow/orb stack-spread. Keep clear of the second dual-tank buster."
+          },
+          "anchor": "火蛇與水蛇"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "四輪騰空・MT組",
+            "en": "Insane Air: MT party"
+          },
+          "text": {
+            "tc": "本組跟熾紅 S→SW→W→NW，末輪其中一王改去場中。高圖示死刑：退內把最近留給坦；中圖示四人同向朝外分攤；低圖示散扇你走面向場中右，近戰偏外。紅王留下火地板。",
+            "en": "Follow Red Hot S→SW→W→NW; one boss moves center on final round. High icon: stay inward; tank is nearest. Middle: four-person cone together outward. Low: right looking inward; melee farther out. Red leaves fire."
+          },
+          "anchor": "四輪狂浪騰空"
+        },
+        {
+          "title": {
+            "tc": "火水狀態隨機分流",
+            "en": "Firesnaking / Watersnaking conditional route"
+          },
+          "text": {
+            "tc": "MT 組先確認整組同色，必要時兩組調換。火色：貼邊放火、後段最遠四連跳誘導後回內。水色：外引 30° 扇，讀水王箭頭與水球分攤／分散。 第二輪離開雙坦死刑區。",
+            "en": "Confirm MT party has the same color; swap parties if required. Fire: drop at edge, later bait four farthest leaps then move inward. Water: bait 30° cones outward and read arrow/orb stack-spread. Keep clear of the second dual-tank buster."
+          },
+          "anchor": "火蛇與水蛇"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "四輪騰空・ST組",
+            "en": "Insane Air: ST party"
+          },
+          "text": {
+            "tc": "本組跟深藍 N→NE→E→SE，末輪其中一王改去場中。高圖示死刑：退內把最近留給坦；中圖示四人同向朝外分攤；低圖示散扇你走面向場中右，近戰偏外。紅王留下火地板。",
+            "en": "Follow Deep Blue N→NE→E→SE; one boss moves center on final round. High icon: stay inward; tank is nearest. Middle: four-person cone together outward. Low: right looking inward; melee farther out. Red leaves fire."
+          },
+          "anchor": "四輪狂浪騰空"
+        },
+        {
+          "title": {
+            "tc": "火水狀態隨機分流",
+            "en": "Firesnaking / Watersnaking conditional route"
+          },
+          "text": {
+            "tc": "ST 組先確認整組同色，必要時兩組調換。火色：貼邊放火、後段最遠四連跳誘導後回內。水色：外引 30° 扇，讀水王箭頭與水球分攤／分散。 第二輪離開雙坦死刑區。",
+            "en": "Confirm ST party has the same color; swap parties if required. Fire: drop at edge, later bait four farthest leaps then move inward. Water: bait 30° cones outward and read arrow/orb stack-spread. Keep clear of the second dual-tank buster."
+          },
+          "anchor": "火蛇與水蛇"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "四輪騰空・MT組",
+            "en": "Insane Air: MT party"
+          },
+          "text": {
+            "tc": "本組跟熾紅 S→SW→W→NW，末輪其中一王改去場中。高圖示死刑：退內把最近留給坦；中圖示四人同向朝外分攤；低圖示散扇你走面向場中右，遠程偏場中。紅王留下火地板。",
+            "en": "Follow Red Hot S→SW→W→NW; one boss moves center on final round. High icon: stay inward; tank is nearest. Middle: four-person cone together outward. Low: right looking inward; ranged nearer center. Red leaves fire."
+          },
+          "anchor": "四輪狂浪騰空"
+        },
+        {
+          "title": {
+            "tc": "火水狀態隨機分流",
+            "en": "Firesnaking / Watersnaking conditional route"
+          },
+          "text": {
+            "tc": "MT 組先確認整組同色，必要時兩組調換。火色：貼邊放火、後段最遠四連跳誘導後回內。水色：外引 30° 扇，讀水王箭頭與水球分攤／分散。 第二輪離開雙坦死刑區。",
+            "en": "Confirm MT party has the same color; swap parties if required. Fire: drop at edge, later bait four farthest leaps then move inward. Water: bait 30° cones outward and read arrow/orb stack-spread. Keep clear of the second dual-tank buster."
+          },
+          "anchor": "火蛇與水蛇"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "四輪騰空・ST組",
+            "en": "Insane Air: ST party"
+          },
+          "text": {
+            "tc": "本組跟深藍 N→NE→E→SE，末輪其中一王改去場中。高圖示死刑：退內把最近留給坦；中圖示四人同向朝外分攤；低圖示散扇你走面向場中右，遠程偏場中。紅王留下火地板。",
+            "en": "Follow Deep Blue N→NE→E→SE; one boss moves center on final round. High icon: stay inward; tank is nearest. Middle: four-person cone together outward. Low: right looking inward; ranged nearer center. Red leaves fire."
+          },
+          "anchor": "四輪狂浪騰空"
+        },
+        {
+          "title": {
+            "tc": "火水狀態隨機分流",
+            "en": "Firesnaking / Watersnaking conditional route"
+          },
+          "text": {
+            "tc": "ST 組先確認整組同色，必要時兩組調換。火色：貼邊放火、後段最遠四連跳誘導後回內。水色：外引 30° 扇，讀水王箭頭與水球分攤／分散。 第二輪離開雙坦死刑區。",
+            "en": "Confirm ST party has the same color; swap parties if required. Fire: drop at edge, later bait four farthest leaps then move inward. Water: bait 30° cones outward and read arrow/orb stack-spread. Keep clear of the second dual-tank buster."
+          },
+          "anchor": "火蛇與水蛇"
+        }
+      ]
+    }
+  },
+  "m10s/p4": {
+    "scope": {
+      "tc": "MMW｜切場：固定半場火分散與鏡像水扇",
+      "en": "MMW | Split: fixed half fire spreads / mirrored water proteans"
+    },
+    "caveat": {
+      "tc": "國服 MMW 原文先行預習，繁中服 7.4 開放未獨立核實，技能暫譯。以下只涵蓋有明確分工的機制；不代表同打法實錄或整階段已核實。 原文最終水球是否固定分攤仍待證；火水連鎖與最後擊退未納入半場練習。",
+      "en": "Mainland MMW preview; TC 7.4 release has not been independently confirmed and TC names remain provisional. Only documented assignments below; not a verified matched POV or full phase. Final orb tell is not confirmed to always stack; water/fire reactions and final knockback are not simulated."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "固定半場外緣第2位",
+            "en": "West half: outer spot 2"
+          },
+          "text": {
+            "tc": "紅王居中分割，藍王隨機東西。你固定西半場，由北往南第 2 位貼外圍放火（遠 D、坦、近 D、補）。",
+            "en": "Red splits center; Blue random east/west. Stay on west half, spot 2 north-to-south at outer edge (ranged DPS, tank, melee DPS, healer)."
+          },
+          "anchor": "切場與火分散"
+        },
+        {
+          "title": {
+            "tc": "鏡像水扇",
+            "en": "Mirrored water proteans"
+          },
+          "text": {
+            "tc": "藍王在哪側就鏡像；若你在遠側，坦與近戰對紅王圈內兩端引導，交錯旋水時向中線微調。",
+            "en": "Mirror based on Blue’s half. On the far side, tanks and melee bait at the ends of Red’s hitbox; Reverse moves those two toward the centerline."
+          },
+          "anchor": "水扇-雙人火分攤與擊退"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "固定半場外緣第2位",
+            "en": "East half: outer spot 2"
+          },
+          "text": {
+            "tc": "紅王居中分割，藍王隨機東西。你固定東半場，由北往南第 2 位貼外圍放火（遠 D、坦、近 D、補）。",
+            "en": "Red splits center; Blue random east/west. Stay on east half, spot 2 north-to-south at outer edge (ranged DPS, tank, melee DPS, healer)."
+          },
+          "anchor": "切場與火分散"
+        },
+        {
+          "title": {
+            "tc": "鏡像水扇",
+            "en": "Mirrored water proteans"
+          },
+          "text": {
+            "tc": "藍王在哪側就鏡像；若你在遠側，坦與近戰對紅王圈內兩端引導，交錯旋水時向中線微調。",
+            "en": "Mirror based on Blue’s half. On the far side, tanks and melee bait at the ends of Red’s hitbox; Reverse moves those two toward the centerline."
+          },
+          "anchor": "水扇-雙人火分攤與擊退"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "固定半場外緣第4位",
+            "en": "West half: outer spot 4"
+          },
+          "text": {
+            "tc": "紅王居中分割，藍王隨機東西。你固定西半場，由北往南第 4 位貼外圍放火（遠 D、坦、近 D、補）。",
+            "en": "Red splits center; Blue random east/west. Stay on west half, spot 4 north-to-south at outer edge (ranged DPS, tank, melee DPS, healer)."
+          },
+          "anchor": "切場與火分散"
+        },
+        {
+          "title": {
+            "tc": "鏡像水扇",
+            "en": "Mirrored water proteans"
+          },
+          "text": {
+            "tc": "藍王在哪側就鏡像；遠程與補師於交錯變體不要跟坦、近戰向中線微調。",
+            "en": "Mirror based on Blue’s half. Ranged and healers stay when the far-side tank/melee shift for Reverse."
+          },
+          "anchor": "水扇-雙人火分攤與擊退"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "固定半場外緣第4位",
+            "en": "East half: outer spot 4"
+          },
+          "text": {
+            "tc": "紅王居中分割，藍王隨機東西。你固定東半場，由北往南第 4 位貼外圍放火（遠 D、坦、近 D、補）。",
+            "en": "Red splits center; Blue random east/west. Stay on east half, spot 4 north-to-south at outer edge (ranged DPS, tank, melee DPS, healer)."
+          },
+          "anchor": "切場與火分散"
+        },
+        {
+          "title": {
+            "tc": "鏡像水扇",
+            "en": "Mirrored water proteans"
+          },
+          "text": {
+            "tc": "藍王在哪側就鏡像；遠程與補師於交錯變體不要跟坦、近戰向中線微調。",
+            "en": "Mirror based on Blue’s half. Ranged and healers stay when the far-side tank/melee shift for Reverse."
+          },
+          "anchor": "水扇-雙人火分攤與擊退"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "固定半場外緣第3位",
+            "en": "West half: outer spot 3"
+          },
+          "text": {
+            "tc": "紅王居中分割，藍王隨機東西。你固定西半場，由北往南第 3 位貼外圍放火（遠 D、坦、近 D、補）。",
+            "en": "Red splits center; Blue random east/west. Stay on west half, spot 3 north-to-south at outer edge (ranged DPS, tank, melee DPS, healer)."
+          },
+          "anchor": "切場與火分散"
+        },
+        {
+          "title": {
+            "tc": "鏡像水扇",
+            "en": "Mirrored water proteans"
+          },
+          "text": {
+            "tc": "藍王在哪側就鏡像；若你在遠側，坦與近戰對紅王圈內兩端引導，交錯旋水時向中線微調。",
+            "en": "Mirror based on Blue’s half. On the far side, tanks and melee bait at the ends of Red’s hitbox; Reverse moves those two toward the centerline."
+          },
+          "anchor": "水扇-雙人火分攤與擊退"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "固定半場外緣第3位",
+            "en": "East half: outer spot 3"
+          },
+          "text": {
+            "tc": "紅王居中分割，藍王隨機東西。你固定東半場，由北往南第 3 位貼外圍放火（遠 D、坦、近 D、補）。",
+            "en": "Red splits center; Blue random east/west. Stay on east half, spot 3 north-to-south at outer edge (ranged DPS, tank, melee DPS, healer)."
+          },
+          "anchor": "切場與火分散"
+        },
+        {
+          "title": {
+            "tc": "鏡像水扇",
+            "en": "Mirrored water proteans"
+          },
+          "text": {
+            "tc": "藍王在哪側就鏡像；若你在遠側，坦與近戰對紅王圈內兩端引導，交錯旋水時向中線微調。",
+            "en": "Mirror based on Blue’s half. On the far side, tanks and melee bait at the ends of Red’s hitbox; Reverse moves those two toward the centerline."
+          },
+          "anchor": "水扇-雙人火分攤與擊退"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "固定半場外緣第1位",
+            "en": "West half: outer spot 1"
+          },
+          "text": {
+            "tc": "紅王居中分割，藍王隨機東西。你固定西半場，由北往南第 1 位貼外圍放火（遠 D、坦、近 D、補）。",
+            "en": "Red splits center; Blue random east/west. Stay on west half, spot 1 north-to-south at outer edge (ranged DPS, tank, melee DPS, healer)."
+          },
+          "anchor": "切場與火分散"
+        },
+        {
+          "title": {
+            "tc": "鏡像水扇",
+            "en": "Mirrored water proteans"
+          },
+          "text": {
+            "tc": "藍王在哪側就鏡像；遠程與補師於交錯變體不要跟坦、近戰向中線微調。",
+            "en": "Mirror based on Blue’s half. Ranged and healers stay when the far-side tank/melee shift for Reverse."
+          },
+          "anchor": "水扇-雙人火分攤與擊退"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "固定半場外緣第1位",
+            "en": "East half: outer spot 1"
+          },
+          "text": {
+            "tc": "紅王居中分割，藍王隨機東西。你固定東半場，由北往南第 1 位貼外圍放火（遠 D、坦、近 D、補）。",
+            "en": "Red splits center; Blue random east/west. Stay on east half, spot 1 north-to-south at outer edge (ranged DPS, tank, melee DPS, healer)."
+          },
+          "anchor": "切場與火分散"
+        },
+        {
+          "title": {
+            "tc": "鏡像水扇",
+            "en": "Mirrored water proteans"
+          },
+          "text": {
+            "tc": "藍王在哪側就鏡像；遠程與補師於交錯變體不要跟坦、近戰向中線微調。",
+            "en": "Mirror based on Blue’s half. Ranged and healers stay when the far-side tank/melee shift for Reverse."
+          },
+          "anchor": "水扇-雙人火分攤與擊退"
+        }
+      ]
+    }
+  },
+  "m11s/p2": {
+    "scope": {
+      "tc": "MMW｜星軌鏈與流星雨分工",
+      "en": "MMW | Orbital Omen / Meteorain"
+    },
+    "caveat": {
+      "tc": "國服 MMW 原文先行預習，繁中服 7.4 開放未獨立核實，技能暫譯。以下只涵蓋有明確分工的機制；不代表同打法實錄或整階段已核實。 這是原稿 L 改標點版本：4 不在斜角，按實際斜方向放石；H1/D3 互換屬另版，不混用。遠／近戰同組各兩個位置未指定個別 D 先後。",
+      "en": "Mainland MMW preview; TC 7.4 release has not been independently confirmed and TC names remain provisional. Only documented assignments below; not a verified matched POV or full phase. L-mod marks put 4 off diagonal; use actual diagonal geometry. H1/D3 swap is a different variant. Source does not assign individual DPS within each ranged/melee pair."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "固定王朝 A",
+            "en": "Face boss toward A"
+          },
+          "text": {
+            "tc": "四輪黑洞一行一列；固定王朝 A。前後 90° 扇和第一十字幾乎同判，先找左右的安全格，判後穿已消失十字。",
+            "en": "Keep boss facing A. Four black-hole pairs attack row/column; front/back 90° cones with first cross. Start at a safe side square, then cross into resolved lines."
+          },
+          "anchor": "星軌鏈"
+        },
+        {
+          "title": {
+            "tc": "擋槍與接隕石線",
+            "en": "Wild charge and meteor tether"
+          },
+          "text": {
+            "tc": "雙坦第一輪最前替隊伍擋槍；第二輪起你接 4 側隕石線，按實際擋槍位置保護隊伍，隕石碎時避開 8 米圈。",
+            "en": "Both tanks front the first wild charge. From second round, intercept tether to the 4-side meteor; shield the party, leave its 8y explosion."
+          },
+          "anchor": "流星雨總流程"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "擋槍與接隕石線",
+            "en": "Wild charge and meteor tether"
+          },
+          "text": {
+            "tc": "雙坦第一輪最前替隊伍擋槍；第二輪起你接 2／3 側隕石線，按實際擋槍位置保護隊伍，隕石碎時避開 8 米圈。",
+            "en": "Both tanks front the first wild charge. From second round, intercept tether to the 2/3-side meteor; shield the party, leave its 8y explosion."
+          },
+          "anchor": "流星雨總流程"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "流星雨最近兩人誘導",
+            "en": "Meteorain nearest bait"
+          },
+          "text": {
+            "tc": "第一輪去靠 4 最後方放石；L 改按斜方向，不需硬踩 4。 只在自己的輪次靠王引導，其餘輪退開王腳；跌碎避 8 米圈。",
+            "en": "Wave 1: place the far 4-side rock, on actual diagonal for L-mod. Only approach boss on your assigned wave; otherwise stay out. Avoid departing meteor’s 8y explosion."
+          },
+          "anchor": "奶遠近站位與標點差異"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "流星雨最近兩人誘導",
+            "en": "Meteorain nearest bait"
+          },
+          "text": {
+            "tc": "第一輪去 2 靠王側放石。 只在自己的輪次靠王引導，其餘輪退開王腳；跌碎避 8 米圈。",
+            "en": "Wave 1: place near boss on 2-side. Only approach boss on your assigned wave; otherwise stay out. Avoid departing meteor’s 8y explosion."
+          },
+          "anchor": "奶遠近站位與標點差異"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "流星雨最近兩人誘導",
+            "en": "Meteorain nearest bait"
+          },
+          "text": {
+            "tc": "第三輪兩近戰分放 4 靠王、2 最靠王（原文未指定 D1/D2 哪個）。 只在自己的輪次靠王引導，其餘輪退開王腳；跌碎避 8 米圈。",
+            "en": "Wave 3: melee pair uses near 4 and closest 2; source does not specify which D1/D2. Only approach boss on your assigned wave; otherwise stay out. Avoid departing meteor’s 8y explosion."
+          },
+          "anchor": "奶遠近站位與標點差異"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "流星雨最近兩人誘導",
+            "en": "Meteorain nearest bait"
+          },
+          "text": {
+            "tc": "第三輪兩近戰分放 4 靠王、2 最靠王（原文未指定 D1/D2 哪個）。 只在自己的輪次靠王引導，其餘輪退開王腳；跌碎避 8 米圈。",
+            "en": "Wave 3: melee pair uses near 4 and closest 2; source does not specify which D1/D2. Only approach boss on your assigned wave; otherwise stay out. Avoid departing meteor’s 8y explosion."
+          },
+          "anchor": "奶遠近站位與標點差異"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "流星雨最近兩人誘導",
+            "en": "Meteorain nearest bait"
+          },
+          "text": {
+            "tc": "第二輪兩遠程分放 4 中間、3 靠王（原文未指定 D3/D4 哪一個）。 只在自己的輪次靠王引導，其餘輪退開王腳；跌碎避 8 米圈。",
+            "en": "Wave 2: ranged pair uses mid 4 and near 3; source does not specify which D3/D4. Only approach boss on your assigned wave; otherwise stay out. Avoid departing meteor’s 8y explosion."
+          },
+          "anchor": "奶遠近站位與標點差異"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "流星雨最近兩人誘導",
+            "en": "Meteorain nearest bait"
+          },
+          "text": {
+            "tc": "第二輪兩遠程分放 4 中間、3 靠王（原文未指定 D3/D4 哪一個）。 只在自己的輪次靠王引導，其餘輪退開王腳；跌碎避 8 米圈。",
+            "en": "Wave 2: ranged pair uses mid 4 and near 3; source does not specify which D3/D4. Only approach boss on your assigned wave; otherwise stay out. Avoid departing meteor’s 8y explosion."
+          },
+          "anchor": "奶遠近站位與標點差異"
+        }
+      ]
+    }
+  },
+  "m12s/p1": {
+    "scope": {
+      "tc": "MMW｜門神紫綠球：按兩色分半場及順序",
+      "en": "MMW | Mortal Slayer: purple/green half and priority"
+    },
+    "caveat": {
+      "tc": "國服 MMW 原文先行預習，繁中服 7.4 開放未獨立核實，技能暫譯。以下只涵蓋有明確分工的機制；不代表同打法實錄或整階段已核實。 同側雙球按外翼先、內翼第二近；須讀當次球色，不是固定左右。",
+      "en": "Mainland MMW preview; TC 7.4 release has not been independently confirmed and TC names remain provisional. Only documented assignments below; not a verified matched POV or full phase. Same-side dual orbs choose outer-wing nearest then inner-wing second-nearest; read each pattern, not fixed left/right."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "分半場・第一紫球",
+            "en": "Half assignment: first purple"
+          },
+          "text": {
+            "tc": "去紫球所在半場。輪到你接第一紫球就成為本半場最靠王的人，接完立即退外避免重複。雙球同側外翼先選最近，內翼選第二近；兩人左右相距 >6 米。",
+            "en": "Go to half containing purple. Become closest to boss for your first purple, then move outward to avoid repeat baits. Same-side pair: outer wing selects closest, inner wing second closest; separate laterally >6y."
+          },
+          "anchor": "門神紫綠球"
+        },
+        {
+          "title": {
+            "tc": "肉塊對側安全縫與雙坦死刑",
+            "en": "Flesh and tankbuster"
+          },
+          "text": {
+            "tc": "雙坦去對側安全小縫；兩圓形死刑無易傷，依團隊約定可以減傷一起吃。",
+            "en": "Both tanks take the opposite-side narrow safe gap. Circles do not apply vulnerability; share with mitigation only if agreed."
+          },
+          "anchor": "肉塊與死刑"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "分半場・第二紫球",
+            "en": "Half assignment: second purple"
+          },
+          "text": {
+            "tc": "去紫球所在半場。輪到你接第二紫球就成為本半場最靠王的人，接完立即退外避免重複。雙球同側外翼先選最近，內翼選第二近；兩人左右相距 >6 米。",
+            "en": "Go to half containing purple. Become closest to boss for your second purple, then move outward to avoid repeat baits. Same-side pair: outer wing selects closest, inner wing second closest; separate laterally >6y."
+          },
+          "anchor": "門神紫綠球"
+        },
+        {
+          "title": {
+            "tc": "肉塊對側安全縫與雙坦死刑",
+            "en": "Flesh and tankbuster"
+          },
+          "text": {
+            "tc": "雙坦去對側安全小縫；兩圓形死刑無易傷，依團隊約定可以減傷一起吃。",
+            "en": "Both tanks take the opposite-side narrow safe gap. Circles do not apply vulnerability; share with mitigation only if agreed."
+          },
+          "anchor": "肉塊與死刑"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "分半場・本半場第一綠球",
+            "en": "Half assignment: first green on your half"
+          },
+          "text": {
+            "tc": "去紫球所在半場。輪到你接本半場第一綠球就成為本半場最靠王的人，接完立即退外避免重複。雙球同側外翼先選最近，內翼選第二近；兩人左右相距 >6 米。",
+            "en": "Go to half containing purple. Become closest to boss for your first green on your half, then move outward to avoid repeat baits. Same-side pair: outer wing selects closest, inner wing second closest; separate laterally >6y."
+          },
+          "anchor": "門神紫綠球"
+        },
+        {
+          "title": {
+            "tc": "留原側補師分攤",
+            "en": "Remain for healer stack"
+          },
+          "text": {
+            "tc": "肉塊逐步擴大到 12 米圈，讓雙坦去對側安全小縫；你留原半場與其餘非坦在補師處分攤。",
+            "en": "Flesh grows into 12y circles. Tanks go to opposite-side gap; remain on original side with non-tanks for healer stack."
+          },
+          "anchor": "肉塊與死刑"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "分半場・本半場第二綠球",
+            "en": "Half assignment: second green on your half"
+          },
+          "text": {
+            "tc": "去紫球所在半場。輪到你接本半場第二綠球就成為本半場最靠王的人，接完立即退外避免重複。雙球同側外翼先選最近，內翼選第二近；兩人左右相距 >6 米。",
+            "en": "Go to half containing purple. Become closest to boss for your second green on your half, then move outward to avoid repeat baits. Same-side pair: outer wing selects closest, inner wing second closest; separate laterally >6y."
+          },
+          "anchor": "門神紫綠球"
+        },
+        {
+          "title": {
+            "tc": "留原側補師分攤",
+            "en": "Remain for healer stack"
+          },
+          "text": {
+            "tc": "肉塊逐步擴大到 12 米圈，讓雙坦去對側安全小縫；你留原半場與其餘非坦在補師處分攤。",
+            "en": "Flesh grows into 12y circles. Tanks go to opposite-side gap; remain on original side with non-tanks for healer stack."
+          },
+          "anchor": "肉塊與死刑"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "分半場・本半場第一綠球",
+            "en": "Half assignment: first green on your half"
+          },
+          "text": {
+            "tc": "去另一半場。輪到你接本半場第一綠球就成為本半場最靠王的人，接完立即退外避免重複。雙球同側外翼先選最近，內翼選第二近；兩人左右相距 >6 米。",
+            "en": "Go to opposite half. Become closest to boss for your first green on your half, then move outward to avoid repeat baits. Same-side pair: outer wing selects closest, inner wing second closest; separate laterally >6y."
+          },
+          "anchor": "門神紫綠球"
+        },
+        {
+          "title": {
+            "tc": "留原側補師分攤",
+            "en": "Remain for healer stack"
+          },
+          "text": {
+            "tc": "肉塊逐步擴大到 12 米圈，讓雙坦去對側安全小縫；你留原半場與其餘非坦在補師處分攤。",
+            "en": "Flesh grows into 12y circles. Tanks go to opposite-side gap; remain on original side with non-tanks for healer stack."
+          },
+          "anchor": "肉塊與死刑"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "分半場・本半場第二綠球",
+            "en": "Half assignment: second green on your half"
+          },
+          "text": {
+            "tc": "去另一半場。輪到你接本半場第二綠球就成為本半場最靠王的人，接完立即退外避免重複。雙球同側外翼先選最近，內翼選第二近；兩人左右相距 >6 米。",
+            "en": "Go to opposite half. Become closest to boss for your second green on your half, then move outward to avoid repeat baits. Same-side pair: outer wing selects closest, inner wing second closest; separate laterally >6y."
+          },
+          "anchor": "門神紫綠球"
+        },
+        {
+          "title": {
+            "tc": "留原側補師分攤",
+            "en": "Remain for healer stack"
+          },
+          "text": {
+            "tc": "肉塊逐步擴大到 12 米圈，讓雙坦去對側安全小縫；你留原半場與其餘非坦在補師處分攤。",
+            "en": "Flesh grows into 12y circles. Tanks go to opposite-side gap; remain on original side with non-tanks for healer stack."
+          },
+          "anchor": "肉塊與死刑"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "分半場・本半場第三綠球",
+            "en": "Half assignment: third green on your half"
+          },
+          "text": {
+            "tc": "去另一半場。輪到你接本半場第三綠球就成為本半場最靠王的人，接完立即退外避免重複。雙球同側外翼先選最近，內翼選第二近；兩人左右相距 >6 米。",
+            "en": "Go to opposite half. Become closest to boss for your third green on your half, then move outward to avoid repeat baits. Same-side pair: outer wing selects closest, inner wing second closest; separate laterally >6y."
+          },
+          "anchor": "門神紫綠球"
+        },
+        {
+          "title": {
+            "tc": "留原側補師分攤",
+            "en": "Remain for healer stack"
+          },
+          "text": {
+            "tc": "肉塊逐步擴大到 12 米圈，讓雙坦去對側安全小縫；你留原半場與其餘非坦在補師處分攤。",
+            "en": "Flesh grows into 12y circles. Tanks go to opposite-side gap; remain on original side with non-tanks for healer stack."
+          },
+          "anchor": "肉塊與死刑"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "分半場・本半場第四綠球",
+            "en": "Half assignment: fourth green on your half"
+          },
+          "text": {
+            "tc": "去另一半場。輪到你接本半場第四綠球就成為本半場最靠王的人，接完立即退外避免重複。雙球同側外翼先選最近，內翼選第二近；兩人左右相距 >6 米。",
+            "en": "Go to opposite half. Become closest to boss for your fourth green on your half, then move outward to avoid repeat baits. Same-side pair: outer wing selects closest, inner wing second closest; separate laterally >6y."
+          },
+          "anchor": "門神紫綠球"
+        },
+        {
+          "title": {
+            "tc": "留原側補師分攤",
+            "en": "Remain for healer stack"
+          },
+          "text": {
+            "tc": "肉塊逐步擴大到 12 米圈，讓雙坦去對側安全小縫；你留原半場與其餘非坦在補師處分攤。",
+            "en": "Flesh grows into 12y circles. Tanks go to opposite-side gap; remain on original side with non-tanks for healer stack."
+          },
+          "anchor": "肉塊與死刑"
+        }
+      ]
+    }
+  },
+  "m12s/p4": {
+    "scope": {
+      "tc": "MMW｜門神四運：紫黃兩分支、全員拉線",
+      "en": "MMW | Act 4: purple/yellow conditional route and tethers"
+    },
+    "caveat": {
+      "tc": "國服 MMW 原文先行預習，繁中服 7.4 開放未獨立核實，技能暫譯。以下只涵蓋有明確分工的機制；不代表同打法實錄或整階段已核實。 蛇頭、肉塊座標與連線配對是圖例樣本；喋血三輪圖文預習，安全小區精確範圍未核實。",
+      "en": "Mainland MMW preview; TC 7.4 release has not been independently confirmed and TC names remain provisional. Only documented assignments below; not a verified matched POV or full phase. Head/flesh locations and tether pairings are diagram samples. Slaughtershed three waves are guide-only, exact pockets unverified."
+    },
+    "roles": {
+      "MT": [
+        {
+          "title": {
+            "tc": "紫黃分流・黃組第1位",
+            "en": "Act 4: yellow spot 1"
+          },
+          "text": {
+            "tc": "全隊左上放三圈向下、再兩圈轉成 L。你整組隨機紫或黃：紫去蛇頭攻擊半場吃攻擊；黃去對側，自北向南第 1 位分散。",
+            "en": "Party drops three puddles down from NW and two more into an L. Your full role group gets purple or yellow: purple enter snake cone; yellow go opposite, spread slot 1 north-to-south."
+          },
+          "anchor": "四運分流"
+        },
+        {
+          "title": {
+            "tc": "全員α拉線・西",
+            "en": "Tether break: west"
+          },
+          "text": {
+            "tc": "回長方場中央集合，先找肉塊造成的對角安全區。標記變成可拉斷才向西拉線，同側分開不互炸；拉斷回本側安全角。",
+            "en": "Gather center in rectangle, identify safe diagonal from flesh circles; wait for breakable mark then stretch west, separate from same-side partners; return to your half’s safe corner."
+          },
+          "anchor": "全員α拉線"
+        }
+      ],
+      "ST": [
+        {
+          "title": {
+            "tc": "紫黃分流・黃組第2位",
+            "en": "Act 4: yellow spot 2"
+          },
+          "text": {
+            "tc": "全隊左上放三圈向下、再兩圈轉成 L。你整組隨機紫或黃：紫去蛇頭攻擊半場吃攻擊；黃去對側，自北向南第 2 位分散。",
+            "en": "Party drops three puddles down from NW and two more into an L. Your full role group gets purple or yellow: purple enter snake cone; yellow go opposite, spread slot 2 north-to-south."
+          },
+          "anchor": "四運分流"
+        },
+        {
+          "title": {
+            "tc": "全員α拉線・西",
+            "en": "Tether break: west"
+          },
+          "text": {
+            "tc": "回長方場中央集合，先找肉塊造成的對角安全區。標記變成可拉斷才向西拉線，同側分開不互炸；拉斷回本側安全角。",
+            "en": "Gather center in rectangle, identify safe diagonal from flesh circles; wait for breakable mark then stretch west, separate from same-side partners; return to your half’s safe corner."
+          },
+          "anchor": "全員α拉線"
+        }
+      ],
+      "H1": [
+        {
+          "title": {
+            "tc": "紫黃分流・黃組第3位",
+            "en": "Act 4: yellow spot 3"
+          },
+          "text": {
+            "tc": "全隊左上放三圈向下、再兩圈轉成 L。你整組隨機紫或黃：紫去蛇頭攻擊半場吃攻擊；黃去對側，自北向南第 3 位分散。",
+            "en": "Party drops three puddles down from NW and two more into an L. Your full role group gets purple or yellow: purple enter snake cone; yellow go opposite, spread slot 3 north-to-south."
+          },
+          "anchor": "四運分流"
+        },
+        {
+          "title": {
+            "tc": "全員α拉線・西",
+            "en": "Tether break: west"
+          },
+          "text": {
+            "tc": "回長方場中央集合，先找肉塊造成的對角安全區。標記變成可拉斷才向西拉線，同側分開不互炸；拉斷回本側安全角。",
+            "en": "Gather center in rectangle, identify safe diagonal from flesh circles; wait for breakable mark then stretch west, separate from same-side partners; return to your half’s safe corner."
+          },
+          "anchor": "全員α拉線"
+        },
+        {
+          "title": {
+            "tc": "喋血・最外角",
+            "en": "Slaughtershed: outermost corner"
+          },
+          "text": {
+            "tc": "若你的組分散，去大安全區最外角，留王圈側給近戰。每輪重讀黑泥位置；手臂再生先後決定半場刀／擊退次序。",
+            "en": "If your group spreads, take farthest corner of larger safe pocket for melee uptime. Re-read flesh locations every wave; arm regeneration order indicates cleaves/knockbacks."
+          },
+          "anchor": "喋血與手臂"
+        }
+      ],
+      "H2": [
+        {
+          "title": {
+            "tc": "紫黃分流・黃組第4位",
+            "en": "Act 4: yellow spot 4"
+          },
+          "text": {
+            "tc": "全隊左上放三圈向下、再兩圈轉成 L。你整組隨機紫或黃：紫去蛇頭攻擊半場吃攻擊；黃去對側，自北向南第 4 位分散。",
+            "en": "Party drops three puddles down from NW and two more into an L. Your full role group gets purple or yellow: purple enter snake cone; yellow go opposite, spread slot 4 north-to-south."
+          },
+          "anchor": "四運分流"
+        },
+        {
+          "title": {
+            "tc": "全員α拉線・西",
+            "en": "Tether break: west"
+          },
+          "text": {
+            "tc": "回長方場中央集合，先找肉塊造成的對角安全區。標記變成可拉斷才向西拉線，同側分開不互炸；拉斷回本側安全角。",
+            "en": "Gather center in rectangle, identify safe diagonal from flesh circles; wait for breakable mark then stretch west, separate from same-side partners; return to your half’s safe corner."
+          },
+          "anchor": "全員α拉線"
+        }
+      ],
+      "D1": [
+        {
+          "title": {
+            "tc": "紫黃分流・黃組第1位",
+            "en": "Act 4: yellow spot 1"
+          },
+          "text": {
+            "tc": "全隊左上放三圈向下、再兩圈轉成 L。你整組隨機紫或黃：紫去蛇頭攻擊半場吃攻擊；黃去對側，自北向南第 1 位分散。",
+            "en": "Party drops three puddles down from NW and two more into an L. Your full role group gets purple or yellow: purple enter snake cone; yellow go opposite, spread slot 1 north-to-south."
+          },
+          "anchor": "四運分流"
+        },
+        {
+          "title": {
+            "tc": "全員α拉線・東",
+            "en": "Tether break: east"
+          },
+          "text": {
+            "tc": "回長方場中央集合，先找肉塊造成的對角安全區。標記變成可拉斷才向東拉線，同側分開不互炸；拉斷回本側安全角。",
+            "en": "Gather center in rectangle, identify safe diagonal from flesh circles; wait for breakable mark then stretch east, separate from same-side partners; return to your half’s safe corner."
+          },
+          "anchor": "全員α拉線"
+        }
+      ],
+      "D2": [
+        {
+          "title": {
+            "tc": "紫黃分流・黃組第2位",
+            "en": "Act 4: yellow spot 2"
+          },
+          "text": {
+            "tc": "全隊左上放三圈向下、再兩圈轉成 L。你整組隨機紫或黃：紫去蛇頭攻擊半場吃攻擊；黃去對側，自北向南第 2 位分散。",
+            "en": "Party drops three puddles down from NW and two more into an L. Your full role group gets purple or yellow: purple enter snake cone; yellow go opposite, spread slot 2 north-to-south."
+          },
+          "anchor": "四運分流"
+        },
+        {
+          "title": {
+            "tc": "全員α拉線・東",
+            "en": "Tether break: east"
+          },
+          "text": {
+            "tc": "回長方場中央集合，先找肉塊造成的對角安全區。標記變成可拉斷才向東拉線，同側分開不互炸；拉斷回本側安全角。",
+            "en": "Gather center in rectangle, identify safe diagonal from flesh circles; wait for breakable mark then stretch east, separate from same-side partners; return to your half’s safe corner."
+          },
+          "anchor": "全員α拉線"
+        }
+      ],
+      "D3": [
+        {
+          "title": {
+            "tc": "紫黃分流・黃組第3位",
+            "en": "Act 4: yellow spot 3"
+          },
+          "text": {
+            "tc": "全隊左上放三圈向下、再兩圈轉成 L。你整組隨機紫或黃：紫去蛇頭攻擊半場吃攻擊；黃去對側，自北向南第 3 位分散。",
+            "en": "Party drops three puddles down from NW and two more into an L. Your full role group gets purple or yellow: purple enter snake cone; yellow go opposite, spread slot 3 north-to-south."
+          },
+          "anchor": "四運分流"
+        },
+        {
+          "title": {
+            "tc": "全員α拉線・東",
+            "en": "Tether break: east"
+          },
+          "text": {
+            "tc": "回長方場中央集合，先找肉塊造成的對角安全區。標記變成可拉斷才向東拉線，同側分開不互炸；拉斷回本側安全角。",
+            "en": "Gather center in rectangle, identify safe diagonal from flesh circles; wait for breakable mark then stretch east, separate from same-side partners; return to your half’s safe corner."
+          },
+          "anchor": "全員α拉線"
+        },
+        {
+          "title": {
+            "tc": "喋血・最外角",
+            "en": "Slaughtershed: outermost corner"
+          },
+          "text": {
+            "tc": "若你的組分散，去大安全區最外角，留王圈側給近戰。每輪重讀黑泥位置；手臂再生先後決定半場刀／擊退次序。",
+            "en": "If your group spreads, take farthest corner of larger safe pocket for melee uptime. Re-read flesh locations every wave; arm regeneration order indicates cleaves/knockbacks."
+          },
+          "anchor": "喋血與手臂"
+        }
+      ],
+      "D4": [
+        {
+          "title": {
+            "tc": "紫黃分流・黃組第4位",
+            "en": "Act 4: yellow spot 4"
+          },
+          "text": {
+            "tc": "全隊左上放三圈向下、再兩圈轉成 L。你整組隨機紫或黃：紫去蛇頭攻擊半場吃攻擊；黃去對側，自北向南第 4 位分散。",
+            "en": "Party drops three puddles down from NW and two more into an L. Your full role group gets purple or yellow: purple enter snake cone; yellow go opposite, spread slot 4 north-to-south."
+          },
+          "anchor": "四運分流"
+        },
+        {
+          "title": {
+            "tc": "全員α拉線・東",
+            "en": "Tether break: east"
+          },
+          "text": {
+            "tc": "回長方場中央集合，先找肉塊造成的對角安全區。標記變成可拉斷才向東拉線，同側分開不互炸；拉斷回本側安全角。",
+            "en": "Gather center in rectangle, identify safe diagonal from flesh circles; wait for breakable mark then stretch east, separate from same-side partners; return to your half’s safe corner."
+          },
+          "anchor": "全員α拉線"
+        }
+      ]
+    }
   }
 }

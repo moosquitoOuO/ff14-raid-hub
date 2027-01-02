@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { guideSections, roleMatches, roles, type GuideRole } from "../lib/guideSections";
-import { roleBrief, type BranchGroup, type BriefCard } from "../lib/roleBriefs";
+import { hasRoleBrief, roleBrief, type BranchGroup, type BriefCard } from "../lib/roleBriefs";
 
 function BranchPicker({group,renderCard}: {group:BranchGroup;renderCard:(card:BriefCard)=>React.ReactNode}) {
   const [selected,setSelected]=useState('');
@@ -32,7 +32,7 @@ export function RoleFocus({ markdown, strategy, guideKey }: { markdown: string; 
     <Link to={sectionPath(card.anchor)}>看原攻略與圖解 <span aria-hidden="true">↗</span></Link>
   </article>;
   return <section className="role-focus" aria-labelledby="role-focus-title">
-    <div className="role-focus-heading"><div><span className="role-focus-kicker">本站採用打法</span><strong>{strategy}</strong></div><span className="role-focus-badge">職能指南</span></div>
+    <div className="role-focus-heading"><div><span className="role-focus-kicker">本站採用打法</span><strong>{strategy}</strong></div><span className="role-focus-badge">{hasRoleBrief(guideKey) ? "已整理分工" : "未整理分工"}</span></div>
     <h2 id="role-focus-title">依自己的職能查看</h2>
     <div className="role-focus-options" role="group" aria-label="職能篩選">
       <button type="button" className={!role ? "selected" : ""} aria-pressed={!role} onClick={() => setRole(null)}>全隊</button>
@@ -50,6 +50,6 @@ export function RoleFocus({ markdown, strategy, guideKey }: { markdown: string; 
         {matches.length ? <ul>{matches.map(section => <li key={section.id}><Link to={sectionPath(section.id)}>{section.text}<span aria-hidden="true"> ›</span></Link></li>)}</ul>
           : <p>沒有明確職能標記，請參照下方完整分工與圖解。</p>}
       </details>
-    </div> : <p className="role-focus-help">先選擇職能，查看已整理分工、站位與隨機分支；完整攻略仍保留於下方。</p>}
+    </div> : <p className="role-focus-help">{hasRoleBrief(guideKey) ? "先選擇職能，查看已整理分工、站位與隨機分支；完整攻略仍保留於下方。" : "此階段尚未整理逐職能分工。可先選職能查閱相關原攻略，全隊機制仍在下方。"}</p>}
   </section>;
 }

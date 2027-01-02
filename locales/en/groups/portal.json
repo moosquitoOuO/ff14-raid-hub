@@ -528,7 +528,10 @@
     "共通機制、完整圖解與來源仍保留於下方，請一併閱讀。": "Shared mechanics, full diagrams and references remain below; read them too.",
     "此階段的逐職能路線尚未核實整理。下列只是原攻略章節索引，並非已驗證的職能攻略。": "Role-specific routes for this phase have not been verified and compiled. These are only original-guide section links, not a verified role guide.",
     "原攻略相關章節": "Relevant original guide sections",
-    "先選擇職能，查看已整理分工、站位與隨機分支；完整攻略仍保留於下方。": "Choose your role to see documented duties, positions and random branches. The full guide remains below."
+    "先選擇職能，查看已整理分工、站位與隨機分支；完整攻略仍保留於下方。": "Choose your role to see documented duties, positions and random branches. The full guide remains below.",
+    "已整理分工": "Documented assignments",
+    "未整理分工": "Assignments pending",
+    "此階段尚未整理逐職能分工。可先選職能查閱相關原攻略，全隊機制仍在下方。": "Role duties for this phase are not yet compiled. Select a role for original guide sections; all shared mechanics remain below."
   },
   "keep": {
     "霜璃娜": "Original credited character/player name, deliberately preserved",

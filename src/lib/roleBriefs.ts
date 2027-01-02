@@ -36,6 +36,7 @@ function resolveRoleCell(t:Table, row:string[], index:number, fallback?:string):
   return val;
 }
 const data=curated as Record<string,{scope:{tc:string;en:string};caveat:{tc:string;en:string};branchAnchors?:string[];roles?:Partial<Record<GuideRole,Array<{title:{tc:string;en:string};text:{tc:string;en:string};anchor:string}>>>}>;
+export const hasRoleBrief=(key:string)=>Object.hasOwn(data,key);
 export function roleBrief(key:string, markdown:string,role:GuideRole,english:boolean):RoleBrief|null {
   const meta=data[key];if(!meta)return null;
   const locale=english?'en':'tc';const ss=guideSections(markdown),tt=tables(ss);

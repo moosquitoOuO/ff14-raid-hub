@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { createReadStream, statSync, existsSync } from "node:fs";
+import { createReadStream, statSync, existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
 
@@ -43,8 +43,9 @@ try {
  const roles=["MT","ST","H1","H2","D1","D2","D3","D4"];
  for(const [prefix,english,w,h] of [["",false,1440,900],["/test-prefix/en/",true,390,844]]) {
   const p=await openPage(w,h,english);
-  for(const phase of ["p1","p15","p2","p3","p4"]) {
-   await p.goto(origin+(prefix||"/")+"?audit=1#/raid/tea/"+phase+"/guide");
+  for(const key of Object.keys(JSON.parse(readFileSync("src/data/role-briefs.json","utf8")))) {
+   const [raid,phase]=key.split("/");
+   await p.goto(origin+(prefix||"/")+"?audit=1#/raid/"+key+"/guide");
    await p.waitForSelector(".role-focus-options button");
    const full=await p.$$eval(".guide-body h2,.guide-body h3",els=>els.length);
    let texts={};
@@ -53,10 +54,10 @@ try {
     await p.waitForSelector(".role-brief");
     const cards=await p.$$eval(".role-duty-list .role-duty",els=>els.map(el=>el.innerText));
     texts[role]=cards.join(" ");
-    check((english?"EN":"TC")+" "+phase+" "+role+" cards/anchor/full guide",cards.length>0&&await p.evaluate(full=>{
+    check((english?"EN":"TC")+" "+key+" "+role+" cards/anchor/full guide",cards.length>0&&await p.evaluate(full=>{
       const links=[...document.querySelectorAll(".role-duty a")];return links.length>0&&links.every(a=>document.getElementById(new URLSearchParams(a.href.split("?").at(-1)).get("section")))&&document.querySelectorAll(".guide-body h2,.guide-body h3").length===full&&document.documentElement.scrollWidth<=innerWidth+1
     },full));
-    if(phase==="p15"||phase==="p3"||phase==="p4"||phase==="p2"){
+    if(raid==="tea"&&["p15","p3","p4","p2"].includes(phase)){
       const picker=await p.$(".role-branch select");
       check("RNG choices "+phase+" "+role,!!picker);
       const options=await picker.$$eval("option",os=>os.slice(1).map(o=>o.value));
@@ -65,11 +66,14 @@ try {
       check("Different RNG display "+phase+" "+role,a!==b);
     }
    }
-   if(phase!=="p15")check("MT and D3 actually different "+phase,texts.MT!==texts.D3);
-   if(phase==="p15")check("1211 deliberately role-independent",texts.MT===texts.D3);
-   await p.screenshot({path:"/tmp/early8-role-"+(english?"en":"tc")+"-"+phase+".png"});
+   if(key!=="tea/p15")check("MT and D3 actually different "+phase,texts.MT!==texts.D3);
+   if(key==="tea/p15")check("1211 deliberately role-independent",texts.MT===texts.D3);
+   if(key==="uwu/p4b")check("P4B D3 actual outer return while healers read random heat wind",english?/east outer/i.test(texts.D3)&&/Searing Wind|heat wind/i.test(texts.H1):/東外緣|東外圈/.test(texts.D3)&&/有熱風/.test(texts.H1));
+   if(key==="m7s/p2")check("M7 P2 D3 short-wall branch versus MT role",english?/short wall/i.test(texts.D3)&&/enmity/i.test(texts.MT):/短牆|短邊/.test(texts.D3)&&/一仇/.test(texts.MT));
+
+   await p.screenshot({path:"/tmp/early8-role-"+(english?"en":"tc")+"-"+raid+"-"+phase+".png"});
   }
-  await p.goto(origin+(prefix||"/")+"?audit=1#/raid/uwu/p2/guide");
+  await p.goto(origin+(prefix||"/")+"?audit=1#/raid/dsr/p1/guide");
   await p.waitForSelector(".role-focus-options button");
   await p.evaluate(()=>[...document.querySelectorAll(".role-focus-options button")].find(b=>b.textContent==="D3").click());
   check("Uncovered guide says unverified, index only",await p.$(".role-unverified")&&!await p.$(".role-brief"));
